@@ -92,3 +92,13 @@ Rincian di `docs/alur-pembayaran.md`.
 | G6 | Pengeluaran kecil dari kas | Boleh atau tidak, dan batasnya. | Terbuka |
 | G7 | Setor tunai | Jadwal setor kas ke rekening. | Terbuka |
 | G8 | Lunas di depan untuk pesanan kasir | Sama dengan E3. | Terbuka |
+
+## H. Identitas merek
+
+Rincian di `docs/brand/identitas-merek.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| H1 | Berkas logo asli dan kode warna resmi | Warna saat ini diambil dari gambar PNG. | Terbuka |
+| H2 | Varian logo | Latar transparan, satu warna, ikon aplikasi. | Terbuka |
+| H3 | Font resmi | Jenis huruf wordmark. | Terbuka |

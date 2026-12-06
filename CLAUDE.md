@@ -38,7 +38,7 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 |---|---|
 | Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) |
 | Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
-| Desain UI/UX | UI UX Pro Max, **sekali di awal**; hasilnya disimpan di `docs/desain/` |
+| Desain UI/UX | UI UX Pro Max, **sekali di awal**, memakai warna merek di `docs/brand/identitas-merek.md`; hasilnya disimpan di `docs/desain/` |
 | Android | Material 3, Android Skills |
 | Server dan web | Vercel React Best Practices |
 | Basis data | Postgres Best Practices |
@@ -89,6 +89,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data dari desainajadulu.com untuk pembanding |
 | `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |
+| `docs/brand/` | Logo dan warna merek DAD |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
 | `docs/PRD.md`, `docs/FITUR.md`, `docs/TASKS.md` | Dibuat setelah izin Owner |
 | `.claude/skills/` | Skill khusus proyek (PRD Profesional) |

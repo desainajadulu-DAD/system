@@ -38,6 +38,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/workflow-tim.md` | Alur kerja tim: peran, alur pesanan, status, rutinitas harian, approval, notifikasi |
 | `docs/workflow-pelanggan.md` | Perjalanan pelanggan, kanal WhatsApp, tautan status, celah yang ditutup, strategi |
 | `docs/alur-pembayaran.md` | Alur pembayaran pelanggan: metode, verifikasi, kasir, 20 kasus khusus, refund, kontrol |
+| `docs/brand/` | Logo dan warna merek DAD |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
 | `docs/skill-pengembangan.md` | Skill Claude Code yang dipakai dan cara memasangnya di PC |
