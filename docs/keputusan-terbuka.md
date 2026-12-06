@@ -1,0 +1,52 @@
+# Keputusan Terbuka
+
+Daftar hal yang harus diputuskan Owner sebelum PRD dan pembangunan sistem. Diperbarui 6 Desember 2026.
+
+Aturan: aplikasi hanya boleh memakai satu nilai untuk setiap hal di bawah. Setelah diputuskan, ubah status menjadi **Diputuskan** dan tulis keputusannya.
+
+## A. Ketidakkonsistenan di dokumen internal
+
+| No | Hal | Temuan | Status |
+|---|---|---|---|
+| A1 | Status produksi | SOP memakai `READY_TO_PRODUCE → IN_PRODUCTION → WAITING_FINISHING → WAITING_QC → REWORK/QC_PASSED`; blueprint memakai `PLANNED → MATERIAL_READY → RELEASED → IN_PROGRESS → WAITING_QC → PASSED`. Pilih satu. | Terbuka |
+| A2 | Status setelah DP | SOP: status menjadi "proses disain" setelah DP terverifikasi. Blueprint: `PENDING_DEPOSIT → CONFIRMED`. | Terbuka |
+| A3 | Satuan yang belum terdaftar | RIM, PACK, BOX, LOT, dan "blok" dipakai di dokumen tetapi tidak ada di Master Satuan. | Terbuka |
+| A4 | Satuan Nota/NCR (P07) | Tabel menulis "blok" (1 blok = 50 lembar); aturan khusus menulis BUKU. | Terbuka |
+| A5 | Batas nominal approval | Belum ditentukan untuk PO, diskon, refund, dan penyesuaian stok. | Terbuka |
+| A6 | Metode nilai persediaan | Rata-rata tertimbang (moving average) atau FIFO belum dipilih. | Terbuka |
+| A7 | Opsi tambahan container (W03) | Kalimat terpotong: "Instalasi listrik, ". | Terbuka |
+| A8 | Katalog Printshop rinci | Belum ada di repositori (nomor dokumen SELESAI_01/02 belum diunggah). | Terbuka |
+
+## B. Selisih situs desainajadulu.com dengan dokumen internal
+
+Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
+
+| No | Hal | Situs (beranda) | Dokumen internal | Status |
+|---|---|---|---|---|
+| B1 | Durasi desain 3D (W01) | 3–7 hari kerja | 14 hari kerja | Terbuka |
+| B2 | Durasi container booth (W03) | 4–6 minggu | 2–3 minggu | Terbuka |
+| B3 | Durasi fit-out (W06) | 3–8 minggu | 3–4 minggu | Terbuka |
+| B4 | MOQ paperbag (P01) | 50 pcs | 100 pcs | Terbuka |
+| B5 | MOQ tote bag (P02) | 24 pcs | 100 pcs | Terbuka |
+| B6 | MOQ kaos (P04) | 6 pcs DTF / 12 pcs sablon | 2 pcs DTF / 12 pcs | Terbuka |
+| B7 | MOQ nota (P07) | 10 buku | 40 blok | Terbuka |
+| B8 | MOQ undangan (P11) | 50 pcs | 100 pcs | Terbuka |
+
+## C. Ketidakkonsistenan di dalam situs
+
+| No | Hal | Temuan | Status |
+|---|---|---|---|
+| C1 | Container booth | Halaman SEO: mulai Rp3,8 juta/m², minimal 6 m², produksi 7 hari. Beranda: 4–6 minggu. | Terbuka |
+| C2 | Harga gerobak | Halaman SEO menulis mulai Rp1,8 juta; data produk di halaman yang sama Rp1.345.000. | Terbuka |
+| C3 | Nomor telepon di footer | Ada nomor contoh "+621234567890" selain WhatsApp resmi. | Terbuka |
+| C4 | Jam operasional | Situs: Senin–Sabtu 09.00–18.00. Direktori pihak ketiga: buka 24 jam. | Terbuka |
+
+## D. Keputusan teknis
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| D1 | Printer struk | Merek, model, dan sambungan (Bluetooth/USB) belum diketahui. | Terbuka |
+| D2 | Hosting PostgreSQL | Perlu dicek apakah paket Hostinger bisa menjalankan PostgreSQL atau perlu layanan terpisah. | Terbuka |
+| D3 | WhatsApp | Tahap awal: tombol buka WhatsApp dengan pesan siap kirim. Pengiriman otomatis (WhatsApp Business Platform) butuh verifikasi dan biaya. | Terbuka |
+| D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
+| D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
