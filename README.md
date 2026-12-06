@@ -35,6 +35,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/bisnis/02-master-satuan.md` | Standar satuan produk Printshop dan Workshop |
 | `docs/bisnis/03-sop-operasional.md` | SOP operasional dari inquiry sampai tutup order |
 | `docs/bisnis/04-blueprint-database.md` | Rancangan modul, tabel, status, dan tahapan implementasi |
+| `docs/workflow-tim.md` | Alur kerja tim: peran, alur pesanan, status, rutinitas harian, approval, notifikasi |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
 | `docs/skill-pengembangan.md` | Skill Claude Code yang dipakai dan cara memasangnya di PC |
