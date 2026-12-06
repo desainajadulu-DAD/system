@@ -11,6 +11,13 @@ Daftar hal yang harus diputuskan Owner sebelum PRD dan pembangunan sistem. Diper
 | Target MVP dipakai tim | 1 bulan |
 | Metode pembayaran | Transfer bank, e-wallet, tunai di kasir, QRIS |
 | Status pajak | Belum diketahui (G4 tetap terbuka) |
+| Ruang lingkup | **Semua fitur** masuk PRD dan dibangun dalam target 1 bulan (keputusan Owner, risiko waktu sudah disampaikan) |
+| Jam kerja karyawan rutin | 7 jam efektif, misalnya 08.00–16.00 |
+| Dasar upah karyawan rutin | Bulanan; tidak hadir tanpa izin dipotong sesuai peraturan perusahaan |
+| Hosting | Tetap di Hostinger; paket yang cocok untuk server dan PostgreSQL diperiksa saat tahap teknis |
+| Distribusi aplikasi internal | File APK langsung ke HP tim |
+| Tim workshop | Heru (kepala produksi) dan anggota lain; nama menyusul |
+| Data awal | Owner memilih daftar pelanggan, produk dan harga, pesanan berjalan, sekaligus "mulai dari nol"; perlu dikonfirmasi (M1) |
 
 Keputusan per butir ditandai **Diputuskan** di tabel di bawah.
 
@@ -149,6 +156,13 @@ Rincian di `docs/fitur-tambahan.md`. Owner menyetujui pembagian tahap fitur tamb
 Jawaban Owner 6 Desember 2026: gaji harian sesuai hadir; komponen lembur dan potongan telat atau tidak hadir; Senin–Sabtu 08.00–18.00; tanpa toleransi terlambat. Riset menemukan risiko hukum (R1–R7 di `docs/penggajian.md`), sehingga L1–L3 menunggu keputusan lanjutan L1a, L2a, L3a, L5, L6.
 
 Catatan: situs menulis jam operasional 09.00–18.00, sedangkan jam kerja karyawan 08.00–18.00. Keduanya bisa berbeda (jam layanan dan jam kerja), tetapi perlu dikonfirmasi.
+
+## M. Persiapan PRD
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| M1 | Data awal | Jawaban saling bertentangan: memindahkan data lama sekaligus mulai dari nol. Perlu dipastikan data mana yang dipindahkan. | Terbuka |
+| M2 | Target 1 bulan untuk semua fitur | Risiko tinggi tidak tercapai oleh satu pelaksana; PRD menyusun urutan bangun agar fitur terpenting siap lebih dulu. | Diputuskan Owner, dipantau |
 
 ## K. Model dua jalur
 

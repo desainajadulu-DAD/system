@@ -133,8 +133,8 @@ Isi: identitas usaha dan logo, nama dan status karyawan, periode, hari hadir, iz
 
 | No | Hal | Pilihan |
 |---|---|---|
-| L1a | Dasar upah karyawan rutin | Tetap harian sesuai keputusan, atau bulanan dengan potongan tidak hadir (disarankan, lihat R2) |
-| L2a | Jam kerja | 7 jam efektif, shift, atau 08.00–18.00 dengan lembur 2 jam dibayar (lihat R1) |
+| L1a | Dasar upah karyawan rutin | **Diputuskan:** bulanan, tidak hadir tanpa izin dipotong; harian hanya untuk pekerja lepas |
+| L2a | Jam kerja | **Diputuskan:** 7 jam efektif, misalnya 08.00–16.00 |
 | L3a | BPJS | Mendaftarkan karyawan (disarankan, lihat R4) |
 | L5 | Peraturan perusahaan tertulis | Disusun untuk dasar potongan telat dan tidak hadir |
 | L6 | Konfirmasi | Disnaker Kota Tebing Tinggi, BPJS, dan konsultan pajak |
