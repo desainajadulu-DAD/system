@@ -77,17 +77,19 @@ Satu daftar status untuk menggantikan dua versi yang berbeda di SOP dan blueprin
 | Status | Artinya | Warna indikator |
 |---|---|---|
 | `INQUIRY` | Brief sedang dikumpulkan | Abu-abu |
-| `PENAWARAN_TERKIRIM` | Menunggu jawaban pelanggan | Biru |
-| `MENUNGGU_DP` | Pelanggan setuju, DP belum terverifikasi | Kuning |
-| `PROSES_DESAIN` | DP terverifikasi, desain dikerjakan | Ungu |
-| `MENUNGGU_PERSETUJUAN_DESAIN` | Draf dikirim ke pelanggan | Kuning |
-| `PRODUKSI` | SPK aktif, sedang dikerjakan | Ungu |
-| `QC` | Menunggu pemeriksaan | Ungu |
+| `PENAWARAN_TERKIRIM` | Menunggu jawaban pelanggan | Oranye |
+| `MENUNGGU_DP` | Pelanggan setuju, DP belum terverifikasi | Oranye |
+| `PROSES_DESAIN` | DP terverifikasi, desain dikerjakan | Teal |
+| `MENUNGGU_PERSETUJUAN_DESAIN` | Draf dikirim ke pelanggan | Oranye |
+| `PRODUKSI` | SPK aktif, sedang dikerjakan | Teal |
+| `QC` | Menunggu pemeriksaan | Teal |
 | `PERBAIKAN` | Gagal QC, sedang diperbaiki | Merah |
-| `MENUNGGU_PELUNASAN` | Lulus QC, belum lunas | Kuning |
+| `MENUNGGU_PELUNASAN` | Lulus QC, belum lunas | Oranye |
 | `SIAP_DISERAHKAN` | Lunas, menunggu diambil atau dikirim | Hijau |
 | `SELESAI` | Serah terima selesai, pesanan ditutup | Hijau |
 | `DIBATALKAN` | Dibatalkan dengan alasan dan persetujuan | Abu-abu |
+
+Kode warna lengkap: `docs/desain/arah-visual.md` bagian 2.
 
 Pesanan yang melewati tenggat diberi tanda **Terlambat** apa pun statusnya.
 
