@@ -30,7 +30,7 @@ Bagian bertanda **(usulan)** dan angka yang belum ada menunggu keputusan Owner (
 | Transfer bank ke rekening usaha | Sejak MVP | Ananda mencocokkan nominal, tanggal, dan nama pengirim dengan mutasi |
 | E-wallet ke akun usaha | Sejak MVP | Ananda mencocokkan dengan riwayat transaksi akun usaha |
 | Tunai di kasir | Sejak MVP | Ayura mencatat; Ananda memverifikasi saat tutup kasir harian |
-| QRIS atau virtual account lewat payment gateway (usulan) | Lanjutan | Otomatis dari notifikasi payment gateway |
+| QRIS (diputuskan Owner) | Sejak MVP | QRIS statis atas nama usaha diverifikasi dari mutasi seperti transfer; QRIS dinamis atau virtual account lewat payment gateway di tahap lanjutan |
 
 Daftar rekening dan akun resmi ditetapkan Owner (keputusan G1).
 
@@ -42,7 +42,7 @@ Daftar rekening dan akun resmi ditetapkan Owner (keputusan G1).
 |---|---|---|
 | Penawaran | Sebelum pesanan | Harga, termin, masa berlaku, ketentuan pembatalan dan garansi |
 | Invoice DP | Saat pelanggan setuju | Nomor invoice, nomor pesanan, nominal DP, rekening resmi, batas waktu bayar |
-| Invoice termin (usulan) | Saat tahap progres tercapai | Tahap yang tercapai, nominal termin, sisa |
+| Invoice termin | Saat tahap progres tercapai | Tahap yang tercapai, nominal termin, sisa |
 | Invoice pelunasan | Saat lulus QC | Total, pembayaran sebelumnya, sisa tagihan |
 | Kuitansi atau struk | Setiap pembayaran terverifikasi | Nominal, metode, tanggal, sisa tagihan |
 | Nota kredit | Bila ada koreksi turun atau refund | Rujukan invoice asal, alasan, persetujuan |
@@ -119,12 +119,12 @@ Pengeluaran kecil dari laci kasir tidak diizinkan tanpa pencatatan pengeluaran d
 | 9 | Harga berubah setelah DP (perubahan order) | Penawaran revisi disetujui pelanggan; invoice lama tetap, selisih ditagih lewat invoice baru atau dikurangi lewat nota kredit |
 | 10 | Diskon | Diberikan di penawaran, bukan di kasir; di atas batas perlu persetujuan Surya |
 | 11 | Salah catat oleh karyawan | Transaksi pembalik dengan alasan; catatan asal tetap terlihat di jejak audit |
-| 12 | Pelanggan membatalkan setelah DP | Mengikuti ketentuan pembatalan di penawaran (keputusan G2); refund lewat bagian 7 |
+| 12 | Pelanggan membatalkan setelah DP | **DP tidak dikembalikan** (keputusan G2). Ketentuan ini wajib tercetak di penawaran dan invoice DP. Pembayaran di atas DP mengikuti bagian 7 |
 | 13 | Produk gagal karena kesalahan DAD | Produksi ulang tanpa biaya, atau refund sesuai keputusan Owner |
 | 14 | Barang siap tetapi tidak dilunasi | Pengingat bertahap; setelah batas waktu, Ananda dan Surya menentukan tindakan (keputusan G3) |
 | 15 | Barang lunas tetapi tidak diambil | Pengingat; ketentuan penyimpanan mengikuti keputusan G3 |
 | 16 | Pelanggan korporat minta tempo (usulan) | Hanya untuk pelanggan dengan batas kredit yang disetujui Owner; barang boleh diserahkan sebelum lunas; piutang dipantau umur tagihannya |
-| 17 | Proyek workshop besar (usulan) | Termin sesuai progres; setiap termin punya syarat tahap dan foto bukti |
+| 17 | Proyek workshop besar | Termin bertahap sesuai progres (keputusan F2); persentase ditetapkan di penawaran; setiap termin punya syarat tahap dan foto bukti |
 | 18 | Invoice terbit dengan kesalahan | Void dengan persetujuan Surya lalu invoice baru; nomor lama tetap tercatat sebagai void |
 | 19 | Pembayaran diterima tapi pesanan belum ada | Pesanan dibuat dulu, lalu pembayaran dialokasikan; tidak ada uang tanpa pesanan |
 | 20 | Pajak | Mengikuti status perpajakan usaha (keputusan G4); faktur pajak hanya bila usaha berstatus PKP |
@@ -175,11 +175,11 @@ Semua tindakan di atas masuk jejak audit: siapa, kapan, apa, sebelum dan sesudah
 
 | No | Hal | Status |
 |---|---|---|
-| G1 | Daftar rekening bank dan e-wallet resmi atas nama usaha | Terbuka |
-| G2 | Ketentuan pembatalan: berapa bagian DP yang dikembalikan menurut tahap pekerjaan | Terbuka |
+| G1 | Daftar rekening bank dan e-wallet resmi atas nama usaha | Sebagian: metode transfer, e-wallet, tunai, QRIS diputuskan; nama akun belum |
+| G2 | Ketentuan pembatalan: berapa bagian DP yang dikembalikan menurut tahap pekerjaan | **Diputuskan:** DP tidak dikembalikan |
 | G3 | Batas waktu barang siap belum dilunasi, dan barang lunas belum diambil | Terbuka |
 | G4 | Status perpajakan usaha (PKP atau bukan) dan perlakuan pajak di invoice | Terbuka |
 | G5 | Batas kredit dan lama tempo untuk pelanggan korporat | Terbuka (terkait F3) |
 | G6 | Pengeluaran kecil dari kas: boleh atau tidak, dan batasnya | Terbuka |
 | G7 | Jadwal setor tunai ke rekening | Terbuka |
-| G8 | Pengecualian DP untuk pesanan kecil di kasir (lunas di depan) | Terbuka (sama dengan E3) |
+| G8 | Pengecualian DP untuk pesanan kecil di kasir (lunas di depan) | **Diputuskan:** lunas di depan |

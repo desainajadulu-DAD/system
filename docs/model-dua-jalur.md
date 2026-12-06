@@ -1,6 +1,6 @@
 # Model Satu Inti, Dua Jalur
 
-**Versi:** 1.0 (draf, menunggu persetujuan Owner)
+**Versi:** 1.0 (disetujui Owner, 6 Desember 2026)
 **Tanggal:** 6 Desember 2026
 **Dasar:** analisis desainajadulu.com (beranda, halaman printshop, gerobak, signage) dan dokumen di `docs/bisnis/`.
 
@@ -20,7 +20,7 @@ Nama "Desain Aja Dulu" adalah janji sistem ini: pelanggan melihat dan menyetujui
 | Desain | File pelanggan atau desain 2D | Desain 3D dan gambar kerja |
 | Sebelum produksi | Cek file siap cetak | Brief ukuran, survei atau foto lokasi, rekomendasi material |
 | Produksi | Antrean mesin, umumnya satu tahap | Banyak tahap: rangka, panel, finishing, kelistrikan |
-| Pembayaran | DP 50% atau lunas di depan | DP lalu termin sesuai progres (usulan F2) |
+| Pembayaran | DP 50%, atau lunas di depan untuk pesanan kasir | DP lalu termin bertahap sesuai progres |
 | Serah terima | Ambil di toko atau ekspedisi | Pengiriman khusus dan instalasi |
 | Garansi | Cetak ulang bila cacat produksi | Struktur 6–12 bulan |
 | Produk | P01–P12 (`docs/bisnis/02-master-satuan.md`) | W01–W06 (`docs/bisnis/01-katalog-workshop.md`) |
@@ -69,7 +69,7 @@ Tujuan: **lengkap, bertahap, dan transparan**.
 | 3 | Rekomendasi | Material, dimensi, pencahayaan, estimasi biaya |
 | 4 | Desain 3D | Render dan denah; persetujuan lewat tautan; jatah revisi tercatat |
 | 5 | Penawaran rinci | Item pekerjaan, material, instalasi, pengiriman, termin, garansi |
-| 6 | Pembayaran | DP, lalu termin sesuai tahap (usulan) |
+| 6 | Pembayaran | DP, lalu termin bertahap sesuai progres; persentase di penawaran |
 | 7 | Produksi bertahap | Tahap produksi dengan foto progres di tautan status |
 | 8 | QC | Checklist struktur, dimensi, finishing, kelistrikan |
 | 9 | Pengiriman dan instalasi | Jadwal, navigasi Google Maps ke lokasi, foto sebelum dan sesudah |
