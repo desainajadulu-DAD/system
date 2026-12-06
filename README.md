@@ -25,12 +25,17 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | Ayura | Admin: layanan pelanggan, kasir, kontrol produk dan QC, alur kerja pesanan |
 | Bima | Desainer: desain, revisi, proses cetak |
 | Bunga | Periklanan: media sosial dan SEO |
+| Heru | Kepala produksi workshop: SPK, QC, serah terima, dan instalasi workshop |
 
 ## Isi repositori
 
 | Lokasi | Isi |
 |---|---|
 | `CLAUDE.md` | Aturan proyek untuk Claude dan pengembang |
+| `docs/PRD.md` | PRD lengkap sistem DAD: kebutuhan berkode, status, data, arsitektur, pedoman Claude Code, UAT, roadmap |
+| `docs/FITUR.md` | Daftar fitur dengan prioritas dan gelombang |
+| `docs/TASKS.md` | Urutan kerja untuk Claude Code, mulai TASK-001 |
+| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP di PC |
 | `docs/bisnis/01-katalog-workshop.md` | Katalog produk dan layanan Workshop (W01–W06) |
 | `docs/bisnis/02-master-satuan.md` | Standar satuan produk Printshop dan Workshop |
 | `docs/bisnis/03-sop-operasional.md` | SOP operasional dari inquiry sampai tutup order |
@@ -51,10 +56,19 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `.claude/skills/prd-profesional/` | Skill penyusun PRD, terbaca otomatis oleh Claude Code |
 | `.claude/skills/kerja-bertahap/` | Skill cara kerja Claude Code: satu task per sesi, tes dulu, gerbang kualitas |
 
+## Mulai membangun
+
+1. Siapkan PC sesuai `docs/PRD.md` bagian 9.1.
+2. Dari folder repositori, jalankan `.\scripts\pasang-skill.ps1` (Windows) atau `bash scripts/pasang-skill.sh` (Linux/macOS).
+3. Buka Claude Code di folder repositori dan ketik:
+   ```text
+   Kerjakan TASK-001 dari docs/TASKS.md dengan skill kerja-bertahap.
+   ```
+4. Satu task per sesi. Setelah pull request di-merge, jalankan `/clear`, lalu lanjut ke task berikutnya.
+
 ## Tahapan
 
-1. Menyiapkan repositori dan dokumen bisnis.
-2. Menyelesaikan keputusan terbuka.
-3. Menulis PRD tahap 1 (setelah izin Owner).
-4. Memecah PRD menjadi task.
-5. Membangun server dan basis data, lalu aplikasi Android.
+1. Menyiapkan repositori dan dokumen bisnis. **Selesai.**
+2. Menyelesaikan keputusan inti. **Selesai**; sisa butir di `docs/keputusan-terbuka.md`.
+3. Menulis PRD, daftar fitur, dan task. **Selesai** (6 Desember 2026).
+4. Membangun per gelombang G0–G6 (`docs/PRD.md` bagian 12), dimulai dari TASK-001.

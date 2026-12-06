@@ -31,6 +31,8 @@ Catatan lisensi:
 
 ## Cara memasang di Claude Code (PC)
 
+Cara tercepat: jalankan `scripts/pasang-skill.ps1` (Windows) atau `scripts/pasang-skill.sh` (Linux/macOS) dari folder repositori. Skrip menjalankan semua perintah di bawah, memeriksa alat yang dibutuhkan, dan melaporkan langkah yang gagal. Perintah manual:
+
 Jalankan di dalam Claude Code, dari folder repositori ini:
 
 ```text

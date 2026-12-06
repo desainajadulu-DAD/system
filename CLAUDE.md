@@ -98,6 +98,10 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/desain/arah-visual.md` | Palet warna, aturan warna tulisan, font, efek kaca, animasi |
 | `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
-| `docs/PRD.md`, `docs/FITUR.md`, `docs/TASKS.md` | Dibuat setelah izin Owner |
+| `docs/PRD.md` | Kebutuhan produk lengkap: modul berkode, status, data, arsitektur, pedoman Claude, UAT, roadmap |
+| `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
+| `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
+| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP (Windows; Linux/macOS) |
 | `.claude/skills/` | Skill khusus proyek: PRD Profesional dan Kerja Bertahap |
-| `server/`, `android/`, `web/` | Dibuat saat mulai menulis kode |
+| `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |
+| `android/` | Aplikasi internal dan aplikasi member (dibuat di TASK-003) |
