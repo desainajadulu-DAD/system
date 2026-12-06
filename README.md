@@ -1,2 +1,47 @@
-# system
-/
+# Sistem Desain Aja Dulu (DAD)
+
+Repositori pusat sistem bisnis digital Desain Aja Dulu, workshop dan printshop di Kota Tebing Tinggi.
+
+## Tujuan
+
+Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pembayaran, desain, produksi, QC, serah terima, dan laporan. Semua bagian memakai satu sumber data.
+
+## Bagian sistem
+
+| Bagian | Pengguna | Teknologi | Status |
+|---|---|---|---|
+| Aplikasi Android internal (POS dan manajemen) | Tim DAD | Kotlin + Jetpack Compose | Belum dimulai |
+| Server dan basis data | Semua bagian | Next.js API + PostgreSQL | Belum dimulai |
+| Web manajemen | Owner, Manager, Admin | Next.js | Belum dimulai |
+| Portal dan aplikasi member pelanggan | Pelanggan | Tautan status, Android | Belum dimulai |
+| Situs publik dan promosi | Calon pelanggan | Next.js (desainajadulu.com) | Sudah berjalan |
+
+## Tim dan peran
+
+| Nama | Peran |
+|---|---|
+| Surya | Owner dan CEO, penanggung jawab dan persetujuan akhir |
+| Ananda Syafira | Manager, kontrol keuangan dan pekerjaan karyawan |
+| Ayura | Admin: layanan pelanggan, kasir, kontrol produk dan QC, alur kerja pesanan |
+| Bima | Desainer: desain, revisi, proses cetak |
+| Bunga | Periklanan: media sosial dan SEO |
+
+## Isi repositori
+
+| Lokasi | Isi |
+|---|---|
+| `CLAUDE.md` | Aturan proyek untuk Claude dan pengembang |
+| `docs/bisnis/01-katalog-workshop.md` | Katalog produk dan layanan Workshop (W01–W06) |
+| `docs/bisnis/02-master-satuan.md` | Standar satuan produk Printshop dan Workshop |
+| `docs/bisnis/03-sop-operasional.md` | SOP operasional dari inquiry sampai tutup order |
+| `docs/bisnis/04-blueprint-database.md` | Rancangan modul, tabel, status, dan tahapan implementasi |
+| `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
+| `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
+
+## Tahapan
+
+1. Menyiapkan repositori dan dokumen bisnis.
+2. Menyelesaikan keputusan terbuka.
+3. Menulis PRD tahap 1 (setelah izin Owner).
+4. Memecah PRD menjadi task.
+5. Membangun server dan basis data, lalu aplikasi Android.
