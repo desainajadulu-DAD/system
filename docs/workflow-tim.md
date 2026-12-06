@@ -30,6 +30,7 @@ Bagian yang ditandai **(usulan)** belum diputuskan Owner. Daftarnya ada di bagia
 | Ayura | Admin | Layanan pelanggan, kasir, penawaran, SPK, QC, menjadwalkan serah terima, tindak lanjut pelanggan | Memverifikasi pembayaran yang ia terima sendiri; mengubah harga katalog |
 | Bima | Desainer | Desain, revisi, file siap cetak, proses cetak | Mengubah harga atau data pembayaran |
 | Bunga | Periklanan | Konten promosi, media sosial, SEO; memantau sumber pelanggan | Mengubah pesanan atau pembayaran |
+| Heru | Kepala produksi workshop | Mengatur dan mengerjakan SPK workshop, memperbarui status, foto progres, **QC dan serah terima pesanan workshop**, instalasi | Mengubah harga atau pembayaran |
 | Tim workshop | Produksi workshop | Mengerjakan SPK, memperbarui status, mengunggah foto progres, instalasi | Mengubah harga atau pembayaran |
 
 Matriks ini menjadi dasar hak akses aplikasi.
@@ -64,13 +65,13 @@ flowchart TD
 | 3 | Tindak lanjut | Ayura | — | Pengingat otomatis bila belum dijawab; catat hasil komunikasi | Pelanggan setuju, menolak, atau penawaran kedaluwarsa |
 | 4 | DP 50% | Ayura mencatat | Ananda memverifikasi | Buat order dari penawaran; unggah bukti; Ananda cocokkan dengan mutasi rekening | DP terverifikasi |
 | 5 | Desain dan revisi | Bima | Pelanggan menyetujui lewat tautan status | Unggah draf; catat setiap revisi dan jumlahnya; simpan file final | Pelanggan menyetujui desain final |
-| 6 | SPK dan produksi | Ayura membuat SPK; Bima (cetak) atau tim workshop (fabrikasi) mengerjakan | Kepala produksi | Terbitkan SPK dengan spesifikasi final; perbarui status; catat kendala; unggah foto progres | Produksi selesai |
-| 7 | QC | Ayura | — | Isi checklist QC produk; unggah foto; tandai lulus, perbaiki, atau tolak | Lulus QC; hasil "tolak" diputuskan Manager atau Owner |
+| 6 | SPK dan produksi | Ayura membuat SPK; Bima (cetak) atau Heru dan tim workshop (fabrikasi) mengerjakan | Heru (workshop) | Terbitkan SPK dengan spesifikasi final; perbarui status; catat kendala; unggah foto progres | Produksi selesai |
+| 7 | QC | Ayura (printshop); Heru (workshop) | — | Isi checklist QC produk; unggah foto; tandai lulus, perbaiki, atau tolak | Lulus QC; hasil "tolak" diputuskan Manager atau Owner |
 | 8 | Pelunasan | Ayura menagih | Ananda memverifikasi | Terbitkan invoice; kirim tautan invoice ke pelanggan | Lunas terverifikasi, atau termin lain yang disetujui |
-| 9 | Serah terima | Ayura (ambil di toko) atau tim workshop (kirim dan instalasi) | Pelanggan | Jadwalkan; periksa jumlah dan kondisi; foto sebelum dan sesudah; tanda terima | Bukti serah terima tersimpan |
+| 9 | Serah terima | Ayura (printshop, ambil di toko); Heru (workshop, kirim dan instalasi) | Pelanggan | Jadwalkan; periksa jumlah dan kondisi; foto sebelum dan sesudah; tanda terima | Bukti serah terima tersimpan |
 | 10 | Tutup pesanan | Ananda | — | Jalankan checklist tutup order SOP | Semua dokumen dan saldo lengkap |
 
-### Status pesanan (usulan)
+### Status pesanan
 
 Satu daftar status untuk menggantikan dua versi yang berbeda di SOP dan blueprint (keputusan A1 dan A2):
 
@@ -97,7 +98,7 @@ Pesanan yang melewati tenggat diberi tanda **Terlambat** apa pun statusnya.
 
 ## 4. Alur khusus
 
-### 4.1 Pesanan langsung di kasir (usulan)
+### 4.1 Pesanan langsung di kasir
 
 Untuk produk siap cepat yang bisa dipesan satuan (stempel, ID card instan, sticker per lembar):
 
@@ -106,7 +107,7 @@ Untuk produk siap cepat yang bisa dipesan satuan (stempel, ID card instan, stick
 3. Bima mencetak; Ayura memeriksa hasil.
 4. Serah terima langsung; struk dicetak.
 
-Ini pengecualian dari aturan DP 50% dan perlu persetujuan Owner (keputusan E3).
+Pengecualian dari aturan DP 50% ini sudah disetujui Owner (keputusan E3, 6 Desember 2026).
 
 ### 4.2 Revisi desain
 
@@ -222,8 +223,8 @@ Setiap persetujuan menyimpan pemohon, penyetuju, waktu, keputusan, alasan, dan l
 | DP terverifikasi | Ayura, Bima |
 | Pelanggan meminta revisi | Bima |
 | Pelanggan menyetujui desain | Ayura, tim produksi |
-| SPK baru | Bima atau tim workshop |
-| Produksi selesai | Ayura (untuk QC) |
+| SPK baru | Bima (cetak) atau Heru dan tim workshop |
+| Produksi selesai | Ayura (QC printshop) atau Heru (QC workshop) |
 | Gagal QC | Pembuat produk, Ananda |
 | Persetujuan dibutuhkan | Surya |
 | Penawaran belum dijawab lewat batas waktu | Ayura |
@@ -249,10 +250,10 @@ Setiap persetujuan menyimpan pemohon, penyetuju, waktu, keputusan, alasan, dan l
 
 | No | Hal | Status |
 |---|---|---|
-| A1, A2 | Menyetujui daftar status pesanan di bagian 3 | Terbuka |
-| A5 | Batas nominal diskon, refund, dan perubahan order | Terbuka |
-| E1 | Jumlah dan nama anggota tim workshop; siapa kepala produksi | Terbuka |
-| E2 | Pembagian beban Ayura: apakah QC atau serah terima workshop dipegang kepala produksi | Terbuka |
-| E3 | Pesanan langsung di kasir boleh lunas tanpa alur DP | Terbuka |
-| E4 | Batas jumlah revisi desain per jenis produk | Terbuka |
-| E5 | Batas waktu tindak lanjut penawaran sebelum pengingat muncul | Terbuka |
+| A1, A2 | Menyetujui daftar status pesanan di bagian 3 | **Diputuskan:** disetujui |
+| A5 | Batas nominal diskon, refund, dan perubahan order | **Diputuskan:** di atas Rp30.000 |
+| E1 | Jumlah dan nama anggota tim workshop; siapa kepala produksi | **Diputuskan:** kepala produksi Heru; anggota lain perlu dikonfirmasi |
+| E2 | Pembagian beban Ayura: apakah QC atau serah terima workshop dipegang kepala produksi | **Diputuskan:** dipegang kepala produksi |
+| E3 | Pesanan langsung di kasir boleh lunas tanpa alur DP | **Diputuskan:** lunas di depan |
+| E4 | Batas jumlah revisi desain per jenis produk | **Diputuskan:** printshop 3 kali; desain 3D 2 kali |
+| E5 | Batas waktu tindak lanjut penawaran sebelum pengingat muncul | **Diputuskan:** 1 hari |
