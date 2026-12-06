@@ -33,6 +33,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 |---|---|
 | `CLAUDE.md` | Aturan proyek untuk Claude dan pengembang |
 | `docs/PRD.md` | PRD lengkap sistem DAD: kebutuhan berkode, status, data, arsitektur, pedoman Claude Code, UAT, roadmap |
+| `docs/PRD-LENGKAP.md` | PRD dan seluruh workflow dalam satu berkas (dibuat otomatis) |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas dan gelombang |
 | `docs/TASKS.md` | Urutan kerja untuk Claude Code, mulai TASK-001 |
 | `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP di PC |

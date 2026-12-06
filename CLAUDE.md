@@ -99,6 +99,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
 | `docs/PRD.md` | Kebutuhan produk lengkap: modul berkode, status, data, arsitektur, pedoman Claude, UAT, roadmap |
+| `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
 | `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
 | `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP (Windows; Linux/macOS) |
