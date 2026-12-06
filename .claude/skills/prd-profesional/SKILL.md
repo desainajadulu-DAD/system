@@ -17,7 +17,32 @@ Skill ini mengubah ide aplikasi menjadi tiga hasil: **PRD**, **daftar fitur**, d
 
 ## Langkah 1 — Kumpulkan konteks
 
-Baca dokumen yang relevan (SOP, katalog, skema data, situs). Di repo ini: `docs/bisnis/`, `docs/keputusan-terbuka.md`, `docs/data-situs-publik.md`. Catat: modul, peran, alur status, satuan, dan data yang belum lengkap.
+Baca dokumen yang relevan (SOP, katalog, skema data, situs). Catat: modul, peran, alur status, satuan, dan data yang belum lengkap.
+
+### Sumber wajib proyek DAD
+
+PRD DAD **tidak boleh ditulis** sebelum semua sumber ini dibaca dan setiap aturannya tercermin di PRD:
+
+| Dokumen | Yang wajib masuk PRD |
+|---|---|
+| `docs/bisnis/01-katalog-workshop.md` | Produk W01–W06, data yang belum tersedia |
+| `docs/bisnis/02-master-satuan.md` | Satuan jual, produksi, pembelian; MOQ dan kelipatan |
+| `docs/bisnis/03-sop-operasional.md` | Alur pesanan, QC, kas, stok opname |
+| `docs/bisnis/04-blueprint-database.md` | Modul, tabel, status, tahapan implementasi |
+| `docs/model-dua-jalur.md` | Jalur Cetak, Jalur Proyek, pesanan gabungan |
+| `docs/workflow-tim.md` | Peran, hak akses, status pesanan, approval, notifikasi |
+| `docs/workflow-pelanggan.md` | Perjalanan pelanggan, tautan status, WhatsApp, privasi |
+| `docs/alur-pembayaran.md` | Verifikasi dua orang, kasir, 20 kasus khusus, refund, kontrol |
+| `docs/kanal-digital.md` | Google Maps dan seluruh media sosial |
+| `docs/desain/arah-visual.md` | Warna, aturan warna tulisan, font, animasi |
+| `docs/desain/komponen-dan-navigasi.md` | Komponen wajib, keadaan komponen, aturan tombol kembali |
+| `docs/brand/identitas-merek.md` | Logo dan warna merek |
+| `docs/skill-pengembangan.md` | Skill MVP per tahap |
+| `docs/keputusan-terbuka.md` | Setiap keputusan yang masih terbuka dan dampaknya ke ruang lingkup |
+| `CLAUDE.md` | Teknologi, aturan bisnis, gerbang kualitas, hemat token |
+| `.claude/skills/kerja-bertahap/SKILL.md` | Cara Claude Code mengerjakan setiap task |
+
+Sebelum menyerahkan PRD, buat tabel pemeriksaan: setiap dokumen di atas, bagian PRD yang memuatnya, dan status "sudah tercermin". Dokumen yang belum tercermin = PRD belum selesai.
 
 ## Langkah 2 — Wawancara (maksimal 4 pertanyaan per putaran)
 
@@ -78,6 +103,24 @@ Bergantung pada: TASK-YYY
 
 Urutkan task sesuai ketergantungan: data dan server dulu, lalu antarmuka. Simpan di `docs/TASKS.md`.
 
+### Aturan task untuk proyek DAD
+
+1. **Task pertama selalu fondasi kualitas:** struktur proyek, pemeriksa kode, kerangka tes, dan GitHub Actions yang menjalankan gerbang kualitas otomatis di setiap pull request. Tidak ada task fitur sebelum fondasi ini lulus.
+2. **Setiap task menyebut skill MVP yang dipakai**, diambil dari `docs/skill-pengembangan.md`:
+
+| Jenis task | Skill |
+|---|---|
+| Semua task | Superpowers, Kerja Bertahap |
+| Skema dan kueri basis data | Postgres Best Practices |
+| Server, API, web manajemen, portal | Vercel React Best Practices |
+| Layar Android | Material 3, Android Skills |
+| Sistem desain (sekali) | UI UX Pro Max |
+| Diagram di dokumen | Diagram Design |
+
+3. **Setiap task cukup kecil** untuk selesai dalam satu sesi Claude Code dan punya tes untuk setiap kriteria selesai.
+4. **Kriteria selesai setiap task** wajib menyertakan gerbang kualitas dari skill Kerja Bertahap, dan untuk layar: keadaan komponen, uji navigasi kembali, dan kesesuaian arah visual.
+5. **Task yang bergantung pada keputusan terbuka** ditandai "menunggu keputusan" dan tidak dikerjakan sebelum diputuskan.
+
 ## Langkah 7 — Pemeriksaan sebelum diserahkan
 
 - Setiap kebutuhan punya kode dan bisa diuji.
@@ -86,6 +129,8 @@ Urutkan task sesuai ketergantungan: data dan server dulu, lalu antarmuka. Simpan
 - Semua selisih data tercatat di Keputusan Terbuka.
 - Ruang lingkup tahap pertama realistis.
 - Setiap task menyebut skill yang dipakai.
+- Semua sumber wajib proyek sudah tercermin (tabel pemeriksaan Langkah 1 lengkap).
+- Task pertama adalah fondasi kualitas dan GitHub Actions.
 - Seluruh teks berbahasa Indonesia.
 
 ## Format hasil
