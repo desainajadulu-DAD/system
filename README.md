@@ -40,6 +40,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/alur-pembayaran.md` | Alur pembayaran pelanggan: metode, verifikasi, kasir, 20 kasus khusus, refund, kontrol |
 | `docs/brand/` | Logo dan warna merek DAD |
 | `docs/desain/arah-visual.md` | Arah visual aplikasi: warna cerah, font Plus Jakarta Sans, animasi |
+| `docs/desain/komponen-dan-navigasi.md` | Komponen UI lengkap dan aturan tombol kembali ke menu sebelumnya |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
 | `docs/skill-pengembangan.md` | Skill Claude Code yang dipakai dan cara memasangnya di PC |

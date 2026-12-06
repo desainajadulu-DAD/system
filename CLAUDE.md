@@ -64,6 +64,7 @@ Fitur belum selesai sebelum semua pemeriksaan ini lulus:
 - **Android:** `ktlint`, `detekt`, tes unit, dan tes antarmuka Compose.
 - **Server dan web:** ESLint, pemeriksa tipe TypeScript (`tsc`), tes otomatis, `npm audit`.
 - Pengujian manual di minimal satu HP Android asli dan satu tablet.
+- Setiap komponen punya semua keadaan wajib, dan setiap layar lulus uji navigasi kembali (`docs/desain/komponen-dan-navigasi.md`).
 
 ## 6. Aturan bisnis yang tidak boleh dilanggar
 
@@ -91,6 +92,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |
 | `docs/brand/` | Logo dan warna merek DAD |
 | `docs/desain/arah-visual.md` | Palet warna, aturan warna tulisan, font, efek kaca, animasi |
+| `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
 | `docs/PRD.md`, `docs/FITUR.md`, `docs/TASKS.md` | Dibuat setelah izin Owner |
 | `.claude/skills/` | Skill khusus proyek (PRD Profesional) |
