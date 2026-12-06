@@ -36,7 +36,7 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 
 | Tahap | Skill yang dipakai |
 |---|---|
-| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) |
+| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) dan **Kerja Bertahap** (`.claude/skills/kerja-bertahap/`), wajib untuk setiap task |
 | Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
 | Desain UI/UX | UI UX Pro Max, **sekali di awal**, mengikuti `docs/desain/arah-visual.md` (warna, font, animasi) dan `docs/brand/`; hasilnya disimpan di `docs/desain/` |
 | Android | Material 3, Android Skills |
@@ -97,5 +97,5 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
 | `docs/PRD.md`, `docs/FITUR.md`, `docs/TASKS.md` | Dibuat setelah izin Owner |
-| `.claude/skills/` | Skill khusus proyek (PRD Profesional) |
+| `.claude/skills/` | Skill khusus proyek: PRD Profesional dan Kerja Bertahap |
 | `server/`, `android/`, `web/` | Dibuat saat mulai menulis kode |

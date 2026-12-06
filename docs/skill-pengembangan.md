@@ -15,6 +15,7 @@ Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 6 Desember 20
 |---|---|---|---|---|---|
 | 1 | Superpowers | `obra/superpowers` | — | Brainstorming, rencana kerja, TDD, tinjauan kode, debugging sistematis | Semua tahap |
 | 2 | PRD Profesional | `.claude/skills/prd-profesional/` (di repo ini) | — | PRD, daftar fitur, task untuk coding agent | Perencanaan |
+| 2a | Kerja Bertahap | `.claude/skills/kerja-bertahap/` (di repo ini) | — | Satu task per sesi, tes dulu, gerbang kualitas, verifikasi sebelum selesai | Semua task |
 | 3 | Diagram Design | `cathrynlavery/diagram-design` | 42 ribu | Diagram arsitektur, alur, dan status | Perencanaan |
 | 4 | UI UX Pro Max | `nextlevelbuilder/ui-ux-pro-max-skill` | 159 ribu | Sistem desain: gaya, palet warna, font, aturan UX; mendukung Jetpack Compose dan Next.js | Desain (sekali di awal) |
 | 5 | Material 3 | `hamen/material-3-skill` | 1,3 ribu | Komponen dan token Material Design 3 di Compose, audit kepatuhan | Android |
@@ -53,7 +54,7 @@ npx skills add supabase/agent-skills --skill supabase-postgres-best-practices
 git clone https://github.com/cathrynlavery/diagram-design.git .claude/skills/diagram-design
 ```
 
-Skill **PRD Profesional** sudah ada di `.claude/skills/prd-profesional/` dan terbaca otomatis.
+Skill **PRD Profesional** dan **Kerja Bertahap** sudah ada di `.claude/skills/` dan terbaca otomatis.
 
 Setelah memasang, tutup lalu buka ulang Claude Code.
 

@@ -47,6 +47,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
 | `docs/skill-pengembangan.md` | Skill Claude Code yang dipakai dan cara memasangnya di PC |
 | `.claude/skills/prd-profesional/` | Skill penyusun PRD, terbaca otomatis oleh Claude Code |
+| `.claude/skills/kerja-bertahap/` | Skill cara kerja Claude Code: satu task per sesi, tes dulu, gerbang kualitas |
 
 ## Tahapan
 
