@@ -73,7 +73,8 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 - Transaksi stok dan pembayaran **tidak dihapus atau diedit langsung**; koreksi lewat transaksi pembalik (reversal) atau penyesuaian.
 - Data master yang pernah dipakai transaksi **dinonaktifkan, bukan dihapus**.
 - Transaksi menyimpan **salinan (snapshot)** deskripsi, harga, dan spesifikasi saat dibuat.
-- Pesanan masuk produksi hanya setelah **DP 50% terverifikasi** dari mutasi rekening, bukan dari tangkapan layar.
+- Pesanan masuk produksi hanya setelah **DP 50% terverifikasi** dari mutasi rekening atau tutup kasir, bukan dari tangkapan layar.
+- Pencatat pembayaran tidak boleh memverifikasi pembayaran yang sama; barang tidak diserahkan sebelum saldo nol kecuali tempo yang disetujui (`docs/alur-pembayaran.md`).
 - Setiap tindakan sensitif tercatat di **jejak audit** (audit log).
 - Hak akses mengikuti peran dan prinsip akses seminimal mungkin (least privilege). Akun bersama tidak diizinkan.
 
@@ -84,6 +85,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/bisnis/` | Dokumen bisnis dari Owner (katalog, satuan, SOP, blueprint basis data) |
 | `docs/workflow-tim.md` | Alur kerja tim, status pesanan, hak akses per peran |
 | `docs/workflow-pelanggan.md` | Perjalanan pelanggan, WhatsApp, tautan status, privasi |
+| `docs/alur-pembayaran.md` | Aturan pembayaran, verifikasi, kasir, refund, kontrol anti-kecurangan |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data dari desainajadulu.com untuk pembanding |
 | `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |

@@ -77,3 +77,18 @@ Rincian di `docs/workflow-pelanggan.md`.
 | F6 | Program rujukan | Bentuk hadiah untuk pelanggan yang membawa pelanggan baru. | Terbuka |
 | F7 | WhatsApp Business Platform (API) | Kapan pindah dari kirim satu ketuk ke notifikasi otomatis berbayar. | Terbuka |
 | F8 | Riset pesaing | Pesaing workshop dan printshop di Tebing Tinggi belum diriset. | Terbuka |
+
+## G. Alur pembayaran
+
+Rincian di `docs/alur-pembayaran.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| G1 | Rekening dan e-wallet resmi | Hanya akun atas nama usaha yang tercetak di invoice. | Terbuka |
+| G2 | Ketentuan pembatalan | Bagian DP yang dikembalikan menurut tahap pekerjaan. | Terbuka |
+| G3 | Barang belum dilunasi atau belum diambil | Batas waktu dan tindakan setelahnya. | Terbuka |
+| G4 | Status perpajakan | PKP atau bukan; perlakuan pajak di invoice. | Terbuka |
+| G5 | Tempo korporat | Batas kredit dan lama tempo (terkait F3). | Terbuka |
+| G6 | Pengeluaran kecil dari kas | Boleh atau tidak, dan batasnya. | Terbuka |
+| G7 | Setor tunai | Jadwal setor kas ke rekening. | Terbuka |
+| G8 | Lunas di depan untuk pesanan kasir | Sama dengan E3. | Terbuka |
