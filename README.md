@@ -37,6 +37,8 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/bisnis/04-blueprint-database.md` | Rancangan modul, tabel, status, dan tahapan implementasi |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data situs publik sebagai pembanding |
+| `docs/skill-pengembangan.md` | Skill Claude Code yang dipakai dan cara memasangnya di PC |
+| `.claude/skills/prd-profesional/` | Skill penyusun PRD, terbaca otomatis oleh Claude Code |
 
 ## Tahapan
 

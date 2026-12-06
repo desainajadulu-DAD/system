@@ -30,18 +30,32 @@ Berkas ini dibaca Claude di setiap sesi. Semua aturan di sini wajib diikuti.
 
 Semua permukaan memakai **satu server dan satu basis data** sebagai satu sumber kebenaran.
 
-## 4. Skill wajib (lisensi MIT)
+## 4. Skill wajib per tahap (lisensi MIT)
 
-| Skill | Sumber | Dipakai untuk |
-|---|---|---|
-| Superpowers | `obra/superpowers` | Brainstorming, rencana, pengujian lebih dulu (TDD), tinjauan kode |
-| Diagram Design | `cathrynlavery/diagram-design` | Diagram arsitektur dan alur |
-| Material 3 | `hamen/material-3-skill` | Standar tampilan aplikasi Android |
-| PRD Profesional | skill akun `prd-profesional` | Menyusun PRD, daftar fitur, dan task |
+Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 
-Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
-Skill pemeriksa App Store/Play Store ditunda sampai mendekati rilis.
-Alat perburuan bug ofensif (red-team) tidak dipakai di proyek ini.
+| Tahap | Skill yang dipakai |
+|---|---|
+| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) |
+| Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
+| Desain UI/UX | UI UX Pro Max, **sekali di awal**; hasilnya disimpan di `docs/desain/` |
+| Android | Material 3, Android Skills |
+| Server dan web | Vercel React Best Practices |
+| Basis data | Postgres Best Practices |
+
+- Pakai hanya skill untuk tahap yang sedang dikerjakan.
+- Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
+- Skill pemeriksa App Store/Play Store ditunda sampai mendekati rilis.
+- Alat perburuan bug ofensif (red-team) tidak dipakai di proyek ini.
+
+## 4a. Aturan hemat token
+
+1. **Satu sesi untuk satu task** dari `docs/TASKS.md`. Setelah selesai dan di-commit, jalankan `/clear` sebelum task berikutnya.
+2. **Baca seperlunya.** Buka bagian dokumen yang relevan dengan task, bukan seluruh folder `docs/`.
+3. **Jangan menjalankan ulang skill yang hasilnya sudah tersimpan.** Sistem desain dibaca dari `docs/desain/`, keputusan dari `docs/keputusan-terbuka.md`.
+4. **Penelusuran berkas besar** diserahkan ke subagent agar konteks utama tetap ringkas.
+5. **Jawaban ringkas.** Jangan menyalin isi berkas ke percakapan; sebut lokasi berkasnya.
+6. Jika percakapan sudah panjang, jalankan `/compact` sebelum melanjutkan.
 
 ## 5. Pemeriksaan kualitas
 
@@ -70,4 +84,8 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/bisnis/` | Dokumen bisnis dari Owner (katalog, satuan, SOP, blueprint basis data) |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data dari desainajadulu.com untuk pembanding |
+| `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |
+| `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
+| `docs/PRD.md`, `docs/FITUR.md`, `docs/TASKS.md` | Dibuat setelah izin Owner |
+| `.claude/skills/` | Skill khusus proyek (PRD Profesional) |
 | `server/`, `android/`, `web/` | Dibuat saat mulai menulis kode |
