@@ -111,3 +111,22 @@ Rincian di `docs/desain/arah-visual.md`.
 |---|---|---|---|
 | I1 | Template codexrui | Dibeli untuk web manajemen, atau hanya inspirasi gaya. | Terbuka |
 | I2 | Tampilan cerah, font Plus Jakarta Sans, dan daftar animasi | Disetujui Owner secara lisan. | **Diputuskan** 6 Desember 2026 |
+
+## J. Kanal digital
+
+Rincian di `docs/kanal-digital.md`. Owner memutuskan Google Maps dan seluruh media sosial wajib ada di sistem (6 Desember 2026).
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| J1 | Daftar kanal resmi | Konfirmasi kanal dari situs, tambah yang belum ada. | Terbuka |
+| J2 | Profil Bisnis Google | Siapa pemilik dan pengelola akses. | Terbuka |
+| J3 | Google Maps Platform berbayar | Peta tertanam dan pencarian alamat di tahap lanjutan. | Terbuka |
+| J4 | Posting otomatis media sosial | Tahap lanjutan; syarat tiap kanal diperiksa dulu. | Terbuka |
+
+## K. Model dua jalur
+
+Rincian di `docs/model-dua-jalur.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| K1 | Model satu inti, dua jalur | Jalur Cetak dan Jalur Proyek dengan inti bersama, termasuk pesanan gabungan. | Terbuka |
