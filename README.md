@@ -37,6 +37,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 | `docs/bisnis/04-blueprint-database.md` | Rancangan modul, tabel, status, dan tahapan implementasi |
 | `docs/model-dua-jalur.md` | Model sistem: satu inti, Jalur Cetak dan Jalur Proyek, pesanan gabungan |
 | `docs/kanal-digital.md` | Google Maps dan seluruh media sosial di semua bagian sistem |
+| `docs/fitur-tambahan.md` | Absensi, checklist SOP, penggajian, dan fitur lain beserta tahapnya |
 | `docs/workflow-tim.md` | Alur kerja tim: peran, alur pesanan, status, rutinitas harian, approval, notifikasi |
 | `docs/workflow-pelanggan.md` | Perjalanan pelanggan, kanal WhatsApp, tautan status, celah yang ditutup, strategi |
 | `docs/alur-pembayaran.md` | Alur pembayaran pelanggan: metode, verifikasi, kasir, 20 kasus khusus, refund, kontrol |

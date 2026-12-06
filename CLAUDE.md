@@ -86,6 +86,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/bisnis/` | Dokumen bisnis dari Owner (katalog, satuan, SOP, blueprint basis data) |
 | `docs/model-dua-jalur.md` | Satu inti, dua jalur: Jalur Cetak (printshop), Jalur Proyek (workshop), pesanan gabungan |
 | `docs/kanal-digital.md` | Google Maps dan seluruh media sosial: kanal resmi dan di mana muncul |
+| `docs/fitur-tambahan.md` | Absensi, checklist SOP, pelindung usaha, penggajian, saran lain; pembagian tahap |
 | `docs/workflow-tim.md` | Alur kerja tim, status pesanan, hak akses per peran |
 | `docs/workflow-pelanggan.md` | Perjalanan pelanggan, WhatsApp, tautan status, privasi |
 | `docs/alur-pembayaran.md` | Aturan pembayaran, verifikasi, kasir, refund, kontrol anti-kecurangan |

@@ -135,6 +135,17 @@ Rincian di `docs/kanal-digital.md`. Owner memutuskan Google Maps dan seluruh med
 | J3 | Google Maps Platform berbayar | Peta tertanam dan pencarian alamat di tahap lanjutan. | Terbuka |
 | J4 | Posting otomatis media sosial | Tahap lanjutan; syarat tiap kanal diperiksa dulu. | Terbuka |
 
+## L. Absensi dan penggajian
+
+Rincian di `docs/fitur-tambahan.md`. Owner menyetujui pembagian tahap fitur tambahan (6 Desember 2026).
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| L1 | Cara hitung gaji | Bulanan, harian, atau campuran menurut status training dan tetap. | Terbuka |
+| L2 | Jam kerja | Hari dan jam kerja, toleransi terlambat, shift, lembur. | Terbuka |
+| L3 | Komponen gaji | Tunjangan, lembur, potongan, BPJS, PPh 21. | Terbuka |
+| L4 | Riset aturan | Upah minimum Kota Tebing Tinggi, masa percobaan, BPJS, PPh 21. | Terbuka |
+
 ## K. Model dua jalur
 
 Rincian di `docs/model-dua-jalur.md`.
