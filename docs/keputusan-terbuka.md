@@ -171,3 +171,16 @@ Rincian di `docs/model-dua-jalur.md`.
 | No | Hal | Catatan | Status |
 |---|---|---|---|
 | K1 | Model satu inti, dua jalur | Jalur Cetak dan Jalur Proyek dengan inti bersama, termasuk pesanan gabungan. | **Diputuskan: disetujui, termasuk pesanan gabungan** |
+
+## N. Pertanyaan baru dari penyusunan PRD (6 Desember 2026)
+
+Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bisa diisi kemudian; nilai di bawah tidak dikarang.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| N1 | Termin proyek belum dibayar | Bila termin Jalur Proyek di tengah produksi belum dibayar: produksi dihentikan, atau hanya diberi peringatan. Sampai diputuskan, sistem hanya memperingatkan. | Terbuka |
+| N2 | Masa berlaku penawaran standar | SOP mewajibkan masa berlaku di penawaran, tetapi lamanya belum ditetapkan. Sampai diputuskan, diisi manual per penawaran. | Terbuka |
+| N3 | Titik lokasi dan radius absensi | Koordinat toko dan workshop (satu tempat atau terpisah) dan radius absen yang dianggap sah. | Terbuka |
+| N4 | Kebijakan pembulatan | Pembulatan harga (misalnya banner per m²), nominal DP, dan perhitungan gaji: ke rupiah terdekat, ke atas, atau ke ratusan rupiah. Master Satuan bagian 8 butir 7 meminta kebijakan tersendiri. Sampai diputuskan, sistem memakai nilai sementara "ke rupiah terdekat" yang ditandai jelas. | Terbuka |
+| N5 | Lokasi cadangan data | Cadangan wajib di luar server (misalnya penyimpanan awan terpisah). Lokasi dan biayanya perlu dipilih dalam anggaran Rp500.000 per bulan. | Terbuka |
+| N6 | Jam kerja Sabtu | Senin–Sabtu masing-masing 7 jam efektif = 42 jam seminggu, di atas batas 40 jam untuk 6 hari kerja (PP 35/2021, tetap di UU 27/2026). Pilihan umum: Sabtu 5 jam efektif, atau 2 jam per minggu dibayar sebagai lembur dengan persetujuan. | Terbuka |
