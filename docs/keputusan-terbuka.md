@@ -102,3 +102,12 @@ Rincian di `docs/brand/identitas-merek.md`.
 | H1 | Berkas logo asli dan kode warna resmi | Warna saat ini diambil dari gambar PNG. | Terbuka |
 | H2 | Varian logo | Latar transparan, satu warna, ikon aplikasi. | Terbuka |
 | H3 | Font resmi | Jenis huruf wordmark. | Terbuka |
+
+## I. Arah visual
+
+Rincian di `docs/desain/arah-visual.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| I1 | Template codexrui | Dibeli untuk web manajemen, atau hanya inspirasi gaya. | Terbuka |
+| I2 | Tampilan cerah, font Plus Jakarta Sans, dan daftar animasi | Disetujui Owner secara lisan. | **Diputuskan** 6 Desember 2026 |
