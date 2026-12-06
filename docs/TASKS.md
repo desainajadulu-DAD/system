@@ -1,0 +1,1350 @@
+# Daftar Task Sistem DAD
+
+Turunan dari `docs/PRD.md` dan `docs/FITUR.md` versi 1.0 (6 Desember 2026).
+
+## Cara memakai
+
+1. Kerjakan **satu task per sesi**, berurutan, mulai TASK-001. Jangan mulai task yang ketergantungannya belum di-merge.
+2. Di awal sesi, ketik:
+   ```text
+   Kerjakan TASK-XXX dari docs/TASKS.md dengan skill kerja-bertahap.
+   Baca hanya bagian PRD yang dirujuk task itu.
+   ```
+3. Setelah pull request di-merge, centang task di daftar ringkas di bawah, lalu jalankan `/clear`.
+4. Task bertanda **[menunggu keputusan X]** tidak dikerjakan sebelum butir X diputuskan di `docs/keputusan-terbuka.md`. Lewati ke task berikutnya yang tidak tertahan.
+5. TASK-001 sampai TASK-004 adalah **fondasi kualitas** (lingkungan, skill, pemeriksa kode, kerangka tes, GitHub Actions). Tidak ada task fitur sebelum keempatnya di-merge.
+6. Bila task terasa terlalu besar untuk satu sesi, pecah menjadi TASK-XXXa, TASK-XXXb di berkas ini lewat pull request terpisah sebelum mengerjakannya.
+
+## Kriteria baku
+
+Setiap task menyertakan satu atau lebih blok ini di kriteria selesainya.
+
+**KB-S (server):**
+- [ ] Tes ditulis dulu dan gagal, lalu lulus setelah kode dibuat
+- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm audit --audit-level=high` lulus
+- [ ] Jalur gagal (hak akses, validasi, aturan bisnis) punya tes
+- [ ] Pesan galat dan teks berbahasa Indonesia; tidak ada angka bisnis ditulis mati
+
+**KB-D (basis data):**
+- [ ] Migrasi `up` dan `down` berjalan bersih di basis data kosong dan basis data berisi data uji
+- [ ] Nama tabel dan kolom sesuai PRD 6.1; uang `BIGINT _rp`; persentase `INTEGER _bp`; status dengan `CHECK`
+- [ ] Indeks untuk kolom yang dipakai mencari, menyaring, dan foreign key
+
+**KB-A (Android):**
+- [ ] `./gradlew ktlintCheck detekt testDebugUnitTest` lulus
+- [ ] Tes ViewModel untuk keadaan memuat, berhasil, kosong, dan galat
+- [ ] Teks dari `strings.xml` berbahasa Indonesia; uang memakai `Long`
+
+**KB-L (layar, Android maupun web):**
+- [ ] 8 keadaan komponen yang relevan dibuat (`docs/desain/komponen-dan-navigasi.md` bagian 1)
+- [ ] 7 uji navigasi kembali lulus (bagian 3.3 dokumen yang sama); tes UI Compose atau Playwright untuk alur utama
+- [ ] Warna, huruf, dan animasi sesuai `docs/desain/` dan sistem desain hasil TASK-005
+- [ ] Diuji manual di HP asli dan tablet (Android) atau Chrome (web); tangkapan layar di pull request
+
+**KB-G (semua task):**
+- [ ] GitHub Actions hijau di pull request
+- [ ] Pull request berbahasa Indonesia menyebut kode task dan kode kebutuhan PRD
+
+## Daftar ringkas
+
+| Task | Judul | Gelombang | Status |
+|---|---|---|---|
+| TASK-001 | Siapkan PC dan pasang semua skill | G0 | [ ] |
+| TASK-002 | Fondasi server Next.js | G0 | [ ] |
+| TASK-003 | Fondasi Android dua aplikasi | G0 | [ ] |
+| TASK-004 | GitHub Actions gerbang kualitas | G0 | [ ] |
+| TASK-005 | Sistem desain sekali jalan | G0 | [ ] |
+| TASK-006 | Komponen dasar Android | G0 | [ ] |
+| TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 | [ ] |
+| TASK-008 | Kerangka web manajemen | G0 | [ ] |
+| TASK-010 | Skema akun, peran, sesi | G1 | [ ] |
+| TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 | [ ] |
+| TASK-012 | Verifikasi dua langkah | G1 | [ ] |
+| TASK-013 | Pemeriksa hak akses per endpoint | G1 | [ ] |
+| TASK-014 | Jejak audit append-only | G1 | [ ] |
+| TASK-015 | Pengaturan sistem dengan riwayat | G1 | [ ] |
+| TASK-016 | Antrean persetujuan | G1 | [ ] |
+| TASK-017 | Login, PIN, dan sidik jari Android | G1 | [ ] |
+| TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 | [ ] |
+| TASK-019 | Master satuan dan konversi | G1 | [ ] |
+| TASK-020 | Master produk dan data awal P01–W06 | G1 | [ ] |
+| TASK-021 | Daftar harga dan kalkulator harga | G1 | [ ] |
+| TASK-022 | Layar katalog dan kalkulator Android | G1 | [ ] |
+| TASK-023 | Layar master produk dan harga (web) | G1 | [ ] |
+| TASK-024 | Data pelanggan (server) | G1 | [ ] |
+| TASK-025 | Layar pelanggan Android dan web | G1 | [ ] |
+| TASK-030 | Inquiry dan survei lokasi | G2 | [ ] |
+| TASK-031 | Penawaran berversi, diskon, termin | G2 | [ ] |
+| TASK-032 | PDF dokumen berkop | G2 | [ ] |
+| TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 | [ ] |
+| TASK-034 | Pesanan dua jalur dan mesin status | G2 | [ ] |
+| TASK-035 | Penomoran dokumen dan invoice | G2 | [ ] |
+| TASK-036 | Pencatatan pembayaran dan alokasi | G2 | [ ] |
+| TASK-037 | Verifikasi pembayaran dua orang | G2 | [ ] |
+| TASK-038 | Pembalik, nota kredit, refund | G2 | [ ] |
+| TASK-039 | Layar inquiry dan penawaran Android | G2 | [ ] |
+| TASK-040 | Layar pesanan Android | G2 | [ ] |
+| TASK-041 | Layar pembayaran dan verifikasi Android | G2 | [ ] |
+| TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 | [ ] |
+| TASK-043 | Perubahan order dan pembatalan | G2 | [ ] |
+| TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 | [ ] |
+| TASK-051 | Desain berversi dan jatah revisi | G3 | [ ] |
+| TASK-052 | SPK dan antrean produksi (server) | G3 | [ ] |
+| TASK-053 | QC (server) | G3 | [ ] |
+| TASK-054 | Serah terima dan instalasi (server) | G3 | [ ] |
+| TASK-055 | Layar desain Android | G3 | [ ] |
+| TASK-056 | Layar SPK dan antrean Android | G3 | [ ] |
+| TASK-057 | Layar QC dan serah terima Android | G3 | [ ] |
+| TASK-058 | Tautan status lengkap | G3 | [ ] |
+| TASK-059 | WhatsApp satu ketuk | G3 | [ ] |
+| TASK-060 | Notifikasi internal dan push | G3 | [ ] |
+| TASK-061 | Komplain dan garansi | G3 | [ ] |
+| TASK-062 | Checklist tutup pesanan | G3 | [ ] |
+| TASK-063 | Layar alur kerja (web) | G3 | [ ] |
+| TASK-070 | Kasir (server) | G4 | [ ] |
+| TASK-071 | Layar kasir Android | G4 | [ ] |
+| TASK-072 | Cetak struk Bluetooth | G4 | [ ] |
+| TASK-073 | Absensi (server) | G4 | [ ] |
+| TASK-074 | Layar absensi Android | G4 | [ ] |
+| TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 | [ ] |
+| TASK-076 | Checklist SOP harian | G4 | [ ] |
+| TASK-077 | Ringkasan Owner dan laporan | G4 | [ ] |
+| TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 | [ ] |
+| TASK-079 | Animasi wajib | G4 | [ ] |
+| TASK-080 | Intro logo | G4 | [ ] menunggu H1 |
+| TASK-081 | Cadangan harian dan uji pemulihan | G4 | [ ] menunggu N5 |
+| TASK-082 | Server produksi dan HTTPS | G4 | [ ] menunggu D2 |
+| TASK-083 | Rilis APK internal | G4 | [ ] |
+| TASK-084 | UAT dan go-live | G4 | [ ] |
+| TASK-090 | Data karyawan dan pengaturan gaji | G5 | [ ] |
+| TASK-091 | Hitung gaji dan peringatan | G5 | [ ] menunggu N4 |
+| TASK-092 | Periode gaji dan persetujuan | G5 | [ ] |
+| TASK-093 | Slip gaji PDF | G5 | [ ] |
+| TASK-094 | Master pendukung | G5 | [ ] |
+| TASK-095 | Mutasi dan saldo stok | G5 | [ ] |
+| TASK-096 | Pembelian dan penerimaan barang | G5 | [ ] |
+| TASK-097 | Stok opname | G5 | [ ] |
+| TASK-098 | BOM, HPP, laba per pesanan | G5 | [ ] |
+| TASK-099 | Pengeluaran dan kas kecil | G5 | [ ] |
+| TASK-100 | Impor data awal | G5 | [ ] menunggu M1 |
+| TASK-101 | Arsip desain dan laporan pemasaran | G5 | [ ] |
+| TASK-102 | Layar gaji dan stok Android dan web | G5 | [ ] |
+| TASK-110 | API katalog publik dan kalkulator situs | G6 | [ ] |
+| TASK-111 | Kanal digital | G6 | [ ] |
+| TASK-112 | Aplikasi member | G6 | [ ] menunggu D5 |
+| TASK-113 | Fitur lanjutan (dirinci saat dimulai) | G6 | [ ] |
+
+---
+
+## G0 Fondasi
+
+### TASK-001: Siapkan PC dan pasang semua skill
+Fitur: F-001
+Tujuan: Memastikan PC siap dan semua skill MVP terpasang sebelum kode pertama ditulis.
+Skill: Kerja Bertahap, Superpowers
+Berkas/area: `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh`, `docs/lingkungan.md` (baru)
+Langkah:
+1. Periksa semua alat di PRD 9.1 dengan perintah cek di tabel itu; catat versinya di `docs/lingkungan.md`.
+2. Jalankan skrip pasang skill sesuai sistem operasi.
+3. Pastikan delapan skill di `docs/skill-pengembangan.md` terbaca (`/plugin` dan folder `.claude/skills/`).
+4. Catat versi Android setiap HP tim dan tablet di `docs/lingkungan.md`; bila ada yang di bawah Android 8.0, laporkan ke Owner sebelum TASK-003.
+5. Aktifkan perlindungan cabang `main` di GitHub (wajib pull request dan pemeriksaan hijau); bila belum bisa dari CLI, tulis langkahnya untuk Owner.
+Kriteria selesai:
+- [ ] Semua alat di PRD 9.1 lulus cek dan tercatat versinya
+- [ ] Semua skill terpasang dan terbaca setelah Claude Code dibuka ulang
+- [ ] Daftar versi Android perangkat tim tercatat
+- [ ] KB-G
+Bergantung pada: —
+
+### TASK-002: Fondasi server Next.js
+Fitur: F-002
+Tujuan: Kerangka server yang sudah punya pemeriksa kode, tes, dan basis data lokal sebelum ada fitur.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Postgres Best Practices
+Berkas/area: `server/`, `docker-compose.yml`, `.env.example`
+Langkah:
+1. Buat aplikasi Next.js (App Router, TypeScript `strict`) di `server/` dengan struktur PRD 8.3.
+2. Pasang ESLint (aturan ketat, larang `any`), Vitest, Zod, Kysely dengan migrator `up`/`down`.
+3. `docker-compose.yml` untuk PostgreSQL lokal dan basis data tes terpisah.
+4. Buat fungsi bantu: format galat seragam (PRD 8.4), pembungkus transaksi, dan konfigurasi dari variabel lingkungan yang divalidasi Zod.
+5. Endpoint `GET /api/v1/kesehatan` yang memeriksa koneksi basis data.
+6. Skrip npm: `lint`, `typecheck`, `test`, `db:migrasi`, `db:mundur`.
+Kriteria selesai:
+- [ ] `GET /api/v1/kesehatan` mengembalikan status basis data; tes integrasi lulus dengan PostgreSQL asli
+- [ ] Migrasi contoh maju dan mundur berjalan
+- [ ] Contoh respons galat sesuai format PRD 8.4 dengan pesan bahasa Indonesia
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-001
+
+### TASK-003: Fondasi Android dua aplikasi
+Fitur: F-003
+Tujuan: Proyek Android multi-modul dengan pemeriksa kode dan tes sebelum ada layar fitur.
+Skill: Kerja Bertahap, Superpowers, Material 3, Android Skills
+Berkas/area: `android/app-internal`, `android/app-member`, `android/core/*`
+Langkah:
+1. Buat proyek Gradle (Kotlin DSL, version catalog) dengan modul `app-internal`, `app-member`, `core:desain`, `core:jaringan`, `core:data`, `core:umum`.
+2. Pasang Compose, Material 3, Hilt, Navigation Compose, kotlinx.serialization, klien HTTP, Room, WorkManager, DataStore.
+3. Pasang ktlint dan detekt dengan konfigurasi ketat; JUnit dan tes UI Compose (dengan Robolectric agar bisa jalan di CI).
+4. `minSdk` sesuai hasil TASK-001 (bawaan 26); `strings.xml` bahasa Indonesia; locale `id-ID` untuk format angka dan tanggal.
+5. Fungsi bantu format rupiah (`Long` → `Rp1.250.000`) dan tanggal WIB beserta tesnya.
+Kriteria selesai:
+- [ ] Kedua aplikasi terpasang di emulator dan HP asli dengan layar sambutan berbahasa Indonesia
+- [ ] Tes format rupiah dan tanggal lulus
+- [ ] KB-A, KB-G
+Bergantung pada: TASK-001
+
+### TASK-004: GitHub Actions gerbang kualitas
+Fitur: F-004
+Tujuan: Setiap pull request otomatis menjalankan semua gerbang kualitas.
+Skill: Kerja Bertahap, Superpowers
+Berkas/area: `.github/workflows/server.yml`, `.github/workflows/android.yml`
+Langkah:
+1. Alur server: instal, lint, typecheck, migrasi maju dan mundur ke PostgreSQL layanan CI, tes, `npm audit --audit-level=high`.
+2. Alur Android: ktlint, detekt, tes unit, tes UI Compose (Robolectric), build APK debug.
+3. Jalankan hanya bila berkas di folder terkait berubah; simpan cache dependensi.
+4. Buat pull request contoh yang sengaja melanggar lint untuk membuktikan alur gagal, lalu perbaiki.
+Kriteria selesai:
+- [ ] Pelanggaran lint dan tes gagal membuat pemeriksaan merah
+- [ ] Pull request bersih menjadi hijau
+- [ ] KB-G
+Bergantung pada: TASK-002, TASK-003
+
+### TASK-005: Sistem desain sekali jalan
+Fitur: F-005
+Tujuan: Menghasilkan sistem desain resmi DAD satu kali dan menerapkannya sebagai tema Android dan web.
+Skill: Kerja Bertahap, UI UX Pro Max, Material 3, Vercel React Best Practices
+Berkas/area: `docs/desain/sistem-desain.md` (baru), `android/core/desain`, `server/src/gaya/`
+Langkah:
+1. Jalankan UI UX Pro Max **sekali** dengan masukan `docs/desain/arah-visual.md`, `docs/desain/komponen-dan-navigasi.md`, dan `docs/brand/`. Palet, aturan kontras, dan huruf di dokumen itu tidak boleh diganti.
+2. Simpan hasil di `docs/desain/sistem-desain.md`: token warna (terang dan gelap), tipografi Plus Jakarta Sans dengan angka tabular, jarak, sudut, bayangan, efek kaca, durasi animasi.
+3. Terapkan sebagai tema Material 3 di `core:desain` dan sebagai variabel CSS di web.
+4. Tes kontras otomatis untuk setiap pasangan warna tulisan dan latar yang dipakai (minimal 4,5:1).
+Kriteria selesai:
+- [ ] `docs/desain/sistem-desain.md` tersimpan; sesi berikutnya cukup membaca berkas ini
+- [ ] Tema Android dan web memakai token yang sama nilainya
+- [ ] Tes kontras lulus; teal dan oranye tidak dipakai sebagai latar tulisan putih
+- [ ] KB-A, KB-S, KB-G
+Bergantung pada: TASK-004
+
+### TASK-006: Komponen dasar Android
+Fitur: F-006
+Tujuan: Komponen yang dipakai ulang di semua layar, lengkap dengan 8 keadaan.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/core/desain/komponen/`
+Langkah:
+1. Buat komponen dasar dari katalog `docs/desain/komponen-dan-navigasi.md` bagian 2.1–2.4: tombol, kolom isian (termasuk isian rupiah), kartu, chip status pesanan dengan 12 warna, daftar, kerangka memuat, keadaan kosong, keadaan galat, snackbar dengan Batalkan, dialog, bottom sheet.
+2. Setiap komponen punya pratinjau (preview) untuk setiap keadaannya.
+3. Area sentuh 48 dp dan label pembaca layar.
+Kriteria selesai:
+- [ ] Setiap komponen punya 8 keadaan yang relevan dan tes UI-nya
+- [ ] Chip status menampilkan warna sesuai PRD 5.2
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-005
+
+### TASK-007: Kerangka navigasi Android dan aturan kembali
+Fitur: F-006
+Tujuan: Navigasi aplikasi internal yang mematuhi semua aturan tombol kembali.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/app-internal/navigasi/`
+Langkah:
+1. Menu bawah per peran (Beranda, Pesanan, Kasir, Produksi, Lainnya; isi menyesuaikan peran) dan rel navigasi untuk tablet.
+2. Riwayat per menu bawah, pemulihan posisi gulir dan saringan, dialog "Buang perubahan?", tekan dua kali untuk keluar di Beranda.
+3. Tautan dalam (deep link) dari notifikasi membuka layar dengan induk logis.
+4. Keadaan bertahan saat layar diputar atau aplikasi dimatikan sistem.
+Kriteria selesai:
+- [ ] Ketujuh uji navigasi `komponen-dan-navigasi.md` bagian 3.3 punya tes UI dan lulus
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-006
+
+### TASK-008: Kerangka web manajemen
+Fitur: F-006, F-078
+Tujuan: Tata letak web manajemen dengan komponen dasar dan URL per layar.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/`, `server/src/komponen/`
+Langkah:
+1. Tata letak dengan bilah samping per peran, header, dan area konten; responsif untuk layar komputer.
+2. Komponen dasar web setara TASK-006 dengan 8 keadaan.
+3. Setiap layar punya URL; saringan dan halaman tabel disimpan di URL agar tombol kembali dan muat ulang bekerja.
+4. Tes Playwright untuk navigasi kembali dan muat ulang.
+Kriteria selesai:
+- [ ] Tombol kembali dan muat ulang browser mempertahankan layar dan saringan
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-005
+
+---
+
+## G1 Inti data
+
+### TASK-010: Skema akun, peran, sesi
+Fitur: F-010, F-013
+Tujuan: Tabel akses sebagai dasar semua modul.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/db/migrasi/`, `server/src/modul/akses/`
+Langkah:
+1. Migrasi `pengguna`, `peran`, `hak_akses`, `peran_pengguna`, `sesi`, `perangkat` (PRD 6.2) dengan `UNIQUE` nomor HP.
+2. Data awal 8 peran dari PRD bagian 2 dan matriks hak akses awal per modul.
+3. Akun awal Owner dibuat lewat skrip satu kali dengan kata sandi dari variabel lingkungan.
+Kriteria selesai:
+- [ ] Nomor HP ganda ditolak basis data
+- [ ] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-004
+
+### TASK-011: Login, sesi, kunci gagal login, blokir jarak jauh
+Fitur: F-010, F-012
+Tujuan: Masuk aman dengan sesi yang bisa dicabut.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices
+Berkas/area: `server/src/modul/akses/`, `/api/v1/sesi`
+Langkah:
+1. Login nomor HP dan kata sandi (Argon2id); token sesi acak disimpan sebagai hash; cookie `httpOnly` untuk web dan header untuk Android.
+2. Lima kali gagal berturut-turut mengunci 15 menit; tercatat di jejak audit (gunakan pencatat sementara bila TASK-014 belum ada, lalu sambungkan).
+3. Owner memblokir akun dan mencabut semua sesinya.
+Kriteria selesai:
+- [ ] Sesi yang dicabut ditolak pada permintaan berikutnya (AKS-04)
+- [ ] Penguncian setelah 5 kali gagal teruji (AKS-06)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-010
+
+### TASK-012: Verifikasi dua langkah
+Fitur: F-011
+Tujuan: TOTP wajib untuk Owner dan Manager.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/modul/akses/`
+Langkah:
+1. Pendaftaran TOTP dengan kode QR dan kode cadangan sekali pakai (disimpan sebagai hash).
+2. Login peran `OWNER` dan `MANAGER` ditolak tanpa kode TOTP yang benar.
+Kriteria selesai:
+- [ ] Tes: tanpa kode ditolak, kode salah ditolak, kode benar diterima, kode cadangan hanya sekali (AKS-03)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-011
+
+### TASK-013: Pemeriksa hak akses per endpoint
+Fitur: F-013
+Tujuan: Setiap endpoint memeriksa peran di server dengan satu mekanisme.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices
+Berkas/area: `server/src/modul/akses/izin.ts`
+Langkah:
+1. Fungsi pembungkus endpoint yang mewajibkan deklarasi hak akses; endpoint tanpa deklarasi gagal di tes.
+2. Tes matriks: untuk setiap endpoint, setiap peran yang tidak berhak mendapat 403.
+3. Aturan data milik sendiri (karyawan hanya melihat slip dan absensinya sendiri) disiapkan sebagai fungsi bantu.
+Kriteria selesai:
+- [ ] Tes yang memindai semua endpoint dan gagal bila ada endpoint tanpa deklarasi hak akses (AKS-05, R11)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-011
+
+### TASK-014: Jejak audit append-only
+Fitur: F-014
+Tujuan: Satu cara mencatat tindakan sensitif yang tidak bisa diubah siapa pun.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/audit/`
+Langkah:
+1. Tabel `jejak_audit` dengan pemicu yang menolak `UPDATE` dan `DELETE`.
+2. Fungsi `catatAudit()` yang wajib dipanggil di dalam transaksi yang sama dengan tindakan.
+3. Endpoint pencarian untuk Owner dan Manager (per orang, objek, rentang tanggal).
+Kriteria selesai:
+- [ ] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
+- [ ] Bila tindakan gagal, catatan audit ikut batal (satu transaksi)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-013
+
+### TASK-015: Pengaturan sistem dengan riwayat
+Fitur: F-015
+Tujuan: Semua angka bisnis yang bisa berubah disimpan di pengaturan.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `server/src/modul/pengaturan/`
+Langkah:
+1. Tabel `pengaturan` (kunci, nilai bertipe, tanggal berlaku) dan `riwayat_pengaturan`.
+2. Nilai awal dari keputusan Owner: persen DP 5000 bp, batas persetujuan Rp30.000, tindak lanjut 1 hari, jatah revisi cetak 3 dan desain 3D 2. Nilai yang belum diputuskan dibiarkan kosong.
+3. Fungsi `ambilPengaturan(kunci, tanggal)` yang mengembalikan nilai yang berlaku pada tanggal transaksi.
+4. Daftar pengaturan kosong untuk ringkasan Owner (PGT-03).
+Kriteria selesai:
+- [ ] Transaksi lama tetap memakai nilai lama setelah pengaturan diubah (PGT-02)
+- [ ] Fitur yang membutuhkan pengaturan kosong menolak dengan pesan yang menyebut pengaturannya (PGT-03)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-014
+
+### TASK-016: Antrean persetujuan
+Fitur: F-016
+Tujuan: Satu mekanisme persetujuan untuk diskon, harga, refund, void, pembatalan, dan lainnya.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/persetujuan/`
+Langkah:
+1. Tabel `persetujuan` dan `langkah_persetujuan` dengan `CHECK` pemohon ≠ penyetuju.
+2. Jenis persetujuan dari `docs/workflow-tim.md` bagian 6 dan blueprint bagian 9; batas nominal dari pengaturan.
+3. Pemanggil (misalnya penawaran) menunggu status `DISETUJUI` sebelum lanjut; notifikasi ke Owner disiapkan sebagai kejadian.
+Kriteria selesai:
+- [ ] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09)
+- [ ] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-015
+
+### TASK-017: Login, PIN, dan sidik jari Android
+Fitur: F-010
+Tujuan: Masuk ke aplikasi internal dengan aman dan cepat.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/akses/`, `android/core/jaringan/`
+Langkah:
+1. Layar login, pendaftaran PIN 6 angka, dan buka dengan BiometricPrompt.
+2. Token disimpan terenkripsi; sesi dicabut membawa pengguna ke layar login dengan pesan jelas.
+3. Layar TOTP untuk Owner dan Manager.
+Kriteria selesai:
+- [ ] Alur login, PIN, sidik jari, dan sesi dicabut teruji
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-012, TASK-007
+
+### TASK-018: Layar pengguna, pengaturan, persetujuan (web)
+Fitur: F-012, F-015, F-016
+Tujuan: Owner mengelola akun, pengaturan, dan persetujuan dari komputer.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/pengguna`, `.../pengaturan`, `.../persetujuan`
+Langkah:
+1. Daftar dan formulir pengguna, peran, blokir, nonaktifkan.
+2. Layar pengaturan dengan riwayat perubahan.
+3. Antrean persetujuan dengan detail, setuju atau tolak dengan alasan.
+Kriteria selesai:
+- [ ] Peran selain Owner tidak bisa membuka layar ini (tes Playwright)
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-016, TASK-008
+
+### TASK-019: Master satuan dan konversi
+Fitur: F-017
+Tujuan: Satuan resmi dan konversi terverifikasi.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/master/satuan`
+Langkah:
+1. Tabel `satuan` dengan data awal semua kode di `02-master-satuan.md` bagian 2 ditambah `BLOK`.
+2. Tabel `konversi_satuan` terikat bahan atau kemasan, pembilang dan penyebut bilangan bulat.
+3. Endpoint baca untuk semua peran internal; ubah hanya Owner dan Manager.
+Kriteria selesai:
+- [ ] Kode satuan ganda ditolak; konversi tanpa bahan atau kemasan ditolak (MST-01, MST-04)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-016
+
+### TASK-020: Master produk dan data awal P01–W06
+Fitur: F-018
+Tujuan: Katalog produk dua jalur dengan validasi aktivasi.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `server/src/modul/master/produk`
+Langkah:
+1. Tabel `kategori`, `produk`, `varian_produk` sesuai MST-02 (MOQ dan kelipatan terpisah; jalur `CETAK`/`PROYEK`; penanda "boleh kasir").
+2. Data awal P01–P12 dan W01–W06 berstatus `DRAF` dengan MOQ dan durasi dari MST-06; tanpa harga.
+3. Aktivasi lewat persetujuan Owner dan checklist validasi `02-master-satuan.md` bagian 9.
+4. Hapus hanya bila belum dipakai transaksi; selain itu nonaktifkan.
+Kriteria selesai:
+- [ ] Produk tanpa satuan jual atau MOQ tidak bisa diaktifkan (MST-03)
+- [ ] Data awal 18 produk terisi dengan nilai sesuai keputusan B1–B8
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-019
+
+### TASK-021: Daftar harga dan kalkulator harga
+Fitur: F-019, F-020
+Tujuan: Harga resmi dengan riwayat dan kalkulator yang menolak jumlah tidak sah.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/master/harga`
+Langkah:
+1. Tabel `daftar_harga` dan `item_daftar_harga` (per produk, varian, rentang jumlah); perubahan lewat persetujuan; harga lama tersimpan.
+2. Fungsi kalkulator murni (tanpa basis data) untuk banner (luas), stiker (lembar), dan jumlah; validasi MOQ dan kelipatan (R14).
+3. Pembulatan memakai pengaturan **[N4]**; sampai diputuskan, pakai nilai sementara "ke rupiah terdekat" yang ditandai jelas di pengaturan.
+4. Produk tanpa harga ditandai "harga lewat penawaran" (MST-08).
+Kriteria selesai:
+- [ ] Tes tabel contoh: banner 300 × 100 cm, stiker A3, kaos DTF 1 pcs (ditolak), nota 40 blok (diterima)
+- [ ] Tidak ada perhitungan uang dengan angka desimal
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-020
+
+### TASK-022: Layar katalog dan kalkulator Android
+Fitur: F-018, F-020
+Tujuan: Tim melihat produk dan menghitung harga dari HP.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/katalog/`
+Langkah:
+1. Daftar produk dengan saring jalur dan kategori; detail produk dengan MOQ, durasi, varian.
+2. Kalkulator dengan isian ukuran dan jumlah; pesan galat bila di bawah MOQ.
+Kriteria selesai:
+- [ ] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-021, TASK-017
+
+### TASK-023: Layar master produk dan harga (web)
+Fitur: F-018, F-019
+Tujuan: Owner dan Manager mengelola produk, varian, harga, dan aktivasi.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/produk`
+Langkah:
+1. Tabel produk, formulir produk dan varian, checklist aktivasi.
+2. Formulir harga yang mengirim permintaan persetujuan; riwayat harga.
+Kriteria selesai:
+- [ ] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05)
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-021, TASK-018
+
+### TASK-024: Data pelanggan (server)
+Fitur: F-021
+Tujuan: Data pelanggan minimal dengan izin dan perlindungan privasi.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `server/src/modul/pelanggan`
+Langkah:
+1. Tabel `pelanggan`, `alamat_pelanggan`, `izin_pelanggan`, `saldo_pelanggan` (PLG-01, PLG-03).
+2. Peringatan nomor WhatsApp ganda; normalisasi nomor ke format `62…`.
+3. Anonimisasi atas permintaan (PLG-05); pembatasan kolom per peran (PLG-06).
+Kriteria selesai:
+- [ ] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
+- [ ] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-016
+
+### TASK-025: Layar pelanggan Android dan web
+Fitur: F-021
+Tujuan: Ayura dan Ananda mengelola pelanggan dari HP dan komputer.
+Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
+Berkas/area: `android/fitur/pelanggan/`, `server/src/app/(kelola)/pelanggan`
+Langkah:
+1. Daftar dengan pencarian nama atau nomor, detail dengan riwayat, formulir dengan izin terpisah dan sumber pelanggan.
+2. Simpan titik lokasi dari tautan Google Maps yang ditempel.
+Kriteria selesai:
+- [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
+- [ ] KB-A, KB-S, KB-L, KB-G
+Bergantung pada: TASK-024, TASK-022
+
+---
+
+## G2 Uang aman
+
+### TASK-030: Inquiry dan survei lokasi
+Fitur: F-030
+Tujuan: Brief pelanggan tercatat lengkap sebelum penawaran.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `server/src/modul/penjualan/inquiry`
+Langkah:
+1. Tabel `inquiry` (butir brief SOP bagian 3, sumber pelanggan, daftar pertanyaan terbuka) dan `survei` (jadwal, petugas, hasil ukur, foto, titik Google Maps).
+2. Endpoint buat, ubah, tugaskan survei ke Heru.
+Kriteria selesai:
+- [ ] Inquiry tanpa pelanggan atau produk ditolak; survei hanya untuk item Jalur Proyek (PSN-10)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-024, TASK-021
+
+### TASK-031: Penawaran berversi, diskon, termin
+Fitur: F-031
+Tujuan: Penawaran lengkap sesuai SOP yang terkunci setelah dikirim.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/penjualan/penawaran`
+Langkah:
+1. Tabel `penawaran`, `versi_penawaran`, `item_penawaran` (salinan spesifikasi dan harga), `termin_penawaran`.
+2. Status PRD 5.3; diskon atau harga custom di atas batas membuat permintaan persetujuan dan menahan pengiriman.
+3. Termin Jalur Proyek wajib berjumlah 10.000 bp; Jalur Cetak memakai persen DP dari pengaturan.
+4. Jatah revisi per item dari pengaturan; ketentuan pembatalan G2 tercantum.
+5. Pekerjaan terjadwal: pengingat tindak lanjut setelah batas waktu; ubah ke `KEDALUWARSA` setelah masa berlaku (isian per penawaran sampai N2).
+Kriteria selesai:
+- [ ] Versi terkirim tidak bisa diubah; perubahan membuat versi baru (PNW-04)
+- [ ] Penawaran gabungan cetak dan proyek bisa dibuat (PNW-02)
+- [ ] Termin yang totalnya bukan 100% ditolak (PNW-05)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-030
+
+### TASK-032: PDF dokumen berkop
+Fitur: F-032
+Tujuan: Penawaran (dan nanti invoice, kuitansi, slip) sebagai PDF berkop DAD.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/modul/dokumen/`
+Langkah:
+1. Templat kop: logo (PNG sementara sampai H1), alamat, WhatsApp, kode QR Google Maps, akun media sosial dari pengaturan.
+2. Templat penawaran dengan semua butir PNW-01; huruf Plus Jakarta Sans dengan angka tabular.
+3. Tes isi PDF (teks yang diekstrak) untuk butir wajib.
+Kriteria selesai:
+- [ ] PDF memuat semua butir wajib PNW-01 dan ketentuan DP tidak dikembalikan
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-031
+
+### TASK-033: Tautan pelanggan dan persetujuan penawaran
+Fitur: F-033
+Tujuan: Pelanggan menyetujui atau menolak penawaran tanpa akun.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices
+Berkas/area: `server/src/modul/tautan`, `server/src/app/s/[kode]/`
+Langkah:
+1. Tabel `tautan_pelanggan`: kode acak 128 bit, disimpan sebagai hash, bisa dicabut dan dibuat ulang.
+2. Halaman penawaran ramah HP: rincian, termin, masa berlaku, tombol **Setuju** dan **Tolak** (dengan alasan).
+3. Simpan versi, waktu, IP, perangkat saat setuju; pembatasan laju permintaan.
+Kriteria selesai:
+- [ ] Kode salah atau dicabut menampilkan halaman tidak ditemukan tanpa membocorkan data
+- [ ] Persetujuan versi lama ditolak bila ada versi lebih baru
+- [ ] Rate limit teruji (TTS-06)
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-032
+
+### TASK-034: Pesanan dua jalur dan mesin status
+Fitur: F-034
+Tujuan: Pesanan dibuat dari penawaran yang disetujui dan hanya berpindah status lewat transisi sah.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/pesanan`
+Langkah:
+1. Tabel `pesanan`, `item_pesanan` (salinan dari versi penawaran), `pekerjaan` per jalur.
+2. Mesin status 12 status sesuai diagram PRD 5.2 sebagai tabel transisi; endpoint tindakan per transisi.
+3. Status pesanan gabungan dihitung dari status pekerjaannya.
+4. Penanda terlambat dihitung dari tenggat; daftar dengan saringan PSN-09.
+Kriteria selesai:
+- [ ] Tes untuk setiap transisi sah dan contoh transisi tidak sah yang ditolak (PSN-02)
+- [ ] Masuk `PROSES_DESAIN`/`PRODUKSI` tanpa DP terverifikasi ditolak (PSN-04, R06)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-033
+
+### TASK-035: Penomoran dokumen dan invoice
+Fitur: F-035
+Tujuan: Invoice DP, termin, dan pelunasan dengan nomor berurutan yang tidak bisa dipakai ulang.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/keuangan/invoice`
+Langkah:
+1. Tabel penghitung nomor per jenis dokumen per tahun dengan kunci baris (R13).
+2. Tabel `invoice`, `item_invoice`; status PRD 5.3; invoice terbit tidak bisa diubah (pemicu basis data).
+3. Invoice DP otomatis saat penawaran disetujui; nominal dari persen DP atau termin 1.
+4. Void lewat persetujuan Owner; nomor lama tetap tercatat.
+5. PDF invoice memakai templat TASK-032, hanya menampilkan rekening resmi (G1; bila kosong, invoice tidak bisa diterbitkan).
+Kriteria selesai:
+- [ ] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
+- [ ] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-034
+
+### TASK-036: Pencatatan pembayaran dan alokasi
+Fitur: F-036
+Tujuan: Ayura mencatat pembayaran dengan bukti; uang selalu terhubung ke invoice.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/keuangan/pembayaran`
+Langkah:
+1. Tabel `pembayaran`, `alokasi_pembayaran`, `dana_belum_teridentifikasi`; metode dari BYR-03.
+2. Endpoint catat dengan header `Idempotency-Key`; status `MENUNGGU_VERIFIKASI`.
+3. Alokasi ke beberapa invoice dengan total ≤ nominal (R16); kelebihan menjadi saldo pelanggan.
+4. Fungsi saldo pesanan BYR-11 di server.
+Kriteria selesai:
+- [ ] Permintaan ganda dengan kunci idempotensi sama hanya tercatat sekali
+- [ ] Alokasi melebihi nominal ditolak; kasus 3–7 `alur-pembayaran.md` teruji
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-035
+
+### TASK-037: Verifikasi pembayaran dua orang
+Fitur: F-036
+Tujuan: Pembayaran sah hanya setelah diverifikasi orang lain dari mutasi.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/keuangan/pembayaran`
+Langkah:
+1. Endpoint verifikasi dan tolak (dengan alasan) untuk Manager; Owner untuk pembayaran yang dicatat Manager.
+2. `CHECK (diverifikasi_oleh <> dicatat_oleh)` dan pemeriksaan server (R07).
+3. Verifikasi memperbarui status invoice dan memicu transisi pesanan (DP → `PROSES_DESAIN`; pelunasan → `SIAP_DISERAHKAN`).
+4. Kuitansi PDF terbit otomatis.
+Kriteria selesai:
+- [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
+- [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-036
+
+### TASK-038: Pembalik, nota kredit, refund
+Fitur: F-037
+Tujuan: Semua koreksi uang lewat transaksi baru yang merujuk transaksi asal.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/keuangan/koreksi`
+Langkah:
+1. Pembalik pembayaran (`DIBALIK`) dengan alasan dan `merujuk_id`; tidak ada endpoint ubah atau hapus pembayaran.
+2. Nota kredit merujuk invoice asal; refund dengan alur BYR-10 (Owner menyetujui nominal, Manager mentransfer dan mengunggah bukti).
+3. Refund tunai dari laci ditolak.
+Kriteria selesai:
+- [ ] Setelah pembalik, saldo benar dan catatan asal tetap terlihat (U10)
+- [ ] Pemicu basis data menolak `UPDATE`/`DELETE` pada nilai pembayaran (R02)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-037
+
+### TASK-039: Layar inquiry dan penawaran Android
+Fitur: F-030, F-031
+Tujuan: Ayura membuat inquiry dan penawaran dari HP lalu mengirimnya.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/penawaran/`
+Langkah:
+1. Formulir inquiry bertahap; pilih produk dari katalog dengan kalkulator; item custom.
+2. Penawaran: item, diskon (menampilkan status persetujuan), termin, masa berlaku; pratinjau PDF.
+3. Tombol kirim tautan (sementara salin tautan; WhatsApp satu ketuk di TASK-059).
+Kriteria selesai:
+- [ ] Formulir setengah jadi tersimpan sebagai draf saat kembali
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-033, TASK-025
+
+### TASK-040: Layar pesanan Android
+Fitur: F-034
+Tujuan: Semua peran melihat pesanan yang menjadi bagiannya.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/pesanan/`
+Langkah:
+1. Daftar dengan chip status, tanda terlambat, saringan PSN-09, tarik untuk segarkan.
+2. Detail dengan garis waktu status, item per jalur, pembayaran, dan tindakan sesuai peran.
+Kriteria selesai:
+- [ ] Posisi gulir dan saringan pulih saat kembali dari detail
+- [ ] Tindakan yang tidak diizinkan peran tidak tampil, dan server tetap menolak bila dipanggil
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-034, TASK-039
+
+### TASK-041: Layar pembayaran dan verifikasi Android
+Fitur: F-036, F-037
+Tujuan: Ayura mencatat pembayaran dan Ananda memverifikasi dari HP.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/pembayaran/`
+Langkah:
+1. Formulir catat pembayaran dengan foto bukti (unggah lewat antrean WorkManager) dan kunci idempotensi.
+2. Antrean "Menunggu verifikasi" untuk Ananda; verifikasi atau tolak dengan alasan; animasi tanda berhasil dan getar.
+3. Layar pembalik dan refund sesuai peran.
+Kriteria selesai:
+- [ ] Ketukan ganda tidak menghasilkan dua pembayaran
+- [ ] Unggahan yang gagal terkirim ulang otomatis
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-038, TASK-040
+
+### TASK-042: Layar penawaran, pesanan, pembayaran (web)
+Fitur: F-031, F-034, F-036
+Tujuan: Modul uang lengkap di web manajemen.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/penawaran`, `.../pesanan`, `.../pembayaran`
+Langkah:
+1. Tabel dengan saring, urut, cari, halaman; detail dan tindakan setara Android.
+2. Layar verifikasi dengan tampilan bukti berdampingan dengan rincian.
+Kriteria selesai:
+- [ ] Alur U01 bagian uang bisa dijalankan sepenuhnya dari web (tes Playwright)
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-038, TASK-023
+
+### TASK-043: Perubahan order dan pembatalan
+Fitur: F-038
+Tujuan: Perubahan setelah disetujui dan pembatalan berjalan terkendali.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/pesanan/perubahan`, layar Android dan web terkait
+Langkah:
+1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
+2. Pembatalan dengan alasan, ringkasan biaya yang sudah keluar, persetujuan Owner (kecuali penawaran ditolak atau kedaluwarsa), DP tidak dikembalikan.
+3. Tombol di Android dan web.
+Kriteria selesai:
+- [ ] U13 lulus; perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-041, TASK-042
+
+---
+
+## G3 Alur kerja
+
+### TASK-050: Penyimpanan berkas dan unggah file pelanggan
+Fitur: F-050
+Tujuan: File asli pelanggan dan foto kerja tersimpan aman.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/modul/berkas`
+Langkah:
+1. Antarmuka `PenyimpananBerkas` dengan implementasi disk lokal (bisa diganti penyimpanan S3-compatible nanti).
+2. Tabel `berkas` (pemilik objek, jenis, ukuran, hash); periksa jenis dan ukuran (batas dari pengaturan).
+3. Halaman unggah di tautan pelanggan; unduh lewat URL bertanda tangan berumur pendek.
+Kriteria selesai:
+- [ ] Jenis file berbahaya dan ukuran berlebih ditolak
+- [ ] File tidak bisa diakses tanpa hak atau tautan yang sah
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-043
+
+### TASK-051: Desain berversi dan jatah revisi
+Fitur: F-051
+Tujuan: Persetujuan desain sah dan revisi terhitung.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/desain`
+Langkah:
+1. Tabel `versi_desain`, `catatan_revisi`; status PRD 5.3.
+2. Kirim draf, setuju atau minta revisi di tautan; hitung revisi terhadap jatah; revisi berlebih memerlukan biaya tambahan yang disetujui pelanggan.
+3. Persetujuan menyimpan versi, waktu, IP, perangkat; versi disetujui menjadi file final.
+4. Checklist cek file siap cetak (DSN-05).
+Kriteria selesai:
+- [ ] U11 lulus (revisi keempat produk cetak meminta biaya tambahan)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-050
+
+### TASK-052: SPK dan antrean produksi (server)
+Fitur: F-052
+Tujuan: SPK hanya terbit bila syarat terpenuhi dan progres tercatat.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/produksi`
+Langkah:
+1. Tabel `spk`, `tahap_spk`, `log_produksi`, `foto_progres`; syarat SPK-01.
+2. Antrean cetak per tenggat; antrean proyek per tahap; tugaskan ke Bima atau Heru dan tim.
+3. Tindakan hentikan dan minta klarifikasi (SPK-06).
+Kriteria selesai:
+- [ ] SPK sebelum DP terverifikasi atau sebelum desain disetujui ditolak (U06)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-051
+
+### TASK-053: QC (server)
+Fitur: F-053
+Tujuan: Pemeriksaan hasil dengan checklist dan foto sebelum ditagih lunas.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/qc`
+Langkah:
+1. `templat_qc`, `butir_templat_qc` dengan data awal butir SOP bagian 10 per jenis produk.
+2. `pemeriksaan_qc`; pemeriksa sesuai jalur (QC-02); foto wajib untuk Jalur Proyek dan custom.
+3. Hasil `PERBAIKAN` membuat SPK perbaikan; `TOLAK` membuat permintaan keputusan Manager atau Owner; `LULUS` menerbitkan invoice pelunasan atau langsung `SIAP_DISERAHKAN` bila saldo nol.
+Kriteria selesai:
+- [ ] U12 lulus; QC Jalur Proyek tanpa foto ditolak
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-052
+
+### TASK-054: Serah terima dan instalasi (server)
+Fitur: F-054
+Tujuan: Barang hanya keluar setelah lunas, dengan bukti.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/serah-terima`
+Langkah:
+1. Tabel `serah_terima`, `item_serah_terima`, `log_instalasi`, `garansi`.
+2. Pemeriksaan saldo nol (R08); cara ambil, ekspedisi dengan resi, atau instalasi; tanda tangan sebagai gambar.
+3. Serah terima bertahap untuk pesanan gabungan; garansi mulai saat serah terima.
+Kriteria selesai:
+- [ ] U07 lulus (saldo belum nol ditolak)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-053
+
+### TASK-055: Layar desain Android
+Fitur: F-051
+Tujuan: Bima mengelola antrean desain dari HP atau tablet.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/desain/`
+Langkah:
+1. Antrean desain, unggah draf, lihat catatan revisi dan sisa jatah, tandai file final, checklist siap cetak.
+Kriteria selesai:
+- [ ] Bima tidak melihat data pembayaran
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-051, TASK-040
+
+### TASK-056: Layar SPK dan antrean Android
+Fitur: F-052
+Tujuan: Pelaksana produksi memperbarui pekerjaan dan mengunggah foto progres.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/produksi/`
+Langkah:
+1. Antrean per peran, detail SPK, perbarui tahap, kendala, foto progres dengan CameraX lewat antrean unggah.
+2. Tombol hentikan dan minta klarifikasi; tombol **Buka di Google Maps** untuk lokasi proyek.
+Kriteria selesai:
+- [ ] Foto tetap terkirim setelah koneksi pulih
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-052, TASK-055
+
+### TASK-057: Layar QC dan serah terima Android
+Fitur: F-053, F-054
+Tujuan: Ayura dan Heru menjalankan QC dan serah terima dari HP.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/qc/`, `android/fitur/serah-terima/`
+Langkah:
+1. Checklist QC dengan foto wajib; hasil dan alasan.
+2. Serah terima dengan tombol terkunci saat saldo belum nol (alasan ditampilkan), tanda tangan di layar, foto sebelum dan sesudah.
+Kriteria selesai:
+- [ ] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-054, TASK-056
+
+### TASK-058: Tautan status lengkap
+Fitur: F-055
+Tujuan: Pelanggan melihat seluruh perjalanan pesanannya tanpa bertanya.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/s/[kode]/`
+Langkah:
+1. Semua bagian TTS-02: ringkasan, garis waktu (animasi garis progres), desain, foto progres, pembayaran dan unduhan, serah terima, bantuan.
+2. Tidak menampilkan alamat lengkap (TTS-03); lokasi toko, ikon kanal, dan saat selesai tombol ulasan Google, testimoni, izin portofolio (TTS-05).
+3. Status per item untuk pesanan gabungan.
+Kriteria selesai:
+- [ ] Tes Playwright tampilan HP untuk setiap status pesanan
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-057
+
+### TASK-059: WhatsApp satu ketuk
+Fitur: F-056
+Tujuan: Pesan ke pelanggan terkirim dalam satu ketukan dan tercatat.
+Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
+Berkas/area: `server/src/modul/komunikasi`, `android/core/umum/whatsapp`
+Langkah:
+1. Templat pesan per momen `workflow-pelanggan.md` bagian 3, bisa diubah Manager; variabel terisi otomatis.
+2. Tombol **Kirim lewat WhatsApp** di Android dan web membuka `wa.me` dengan teks terisi; catat di `log_komunikasi`.
+3. Antarmuka pengirim dipisah agar nanti bisa diganti WhatsApp Business Platform (NTF-06).
+Kriteria selesai:
+- [ ] Tautan `wa.me` terbentuk benar untuk nomor `62…` dan teks dengan karakter khusus
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-058
+
+### TASK-060: Notifikasi internal dan push
+Fitur: F-057
+Tujuan: Orang yang tepat tahu saat ada yang perlu dikerjakan.
+Skill: Kerja Bertahap, Android Skills, Vercel React Best Practices
+Berkas/area: `server/src/modul/notifikasi`, `android/fitur/notifikasi/`
+Langkah:
+1. Tabel `notifikasi`; kejadian di `workflow-tim.md` bagian 7 memicu notifikasi ke peran yang tertera.
+2. Push lewat Firebase Cloud Messaging; tautan dalam ke layar terkait dengan induk logis.
+3. Lencana dan daftar notifikasi; tandai dibaca.
+Kriteria selesai:
+- [ ] Tes: setiap kejadian menghasilkan notifikasi ke penerima yang benar saja
+- [ ] Kembali dari layar yang dibuka lewat notifikasi menuju induk logis
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-059
+
+### TASK-061: Komplain dan garansi
+Fitur: F-058
+Tujuan: Keluhan pelanggan tertangani sampai tuntas dengan bukti.
+Skill: Kerja Bertahap, Postgres Best Practices, Material 3
+Berkas/area: `server/src/modul/komplain`, `android/fitur/komplain/`
+Langkah:
+1. Tabel `komplain` dengan status PRD 5.3 dan klasifikasi KMP-02; masuk dari tautan status atau dicatat Ayura.
+2. Tindakan oleh Manager, persetujuan Owner bila ada biaya; SPK perbaikan; tutup dengan bukti.
+Kriteria selesai:
+- [ ] Komplain tidak bisa ditutup tanpa bukti penyelesaian (KMP-04)
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-060
+
+### TASK-062: Checklist tutup pesanan
+Fitur: F-059
+Tujuan: Pesanan hanya ditutup bila semua dokumen dan saldo lengkap.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/pesanan/tutup`
+Langkah:
+1. Checklist SOP bagian 17 dihitung otomatis dari data; butir yang belum terpenuhi ditampilkan.
+2. Hanya Manager yang bisa menutup; status `SELESAI`.
+Kriteria selesai:
+- [ ] Pesanan dengan butir belum lengkap tidak bisa ditutup (PSN-08)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-061
+
+### TASK-063: Layar alur kerja (web)
+Fitur: F-051 sampai F-059
+Tujuan: Desain, SPK, QC, serah terima, komplain, dan notifikasi tersedia di web manajemen.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/`
+Langkah:
+1. Layar setara Android untuk modul G3 dengan tabel dan saringan.
+Kriteria selesai:
+- [ ] U01–U03 bisa dijalankan dari web (tes Playwright)
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-062
+
+---
+
+## G4 Toko harian
+
+### TASK-070: Kasir (server)
+Fitur: F-070
+Tujuan: Transaksi tunai dan pesanan cepat tercatat tanpa celah.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/kasir`
+Langkah:
+1. `kasir_harian` dengan status PRD 5.3; transaksi tunai ditolak sebelum kasir dibuka.
+2. Pesanan cepat untuk produk "boleh kasir": lunas di depan, tanpa penawaran dan DP (E3).
+3. Tutup kasir: jumlah seharusnya, hasil hitung, selisih dengan alasan, verifikasi Manager (bukan pencatat).
+4. `setoran_kas` dicocokkan dengan mutasi; pengeluaran dari laci ditolak (G6).
+Kriteria selesai:
+- [ ] U04 dan U14 lulus di tingkat server
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-063
+
+### TASK-071: Layar kasir Android
+Fitur: F-070, F-072
+Tujuan: Kasir cepat untuk Ayura, tanpa menunggu animasi.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/kasir/`
+Langkah:
+1. Buka kasir, keranjang dengan pencarian produk, varian, jumlah, validasi MOQ; draf keranjang di Room.
+2. Pembayaran tunai atau non-tunai; tutup kasir.
+3. Indikator dasar KSR-05: pesanan siap diambil, jatuh tempo hari ini, saldo pelanggan yang dilayani.
+4. Tata letak tablet dua panel.
+Kriteria selesai:
+- [ ] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
+- [ ] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-070
+
+### TASK-072: Cetak struk Bluetooth
+Fitur: F-071
+Tujuan: Struk tercetak dari printer Bluetooth yang sudah ada.
+Skill: Kerja Bertahap, Android Skills
+Berkas/area: `android/core/printer/`
+Langkah:
+1. Pemindaian dan pemasangan printer Bluetooth; izin Bluetooth sesuai versi Android.
+2. Pembentuk perintah ESC/POS (teks, rata, garis, kode QR Google Maps) dengan tes unit atas byte yang dihasilkan.
+3. Lebar kertas 58 atau 80 mm dipilih di pengaturan perangkat; cetak ulang struk.
+4. Tautan struk lewat WhatsApp sebagai cadangan.
+Kriteria selesai:
+- [ ] Struk tercetak di printer toko (uji manual, foto di pull request)
+- [ ] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-071
+
+### TASK-073: Absensi (server)
+Fitur: F-073
+Tujuan: Absen sah hanya di lokasi kerja, dengan privasi terjaga.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/sdm/absensi`
+Langkah:
+1. Tabel `karyawan` (dasar), `absensi`; jarak dihitung di server dari titik dan radius di pengaturan **[N3]**.
+2. Absen proyek terhubung ke SPK survei atau instalasi.
+3. Swafoto dan lokasi hanya untuk Manager dan Owner; akses tercatat di jejak audit.
+4. Persetujuan pemberitahuan privasi tersimpan sebelum absen pertama.
+Kriteria selesai:
+- [ ] U15 lulus (di luar radius ditolak) dengan titik dan radius uji
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-070
+
+### TASK-074: Layar absensi Android
+Fitur: F-073
+Tujuan: Absen cepat dari HP.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/absensi/`
+Langkah:
+1. Pemberitahuan privasi pertama kali; absen masuk dan pulang dengan CameraX dan lokasi sekali ambil.
+2. Riwayat absensi milik sendiri.
+Kriteria selesai:
+- [ ] Lokasi tidak diambil di luar saat absen (tidak ada layanan latar belakang lokasi)
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-073
+
+### TASK-075: Izin, cuti, lembur, koreksi, rekap
+Fitur: F-074
+Tujuan: Pengajuan dan rekap kehadiran yang menjadi dasar gaji.
+Skill: Kerja Bertahap, Postgres Best Practices, Material 3, Vercel React Best Practices
+Berkas/area: `server/src/modul/sdm/`, `android/fitur/absensi/`, `server/src/app/(kelola)/absensi`
+Langkah:
+1. `pengajuan_izin`, `pengajuan_lembur` (sebelum jam lembur), `koreksi_absensi`; disetujui Manager.
+2. Rekap bulanan per karyawan dan ekspor CSV.
+3. Jam kerja dari pengaturan; peringatan bila jam normal mingguan di atas 40 jam **[N6]**.
+Kriteria selesai:
+- [ ] U16 lulus (lembur tanpa pengajuan tidak dihitung)
+- [ ] KB-S, KB-D, KB-A, KB-L, KB-G
+Bergantung pada: TASK-074
+
+### TASK-076: Checklist SOP harian
+Fitur: F-075
+Tujuan: SOP harian dijalankan dan terlihat.
+Skill: Kerja Bertahap, Postgres Best Practices, Material 3
+Berkas/area: `server/src/modul/sop`, `android/fitur/sop/`
+Langkah:
+1. `checklist_sop` dan `isian_checklist` dengan data awal tiga checklist `fitur-tambahan.md` bagian 3.
+2. Butir wajib foto; pengingat untuk yang belum selesai; tutup toko diverifikasi Manager.
+Kriteria selesai:
+- [ ] Checklist dengan butir wajib foto tidak bisa diselesaikan tanpa foto
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-075
+
+### TASK-077: Ringkasan Owner dan laporan
+Fitur: F-076
+Tujuan: Owner dan Manager melihat kondisi usaha dalam satu layar.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices, Material 3
+Berkas/area: `server/src/modul/laporan`, `android/fitur/ringkasan/`, `server/src/app/(kelola)/ringkasan`
+Langkah:
+1. Kueri ringkasan LAP-01 (dengan indeks yang tepat), laporan harian SOP bagian 15, dan laporan pembayaran LAP-03.
+2. Layar ringkasan dengan animasi angka odometer; pengaturan yang belum diisi tampil sebagai peringatan.
+Kriteria selesai:
+- [ ] Setiap angka bisa diketuk untuk melihat daftar transaksi sumbernya
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-076
+
+### TASK-078: Ekspor laporan dan uji rekonsiliasi
+Fitur: F-077
+Tujuan: Laporan bisa diekspor dan terbukti cocok dengan transaksi.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/laporan`
+Langkah:
+1. Ekspor PDF dan CSV.
+2. Tes rekonsiliasi: total laporan sama dengan jumlah transaksi sumber pada data uji yang beragam (U21).
+Kriteria selesai:
+- [ ] Tes rekonsiliasi lulus
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-077
+
+### TASK-079: Animasi wajib
+Fitur: F-081
+Tujuan: 11 animasi selain intro logo sesuai arah visual.
+Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
+Berkas/area: `android/core/desain/animasi`, `server/src/gaya/`
+Langkah:
+1. Animasi 2–12 di `arah-visual.md` bagian 6 dengan durasi dari sistem desain.
+2. Semua animasi mati bila pengaturan kurangi gerakan aktif.
+Kriteria selesai:
+- [ ] Tes: dengan kurangi gerakan aktif, tidak ada animasi berjalan
+- [ ] KB-A, KB-S, KB-L, KB-G
+Bergantung pada: TASK-078
+
+### TASK-080: Intro logo [menunggu keputusan H1]
+Fitur: F-081
+Tujuan: Intro logo dari berkas vektor asli.
+Skill: Kerja Bertahap, Material 3
+Berkas/area: `android/core/desain/animasi`
+Langkah:
+1. Pakai berkas vektor asli dari Owner; animasikan per bagian (ungu, teal, oranye). Dilarang menggambar ulang logo.
+2. Sekali per hari, bisa dilewati satu ketukan, tidak tampil di kasir.
+Kriteria selesai:
+- [ ] Bentuk, warna, dan proporsi sama dengan berkas asli (perbandingan tangkapan layar)
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-079, keputusan H1
+
+### TASK-081: Cadangan harian dan uji pemulihan [menunggu keputusan N5]
+Fitur: F-079
+Tujuan: Data aman bila server rusak.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `scripts/cadangan/`, `docs/operasional/cadangan.md`
+Langkah:
+1. Skrip cadangan basis data (`pg_dump` terenkripsi) dan berkas, dikirim ke lokasi di luar server, disimpan minimal 30 hari.
+2. Skrip pulihkan ke basis data uji; tes laporan cocok setelah pulih (U20).
+3. Peringatan ke Owner bila cadangan gagal.
+Kriteria selesai:
+- [ ] Uji pemulihan tercatat berhasil
+- [ ] KB-G
+Bergantung pada: TASK-078, keputusan N5
+
+### TASK-082: Server produksi dan HTTPS [menunggu keputusan D2]
+Fitur: F-080
+Tujuan: Sistem berjalan di internet dengan aman dan sesuai anggaran.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `docs/operasional/server.md`, berkas konfigurasi penyebaran
+Langkah:
+1. Siapkan paket Hostinger yang diputuskan (kemungkinan VPS): Node.js, PostgreSQL, HTTPS, firewall, pengguna non-root.
+2. Variabel lingkungan produksi; migrasi; akun Owner awal; domain atau subdomain untuk API dan tautan status.
+3. Catat biaya bulanan dan pastikan ≤ Rp500.000 (NFR-13).
+Kriteria selesai:
+- [ ] `GET /api/v1/kesehatan` hijau lewat HTTPS
+- [ ] Langkah penyebaran ulang tertulis dan teruji
+- [ ] KB-G
+Bergantung pada: TASK-081, keputusan D2
+
+### TASK-083: Rilis APK internal
+Fitur: F-080
+Tujuan: APK bertanda tangan untuk dibagikan ke HP tim.
+Skill: Kerja Bertahap, Android Skills
+Berkas/area: `android/app-internal`, `docs/operasional/rilis-apk.md`
+Langkah:
+1. Kunci rilis dibuat dan dicadangkan aman (tidak di repositori); build rilis dengan R8.
+2. Pemeriksaan versi minimum dari server; aplikasi lama diminta memperbarui.
+3. Laporan crash diaktifkan.
+Kriteria selesai:
+- [ ] APK rilis terpasang di semua HP tim dan tablet
+- [ ] KB-A, KB-G
+Bergantung pada: TASK-082
+
+### TASK-084: UAT dan go-live
+Fitur: semua fitur Wajib
+Tujuan: Owner dan tim menguji dan menyetujui sistem sebelum dipakai resmi.
+Skill: Kerja Bertahap, Superpowers
+Berkas/area: `docs/uat.md`
+Langkah:
+1. Buat `docs/uat.md` dari PRD 10.2 dengan kolom hasil, catatan, dan penguji.
+2. Jalankan U01–U23 yang relevan bersama tim; setiap temuan menjadi task perbaikan.
+3. Owner menyetujui master data, SOP, batas persetujuan, dan hasil UAT.
+Kriteria selesai:
+- [ ] Semua skenario relevan lulus dan disetujui Owner
+- [ ] KB-G
+Bergantung pada: TASK-083
+
+---
+
+## G5 Kelola usaha
+
+### TASK-090: Data karyawan dan pengaturan gaji
+Fitur: F-090
+Tujuan: Data karyawan dan semua tarif gaji bisa disetel Owner.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/sdm/gaji`
+Langkah:
+1. Lengkapi `karyawan` sesuai GAJ-01; peringatan upah di bawah UMK.
+2. Pengaturan GAJ-02 dengan tanggal berlaku; UMK 2026 disimpan Rp3.229.958 (dibulatkan ke atas).
+Kriteria selesai:
+- [ ] Akhir training lebih dari 3 bulan ditolak
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-084
+
+### TASK-091: Hitung gaji dan peringatan [menunggu keputusan N4]
+Fitur: F-091
+Tujuan: Gaji dihitung tepat sesuai rumus dan aturan.
+Skill: Kerja Bertahap, Superpowers
+Berkas/area: `server/src/modul/sdm/gaji/hitung.ts`
+Langkah:
+1. Fungsi murni rumus `penggajian.md` bagian 4.3 dengan bilangan bulat; pembulatan dari pengaturan.
+2. Tes tabel contoh: bulanan UMK penuh, 1 hari alpa, 3 jam lembur disetujui, pekerja harian, potongan melewati 50%.
+3. Peringatan GAJ-08.
+Kriteria selesai:
+- [ ] Hasil tes sama dengan hitungan manual yang ditulis di tes (U17)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-090, keputusan N4
+
+### TASK-092: Periode gaji dan persetujuan
+Fitur: F-092
+Tujuan: Alur gaji dari tutup periode sampai dibayar.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/sdm/gaji`
+Langkah:
+1. `periode_gaji` dengan status PRD 5.3; tutup periode mengunci absensi dan lembur.
+2. Draf otomatis, diperiksa Manager, disetujui Owner, pembayaran dicatat dengan bukti.
+Kriteria selesai:
+- [ ] Absensi periode tertutup tidak bisa diubah kecuali lewat koreksi yang disetujui
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-091
+
+### TASK-093: Slip gaji PDF
+Fitur: F-093
+Tujuan: Karyawan melihat dan mengunduh slip miliknya.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/modul/sdm/gaji/slip`
+Langkah:
+1. `slip_gaji`, `baris_slip_gaji`; slip terbit terkunci; slip koreksi merujuk slip asal.
+2. PDF berisi semua butir `penggajian.md` bagian 4.5; setiap akses tercatat di jejak audit.
+Kriteria selesai:
+- [ ] Karyawan tidak bisa membuka slip orang lain (tes hak akses)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-092
+
+### TASK-094: Master pendukung
+Fitur: F-094
+Tujuan: Data bahan, pemasok, mesin, area kerja, gudang, finishing.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/master/`
+Langkah:
+1. Tabel MST-10 dengan kode unik; nonaktifkan bila sudah dipakai.
+Kriteria selesai:
+- [ ] Kode ganda ditolak
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-084
+
+### TASK-095: Mutasi dan saldo stok
+Fitur: F-095
+Tujuan: Stok hanya berubah lewat mutasi yang tidak bisa diedit.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/stok`
+Langkah:
+1. `mutasi_stok`, `saldo_stok`; jenis mutasi STK-01; saldo dengan kunci baris.
+2. Stok tersedia STK-02; tolak stok minus; peringatan stok kritis.
+Kriteria selesai:
+- [ ] U23 lulus; mutasi terposting tidak bisa diubah
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-094
+
+### TASK-096: Pembelian dan penerimaan barang
+Fitur: F-096
+Tujuan: Pembelian terkendali dengan pencocokan tiga arah.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/pembelian`
+Langkah:
+1. Permintaan bahan dari SPK; PO dengan status PRD 5.3 dan persetujuan di atas batas; penerimaan dengan hitung dan foto selisih.
+2. Pencocokan PO, penerimaan, dan tagihan pemasok sebelum pembayaran pemasok.
+Kriteria selesai:
+- [ ] Penerimaan sebagian dan berlebih teruji
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-095
+
+### TASK-097: Stok opname
+Fitur: F-097
+Tujuan: Hitung fisik dan penyesuaian yang disetujui.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/stok/opname`
+Langkah:
+1. Hitung fisik, periksa ulang oleh orang berbeda, penyesuaian lewat persetujuan.
+2. Nilai persediaan disembunyikan sampai A6 diputuskan.
+Kriteria selesai:
+- [ ] Penghitung dan pemeriksa ulang harus berbeda orang
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-096
+
+### TASK-098: BOM, HPP, laba per pesanan
+Fitur: F-098
+Tujuan: Biaya produk dan laba pesanan bisa dihitung.
+Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Berkas/area: `server/src/modul/biaya`
+Langkah:
+1. `versi_bom`, `baris_bom` dengan aktivasi lewat persetujuan; pencatatan bahan aktual per SPK (SPK-05).
+2. Perhitungan HPP dan laba per pesanan (HPP-02, HPP-04).
+Kriteria selesai:
+- [ ] Satu produk uji dihitung ulang sama dengan hitungan manual (HPP-03)
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-097
+
+### TASK-099: Pengeluaran dan kas kecil
+Fitur: F-099
+Tujuan: Semua uang keluar tercatat dan disetujui.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/keuangan/pengeluaran`
+Langkah:
+1. `pengeluaran`, `kategori_pengeluaran`; persetujuan di atas batas; bukti foto.
+2. Rekonsiliasi kas dan rekening dengan selisih beralasan.
+Kriteria selesai:
+- [ ] Pengeluaran di atas batas tidak bisa dibayar sebelum disetujui
+- [ ] KB-S, KB-D, KB-G
+Bergantung pada: TASK-084
+
+### TASK-100: Impor data awal [menunggu keputusan M1]
+Fitur: F-100
+Tujuan: Memindahkan data lama yang dipilih Owner.
+Skill: Kerja Bertahap, Postgres Best Practices
+Berkas/area: `server/src/modul/impor`, templat CSV di `docs/impor/`
+Langkah:
+1. Templat CSV per jenis data yang diputuskan M1; pratinjau, laporan baris gagal, impor idempoten.
+Kriteria selesai:
+- [ ] Impor dua kali tidak menggandakan data (MIG-02)
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-084, keputusan M1
+
+### TASK-101: Arsip desain dan laporan pemasaran
+Fitur: F-101, F-102
+Tujuan: Pesanan ulang lebih cepat dan Bunga tahu kanal mana yang berhasil.
+Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Berkas/area: `server/src/modul/desain/arsip`, `server/src/modul/laporan/pemasaran`
+Langkah:
+1. Arsip desain per pelanggan dan tombol pesan ulang dari arsip.
+2. Laporan sumber pelanggan per kanal dan alasan penawaran kalah.
+Kriteria selesai:
+- [ ] Pesan ulang dari arsip membuat inquiry baru dengan file final terlampir
+- [ ] KB-S, KB-L, KB-G
+Bergantung pada: TASK-084
+
+### TASK-102: Layar gaji dan stok Android dan web
+Fitur: F-090 sampai F-099
+Tujuan: Modul G5 bisa dipakai dari HP dan komputer.
+Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
+Berkas/area: `android/fitur/gaji/`, `android/fitur/stok/`, `server/src/app/(kelola)/`
+Langkah:
+1. Pecah menjadi TASK-102a (gaji), TASK-102b (stok dan pembelian), TASK-102c (pengeluaran) sebelum mulai.
+Kriteria selesai:
+- [ ] Ditetapkan di task pecahan
+- [ ] KB-A, KB-S, KB-L, KB-G
+Bergantung pada: TASK-093, TASK-098, TASK-099
+
+---
+
+## G6 Pelanggan dan pertumbuhan
+
+### TASK-110: API katalog publik dan kalkulator situs
+Fitur: F-110
+Tujuan: Angka di desainajadulu.com sama dengan sistem.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/api/v1/publik/`
+Langkah:
+1. Endpoint baca katalog aktif dan kalkulator tanpa login, dengan rate limit dan cache.
+2. Panduan untuk menyambungkan situs yang sudah ada (repositori situs di luar repositori ini).
+Kriteria selesai:
+- [ ] Hanya produk `AKTIF` dengan harga disetujui yang keluar
+- [ ] KB-S, KB-G
+Bergantung pada: TASK-084
+
+### TASK-111: Kanal digital
+Fitur: F-111
+Tujuan: Google Maps dan semua media sosial muncul di semua tempat yang ditetapkan.
+Skill: Kerja Bertahap, Vercel React Best Practices, Material 3
+Berkas/area: `server/src/modul/kanal`
+Langkah:
+1. Daftar kanal di pengaturan; kode sumber dari tautan WhatsApp; QR Google Maps di dokumen; permintaan ulasan saat selesai.
+Kriteria selesai:
+- [ ] Semua tempat di `kanal-digital.md` bagian 2 menampilkan kanal dari pengaturan
+- [ ] KB-S, KB-A, KB-L, KB-G
+Bergantung pada: TASK-084
+
+### TASK-112: Aplikasi member [menunggu keputusan D5]
+Fitur: F-112
+Tujuan: Pelanggan memantau pesanan dari aplikasi.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/app-member`
+Langkah:
+1. Pecah menjadi task kecil setelah D5 diputuskan (cara masuk, daftar pesanan, detail, riwayat, pesan ulang).
+Kriteria selesai:
+- [ ] Ditetapkan di task pecahan
+Bergantung pada: TASK-111, keputusan D5
+
+### TASK-113: Fitur lanjutan
+Fitur: F-113 sampai F-125
+Tujuan: Fitur `LNJ` di PRD 4.29.
+Skill: PRD Profesional (untuk merinci), lalu skill sesuai jenis task
+Langkah:
+1. Untuk setiap fitur, rinci dulu kebutuhan dan task dengan skill PRD Profesional, minta persetujuan Owner, lalu tambahkan task baru di berkas ini.
+Bergantung pada: TASK-084 dan keputusan terkait
