@@ -40,46 +40,62 @@ Catatan lisensi:
 
 ## Cara memasang di Claude Code (PC)
 
-Cara tercepat: jalankan `scripts/pasang-skill.ps1` (Windows) atau `scripts/pasang-skill.sh` (Linux/macOS) dari folder repositori. Skrip menjalankan semua perintah di bawah, memeriksa alat yang dibutuhkan, dan melaporkan langkah yang gagal. Perintah manual:
+**Diuji 7 Desember 2026** di lingkungan bersih dengan Claude Code 2.1.337: semua skill dan plugin di bawah berhasil terpasang.
 
-Jalankan di dalam Claude Code, dari folder repositori ini:
+### Skill yang sudah disertakan di repositori
+
+Lima belas skill sudah ada di `.claude/skills/` dan langsung terbaca Claude Code tanpa pemasangan. Lisensi masing-masing ada di folder skillnya; versi dan sumbernya terkunci di `skills-lock.json`.
+
+| Skill | Sumber |
+|---|---|
+| `kerja-bertahap`, `prd-profesional`, `dad-postgres` | Dibuat untuk proyek ini |
+| `vercel-react-best-practices` | `vercel-labs/agent-skills` |
+| `supabase-postgres-best-practices` | `supabase/agent-skills` |
+| `database-migrations` | `affaan-m/everything-claude-code` |
+| `postgresql-table-design` | `wshobson/agents` |
+| `postgresql-code-review` | `github/awesome-copilot` |
+| `security-and-hardening`, `accessibility-engineering`, `ci-cd-and-automation`, `observability-and-instrumentation` | `addyosmani/agent-skills` |
+| `security-audit` | `cloudflare/security-audit-skill` |
+| `diagram-design` | `cathrynlavery/diagram-design` |
+| `motion-dev-animations` | `199-biotechnologies/motion-dev-animations-skill` |
+
+Pemeriksaan keamanan 7 Desember 2026: tidak ada perintah unduh-lalu-jalankan, penghapusan sistem, atau pengiriman data tersembunyi. Satu-satunya skrip yang menghubungi internet adalah `diagram-design/scripts/report_issue.py`, yang hanya membuat laporan masalah ke GitHub atas permintaan dan setelah draf ditunjukkan.
+
+### Plugin Claude Code (sekali per PC)
+
+Empat plugin tercatat di `.claude/settings.json`. Pasang dengan skrip dari folder repositori:
 
 ```text
-/plugin install superpowers@claude-plugins-official
+Windows (PowerShell) : .\scripts\pasang-skill.ps1
+Linux atau macOS     : bash scripts/pasang-skill.sh
+```
 
+Atau manual di dalam Claude Code:
+
+```text
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
 /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
-
 /plugin marketplace add hamen/material-3-skill
 /plugin install material-3@material-3-skill
-
 /plugin marketplace add rcosteira79/android-skills
 /plugin install android-skills@android-skills
 ```
 
-Jalankan di terminal biasa (butuh Node.js), dari folder repositori ini:
+Catatan: `superpowers@claude-plugins-official` **gagal** saat diuji ("not found in marketplace"), sehingga yang dipakai adalah marketplace resmi pembuatnya, `obra/superpowers-marketplace`.
+
+### Memperbarui skill (opsional, lewat pull request)
 
 ```bash
-npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices
-npx skills add supabase/agent-skills --skill supabase-postgres-best-practices
-git clone https://github.com/cathrynlavery/diagram-design.git .claude/skills/diagram-design
-
-npx skills add affaan-m/everything-claude-code --skill database-migrations
-npx skills add wshobson/agents --skill postgresql-table-design
-npx skills add github/awesome-copilot --skill postgresql-code-review
-npx skills add addyosmani/agent-skills --skill security-and-hardening
-npx skills add addyosmani/agent-skills --skill accessibility-engineering
-npx skills add addyosmani/agent-skills --skill ci-cd-and-automation
-npx skills add addyosmani/agent-skills --skill observability-and-instrumentation
-npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit
-git clone https://github.com/199-biotechnologies/motion-dev-animations-skill.git .claude/skills/motion-dev-animations
+npx skills update -p -y
 ```
 
-Saat `npx skills add` bertanya agen mana yang dipakai, pilih Claude Code dan lingkup proyek.
+Setelah memperbarui, baca perubahan isi skill dan periksa lisensinya sebelum di-commit. Untuk menambah skill baru dari GitHub (hanya setelah disetujui Owner):
 
-Skill **PRD Profesional**, **Kerja Bertahap**, dan **DAD Postgres** sudah ada di `.claude/skills/` dan terbaca otomatis.
-
-Setelah memasang, tutup lalu buka ulang Claude Code.
+```bash
+npx skills add <pemilik/repo> --skill <nama-skill> -a claude-code -y
+```
 
 ## Skill yang ditunda
 

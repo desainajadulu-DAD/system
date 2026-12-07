@@ -825,6 +825,8 @@ Hanya skill untuk jenis task yang sedang dikerjakan yang dipakai (`CLAUDE.md` ba
 
 ### 9.3 Siklus satu sesi
 
+Setiap fitur melewati empat tahap berurutan: **Frontend → Backend → Testing → Deploy** (keputusan Owner 7 Desember 2026). Rincian, label GitHub, dan aturan staging serta produksi ada di `docs/alur-pengembangan.md`. Siklus di bawah berlaku untuk setiap task di dalam tahap itu.
+
 ```mermaid
 flowchart LR
     A[Owner: Kerjakan TASK-XXX] --> B[Baca CLAUDE.md,<br/>task, bagian PRD terkait]
@@ -894,6 +896,8 @@ Sebuah task baru boleh dinyatakan selesai bila semua butir ini benar:
 - Tidak ada commit langsung ke `main`; cabang `task/TASK-XXX-judul-singkat`.
 - Pesan commit bahasa Indonesia, kalimat perintah, menyebut kode task: `TASK-037: Tambah verifikasi pembayaran dua orang`.
 - `main` dilindungi: merge hanya lewat pull request dengan GitHub Actions hijau.
+- Pull request memakai templat `.github/pull_request_template.md` dan label tahap serta gelombang.
+- Merge ke `main` memperbarui staging secara otomatis; produksi hanya dari tag `vX.Y.Z` dengan persetujuan Surya.
 
 ---
 
@@ -997,6 +1001,8 @@ flowchart LR
 | UAT | Uji bersama tim, perbaikan, cadangan, server produksi | Akhir minggu 4 | Semua U01–U23 yang relevan lulus; Owner menyetujui |
 | G5 Kelola usaha | Penggajian dan slip PDF, gudang dan stok, pembelian, BOM dan HPP, pengeluaran dan kas kecil, impor data | Bulan 2 | U17, U20, U23 lulus; HPP satu produk uji cocok dengan hitungan manual |
 | G6 Pertumbuhan | Aplikasi member, API situs dan kalkulator situs, kanal digital penuh, fitur `LNJ` | Bulan 2 dan seterusnya | Ditetapkan per fitur saat dirinci |
+
+Di dalam setiap gelombang, setiap fitur dikerjakan Frontend → Backend → Testing → Deploy. Urutan task lengkapnya ada di tabel urutan `docs/TASKS.md`.
 
 Catatan jujur: dengan satu pelaksana, G0–G4 dalam 1 bulan sudah ketat. Bila waktu tidak cukup, yang digeser adalah G5 dan G6, **bukan** gerbang kualitas.
 

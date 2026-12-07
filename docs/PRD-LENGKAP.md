@@ -5,18 +5,19 @@ Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 07-12-
 ## Daftar isi
 
 1. [PRD](#1-prd) (sumber: `docs/PRD.md`)
-2. [Model satu inti, dua jalur](#2-model-satu-inti-dua-jalur) (sumber: `docs/model-dua-jalur.md`)
-3. [Workflow tim](#3-workflow-tim) (sumber: `docs/workflow-tim.md`)
-4. [Workflow pelanggan](#4-workflow-pelanggan) (sumber: `docs/workflow-pelanggan.md`)
-5. [Alur pembayaran](#5-alur-pembayaran) (sumber: `docs/alur-pembayaran.md`)
-6. [Kanal digital](#6-kanal-digital) (sumber: `docs/kanal-digital.md`)
-7. [Fitur tambahan](#7-fitur-tambahan) (sumber: `docs/fitur-tambahan.md`)
-8. [Penggajian](#8-penggajian) (sumber: `docs/penggajian.md`)
-9. [Arah visual](#9-arah-visual) (sumber: `docs/desain/arah-visual.md`)
-10. [Komponen dan navigasi](#10-komponen-dan-navigasi) (sumber: `docs/desain/komponen-dan-navigasi.md`)
-11. [Daftar fitur](#11-daftar-fitur) (sumber: `docs/FITUR.md`)
-12. [Daftar task](#12-daftar-task) (sumber: `docs/TASKS.md`)
-13. [Keputusan terbuka](#13-keputusan-terbuka) (sumber: `docs/keputusan-terbuka.md`)
+2. [Alur pengembangan](#2-alur-pengembangan) (sumber: `docs/alur-pengembangan.md`)
+3. [Model satu inti, dua jalur](#3-model-satu-inti-dua-jalur) (sumber: `docs/model-dua-jalur.md`)
+4. [Workflow tim](#4-workflow-tim) (sumber: `docs/workflow-tim.md`)
+5. [Workflow pelanggan](#5-workflow-pelanggan) (sumber: `docs/workflow-pelanggan.md`)
+6. [Alur pembayaran](#6-alur-pembayaran) (sumber: `docs/alur-pembayaran.md`)
+7. [Kanal digital](#7-kanal-digital) (sumber: `docs/kanal-digital.md`)
+8. [Fitur tambahan](#8-fitur-tambahan) (sumber: `docs/fitur-tambahan.md`)
+9. [Penggajian](#9-penggajian) (sumber: `docs/penggajian.md`)
+10. [Arah visual](#10-arah-visual) (sumber: `docs/desain/arah-visual.md`)
+11. [Komponen dan navigasi](#11-komponen-dan-navigasi) (sumber: `docs/desain/komponen-dan-navigasi.md`)
+12. [Daftar fitur](#12-daftar-fitur) (sumber: `docs/FITUR.md`)
+13. [Daftar task](#13-daftar-task) (sumber: `docs/TASKS.md`)
+14. [Keputusan terbuka](#14-keputusan-terbuka) (sumber: `docs/keputusan-terbuka.md`)
 
 ---
 
@@ -851,6 +852,8 @@ Hanya skill untuk jenis task yang sedang dikerjakan yang dipakai (`CLAUDE.md` ba
 
 #### 9.3 Siklus satu sesi
 
+Setiap fitur melewati empat tahap berurutan: **Frontend → Backend → Testing → Deploy** (keputusan Owner 7 Desember 2026). Rincian, label GitHub, dan aturan staging serta produksi ada di `docs/alur-pengembangan.md`. Siklus di bawah berlaku untuk setiap task di dalam tahap itu.
+
 ```mermaid
 flowchart LR
     A[Owner: Kerjakan TASK-XXX] --> B[Baca CLAUDE.md,<br/>task, bagian PRD terkait]
@@ -920,6 +923,8 @@ Sebuah task baru boleh dinyatakan selesai bila semua butir ini benar:
 - Tidak ada commit langsung ke `main`; cabang `task/TASK-XXX-judul-singkat`.
 - Pesan commit bahasa Indonesia, kalimat perintah, menyebut kode task: `TASK-037: Tambah verifikasi pembayaran dua orang`.
 - `main` dilindungi: merge hanya lewat pull request dengan GitHub Actions hijau.
+- Pull request memakai templat `.github/pull_request_template.md` dan label tahap serta gelombang.
+- Merge ke `main` memperbarui staging secara otomatis; produksi hanya dari tag `vX.Y.Z` dengan persetujuan Surya.
 
 ---
 
@@ -1024,6 +1029,8 @@ flowchart LR
 | G5 Kelola usaha | Penggajian dan slip PDF, gudang dan stok, pembelian, BOM dan HPP, pengeluaran dan kas kecil, impor data | Bulan 2 | U17, U20, U23 lulus; HPP satu produk uji cocok dengan hitungan manual |
 | G6 Pertumbuhan | Aplikasi member, API situs dan kalkulator situs, kanal digital penuh, fitur `LNJ` | Bulan 2 dan seterusnya | Ditetapkan per fitur saat dirinci |
 
+Di dalam setiap gelombang, setiap fitur dikerjakan Frontend → Backend → Testing → Deploy. Urutan task lengkapnya ada di tabel urutan `docs/TASKS.md`.
+
 Catatan jujur: dengan satu pelaksana, G0–G4 dalam 1 bulan sudah ketat. Bila waktu tidak cukup, yang digeser adalah G5 dan G6, **bukan** gerbang kualitas.
 
 ---
@@ -1074,7 +1081,115 @@ Catatan jujur: dengan satu pelaksana, G0–G4 dalam 1 bulan sudah ketat. Bila wa
 
 ---
 
-# 2. Model satu inti, dua jalur
+# 2. Alur pengembangan
+
+Sumber: `docs/alur-pengembangan.md`
+
+## Alur Pengembangan per Fitur
+
+Keputusan Owner, 7 Desember 2026: setiap fitur DAD dibangun dengan urutan **Frontend → Backend → Testing → Deploy**. Deploy masuk **staging dulu**, lalu **produksi setelah Owner menyetujui**.
+
+Dokumen ini wajib dibaca Claude Code bersama `CLAUDE.md` dan dipakai bersama skill Kerja Bertahap.
+
+### 1. Gambaran
+
+```mermaid
+flowchart LR
+    K[Kontrak API<br/>skema + data contoh] --> FE[1. Frontend<br/>layar dengan data contoh]
+    FE --> OK1{Owner setuju<br/>tampilan?}
+    OK1 -->|Belum| FE
+    OK1 -->|Ya| BE[2. Backend<br/>API + basis data<br/>sambungkan layar]
+    BE --> UJ[3. Testing<br/>integrasi, e2e, HP asli, tablet]
+    UJ -->|Gagal| BE
+    UJ -->|Lulus| ST[4a. Deploy staging<br/>otomatis setelah merge]
+    ST --> OK2{Owner dan tim<br/>coba di staging}
+    OK2 -->|Ada temuan| FE
+    OK2 -->|Disetujui| PR[4b. Deploy produksi<br/>rilis bertag + persetujuan Owner]
+```
+
+### 2. Empat tahap
+
+#### Tahap 1. Frontend
+
+Tujuan: Owner melihat dan menyetujui layar **sebelum** server dibuat, sesuai prinsip "Desain Aja Dulu".
+
+1. Tulis atau perbarui **kontrak API** modul itu di `server/src/kontrak/<modul>/`: skema Zod untuk permintaan dan respons, kode galat, serta berkas data contoh JSON yang realistis (tanpa data pelanggan asli).
+2. Bangun layar Android dan atau web memakai **data contoh** lewat repositori palsu (`Fake...Repository` di Android, penyedia data contoh di web). Bentuk datanya harus persis sama dengan kontrak.
+3. Lengkapi 8 keadaan komponen, aturan tombol kembali, warna, huruf, animasi, dan teks bahasa Indonesia.
+4. Tes UI (Compose atau Playwright) dengan data contoh.
+5. Pull request diberi label `tahap:frontend` dan **wajib berisi tangkapan layar** HP dan tablet untuk ditinjau Owner.
+
+Selesai bila: Owner menyetujui tampilan di pull request.
+
+#### Tahap 2. Backend
+
+Tujuan: membuat layar yang sudah disetujui bekerja dengan data sungguhan.
+
+1. Migrasi basis data dan aturan bisnis dengan TDD (tes dulu), mengikuti skill DAD Postgres.
+2. Endpoint API yang **memenuhi kontrak** tanpa mengubah bentuknya. Bila kontrak harus berubah, ubah kontrak, data contoh, dan layar di pull request yang sama, lalu jelaskan alasannya.
+3. **Sambungkan** layar dari data contoh ke API sungguhan. Repositori palsu tetap disimpan untuk tes.
+4. Tes kontrak: respons API divalidasi dengan skema kontrak yang sama dengan yang dipakai layar.
+5. Pull request diberi label `tahap:backend`.
+
+Selesai bila: semua gerbang kualitas lulus dan layar menampilkan data dari server lokal.
+
+#### Tahap 3. Testing
+
+Tujuan: membuktikan fitur benar dari ujung ke ujung sebelum dilihat tim.
+
+1. Tes alur ujung ke ujung (end-to-end): web dengan Playwright, Android dengan tes UI Compose terhadap server uji.
+2. Uji jalur gagal: hak akses tiap peran, validasi, aturan uang dan status.
+3. Uji manual di **HP Android asli dan tablet**; catat hasilnya di pull request.
+4. Jalankan ulang skenario UAT terkait di `docs/PRD.md` bagian 10.2.
+5. Uji regresi: seluruh tes gelombang sebelumnya tetap lulus.
+
+Di akhir setiap gelombang ada **task testing gelombang** (TASK-029, TASK-049, TASK-069, TASK-109) dan UAT penuh di TASK-084.
+
+Selesai bila: semua tes lulus dan tidak ada temuan terbuka berprioritas tinggi.
+
+#### Tahap 4. Deploy
+
+**4a. Staging** (server uji, berisi data contoh, bukan data pelanggan asli)
+
+- Otomatis lewat GitHub Actions setiap kali pull request digabung ke `main`.
+- Aplikasi Android versi staging (`app-internal` varian `staging`) menunjuk ke server staging dan dibagikan ke tim sebagai APK uji.
+- Tim mencoba fitur; temuan dicatat sebagai issue berlabel `temuan-staging`.
+
+**4b. Produksi** (server yang dipakai sehari-hari)
+
+- Hanya dari **rilis bertag** (misalnya `v0.3.0`) yang dibuat setelah Owner menyetujui hasil staging.
+- Memakai GitHub Environment `produksi` dengan **persetujuan wajib dari Surya** sebelum deploy berjalan.
+- Sebelum deploy: cadangan basis data otomatis. Setelah deploy: cek `GET /api/v1/kesehatan`; bila gagal, kembali ke rilis sebelumnya.
+- Catatan rilis berbahasa Indonesia ditulis di halaman rilis GitHub.
+
+Sampai server staging tersedia (TASK-082, menunggu keputusan D2), tahap deploy dicatat sebagai **"siap deploy"** di daftar task dan dijalankan begitu staging siap.
+
+### 3. Penanda di GitHub
+
+Penanda ini membuat setiap pekerjaan terbaca jelas di GitHub, baik oleh Owner maupun oleh Claude Code di sesi berikutnya.
+
+| Penanda | Nilai |
+|---|---|
+| Cabang | `task/TASK-XXX-judul-singkat` |
+| Label tahap | `tahap:frontend`, `tahap:backend`, `tahap:testing`, `tahap:deploy` |
+| Label gelombang | `G0` sampai `G6` |
+| Label lain | `menunggu-keputusan`, `temuan-staging`, `perlu-persetujuan-owner` |
+| Templat pull request | `.github/pull_request_template.md` (daftar centang per tahap) |
+| Environment | `staging` (otomatis), `produksi` (persetujuan Surya) |
+| Tag rilis | `vMAJOR.MINOR.PATCH`, contoh `v0.1.0` untuk G1 |
+
+### 4. Aturan untuk Claude Code
+
+1. Sebelum mulai, tentukan **tahap** task dari `docs/TASKS.md` (kolom Tahap di daftar urutan fitur).
+2. Jangan membuat backend untuk layar yang belum disetujui Owner.
+3. Jangan mengubah kontrak API diam-diam; perubahan kontrak selalu disebut di pull request.
+4. Task campuran (frontend dan backend dalam satu task) tetap dikerjakan berurutan di dalam task: kontrak dan layar dulu, lalu server, lalu tes.
+5. Jangan pernah deploy ke produksi tanpa rilis bertag dan persetujuan Owner.
+6. Staging tidak boleh berisi data pelanggan asli.
+
+---
+
+# 3. Model satu inti, dua jalur
 
 Sumber: `docs/model-dua-jalur.md`
 
@@ -1178,7 +1293,7 @@ Halaman printshop dan workshop di situs belum mencantumkan harga, MOQ, waktu pen
 
 ---
 
-# 3. Workflow tim
+# 4. Workflow tim
 
 Sumber: `docs/workflow-tim.md`
 
@@ -1444,7 +1559,7 @@ Setiap persetujuan menyimpan pemohon, penyetuju, waktu, keputusan, alasan, dan l
 
 ---
 
-# 4. Workflow pelanggan
+# 5. Workflow pelanggan
 
 Sumber: `docs/workflow-pelanggan.md`
 
@@ -1629,7 +1744,7 @@ Riset pesaing di Tebing Tinggi belum dilakukan. Langkah ini disarankan sebelum m
 
 ---
 
-# 5. Alur pembayaran
+# 6. Alur pembayaran
 
 Sumber: `docs/alur-pembayaran.md`
 
@@ -1821,7 +1936,7 @@ Semua tindakan di atas masuk jejak audit: siapa, kapan, apa, sebelum dan sesudah
 
 ---
 
-# 6. Kanal digital
+# 7. Kanal digital
 
 Sumber: `docs/kanal-digital.md`
 
@@ -1922,7 +2037,7 @@ Daftar ini disimpan **satu kali di sistem** (pengaturan kanal) dan dipakai di se
 
 ---
 
-# 7. Fitur tambahan
+# 8. Fitur tambahan
 
 Sumber: `docs/fitur-tambahan.md`
 
@@ -2033,7 +2148,7 @@ Sebelum dirancang rinci, perlu riset aturan ketenagakerjaan dan pajak yang berla
 
 ---
 
-# 8. Penggajian
+# 9. Penggajian
 
 Sumber: `docs/penggajian.md`
 
@@ -2194,7 +2309,7 @@ Isi: identitas usaha dan logo, nama dan status karyawan, periode, hari hadir, iz
 
 ---
 
-# 9. Arah visual
+# 10. Arah visual
 
 Sumber: `docs/desain/arah-visual.md`
 
@@ -2368,7 +2483,7 @@ Kurva gerak mengikuti Material 3 (emphasized easing) di Android dan padanannya d
 
 ---
 
-# 10. Komponen dan navigasi
+# 11. Komponen dan navigasi
 
 Sumber: `docs/desain/komponen-dan-navigasi.md`
 
@@ -2529,7 +2644,7 @@ Setiap layar baru diuji dengan skenario berikut sebelum dinyatakan selesai:
 
 ---
 
-# 11. Daftar fitur
+# 12. Daftar fitur
 
 Sumber: `docs/FITUR.md`
 
@@ -2660,7 +2775,7 @@ Turunan dari `docs/PRD.md` versi 1.0 (6 Desember 2026). Kode kebutuhan rinci ada
 
 ---
 
-# 12. Daftar task
+# 13. Daftar task
 
 Sumber: `docs/TASKS.md`
 
@@ -2676,10 +2791,11 @@ Turunan dari `docs/PRD.md` dan `docs/FITUR.md` versi 1.0 (6 Desember 2026).
    Kerjakan TASK-XXX dari docs/TASKS.md dengan skill kerja-bertahap.
    Baca hanya bagian PRD yang dirujuk task itu.
    ```
-3. Setelah pull request di-merge, centang task di daftar ringkas di bawah, lalu jalankan `/clear`.
+3. Setelah pull request di-merge, centang task di tabel urutan di bawah, lalu jalankan `/clear`.
 4. Task bertanda **[menunggu keputusan X]** tidak dikerjakan sebelum butir X diputuskan di `docs/keputusan-terbuka.md`. Lewati ke task berikutnya yang tidak tertahan.
-5. TASK-001 sampai TASK-004 adalah **fondasi kualitas** (lingkungan, skill, pemeriksa kode, kerangka tes, GitHub Actions). Tidak ada task fitur sebelum keempatnya di-merge.
-6. Bila task terasa terlalu besar untuk satu sesi, pecah menjadi TASK-XXXa, TASK-XXXb di berkas ini lewat pull request terpisah sebelum mengerjakannya.
+5. **Alur per fitur: Frontend → Backend → Testing → Deploy** (keputusan Owner 7 Desember 2026). Baca `docs/alur-pengembangan.md`. Kolom **Tahap** di tabel urutan menunjukkan tahap setiap task. Task berlabel Campuran dikerjakan dengan urutan yang sama di dalam task.
+6. TASK-001 sampai TASK-004 adalah **fondasi kualitas** (lingkungan, skill, pemeriksa kode, kerangka tes, GitHub Actions). Tidak ada task fitur sebelum keempatnya di-merge.
+7. Bila task terasa terlalu besar untuk satu sesi, pecah menjadi TASK-XXXa, TASK-XXXb di berkas ini lewat pull request terpisah sebelum mengerjakannya.
 
 ### Kriteria baku
 
@@ -2707,98 +2823,116 @@ Setiap task menyertakan satu atau lebih blok ini di kriteria selesainya.
 - [ ] Warna, huruf, dan animasi sesuai `docs/desain/` dan sistem desain hasil TASK-005
 - [ ] Diuji manual di HP asli dan tablet (Android) atau Chrome (web); tangkapan layar di pull request
 
+**KB-F (tahap frontend):**
+- [ ] Kontrak API modul ditulis atau diperbarui di `server/src/kontrak/`, data contoh lolos validasi skema
+- [ ] Layar memakai data contoh lewat repositori palsu; bentuk data sama persis dengan kontrak
+- [ ] Tangkapan layar HP dan tablet di pull request; Owner menyetujui tampilan sebelum backend dimulai
+- [ ] Label `tahap:frontend`
+
+**KB-K (tahap backend yang menyambungkan layar):**
+- [ ] API memenuhi kontrak tanpa mengubah bentuknya (atau perubahan kontrak dijelaskan dan layar ikut diperbarui)
+- [ ] Layar beralih dari data contoh ke API; repositori palsu tetap dipakai untuk tes
+- [ ] Tes kontrak lulus; label `tahap:backend`
+
 **KB-G (semua task):**
 - [ ] GitHub Actions hijau di pull request
 - [ ] Pull request berbahasa Indonesia menyebut kode task dan kode kebutuhan PRD
 
-### Daftar ringkas
+### Urutan kerja per fitur
 
-| Task | Judul | Gelombang | Status |
-|---|---|---|---|
-| TASK-001 | Siapkan PC dan pasang semua skill | G0 | [ ] |
-| TASK-002 | Fondasi server Next.js | G0 | [ ] |
-| TASK-003 | Fondasi Android dua aplikasi | G0 | [ ] |
-| TASK-004 | GitHub Actions gerbang kualitas | G0 | [ ] |
-| TASK-005 | Sistem desain sekali jalan | G0 | [ ] |
-| TASK-006 | Komponen dasar Android | G0 | [ ] |
-| TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 | [ ] |
-| TASK-008 | Kerangka web manajemen | G0 | [ ] |
-| TASK-010 | Skema akun, peran, sesi | G1 | [ ] |
-| TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 | [ ] |
-| TASK-012 | Verifikasi dua langkah | G1 | [ ] |
-| TASK-013 | Pemeriksa hak akses per endpoint | G1 | [ ] |
-| TASK-014 | Jejak audit append-only | G1 | [ ] |
-| TASK-015 | Pengaturan sistem dengan riwayat | G1 | [ ] |
-| TASK-016 | Antrean persetujuan | G1 | [ ] |
-| TASK-017 | Login, PIN, dan sidik jari Android | G1 | [ ] |
-| TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 | [ ] |
-| TASK-019 | Master satuan dan konversi | G1 | [ ] |
-| TASK-020 | Master produk dan data awal P01–W06 | G1 | [ ] |
-| TASK-021 | Daftar harga dan kalkulator harga | G1 | [ ] |
-| TASK-022 | Layar katalog dan kalkulator Android | G1 | [ ] |
-| TASK-023 | Layar master produk dan harga (web) | G1 | [ ] |
-| TASK-024 | Data pelanggan (server) | G1 | [ ] |
-| TASK-025 | Layar pelanggan Android dan web | G1 | [ ] |
-| TASK-030 | Inquiry dan survei lokasi | G2 | [ ] |
-| TASK-031 | Penawaran berversi, diskon, termin | G2 | [ ] |
-| TASK-032 | PDF dokumen berkop | G2 | [ ] |
-| TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 | [ ] |
-| TASK-034 | Pesanan dua jalur dan mesin status | G2 | [ ] |
-| TASK-035 | Penomoran dokumen dan invoice | G2 | [ ] |
-| TASK-036 | Pencatatan pembayaran dan alokasi | G2 | [ ] |
-| TASK-037 | Verifikasi pembayaran dua orang | G2 | [ ] |
-| TASK-038 | Pembalik, nota kredit, refund | G2 | [ ] |
-| TASK-039 | Layar inquiry dan penawaran Android | G2 | [ ] |
-| TASK-040 | Layar pesanan Android | G2 | [ ] |
-| TASK-041 | Layar pembayaran dan verifikasi Android | G2 | [ ] |
-| TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 | [ ] |
-| TASK-043 | Perubahan order dan pembatalan | G2 | [ ] |
-| TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 | [ ] |
-| TASK-051 | Desain berversi dan jatah revisi | G3 | [ ] |
-| TASK-052 | SPK dan antrean produksi (server) | G3 | [ ] |
-| TASK-053 | QC (server) | G3 | [ ] |
-| TASK-054 | Serah terima dan instalasi (server) | G3 | [ ] |
-| TASK-055 | Layar desain Android | G3 | [ ] |
-| TASK-056 | Layar SPK dan antrean Android | G3 | [ ] |
-| TASK-057 | Layar QC dan serah terima Android | G3 | [ ] |
-| TASK-058 | Tautan status lengkap | G3 | [ ] |
-| TASK-059 | WhatsApp satu ketuk | G3 | [ ] |
-| TASK-060 | Notifikasi internal dan push | G3 | [ ] |
-| TASK-061 | Komplain dan garansi | G3 | [ ] |
-| TASK-062 | Checklist tutup pesanan | G3 | [ ] |
-| TASK-063 | Layar alur kerja (web) | G3 | [ ] |
-| TASK-070 | Kasir (server) | G4 | [ ] |
-| TASK-071 | Layar kasir Android | G4 | [ ] |
-| TASK-072 | Cetak struk Bluetooth | G4 | [ ] |
-| TASK-073 | Absensi (server) | G4 | [ ] |
-| TASK-074 | Layar absensi Android | G4 | [ ] |
-| TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 | [ ] |
-| TASK-076 | Checklist SOP harian | G4 | [ ] |
-| TASK-077 | Ringkasan Owner dan laporan | G4 | [ ] |
-| TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 | [ ] |
-| TASK-079 | Animasi wajib | G4 | [ ] |
-| TASK-080 | Intro logo | G4 | [ ] menunggu H1 |
-| TASK-081 | Cadangan harian dan uji pemulihan | G4 | [ ] menunggu N5 |
-| TASK-082 | Server produksi dan HTTPS | G4 | [ ] menunggu D2 |
-| TASK-083 | Rilis APK internal | G4 | [ ] |
-| TASK-084 | UAT dan go-live | G4 | [ ] |
-| TASK-090 | Data karyawan dan pengaturan gaji | G5 | [ ] |
-| TASK-091 | Hitung gaji dan peringatan | G5 | [ ] menunggu N4 |
-| TASK-092 | Periode gaji dan persetujuan | G5 | [ ] |
-| TASK-093 | Slip gaji PDF | G5 | [ ] |
-| TASK-094 | Master pendukung | G5 | [ ] |
-| TASK-095 | Mutasi dan saldo stok | G5 | [ ] |
-| TASK-096 | Pembelian dan penerimaan barang | G5 | [ ] |
-| TASK-097 | Stok opname | G5 | [ ] |
-| TASK-098 | BOM, HPP, laba per pesanan | G5 | [ ] |
-| TASK-099 | Pengeluaran dan kas kecil | G5 | [ ] |
-| TASK-100 | Impor data awal | G5 | [ ] menunggu M1 |
-| TASK-101 | Arsip desain dan laporan pemasaran | G5 | [ ] |
-| TASK-102 | Layar gaji dan stok Android dan web | G5 | [ ] |
-| TASK-110 | API katalog publik dan kalkulator situs | G6 | [ ] |
-| TASK-111 | Kanal digital | G6 | [ ] |
-| TASK-112 | Aplikasi member | G6 | [ ] menunggu D5 |
-| TASK-113 | Fitur lanjutan (dirinci saat dimulai) | G6 | [ ] |
+Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.md`: Frontend (layar dengan data contoh, disetujui Owner) → Backend (API dan basis data, sambungkan layar) → Testing → Deploy (staging, lalu produksi dengan persetujuan Owner). Campuran berarti kedua tahap dalam satu task, tetap berurutan frontend lalu backend.
+
+| No | Task | Judul | Fitur | Tahap | Status |
+|---|---|---|---|---|---|
+| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [ ] |
+| 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [ ] |
+| 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [ ] |
+| 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [ ] |
+| 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [ ] |
+| 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [ ] |
+| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] |
+| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] |
+| 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [ ] |
+| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
+| 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
+| 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
+| 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
+| 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
+| 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] |
+| 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
+| 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
+| 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] |
+| 20 | TASK-023 | Layar master produk dan harga (web) | G1 · Katalog dan harga | Frontend | [ ] |
+| 21 | TASK-019 | Master satuan dan konversi | G1 · Katalog dan harga | Backend | [ ] |
+| 22 | TASK-020 | Master produk dan data awal P01–W06 | G1 · Katalog dan harga | Backend | [ ] |
+| 23 | TASK-021 | Daftar harga dan kalkulator harga | G1 · Katalog dan harga | Backend | [ ] |
+| 24 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
+| 25 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
+| 26 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
+| 27 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
+| 28 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
+| 29 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
+| 30 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
+| 31 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
+| 32 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
+| 33 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
+| 34 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
+| 35 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
+| 36 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
+| 37 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
+| 38 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
+| 39 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
+| 40 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
+| 41 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
+| 42 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
+| 43 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
+| 44 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
+| 45 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
+| 46 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
+| 47 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
+| 48 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 49 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 50 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 51 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 52 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 53 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
+| 54 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
+| 55 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
+| 56 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
+| 57 | TASK-071 | Layar kasir Android | G4 · Kasir | Frontend | [ ] |
+| 58 | TASK-072 | Cetak struk Bluetooth | G4 · Kasir | Frontend | [ ] |
+| 59 | TASK-070 | Kasir (server) | G4 · Kasir | Backend | [ ] |
+| 60 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
+| 61 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
+| 62 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
+| 63 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
+| 64 | TASK-077 | Ringkasan Owner dan laporan | G4 · Laporan | Campuran | [ ] |
+| 65 | TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 · Laporan | Testing | [ ] |
+| 66 | TASK-079 | Animasi wajib | G4 · Animasi | Frontend | [ ] |
+| 67 | TASK-080 | Intro logo | G4 · Animasi | Frontend | [ ] menunggu H1 |
+| 68 | TASK-082 | Server staging, produksi, dan deploy otomatis | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
+| 69 | TASK-081 | Cadangan harian dan uji pemulihan | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu N5 |
+| 70 | TASK-083 | Rilis APK internal | G4 · Server, cadangan, rilis | Deploy | [ ] |
+| 71 | TASK-084 | UAT dan go-live | G4 · UAT dan go-live | Testing | [ ] |
+| 72 | TASK-102 | Layar gaji dan stok Android dan web | G5 · Layar G5 | Frontend | [ ] |
+| 73 | TASK-090 | Data karyawan dan pengaturan gaji | G5 · Gaji | Backend | [ ] |
+| 74 | TASK-091 | Hitung gaji dan peringatan | G5 · Gaji | Backend | [ ] menunggu N4 |
+| 75 | TASK-092 | Periode gaji dan persetujuan | G5 · Gaji | Backend | [ ] |
+| 76 | TASK-093 | Slip gaji PDF | G5 · Gaji | Backend | [ ] |
+| 77 | TASK-094 | Master pendukung | G5 · Stok dan biaya | Backend | [ ] |
+| 78 | TASK-095 | Mutasi dan saldo stok | G5 · Stok dan biaya | Backend | [ ] |
+| 79 | TASK-096 | Pembelian dan penerimaan barang | G5 · Stok dan biaya | Backend | [ ] |
+| 80 | TASK-097 | Stok opname | G5 · Stok dan biaya | Backend | [ ] |
+| 81 | TASK-098 | BOM, HPP, laba per pesanan | G5 · Stok dan biaya | Backend | [ ] |
+| 82 | TASK-099 | Pengeluaran dan kas kecil | G5 · Stok dan biaya | Backend | [ ] |
+| 83 | TASK-100 | Impor data awal | G5 · Data dan pemasaran | Backend | [ ] menunggu M1 |
+| 84 | TASK-101 | Arsip desain dan laporan pemasaran | G5 · Data dan pemasaran | Campuran | [ ] |
+| 85 | TASK-109 | Testing gelombang G5 | G5 · Uji dan deploy G5 | Testing | [ ] |
+| 86 | TASK-110 | API katalog publik dan kalkulator situs | G6 · Situs, kanal, member, lanjutan | Backend | [ ] |
+| 87 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 88 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
+| 89 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
 
 ---
 
@@ -2811,8 +2945,8 @@ Skill: Kerja Bertahap, Superpowers
 Berkas/area: `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh`, `docs/lingkungan.md` (baru)
 Langkah:
 1. Periksa semua alat di PRD 9.1 dengan perintah cek di tabel itu; catat versinya di `docs/lingkungan.md`.
-2. Jalankan skrip pasang skill sesuai sistem operasi.
-3. Pastikan semua skill di `docs/skill-pengembangan.md` terbaca, dan baca sekali isi skrip pembantu skill 12–14 (`/plugin` dan folder `.claude/skills/`).
+2. Jalankan skrip `scripts/pasang-skill.ps1` (Windows) untuk memasang 4 plugin dan memeriksa 15 skill yang sudah disertakan di repositori.
+3. Tutup dan buka ulang Claude Code; pastikan `/plugin` menampilkan 4 plugin dan semua skill di `docs/skill-pengembangan.md` terbaca (`/plugin` dan folder `.claude/skills/`).
 4. Catat versi Android setiap HP tim dan tablet di `docs/lingkungan.md`; bila ada yang di bawah Android 8.0, laporkan ke Owner sebelum TASK-003.
 5. Aktifkan perlindungan cabang `main` di GitHub (wajib pull request dan pemeriksaan hijau); bila belum bisa dari CLI, tulis langkahnya untuk Owner.
 Kriteria selesai:
@@ -2874,6 +3008,22 @@ Kriteria selesai:
 - [ ] KB-G
 Bergantung pada: TASK-002, TASK-003
 
+#### TASK-009: Kontrak API dan data contoh
+Fitur: F-002, F-003
+Tujuan: Menyiapkan pola kontrak API agar setiap fitur bisa dibangun frontend dulu dengan data contoh (`docs/alur-pengembangan.md`).
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Android Skills
+Berkas/area: `server/src/kontrak/`, `android/core/data/contoh/`, `server/src/contoh/`
+Langkah:
+1. Folder `server/src/kontrak/<modul>/` berisi skema Zod permintaan dan respons, kode galat, dan berkas data contoh JSON.
+2. Skrip yang mengekspor kontrak menjadi OpenAPI dan menyalin data contoh ke `android/core/data/contoh/`.
+3. Pola repositori palsu di Android (`Fake...Repository`) dan penyedia data contoh di web, dipilih lewat konfigurasi.
+4. Tes kontrak: data contoh wajib lolos validasi skema; contoh modul `kesehatan`.
+Kriteria selesai:
+- [ ] Data contoh yang tidak sesuai skema membuat tes gagal
+- [ ] Android dan web bisa beralih antara data contoh dan API lewat konfigurasi
+- [ ] KB-S, KB-A, KB-G
+Bergantung pada: TASK-004
+
 #### TASK-005: Sistem desain sekali jalan
 Fitur: F-005
 Tujuan: Menghasilkan sistem desain resmi DAD satu kali dan menerapkannya sebagai tema Android dan web.
@@ -2889,7 +3039,7 @@ Kriteria selesai:
 - [ ] Tema Android dan web memakai token yang sama nilainya
 - [ ] Tes kontras lulus; teal dan oranye tidak dipakai sebagai latar tulisan putih
 - [ ] KB-A, KB-S, KB-G
-Bergantung pada: TASK-004
+Bergantung pada: TASK-009
 
 #### TASK-006: Komponen dasar Android
 Fitur: F-006
@@ -2953,7 +3103,7 @@ Kriteria selesai:
 - [ ] Nomor HP ganda ditolak basis data
 - [ ] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-004
+Bergantung pada: TASK-018
 
 #### TASK-011: Login, sesi, kunci gagal login, blokir jarak jauh
 Fitur: F-010, F-012
@@ -3041,6 +3191,7 @@ Kriteria selesai:
 - [ ] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09)
 - [ ] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-017, TASK-018 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-015
 
 #### TASK-017: Login, PIN, dan sidik jari Android
@@ -3055,7 +3206,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Alur login, PIN, sidik jari, dan sesi dicabut teruji
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-012, TASK-007
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-009, TASK-007
 
 #### TASK-018: Layar pengguna, pengaturan, persetujuan (web)
 Fitur: F-012, F-015, F-016
@@ -3069,7 +3221,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Peran selain Owner tidak bisa membuka layar ini (tes Playwright)
 - [ ] KB-S, KB-L, KB-G
-Bergantung pada: TASK-016, TASK-008
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-017, TASK-008
 
 #### TASK-019: Master satuan dan konversi
 Fitur: F-017
@@ -3083,7 +3236,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Kode satuan ganda ditolak; konversi tanpa bahan atau kemasan ditolak (MST-01, MST-04)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-016
+Bergantung pada: TASK-023
 
 #### TASK-020: Master produk dan data awal P01–W06
 Fitur: F-018
@@ -3115,6 +3268,7 @@ Kriteria selesai:
 - [ ] Tes tabel contoh: banner 300 × 100 cm, stiker A3, kaos DTF 1 pcs (ditolak), nota 40 blok (diterima)
 - [ ] Tidak ada perhitungan uang dengan angka desimal
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-022, TASK-023 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-020
 
 #### TASK-022: Layar katalog dan kalkulator Android
@@ -3128,7 +3282,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-021, TASK-017
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-016
 
 #### TASK-023: Layar master produk dan harga (web)
 Fitur: F-018, F-019
@@ -3141,7 +3296,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05)
 - [ ] KB-S, KB-L, KB-G
-Bergantung pada: TASK-021, TASK-018
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-022
 
 #### TASK-024: Data pelanggan (server)
 Fitur: F-021
@@ -3156,7 +3312,8 @@ Kriteria selesai:
 - [ ] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
 - [ ] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-016
+- [ ] KB-K (tahap backend: layar TASK-025 tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-025
 
 #### TASK-025: Layar pelanggan Android dan web
 Fitur: F-021
@@ -3169,7 +3326,26 @@ Langkah:
 Kriteria selesai:
 - [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
 - [ ] KB-A, KB-S, KB-L, KB-G
-Bergantung pada: TASK-024, TASK-022
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-021
+
+#### TASK-029: Testing gelombang G1
+Fitur: semua fitur G1
+Tujuan: Membuktikan seluruh fitur G1 benar dari ujung ke ujung, lalu menyiapkan deploy staging.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Android Skills, security-and-hardening
+Berkas/area: `server/tes/e2e/`, `android/app-internal/src/androidTest/`, `docs/uat.md`
+Langkah:
+1. Tes ujung ke ujung untuk alur akun, katalog, kalkulator, pelanggan (web: Playwright; Android: tes UI Compose terhadap server uji).
+2. Tes jalur gagal per peran untuk semua endpoint gelombang ini.
+3. Uji manual di HP Android asli dan tablet; hasil dicatat di `docs/uat.md`.
+4. Jalankan skenario UAT U18, U19 dan seluruh tes gelombang sebelumnya (regresi).
+5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v0.1.0`.
+Kriteria selesai:
+- [ ] Semua tes ujung ke ujung dan regresi lulus
+- [ ] Hasil uji manual HP dan tablet tercatat
+- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
+- [ ] KB-G
+Bergantung pada: TASK-024
 
 ---
 
@@ -3186,7 +3362,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Inquiry tanpa pelanggan atau produk ditolak; survei hanya untuk item Jalur Proyek (PSN-10)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-024, TASK-021
+Bergantung pada: TASK-039
 
 #### TASK-031: Penawaran berversi, diskon, termin
 Fitur: F-031
@@ -3234,6 +3410,7 @@ Kriteria selesai:
 - [ ] Persetujuan versi lama ditolak bila ada versi lebih baru
 - [ ] Rate limit teruji (TTS-06)
 - [ ] KB-S, KB-L, KB-G
+- [ ] KB-K (tahap backend: layar TASK-039 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-032
 
 #### TASK-034: Pesanan dua jalur dan mesin status
@@ -3250,7 +3427,8 @@ Kriteria selesai:
 - [ ] Tes untuk setiap transisi sah dan contoh transisi tidak sah yang ditolak (PSN-02)
 - [ ] Masuk `PROSES_DESAIN`/`PRODUKSI` tanpa DP terverifikasi ditolak (PSN-04, R06)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-033
+- [ ] KB-K (tahap backend: layar TASK-040 tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-040
 
 #### TASK-035: Penomoran dokumen dan invoice
 Fitur: F-035
@@ -3267,7 +3445,7 @@ Kriteria selesai:
 - [ ] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
 - [ ] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-034
+Bergantung pada: TASK-042
 
 #### TASK-036: Pencatatan pembayaran dan alokasi
 Fitur: F-036
@@ -3314,6 +3492,7 @@ Kriteria selesai:
 - [ ] Setelah pembalik, saldo benar dan catatan asal tetap terlihat (U10)
 - [ ] Pemicu basis data menolak `UPDATE`/`DELETE` pada nilai pembayaran (R02)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-041, TASK-042 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-037
 
 #### TASK-039: Layar inquiry dan penawaran Android
@@ -3328,7 +3507,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Formulir setengah jadi tersimpan sebagai draf saat kembali
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-033, TASK-025
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-029
 
 #### TASK-040: Layar pesanan Android
 Fitur: F-034
@@ -3342,7 +3522,8 @@ Kriteria selesai:
 - [ ] Posisi gulir dan saringan pulih saat kembali dari detail
 - [ ] Tindakan yang tidak diizinkan peran tidak tampil, dan server tetap menolak bila dipanggil
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-034, TASK-039
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-033
 
 #### TASK-041: Layar pembayaran dan verifikasi Android
 Fitur: F-036, F-037
@@ -3357,7 +3538,8 @@ Kriteria selesai:
 - [ ] Ketukan ganda tidak menghasilkan dua pembayaran
 - [ ] Unggahan yang gagal terkirim ulang otomatis
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-038, TASK-040
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-034
 
 #### TASK-042: Layar penawaran, pesanan, pembayaran (web)
 Fitur: F-031, F-034, F-036
@@ -3370,7 +3552,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Alur U01 bagian uang bisa dijalankan sepenuhnya dari web (tes Playwright)
 - [ ] KB-S, KB-L, KB-G
-Bergantung pada: TASK-038, TASK-023
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-041
 
 #### TASK-043: Perubahan order dan pembatalan
 Fitur: F-038
@@ -3385,6 +3568,24 @@ Kriteria selesai:
 - [ ] U13 lulus; perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi
 - [ ] KB-S, KB-A, KB-L, KB-G
 Bergantung pada: TASK-041, TASK-042
+
+#### TASK-049: Testing gelombang G2
+Fitur: semua fitur G2
+Tujuan: Membuktikan seluruh fitur G2 benar dari ujung ke ujung, lalu menyiapkan deploy staging.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Android Skills, security-and-hardening
+Berkas/area: `server/tes/e2e/`, `android/app-internal/src/androidTest/`, `docs/uat.md`
+Langkah:
+1. Tes ujung ke ujung untuk alur penawaran, pesanan, invoice, pembayaran, pembatalan (web: Playwright; Android: tes UI Compose terhadap server uji).
+2. Tes jalur gagal per peran untuk semua endpoint gelombang ini.
+3. Uji manual di HP Android asli dan tablet; hasil dicatat di `docs/uat.md`.
+4. Jalankan skenario UAT U05–U10, U13 dan seluruh tes gelombang sebelumnya (regresi).
+5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v0.2.0`.
+Kriteria selesai:
+- [ ] Semua tes ujung ke ujung dan regresi lulus
+- [ ] Hasil uji manual HP dan tablet tercatat
+- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
+- [ ] KB-G
+Bergantung pada: TASK-043
 
 ---
 
@@ -3403,7 +3604,7 @@ Kriteria selesai:
 - [ ] Jenis file berbahaya dan ukuran berlebih ditolak
 - [ ] File tidak bisa diakses tanpa hak atau tautan yang sah
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-043
+Bergantung pada: TASK-055
 
 #### TASK-051: Desain berversi dan jatah revisi
 Fitur: F-051
@@ -3418,6 +3619,7 @@ Langkah:
 Kriteria selesai:
 - [ ] U11 lulus (revisi keempat produk cetak meminta biaya tambahan)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-055 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-050
 
 #### TASK-052: SPK dan antrean produksi (server)
@@ -3432,7 +3634,8 @@ Langkah:
 Kriteria selesai:
 - [ ] SPK sebelum DP terverifikasi atau sebelum desain disetujui ditolak (U06)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-051
+- [ ] KB-K (tahap backend: layar TASK-056 tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-056
 
 #### TASK-053: QC (server)
 Fitur: F-053
@@ -3446,7 +3649,7 @@ Langkah:
 Kriteria selesai:
 - [ ] U12 lulus; QC Jalur Proyek tanpa foto ditolak
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-052
+Bergantung pada: TASK-057
 
 #### TASK-054: Serah terima dan instalasi (server)
 Fitur: F-054
@@ -3460,6 +3663,7 @@ Langkah:
 Kriteria selesai:
 - [ ] U07 lulus (saldo belum nol ditolak)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-057 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-053
 
 #### TASK-055: Layar desain Android
@@ -3472,7 +3676,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Bima tidak melihat data pembayaran
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-051, TASK-040
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-049
 
 #### TASK-056: Layar SPK dan antrean Android
 Fitur: F-052
@@ -3485,7 +3690,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Foto tetap terkirim setelah koneksi pulih
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-052, TASK-055
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-051
 
 #### TASK-057: Layar QC dan serah terima Android
 Fitur: F-053, F-054
@@ -3498,7 +3704,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-054, TASK-056
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-052
 
 #### TASK-058: Tautan status lengkap
 Fitur: F-055
@@ -3581,6 +3788,24 @@ Kriteria selesai:
 - [ ] KB-S, KB-L, KB-G
 Bergantung pada: TASK-062
 
+#### TASK-069: Testing gelombang G3
+Fitur: semua fitur G3
+Tujuan: Membuktikan seluruh fitur G3 benar dari ujung ke ujung, lalu menyiapkan deploy staging.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Android Skills, security-and-hardening
+Berkas/area: `server/tes/e2e/`, `android/app-internal/src/androidTest/`, `docs/uat.md`
+Langkah:
+1. Tes ujung ke ujung untuk alur desain, SPK, QC, serah terima, tautan status, WhatsApp, komplain (web: Playwright; Android: tes UI Compose terhadap server uji).
+2. Tes jalur gagal per peran untuk semua endpoint gelombang ini.
+3. Uji manual di HP Android asli dan tablet; hasil dicatat di `docs/uat.md`.
+4. Jalankan skenario UAT U01–U03, U06, U07, U11, U12 dan seluruh tes gelombang sebelumnya (regresi).
+5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v0.3.0`.
+Kriteria selesai:
+- [ ] Semua tes ujung ke ujung dan regresi lulus
+- [ ] Hasil uji manual HP dan tablet tercatat
+- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
+- [ ] KB-G
+Bergantung pada: TASK-063
+
 ---
 
 ### G4 Toko harian
@@ -3598,7 +3823,8 @@ Langkah:
 Kriteria selesai:
 - [ ] U04 dan U14 lulus di tingkat server
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-063
+- [ ] KB-K (tahap backend: layar TASK-071, TASK-072 tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-072
 
 #### TASK-071: Layar kasir Android
 Fitur: F-070, F-072
@@ -3614,7 +3840,8 @@ Kriteria selesai:
 - [ ] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
 - [ ] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-070
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-069
 
 #### TASK-072: Cetak struk Bluetooth
 Fitur: F-071
@@ -3630,6 +3857,7 @@ Kriteria selesai:
 - [ ] Struk tercetak di printer toko (uji manual, foto di pull request)
 - [ ] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan
 - [ ] KB-A, KB-L, KB-G
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-071
 
 #### TASK-073: Absensi (server)
@@ -3645,7 +3873,8 @@ Langkah:
 Kriteria selesai:
 - [ ] U15 lulus (di luar radius ditolak) dengan titik dan radius uji
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-070
+- [ ] KB-K (tahap backend: layar TASK-074 tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-074
 
 #### TASK-074: Layar absensi Android
 Fitur: F-073
@@ -3658,7 +3887,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Lokasi tidak diambil di luar saat absen (tidak ada layanan latar belakang lokasi)
 - [ ] KB-A, KB-L, KB-G
-Bergantung pada: TASK-073
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-070
 
 #### TASK-075: Izin, cuti, lembur, koreksi, rekap
 Fitur: F-074
@@ -3672,7 +3902,7 @@ Langkah:
 Kriteria selesai:
 - [ ] U16 lulus (lembur tanpa pengajuan tidak dihitung)
 - [ ] KB-S, KB-D, KB-A, KB-L, KB-G
-Bergantung pada: TASK-074
+Bergantung pada: TASK-073
 
 #### TASK-076: Checklist SOP harian
 Fitur: F-075
@@ -3751,22 +3981,26 @@ Langkah:
 Kriteria selesai:
 - [ ] Uji pemulihan tercatat berhasil
 - [ ] KB-G
-Bergantung pada: TASK-078, keputusan N5
+Bergantung pada: TASK-082, keputusan N5
 
-#### TASK-082: Server produksi dan HTTPS [menunggu keputusan D2]
+#### TASK-082: Server staging, produksi, dan deploy otomatis [menunggu keputusan D2]
 Fitur: F-080
-Tujuan: Sistem berjalan di internet dengan aman dan sesuai anggaran.
-Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, observability-and-instrumentation, security-and-hardening
-Berkas/area: `docs/operasional/server.md`, berkas konfigurasi penyebaran
+Tujuan: Menyiapkan tahap deploy di `docs/alur-pengembangan.md`: staging otomatis setelah merge, produksi lewat rilis bertag dengan persetujuan Owner.
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, ci-cd-and-automation, observability-and-instrumentation, security-and-hardening
+Berkas/area: `.github/workflows/deploy-staging.yml`, `.github/workflows/deploy-produksi.yml`, `docs/operasional/server.md`
 Langkah:
-1. Siapkan paket Hostinger yang diputuskan (kemungkinan VPS): Node.js, PostgreSQL, HTTPS, firewall, pengguna non-root.
-2. Variabel lingkungan produksi; migrasi; akun Owner awal; domain atau subdomain untuk API dan tautan status.
-3. Catat biaya bulanan dan pastikan ≤ Rp500.000 (NFR-13).
+1. Siapkan paket Hostinger yang diputuskan (kemungkinan VPS): Node.js, PostgreSQL, HTTPS, firewall, pengguna non-root. Staging dan produksi terpisah (basis data dan subdomain berbeda), staging hanya berisi data contoh.
+2. GitHub Environment `staging` (otomatis) dan `produksi` (wajib persetujuan Surya); rahasia server disimpan di Environment, bukan di repositori.
+3. Alur deploy staging setiap merge ke `main`: build, migrasi, jalankan ulang, cek `GET /api/v1/kesehatan`.
+4. Alur deploy produksi dari tag `v*`: cadangan basis data dulu, migrasi, jalankan ulang, cek kesehatan, kembali ke rilis sebelumnya bila gagal.
+5. Varian APK `staging` yang menunjuk server staging.
+6. Catat biaya bulanan dan pastikan ≤ Rp500.000 (NFR-13).
 Kriteria selesai:
-- [ ] `GET /api/v1/kesehatan` hijau lewat HTTPS
-- [ ] Langkah penyebaran ulang tertulis dan teruji
+- [ ] Merge ke `main` otomatis memperbarui staging; `GET /api/v1/kesehatan` hijau lewat HTTPS
+- [ ] Deploy produksi tidak berjalan tanpa persetujuan Surya
+- [ ] Uji kembali ke rilis sebelumnya berhasil
 - [ ] KB-G
-Bergantung pada: TASK-081, keputusan D2
+Bergantung pada: TASK-004, keputusan D2. **Kerjakan segera setelah D2 diputuskan**, boleh disisipkan di gelombang mana pun.
 
 #### TASK-083: Rilis APK internal
 Fitur: F-080
@@ -3794,7 +4028,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Semua skenario relevan lulus dan disetujui Owner
 - [ ] KB-G
-Bergantung pada: TASK-083
+Bergantung pada: TASK-083, TASK-081
 
 ---
 
@@ -3811,7 +4045,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Akhir training lebih dari 3 bulan ditolak
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-084
+Bergantung pada: TASK-102
 
 #### TASK-091: Hitung gaji dan peringatan [menunggu keputusan N4]
 Fitur: F-091
@@ -3851,6 +4085,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Karyawan tidak bisa membuka slip orang lain (tes hak akses)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-102 (gaji) tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-092
 
 #### TASK-094: Master pendukung
@@ -3863,7 +4098,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Kode ganda ditolak
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-084
+Bergantung pada: TASK-093
 
 #### TASK-095: Mutasi dan saldo stok
 Fitur: F-095
@@ -3915,6 +4150,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Satu produk uji dihitung ulang sama dengan hitungan manual (HPP-03)
 - [ ] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-102 (stok) tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-097
 
 #### TASK-099: Pengeluaran dan kas kecil
@@ -3928,7 +4164,8 @@ Langkah:
 Kriteria selesai:
 - [ ] Pengeluaran di atas batas tidak bisa dibayar sebelum disetujui
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-084
+- [ ] KB-K (tahap backend: layar TASK-102 (pengeluaran) tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-098
 
 #### TASK-100: Impor data awal [menunggu keputusan M1]
 Fitur: F-100
@@ -3957,15 +4194,35 @@ Bergantung pada: TASK-084
 
 #### TASK-102: Layar gaji dan stok Android dan web
 Fitur: F-090 sampai F-099
-Tujuan: Modul G5 bisa dipakai dari HP dan komputer.
+Tujuan: Layar G5 dibuat lebih dulu dengan data contoh (tahap frontend), lalu disambungkan oleh task backend G5.
 Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
 Berkas/area: `android/fitur/gaji/`, `android/fitur/stok/`, `server/src/app/(kelola)/`
 Langkah:
 1. Pecah menjadi TASK-102a (gaji), TASK-102b (stok dan pembelian), TASK-102c (pengeluaran) sebelum mulai.
+2. Tulis kontrak API G5 dan data contohnya; bangun layar dengan data contoh.
 Kriteria selesai:
 - [ ] Ditetapkan di task pecahan
 - [ ] KB-A, KB-S, KB-L, KB-G
-Bergantung pada: TASK-093, TASK-098, TASK-099
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-084
+
+#### TASK-109: Testing gelombang G5
+Fitur: semua fitur G5
+Tujuan: Membuktikan seluruh fitur G5 benar dari ujung ke ujung, lalu menyiapkan deploy staging.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Android Skills, security-and-hardening
+Berkas/area: `server/tes/e2e/`, `android/app-internal/src/androidTest/`, `docs/uat.md`
+Langkah:
+1. Tes ujung ke ujung untuk alur gaji, stok, pembelian, HPP, pengeluaran (web: Playwright; Android: tes UI Compose terhadap server uji).
+2. Tes jalur gagal per peran untuk semua endpoint gelombang ini.
+3. Uji manual di HP Android asli dan tablet; hasil dicatat di `docs/uat.md`.
+4. Jalankan skenario UAT U17, U20, U23 dan seluruh tes gelombang sebelumnya (regresi).
+5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v1.1.0`.
+Kriteria selesai:
+- [ ] Semua tes ujung ke ujung dan regresi lulus
+- [ ] Hasil uji manual HP dan tablet tercatat
+- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
+- [ ] KB-G
+Bergantung pada: TASK-099, TASK-101
 
 ---
 
@@ -4017,7 +4274,7 @@ Bergantung pada: TASK-084 dan keputusan terkait
 
 ---
 
-# 13. Keputusan terbuka
+# 14. Keputusan terbuka
 
 Sumber: `docs/keputusan-terbuka.md`
 
