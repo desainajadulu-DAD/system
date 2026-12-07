@@ -22,7 +22,8 @@ Tidak ada cara yang menjamin aplikasi bebas bug sama sekali. Skill ini menekan b
 
 ### Langkah 1 — Pahami
 
-1. Baca task di `docs/TASKS.md`: tujuan, skill, kriteria selesai, ketergantungan.
+1. Baca task di `docs/TASKS.md`: tujuan, skill, kriteria selesai, ketergantungan, dan **Tahap** di tabel urutan (Frontend, Backend, Testing, Deploy, Campuran, atau Fondasi).
+1a. Ikuti aturan tahap di `docs/alur-pengembangan.md`: frontend memakai data contoh sesuai kontrak dan menunggu persetujuan Owner; backend memenuhi kontrak dan menyambungkan layar; deploy produksi hanya dengan rilis bertag dan persetujuan Owner.
 2. Pastikan task yang menjadi ketergantungan sudah selesai.
 3. Baca **hanya** bagian dokumen yang dirujuk task.
 4. Tulis ringkasan rencana 3–7 poin. Jika ada yang tidak jelas, berhenti dan tanyakan.
@@ -74,10 +75,11 @@ Bila tersedia, gunakan alur tinjauan kode Superpowers.
 
 ### Langkah 7 — Serahkan
 
-1. Commit terakhir, push cabang, buka pull request.
-2. Deskripsi pull request: task yang dikerjakan, ringkasan perubahan, hasil setiap perintah gerbang kualitas, dan cara menguji manual di HP.
-3. Tandai task di `docs/TASKS.md` sebagai menunggu tinjauan Owner.
-4. Sarankan `/clear` sebelum task berikutnya.
+1. Commit terakhir, push cabang, buka pull request dengan templat `.github/pull_request_template.md`.
+2. Beri label tahap (`tahap:frontend`, `tahap:backend`, `tahap:testing`, `tahap:deploy`) dan label gelombang (`G0`–`G6`).
+3. Deskripsi pull request: task yang dikerjakan, ringkasan perubahan, hasil setiap perintah gerbang kualitas, cara menguji manual di HP, dan tangkapan layar untuk tahap frontend.
+4. Tandai task di `docs/TASKS.md` sebagai menunggu tinjauan Owner.
+5. Sarankan `/clear` sebelum task berikutnya.
 
 ## Bila terjadi galat atau bug
 
