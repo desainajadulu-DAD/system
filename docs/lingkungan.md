@@ -51,14 +51,19 @@ Versi dibaca dengan `adb shell getprop ro.build.version.release` dan `ro.build.v
 |---|---|---|---|---|---|
 | HP tim dan tablet | Tim DAD | belum dicatat | 16 | 36 | Dilaporkan Owner pada 7 Desember 2026; di atas batas minimal Android 8.0. Model per perangkat dan cek `adb` menyusul |
 
-## 5. Perlindungan cabang `main` (langkah untuk Owner)
+## 5. Perlindungan cabang `main`
 
-Perlindungan cabang belum aktif. Di TASK-001, perintah `gh api` untuk mengaktifkannya ditolak oleh pengaman Claude Code, jadi langkah ini dikerjakan Owner dari GitHub:
+**Belum aktif.** Pada 7 Desember 2026 perintah berikut dijalankan atas permintaan Owner:
 
-1. Buka https://github.com/desainajadulu-DAD/system/settings/branches dengan akun `desainajadulu-DAD`.
-2. Klik **Add branch ruleset** (atau **Add classic branch protection rule**), lalu isi pola cabang `main`.
-3. Centang **Require a pull request before merging**.
-4. Centang **Require status checks to pass**. Pemeriksaan GitHub Actions baru tersedia setelah TASK-004; setelah itu pilih pemeriksaan gerbang kualitas sebagai wajib.
-5. Centang **Block force pushes** dan larang penghapusan cabang, lalu simpan.
+```text
+gh api -X PUT repos/desainajadulu-DAD/system/branches/main/protection
+  (wajib pull request, wajib lulus pemeriksaan "Periksa repositori", tanpa force push dan hapus cabang)
+```
 
-Catatan: repositori ini privat. Bila GitHub menampilkan pesan bahwa fitur ini butuh paket berbayar (GitHub Pro atau Team), catat sebagai keputusan terbuka untuk Owner.
+GitHub menjawab HTTP 403: "Upgrade to GitHub Pro or make this repository public to enable this feature." Repositori privat di paket gratis tidak bisa memakai perlindungan cabang. Dicatat sebagai keputusan terbuka **D6** di `docs/keputusan-terbuka.md`.
+
+Bila Owner berlangganan GitHub Pro, jalankan ulang perintah di atas atau atur dari https://github.com/desainajadulu-DAD/system/settings/branches dengan isian yang sama. Pemeriksaan `server.yml` dan `android.yml` dari TASK-004 ditambahkan sebagai pemeriksaan wajib setelah tersedia.
+
+## 6. Pemeriksaan otomatis GitHub Actions
+
+Alur `.github/workflows/repositori.yml` (pemeriksaan "Periksa repositori") berjalan di setiap pull request dan push ke `main`: dokumen wajib ada, 15 skill proyek lengkap, `.claude/settings.json` berisi 4 plugin, dan `skills-lock.json` valid. Gerbang kualitas server dan Android dibuat di TASK-004.
