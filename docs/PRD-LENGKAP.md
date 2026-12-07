@@ -2945,8 +2945,8 @@ Skill: Kerja Bertahap, Superpowers
 Berkas/area: `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh`, `docs/lingkungan.md` (baru)
 Langkah:
 1. Periksa semua alat di PRD 9.1 dengan perintah cek di tabel itu; catat versinya di `docs/lingkungan.md`.
-2. Jalankan skrip pasang skill sesuai sistem operasi.
-3. Pastikan semua skill di `docs/skill-pengembangan.md` terbaca, dan baca sekali isi skrip pembantu skill 12–14 (`/plugin` dan folder `.claude/skills/`).
+2. Jalankan skrip `scripts/pasang-skill.ps1` (Windows) untuk memasang 4 plugin dan memeriksa 15 skill yang sudah disertakan di repositori.
+3. Tutup dan buka ulang Claude Code; pastikan `/plugin` menampilkan 4 plugin dan semua skill di `docs/skill-pengembangan.md` terbaca (`/plugin` dan folder `.claude/skills/`).
 4. Catat versi Android setiap HP tim dan tablet di `docs/lingkungan.md`; bila ada yang di bawah Android 8.0, laporkan ke Owner sebelum TASK-003.
 5. Aktifkan perlindungan cabang `main` di GitHub (wajib pull request dan pemeriksaan hijau); bila belum bisa dari CLI, tulis langkahnya untuk Owner.
 Kriteria selesai:

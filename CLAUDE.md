@@ -106,7 +106,8 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
 | `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
-| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP (Windows; Linux/macOS) |
-| `.claude/skills/` | Skill khusus proyek: PRD Profesional, Kerja Bertahap, DAD Postgres |
+| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Memeriksa alat, memasang 4 plugin, dan memastikan 15 skill lengkap (Windows; Linux/macOS) |
+| `.claude/skills/` | 15 skill yang sudah diuji dan disertakan (3 buatan proyek, 12 dari repo MIT); lisensi di tiap folder |
+| `.claude/settings.json`, `skills-lock.json` | Daftar plugin proyek dan kunci versi skill |
 | `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |
 | `android/` | Aplikasi internal dan aplikasi member (dibuat di TASK-003) |
