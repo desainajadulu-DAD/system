@@ -71,3 +71,6 @@ export function responsGalat(galat: unknown): Response {
 
   return Response.json(isi, { status, headers: { "Cache-Control": "no-store" } });
 }
+
+// SENGAJA MELANGGAR LINT (bukti TASK-004, akan dihapus)
+export const contohLanggar: any = 1;
