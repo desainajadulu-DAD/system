@@ -146,7 +146,7 @@ Berkas/area: `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh`, `docs/lingku
 Langkah:
 1. Periksa semua alat di PRD 9.1 dengan perintah cek di tabel itu; catat versinya di `docs/lingkungan.md`.
 2. Jalankan skrip pasang skill sesuai sistem operasi.
-3. Pastikan delapan skill di `docs/skill-pengembangan.md` terbaca (`/plugin` dan folder `.claude/skills/`).
+3. Pastikan semua skill di `docs/skill-pengembangan.md` terbaca, dan baca sekali isi skrip pembantu skill 12–14 (`/plugin` dan folder `.claude/skills/`).
 4. Catat versi Android setiap HP tim dan tablet di `docs/lingkungan.md`; bila ada yang di bawah Android 8.0, laporkan ke Owner sebelum TASK-003.
 5. Aktifkan perlindungan cabang `main` di GitHub (wajib pull request dan pemeriksaan hijau); bila belum bisa dari CLI, tulis langkahnya untuk Owner.
 Kriteria selesai:
@@ -159,7 +159,7 @@ Bergantung pada: —
 ### TASK-002: Fondasi server Next.js
 Fitur: F-002
 Tujuan: Kerangka server yang sudah punya pemeriksa kode, tes, dan basis data lokal sebelum ada fitur.
-Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, DAD Postgres, Postgres Best Practices, Database Migrations
 Berkas/area: `server/`, `docker-compose.yml`, `.env.example`
 Langkah:
 1. Buat aplikasi Next.js (App Router, TypeScript `strict`) di `server/` dengan struktur PRD 8.3.
@@ -195,7 +195,7 @@ Bergantung pada: TASK-001
 ### TASK-004: GitHub Actions gerbang kualitas
 Fitur: F-004
 Tujuan: Setiap pull request otomatis menjalankan semua gerbang kualitas.
-Skill: Kerja Bertahap, Superpowers
+Skill: Kerja Bertahap, Superpowers, ci-cd-and-automation
 Berkas/area: `.github/workflows/server.yml`, `.github/workflows/android.yml`
 Langkah:
 1. Alur server: instal, lint, typecheck, migrasi maju dan mundur ke PostgreSQL layanan CI, tes, `npm audit --audit-level=high`.
@@ -277,7 +277,7 @@ Bergantung pada: TASK-005
 ### TASK-010: Skema akun, peran, sesi
 Fitur: F-010, F-013
 Tujuan: Tabel akses sebagai dasar semua modul.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/db/migrasi/`, `server/src/modul/akses/`
 Langkah:
 1. Migrasi `pengguna`, `peran`, `hak_akses`, `peran_pengguna`, `sesi`, `perangkat` (PRD 6.2) dengan `UNIQUE` nomor HP.
@@ -334,7 +334,7 @@ Bergantung pada: TASK-011
 ### TASK-014: Jejak audit append-only
 Fitur: F-014
 Tujuan: Satu cara mencatat tindakan sensitif yang tidak bisa diubah siapa pun.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/audit/`
 Langkah:
 1. Tabel `jejak_audit` dengan pemicu yang menolak `UPDATE` dan `DELETE`.
@@ -349,7 +349,7 @@ Bergantung pada: TASK-013
 ### TASK-015: Pengaturan sistem dengan riwayat
 Fitur: F-015
 Tujuan: Semua angka bisnis yang bisa berubah disimpan di pengaturan.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/pengaturan/`
 Langkah:
 1. Tabel `pengaturan` (kunci, nilai bertipe, tanggal berlaku) dan `riwayat_pengaturan`.
@@ -365,7 +365,7 @@ Bergantung pada: TASK-014
 ### TASK-016: Antrean persetujuan
 Fitur: F-016
 Tujuan: Satu mekanisme persetujuan untuk diskon, harga, refund, void, pembatalan, dan lainnya.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/persetujuan/`
 Langkah:
 1. Tabel `persetujuan` dan `langkah_persetujuan` dengan `CHECK` pemohon ≠ penyetuju.
@@ -408,7 +408,7 @@ Bergantung pada: TASK-016, TASK-008
 ### TASK-019: Master satuan dan konversi
 Fitur: F-017
 Tujuan: Satuan resmi dan konversi terverifikasi.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/master/satuan`
 Langkah:
 1. Tabel `satuan` dengan data awal semua kode di `02-master-satuan.md` bagian 2 ditambah `BLOK`.
@@ -422,7 +422,7 @@ Bergantung pada: TASK-016
 ### TASK-020: Master produk dan data awal P01–W06
 Fitur: F-018
 Tujuan: Katalog produk dua jalur dengan validasi aktivasi.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/master/produk`
 Langkah:
 1. Tabel `kategori`, `produk`, `varian_produk` sesuai MST-02 (MOQ dan kelipatan terpisah; jalur `CETAK`/`PROYEK`; penanda "boleh kasir").
@@ -438,7 +438,7 @@ Bergantung pada: TASK-019
 ### TASK-021: Daftar harga dan kalkulator harga
 Fitur: F-019, F-020
 Tujuan: Harga resmi dengan riwayat dan kalkulator yang menolak jumlah tidak sah.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/master/harga`
 Langkah:
 1. Tabel `daftar_harga` dan `item_daftar_harga` (per produk, varian, rentang jumlah); perubahan lewat persetujuan; harga lama tersimpan.
@@ -480,7 +480,7 @@ Bergantung pada: TASK-021, TASK-018
 ### TASK-024: Data pelanggan (server)
 Fitur: F-021
 Tujuan: Data pelanggan minimal dengan izin dan perlindungan privasi.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/pelanggan`
 Langkah:
 1. Tabel `pelanggan`, `alamat_pelanggan`, `izin_pelanggan`, `saldo_pelanggan` (PLG-01, PLG-03).
@@ -512,7 +512,7 @@ Bergantung pada: TASK-024, TASK-022
 ### TASK-030: Inquiry dan survei lokasi
 Fitur: F-030
 Tujuan: Brief pelanggan tercatat lengkap sebelum penawaran.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/penjualan/inquiry`
 Langkah:
 1. Tabel `inquiry` (butir brief SOP bagian 3, sumber pelanggan, daftar pertanyaan terbuka) dan `survei` (jadwal, petugas, hasil ukur, foto, titik Google Maps).
@@ -525,7 +525,7 @@ Bergantung pada: TASK-024, TASK-021
 ### TASK-031: Penawaran berversi, diskon, termin
 Fitur: F-031
 Tujuan: Penawaran lengkap sesuai SOP yang terkunci setelah dikirim.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/penjualan/penawaran`
 Langkah:
 1. Tabel `penawaran`, `versi_penawaran`, `item_penawaran` (salinan spesifikasi dan harga), `termin_penawaran`.
@@ -573,7 +573,7 @@ Bergantung pada: TASK-032
 ### TASK-034: Pesanan dua jalur dan mesin status
 Fitur: F-034
 Tujuan: Pesanan dibuat dari penawaran yang disetujui dan hanya berpindah status lewat transisi sah.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/pesanan`
 Langkah:
 1. Tabel `pesanan`, `item_pesanan` (salinan dari versi penawaran), `pekerjaan` per jalur.
@@ -589,7 +589,7 @@ Bergantung pada: TASK-033
 ### TASK-035: Penomoran dokumen dan invoice
 Fitur: F-035
 Tujuan: Invoice DP, termin, dan pelunasan dengan nomor berurutan yang tidak bisa dipakai ulang.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/keuangan/invoice`
 Langkah:
 1. Tabel penghitung nomor per jenis dokumen per tahun dengan kunci baris (R13).
@@ -606,7 +606,7 @@ Bergantung pada: TASK-034
 ### TASK-036: Pencatatan pembayaran dan alokasi
 Fitur: F-036
 Tujuan: Ayura mencatat pembayaran dengan bukti; uang selalu terhubung ke invoice.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/keuangan/pembayaran`
 Langkah:
 1. Tabel `pembayaran`, `alokasi_pembayaran`, `dana_belum_teridentifikasi`; metode dari BYR-03.
@@ -622,7 +622,7 @@ Bergantung pada: TASK-035
 ### TASK-037: Verifikasi pembayaran dua orang
 Fitur: F-036
 Tujuan: Pembayaran sah hanya setelah diverifikasi orang lain dari mutasi.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Code Review
 Berkas/area: `server/src/modul/keuangan/pembayaran`
 Langkah:
 1. Endpoint verifikasi dan tolak (dengan alasan) untuk Manager; Owner untuk pembayaran yang dicatat Manager.
@@ -638,7 +638,7 @@ Bergantung pada: TASK-036
 ### TASK-038: Pembalik, nota kredit, refund
 Fitur: F-037
 Tujuan: Semua koreksi uang lewat transaksi baru yang merujuk transaksi asal.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Code Review
 Berkas/area: `server/src/modul/keuangan/koreksi`
 Langkah:
 1. Pembalik pembayaran (`DIBALIK`) dengan alasan dan `merujuk_id`; tidak ada endpoint ubah atau hapus pembayaran.
@@ -709,7 +709,7 @@ Bergantung pada: TASK-038, TASK-023
 ### TASK-043: Perubahan order dan pembatalan
 Fitur: F-038
 Tujuan: Perubahan setelah disetujui dan pembatalan berjalan terkendali.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices
 Berkas/area: `server/src/modul/pesanan/perubahan`, layar Android dan web terkait
 Langkah:
 1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
@@ -727,7 +727,7 @@ Bergantung pada: TASK-041, TASK-042
 ### TASK-050: Penyimpanan berkas dan unggah file pelanggan
 Fitur: F-050
 Tujuan: File asli pelanggan dan foto kerja tersimpan aman.
-Skill: Kerja Bertahap, Vercel React Best Practices
+Skill: Kerja Bertahap, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/berkas`
 Langkah:
 1. Antarmuka `PenyimpananBerkas` dengan implementasi disk lokal (bisa diganti penyimpanan S3-compatible nanti).
@@ -742,7 +742,7 @@ Bergantung pada: TASK-043
 ### TASK-051: Desain berversi dan jatah revisi
 Fitur: F-051
 Tujuan: Persetujuan desain sah dan revisi terhitung.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/desain`
 Langkah:
 1. Tabel `versi_desain`, `catatan_revisi`; status PRD 5.3.
@@ -757,7 +757,7 @@ Bergantung pada: TASK-050
 ### TASK-052: SPK dan antrean produksi (server)
 Fitur: F-052
 Tujuan: SPK hanya terbit bila syarat terpenuhi dan progres tercatat.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/produksi`
 Langkah:
 1. Tabel `spk`, `tahap_spk`, `log_produksi`, `foto_progres`; syarat SPK-01.
@@ -771,7 +771,7 @@ Bergantung pada: TASK-051
 ### TASK-053: QC (server)
 Fitur: F-053
 Tujuan: Pemeriksaan hasil dengan checklist dan foto sebelum ditagih lunas.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/qc`
 Langkah:
 1. `templat_qc`, `butir_templat_qc` dengan data awal butir SOP bagian 10 per jenis produk.
@@ -785,7 +785,7 @@ Bergantung pada: TASK-052
 ### TASK-054: Serah terima dan instalasi (server)
 Fitur: F-054
 Tujuan: Barang hanya keluar setelah lunas, dengan bukti.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/serah-terima`
 Langkah:
 1. Tabel `serah_terima`, `item_serah_terima`, `log_instalasi`, `garansi`.
@@ -837,7 +837,7 @@ Bergantung pada: TASK-054, TASK-056
 ### TASK-058: Tautan status lengkap
 Fitur: F-055
 Tujuan: Pelanggan melihat seluruh perjalanan pesanannya tanpa bertanya.
-Skill: Kerja Bertahap, Vercel React Best Practices
+Skill: Kerja Bertahap, Vercel React Best Practices, Motion.dev Animations
 Berkas/area: `server/src/app/s/[kode]/`
 Langkah:
 1. Semua bagian TTS-02: ringkasan, garis waktu (animasi garis progres), desain, foto progres, pembayaran dan unduhan, serah terima, bantuan.
@@ -880,7 +880,7 @@ Bergantung pada: TASK-059
 ### TASK-061: Komplain dan garansi
 Fitur: F-058
 Tujuan: Keluhan pelanggan tertangani sampai tuntas dengan bukti.
-Skill: Kerja Bertahap, Postgres Best Practices, Material 3
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Material 3, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/komplain`, `android/fitur/komplain/`
 Langkah:
 1. Tabel `komplain` dengan status PRD 5.3 dan klasifikasi KMP-02; masuk dari tautan status atau dicatat Ayura.
@@ -893,7 +893,7 @@ Bergantung pada: TASK-060
 ### TASK-062: Checklist tutup pesanan
 Fitur: F-059
 Tujuan: Pesanan hanya ditutup bila semua dokumen dan saldo lengkap.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices
 Berkas/area: `server/src/modul/pesanan/tutup`
 Langkah:
 1. Checklist SOP bagian 17 dihitung otomatis dari data; butir yang belum terpenuhi ditampilkan.
@@ -922,7 +922,7 @@ Bergantung pada: TASK-062
 ### TASK-070: Kasir (server)
 Fitur: F-070
 Tujuan: Transaksi tunai dan pesanan cepat tercatat tanpa celah.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/kasir`
 Langkah:
 1. `kasir_harian` dengan status PRD 5.3; transaksi tunai ditolak sebelum kasir dibuka.
@@ -969,7 +969,7 @@ Bergantung pada: TASK-071
 ### TASK-073: Absensi (server)
 Fitur: F-073
 Tujuan: Absen sah hanya di lokasi kerja, dengan privasi terjaga.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sdm/absensi`
 Langkah:
 1. Tabel `karyawan` (dasar), `absensi`; jarak dihitung di server dari titik dan radius di pengaturan **[N3]**.
@@ -997,7 +997,7 @@ Bergantung pada: TASK-073
 ### TASK-075: Izin, cuti, lembur, koreksi, rekap
 Fitur: F-074
 Tujuan: Pengajuan dan rekap kehadiran yang menjadi dasar gaji.
-Skill: Kerja Bertahap, Postgres Best Practices, Material 3, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Material 3, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sdm/`, `android/fitur/absensi/`, `server/src/app/(kelola)/absensi`
 Langkah:
 1. `pengajuan_izin`, `pengajuan_lembur` (sebelum jam lembur), `koreksi_absensi`; disetujui Manager.
@@ -1011,7 +1011,7 @@ Bergantung pada: TASK-074
 ### TASK-076: Checklist SOP harian
 Fitur: F-075
 Tujuan: SOP harian dijalankan dan terlihat.
-Skill: Kerja Bertahap, Postgres Best Practices, Material 3
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Material 3, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sop`, `android/fitur/sop/`
 Langkah:
 1. `checklist_sop` dan `isian_checklist` dengan data awal tiga checklist `fitur-tambahan.md` bagian 3.
@@ -1024,7 +1024,7 @@ Bergantung pada: TASK-075
 ### TASK-077: Ringkasan Owner dan laporan
 Fitur: F-076
 Tujuan: Owner dan Manager melihat kondisi usaha dalam satu layar.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices, Material 3
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, Material 3
 Berkas/area: `server/src/modul/laporan`, `android/fitur/ringkasan/`, `server/src/app/(kelola)/ringkasan`
 Langkah:
 1. Kueri ringkasan LAP-01 (dengan indeks yang tepat), laporan harian SOP bagian 15, dan laporan pembayaran LAP-03.
@@ -1037,7 +1037,7 @@ Bergantung pada: TASK-076
 ### TASK-078: Ekspor laporan dan uji rekonsiliasi
 Fitur: F-077
 Tujuan: Laporan bisa diekspor dan terbukti cocok dengan transaksi.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices
 Berkas/area: `server/src/modul/laporan`
 Langkah:
 1. Ekspor PDF dan CSV.
@@ -1050,7 +1050,7 @@ Bergantung pada: TASK-077
 ### TASK-079: Animasi wajib
 Fitur: F-081
 Tujuan: 11 animasi selain intro logo sesuai arah visual.
-Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
+Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices, Motion.dev Animations
 Berkas/area: `android/core/desain/animasi`, `server/src/gaya/`
 Langkah:
 1. Animasi 2–12 di `arah-visual.md` bagian 6 dengan durasi dari sistem desain.
@@ -1076,7 +1076,7 @@ Bergantung pada: TASK-079, keputusan H1
 ### TASK-081: Cadangan harian dan uji pemulihan [menunggu keputusan N5]
 Fitur: F-079
 Tujuan: Data aman bila server rusak.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices
 Berkas/area: `scripts/cadangan/`, `docs/operasional/cadangan.md`
 Langkah:
 1. Skrip cadangan basis data (`pg_dump` terenkripsi) dan berkas, dikirim ke lokasi di luar server, disimpan minimal 30 hari.
@@ -1090,7 +1090,7 @@ Bergantung pada: TASK-078, keputusan N5
 ### TASK-082: Server produksi dan HTTPS [menunggu keputusan D2]
 Fitur: F-080
 Tujuan: Sistem berjalan di internet dengan aman dan sesuai anggaran.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices, observability-and-instrumentation, security-and-hardening
 Berkas/area: `docs/operasional/server.md`, berkas konfigurasi penyebaran
 Langkah:
 1. Siapkan paket Hostinger yang diputuskan (kemungkinan VPS): Node.js, PostgreSQL, HTTPS, firewall, pengguna non-root.
@@ -1105,7 +1105,7 @@ Bergantung pada: TASK-081, keputusan D2
 ### TASK-083: Rilis APK internal
 Fitur: F-080
 Tujuan: APK bertanda tangan untuk dibagikan ke HP tim.
-Skill: Kerja Bertahap, Android Skills
+Skill: Kerja Bertahap, Android Skills, observability-and-instrumentation
 Berkas/area: `android/app-internal`, `docs/operasional/rilis-apk.md`
 Langkah:
 1. Kunci rilis dibuat dan dicadangkan aman (tidak di repositori); build rilis dengan R8.
@@ -1119,7 +1119,7 @@ Bergantung pada: TASK-082
 ### TASK-084: UAT dan go-live
 Fitur: semua fitur Wajib
 Tujuan: Owner dan tim menguji dan menyetujui sistem sebelum dipakai resmi.
-Skill: Kerja Bertahap, Superpowers
+Skill: Kerja Bertahap, Superpowers, Security Audit, security-and-hardening, accessibility-engineering
 Berkas/area: `docs/uat.md`
 Langkah:
 1. Buat `docs/uat.md` dari PRD 10.2 dengan kolom hasil, catatan, dan penguji.
@@ -1137,7 +1137,7 @@ Bergantung pada: TASK-083
 ### TASK-090: Data karyawan dan pengaturan gaji
 Fitur: F-090
 Tujuan: Data karyawan dan semua tarif gaji bisa disetel Owner.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sdm/gaji`
 Langkah:
 1. Lengkapi `karyawan` sesuai GAJ-01; peringatan upah di bawah UMK.
@@ -1164,7 +1164,7 @@ Bergantung pada: TASK-090, keputusan N4
 ### TASK-092: Periode gaji dan persetujuan
 Fitur: F-092
 Tujuan: Alur gaji dari tutup periode sampai dibayar.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sdm/gaji`
 Langkah:
 1. `periode_gaji` dengan status PRD 5.3; tutup periode mengunci absensi dan lembur.
@@ -1177,7 +1177,7 @@ Bergantung pada: TASK-091
 ### TASK-093: Slip gaji PDF
 Fitur: F-093
 Tujuan: Karyawan melihat dan mengunduh slip miliknya.
-Skill: Kerja Bertahap, Vercel React Best Practices
+Skill: Kerja Bertahap, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/sdm/gaji/slip`
 Langkah:
 1. `slip_gaji`, `baris_slip_gaji`; slip terbit terkunci; slip koreksi merujuk slip asal.
@@ -1190,7 +1190,7 @@ Bergantung pada: TASK-092
 ### TASK-094: Master pendukung
 Fitur: F-094
 Tujuan: Data bahan, pemasok, mesin, area kerja, gudang, finishing.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/master/`
 Langkah:
 1. Tabel MST-10 dengan kode unik; nonaktifkan bila sudah dipakai.
@@ -1202,7 +1202,7 @@ Bergantung pada: TASK-084
 ### TASK-095: Mutasi dan saldo stok
 Fitur: F-095
 Tujuan: Stok hanya berubah lewat mutasi yang tidak bisa diedit.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/stok`
 Langkah:
 1. `mutasi_stok`, `saldo_stok`; jenis mutasi STK-01; saldo dengan kunci baris.
@@ -1215,7 +1215,7 @@ Bergantung pada: TASK-094
 ### TASK-096: Pembelian dan penerimaan barang
 Fitur: F-096
 Tujuan: Pembelian terkendali dengan pencocokan tiga arah.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/pembelian`
 Langkah:
 1. Permintaan bahan dari SPK; PO dengan status PRD 5.3 dan persetujuan di atas batas; penerimaan dengan hitung dan foto selisih.
@@ -1228,7 +1228,7 @@ Bergantung pada: TASK-095
 ### TASK-097: Stok opname
 Fitur: F-097
 Tujuan: Hitung fisik dan penyesuaian yang disetujui.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/stok/opname`
 Langkah:
 1. Hitung fisik, periksa ulang oleh orang berbeda, penyesuaian lewat persetujuan.
@@ -1241,7 +1241,7 @@ Bergantung pada: TASK-096
 ### TASK-098: BOM, HPP, laba per pesanan
 Fitur: F-098
 Tujuan: Biaya produk dan laba pesanan bisa dihitung.
-Skill: Kerja Bertahap, Superpowers, Postgres Best Practices
+Skill: Kerja Bertahap, Superpowers, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/biaya`
 Langkah:
 1. `versi_bom`, `baris_bom` dengan aktivasi lewat persetujuan; pencatatan bahan aktual per SPK (SPK-05).
@@ -1254,7 +1254,7 @@ Bergantung pada: TASK-097
 ### TASK-099: Pengeluaran dan kas kecil
 Fitur: F-099
 Tujuan: Semua uang keluar tercatat dan disetujui.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, PostgreSQL Table Design, Database Migrations
 Berkas/area: `server/src/modul/keuangan/pengeluaran`
 Langkah:
 1. `pengeluaran`, `kategori_pengeluaran`; persetujuan di atas batas; bukti foto.
@@ -1267,7 +1267,7 @@ Bergantung pada: TASK-084
 ### TASK-100: Impor data awal [menunggu keputusan M1]
 Fitur: F-100
 Tujuan: Memindahkan data lama yang dipilih Owner.
-Skill: Kerja Bertahap, Postgres Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices
 Berkas/area: `server/src/modul/impor`, templat CSV di `docs/impor/`
 Langkah:
 1. Templat CSV per jenis data yang diputuskan M1; pratinjau, laporan baris gagal, impor idempoten.
@@ -1279,7 +1279,7 @@ Bergantung pada: TASK-084, keputusan M1
 ### TASK-101: Arsip desain dan laporan pemasaran
 Fitur: F-101, F-102
 Tujuan: Pesanan ulang lebih cepat dan Bunga tahu kanal mana yang berhasil.
-Skill: Kerja Bertahap, Postgres Best Practices, Vercel React Best Practices
+Skill: Kerja Bertahap, DAD Postgres, Postgres Best Practices, Vercel React Best Practices
 Berkas/area: `server/src/modul/desain/arsip`, `server/src/modul/laporan/pemasaran`
 Langkah:
 1. Arsip desain per pelanggan dan tombol pesan ulang dari arsip.
@@ -1333,7 +1333,7 @@ Bergantung pada: TASK-084
 ### TASK-112: Aplikasi member [menunggu keputusan D5]
 Fitur: F-112
 Tujuan: Pelanggan memantau pesanan dari aplikasi.
-Skill: Kerja Bertahap, Material 3, Android Skills
+Skill: Kerja Bertahap, Material 3, Android Skills, Security Audit (sebelum rilis)
 Berkas/area: `android/app-member`
 Langkah:
 1. Pecah menjadi task kecil setelah D5 diputuskan (cara masuk, daftar pesanan, detail, riwayat, pesan ulang).

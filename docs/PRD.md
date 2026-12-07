@@ -808,8 +808,16 @@ Hanya skill untuk jenis task yang sedang dikerjakan yang dipakai (`CLAUDE.md` ba
 | Jenis task | Skill |
 |---|---|
 | Semua task | **Kerja Bertahap** (wajib) dan **Superpowers** (rencana, TDD, tinjauan kode, debugging) |
-| Skema, migrasi, dan kueri basis data | Postgres Best Practices |
+| Semua task basis data | **DAD Postgres** (wajib; menang bila bertentangan) dan Postgres Best Practices |
+| Membuat tabel baru | + PostgreSQL Table Design |
+| Migrasi skema atau data | + Database Migrations |
+| Migrasi besar sebelum merge | + PostgreSQL Code Review |
 | Server, API, web manajemen, tautan status, PDF | Vercel React Best Practices |
+| Animasi web | + Motion.dev Animations |
+| CI dan GitHub Actions | + `ci-cd-and-automation` |
+| Pemantauan dan log | + `observability-and-instrumentation` |
+| Tinjauan keamanan dan aksesibilitas | `security-and-hardening`, `accessibility-engineering` |
+| Audit sebelum go-live dan rilis aplikasi member | Security Audit (Cloudflare) |
 | Layar dan logika Android | Material 3 dan Android Skills |
 | Sistem desain (sekali, TASK-005) | UI UX Pro Max, mengikuti `docs/desain/arah-visual.md` dan `docs/brand/`; hasil disimpan di `docs/desain/` |
 | Diagram di dokumen | Diagram Design |

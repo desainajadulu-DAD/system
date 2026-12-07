@@ -40,8 +40,9 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 | Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
 | Desain UI/UX | UI UX Pro Max, **sekali di awal**, mengikuti `docs/desain/arah-visual.md` (warna, font, animasi) dan `docs/brand/`; hasilnya disimpan di `docs/desain/` |
 | Android | Material 3, Android Skills |
-| Server dan web | Vercel React Best Practices |
-| Basis data | Postgres Best Practices |
+| Server dan web | Vercel React Best Practices; Motion.dev Animations untuk animasi web |
+| Basis data | **DAD Postgres** (`.claude/skills/dad-postgres/`, wajib dan menang bila bertentangan), Postgres Best Practices, Database Migrations (migrasi), PostgreSQL Table Design (tabel baru), PostgreSQL Code Review (migrasi besar) |
+| Tinjauan, CI, dan rilis | Agent Skills terpilih: keamanan, aksesibilitas, CI/CD, observabilitas; Security Audit sebelum go-live |
 
 - Pakai hanya skill untuk tahap yang sedang dikerjakan.
 - Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
@@ -103,6 +104,6 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
 | `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
 | `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP (Windows; Linux/macOS) |
-| `.claude/skills/` | Skill khusus proyek: PRD Profesional dan Kerja Bertahap |
+| `.claude/skills/` | Skill khusus proyek: PRD Profesional, Kerja Bertahap, DAD Postgres |
 | `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |
 | `android/` | Aplikasi internal dan aplikasi member (dibuat di TASK-003) |
