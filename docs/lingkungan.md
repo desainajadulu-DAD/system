@@ -29,18 +29,18 @@ Semua cek dijalankan pada 7 Desember 2026 dengan perintah di kolom "Cara cek" PR
 | 4 | Android Emulator | 36.5.11 | Lulus: AVD `DAD_Pixel_API36` (Pixel 7, Android 16 / API 36, Google APIs x86_64) boot sampai `sys.boot_completed=1` |
 | 5 | Python | 3.12.10 | Lulus (`python --version`) |
 | 6 | Claude Code | 2.1.334 | Lulus (`claude --version`) |
-| 7 | HP Android tim dan tablet | lihat bagian 4 | Belum: `adb devices` belum menampilkan perangkat fisik |
-| 8 | Printer struk Bluetooth | — | Belum dicek; dipastikan Owner di HP kasir |
+| 7 | HP Android tim dan tablet | Android 16 (lihat bagian 4) | Versi dari Owner; `adb devices` dengan perangkat fisik belum dijalankan |
+| 8 | Printer struk Bluetooth | — | Ditunda atas keputusan Owner (7 Desember 2026) |
 
 Catatan cek nomor 4: PRD meminta "proyek contoh bisa dijalankan di emulator". Yang sudah dibuktikan di TASK-001 adalah emulator boot penuh. Proyek Android pertama baru dibuat di TASK-003, jadi uji jalan proyek di emulator dilakukan di sana.
 
 ## 3. Skill dan plugin Claude Code
 
-Hasil `.\scripts\pasang-skill.ps1` pada 7 Desember 2026: kode keluar 0, "Semua siap: 4 plugin dan 15 skill".
+Hasil `.\scripts\pasang-skill.ps1` pada 7 Desember 2026: kode keluar 0, "Semua siap: 4 plugin dan 15 skill". Diperiksa ulang dengan `claude plugin list`: keempat plugin berstatus enabled dengan cakupan proyek.
 
 | Jenis | Daftar |
 |---|---|
-| Plugin (cakupan proyek) | `superpowers@superpowers-marketplace`, `ui-ux-pro-max@ui-ux-pro-max-skill`, `material-3@material-3-skill`, `android-skills@android-skills` |
+| Plugin (cakupan proyek) | `superpowers@superpowers-marketplace` 7.0.2, `ui-ux-pro-max@ui-ux-pro-max-skill` 2.15.0, `material-3@material-3-skill` 1.1.1, `android-skills@android-skills` 5.9.0 |
 | Skill di `.claude/skills/` | kerja-bertahap, prd-profesional, dad-postgres, vercel-react-best-practices, supabase-postgres-best-practices, database-migrations, postgresql-table-design, postgresql-code-review, security-and-hardening, accessibility-engineering, ci-cd-and-automation, observability-and-instrumentation, security-audit, diagram-design, motion-dev-animations |
 
 ## 4. Perangkat Android tim
@@ -49,7 +49,7 @@ Versi dibaca dengan `adb shell getprop ro.build.version.release` dan `ro.build.v
 
 | Perangkat | Pemakai / peran | Model | Versi Android | API | Status |
 |---|---|---|---|---|---|
-| _menunggu perangkat disambungkan_ | | | | | |
+| HP tim dan tablet | Tim DAD | belum dicatat | 16 | 36 | Dilaporkan Owner pada 7 Desember 2026; di atas batas minimal Android 8.0. Model per perangkat dan cek `adb` menyusul |
 
 ## 5. Perlindungan cabang `main` (langkah untuk Owner)
 
