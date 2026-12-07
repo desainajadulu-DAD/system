@@ -33,6 +33,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
 |---|---|
 | `CLAUDE.md` | Aturan proyek untuk Claude dan pengembang |
 | `docs/PRD.md` | PRD lengkap sistem DAD: kebutuhan berkode, status, data, arsitektur, pedoman Claude Code, UAT, roadmap |
+| `docs/alur-pengembangan.md` | Alur per fitur: Frontend → Backend → Testing → Deploy (staging, lalu produksi) |
 | `docs/PRD-LENGKAP.md` | PRD dan seluruh workflow dalam satu berkas (dibuat otomatis) |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas dan gelombang |
 | `docs/TASKS.md` | Urutan kerja untuk Claude Code, mulai TASK-001 |
@@ -65,7 +66,7 @@ Satu sistem untuk seluruh alur kerja: pelanggan, penawaran, pesanan, DP dan pemb
    ```text
    Kerjakan TASK-001 dari docs/TASKS.md dengan skill kerja-bertahap.
    ```
-4. Satu task per sesi. Setelah pull request di-merge, jalankan `/clear`, lalu lanjut ke task berikutnya.
+4. Setiap fitur dikerjakan Frontend → Backend → Testing → Deploy (`docs/alur-pengembangan.md`). Satu task per sesi. Setelah pull request di-merge, jalankan `/clear`, lalu lanjut ke task berikutnya.
 
 ## Tahapan
 

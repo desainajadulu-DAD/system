@@ -9,6 +9,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parent.parent
 SUMBER = [
     ("PRD", "docs/PRD.md"),
+    ("Alur pengembangan", "docs/alur-pengembangan.md"),
     ("Model satu inti, dua jalur", "docs/model-dua-jalur.md"),
     ("Workflow tim", "docs/workflow-tim.md"),
     ("Workflow pelanggan", "docs/workflow-pelanggan.md"),

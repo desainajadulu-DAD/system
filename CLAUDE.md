@@ -13,6 +13,7 @@ Berkas ini dibaca Claude di setiap sesi. Semua aturan di sini wajib diikuti.
 
 - **Kerja terstruktur.** Setiap pekerjaan dipecah menjadi daftar tugas, dikerjakan berurutan, dan dicentang saat selesai.
 - **Tidak ada pekerjaan langsung di cabang `main`.** Semua perubahan lewat cabang baru dan pull request.
+- **Alur per fitur: Frontend → Backend → Testing → Deploy** (keputusan Owner 7 Desember 2026). Frontend dengan data contoh sesuai kontrak API dan disetujui Owner dulu; backend memenuhi kontrak dan menyambungkan layar; testing ujung ke ujung dan di HP asli; deploy ke staging otomatis, ke produksi hanya lewat rilis bertag dengan persetujuan Owner. Rincian: `docs/alur-pengembangan.md`.
 - **PRD dan kode baru hanya dibuat setelah Owner (Surya) memberi izin tegas.**
 - **Jangan mengarang angka bisnis.** Harga, HPP, MOQ, durasi, dan batas approval hanya dari Owner atau dokumen di `docs/bisnis/`.
 - **Data yang bertentangan dicatat**, tidak dipilih diam-diam. Tambahkan ke `docs/keputusan-terbuka.md`.
@@ -99,6 +100,8 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/desain/arah-visual.md` | Palet warna, aturan warna tulisan, font, efek kaca, animasi |
 | `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
+| `docs/alur-pengembangan.md` | Alur per fitur Frontend → Backend → Testing → Deploy, label GitHub, staging dan produksi |
+| `.github/pull_request_template.md` | Templat pull request dengan daftar centang per tahap |
 | `docs/PRD.md` | Kebutuhan produk lengkap: modul berkode, status, data, arsitektur, pedoman Claude, UAT, roadmap |
 | `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
