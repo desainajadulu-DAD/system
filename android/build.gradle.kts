@@ -15,7 +15,7 @@ plugins {
 
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
-    apply(plugin = "io.gitlab.arturbosch.detekt")
+    apply(plugin = "dev.detekt")
 
     extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
         android.set(true)
@@ -25,10 +25,10 @@ subprojects {
         }
     }
 
-    extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
-        buildUponDefaultConfig = true
-        allRules = false
-        ignoreFailures = false
+    extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+        buildUponDefaultConfig.set(true)
+        allRules.set(false)
+        ignoreFailures.set(false)
         config.setFrom(rootProject.files("config/detekt/detekt.yml"))
         source.setFrom("src/main/java", "src/main/kotlin", "src/test/java", "src/test/kotlin")
     }

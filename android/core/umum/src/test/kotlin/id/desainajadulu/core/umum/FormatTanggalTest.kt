@@ -1,8 +1,8 @@
 package id.desainajadulu.core.umum
 
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.time.Instant
 
 class FormatTanggalTest {
     @Test

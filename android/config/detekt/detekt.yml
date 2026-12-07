@@ -6,9 +6,9 @@ config:
 
 complexity:
   LongMethod:
-    threshold: 60
+    allowedLines: 60
   LongParameterList:
-    functionThreshold: 8
+    allowedFunctionParameters: 8
     ignoreDefaultParameters: true
     ignoreAnnotated: ['Composable']
 
@@ -24,7 +24,7 @@ style:
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotated: ['Preview']
     excludes: ['**/test/**', '**/androidTest/**']
-  UnusedPrivateMember:
+  UnusedPrivateFunction:
     ignoreAnnotated: ['Preview']
   ForbiddenComment:
     active: true
