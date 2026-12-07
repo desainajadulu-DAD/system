@@ -22,7 +22,7 @@ Semua cek dijalankan pada 7 Desember 2026 dengan perintah di kolom "Cara cek" PR
 | 3 | Docker Desktop (engine) | 29.9.2 | Lulus (`docker run --rm hello-world`) |
 | 4 | Android Studio | 2026.2.2 (build AI-262.10968.63.2622.17032966) | Terpasang lewat winget `Google.AndroidStudio` |
 | 4 | JDK bawaan Android Studio (JBR) | OpenJDK 25.0.4.1 | Lulus |
-| 4 | Android SDK Platform | android-36, android-36.1, android-37.0, android-37.1 | Terpasang; 37.0 dan 37.1 ditambahkan di TASK-003 (8 Desember 2026) karena Compose 1.13 dan AndroidX terkini mewajibkan `compileSdk` 37.1 |
+| 4 | Android SDK Platform | android-36, android-36.1, android-37.1 | Terpasang; 37.1 ditambahkan di TASK-003 (8 Desember 2026) karena Compose 1.13 dan AndroidX terkini mewajibkan `compileSdk` 37.1 |
 | 4 | Android SDK Build-Tools | 36.0.0, 36.1.0, 37.0.0 | Terpasang |
 | 4 | Android SDK Platform-Tools (`adb`) | 37.0.0 | Lulus; ditambahkan ke PATH pengguna, `ANDROID_HOME` disetel |
 | 4 | Android SDK Command-line Tools | 12.0 | Terpasang |
