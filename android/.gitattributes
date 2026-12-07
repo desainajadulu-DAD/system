@@ -1,0 +1,4 @@
+# gradlew harus LF agar bisa dijalankan di Linux/macOS dan CI.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

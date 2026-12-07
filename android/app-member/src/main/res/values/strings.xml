@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DAD Member</string>
+    <string name="sambutan_judul">Selamat datang di Desain Aja Dulu</string>
+    <string name="sambutan_keterangan">Pantau pesanan dan pembayaran Anda di sini. Fitur akan hadir bertahap.</string>
+    <!-- %1$s = tanggal hari ini dalam WIB, contoh: 7 Desember 2026 -->
+    <string name="sambutan_tanggal">Hari ini %1$s</string>
+</resources>
