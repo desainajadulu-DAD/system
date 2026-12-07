@@ -1,0 +1,109 @@
+# Aturan Proyek — Sistem Desain Aja Dulu (DAD)
+
+Berkas ini dibaca Claude di setiap sesi. Semua aturan di sini wajib diikuti.
+
+## 1. Bahasa
+
+- Bahasa Indonesia adalah bahasa resmi proyek: penjelasan, dokumentasi, komentar kode, pesan commit, judul dan isi pull request.
+- Seluruh antarmuka aplikasi (menu, tombol, notifikasi, pesan kesalahan, panduan) wajib berbahasa Indonesia.
+- Nama variabel boleh bahasa Inggris bila mengikuti standar pustaka; selebihnya utamakan bahasa Indonesia yang jelas.
+- Istilah Inggris (bisnis atau teknis) diberi penjelasan singkat dalam bahasa Indonesia.
+
+## 2. Cara kerja
+
+- **Kerja terstruktur.** Setiap pekerjaan dipecah menjadi daftar tugas, dikerjakan berurutan, dan dicentang saat selesai.
+- **Tidak ada pekerjaan langsung di cabang `main`.** Semua perubahan lewat cabang baru dan pull request.
+- **PRD dan kode baru hanya dibuat setelah Owner (Surya) memberi izin tegas.**
+- **Jangan mengarang angka bisnis.** Harga, HPP, MOQ, durasi, dan batas approval hanya dari Owner atau dokumen di `docs/bisnis/`.
+- **Data yang bertentangan dicatat**, tidak dipilih diam-diam. Tambahkan ke `docs/keputusan-terbuka.md`.
+- Commit kecil dan bermakna; satu commit untuk satu perubahan.
+
+## 3. Teknologi (keputusan 6 Desember 2026)
+
+| Bagian | Teknologi |
+|---|---|
+| Aplikasi Android (patokan utama) | Kotlin + Jetpack Compose |
+| Server dan API | Next.js (TypeScript) |
+| Basis data | PostgreSQL |
+| Web manajemen (komputer) | Next.js |
+| Situs publik dan promosi | Next.js yang sudah berjalan di desainajadulu.com |
+
+Semua permukaan memakai **satu server dan satu basis data** sebagai satu sumber kebenaran.
+
+## 4. Skill wajib per tahap (lisensi MIT)
+
+Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
+
+| Tahap | Skill yang dipakai |
+|---|---|
+| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) dan **Kerja Bertahap** (`.claude/skills/kerja-bertahap/`), wajib untuk setiap task |
+| Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
+| Desain UI/UX | UI UX Pro Max, **sekali di awal**, mengikuti `docs/desain/arah-visual.md` (warna, font, animasi) dan `docs/brand/`; hasilnya disimpan di `docs/desain/` |
+| Android | Material 3, Android Skills |
+| Server dan web | Vercel React Best Practices; Motion.dev Animations untuk animasi web |
+| Basis data | **DAD Postgres** (`.claude/skills/dad-postgres/`, wajib dan menang bila bertentangan), Postgres Best Practices, Database Migrations (migrasi), PostgreSQL Table Design (tabel baru), PostgreSQL Code Review (migrasi besar) |
+| Tinjauan, CI, dan rilis | Agent Skills terpilih: keamanan, aksesibilitas, CI/CD, observabilitas; Security Audit sebelum go-live |
+
+- Pakai hanya skill untuk tahap yang sedang dikerjakan.
+- Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
+- Skill pemeriksa App Store/Play Store ditunda sampai mendekati rilis.
+- Alat perburuan bug ofensif (red-team) tidak dipakai di proyek ini.
+
+## 4a. Aturan hemat token
+
+1. **Satu sesi untuk satu task** dari `docs/TASKS.md`. Setelah selesai dan di-commit, jalankan `/clear` sebelum task berikutnya.
+2. **Baca seperlunya.** Buka bagian dokumen yang relevan dengan task, bukan seluruh folder `docs/`.
+3. **Jangan menjalankan ulang skill yang hasilnya sudah tersimpan.** Sistem desain dibaca dari `docs/desain/`, keputusan dari `docs/keputusan-terbuka.md`.
+4. **Penelusuran berkas besar** diserahkan ke subagent agar konteks utama tetap ringkas.
+5. **Jawaban ringkas.** Jangan menyalin isi berkas ke percakapan; sebut lokasi berkasnya.
+6. Jika percakapan sudah panjang, jalankan `/compact` sebelum melanjutkan.
+
+## 5. Pemeriksaan kualitas
+
+Fitur belum selesai sebelum semua pemeriksaan ini lulus:
+
+- **Android:** `ktlint`, `detekt`, tes unit, dan tes antarmuka Compose.
+- **Server dan web:** ESLint, pemeriksa tipe TypeScript (`tsc`), tes otomatis, `npm audit`.
+- Pengujian manual di minimal satu HP Android asli dan satu tablet.
+- Setiap komponen punya semua keadaan wajib, dan setiap layar lulus uji navigasi kembali (`docs/desain/komponen-dan-navigasi.md`).
+
+## 6. Aturan bisnis yang tidak boleh dilanggar
+
+Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md`:
+
+- Uang disimpan sebagai **bilangan bulat rupiah**, tidak pernah floating point.
+- Transaksi stok dan pembayaran **tidak dihapus atau diedit langsung**; koreksi lewat transaksi pembalik (reversal) atau penyesuaian.
+- Data master yang pernah dipakai transaksi **dinonaktifkan, bukan dihapus**.
+- Transaksi menyimpan **salinan (snapshot)** deskripsi, harga, dan spesifikasi saat dibuat.
+- Pesanan masuk produksi hanya setelah **DP 50% terverifikasi** dari mutasi rekening atau tutup kasir, bukan dari tangkapan layar.
+- Pencatat pembayaran tidak boleh memverifikasi pembayaran yang sama; barang tidak diserahkan sebelum saldo nol kecuali tempo yang disetujui (`docs/alur-pembayaran.md`).
+- Setiap tindakan sensitif tercatat di **jejak audit** (audit log).
+- Hak akses mengikuti peran dan prinsip akses seminimal mungkin (least privilege). Akun bersama tidak diizinkan.
+
+## 7. Peta folder
+
+| Folder | Isi |
+|---|---|
+| `docs/bisnis/` | Dokumen bisnis dari Owner (katalog, satuan, SOP, blueprint basis data) |
+| `docs/model-dua-jalur.md` | Satu inti, dua jalur: Jalur Cetak (printshop), Jalur Proyek (workshop), pesanan gabungan |
+| `docs/kanal-digital.md` | Google Maps dan seluruh media sosial: kanal resmi dan di mana muncul |
+| `docs/fitur-tambahan.md` | Absensi, checklist SOP, pelindung usaha, penggajian, saran lain; pembagian tahap |
+| `docs/penggajian.md` | Riset aturan ketenagakerjaan dan rancangan fitur penggajian; tarif dan rumus wajib bisa disetel, tidak ditulis mati |
+| `docs/workflow-tim.md` | Alur kerja tim, status pesanan, hak akses per peran |
+| `docs/workflow-pelanggan.md` | Perjalanan pelanggan, WhatsApp, tautan status, privasi |
+| `docs/alur-pembayaran.md` | Aturan pembayaran, verifikasi, kasir, refund, kontrol anti-kecurangan |
+| `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
+| `docs/data-situs-publik.md` | Data dari desainajadulu.com untuk pembanding |
+| `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |
+| `docs/brand/` | Logo dan warna merek DAD |
+| `docs/desain/arah-visual.md` | Palet warna, aturan warna tulisan, font, efek kaca, animasi |
+| `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
+| `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
+| `docs/PRD.md` | Kebutuhan produk lengkap: modul berkode, status, data, arsitektur, pedoman Claude, UAT, roadmap |
+| `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |
+| `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
+| `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
+| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Pemasang semua skill MVP (Windows; Linux/macOS) |
+| `.claude/skills/` | Skill khusus proyek: PRD Profesional, Kerja Bertahap, DAD Postgres |
+| `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |
+| `android/` | Aplikasi internal dan aplikasi member (dibuat di TASK-003) |

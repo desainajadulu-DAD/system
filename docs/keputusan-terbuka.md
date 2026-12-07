@@ -1,0 +1,186 @@
+# Keputusan Terbuka
+
+Daftar hal yang harus diputuskan Owner sebelum PRD dan pembangunan sistem. Diperbarui 6 Desember 2026.
+
+## Ringkasan keputusan Owner, 6 Desember 2026
+
+| Hal | Keputusan |
+|---|---|
+| Pelaksana pembangunan | Surya sendiri, memakai Claude Code di PC |
+| Anggaran server dan basis data | Rp500.000 per bulan |
+| Target MVP dipakai tim | 1 bulan |
+| Metode pembayaran | Transfer bank, e-wallet, tunai di kasir, QRIS |
+| Status pajak | Belum diketahui (G4 tetap terbuka) |
+| Ruang lingkup | **Semua fitur** masuk PRD dan dibangun dalam target 1 bulan (keputusan Owner, risiko waktu sudah disampaikan) |
+| Jam kerja karyawan rutin | 7 jam efektif, misalnya 08.00–16.00 |
+| Dasar upah karyawan rutin | Bulanan; tidak hadir tanpa izin dipotong sesuai peraturan perusahaan |
+| Hosting | Tetap di Hostinger; paket yang cocok untuk server dan PostgreSQL diperiksa saat tahap teknis |
+| Distribusi aplikasi internal | File APK langsung ke HP tim |
+| Tim workshop | Heru (kepala produksi) dan anggota lain; nama menyusul |
+| Data awal | Owner memilih daftar pelanggan, produk dan harga, pesanan berjalan, sekaligus "mulai dari nol"; perlu dikonfirmasi (M1) |
+
+Keputusan per butir ditandai **Diputuskan** di tabel di bawah.
+
+Aturan: aplikasi hanya boleh memakai satu nilai untuk setiap hal di bawah. Setelah diputuskan, ubah status menjadi **Diputuskan** dan tulis keputusannya.
+
+## A. Ketidakkonsistenan di dokumen internal
+
+| No | Hal | Temuan | Status |
+|---|---|---|---|
+| A1 | Status produksi | SOP memakai `READY_TO_PRODUCE → IN_PRODUCTION → WAITING_FINISHING → WAITING_QC → REWORK/QC_PASSED`; blueprint memakai `PLANNED → MATERIAL_READY → RELEASED → IN_PROGRESS → WAITING_QC → PASSED`. Pilih satu. | **Diputuskan: 12 status di docs/workflow-tim.md** |
+| A2 | Status setelah DP | SOP: status menjadi "proses disain" setelah DP terverifikasi. Blueprint: `PENDING_DEPOSIT → CONFIRMED`. | **Diputuskan: MENUNGGU_DP lalu PROSES_DESAIN** |
+| A3 | Satuan yang belum terdaftar | RIM, PACK, BOX, LOT, dan "blok" dipakai di dokumen tetapi tidak ada di Master Satuan. BLOK sudah dipilih untuk nota (A4) dan perlu ditambahkan ke Master Satuan. | Terbuka (sebagian) |
+| A4 | Satuan Nota/NCR (P07) | Tabel menulis "blok" (1 blok = 50 lembar); aturan khusus menulis BUKU. | **Diputuskan: BLOK, MOQ 40 blok (1 blok 50 lembar)** |
+| A5 | Batas nominal approval | Belum ditentukan untuk PO, diskon, refund, dan penyesuaian stok. | **Diputuskan: di atas Rp30.000 butuh persetujuan Owner** |
+| A6 | Metode nilai persediaan | Rata-rata tertimbang (moving average) atau FIFO belum dipilih. | Terbuka |
+| A7 | Opsi tambahan container (W03) | Kalimat terpotong: "Instalasi listrik, ". | Terbuka |
+| A8 | Katalog Printshop rinci | Belum ada di repositori (nomor dokumen SELESAI_01/02 belum diunggah). | Terbuka |
+
+## B. Selisih situs desainajadulu.com dengan dokumen internal
+
+Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
+
+| No | Hal | Situs (beranda) | Dokumen internal | Status |
+|---|---|---|---|---|
+| B1 | Durasi desain 3D (W01) | 3–7 hari kerja | 14 hari kerja | **Diputuskan: 3–7 hari kerja** |
+| B2 | Durasi container booth (W03) | 4–6 minggu | 2–3 minggu | **Diputuskan: 2–3 minggu** |
+| B3 | Durasi fit-out (W06) | 3–8 minggu | 3–4 minggu | **Diputuskan: 3–4 minggu** |
+| B4 | MOQ paperbag (P01) | 50 pcs | 100 pcs | **Diputuskan: 100 pcs** |
+| B5 | MOQ tote bag (P02) | 24 pcs | 100 pcs | **Diputuskan: 100 pcs** |
+| B6 | MOQ kaos (P04) | 6 pcs DTF / 12 pcs sablon | 2 pcs DTF / 12 pcs | **Diputuskan: DTF 2 pcs, sablon 12 pcs** |
+| B7 | MOQ nota (P07) | 10 buku | 40 blok | **Diputuskan: 40 blok** |
+| B8 | MOQ undangan (P11) | 50 pcs | 100 pcs | **Diputuskan: 100 pcs** |
+
+## C. Ketidakkonsistenan di dalam situs
+
+| No | Hal | Temuan | Status |
+|---|---|---|---|
+| C1 | Container booth | Halaman SEO: mulai Rp3,8 juta/m², minimal 6 m², produksi 7 hari. Beranda: 4–6 minggu. | Terbuka |
+| C2 | Harga gerobak | Halaman SEO menulis mulai Rp1,8 juta; data produk di halaman yang sama Rp1.345.000. | Terbuka |
+| C3 | Nomor telepon di footer | Ada nomor contoh "+621234567890" selain WhatsApp resmi. | Terbuka |
+| C4 | Jam operasional | Situs: Senin–Sabtu 09.00–18.00. Direktori pihak ketiga: buka 24 jam. | Terbuka |
+
+## D. Keputusan teknis
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| D1 | Printer struk | Merek, model, dan sambungan (Bluetooth/USB) belum diketahui. | **Diputuskan: printer struk Bluetooth sudah ada (merek dan model menyusul)** |
+| D2 | Hosting PostgreSQL | Perlu dicek apakah paket Hostinger bisa menjalankan PostgreSQL atau perlu layanan terpisah. | Terbuka |
+| D3 | WhatsApp | Tahap awal: tombol buka WhatsApp dengan pesan siap kirim. Pengiriman otomatis (WhatsApp Business Platform) butuh verifikasi dan biaya. | Terbuka |
+| D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
+| D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
+
+## E. Workflow tim
+
+Rincian di `docs/workflow-tim.md`. Daftar status pesanan usulan di sana juga menjadi jawaban yang diajukan untuk A1 dan A2.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| E1 | Tim workshop | Jumlah, nama, dan siapa kepala produksi; tiap orang perlu akun sendiri. | **Diputuskan: kepala produksi workshop Heru (anggota lain perlu dikonfirmasi)** |
+| E2 | Beban Ayura | Ayura memegang kasir, layanan pelanggan, SPK, QC, dan serah terima. Perlu dipertimbangkan QC atau serah terima workshop dipegang kepala produksi. | **Diputuskan: QC dan serah terima workshop dipegang kepala produksi** |
+| E3 | Pesanan langsung di kasir | Produk cepat (stempel, ID card instan, sticker) dibayar lunas di depan, tanpa alur DP 50%. | **Diputuskan: pesanan cepat di kasir lunas di depan** |
+| E4 | Batas revisi desain | Per jenis produk. Katalog workshop menyebut 2 kali revisi gratis untuk desain 3D. | **Diputuskan: printshop 3 kali revisi gratis; desain 3D tetap 2 kali sesuai katalog** |
+| E5 | Batas waktu tindak lanjut | Berapa lama penawaran tanpa jawaban sebelum pengingat muncul. | **Diputuskan: pengingat follow up setelah 1 hari** |
+
+## F. Workflow pelanggan
+
+Rincian di `docs/workflow-pelanggan.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| F1 | Persetujuan lewat tautan | Pelanggan boleh menyetujui penawaran dan desain lewat tautan status. | **Diputuskan** 6 Desember 2026: boleh |
+| F2 | Termin proyek workshop besar | Container, fit-out, dan proyek berminggu-minggu: apakah tetap DP 50/50 atau termin sesuai progres. | **Diputuskan: termin bertahap sesuai progres; persentase per proyek di penawaran** |
+| F3 | Layanan korporat | Penawaran berkop, PO pelanggan, faktur pajak, pembayaran tempo. | Terbuka |
+| F4 | Payment gateway | QRIS atau virtual account otomatis, dan siapa menanggung biayanya. | Terbuka |
+| F5 | Paket buka usaha | Isi paket dan harga gabungan workshop + printshop. | Terbuka |
+| F6 | Program rujukan | Bentuk hadiah untuk pelanggan yang membawa pelanggan baru. | Terbuka |
+| F7 | WhatsApp Business Platform (API) | Kapan pindah dari kirim satu ketuk ke notifikasi otomatis berbayar. | Terbuka |
+| F8 | Riset pesaing | Pesaing workshop dan printshop di Tebing Tinggi belum diriset. | Terbuka |
+
+## G. Alur pembayaran
+
+Rincian di `docs/alur-pembayaran.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| G1 | Rekening dan e-wallet resmi | Metode diputuskan: transfer bank, e-wallet, tunai, QRIS. Nama bank, e-wallet, dan pemilik akun masih perlu diisi. | Terbuka (sebagian) |
+| G2 | Ketentuan pembatalan | Bagian DP yang dikembalikan menurut tahap pekerjaan. | **Diputuskan: DP tidak dikembalikan bila pelanggan membatalkan** |
+| G3 | Barang belum dilunasi atau belum diambil | Batas waktu dan tindakan setelahnya. | Terbuka |
+| G4 | Status perpajakan | PKP atau bukan; perlakuan pajak di invoice. | Terbuka |
+| G5 | Tempo korporat | Batas kredit dan lama tempo (terkait F3). | Terbuka |
+| G6 | Pengeluaran kecil dari kas | Boleh atau tidak, dan batasnya. | Terbuka |
+| G7 | Setor tunai | Jadwal setor kas ke rekening. | Terbuka |
+| G8 | Lunas di depan untuk pesanan kasir | Sama dengan E3. | **Diputuskan: sama dengan E3** |
+
+## H. Identitas merek
+
+Rincian di `docs/brand/identitas-merek.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| H1 | Berkas logo asli dan kode warna resmi | Warna saat ini diambil dari gambar PNG. | Terbuka |
+| H2 | Varian logo | Latar transparan, satu warna, ikon aplikasi. | Terbuka |
+| H3 | Font resmi | Jenis huruf wordmark. | Terbuka |
+
+## I. Arah visual
+
+Rincian di `docs/desain/arah-visual.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| I1 | Template codexrui | Dibeli untuk web manajemen, atau hanya inspirasi gaya. | Terbuka |
+| I2 | Tampilan cerah, font Plus Jakarta Sans, dan daftar animasi | Disetujui Owner secara lisan. | **Diputuskan** 6 Desember 2026 |
+
+## J. Kanal digital
+
+Rincian di `docs/kanal-digital.md`. Owner memutuskan Google Maps dan seluruh media sosial wajib ada di sistem (6 Desember 2026).
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| J1 | Daftar kanal resmi | Konfirmasi kanal dari situs, tambah yang belum ada. | Terbuka |
+| J2 | Profil Bisnis Google | Siapa pemilik dan pengelola akses. | Terbuka |
+| J3 | Google Maps Platform berbayar | Peta tertanam dan pencarian alamat di tahap lanjutan. | Terbuka |
+| J4 | Posting otomatis media sosial | Tahap lanjutan; syarat tiap kanal diperiksa dulu. | Terbuka |
+
+## L. Absensi dan penggajian
+
+Rincian di `docs/fitur-tambahan.md`. Owner menyetujui pembagian tahap fitur tambahan (6 Desember 2026).
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| L1 | Cara hitung gaji | Bulanan, harian, atau campuran menurut status training dan tetap. | Terbuka |
+| L2 | Jam kerja | Hari dan jam kerja, toleransi terlambat, shift, lembur. | Terbuka |
+| L3 | Komponen gaji | Tunjangan, lembur, potongan, BPJS, PPh 21. | Terbuka |
+| L4 | Riset aturan | Upah minimum Kota Tebing Tinggi, masa percobaan, BPJS, PPh 21. | **Selesai** 6 Desember 2026, lihat `docs/penggajian.md` |
+
+Jawaban Owner 6 Desember 2026: gaji harian sesuai hadir; komponen lembur dan potongan telat atau tidak hadir; Senin–Sabtu 08.00–18.00; tanpa toleransi terlambat. Riset menemukan risiko hukum (R1–R7 di `docs/penggajian.md`), sehingga L1–L3 menunggu keputusan lanjutan L1a, L2a, L3a, L5, L6.
+
+Catatan: situs menulis jam operasional 09.00–18.00, sedangkan jam kerja karyawan 08.00–18.00. Keduanya bisa berbeda (jam layanan dan jam kerja), tetapi perlu dikonfirmasi.
+
+## M. Persiapan PRD
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| M1 | Data awal | Jawaban saling bertentangan: memindahkan data lama sekaligus mulai dari nol. Perlu dipastikan data mana yang dipindahkan. | Terbuka |
+| M2 | Target 1 bulan untuk semua fitur | Risiko tinggi tidak tercapai oleh satu pelaksana; PRD menyusun urutan bangun agar fitur terpenting siap lebih dulu. | Diputuskan Owner, dipantau |
+
+## K. Model dua jalur
+
+Rincian di `docs/model-dua-jalur.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| K1 | Model satu inti, dua jalur | Jalur Cetak dan Jalur Proyek dengan inti bersama, termasuk pesanan gabungan. | **Diputuskan: disetujui, termasuk pesanan gabungan** |
+
+## N. Pertanyaan baru dari penyusunan PRD (6 Desember 2026)
+
+Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bisa diisi kemudian; nilai di bawah tidak dikarang.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| N1 | Termin proyek belum dibayar | Bila termin Jalur Proyek di tengah produksi belum dibayar: produksi dihentikan, atau hanya diberi peringatan. Sampai diputuskan, sistem hanya memperingatkan. | Terbuka |
+| N2 | Masa berlaku penawaran standar | SOP mewajibkan masa berlaku di penawaran, tetapi lamanya belum ditetapkan. Sampai diputuskan, diisi manual per penawaran. | Terbuka |
+| N3 | Titik lokasi dan radius absensi | Koordinat toko dan workshop (satu tempat atau terpisah) dan radius absen yang dianggap sah. | Terbuka |
+| N4 | Kebijakan pembulatan | Pembulatan harga (misalnya banner per m²), nominal DP, dan perhitungan gaji: ke rupiah terdekat, ke atas, atau ke ratusan rupiah. Master Satuan bagian 8 butir 7 meminta kebijakan tersendiri. Sampai diputuskan, sistem memakai nilai sementara "ke rupiah terdekat" yang ditandai jelas. | Terbuka |
+| N5 | Lokasi cadangan data | Cadangan wajib di luar server (misalnya penyimpanan awan terpisah). Lokasi dan biayanya perlu dipilih dalam anggaran Rp500.000 per bulan. | Terbuka |
+| N6 | Jam kerja Sabtu | Senin–Sabtu masing-masing 7 jam efektif = 42 jam seminggu, di atas batas 40 jam untuk 6 hari kerja (PP 35/2021, tetap di UU 27/2026). Pilihan umum: Sabtu 5 jam efektif, atau 2 jam per minggu dibayar sebagai lembur dengan persetujuan. | Terbuka |
