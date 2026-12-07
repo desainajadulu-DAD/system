@@ -24,6 +24,3 @@ fun formatRupiah(nilai: Long): String {
     val tanda = if (nilai < 0) "-" else ""
     return "${tanda}Rp$berkelompok"
 }
-
-// SENGAJA MELANGGAR KTLINT (bukti TASK-004, akan dihapus)
-val   contohLanggar=1
