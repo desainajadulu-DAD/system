@@ -16,6 +16,7 @@ Sesi berikutnya cukup membaca berkas ini. UI UX Pro Max tidak perlu dijalankan u
 | `android/core/desain/.../TokenDad.kt` | Token sebagai konstanta Kotlin |
 | `android/core/desain/.../TemaDad.kt` | Tema Material 3: skema warna terang dan gelap, tipografi, bentuk |
 | `server/src/gaya/token.css` | Token sebagai variabel CSS, terang dan gelap |
+| `server/src/gaya/huruf.css` | Pemuatan berkas font Plus Jakarta Sans di web |
 
 Tes otomatis menjamin ketiganya sama nilainya dan semua pasangan tulisan–latar lulus kontras 4,5:1:
 
@@ -132,7 +133,14 @@ Satuan: `sp` di Android (mengikuti ukuran huruf HP), `px` di web dalam `rem` (16
 
 Aturan dari `arah-visual.md` bagian 5 tetap berlaku: minimal 14 di HP, tinggi baris sekitar 1,5 kali ukuran, huruf kapital semua hanya untuk label pendek, font wordmark hanya untuk logo.
 
-**Berkas font:** sampai berkas Plus Jakarta Sans dimasukkan ke proyek (keputusan I4), Android memakai font bawaan sistem dan web memakai urutan cadangan `"Plus Jakarta Sans", system-ui, sans-serif`. Ukuran, ketebalan, dan angka sama lebar sudah berlaku.
+**Berkas font** (diunduh dari https://github.com/tokotype/PlusJakartaSans dengan izin Owner, 8 Desember 2026; keputusan I4):
+
+| Permukaan | Berkas | Dipakai di |
+|---|---|---|
+| Android | `android/core/desain/src/main/res/font/plus_jakarta_sans_{regular,medium,semibold}.ttf`, lisensi di `android/core/desain/lisensi/` | `KeluargaHurufDad` di `TipografiDad.kt` |
+| Web | `server/src/gaya/font/PlusJakartaSans-{Regular,Medium,SemiBold}.woff2` dan `OFL.txt` | `@font-face` di `server/src/gaya/huruf.css` |
+
+Web memakai urutan cadangan `"Plus Jakarta Sans", system-ui, sans-serif` selama font dimuat (`font-display: swap`).
 
 ---
 
@@ -213,5 +221,5 @@ Setiap komponen di TASK-006 dan TASK-008 membuat 8 keadaan dari `komponen-dan-na
 |---|---|---|
 | H1 | Kode warna resmi dari berkas logo asli. Bila berubah, cukup ubah `token-dad.json` dan kedua tema | Terbuka |
 | I3 | Warna chip status di mode gelap memakai nilai mode terang | Terbuka |
-| I4 | Memasukkan berkas font Plus Jakarta Sans ke proyek | Terbuka |
+| I4 | Memasukkan berkas font Plus Jakarta Sans ke proyek | **Diputuskan** 8 Desember 2026 |
 | I5 | Ungu tua `#583A83` di `identitas-merek.md` berbeda dengan Ungu 700 `#54377A` di `arah-visual.md`; sistem desain memakai palet `arah-visual.md` | Terbuka |
