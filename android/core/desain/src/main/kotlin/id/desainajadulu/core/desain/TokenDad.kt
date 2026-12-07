@@ -7,7 +7,7 @@ import androidx.compose.ui.unit.dp
  * Token non-warna sistem desain DAD. Nilai dari docs/desain/token-dad.json; TokenDadTest memastikan sama persis.
  */
 object TokenDad {
-    /** Nama keluarga huruf resmi aplikasi. Berkas font menunggu keputusan I4. */
+    /** Nama keluarga huruf resmi aplikasi; berkasnya dipakai di [KeluargaHurufDad]. */
     const val KELUARGA_HURUF = "Plus Jakarta Sans"
 
     /** Jarak kelipatan 4. Padding kartu dan layar [j4], antarbagian [j5]. */

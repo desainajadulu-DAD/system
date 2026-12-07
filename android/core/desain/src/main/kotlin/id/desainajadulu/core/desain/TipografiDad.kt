@@ -4,17 +4,27 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
 // Ukuran dalam sp agar mengikuti pengaturan ukuran huruf HP. Semua gaya memakai angka sama lebar (tnum).
-// Keluarga huruf memakai bawaan sistem sampai berkas Plus Jakarta Sans dimasukkan (keputusan I4).
-private val KeluargaHuruf = FontFamily.Default
+
+/**
+ * Plus Jakarta Sans (SIL Open Font License 1.1, lisensi di `core/desain/lisensi/`).
+ * Hanya tiga ketebalan yang dipakai: 400, 500, 600.
+ */
+val KeluargaHurufDad =
+    FontFamily(
+        Font(R.font.plus_jakarta_sans_regular, FontWeight(400)),
+        Font(R.font.plus_jakarta_sans_medium, FontWeight(500)),
+        Font(R.font.plus_jakarta_sans_semibold, FontWeight(600))
+    )
 
 private fun gaya(ukuran: TextUnit, tebal: Int, tinggiBaris: TextUnit) = TextStyle(
-    fontFamily = KeluargaHuruf,
+    fontFamily = KeluargaHurufDad,
     fontSize = ukuran,
     fontWeight = FontWeight(tebal),
     lineHeight = tinggiBaris,

@@ -4,7 +4,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontListFontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.ResourceFont
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -84,6 +86,14 @@ class TokenDadTest {
             assertTrue("Ukuran ${gaya.fontSize} di bawah 14", gaya.fontSize.value >= MINIMAL_UKURAN)
             assertTrue("Ketebalan ${gaya.fontWeight}", gaya.fontWeight in KETEBALAN_SAH)
         }
+    }
+
+    @Test
+    fun `semua gaya memakai berkas Plus Jakarta Sans ketebalan 400, 500, 600`() {
+        val keluarga = KeluargaHurufDad as FontListFontFamily
+        assertEquals(KETEBALAN_SAH, keluarga.fonts.map { it.weight }.toSet())
+        assertTrue("Font harus dari berkas di res/font", keluarga.fonts.all { it is ResourceFont })
+        daftarGaya().forEach { assertEquals(KeluargaHurufDad, it.fontFamily) }
     }
 
     @Test
