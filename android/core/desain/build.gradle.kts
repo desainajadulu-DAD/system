@@ -38,6 +38,15 @@ kotlin {
     }
 }
 
+// Tes token membaca sumber tunggal docs/desain/token-dad.json; daftarkan sebagai masukan
+// agar tes dijalankan ulang setiap kali berkas token berubah.
+tasks.withType<Test>().configureEach {
+    inputs
+        .file(rootProject.file("../docs/desain/token-dad.json"))
+        .withPropertyName("tokenDad")
+        .withPathSensitivity(PathSensitivity.NONE)
+}
+
 dependencies {
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui)
