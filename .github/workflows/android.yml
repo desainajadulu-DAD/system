@@ -8,11 +8,13 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android.yml"
+      - "docs/desain/token-dad.json"
   push:
     branches: [main]
     paths:
       - "android/**"
       - ".github/workflows/android.yml"
+      - "docs/desain/token-dad.json"
 
 permissions:
   contents: read
