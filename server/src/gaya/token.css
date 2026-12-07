@@ -1,0 +1,221 @@
+/*
+ * Token sistem desain DAD untuk web (TASK-005).
+ * Sumber tunggal: docs/desain/token-dad.json; penjelasan: docs/desain/sistem-desain.md.
+ * token.test.ts memastikan setiap nilai di sini sama persis dengan berkas token.
+ * Komponen hanya memakai var(--dad-...), tidak boleh kode warna langsung.
+ *
+ * Mode: mengikuti pengaturan perangkat; bisa dipaksa lewat atribut data-tema="terang" atau "gelap" di <html>.
+ */
+
+:root,
+:root[data-tema="terang"] {
+  color-scheme: light;
+
+  /* Warna mode terang (peran Material 3 dan tambahan DAD) */
+  --dad-warna-primary: #784FAF;
+  --dad-warna-on-primary: #FFFFFF;
+  --dad-warna-primary-container: #E4DCEF;
+  --dad-warna-on-primary-container: #422B60;
+  --dad-warna-secondary: #28AAB1;
+  --dad-warna-on-secondary: #2D3136;
+  --dad-warna-secondary-container: #D4EEEF;
+  --dad-warna-on-secondary-container: #165E61;
+  --dad-warna-tertiary: #F29F21;
+  --dad-warna-on-tertiary: #2D3136;
+  --dad-warna-tertiary-container: #FCECD3;
+  --dad-warna-on-tertiary-container: #855712;
+  --dad-warna-error: #B3261E;
+  --dad-warna-on-error: #FFFFFF;
+  --dad-warna-error-container: #F9DEDC;
+  --dad-warna-on-error-container: #410E0B;
+  --dad-warna-background: #FFFFFF;
+  --dad-warna-on-background: #2D3136;
+  --dad-warna-surface: #FFFFFF;
+  --dad-warna-on-surface: #2D3136;
+  --dad-warna-surface-variant: #EEEFEF;
+  --dad-warna-on-surface-variant: #2D3136;
+  --dad-warna-surface-container-lowest: #FFFFFF;
+  --dad-warna-surface-container-low: #F4F1F9;
+  --dad-warna-surface-container: #EEEFEF;
+  --dad-warna-surface-container-high: #E4DCEF;
+  --dad-warna-surface-container-highest: #D5D6D7;
+  --dad-warna-inverse-surface: #2D3136;
+  --dad-warna-inverse-on-surface: #EEEFEF;
+  --dad-warna-inverse-primary: #C9B9DF;
+  --dad-warna-outline: #76797C;
+  --dad-warna-outline-variant: #ABADAF;
+  --dad-warna-scrim: #000000;
+  --dad-warna-tautan: #1C777C;
+  --dad-warna-latar-gradasi-awal: #F4F1F9;
+  --dad-warna-latar-gradasi-akhir: #EEF8F9;
+  --dad-warna-kaca-isi: #FFFFFFB8;
+  --dad-warna-kaca-garis: #FFFFFF99;
+
+  /* Warna status pesanan (sama di mode terang dan gelap) */
+  --dad-status-draf-latar: #EEEFEF;
+  --dad-status-draf-teks: #2D3136;
+  --dad-status-draf-garis: #ABADAF;
+  --dad-status-menunggu-latar: #FEF7ED;
+  --dad-status-menunggu-teks: #855712;
+  --dad-status-menunggu-garis: #F29F21;
+  --dad-status-dikerjakan-latar: #EEF8F9;
+  --dad-status-dikerjakan-teks: #165E61;
+  --dad-status-dikerjakan-garis: #28AAB1;
+  --dad-status-bermasalah-latar: #FCEBEB;
+  --dad-status-bermasalah-teks: #A32D2D;
+  --dad-status-bermasalah-garis: #E24B4A;
+  --dad-status-selesai-latar: #EAF3DE;
+  --dad-status-selesai-teks: #27500A;
+  --dad-status-selesai-garis: #639922;
+
+  /* Huruf */
+  --dad-huruf-keluarga: "Plus Jakarta Sans", system-ui, sans-serif;
+  --dad-huruf-judul-layar-ukuran: 22px;
+  --dad-huruf-judul-layar-tebal: 600;
+  --dad-huruf-judul-layar-tinggi-baris: 32px;
+  --dad-huruf-angka-penting-ukuran: 28px;
+  --dad-huruf-angka-penting-tebal: 600;
+  --dad-huruf-angka-penting-tinggi-baris: 40px;
+  --dad-huruf-isi-ukuran: 16px;
+  --dad-huruf-isi-tebal: 400;
+  --dad-huruf-isi-tinggi-baris: 24px;
+  --dad-huruf-label-ukuran: 16px;
+  --dad-huruf-label-tebal: 500;
+  --dad-huruf-label-tinggi-baris: 24px;
+  --dad-huruf-label-kecil-ukuran: 14px;
+  --dad-huruf-label-kecil-tebal: 500;
+  --dad-huruf-label-kecil-tinggi-baris: 21px;
+  --dad-huruf-keterangan-ukuran: 14px;
+  --dad-huruf-keterangan-tebal: 400;
+  --dad-huruf-keterangan-tinggi-baris: 21px;
+
+  /* Jarak */
+  --dad-jarak-1: 4px;
+  --dad-jarak-2: 8px;
+  --dad-jarak-3: 12px;
+  --dad-jarak-4: 16px;
+  --dad-jarak-5: 24px;
+  --dad-jarak-6: 32px;
+  --dad-jarak-7: 48px;
+  --dad-jarak-area-sentuh-minimal: 48px;
+
+  /* Sudut */
+  --dad-sudut-kecil: 8px;
+  --dad-sudut-sedang: 12px;
+  --dad-sudut-besar: 16px;
+  --dad-sudut-ekstra-besar: 28px;
+
+  /* Bayangan */
+  --dad-bayangan-1: 0 1px 2px rgb(45 49 54 / 0.08);
+  --dad-bayangan-2: 0 3px 6px rgb(45 49 54 / 0.10);
+  --dad-bayangan-3: 0 6px 12px rgb(45 49 54 / 0.12);
+  --dad-bayangan-4: 0 8px 24px rgb(45 49 54 / 0.14);
+
+  /* Efek kaca */
+  --dad-kaca-blur: 16px;
+
+  /* Animasi */
+  --dad-animasi-mikro: 150ms;
+  --dad-animasi-standar: 300ms;
+  --dad-animasi-penekanan: 500ms;
+  --dad-animasi-intro-maksimal: 1500ms;
+  --dad-animasi-kurva-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --dad-animasi-kurva-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --dad-animasi-kurva-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="terang"]) {
+    color-scheme: dark;
+    --dad-warna-primary: #C9B9DF;
+    --dad-warna-on-primary: #302046;
+    --dad-warna-primary-container: #54377A;
+    --dad-warna-on-primary-container: #E4DCEF;
+    --dad-warna-secondary: #73C8CC;
+    --dad-warna-on-secondary: #104447;
+    --dad-warna-secondary-container: #165E61;
+    --dad-warna-on-secondary-container: #D4EEEF;
+    --dad-warna-tertiary: #F7C16F;
+    --dad-warna-on-tertiary: #61400D;
+    --dad-warna-tertiary-container: #855712;
+    --dad-warna-on-tertiary-container: #FCECD3;
+    --dad-warna-error: #F2B8B5;
+    --dad-warna-on-error: #601410;
+    --dad-warna-error-container: #8C1D18;
+    --dad-warna-on-error-container: #F9DEDC;
+    --dad-warna-background: #121416;
+    --dad-warna-on-background: #EEEFEF;
+    --dad-warna-surface: #191B1E;
+    --dad-warna-on-surface: #EEEFEF;
+    --dad-warna-surface-variant: #202226;
+    --dad-warna-on-surface-variant: #ABADAF;
+    --dad-warna-surface-container-lowest: #121416;
+    --dad-warna-surface-container-low: #191B1E;
+    --dad-warna-surface-container: #202226;
+    --dad-warna-surface-container-high: #262A2E;
+    --dad-warna-surface-container-highest: #2D3136;
+    --dad-warna-inverse-surface: #EEEFEF;
+    --dad-warna-inverse-on-surface: #2D3136;
+    --dad-warna-inverse-primary: #784FAF;
+    --dad-warna-outline: #76797C;
+    --dad-warna-outline-variant: #262A2E;
+    --dad-warna-scrim: #000000;
+    --dad-warna-tautan: #73C8CC;
+    --dad-warna-latar-gradasi-awal: #121416;
+    --dad-warna-latar-gradasi-akhir: #191B1E;
+    --dad-warna-kaca-isi: #191B1EB8;
+    --dad-warna-kaca-garis: #FFFFFF14;
+  }
+}
+
+:root[data-tema="gelap"] {
+  color-scheme: dark;
+  --dad-warna-primary: #C9B9DF;
+  --dad-warna-on-primary: #302046;
+  --dad-warna-primary-container: #54377A;
+  --dad-warna-on-primary-container: #E4DCEF;
+  --dad-warna-secondary: #73C8CC;
+  --dad-warna-on-secondary: #104447;
+  --dad-warna-secondary-container: #165E61;
+  --dad-warna-on-secondary-container: #D4EEEF;
+  --dad-warna-tertiary: #F7C16F;
+  --dad-warna-on-tertiary: #61400D;
+  --dad-warna-tertiary-container: #855712;
+  --dad-warna-on-tertiary-container: #FCECD3;
+  --dad-warna-error: #F2B8B5;
+  --dad-warna-on-error: #601410;
+  --dad-warna-error-container: #8C1D18;
+  --dad-warna-on-error-container: #F9DEDC;
+  --dad-warna-background: #121416;
+  --dad-warna-on-background: #EEEFEF;
+  --dad-warna-surface: #191B1E;
+  --dad-warna-on-surface: #EEEFEF;
+  --dad-warna-surface-variant: #202226;
+  --dad-warna-on-surface-variant: #ABADAF;
+  --dad-warna-surface-container-lowest: #121416;
+  --dad-warna-surface-container-low: #191B1E;
+  --dad-warna-surface-container: #202226;
+  --dad-warna-surface-container-high: #262A2E;
+  --dad-warna-surface-container-highest: #2D3136;
+  --dad-warna-inverse-surface: #EEEFEF;
+  --dad-warna-inverse-on-surface: #2D3136;
+  --dad-warna-inverse-primary: #784FAF;
+  --dad-warna-outline: #76797C;
+  --dad-warna-outline-variant: #262A2E;
+  --dad-warna-scrim: #000000;
+  --dad-warna-tautan: #73C8CC;
+  --dad-warna-latar-gradasi-awal: #121416;
+  --dad-warna-latar-gradasi-akhir: #191B1E;
+  --dad-warna-kaca-isi: #191B1EB8;
+  --dad-warna-kaca-garis: #FFFFFF14;
+}
+
+/* Bila pengguna memilih pengurangan animasi, semua durasi menjadi perubahan langsung. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dad-animasi-mikro: 0ms;
+    --dad-animasi-standar: 0ms;
+    --dad-animasi-penekanan: 0ms;
+    --dad-animasi-intro-maksimal: 0ms;
+  }
+}
