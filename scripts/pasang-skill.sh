@@ -78,6 +78,22 @@ info "Memasang Postgres Best Practices"
 npx skills add supabase/agent-skills --skill supabase-postgres-best-practices \
   && ok "supabase-postgres-best-practices" || salah "Postgres Best Practices"
 
+# 4b. Skill tambahan, dipasang per skill (bukan seluruh koleksi) agar hemat token
+pasang_npx() {
+  # $1 = repositori, $2 = nama skill
+  npx skills add "$1" --skill "$2" && ok "$2" || salah "$2 dari $1"
+}
+info "Memasang skill basis data tambahan"
+pasang_npx affaan-m/everything-claude-code database-migrations
+pasang_npx wshobson/agents postgresql-table-design
+pasang_npx github/awesome-copilot postgresql-code-review
+
+info "Memasang skill kualitas dan keamanan"
+for s in security-and-hardening accessibility-engineering ci-cd-and-automation observability-and-instrumentation; do
+  pasang_npx addyosmani/agent-skills "$s"
+done
+pasang_npx https://github.com/cloudflare/security-audit-skill security-audit
+
 # 5. Diagram Design (salin repositori ke .claude/skills)
 info "Memasang Diagram Design"
 if [ -d ".claude/skills/diagram-design/.git" ]; then
@@ -87,9 +103,18 @@ else
     && ok "diagram-design" || salah "diagram-design"
 fi
 
+# 5b. Motion.dev Animations (animasi web)
+info "Memasang Motion.dev Animations"
+if [ -d ".claude/skills/motion-dev-animations/.git" ]; then
+  git -C .claude/skills/motion-dev-animations pull --ff-only && ok "motion-dev-animations diperbarui" || salah "motion-dev-animations"
+else
+  git clone https://github.com/199-biotechnologies/motion-dev-animations-skill.git .claude/skills/motion-dev-animations \
+    && ok "motion-dev-animations" || salah "motion-dev-animations"
+fi
+
 # 6. Skill proyek
 info "Memeriksa skill proyek"
-for skill in prd-profesional kerja-bertahap; do
+for skill in prd-profesional kerja-bertahap dad-postgres; do
   if [ -f ".claude/skills/$skill/SKILL.md" ]; then ok "$skill"; else salah "$skill tidak ditemukan"; fi
 done
 

@@ -76,6 +76,22 @@ Info 'Memasang Postgres Best Practices'
 npx skills add supabase/agent-skills --skill supabase-postgres-best-practices
 if ($LASTEXITCODE -eq 0) { Ok 'supabase-postgres-best-practices' } else { Salah 'Postgres Best Practices' }
 
+# 4b. Skill tambahan, dipasang per skill (bukan seluruh koleksi) agar hemat token
+function Pasang-Npx([string]$repo, [string]$skill) {
+    npx skills add $repo --skill $skill | Out-Host
+    if ($LASTEXITCODE -eq 0) { Ok $skill } else { Salah "$skill dari $repo" }
+}
+Info 'Memasang skill basis data tambahan'
+Pasang-Npx 'affaan-m/everything-claude-code' 'database-migrations'
+Pasang-Npx 'wshobson/agents' 'postgresql-table-design'
+Pasang-Npx 'github/awesome-copilot' 'postgresql-code-review'
+
+Info 'Memasang skill kualitas dan keamanan'
+foreach ($s in @('security-and-hardening', 'accessibility-engineering', 'ci-cd-and-automation', 'observability-and-instrumentation')) {
+    Pasang-Npx 'addyosmani/agent-skills' $s
+}
+Pasang-Npx 'https://github.com/cloudflare/security-audit-skill' 'security-audit'
+
 # 5. Diagram Design (salin repositori ke .claude\skills)
 Info 'Memasang Diagram Design'
 if (Test-Path '.claude\skills\diagram-design\.git') {
@@ -86,9 +102,19 @@ if (Test-Path '.claude\skills\diagram-design\.git') {
     if ($LASTEXITCODE -eq 0) { Ok 'diagram-design' } else { Salah 'diagram-design' }
 }
 
+# 5b. Motion.dev Animations (animasi web)
+Info 'Memasang Motion.dev Animations'
+if (Test-Path '.claude\skills\motion-dev-animations\.git') {
+    git -C .claude/skills/motion-dev-animations pull --ff-only
+    if ($LASTEXITCODE -eq 0) { Ok 'motion-dev-animations diperbarui' } else { Salah 'motion-dev-animations' }
+} else {
+    git clone https://github.com/199-biotechnologies/motion-dev-animations-skill.git .claude/skills/motion-dev-animations
+    if ($LASTEXITCODE -eq 0) { Ok 'motion-dev-animations' } else { Salah 'motion-dev-animations' }
+}
+
 # 6. Skill proyek
 Info 'Memeriksa skill proyek'
-foreach ($skill in @('prd-profesional', 'kerja-bertahap')) {
+foreach ($skill in @('prd-profesional', 'kerja-bertahap', 'dad-postgres')) {
     if (Test-Path ".claude\skills\$skill\SKILL.md") { Ok $skill } else { Salah "$skill tidak ditemukan" }
 }
 
