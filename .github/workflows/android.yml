@@ -1,0 +1,71 @@
+# Gerbang kualitas Android (TASK-004).
+# Urutan: ktlint, detekt, tes unit + tes UI Compose (Robolectric, tanpa emulator), build APK debug.
+# Hanya berjalan bila folder `android/` atau berkas ini berubah.
+name: Android
+
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: read
+
+# Batalkan jalannya alur lama bila ada push baru ke cabang yang sama.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gerbang-kualitas:
+    name: Gerbang kualitas Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # Menyimpan cache dependensi dan wrapper Gradle; cache hanya ditulis dari cabang main.
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Pasang SDK Platform 37.1
+        # compileSdk memakai release(37) { minorApiLevel = 1 }.
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.1" > /dev/null
+          ls "$ANDROID_HOME/platforms"
+
+      - name: ktlint
+        run: ./gradlew ktlintCheck
+
+      - name: detekt
+        run: ./gradlew detekt
+
+      - name: Tes unit dan tes UI Compose (Robolectric)
+        run: ./gradlew testDebugUnitTest
+
+      - name: Build APK debug
+        run: ./gradlew assembleDebug
+
+      - name: Simpan laporan bila gagal
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: laporan-android
+          path: |
+            android/**/build/reports/
+            android/**/build/test-results/
+          retention-days: 7
