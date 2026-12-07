@@ -1,0 +1,29 @@
+/*
+ * Plus Jakarta Sans (SIL Open Font License 1.1, lisensi di font/OFL.txt).
+ * Sumber: https://github.com/tokotype/PlusJakartaSans. Hanya ketebalan 400, 500, 600 yang dipakai.
+ * Nama keluarga sama dengan token huruf.keluarga agar var(--dad-huruf-keluarga) langsung memakainya.
+ */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./font/PlusJakartaSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./font/PlusJakartaSans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./font/PlusJakartaSans-SemiBold.woff2") format("woff2");
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@/gaya/huruf.css";
 import "@/gaya/token.css";
 import "@/gaya/dasar.css";
 
