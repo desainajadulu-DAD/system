@@ -1,0 +1,105 @@
+# Gerbang kualitas server Next.js (TASK-004).
+# Urutan: instal, lint, typecheck, migrasi maju-mundur-maju, tes, npm audit.
+# Hanya berjalan bila folder `server/` atau berkas ini berubah.
+name: Server
+
+on:
+  pull_request:
+    paths:
+      - "server/**"
+      - ".github/workflows/server.yml"
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - ".github/workflows/server.yml"
+
+permissions:
+  contents: read
+
+# Batalkan jalannya alur lama bila ada push baru ke cabang yang sama.
+concurrency:
+  group: server-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gerbang-kualitas:
+    name: Gerbang kualitas server
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: server
+
+    services:
+      postgres:
+        # Versi sama dengan docker-compose.yml di komputer pengembang.
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: postgres
+          # Kontainer sekali pakai yang hanya hidup selama job ini; bukan rahasia.
+          # Sandi role migrasi dan role aplikasi dibuat acak di langkah "Siapkan role".
+          POSTGRES_PASSWORD: postgres-ci-sekali-pakai
+          TZ: Asia/Jakarta
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Instal dependensi
+        run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Typecheck (tsc)
+        run: npm run typecheck
+
+      - name: Siapkan role migrasi, role aplikasi, dan basis data tes
+        # Memakai skrip yang sama dengan docker-compose agar CI meniru komputer pengembang.
+        env:
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGPASSWORD: postgres-ci-sekali-pakai
+          POSTGRES_USER: postgres
+        run: |
+          DAD_MIGRASI_SANDI="$(openssl rand -hex 24)"
+          DAD_APLIKASI_SANDI="$(openssl rand -hex 24)"
+          echo "::add-mask::$DAD_MIGRASI_SANDI"
+          echo "::add-mask::$DAD_APLIKASI_SANDI"
+          export DAD_MIGRASI_SANDI DAD_APLIKASI_SANDI
+          sh db-lokal/init/01-role-dan-basis-data.sh
+          {
+            echo "MIGRASI_DATABASE_URL=postgres://dad_migrasi:${DAD_MIGRASI_SANDI}@localhost:5432/dad_tes"
+            echo "DATABASE_URL=postgres://dad_aplikasi:${DAD_APLIKASI_SANDI}@localhost:5432/dad_tes"
+          } >> "$GITHUB_ENV"
+
+      - name: Migrasi maju
+        run: npm run db:migrasi
+
+      - name: Migrasi mundur sampai kosong
+        run: |
+          jumlah=$(find src/db/migrasi -name '[0-9]*.ts' | wc -l)
+          echo "Jumlah migrasi: $jumlah"
+          for _ in $(seq "$jumlah"); do npm run db:mundur; done
+
+      - name: Migrasi maju lagi
+        run: npm run db:migrasi
+
+      - name: Tes (Vitest, termasuk tes integrasi PostgreSQL)
+        run: npm test
+
+      - name: Audit keamanan dependensi
+        run: npm audit --audit-level=high
