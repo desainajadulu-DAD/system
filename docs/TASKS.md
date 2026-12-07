@@ -63,7 +63,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 
 | No | Task | Judul | Fitur | Tahap | Status |
 |---|---|---|---|---|---|
-| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [ ] |
+| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [ ] |
 | 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [ ] |
 | 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [ ] |
