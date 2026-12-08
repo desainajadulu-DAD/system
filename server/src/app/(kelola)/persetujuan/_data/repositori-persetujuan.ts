@@ -82,10 +82,10 @@ export function buatRepositoriPersetujuanContoh(sekarang: () => Date = () => new
       if (p.status !== "MENUNGGU") return gagal("PERSETUJUAN_SUDAH_DIPUTUSKAN");
       if (p.pemohon.id === pelaku.id) return gagal("TIDAK_BOLEH_MENYETUJUI_SENDIRI");
 
-      const indeks = p.langkah.findIndex((l) => l.status === "MENUNGGU");
-      const aktif = p.langkah[indeks];
+      const aktif = p.langkah.find((l) => l.status === "MENUNGGU");
       if (aktif === undefined) return gagal("PERSETUJUAN_SUDAH_DIPUTUSKAN");
       if (!bolehMemutuskan(pelaku, aktif)) return gagal("AKSES_DITOLAK");
+      const indeks = p.langkah.indexOf(aktif);
 
       const tolak = cek.data.keputusan === "TOLAK";
       const langkah = p.langkah.map((l, i): LangkahPersetujuan => {
