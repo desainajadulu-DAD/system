@@ -1,9 +1,11 @@
 package id.desainajadulu.fitur.akses.layar
 
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -34,11 +36,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * Uji tata letak layar akses (keputusan I9 dan rancangan ulang berpatokan Now in Android/compose-samples):
@@ -59,7 +63,7 @@ class TampilanAksesTest {
         override fun minta(teks: TeksBiometrik, onHasil: (HasilBiometrik) -> Unit) = Unit
     }
 
-    private fun pasang(penyimpan: PenyimpanSesi = PenyimpanSesiMemori()) {
+    private fun pasang(penyimpan: PenyimpanSesi = PenyimpanSesiMemori(), gelap: Boolean = false) {
         val pengelola =
             PengelolaAkses(
                 repositori = RepositoriAksesUji(),
@@ -70,7 +74,7 @@ class TampilanAksesTest {
                 hashPin = DataUjiAkses.hashPinUji,
                 pengerjaBerat = Dispatchers.Main.immediate
             )
-        aturan.setContent { TemaDad { GerbangAkses(pengelola, PemintaDiam) { Text("Isi aplikasi") } } }
+        aturan.setContent { TemaDad(gelap = gelap) { GerbangAkses(pengelola, PemintaDiam) { Text("Isi aplikasi") } } }
         pengelola.mulai()
         aturan.waitForIdle()
     }
@@ -136,6 +140,29 @@ class TampilanAksesTest {
     fun `di tablet formulir berada di kartu putih`() {
         pasang()
         aturan.onNodeWithTag(TAG_KARTU_AKSES).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h1280dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `di tablet terang tombol angka PIN terlihat di atas kartu`() {
+        periksaTombolAngkaBedaDariKartu(gelap = false)
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h1280dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `di tablet gelap tombol angka PIN terlihat di atas kartu`() {
+        periksaTombolAngkaBedaDariKartu(gelap = true)
+    }
+
+    /** Tombol angka (lingkaran) harus beda warna dari kartu di belakangnya; kalau sama, tombol tak terlihat. */
+    private fun periksaTombolAngkaBedaDariKartu(gelap: Boolean) {
+        pasang(PenyimpanSesiMemori(sesiDenganPin()), gelap = gelap)
+        val kartu = aturan.onNodeWithTag(TAG_KARTU_AKSES).captureToImage().toPixelMap()
+        val tombol = aturan.onNodeWithText("5").captureToImage().toPixelMap()
+        val tepi = with(aturan.density) { 8.dp.roundToPx() }
+        assertNotEquals(kartu[tepi, kartu.height / 2], tombol[tepi, tombol.height / 2])
     }
 
     private fun kiri(simpul: SemanticsNodeInteraction): Dp = simpul.getUnclippedBoundsInRoot().left

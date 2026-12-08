@@ -89,7 +89,8 @@ internal fun KerangkaLayarAkses(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val layarLebar = maxWidth >= BATAS_LAYAR_LEBAR
         val warna = MaterialTheme.colorScheme
-        // Mode gelap: kartu lebih terang dari latar; mode terang: kartu putih di atas abu muda.
+        // Kartu selalu `surface`: terang = putih di atas abu muda; gelap = sedikit lebih terang dari latar.
+        // Tombol angka PIN (`surfaceContainer`) harus selapis di atas kartu, jadi kartu tidak boleh sewarna.
         val gelap = warna.background.luminance() < BATAS_LUMINANS_GELAP
         val latar = if (layarLebar && !gelap) warna.surfaceContainer else warna.background
         Surface(Modifier.fillMaxSize(), color = latar) {
@@ -111,7 +112,7 @@ internal fun KerangkaLayarAkses(
                         Surface(
                             modifier = lebar.padding(vertical = TokenDad.Jarak.j5).testTag(TAG_KARTU_AKSES),
                             shape = MaterialTheme.shapes.large,
-                            color = if (gelap) warna.surfaceContainer else warna.surface,
+                            color = warna.surface,
                             border = BorderStroke(1.dp, warna.outlineVariant)
                         ) {
                             IsiKerangka(judul, keterangan, kepala, rataTengah, Modifier.padding(TokenDad.Jarak.j6), isi)
