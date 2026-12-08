@@ -424,7 +424,7 @@ Langkah:
 3. Layar TOTP untuk Owner dan Manager.
 Kriteria selesai:
 - [x] Alur login, PIN, sidik jari, dan sesi dicabut teruji (tes unit `PengelolaAkses`, 20 uji layar `GerbangAksesTest`, dan uji ujung ke ujung `UjiAksesAplikasiTest` di aplikasi internal)
-- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 215 tes unit, build debug; uji di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 216 tes unit, build debug; tangkapan layar emulator HP dan tablet di `docs/tangkapan-layar/task-017/`; uji di HP asli dan tablet serta tinjauan Owner belum)
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak `akses` di `server/src/kontrak/akses/`; menunggu persetujuan Owner dan keputusan N9–N15, D11–D12)
 Bergantung pada: TASK-009, TASK-007
 
