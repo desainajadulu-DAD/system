@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks bawaan komponen dasar DAD (TASK-006). Awalan dad_ mencegah bentrok dengan teks aplikasi. -->
+<resources>
+    <!-- Keadaan umum -->
+    <string name="dad_memuat">Memuat</string>
+    <string name="dad_memuat_berikutnya">Memuat data berikutnya</string>
+    <string name="dad_berhasil">Berhasil</string>
+    <string name="dad_tutup">Tutup</string>
+    <string name="dad_batal">Batal</string>
+    <string name="dad_batalkan">Batalkan</string>
+    <string name="dad_coba_lagi">Coba lagi</string>
+    <string name="dad_galat_judul_bawaan">Data gagal dimuat</string>
+
+    <!-- Tombol WhatsApp -->
+    <string name="dad_whatsapp_kirim">Kirim lewat WhatsApp</string>
+    <string name="dad_whatsapp_nomor_tidak_valid">Nomor WhatsApp tidak valid</string>
+
+    <!-- Kolom rupiah -->
+    <string name="dad_rupiah_awalan">Rp</string>
+
+    <!-- Dialog berbahaya -->
+    <string name="dad_alasan">Alasan</string>
+    <string name="dad_alasan_petunjuk">Tulis alasan, wajib diisi</string>
+    <string name="dad_alasan_wajib">Isi alasan terlebih dahulu</string>
+
+    <!-- Chip status pesanan (docs/PRD.md bagian 5.2) -->
+    <string name="dad_status_pembacaan">Status: %1$s</string>
+    <string name="dad_status_inquiry">Inquiry</string>
+    <string name="dad_status_penawaran_terkirim">Penawaran terkirim</string>
+    <string name="dad_status_menunggu_dp">Menunggu DP</string>
+    <string name="dad_status_proses_desain">Proses desain</string>
+    <string name="dad_status_menunggu_persetujuan_desain">Menunggu persetujuan desain</string>
+    <string name="dad_status_produksi">Produksi</string>
+    <string name="dad_status_qc">QC</string>
+    <string name="dad_status_perbaikan">Perbaikan</string>
+    <string name="dad_status_menunggu_pelunasan">Menunggu pelunasan</string>
+    <string name="dad_status_siap_diserahkan">Siap diserahkan</string>
+    <string name="dad_status_selesai">Selesai</string>
+    <string name="dad_status_dibatalkan">Dibatalkan</string>
+</resources>

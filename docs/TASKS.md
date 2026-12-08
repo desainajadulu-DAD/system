@@ -69,7 +69,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] |
+| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] |
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [ ] |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
@@ -270,9 +270,9 @@ Langkah:
 2. Setiap komponen punya pratinjau (preview) untuk setiap keadaannya.
 3. Area sentuh 48 dp dan label pembaca layar.
 Kriteria selesai:
-- [ ] Setiap komponen punya 8 keadaan yang relevan dan tes UI-nya
-- [ ] Chip status menampilkan warna sesuai PRD 5.2
-- [ ] KB-A, KB-L, KB-G
+- [x] Setiap komponen punya 8 keadaan yang relevan dan tes UI-nya
+- [x] Chip status menampilkan warna sesuai PRD 5.2
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus; uji di HP asli dan tablet serta tinjauan Owner belum)
 Bergantung pada: TASK-005
 
 ### TASK-007: Kerangka navigasi Android dan aturan kembali
