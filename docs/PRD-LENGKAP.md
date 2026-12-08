@@ -2858,7 +2858,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [x] Digabung (PR #13); tampilan I11 di PR #14 |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
-| 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
+| 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
 | 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
@@ -3103,9 +3103,9 @@ Langkah:
 2. Data awal 8 peran dari PRD bagian 2 dan matriks hak akses awal per modul.
 3. Akun awal Owner dibuat lewat skrip satu kali dengan kata sandi dari variabel lingkungan.
 Kriteria selesai:
-- [ ] Nomor HP ganda ditolak basis data
-- [ ] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan)
-- [ ] KB-S, KB-D, KB-G
+- [x] Nomor HP ganda ditolak basis data (juga bila ditulis `+628…` atau `628…`)
+- [x] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan); kontrak `pengguna` lebih ketat: akun tidak pernah dihapus
+- [ ] KB-S, KB-D, KB-G (ESLint, tsc, 534 tes dengan PostgreSQL asli, migrasi maju-mundur, dan `npm audit` lulus; GitHub Actions, tinjauan Owner, dan keputusan N18 belum)
 Bergantung pada: TASK-018
 
 #### TASK-011: Login, sesi, kunci gagal login, blokir jarak jauh
@@ -4494,3 +4494,4 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N15 | Akun contoh untuk tinjauan (TASK-017) | Data contoh kontrak `akses` memakai akun rekaan: Owner `081200000001` (perlu kode verifikasi `246810`) dan Admin `081200000003`, dengan kata sandi contoh di `server/src/kontrak/akses/contoh/`. Bukan akun nyata dan tidak berlaku di server sungguhan. | Informasi |
 | N16 | Siapa membuka antrean persetujuan (TASK-018) | `docs/TASKS.md` TASK-018 menulis "peran selain Owner tidak bisa membuka layar ini" untuk ketiga layar, sedangkan `docs/FITUR.md` F-016 memberi antrean persetujuan ke Owner, Manager, dan Admin. Diputuskan mengikuti `FITUR.md`: layar Pengguna (F-012) dan Pengaturan (F-015) hanya Owner; antrean persetujuan (F-016) Owner, Manager, dan Admin. Siapa boleh menyetujui permintaan apa tetap mengikuti batas di pengaturan (A5) dan aturan pencatat tidak boleh memverifikasi pembayarannya sendiri. | **Diputuskan** 8 Desember 2026 |
 | N17 | Owner memutuskan langkah Manager di antrean persetujuan (TASK-018) | Permintaan bertahap (Manager memeriksa, lalu Owner menyetujui) boleh diputuskan Owner di langkah mana pun, termasuk meneruskan langkah pemeriksaan Manager saat Manager berhalangan; Owner tetap menyetujui di langkahnya sendiri. Manager hanya memutuskan langkah Manager, Admin tidak memutuskan, dan pemohon tidak pernah memutuskan permintaannya sendiri (APV-02). Aturan ada di fungsi `bolehMemutuskan` (`server/src/app/(kelola)/persetujuan/_data/repositori-persetujuan.ts`) dan wajib diikuti backend TASK-016. | **Diputuskan** 8 Desember 2026 |
+| N18 | Matriks hak akses awal dan peran Pelanggan (TASK-010) | TASK-010 meminta "8 peran dari PRD bagian 2", sedangkan kontrak `akses` hanya memuat 7 peran akun internal. Ditempuh tanpa mengubah kontrak: tabel `peran` memuat 8 baris, `PELANGGAN` ditandai bukan akun internal dan ditolak basis data bila dipasang ke akun karyawan. Matriks hak akses awal per modul (`LIHAT`, `KELOLA`, `SETUJUI`) disusun dari PRD bagian 2 dan 4, `docs/workflow-tim.md` bagian 2, serta N16 dan N17, dengan sumber tiap baris di `server/src/db/migrasi/0005_data_awal_peran_hak_akses.ts`. Yang perlu dikonfirmasi Owner: (a) Manager hanya melihat katalog (tidak mengelola), (b) Admin hanya melihat modul notifikasi karena templat diubah Manager (NTF-02), (c) Produksi boleh mencatat instalasi di serah terima, (d) Manager tidak mendapat akses stok, BOM/HPP, dan kanal digital karena PRD tidak menyebutnya. Hak atas data milik sendiri (absen, izin, slip gaji) berlaku untuk semua karyawan dan diperiksa di modulnya. Pemeriksaan per endpoint dibangun di TASK-013. | Menunggu konfirmasi Owner |
