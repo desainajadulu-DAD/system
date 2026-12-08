@@ -260,7 +260,7 @@ private fun TombolAngka(angka: String, aktif: Boolean, onKlik: () -> Unit) {
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text(angka, style = MaterialTheme.typography.headlineSmall)
+            Text(angka, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
