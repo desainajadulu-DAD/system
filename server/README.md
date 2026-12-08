@@ -21,6 +21,7 @@ Next.js (App Router, TypeScript `strict`) untuk API `/api/v1`, web manajemen, da
 | `npm run db:migrasi` | Jalankan migrasi yang belum berjalan |
 | `npm run db:mundur` | Mundurkan satu migrasi terakhir (hanya pengembangan dan CI) |
 | `npm audit --audit-level=high` | Periksa celah keamanan dependensi |
+| `npm run kontrak:ekspor` | Tulis ulang `docs/api/openapi.json` dan salin data contoh ke `android/core/data/contoh/`; wajib setelah kontrak atau data contoh berubah |
 
 ## Folder
 
@@ -30,5 +31,8 @@ Next.js (App Router, TypeScript `strict`) untuk API `/api/v1`, web manajemen, da
 | `src/modul/<modul>/` | Logika bisnis per modul |
 | `src/db/` | Koneksi, pembungkus transaksi, migrator, dan `migrasi/` (wajib didaftarkan di `migrasi/index.ts`) |
 | `src/umum/` | Galat seragam (PRD 8.4) dan konfigurasi tervalidasi Zod |
+| `src/kontrak/<modul>/` | Kontrak API: skema Zod permintaan dan respons, kode galat, data contoh JSON di `contoh/`; modul baru didaftarkan di `src/kontrak/index.ts` |
+| `src/contoh/` | Penyedia data layar web: data contoh atau API, dipilih dengan `NEXT_PUBLIC_SUMBER_DATA` |
+| `skrip/` | Skrip baris perintah (ekspor kontrak) |
 | `tes/` | Tes integrasi dan bantuan tes |
 | `db-lokal/init/` | Skrip awal PostgreSQL lokal: role `dad_migrasi`, role `dad_aplikasi`, basis data `dad` dan `dad_tes` |
