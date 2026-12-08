@@ -11,7 +11,8 @@
     "test": "vitest run",
     "tes:pantau": "vitest",
     "db:migrasi": "tsx src/db/cli-migrasi.ts maju",
-    "db:mundur": "tsx src/db/cli-migrasi.ts mundur"
+    "db:mundur": "tsx src/db/cli-migrasi.ts mundur",
+    "kontrak:ekspor": "tsx skrip/ekspor-kontrak.ts"
   },
   "dependencies": {
     "kysely": "^0.29.9",
