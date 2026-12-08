@@ -45,7 +45,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Uji tata letak layar akses (keputusan I9 dan rancangan ulang berpatokan Now in Android/compose-samples):
+ * Uji tata letak layar akses (keputusan I11 dan rancangan ulang berpatokan Now in Android/compose-samples):
  * formulir rata kiri dengan kaki nama usaha, kata sandi bisa ditampilkan, layar kunci di tengah dengan avatar,
  * sidik jari di papan PIN, dan kartu putih hanya di layar lebar.
  */

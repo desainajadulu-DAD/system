@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** Uji tata letak layar Lainnya sesuai keputusan I9: nama dan peran pengguna dalam satu kartu akun. */
+/** Uji tata letak layar Lainnya sesuai keputusan I11: nama dan peran pengguna dalam satu kartu akun. */
 @RunWith(RobolectricTestRunner::class)
 class LayarLainnyaTest {
     @get:Rule
