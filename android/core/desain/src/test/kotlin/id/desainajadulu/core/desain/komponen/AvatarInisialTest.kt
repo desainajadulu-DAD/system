@@ -1,8 +1,16 @@
 package id.desainajadulu.core.desain.komponen
 
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import id.desainajadulu.core.desain.TemaDad
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -33,8 +41,11 @@ class AvatarInisialTest {
     }
 
     @Test
-    fun `avatar dibacakan sebagai nama lengkap, bukan inisial`() {
-        aturan.setContent { TemaDad { AvatarInisial(nama = "Admin Contoh") } }
-        aturan.onNodeWithContentDescription("Admin Contoh").assertIsDisplayed()
+    fun `avatar hanya hiasan dan tidak dibacakan karena nama selalu tertulis di sebelahnya`() {
+        aturan.setContent { TemaDad { AvatarInisial(nama = "Admin Contoh", modifier = Modifier.testTag("avatar")) } }
+        aturan.onNodeWithTag("avatar").assertIsDisplayed()
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.HideFromAccessibility))
+        aturan.onAllNodesWithText("AC").assertCountEquals(0)
+        aturan.onAllNodesWithContentDescription("Admin Contoh").assertCountEquals(0)
     }
 }

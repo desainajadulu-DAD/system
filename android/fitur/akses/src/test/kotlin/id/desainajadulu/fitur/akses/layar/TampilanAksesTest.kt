@@ -112,8 +112,8 @@ class TampilanAksesTest {
     fun `layar kunci menampilkan avatar dan judul di tengah seperti layar kunci HP`() {
         pasang(PenyimpanSesiMemori(sesiDenganPin()))
         val tengahLayar = tengah(aturan.onRoot())
-        aturan.onNodeWithContentDescription("Admin Contoh").assertIsDisplayed()
-        assertSama(tengahLayar, tengah(aturan.onNodeWithContentDescription("Admin Contoh")))
+        aturan.onNodeWithTag(TAG_AVATAR_KUNCI).assertIsDisplayed()
+        assertSama(tengahLayar, tengah(aturan.onNodeWithTag(TAG_AVATAR_KUNCI)))
         assertSama(tengahLayar, tengah(aturan.onNodeWithText("Halo, Admin Contoh")))
         assertSama(tengahLayar, tengah(aturan.onNodeWithContentDescription("PIN, 0 dari 6 angka terisi")))
     }

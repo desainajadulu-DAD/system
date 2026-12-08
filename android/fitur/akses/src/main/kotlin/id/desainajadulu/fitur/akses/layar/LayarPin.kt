@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -27,6 +28,9 @@ import id.desainajadulu.fitur.akses.R
 import id.desainajadulu.fitur.akses.TeksBiometrik
 
 private val UKURAN_AVATAR_KUNCI = 72.dp
+
+/** Penanda uji avatar di layar kunci. */
+internal const val TAG_AVATAR_KUNCI = "avatar_kunci"
 
 /**
  * Membuat PIN 6 angka dalam dua langkah (buat, lalu ulangi). Tombol kembali di langkah kedua kembali ke
@@ -131,7 +135,7 @@ internal fun LayarBukaKunci(
     KerangkaLayarAkses(
         judul = stringResource(R.string.akses_judul_buka, keadaan.pengguna.nama),
         keterangan = stringResource(R.string.akses_keterangan_buka),
-        kepala = { AvatarInisial(nama = keadaan.pengguna.nama, ukuran = UKURAN_AVATAR_KUNCI) },
+        kepala = { AvatarKunci(keadaan.pengguna.nama) },
         rataTengah = true
     ) {
         GalatBukaKunci(proses.galat, keadaan.sisaPercobaan, pesanGagal)
@@ -159,6 +163,12 @@ internal fun LayarBukaKunci(
             onTutup = { tanyaLupaPin = false }
         )
     }
+}
+
+/** Avatar inisial pengguna di kepala layar kunci. */
+@Composable
+private fun AvatarKunci(nama: String) {
+    AvatarInisial(nama = nama, modifier = Modifier.testTag(TAG_AVATAR_KUNCI), ukuran = UKURAN_AVATAR_KUNCI)
 }
 
 /** Konfirmasi "Lupa PIN": sesi di HP dihapus dan pengguna masuk lagi dengan kata sandi. */

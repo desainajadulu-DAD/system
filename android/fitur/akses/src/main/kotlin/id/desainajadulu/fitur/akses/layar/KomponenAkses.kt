@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
@@ -111,7 +110,7 @@ internal fun KerangkaLayarAkses(
                     if (layarLebar) {
                         Surface(
                             modifier = lebar.padding(vertical = TokenDad.Jarak.j5).testTag(TAG_KARTU_AKSES),
-                            shape = RoundedCornerShape(TokenDad.Sudut.besar),
+                            shape = MaterialTheme.shapes.large,
                             color = if (gelap) warna.surfaceContainer else warna.surface,
                             border = BorderStroke(1.dp, warna.outlineVariant)
                         ) {
@@ -176,7 +175,7 @@ private fun IsiKerangka(
 internal fun IkonKepalaAkses(ikon: Painter) {
     Surface(
         modifier = Modifier.size(UKURAN_IKON_KEPALA),
-        shape = RoundedCornerShape(TokenDad.Sudut.besar),
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
     ) {
@@ -210,7 +209,7 @@ internal fun KotakPesan(teks: String, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        shape = RoundedCornerShape(TokenDad.Sudut.sedang)
+        shape = MaterialTheme.shapes.medium
     ) {
         Text(teks, modifier = Modifier.padding(TokenDad.Jarak.j4), style = MaterialTheme.typography.bodyMedium)
     }
@@ -272,7 +271,7 @@ internal fun KolomSandi(
             supportingText = pesanGalat?.let { { Text(it) } },
             isError = pesanGalat != null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-            shape = RoundedCornerShape(TokenDad.Sudut.kecil)
+            shape = MaterialTheme.shapes.small
         )
     }
 }

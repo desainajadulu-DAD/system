@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
@@ -49,6 +50,9 @@ private val LEBAR_TOMBOL_MAKSIMAL = 480.dp
 
 /** Penanda uji kepala profil di layar Lainnya. */
 internal const val TAG_KARTU_AKUN = "kartu_akun"
+
+/** Penanda uji avatar di kepala profil. */
+internal const val TAG_AVATAR_PROFIL = "avatar_profil"
 private val TINGGI_BARIS = 56.dp
 
 /** Jeda tekan kembali kedua di Beranda agar aplikasi keluar. */
@@ -107,7 +111,8 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text(
                 text = stringResource(R.string.lainnya_akun),
-                modifier = Modifier.padding(top = TokenDad.Jarak.j5, bottom = TokenDad.Jarak.j2),
+                modifier =
+                Modifier.padding(top = TokenDad.Jarak.j5, bottom = TokenDad.Jarak.j2).semantics { heading() },
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -132,11 +137,16 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
 @Composable
 private fun KepalaProfil(nama: String, peran: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = TokenDad.Jarak.j5).testTag(TAG_KARTU_AKUN),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = TokenDad.Jarak.j5)
+            .testTag(TAG_KARTU_AKUN)
+            // Nama dan peran dibacakan sekali sebagai satu kesatuan.
+            .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
     ) {
-        AvatarInisial(nama = nama)
+        AvatarInisial(nama = nama, modifier = Modifier.testTag(TAG_AVATAR_PROFIL))
         Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
             Text(text = nama, style = MaterialTheme.typography.titleLarge)
             Text(
@@ -154,7 +164,7 @@ private fun BarisKeluar(onKlik: () -> Unit) {
     Surface(
         onClick = onKlik,
         modifier = Modifier.fillMaxWidth().heightIn(min = TINGGI_BARIS),
-        shape = RoundedCornerShape(TokenDad.Sudut.sedang),
+        shape = MaterialTheme.shapes.medium,
         contentColor = MaterialTheme.colorScheme.error
     ) {
         Row(

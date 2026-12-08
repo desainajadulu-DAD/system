@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import java.util.Locale
@@ -33,13 +33,13 @@ fun inisialNama(nama: String): String {
 }
 
 /**
- * Avatar bulat berisi inisial pengguna, berwarna wadah utama (`primaryContainer`). Pembaca layar membacakan
- * nama lengkap, bukan inisialnya.
+ * Avatar bulat berisi inisial pengguna, berwarna wadah utama (`primaryContainer`). Hanya hiasan: nama lengkap
+ * selalu tertulis di sebelahnya, jadi pembaca layar tidak membacakan avatar (tidak dibacakan dua kali).
  */
 @Composable
 fun AvatarInisial(nama: String, modifier: Modifier = Modifier, ukuran: Dp = UKURAN_AVATAR_BAWAAN) {
     Surface(
-        modifier = modifier.size(ukuran).clearAndSetSemantics { contentDescription = nama },
+        modifier = modifier.size(ukuran).clearAndSetSemantics { hideFromAccessibility() },
         shape = CircleShape,
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
