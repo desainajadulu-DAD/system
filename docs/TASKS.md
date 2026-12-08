@@ -63,15 +63,15 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 
 | No | Task | Judul | Fitur | Tahap | Status |
 |---|---|---|---|---|---|
-| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
+| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [x] |
+| 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [x] |
+| 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [x] |
+| 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [x] |
+| 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [x] |
+| 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [x] |
+| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [x] |
+| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [x] |
+| 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
