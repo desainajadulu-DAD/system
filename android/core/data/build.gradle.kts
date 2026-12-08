@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -21,6 +22,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    sourceSets {
+        // Data contoh hasil `npm run kontrak:ekspor` di server (TASK-009), dibaca repositori palsu.
+        getByName("main") {
+            resources.directories.add("contoh")
+        }
+    }
 }
 
 kotlin {
@@ -33,6 +41,7 @@ kotlin {
 dependencies {
     implementation(project(":core:umum"))
     implementation(project(":core:jaringan"))
+    implementation(libs.kotlinx.serialization.json)
     api(libs.androidx.room.runtime)
     api(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
@@ -40,4 +49,5 @@ dependencies {
     api(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
