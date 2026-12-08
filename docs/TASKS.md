@@ -321,7 +321,7 @@ Langkah:
 Kriteria selesai:
 - [x] Nomor HP ganda ditolak basis data (juga bila ditulis `+628…` atau `628…`)
 - [x] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan); kontrak `pengguna` lebih ketat: akun tidak pernah dihapus
-- [ ] KB-S, KB-D, KB-G (ESLint, tsc, 534 tes dengan PostgreSQL asli, migrasi maju-mundur, dan `npm audit` lulus; GitHub Actions, tinjauan Owner, dan keputusan N18 belum)
+- [ ] KB-S, KB-D, KB-G (ESLint, tsc, 534 tes dengan PostgreSQL asli, migrasi maju-mundur, dan `npm audit` lulus; GitHub Actions hijau di PR #16; tinjauan Owner dan keputusan N18 belum)
 Bergantung pada: TASK-018
 
 ### TASK-011: Login, sesi, kunci gagal login, blokir jarak jauh
