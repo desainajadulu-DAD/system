@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 07-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 08-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -2344,6 +2344,7 @@ Referensi: https://codexrui.com/components/dashboard-v63 (React, Tailwind, TypeS
 ### 2. Palet warna
 
 Nada 500 adalah warna asli logo. Nada 50–300 = campuran dengan putih; 600–900 = campuran dengan hitam.
+Arang 400 (`#5F6367`) ditambahkan 8 Desember 2026 untuk teks sekunder: Arang 300 hanya 4,38:1 di atas putih (di bawah 4,5), Arang 400 6,1:1.
 
 | Nada | Ungu | Teal | Oranye | Arang |
 |---|---|---|---|---|
@@ -2351,6 +2352,7 @@ Nada 500 adalah warna asli logo. Nada 50–300 = campuran dengan putih; 600–90
 | 100 | `#E4DCEF` | `#D4EEEF` | `#FCECD3` | `#D5D6D7` |
 | 200 | `#C9B9DF` | `#A9DDE0` | `#FAD9A6` | `#ABADAF` |
 | 300 | `#A78DCB` | `#73C8CC` | `#F7C16F` | `#76797C` |
+| 400 | — | — | — | `#5F6367` |
 | **500** | **`#784FAF`** | **`#28AAB1`** | **`#F29F21`** | **`#2D3136`** |
 | 600 | `#664395` | `#229096` | `#CE871C` | `#262A2E` |
 | 700 | `#54377A` | `#1C777C` | `#A96F17` | `#202226` |
@@ -2404,7 +2406,8 @@ Diuji dengan rumus kontras WCAG. Batas aman teks biasa: 4,5.
 
 ### 4. Efek kaca dan mode gelap
 
-- **Latar:** gradasi lembut ungu 50 ke teal 50.
+- **Latar (diubah Owner 8 Desember 2026, keputusan I11):** putih netral di mode terang. Di layar lebar (tablet), isi formulir berada di kartu putih bergaris tipis di atas Arang 50. Gradasi ungu 50 ke teal 50 tidak lagi dipakai sebagai latar layar.
+- **Tulisan:** judul dan teks utama Arang 500, teks sekunder Arang 400, rata kiri. Ungu tidak dipakai untuk judul; ungu hanya untuk tombol utama, elemen aktif, dan ikon aksi utama.
 - **Kartu kaca:** putih semi-transparan dengan blur dan garis tepi putih tipis. Di Android, blur hanya untuk layar ringkasan; layar kasir memakai kartu padat agar ringan.
 - **Mode gelap:** latar arang 800–900; ungu dan teal memakai nada 200–300 untuk teks dan ikon.
 
@@ -2844,16 +2847,16 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 
 | No | Task | Judul | Fitur | Tahap | Status |
 |---|---|---|---|---|---|
-| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [ ] |
-| 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [ ] |
-| 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [ ] |
-| 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [ ] |
-| 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [ ] |
-| 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [ ] |
-| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] |
-| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] |
-| 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [ ] |
-| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
+| 1 | TASK-001 | Siapkan PC dan pasang semua skill | G0 · Fondasi | Fondasi | [x] |
+| 2 | TASK-002 | Fondasi server Next.js | G0 · Fondasi | Fondasi | [x] |
+| 3 | TASK-003 | Fondasi Android dua aplikasi | G0 · Fondasi | Fondasi | [x] |
+| 4 | TASK-004 | GitHub Actions gerbang kualitas | G0 · Fondasi | Fondasi | [x] |
+| 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [x] |
+| 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [x] |
+| 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [x] |
+| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [x] |
+| 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
+| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [x] Digabung (PR #13); tampilan I11 di PR #14 |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
@@ -3051,9 +3054,9 @@ Langkah:
 2. Setiap komponen punya pratinjau (preview) untuk setiap keadaannya.
 3. Area sentuh 48 dp dan label pembaca layar.
 Kriteria selesai:
-- [ ] Setiap komponen punya 8 keadaan yang relevan dan tes UI-nya
-- [ ] Chip status menampilkan warna sesuai PRD 5.2
-- [ ] KB-A, KB-L, KB-G
+- [x] Setiap komponen punya 8 keadaan yang relevan dan tes UI-nya
+- [x] Chip status menampilkan warna sesuai PRD 5.2
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus; uji di HP asli dan tablet serta tinjauan Owner belum)
 Bergantung pada: TASK-005
 
 #### TASK-007: Kerangka navigasi Android dan aturan kembali
@@ -3067,8 +3070,8 @@ Langkah:
 3. Tautan dalam (deep link) dari notifikasi membuka layar dengan induk logis.
 4. Keadaan bertahan saat layar diputar atau aplikasi dimatikan sistem.
 Kriteria selesai:
-- [ ] Ketujuh uji navigasi `komponen-dan-navigasi.md` bagian 3.3 punya tes UI dan lulus
-- [ ] KB-A, KB-L, KB-G
+- [x] Ketujuh uji navigasi `komponen-dan-navigasi.md` bagian 3.3 punya tes UI dan lulus (enam uji Android di `app-internal/src/test/.../navigasi/`; uji web dicakup tes Playwright TASK-008)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus; uji di HP asli dan tablet, tinjauan Owner, dan keputusan N8 belum)
 Bergantung pada: TASK-006
 
 #### TASK-008: Kerangka web manajemen
@@ -3082,8 +3085,8 @@ Langkah:
 3. Setiap layar punya URL; saringan dan halaman tabel disimpan di URL agar tombol kembali dan muat ulang bekerja.
 4. Tes Playwright untuk navigasi kembali dan muat ulang.
 Kriteria selesai:
-- [ ] Tombol kembali dan muat ulang browser mempertahankan layar dan saringan
-- [ ] KB-S, KB-L, KB-G
+- [x] Tombol kembali dan muat ulang browser mempertahankan layar dan saringan (26 tes Playwright lulus)
+- [ ] KB-S, KB-L, KB-G (ESLint, tsc, 137 tes unit, dan `npm audit` lulus; tinjauan Owner dan keputusan N7 belum)
 Bergantung pada: TASK-005
 
 ---
@@ -3204,9 +3207,9 @@ Langkah:
 2. Token disimpan terenkripsi; sesi dicabut membawa pengguna ke layar login dengan pesan jelas.
 3. Layar TOTP untuk Owner dan Manager.
 Kriteria selesai:
-- [ ] Alur login, PIN, sidik jari, dan sesi dicabut teruji
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Alur login, PIN, sidik jari, dan sesi dicabut teruji (tes unit `PengelolaAkses`, 20 uji layar `GerbangAksesTest`, dan uji ujung ke ujung `UjiAksesAplikasiTest` di aplikasi internal)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 217 tes unit, build debug; tangkapan layar emulator HP, tablet, dan mode gelap di `docs/tangkapan-layar/task-017/`; sidik jari dicoba di emulator dengan sidik jari terdaftar; uji di HP asli dan tablet serta tinjauan Owner belum)
+- [x] KB-F (tahap frontend: data contoh sesuai kontrak `akses` di `server/src/kontrak/akses/`; disetujui Owner 8 Desember 2026 di PR #13. Keputusan N9–N15 dan D11–D12 tetap terbuka)
 Bergantung pada: TASK-009, TASK-007
 
 #### TASK-018: Layar pengguna, pengaturan, persetujuan (web)
@@ -3219,7 +3222,7 @@ Langkah:
 2. Layar pengaturan dengan riwayat perubahan.
 3. Antrean persetujuan dengan detail, setuju atau tolak dengan alasan.
 Kriteria selesai:
-- [ ] Peran selain Owner tidak bisa membuka layar ini (tes Playwright)
+- [ ] Pengguna dan Pengaturan hanya bisa dibuka Owner; antrean persetujuan hanya Owner, Manager, dan Admin (keputusan N16; tes Playwright)
 - [ ] KB-S, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-017, TASK-008
@@ -4349,6 +4352,13 @@ Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
 | D3 | WhatsApp | Tahap awal: tombol buka WhatsApp dengan pesan siap kirim. Pengiriman otomatis (WhatsApp Business Platform) butuh verifikasi dan biaya. | Terbuka |
 | D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
 | D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
+| D6 | Perlindungan cabang `main` di GitHub | Ditemukan di TASK-001 (7 Desember 2026): GitHub menolak dengan pesan "Upgrade to GitHub Pro or make this repository public". Repositori `desainajadulu-DAD/system` privat di paket gratis. Pilihan: berlangganan GitHub Pro, atau tetap tanpa perlindungan dengan disiplin semua perubahan lewat pull request. Membuat repositori publik tidak disarankan karena berisi data bisnis. Sampai diputuskan, `main` tidak terlindungi. | Terbuka |
+| D7 | Sumber data bawaan per build | Ditetapkan sementara di TASK-009 (8 Desember 2026): Android debug dan web pengembangan memakai data contoh; Android rilis dan web produksi memakai API. Bisa diganti lewat `-Pdad.sumberData` (Android) dan `NEXT_PUBLIC_SUMBER_DATA` (web). Mohon konfirmasi Owner. | Terbuka |
+| D8 | Alamat API staging dan produksi | Belum ditetapkan, sehingga `dad.alamatApi` dan `NEXT_PUBLIC_ALAMAT_API` masih kosong. Build rilis Android dengan sumber `api` gagal saat repositori pertama dipakai bila alamat kosong; build rilis belum dibuat. Terkait D2 (hosting). | Terbuka |
+| D9 | Data contoh ikut di APK | Data contoh kontrak dibundel di semua build Android (sekitar beberapa KB) agar repositori palsu bisa dipakai di HP. Pilihan nanti: hanya di build debug. Data contoh tidak boleh berisi data pelanggan asli. | Terbuka |
+| D10 | Letak berkas turunan kontrak | Dokumen OpenAPI ditulis ke `docs/api/openapi.json`; data contoh Android ke `android/core/data/contoh/` dengan indeks `indeks-contoh.json`. Keduanya dibuat `npm run kontrak:ekspor` dan dijaga tes. | Tafsiran TASK-009, mohon konfirmasi |
+| D11 | Pustaka baru Android (TASK-017) | `androidx.biometric` 1.4.0 untuk dialog sidik jari dan `androidx.fragment` 1.9.1 karena dialog itu butuh `FragmentActivity`. Biometric ikut menarik `appcompat` sehingga ukuran APK bertambah sedikit. Keduanya lisensi Apache 2.0 dari Google. | Tafsiran TASK-017, mohon konfirmasi |
+| D12 | Kekuatan kunci sidik jari (TASK-017) | Sidik jari hanya membuka layar kunci di HP; token sesi sudah terenkripsi kunci Android Keystore, tetapi kunci itu tidak diikat ke sidik jari (tanpa `CryptoObject`). Pilihan yang lebih ketat: kunci Keystore yang hanya bisa dipakai setelah sidik jari, dengan risiko sesi hilang bila sidik jari di HP diubah. | Terbuka |
 
 ### E. Workflow tim
 
@@ -4410,6 +4420,15 @@ Rincian di `docs/desain/arah-visual.md`.
 |---|---|---|---|
 | I1 | Template codexrui | Dibeli untuk web manajemen, atau hanya inspirasi gaya. | Terbuka |
 | I2 | Tampilan cerah, font Plus Jakarta Sans, dan daftar animasi | Disetujui Owner secara lisan. | **Diputuskan** 6 Desember 2026 |
+| I3 | Warna chip status di mode gelap | `arah-visual.md` hanya memberi warna status untuk latar terang. Sistem desain (TASK-005) memakai nilai yang sama di mode gelap karena chip membawa latarnya sendiri dan lulus kontras. Perlu dipastikan Owner, atau dibuat versi gelap tersendiri. | Terbuka |
+| I4 | Berkas font Plus Jakarta Sans | Owner mengizinkan pengunduhan dari https://github.com/tokotype/PlusJakartaSans (SIL OFL 1.1). Ketebalan 400, 500, 600 dipasang di Android (TTF) dan web (WOFF2) beserta lisensinya. | **Diputuskan** 8 Desember 2026 |
+| I5 | Ungu tua di `identitas-merek.md` | `docs/brand/identitas-merek.md` menyebut Ungu tua `#583A83`, sedangkan palet `arah-visual.md` memakai Ungu 700 `#54377A`. Sistem desain mengikuti palet `arah-visual.md` dan tidak memakai `#583A83`. | Terbuka |
+| I6 | Urutan TASK-005 sebelum TASK-009 | TASK-005 tertulis bergantung pada TASK-009 (kontrak API), tetapi dikerjakan lebih dulu atas permintaan Owner untuk fokus UI/UX (8 Desember 2026). Isi TASK-005 tidak memakai kontrak API. Cabangnya bertumpu pada cabang TASK-004, jadi di-merge setelah TASK-002 sampai TASK-004. | Dicatat |
+| I7 | "Chip status dengan 12 warna" di TASK-006 | `docs/TASKS.md` menyebut 12 warna, sedangkan PRD 5.2 dan `sistem-desain.md` 1.3 memetakan **12 status ke 5 kelompok warna** (abu-abu, oranye, teal, merah, hijau). Komponen mengikuti PRD: 12 chip, 5 kelompok warna. Tidak ada warna baru yang dikarang. | Dicatat |
+| I8 | Nama tampilan status pesanan | Chip memakai nama status PRD 5.2 dalam huruf kalimat: "Inquiry", "Penawaran terkirim", "Menunggu DP", "Proses desain", "Menunggu persetujuan desain", "Produksi", "QC", "Perbaikan", "Menunggu pelunasan", "Siap diserahkan", "Selesai", "Dibatalkan". "Inquiry" masih istilah Inggris (permintaan atau brief awal); perlu dipastikan Owner apakah diganti, misalnya "Brief masuk". Teks ada di `android/core/desain/src/main/res/values/strings.xml`. | Terbuka |
+| I9 | Centang Berhasil di mode gelap | `sistem-desain.md` bagian 6 memakai `status.selesai.teks` (`#27500A`) untuk centang. Di kolom isian mode gelap warnanya kurang kontras dengan latar arang. Ikut diputuskan bersama I3. Di tombol dan snackbar, centang memakai warna isi komponen agar selalu terbaca. | Terbuka |
+| I10 | Validasi nomor WhatsApp | Tombol WhatsApp hanya menerima nomor HP Indonesia (`08…`, `+62 8…`, `628…`) tanpa batas panjang, karena aturan panjang nomor belum ditetapkan. Kolom nomor WhatsApp lengkap dikerjakan bersama layar pelanggan. | Terbuka |
+| I11 | Latar dan tulisan layar | Owner menilai latar berwarna dan judul ungu rata tengah tidak profesional. Diganti: latar putih netral (tablet: kartu putih di atas Arang 50), judul Arang 500 rata kiri, teks sekunder Arang 400 `#5F6367` (nada baru, 6,1:1 di putih), ungu hanya untuk tombol utama dan elemen aktif. Menggantikan aturan latar gradasi ungu 50–teal 50 di `arah-visual.md` bagian 4. Logo belum dipasang di layar karena versi latar transparan belum ada (H2); sementara memakai nama usaha sebagai teks. Kode semula I9 (bentrok dengan I9 centang Berhasil); di commit dan PR #14 masih tertulis I9. | **Diputuskan** 8 Desember 2026 |
 
 ### J. Kanal digital
 
@@ -4464,3 +4483,13 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N4 | Kebijakan pembulatan | Pembulatan harga (misalnya banner per m²), nominal DP, dan perhitungan gaji: ke rupiah terdekat, ke atas, atau ke ratusan rupiah. Master Satuan bagian 8 butir 7 meminta kebijakan tersendiri. Sampai diputuskan, sistem memakai nilai sementara "ke rupiah terdekat" yang ditandai jelas. | Terbuka |
 | N5 | Lokasi cadangan data | Cadangan wajib di luar server (misalnya penyimpanan awan terpisah). Lokasi dan biayanya perlu dipilih dalam anggaran Rp500.000 per bulan. | Terbuka |
 | N6 | Jam kerja Sabtu | Senin–Sabtu masing-masing 7 jam efektif = 42 jam seminggu, di atas batas 40 jam untuk 6 hari kerja (PP 35/2021, tetap di UU 27/2026). Pilihan umum: Sabtu 5 jam efektif, atau 2 jam per minggu dibayar sebagai lembur dengan persetujuan. | Terbuka |
+| N7 | Menu web per peran (TASK-008) | Bilah samping mengikuti kolom "Hak utama" PRD bagian 2. Dua tafsiran yang belum tertulis tegas: (1) **semua karyawan** melihat menu Absensi karena tiap orang mencatat kehadirannya sendiri, padahal PRD hanya menyebutnya untuk Produksi dan Manager; (2) **Admin** melihat Katalog dan harga karena penawaran butuh kalkulator harga (hanya baca; mengubah harga tetap terlarang). Hanya mengatur menu yang tampil; hak akses di server dibuat di TASK-013. | Menunggu konfirmasi Owner |
+| N8 | Menu bawah Android per peran (TASK-007) | Menu bawah HP (Beranda, Pesanan, Kasir, Produksi, Lainnya) mengikuti kolom "Hak utama" PRD bagian 2, sejalan dengan bilah samping web (N7 di TASK-008). Tafsiran yang perlu dikonfirmasi: Manager tanpa menu Produksi; Desainer, Kepala produksi, dan Produksi hanya Beranda, Produksi, Lainnya; Periklanan hanya Beranda dan Lainnya (kanal digital dan laporan sumber pelanggan nanti di Lainnya). Menu hanya mengatur tampilan; hak akses tetap diperiksa server (TASK-013). | Menunggu konfirmasi Owner |
+| N9 | Batas salah PIN (TASK-017) | PIN 6 angka diperiksa di HP dan tidak pernah dikirim ke server. Setelah **5 kali salah berturut-turut**, sesi di HP dihapus dan pengguna wajib masuk lagi dengan nomor HP dan kata sandi. Angka 5 meniru batas gagal masuk AKS-06 karena PRD tidak menyebut batas PIN. | Menunggu konfirmasi Owner |
+| N10 | Kapan aplikasi terkunci (TASK-017) | Saat ini PIN atau sidik jari diminta setiap aplikasi dibuka dari keadaan mati (proses baru). Kunci otomatis setelah sekian menit di latar belakang belum dibuat karena lamanya belum ditentukan. | Terbuka |
+| N11 | PIN yang mudah ditebak (TASK-017) | PIN seperti 123456 atau 111111 belum ditolak. Pilihan: tolak daftar PIN lemah, atau biarkan. | Terbuka |
+| N12 | Masa berlaku sesi (TASK-017) | PRD belum menyebut berapa lama sesi login berlaku sebelum wajib masuk lagi. Data contoh kontrak memakai 30 hari hanya sebagai contoh; nilai sebenarnya ditetapkan server (TASK-011). | Terbuka |
+| N13 | Buka kunci tanpa internet (TASK-017) | Bila server tidak terjangkau saat buka kunci, aplikasi tetap terbuka dengan PIN atau sidik jari agar kerja di toko tidak berhenti. Sesi yang dicabut Owner baru terdeteksi saat permintaan berikutnya ke server ditolak, lalu pengguna dibawa ke layar masuk dengan pesan. | Menunggu konfirmasi Owner |
+| N14 | Perubahan peran di HP (TASK-017) | Menu bawah memakai peran dari login terakhir. Bila Owner mengubah peran seseorang, menu di HP baru berubah setelah orang itu masuk lagi; hak akses sesungguhnya tetap diperiksa server per permintaan (TASK-013). Peran baru yang belum dikenal aplikasi hanya mendapat Beranda dan Lainnya. | Menunggu konfirmasi Owner |
+| N15 | Akun contoh untuk tinjauan (TASK-017) | Data contoh kontrak `akses` memakai akun rekaan: Owner `081200000001` (perlu kode verifikasi `246810`) dan Admin `081200000003`, dengan kata sandi contoh di `server/src/kontrak/akses/contoh/`. Bukan akun nyata dan tidak berlaku di server sungguhan. | Informasi |
+| N16 | Siapa membuka antrean persetujuan (TASK-018) | `docs/TASKS.md` TASK-018 menulis "peran selain Owner tidak bisa membuka layar ini" untuk ketiga layar, sedangkan `docs/FITUR.md` F-016 memberi antrean persetujuan ke Owner, Manager, dan Admin. Diputuskan mengikuti `FITUR.md`: layar Pengguna (F-012) dan Pengaturan (F-015) hanya Owner; antrean persetujuan (F-016) Owner, Manager, dan Admin. Siapa boleh menyetujui permintaan apa tetap mengikuti batas di pengaturan (A5) dan aturan pencatat tidak boleh memverifikasi pembayarannya sendiri. | **Diputuskan** 8 Desember 2026 |
