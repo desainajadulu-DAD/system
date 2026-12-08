@@ -6,7 +6,7 @@ const URL_CONTOH = "postgres://dad_aplikasi:rahasia@127.0.0.1:5432/dad";
 describe("bacaKonfigurasi", () => {
   it("membaca URL basis data dan memakai pool bawaan 5", () => {
     const hasil = bacaKonfigurasi({ DATABASE_URL: URL_CONTOH });
-    expect(hasil).toEqual({ databaseUrl: URL_CONTOH, dbPoolMaks: 5 });
+    expect(hasil).toEqual({ databaseUrl: URL_CONTOH, dbPoolMaks: 5, masaSesiHari: 30 });
   });
 
   it("mengubah DB_POOL_MAKS dari teks menjadi angka", () => {
@@ -28,6 +28,15 @@ describe("bacaKonfigurasi", () => {
     expect(() => bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, DB_POOL_MAKS: "51" })).toThrow(/DB_POOL_MAKS/);
     expect(bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, DB_POOL_MAKS: "1" }).dbPoolMaks).toBe(1);
     expect(bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, DB_POOL_MAKS: "50" }).dbPoolMaks).toBe(50);
+  });
+
+  it("masa berlaku sesi bisa disetel 1 sampai 365 hari (keputusan N12)", () => {
+    expect(bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, SESI_MASA_BERLAKU_HARI: "7" }).masaSesiHari).toBe(7);
+    expect(bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, SESI_MASA_BERLAKU_HARI: "365" }).masaSesiHari).toBe(365);
+    expect(() => bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, SESI_MASA_BERLAKU_HARI: "0" })).toThrow(/SESI_MASA_BERLAKU_HARI/);
+    expect(() => bacaKonfigurasi({ DATABASE_URL: URL_CONTOH, SESI_MASA_BERLAKU_HARI: "366" })).toThrow(
+      /SESI_MASA_BERLAKU_HARI/,
+    );
   });
 
   it("tidak membocorkan sandi di pesan galat", () => {

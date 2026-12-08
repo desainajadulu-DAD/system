@@ -32,6 +32,10 @@ export interface TabelPengguna extends KolomStandar {
   status: ColumnType<StatusAkunDb, StatusAkunDb | undefined, StatusAkunDb>;
   alasan_status: string | null;
   terakhir_aktif_pada: Waktu | null;
+  /** Kata sandi salah berturut-turut sejak login berhasil terakhir (AKS-06). */
+  gagal_masuk_berturut: ColumnType<number, number | undefined, number>;
+  /** Login ditolak sampai waktu ini lewat (AKS-06). */
+  terkunci_sampai: Waktu | null;
 }
 
 export interface TabelPeran extends KolomStandar {

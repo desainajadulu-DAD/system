@@ -23,6 +23,13 @@ const skemaKonfigurasi = z.object({
     .min(1, { error: "minimal 1" })
     .max(50, { error: "maksimal 50" })
     .default(5),
+  /** Masa berlaku sesi login dalam hari (keputusan N12: 30 hari, bisa disetel). */
+  SESI_MASA_BERLAKU_HARI: z.coerce
+    .number({ error: "harus berupa angka" })
+    .int({ error: "harus bilangan bulat" })
+    .min(1, { error: "minimal 1" })
+    .max(365, { error: "maksimal 365" })
+    .default(30),
 });
 
 const skemaKonfigurasiMigrasi = z.object({
@@ -32,6 +39,7 @@ const skemaKonfigurasiMigrasi = z.object({
 export interface Konfigurasi {
   databaseUrl: string;
   dbPoolMaks: number;
+  masaSesiHari: number;
 }
 
 export interface KonfigurasiMigrasi {
@@ -55,7 +63,11 @@ function uraikan<T>(skema: z.ZodType<T>, env: SumberEnv): T {
 /** Konfigurasi server dari variabel lingkungan, divalidasi Zod. */
 export function bacaKonfigurasi(env: SumberEnv = process.env): Konfigurasi {
   const data = uraikan(skemaKonfigurasi, env);
-  return { databaseUrl: data.DATABASE_URL, dbPoolMaks: data.DB_POOL_MAKS };
+  return {
+    databaseUrl: data.DATABASE_URL,
+    dbPoolMaks: data.DB_POOL_MAKS,
+    masaSesiHari: data.SESI_MASA_BERLAKU_HARI,
+  };
 }
 
 /** Konfigurasi khusus perintah migrasi (role pemilik skema). */

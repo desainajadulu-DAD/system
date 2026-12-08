@@ -106,6 +106,9 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
+    // 0006 (kolom kunci gagal masuk) dimundurkan dulu walau akun sudah punya data hitungan.
+    await sql`UPDATE pengguna SET gagal_masuk_berturut = 3, terkunci_sampai = now()`.execute(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0006_kunci_gagal_masuk"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0005_data_awal_peran_hak_akses"]);
     const sisa = await sql<{ kode: string }>`SELECT kode FROM peran`.execute(db);
     expect(sisa.rows.map((r) => r.kode)).toEqual(["DESAINER"]);
