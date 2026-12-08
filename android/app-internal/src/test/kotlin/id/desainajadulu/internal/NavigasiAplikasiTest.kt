@@ -3,17 +3,26 @@ package id.desainajadulu.internal
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import id.desainajadulu.core.data.akses.Pengguna
+import id.desainajadulu.internal.navigasi.TAG_REL_NAVIGASI
 import id.desainajadulu.internal.navigasi.itemMenu
 import java.time.Instant
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class NavigasiAplikasiTest {
@@ -76,5 +85,14 @@ class NavigasiAplikasiTest {
         aturanCompose.onNodeWithText("Keluar dari akun").performClick()
         aturanCompose.onNodeWithText("Keluar").performClick()
         assertEquals(1, jumlahKeluarAkun)
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h1280dp")
+    fun `di tablet tombol keluar dari akun tidak melebar ke seluruh layar`() {
+        pasang("OWNER")
+        aturanCompose.onNode(hasText("Lainnya") and hasAnyAncestor(hasTestTag(TAG_REL_NAVIGASI))).performClick()
+        val lebar = aturanCompose.onNodeWithText("Keluar dari akun").getUnclippedBoundsInRoot().width
+        assertTrue("Lebar tombol $lebar melebihi 480 dp", lebar <= 480.dp)
     }
 }

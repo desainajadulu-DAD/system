@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
@@ -32,6 +34,9 @@ import id.desainajadulu.internal.navigasi.PeranInternal
 import java.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+/** Batas lebar tombol di layar lebar (tablet), sama dengan lebar formulir layar akses. */
+private val LEBAR_TOMBOL_MAKSIMAL = 480.dp
 
 /** Jeda tekan kembali kedua di Beranda agar aplikasi keluar. */
 const val JEDA_KELUAR_MS = 2_000L
@@ -99,7 +104,8 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
             TombolKedua(
                 teks = stringResource(R.string.lainnya_keluar),
                 onKlik = { tanyaKeluar = true },
-                modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j2)
+                modifier =
+                Modifier.padding(top = TokenDad.Jarak.j2).widthIn(max = LEBAR_TOMBOL_MAKSIMAL).fillMaxWidth()
             )
         }
     }
