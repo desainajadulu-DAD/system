@@ -46,6 +46,8 @@ fun LayarBeranda(sekarang: Instant, statusSnackbar: SnackbarHostState, onKeluar:
     BackHandler { if (siapKeluar) onKeluar() else siapKeluar = true }
     LaunchedEffect(siapKeluar) {
         if (siapKeluar) {
+            // Snackbar lain ditutup dulu agar petunjuk keluar tidak mengantre lalu batal sebelum tampil.
+            statusSnackbar.currentSnackbarData?.dismiss()
             val tampil = launch { statusSnackbar.showSnackbar(VisualSnackbarDad(pesan)) }
             delay(JEDA_KELUAR_MS)
             tampil.cancel()

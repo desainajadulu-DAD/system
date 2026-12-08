@@ -2,13 +2,12 @@ package id.desainajadulu.internal.layar
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import id.desainajadulu.core.desain.komponen.TombolIkon
 import id.desainajadulu.internal.R
 
 /**
@@ -22,12 +21,11 @@ fun BilahAtas(judul: String, onKembali: (() -> Unit)? = null, aksi: @Composable 
         title = { Text(judul) },
         navigationIcon = {
             if (onKembali != null) {
-                IconButton(onClick = onKembali) {
-                    Icon(
-                        painterResource(R.drawable.ikon_kembali),
-                        contentDescription = stringResource(R.string.kembali)
-                    )
-                }
+                TombolIkon(
+                    ikon = painterResource(R.drawable.ikon_kembali),
+                    label = stringResource(R.string.kembali),
+                    onKlik = onKembali
+                )
             }
         },
         actions = aksi

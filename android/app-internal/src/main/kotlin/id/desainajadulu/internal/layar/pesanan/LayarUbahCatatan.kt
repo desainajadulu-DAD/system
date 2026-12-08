@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,7 +36,8 @@ fun LayarUbahCatatan(
     isiAwal: String,
     onSimpan: (String) -> Unit,
     onSimpanDraf: (String) -> Unit,
-    onKeluar: () -> Unit
+    onKeluar: () -> Unit,
+    onAdaPerubahan: (Boolean) -> Unit = {}
 ) {
     // Nilai pembanding disimpan agar tetap sama setelah putar layar atau aplikasi dimatikan sistem.
     val awal by rememberSaveable { mutableStateOf(isiAwal) }
@@ -43,6 +46,7 @@ fun LayarUbahCatatan(
     val adaPerubahan = kolom.text.toString() != awal
     val kembali = { if (adaPerubahan) dialogTerbuka = true else onKeluar() }
     BackHandler(enabled = adaPerubahan) { dialogTerbuka = true }
+    LaunchedEffect(adaPerubahan) { onAdaPerubahan(adaPerubahan) }
 
     Column(Modifier.fillMaxSize()) {
         BilahAtas(judul = stringResource(R.string.pesanan_ubah_catatan), onKembali = kembali)
@@ -75,6 +79,7 @@ fun LayarUbahCatatan(
 fun DialogBuangPerubahan(onSimpanDraf: () -> Unit, onBuang: () -> Unit, onBatal: () -> Unit) {
     AlertDialog(
         onDismissRequest = onBatal,
+        shape = RoundedCornerShape(TokenDad.Sudut.ekstraBesar),
         title = { Text(stringResource(R.string.buang_judul)) },
         text = { Text(stringResource(R.string.buang_isi)) },
         confirmButton = { TombolTeks(teks = stringResource(R.string.buang_simpan_draf), onKlik = onSimpanDraf) },

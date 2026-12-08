@@ -21,7 +21,7 @@ enum class MenuUtama(
 /**
  * Isi menu per peran, dari kolom "Hak utama" PRD bagian 2 dan sejalan dengan bilah samping web (TASK-008).
  * Beranda dan Lainnya selalu ada. Produksi mencakup antrean desain, SPK, dan QC.
- * Tafsiran yang belum tegas di PRD dicatat di `docs/keputusan-terbuka.md` (N7).
+ * Tafsiran yang belum tegas di PRD dicatat di `docs/keputusan-terbuka.md` (N8).
  */
 private val MENU_PERAN: Map<PeranInternal, Set<MenuUtama>> =
     mapOf(

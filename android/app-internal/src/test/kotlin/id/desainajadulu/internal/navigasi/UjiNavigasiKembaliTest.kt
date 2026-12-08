@@ -70,6 +70,7 @@ class UjiNavigasiKembaliTest {
     @Test
     fun `pencarian aktif - kembali, pencarian tertutup dan daftar semula tampil`() {
         aturan.bukaMenu("Pesanan")
+        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("CONTOH-030")
         aturan.onNodeWithContentDescription("Cari pesanan").performClick()
         aturan.onNode(hasSetTextAction()).performTextInput("CONTOH-040")
         aturan.onAllNodesWithText("CONTOH-001").assertCountEquals(0)
@@ -77,7 +78,33 @@ class UjiNavigasiKembaliTest {
         aturan.tekanKembali()
 
         aturan.onAllNodes(hasSetTextAction()).assertCountEquals(0)
+        aturan.onNodeWithText("CONTOH-030").assertIsDisplayed()
+        aturan.onAllNodesWithText("CONTOH-040").assertCountEquals(0)
+    }
+
+    @Test
+    fun `ketuk ganda panah kembali selama transisi hanya menutup satu layar`() {
+        aturan.bukaDetail("CONTOH-001")
+        aturan.mainClock.autoAdvance = false
+        aturan.onNodeWithContentDescription("Kembali").performClick()
+        aturan.mainClock.advanceTimeBy(JEDA_KETUK_GANDA_MS)
+        aturan.onNodeWithContentDescription("Kembali").performClick()
+        aturan.mainClock.autoAdvance = true
+
         aturan.onNodeWithText("CONTOH-001").assertIsDisplayed()
+        aturan.onAllNodesWithText("Selamat datang di DAD Tim").assertCountEquals(0)
+    }
+
+    @Test
+    fun `menekan menu aktif saat formulir belum disimpan memunculkan dialog buang perubahan`() {
+        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
+
+        aturan.bukaMenu("Pesanan")
+
+        aturan.onNodeWithText("Buang perubahan?").assertIsDisplayed()
+        aturan.onNodeWithText("Batal").performClick()
+        aturan.onNodeWithText("Kirim sore").assertIsDisplayed()
     }
 
     @Test
@@ -226,6 +253,9 @@ class UjiNavigasiKembaliTest {
         aturan.onNode(itemMenu("Beranda")).assertIsDisplayed()
     }
 }
+
+/** Jeda antar ketukan yang masih di tengah animasi transisi Navigation. */
+private const val JEDA_KETUK_GANDA_MS = 100L
 
 private typealias AturanAktivitas = AndroidComposeTestRule<ActivityScenarioRule<AktivitasUtama>, AktivitasUtama>
 

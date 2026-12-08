@@ -1,5 +1,6 @@
 package id.desainajadulu.internal.navigasi
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -48,7 +49,17 @@ fun KerangkaAplikasi(
 ) {
     val entri by pengendali.currentBackStackEntryAsState()
     val aktif = menu.firstOrNull { m -> entri?.destination?.hierarchy?.any { it.route == m.ruteGraf } == true }
-    val pilih: (MenuUtama) -> Unit = { m -> pengendali.pindahKeMenu(m, sedangAktif = m == aktif) }
+    val pengirimKembali = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val pilih: (MenuUtama) -> Unit = { m ->
+        val formulirKotor = entri?.savedStateHandle?.get<Boolean>(KUNCI_ADA_PERUBAHAN) == true
+        if (m == aktif && formulirKotor && pengirimKembali != null) {
+            // Menu aktif ditekan saat formulir belum disimpan: lewati jalur tombol kembali agar dialog
+            // "Buang perubahan?" muncul, bukan membuang isi formulir diam-diam.
+            pengirimKembali.onBackPressed()
+        } else {
+            pengendali.pindahKeMenu(m, sedangAktif = m == aktif)
+        }
+    }
     val labelMenu = stringResource(R.string.menu_utama)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val tablet = maxWidth >= LEBAR_MINIMAL_TABLET

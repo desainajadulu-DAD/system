@@ -14,17 +14,15 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -32,6 +30,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.ChipStatus
@@ -40,6 +40,7 @@ import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.KolomTeks
 import id.desainajadulu.core.desain.komponen.LayarKosong
 import id.desainajadulu.core.desain.komponen.StatusPesanan
+import id.desainajadulu.core.desain.komponen.TombolIkon
 import id.desainajadulu.internal.R
 import id.desainajadulu.internal.contoh.DataContohPesanan
 import id.desainajadulu.internal.contoh.PesananContoh
@@ -49,17 +50,20 @@ const val TAG_DAFTAR_PESANAN = "daftar_pesanan"
 private const val TANPA_GULIR = -1
 
 /**
- * Daftar pesanan. Saringan, kata pencarian, dan posisi gulir disimpan dengan `rememberSaveable`
+ * Daftar pesanan. Saringan, kata pencarian, dan posisi gulir disimpan di [DaftarPesananViewModel]
  * sehingga pulih setelah kembali dari detail, pindah menu, putar layar, atau aplikasi dimatikan sistem.
  */
 @Composable
-fun LayarDaftarPesanan(onBukaPesanan: (String) -> Unit) {
-    var saringan by rememberSaveable { mutableStateOf<StatusPesanan?>(null) }
-    var pencarianAktif by rememberSaveable { mutableStateOf(false) }
-    val kataCari = rememberTextFieldState()
-    val statusGulir = rememberLazyListState()
-    // Posisi daftar sebelum mencari, agar menutup pencarian kembali ke daftar semula (aturan 3.2).
-    var posisiSebelumCari by rememberSaveable { mutableIntStateOf(0) }
+fun LayarDaftarPesanan(onBukaPesanan: (String) -> Unit, model: DaftarPesananViewModel = viewModel()) {
+    val saringan by model.saringan.collectAsStateWithLifecycle()
+    val pencarianAktif by model.pencarianAktif.collectAsStateWithLifecycle()
+    val kataCari = rememberTextFieldState(model.kataCari.value)
+    LaunchedEffect(kataCari) { snapshotFlow { kataCari.text.toString() }.collect(model::ubahKataCari) }
+    val statusGulir = rememberLazyListState(model.posisiGulir.first, model.posisiGulir.second)
+    LaunchedEffect(statusGulir) {
+        snapshotFlow { statusGulir.firstVisibleItemIndex to statusGulir.firstVisibleItemScrollOffset }
+            .collect { (indeks, geser) -> model.simpanPosisiGulir(indeks, geser) }
+    }
     // Permintaan gulir dijalankan setelah isi daftar berganti; tanpa ini LazyColumn menahan posisi
     // pada item yang sama (misalnya hasil pencarian terakhir) dan daftar tidak kembali ke posisi semula.
     var gulirKe by rememberSaveable { mutableIntStateOf(TANPA_GULIR) }
@@ -69,17 +73,13 @@ fun LayarDaftarPesanan(onBukaPesanan: (String) -> Unit) {
             gulirKe = TANPA_GULIR
         }
     }
-    val bukaPencarian = {
-        posisiSebelumCari = statusGulir.firstVisibleItemIndex
-        pencarianAktif = true
-    }
+    val bukaPencarian = { model.bukaPencarian(statusGulir.firstVisibleItemIndex) }
     val tutupPencarian = {
-        pencarianAktif = false
         kataCari.clearText()
-        gulirKe = posisiSebelumCari
+        gulirKe = model.tutupPencarian()
     }
     val pilihSaringan = { status: StatusPesanan? ->
-        saringan = status
+        model.pilihSaringan(status)
         gulirKe = 0
     }
     // Aturan 3.2: tombol kembali menutup pencarian dulu, tetap di daftar yang sama.
@@ -89,12 +89,11 @@ fun LayarDaftarPesanan(onBukaPesanan: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         BilahAtas(judul = stringResource(R.string.pesanan_judul)) {
             if (!pencarianAktif) {
-                IconButton(onClick = bukaPencarian) {
-                    Icon(
-                        painterResource(R.drawable.ikon_cari),
-                        contentDescription = stringResource(R.string.pesanan_cari)
-                    )
-                }
+                TombolIkon(
+                    ikon = painterResource(R.drawable.ikon_cari),
+                    label = stringResource(R.string.pesanan_cari),
+                    onKlik = bukaPencarian
+                )
             }
         }
         if (pencarianAktif) KolomPencarian(kataCari, onTutup = tutupPencarian)
@@ -130,12 +129,11 @@ private fun KolomPencarian(kataCari: TextFieldState, onTutup: () -> Unit) {
             label = stringResource(R.string.pesanan_cari_label),
             modifier = Modifier.weight(1f)
         )
-        IconButton(onClick = onTutup) {
-            Icon(
-                painterResource(RDesain.drawable.dad_ikon_tutup),
-                contentDescription = stringResource(R.string.pesanan_tutup_cari)
-            )
-        }
+        TombolIkon(
+            ikon = painterResource(RDesain.drawable.dad_ikon_tutup),
+            label = stringResource(R.string.pesanan_tutup_cari),
+            onKlik = onTutup
+        )
     }
 }
 
