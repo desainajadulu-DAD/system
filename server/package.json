@@ -11,7 +11,8 @@
     "test": "vitest run",
     "tes:pantau": "vitest",
     "db:migrasi": "tsx src/db/cli-migrasi.ts maju",
-    "db:mundur": "tsx src/db/cli-migrasi.ts mundur"
+    "db:mundur": "tsx src/db/cli-migrasi.ts mundur",
+    "tes:e2e": "playwright test"
   },
   "dependencies": {
     "kysely": "^0.29.9",
@@ -22,6 +23,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
