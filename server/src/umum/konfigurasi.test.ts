@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { GalatKonfigurasi, bacaKonfigurasi, bacaKonfigurasiMigrasi } from "./konfigurasi";
+import { randomBytes } from "node:crypto";
+import { GalatKonfigurasi, bacaKonfigurasi, bacaKonfigurasiMigrasi, bacaKunciDuaLangkah } from "./konfigurasi";
 
 const URL_CONTOH = "postgres://dad_aplikasi:rahasia@127.0.0.1:5432/dad";
 
@@ -58,4 +59,33 @@ describe("bacaKonfigurasiMigrasi", () => {
   it("menolak bila MIGRASI_DATABASE_URL tidak ada", () => {
     expect(() => bacaKonfigurasiMigrasi({})).toThrow(/MIGRASI_DATABASE_URL/);
   });
+});
+
+describe("bacaKunciDuaLangkah", () => {
+  it("membaca 32 byte dari base64", () => {
+    const kunci = randomBytes(32);
+    expect(bacaKunciDuaLangkah({ DUA_LANGKAH_KUNCI: kunci.toString("base64") })).toEqual(kunci);
+  });
+
+  it("menolak bila kosong, tanpa menampilkan nilai apa pun", () => {
+    expect(() => bacaKunciDuaLangkah({})).toThrow(GalatKonfigurasi);
+    expect(() => bacaKunciDuaLangkah({ DUA_LANGKAH_KUNCI: " " })).toThrow(/DUA_LANGKAH_KUNCI wajib diisi/);
+  });
+
+  it.each([randomBytes(16).toString("base64"), randomBytes(33).toString("base64"), "bukan base64!!"])(
+    "menolak kunci yang bukan 32 byte base64 (%s)",
+    (nilai) => {
+      const galat = (() => {
+        try {
+          bacaKunciDuaLangkah({ DUA_LANGKAH_KUNCI: nilai });
+          return null;
+        } catch (g) {
+          return g as Error;
+        }
+      })();
+      expect(galat).toBeInstanceOf(GalatKonfigurasi);
+      expect(galat?.message).toMatch(/DUA_LANGKAH_KUNCI harus 32 byte/);
+      expect(galat?.message).not.toContain(nilai);
+    },
+  );
 });

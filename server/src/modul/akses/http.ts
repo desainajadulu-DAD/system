@@ -1,5 +1,6 @@
-import { bacaKonfigurasi } from "@/umum/konfigurasi";
+import { bacaKonfigurasi, bacaKunciDuaLangkah } from "@/umum/konfigurasi";
 import { buatGalat } from "@/umum/galat";
+import type { OpsiDuaLangkah } from "./dua-langkah";
 import { catatAuditSementara } from "./jejak-sementara";
 import type { OpsiSesi } from "./sesi";
 
@@ -8,6 +9,11 @@ import type { OpsiSesi } from "./sesi";
 /** Opsi layanan sesi untuk server yang berjalan: masa sesi dari konfigurasi, audit ke pencatat sementara. */
 export function opsiServer(): OpsiSesi {
   return { masaSesiHari: bacaKonfigurasi().masaSesiHari, catatAudit: catatAuditSementara };
+}
+
+/** Opsi endpoint dua langkah: opsi sesi ditambah kunci rahasia TOTP dari `DUA_LANGKAH_KUNCI`. */
+export function opsiServerDuaLangkah(): OpsiDuaLangkah {
+  return { ...opsiServer(), kunciRahasia: bacaKunciDuaLangkah() };
 }
 
 /** Cookie `Secure` di produksi (HTTPS); di komputer pengembang `http://localhost` tetap bisa dipakai. */

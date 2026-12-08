@@ -102,20 +102,23 @@ export const skemaKodeCadangan = z
   .regex(/^[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}$/, "Kode cadangan harus 10 huruf atau angka, misalnya ABCDE-FGH23.");
 
 /** Kode TOTP 6 angka dari aplikasi autentikator, atau satu kode cadangan sekali pakai bila HP hilang. */
-export const skemaPermintaanDuaLangkah = z.union([
-  z
-    .object({
-      tokenTantangan: z.string().min(32),
-      kode: z.string().regex(/^\d{6}$/, "Kode verifikasi harus 6 angka."),
-    })
-    .strict(),
-  z
-    .object({
-      tokenTantangan: z.string().min(32),
-      kodeCadangan: skemaKodeCadangan,
-    })
-    .strict(),
-]);
+export const skemaPermintaanDuaLangkah = z.union(
+  [
+    z
+      .object({
+        tokenTantangan: z.string().min(32),
+        kode: z.string().regex(/^\d{6}$/, "Kode verifikasi harus 6 angka."),
+      })
+      .strict(),
+    z
+      .object({
+        tokenTantangan: z.string().min(32),
+        kodeCadangan: skemaKodeCadangan,
+      })
+      .strict(),
+  ],
+  { error: "Isi kode verifikasi 6 angka atau satu kode cadangan." },
+);
 
 export const skemaPermintaanPendaftaranDuaLangkah = z
   .object({

@@ -5,12 +5,11 @@ import { hashToken } from "./token-sesi";
  * Penyimpanan rahasia verifikasi dua langkah (TASK-012; AKS-03; NFR-03).
  *
  * - Rahasia TOTP harus bisa dibaca lagi untuk menghitung kode, jadi tidak bisa di-hash. Rahasia disimpan
- *   terenkripsi AES-256-GCM dengan kunci dari variabel lingkungan `DUA_LANGKAH_KUNCI`, sehingga bocornya isi
+ *   terenkripsi AES-256-GCM dengan kunci dari `DUA_LANGKAH_KUNCI` (`bacaKunciDuaLangkah`), sehingga bocornya isi
  *   basis data saja tidak cukup untuk membuat kode.
  * - Kode cadangan sekali pakai hanya disimpan sebagai hash SHA-256, sama seperti token sesi.
  */
 
-const PANJANG_KUNCI = 32;
 const PANJANG_IV = 12;
 const PANJANG_TAG = 16;
 
@@ -23,15 +22,6 @@ export const JUMLAH_KODE_CADANGAN = 10;
 /** Abjad kode cadangan (32 karakter) tanpa 0, 1, I, dan O yang mudah tertukar saat dibaca. */
 const ABJAD_KODE_CADANGAN = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const PANJANG_KELOMPOK = 5;
-
-/** Uraikan `DUA_LANGKAH_KUNCI` (32 byte dalam base64). Pesan galat tidak memuat nilai kuncinya. */
-export function uraikanKunciDuaLangkah(nilai: string): Buffer {
-  const kunci = Buffer.from(nilai.trim(), "base64");
-  if (kunci.length !== PANJANG_KUNCI) {
-    throw new Error("DUA_LANGKAH_KUNCI harus 32 byte acak dalam base64 (contoh: `openssl rand -base64 32`).");
-  }
-  return kunci;
-}
 
 /** Enkripsi rahasia TOTP. Hasil = IV (12 byte) + tag (16 byte) + data terenkripsi. */
 export function enkripsiRahasia(kunci: Buffer, rahasia: Buffer): Buffer {

@@ -70,6 +70,24 @@ export function bacaKonfigurasi(env: SumberEnv = process.env): Konfigurasi {
   };
 }
 
+/**
+ * Kunci AES-256 untuk rahasia TOTP verifikasi dua langkah (TASK-012), dari `DUA_LANGKAH_KUNCI`:
+ * 32 byte acak dalam base64, misalnya hasil `openssl rand -base64 32`. Hanya dibaca endpoint dua langkah,
+ * sehingga server lain tetap berjalan walau kunci belum diisi. Kunci yang hilang atau diganti membuat
+ * semua pendaftaran TOTP tidak bisa dibuka lagi, jadi simpan cadangannya bersama rahasia server lain.
+ */
+export function bacaKunciDuaLangkah(env: SumberEnv = process.env): Buffer {
+  const nilai = env.DUA_LANGKAH_KUNCI?.trim() ?? "";
+  if (nilai === "") throw new GalatKonfigurasi("Konfigurasi server tidak valid: DUA_LANGKAH_KUNCI wajib diisi.");
+  const kunci = Buffer.from(nilai, "base64");
+  if (kunci.length !== 32 || kunci.toString("base64") !== nilai) {
+    throw new GalatKonfigurasi(
+      "Konfigurasi server tidak valid: DUA_LANGKAH_KUNCI harus 32 byte acak dalam base64 (contoh: `openssl rand -base64 32`).",
+    );
+  }
+  return kunci;
+}
+
 /** Konfigurasi khusus perintah migrasi (role pemilik skema). */
 export function bacaKonfigurasiMigrasi(env: SumberEnv = process.env): KonfigurasiMigrasi {
   return { migrasiDatabaseUrl: uraikan(skemaKonfigurasiMigrasi, env).MIGRASI_DATABASE_URL };

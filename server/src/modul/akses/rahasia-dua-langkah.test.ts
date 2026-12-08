@@ -6,7 +6,6 @@ import {
   enkripsiRahasia,
   hashKodeCadangan,
   JUMLAH_KODE_CADANGAN,
-  uraikanKunciDuaLangkah,
 } from "./rahasia-dua-langkah";
 
 /** Rahasia TOTP terenkripsi dan kode cadangan sekali pakai (TASK-012; AKS-03). */
@@ -31,16 +30,6 @@ describe("enkripsi rahasia TOTP (AES-256-GCM)", () => {
     const rusak = Buffer.from(sandi);
     rusak[rusak.length - 1] ^= 1;
     expect(() => dekripsiRahasia(kunci, rusak)).toThrow();
-  });
-});
-
-describe("kunci dari variabel lingkungan DUA_LANGKAH_KUNCI", () => {
-  it("menerima 32 byte dalam base64", () => {
-    expect(uraikanKunciDuaLangkah(kunci.toString("base64"))).toEqual(kunci);
-  });
-
-  it.each(["", "pendek", randomBytes(16).toString("base64")])("menolak %j", (nilai) => {
-    expect(() => uraikanKunciDuaLangkah(nilai)).toThrow(/DUA_LANGKAH_KUNCI/);
   });
 });
 
