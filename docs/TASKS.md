@@ -72,7 +72,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [x] |
 | 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [x] |
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
-| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] Menunggu tinjauan Owner |
+| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] Disetujui Owner, menunggu digabung (PR #13) |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
@@ -425,7 +425,7 @@ Langkah:
 Kriteria selesai:
 - [x] Alur login, PIN, sidik jari, dan sesi dicabut teruji (tes unit `PengelolaAkses`, 20 uji layar `GerbangAksesTest`, dan uji ujung ke ujung `UjiAksesAplikasiTest` di aplikasi internal)
 - [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 216 tes unit, build debug; tangkapan layar emulator HP dan tablet di `docs/tangkapan-layar/task-017/`; uji di HP asli dan tablet serta tinjauan Owner belum)
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak `akses` di `server/src/kontrak/akses/`; menunggu persetujuan Owner dan keputusan N9–N15, D11–D12)
+- [x] KB-F (tahap frontend: data contoh sesuai kontrak `akses` di `server/src/kontrak/akses/`; disetujui Owner 8 Desember 2026 di PR #13. Keputusan N9–N15 dan D11–D12 tetap terbuka)
 Bergantung pada: TASK-009, TASK-007
 
 ### TASK-018: Layar pengguna, pengaturan, persetujuan (web)
