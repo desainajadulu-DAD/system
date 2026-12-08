@@ -34,7 +34,7 @@ function terlihat(pelaku: Pelaku, p: PermintaanPersetujuan): boolean {
  * Pemeriksaan "pemohon bukan pemutus" dan status permintaan sudah dilakukan sebelum fungsi ini dipanggil.
  */
 export function bolehMemutuskan(pelaku: Pelaku, langkah: LangkahPersetujuan): boolean {
-  // Sesuai kontrak: Owner boleh memutuskan langkah mana pun (misalnya saat Manager berhalangan);
+  // Keputusan N17: Owner boleh memutuskan langkah mana pun (misalnya saat Manager berhalangan);
   // peran lain hanya langkah yang ditujukan ke perannya.
   return pelaku.peran === "OWNER" || pelaku.peran === langkah.peranPenyetuju;
 }

@@ -102,7 +102,7 @@ describe("putuskan persetujuan", () => {
     expect(detail.ok && detail.data.langkah[0]?.status).toBe("SETUJU");
   });
 
-  it("Owner boleh memutuskan langkah Manager (kontrak: langkah mana pun); permintaan lanjut ke langkah Owner", async () => {
+  it("Owner boleh memutuskan langkah Manager (keputusan N17); permintaan lanjut ke langkah Owner", async () => {
     const hasil = await repo().putuskan(OWNER, "apv-0007", { keputusan: "SETUJU", alasan: null });
     expect(hasil.ok && hasil.data.status).toBe("MENUNGGU");
     expect(hasil.ok && hasil.data.langkah.map((l) => l.status)).toEqual(["SETUJU", "MENUNGGU"]);
