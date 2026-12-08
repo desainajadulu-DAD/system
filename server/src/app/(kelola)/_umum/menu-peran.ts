@@ -93,13 +93,32 @@ export function cariModul(kode: string): Modul | undefined {
  * Urutan di bilah samping tetap mengikuti {@link DAFTAR_MODUL}, jadi urutan di daftar ini bebas.
  */
 const MENU_PERAN: Record<Exclude<PeranInternal, "OWNER">, readonly KodeModul[]> = {
-  // TODO(human): isi menu tiap peran dari PRD bagian 2 dan workflow-tim.md bagian 2.
-  MANAGER: ["beranda"],
-  ADMIN: ["beranda"],
-  DESAINER: ["beranda"],
-  PERIKLANAN: ["beranda"],
-  KEPALA_PRODUKSI: ["beranda"],
-  PRODUKSI: ["beranda"],
+  // Sumber: kolom "Hak utama" PRD bagian 2. Absensi diberikan ke semua karyawan karena tiap orang mencatat
+  // kehadirannya sendiri; Manager juga menyetujui izin di modul yang sama.
+  // Verifikasi, tutup kasir, pengeluaran, penggajian (draf), tutup pesanan, laporan.
+  MANAGER: ["beranda", "pesanan", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "laporan"],
+  // Pelanggan, penawaran (butuh kalkulator di katalog), kasir, pencatatan pembayaran, SPK, QC dan serah terima printshop.
+  ADMIN: [
+    "beranda",
+    "pesanan",
+    "pelanggan",
+    "penawaran",
+    "katalog",
+    "produksi",
+    "qc",
+    "serah-terima",
+    "pembayaran",
+    "kasir",
+    "absensi",
+  ],
+  // Antrean desain, revisi, file final, produksi cetak; tanpa data pembayaran.
+  DESAINER: ["beranda", "desain", "produksi", "absensi"],
+  // Laporan sumber pelanggan, katalog dan portofolio untuk konten, kanal digital; tanpa pesanan dan pembayaran.
+  PERIKLANAN: ["beranda", "laporan", "katalog", "kanal", "absensi"],
+  // SPK workshop, status, foto progres, QC, serah terima dan instalasi workshop.
+  KEPALA_PRODUKSI: ["beranda", "produksi", "qc", "serah-terima", "absensi"],
+  // Daftar pekerjaan, status, foto progres, absensi.
+  PRODUKSI: ["beranda", "produksi", "absensi"],
 };
 
 export function punyaAkses(peran: PeranInternal, kode: KodeModul): boolean {
