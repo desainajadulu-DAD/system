@@ -3,14 +3,19 @@ package id.desainajadulu.internal.layar
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,14 +24,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.AvatarInisial
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
-import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
@@ -37,6 +47,13 @@ import kotlinx.coroutines.launch
 
 /** Batas lebar tombol di layar lebar (tablet), sama dengan lebar formulir layar akses. */
 private val LEBAR_TOMBOL_MAKSIMAL = 480.dp
+
+/** Penanda uji kepala profil di layar Lainnya. */
+internal const val TAG_KARTU_AKUN = "kartu_akun"
+
+/** Penanda uji avatar di kepala profil. */
+internal const val TAG_AVATAR_PROFIL = "avatar_profil"
+private val TINGGI_BARIS = 56.dp
 
 /** Jeda tekan kembali kedua di Beranda agar aplikasi keluar. */
 const val JEDA_KELUAR_MS = 2_000L
@@ -86,27 +103,20 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
-        Column(
-            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4),
-            verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
-        ) {
-            Text(text = stringResource(R.string.lainnya_akun), style = MaterialTheme.typography.titleMedium)
-            Text(text = pengguna.nama, style = MaterialTheme.typography.bodyLarge)
+        Column(Modifier.padding(horizontal = TokenDad.Jarak.j4).widthIn(max = LEBAR_TOMBOL_MAKSIMAL)) {
+            KepalaProfil(
+                nama = pengguna.nama,
+                peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text(
-                text = stringResource(
-                    R.string.lainnya_peran,
-                    peran?.let {
-                        stringResource(it.label)
-                    } ?: pengguna.peran
-                ),
-                style = MaterialTheme.typography.bodyMedium
-            )
-            TombolKedua(
-                teks = stringResource(R.string.lainnya_keluar),
-                onKlik = { tanyaKeluar = true },
+                text = stringResource(R.string.lainnya_akun),
                 modifier =
-                Modifier.padding(top = TokenDad.Jarak.j2).widthIn(max = LEBAR_TOMBOL_MAKSIMAL).fillMaxWidth()
+                Modifier.padding(top = TokenDad.Jarak.j5, bottom = TokenDad.Jarak.j2).semantics { heading() },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            BarisKeluar(onKlik = { tanyaKeluar = true })
         }
     }
     if (tanyaKeluar) {
@@ -120,5 +130,50 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
             },
             onTutup = { tanyaKeluar = false }
         )
+    }
+}
+
+/** Kepala profil (pola profil Jetchat, compose-samples): avatar inisial, nama, dan peran. */
+@Composable
+private fun KepalaProfil(nama: String, peran: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = TokenDad.Jarak.j5)
+            .testTag(TAG_KARTU_AKUN)
+            // Nama dan peran dibacakan sekali sebagai satu kesatuan.
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
+    ) {
+        AvatarInisial(nama = nama, modifier = Modifier.testTag(TAG_AVATAR_PROFIL))
+        Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
+            Text(text = nama, style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = stringResource(R.string.lainnya_peran, peran),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+/** Baris "Keluar dari akun" berwarna galat, seperti tindakan berisiko di daftar pengaturan Material 3. */
+@Composable
+private fun BarisKeluar(onKlik: () -> Unit) {
+    Surface(
+        onClick = onKlik,
+        modifier = Modifier.fillMaxWidth().heightIn(min = TINGGI_BARIS),
+        shape = MaterialTheme.shapes.medium,
+        contentColor = MaterialTheme.colorScheme.error
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
+        ) {
+            Icon(painterResource(R.drawable.ikon_keluar), contentDescription = null)
+            Text(text = stringResource(R.string.lainnya_keluar), style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }

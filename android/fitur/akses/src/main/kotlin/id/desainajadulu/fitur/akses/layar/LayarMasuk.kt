@@ -4,7 +4,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,6 +41,7 @@ internal fun LayarMasuk(
             petunjuk = stringResource(R.string.akses_nomor_hp_petunjuk),
             pesanGalat = isian.galatNomor?.let { stringResource(it) },
             aktif = !proses.sedangMemproses,
+            ikonDepan = painterResource(R.drawable.akses_ikon_hp),
             opsiKeyboard = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Next)
         )
         KolomSandi(
@@ -68,6 +71,7 @@ internal fun LayarDuaLangkah(
     BackHandler(onBack = onBatal)
     KerangkaLayarAkses(
         judul = stringResource(R.string.akses_judul_dua_langkah),
+        kepala = { IkonKepalaAkses(painterResource(R.drawable.akses_ikon_hp)) },
         keterangan = stringResource(R.string.akses_keterangan_dua_langkah)
     ) {
         KolomTeks(
@@ -89,6 +93,7 @@ internal fun LayarDuaLangkah(
         TombolTeks(
             teks = stringResource(R.string.akses_kembali_ke_masuk),
             onKlik = onBatal,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
             aktif = !proses.sedangMemproses
         )
     }

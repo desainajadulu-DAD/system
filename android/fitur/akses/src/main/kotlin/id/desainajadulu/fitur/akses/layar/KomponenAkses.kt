@@ -1,39 +1,48 @@
 package id.desainajadulu.fitur.akses.layar
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -53,35 +62,144 @@ import id.desainajadulu.fitur.akses.keamanan.HashPin
 
 /** Lebar maksimal isi layar akses agar tetap nyaman dibaca di tablet. */
 private val LEBAR_MAKSIMAL = 480.dp
-private val UKURAN_TOMBOL_ANGKA = 72.dp
-private val UKURAN_TITIK_PIN = 14.dp
+private val UKURAN_IKON_KEPALA = 56.dp
+internal val UKURAN_IKON_DALAM = 28.dp
 
-/** Kerangka bersama layar akses: judul, keterangan, dan isi di tengah layar yang bisa digulir. */
+/** Lebar layar mulai tablet; di atas batas ini formulir diletakkan di kartu. */
+private val BATAS_LAYAR_LEBAR = 600.dp
+private const val BATAS_LUMINANS_GELAP = 0.5f
+
+/** Penanda uji untuk kartu formulir yang hanya muncul di layar lebar (tablet). */
+internal const val TAG_KARTU_AKSES = "kartu_akses"
+
+/**
+ * Kerangka bersama layar akses, berpatokan pada Now in Android dan compose-samples (keputusan I9):
+ * [kepala] (ikon atau avatar), judul, keterangan, lalu [isi]; nama usaha di kaki layar. Isi diletakkan di tengah
+ * tinggi layar agar tidak menempel di atas. Formulir rata kiri; layar kunci memakai [rataTengah].
+ * Di layar lebar (tablet) isinya berada di kartu putih bergaris tipis di atas latar abu muda.
+ */
 @Composable
-internal fun KerangkaLayarAkses(judul: String, keterangan: String, isi: @Composable ColumnScope.() -> Unit) {
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
-            Column(
-                modifier =
-                Modifier
-                    .safeDrawingPadding()
-                    .widthIn(max = LEBAR_MAKSIMAL)
-                    .fillMaxWidth()
-                    .padding(horizontal = TokenDad.Jarak.j5, vertical = TokenDad.Jarak.j7),
-                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = judul,
-                    modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center
-                )
-                Text(text = keterangan, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                isi()
+internal fun KerangkaLayarAkses(
+    judul: String,
+    keterangan: String,
+    kepala: @Composable () -> Unit = { IkonKepalaAkses(painterResource(R.drawable.akses_ikon_kunci)) },
+    rataTengah: Boolean = false,
+    isi: @Composable ColumnScope.() -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val layarLebar = maxWidth >= BATAS_LAYAR_LEBAR
+        val warna = MaterialTheme.colorScheme
+        // Kartu selalu `surface`: terang = putih di atas abu muda; gelap = sedikit lebih terang dari latar.
+        // Tombol angka PIN (`surfaceContainer`) harus selapis di atas kartu, jadi kartu tidak boleh sewarna.
+        val gelap = warna.background.luminance() < BATAS_LUMINANS_GELAP
+        val latar = if (layarLebar && !gelap) warna.surfaceContainer else warna.background
+        Surface(Modifier.fillMaxSize(), color = latar) {
+            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+                Column(
+                    modifier =
+                    Modifier
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight)
+                        .fillMaxWidth()
+                        .padding(horizontal = TokenDad.Jarak.j5),
+                    // Tiga anak (pengganjal, isi, kaki) dengan jarak sama: isi berada di tengah sisa tinggi.
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Spacer(Modifier.height(TokenDad.Jarak.j5))
+                    val lebar = Modifier.widthIn(max = LEBAR_MAKSIMAL).fillMaxWidth()
+                    if (layarLebar) {
+                        Surface(
+                            modifier = lebar.padding(vertical = TokenDad.Jarak.j5).testTag(TAG_KARTU_AKSES),
+                            shape = MaterialTheme.shapes.large,
+                            color = warna.surface,
+                            border = BorderStroke(1.dp, warna.outlineVariant)
+                        ) {
+                            IsiKerangka(judul, keterangan, kepala, rataTengah, Modifier.padding(TokenDad.Jarak.j6), isi)
+                        }
+                    } else {
+                        IsiKerangka(
+                            judul,
+                            keterangan,
+                            kepala,
+                            rataTengah,
+                            lebar.padding(vertical = TokenDad.Jarak.j5),
+                            isi
+                        )
+                    }
+                    KakiMerek(Modifier.padding(vertical = TokenDad.Jarak.j5))
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun IsiKerangka(
+    judul: String,
+    keterangan: String,
+    kepala: @Composable () -> Unit,
+    rataTengah: Boolean,
+    modifier: Modifier,
+    isi: @Composable ColumnScope.() -> Unit
+) {
+    val rata = if (rataTengah) Alignment.CenterHorizontally else Alignment.Start
+    val rataTeks = if (rataTengah) TextAlign.Center else TextAlign.Start
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4),
+        horizontalAlignment = rata
+    ) {
+        Box(Modifier.padding(bottom = TokenDad.Jarak.j2)) { kepala() }
+        Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2), horizontalAlignment = rata) {
+            Text(
+                text = judul,
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = rataTeks
+            )
+            Text(
+                text = keterangan,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = rataTeks
+            )
+        }
+        Spacer(Modifier.height(TokenDad.Jarak.j1))
+        isi()
+    }
+}
+
+/** Ikon kepala layar formulir: ikon di petak bersudut warna wadah utama (pola M3 dan Now in Android). */
+@Composable
+internal fun IkonKepalaAkses(ikon: Painter) {
+    Surface(
+        modifier = Modifier.size(UKURAN_IKON_KEPALA),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(ikon, contentDescription = null, modifier = Modifier.size(UKURAN_IKON_DALAM))
+        }
+    }
+}
+
+/** Nama usaha dan tagline di kaki layar akses, sebagai penanda merek sampai logo transparan tersedia (H2). */
+@Composable
+private fun KakiMerek(modifier: Modifier = Modifier) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = stringResource(R.string.akses_nama_usaha),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Text(
+            text = stringResource(R.string.akses_tagline_usaha),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -92,7 +210,7 @@ internal fun KotakPesan(teks: String, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        shape = RoundedCornerShape(TokenDad.Sudut.sedang)
+        shape = MaterialTheme.shapes.medium
     ) {
         Text(teks, modifier = Modifier.padding(TokenDad.Jarak.j4), style = MaterialTheme.typography.bodyMedium)
     }
@@ -100,13 +218,13 @@ internal fun KotakPesan(teks: String, modifier: Modifier = Modifier) {
 
 /** Teks galat di bawah formulir. Dibacakan pembaca layar saat muncul. */
 @Composable
-internal fun TeksGalat(teks: String, modifier: Modifier = Modifier) {
+internal fun TeksGalat(teks: String, modifier: Modifier = Modifier, rataTengah: Boolean = false) {
     Text(
         text = teks,
         modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.error,
-        textAlign = TextAlign.Center
+        textAlign = if (rataTengah) TextAlign.Center else TextAlign.Start
     )
 }
 
@@ -133,6 +251,7 @@ internal fun KolomSandi(
     aktif: Boolean,
     modifier: Modifier = Modifier
 ) {
+    var tampil by rememberSaveable { mutableStateOf(false) }
     Column(modifier.fillMaxWidth()) {
         Text(
             text = label,
@@ -147,10 +266,25 @@ internal fun KolomSandi(
                 .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
                 .semantics { contentDescription = label },
             enabled = aktif,
+            textObfuscationMode = if (tampil) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
+            leadingIcon = { Icon(painterResource(R.drawable.akses_ikon_kunci), contentDescription = null) },
+            trailingIcon = { TombolLihatSandi(tampil, aktif) { tampil = !tampil } },
             supportingText = pesanGalat?.let { { Text(it) } },
             isError = pesanGalat != null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-            shape = RoundedCornerShape(TokenDad.Sudut.kecil)
+            shape = MaterialTheme.shapes.small
+        )
+    }
+}
+
+/** Tombol mata di kolom kata sandi: menampilkan atau menyembunyikan isi kolom. */
+@Composable
+private fun TombolLihatSandi(tampil: Boolean, aktif: Boolean, onKlik: () -> Unit) {
+    IconButton(onClick = onKlik, enabled = aktif) {
+        Icon(
+            painter = painterResource(if (tampil) R.drawable.akses_ikon_sembunyi else R.drawable.akses_ikon_lihat),
+            contentDescription =
+            stringResource(if (tampil) R.string.akses_sembunyikan_sandi else R.string.akses_tampilkan_sandi)
         )
     }
 }
@@ -162,79 +296,5 @@ internal object SaringanKode : InputTransformation {
     override fun TextFieldBuffer.transformInput() {
         val teks = asCharSequence()
         if (teks.length > HashPin.PANJANG_PIN || !teks.all { it in '0'..'9' }) revertAllChanges()
-    }
-}
-
-/**
- * Papan PIN: enam titik penanda dan tombol angka besar (area sentuh 72 dp). Setiap tekanan mengirim isi PIN
- * baru lewat [onUbah]; pemanggil yang memutuskan apa yang terjadi saat enam angka terisi.
- */
-@Composable
-internal fun PapanPin(pin: String, onUbah: (String) -> Unit, aktif: Boolean, modifier: Modifier = Modifier) {
-    val tambah: (String) -> Unit = { angka -> if (pin.length < HashPin.PANJANG_PIN) onUbah(pin + angka) }
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
-    ) {
-        PenandaPin(pin.length, Modifier.padding(bottom = TokenDad.Jarak.j4))
-        listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9")).forEach { baris ->
-            Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j5)) {
-                baris.forEach { angka -> TombolAngka(angka, aktif) { tambah(angka) } }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j5)) {
-            Box(Modifier.size(UKURAN_TOMBOL_ANGKA))
-            TombolAngka("0", aktif) { tambah("0") }
-            TombolHapusAngka(aktif && pin.isNotEmpty()) { onUbah(pin.dropLast(1)) }
-        }
-    }
-}
-
-@Composable
-private fun PenandaPin(terisi: Int, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.akses_pin_terisi, terisi)
-    Row(
-        modifier = modifier.clearAndSetSemantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
-    ) {
-        repeat(HashPin.PANJANG_PIN) { i ->
-            val warna = MaterialTheme.colorScheme.primary
-            val titik = Modifier.size(UKURAN_TITIK_PIN).border(2.dp, warna, CircleShape)
-            Box(if (i < terisi) titik.background(warna, CircleShape) else titik)
-        }
-    }
-}
-
-@Composable
-private fun TombolAngka(angka: String, aktif: Boolean, onKlik: () -> Unit) {
-    Surface(
-        onClick = onKlik,
-        enabled = aktif,
-        modifier = Modifier.size(UKURAN_TOMBOL_ANGKA),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(angka, style = MaterialTheme.typography.headlineSmall)
-        }
-    }
-}
-
-@Composable
-private fun TombolHapusAngka(aktif: Boolean, onKlik: () -> Unit) {
-    Surface(
-        onClick = onKlik,
-        enabled = aktif,
-        modifier = Modifier.size(UKURAN_TOMBOL_ANGKA),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.background
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                painter = painterResource(R.drawable.akses_ikon_hapus_angka),
-                contentDescription = stringResource(R.string.akses_hapus_angka)
-            )
-        }
     }
 }
