@@ -5,11 +5,14 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -106,13 +109,16 @@ internal fun TombolDasar(
     val bentuk = RoundedCornerShape(sudut)
     val modTombol =
         Modifier
+            .fillMaxWidth()
             .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
             .efekInteraksi(sumber, keadaan, sudut)
     val klik = { if (!memuat) onKlik() }
     val isi: @Composable RowScope.() -> Unit = { IsiTombol(teks, memuat, berhasil, ikon) }
     val warna = MaterialTheme.colorScheme
 
-    Column(modifier = modifier) {
+    // Lebar kolom = lebar isi tombol (IntrinsicSize.Max), kecuali pemanggil memberi lebar sendiri
+    // (misalnya fillMaxWidth); tombol di dalamnya selalu mengisi lebar kolom itu.
+    Column(modifier = modifier.width(IntrinsicSize.Max)) {
         when (jenis) {
             JenisTombol.UTAMA ->
                 Button(klik, modTombol, enabled = aktif, shape = bentuk, interactionSource = sumber, content = isi)
