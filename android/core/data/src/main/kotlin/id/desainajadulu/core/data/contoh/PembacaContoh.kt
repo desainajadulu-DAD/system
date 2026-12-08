@@ -73,6 +73,21 @@ class PembacaContoh(private val muat: (String) -> String? = ::muatSumberDaya) {
         }
     }
 
+    /**
+     * Isi contoh permintaan bernama [nama]. Dipakai repositori palsu untuk mengenali masukan contoh,
+     * misalnya nomor HP dan kata sandi akun contoh di layar masuk.
+     */
+    fun <T> bacaPermintaan(modul: String, endpoint: String, nama: String, serializer: KSerializer<T>): T {
+        val contoh =
+            daftar(modul, endpoint).firstOrNull { it.jenis == JenisContoh.PERMINTAAN && it.nama == nama }
+                ?: error("Contoh permintaan '$nama' tidak ada di $modul/$endpoint.")
+        return try {
+            json.decodeFromString(serializer, bacaBerkas(contoh.berkas))
+        } catch (galat: SerializationException) {
+            throw IllegalStateException("Data contoh ${contoh.berkas} tidak cocok dengan model Kotlin.", galat)
+        }
+    }
+
     private fun bacaBerkas(jalur: String): String = muat(jalur)
         ?: error("Data contoh $jalur tidak ditemukan. Jalankan `npm run kontrak:ekspor` di folder server.")
 

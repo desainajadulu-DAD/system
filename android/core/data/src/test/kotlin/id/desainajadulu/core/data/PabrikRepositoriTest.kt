@@ -1,5 +1,7 @@
 package id.desainajadulu.core.data
 
+import id.desainajadulu.core.data.akses.ApiAksesRepository
+import id.desainajadulu.core.data.akses.FakeAksesRepository
 import id.desainajadulu.core.data.kesehatan.ApiKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.FakeKesehatanRepository
 import org.junit.Assert.assertEquals
@@ -33,11 +35,13 @@ class PabrikRepositoriTest {
     fun `konfigurasi contoh menghasilkan repositori palsu`() {
         val pabrik = PabrikRepositori(KonfigurasiData.dari("contoh", ""))
         assertTrue(pabrik.kesehatan() is FakeKesehatanRepository)
+        assertTrue(pabrik.akses() is FakeAksesRepository)
     }
 
     @Test
     fun `konfigurasi api menghasilkan repositori API`() {
         val pabrik = PabrikRepositori(KonfigurasiData.dari("api", "https://api.contoh.test"))
         assertTrue(pabrik.kesehatan() is ApiKesehatanRepository)
+        assertTrue(pabrik.akses() is ApiAksesRepository)
     }
 }
