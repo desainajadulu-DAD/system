@@ -1,0 +1,16 @@
+{
+  "uriOtpauth": "otpauth://totp/Desain%20Aja%20Dulu:Owner%20Contoh?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Desain%20Aja%20Dulu&algorithm=SHA1&digits=6&period=30",
+  "kunciManual": "JBSW Y3DP EHPK 3PXP JBSW Y3DP EHPK 3PXP",
+  "kodeCadangan": [
+    "CNTH2-KODE3",
+    "CNTH4-KODE5",
+    "CNTH6-KODE7",
+    "CNTH8-KODE9",
+    "CNTHA-KODEB",
+    "CNTHC-KODED",
+    "CNTHE-KODEF",
+    "CNTHG-KODEH",
+    "CNTHJ-KODEK",
+    "CNTHM-KODEN"
+  ]
+}

@@ -223,6 +223,9 @@
                           "type": "string",
                           "format": "date-time",
                           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "perluPendaftaran": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -590,6 +593,251 @@
                 }
               }
             }
+          },
+          "423": {
+            "description": "Galat: AKUN_TERKUNCI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKUN_TERKUNCI"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "tokenTantangan": {
+                        "type": "string",
+                        "minLength": 32
+                      },
+                      "kode": {
+                        "type": "string",
+                        "pattern": "^\\d{6}$"
+                      }
+                    },
+                    "required": [
+                      "tokenTantangan",
+                      "kode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "tokenTantangan": {
+                        "type": "string",
+                        "minLength": 32
+                      },
+                      "kodeCadangan": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}$"
+                      }
+                    },
+                    "required": [
+                      "tokenTantangan",
+                      "kodeCadangan"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia",
+                    "kode": "246810"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/akses/dua-langkah/pendaftaran": {
+      "post": {
+        "operationId": "pendaftaranDuaLangkah",
+        "summary": "Daftarkan aplikasi autentikator (kode QR dan kode cadangan)",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Rahasia TOTP baru untuk kode QR dan kode cadangan sekali pakai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uriOtpauth": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^otpauth:\\/\\/totp\\/.*"
+                    },
+                    "kunciManual": {
+                      "type": "string",
+                      "minLength": 16
+                    },
+                    "kodeCadangan": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "uriOtpauth",
+                    "kunciManual",
+                    "kodeCadangan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "uriOtpauth": "otpauth://totp/Desain%20Aja%20Dulu:Owner%20Contoh?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Desain%20Aja%20Dulu&algorithm=SHA1&digits=6&period=30",
+                      "kunciManual": "JBSW Y3DP EHPK 3PXP JBSW Y3DP EHPK 3PXP",
+                      "kodeCadangan": [
+                        "CNTH2-KODE3",
+                        "CNTH4-KODE5",
+                        "CNTH6-KODE7",
+                        "CNTH8-KODE9",
+                        "CNTHA-KODEB",
+                        "CNTHC-KODED",
+                        "CNTHE-KODEF",
+                        "CNTHG-KODEH",
+                        "CNTHJ-KODEK",
+                        "CNTHM-KODEN"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: TANTANGAN_KEDALUWARSA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TANTANGAN_KEDALUWARSA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tantangan-kedaluwarsa": {
+                    "value": {
+                      "kode": "TANTANGAN_KEDALUWARSA",
+                      "pesan": "Waktu verifikasi habis. Silakan masuk lagi."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: DUA_LANGKAH_SUDAH_AKTIF",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "DUA_LANGKAH_SUDAH_AKTIF"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "sudah-aktif": {
+                    "value": {
+                      "kode": "DUA_LANGKAH_SUDAH_AKTIF",
+                      "pesan": "Verifikasi dua langkah akun ini sudah aktif. Masukkan kode dari aplikasi autentikator."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -602,23 +850,17 @@
                   "tokenTantangan": {
                     "type": "string",
                     "minLength": 32
-                  },
-                  "kode": {
-                    "type": "string",
-                    "pattern": "^\\d{6}$"
                   }
                 },
                 "required": [
-                  "tokenTantangan",
-                  "kode"
+                  "tokenTantangan"
                 ],
                 "additionalProperties": false
               },
               "examples": {
                 "permintaan": {
                   "value": {
-                    "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia",
-                    "kode": "246810"
+                    "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia"
                   }
                 }
               }

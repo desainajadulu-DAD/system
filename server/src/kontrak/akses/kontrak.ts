@@ -5,6 +5,10 @@ import contohDuaLangkahKodeSalah from "./contoh/dua-langkah-kode-salah.json";
 import contohDuaLangkahPermintaan from "./contoh/dua-langkah-permintaan.json";
 import contohDuaLangkahTantanganKedaluwarsa from "./contoh/dua-langkah-tantangan-kedaluwarsa.json";
 import contohKeluarBerhasil from "./contoh/keluar-berhasil.json";
+import contohPendaftaranBerhasil from "./contoh/pendaftaran-dua-langkah-berhasil.json";
+import contohPendaftaranPermintaan from "./contoh/pendaftaran-dua-langkah-permintaan.json";
+import contohPendaftaranSudahAktif from "./contoh/pendaftaran-dua-langkah-sudah-aktif.json";
+import contohPendaftaranTantanganKedaluwarsa from "./contoh/pendaftaran-dua-langkah-tantangan-kedaluwarsa.json";
 import contohMasukAkunDiblokir from "./contoh/masuk-akun-diblokir.json";
 import contohMasukAkunTerkunci from "./contoh/masuk-akun-terkunci.json";
 import contohMasukKredensialSalah from "./contoh/masuk-kredensial-salah.json";
@@ -24,6 +28,8 @@ import contohSesiKedaluwarsa from "./contoh/sesi-kedaluwarsa.json";
  * - Token sesi dikirim Android di header `Authorization: Bearer <token>`. PIN 6 angka dan sidik jari hanya
  *   membuka token yang tersimpan terenkripsi di HP; keduanya tidak pernah dikirim ke server.
  * - Sesi yang dicabut atau diblokir Owner ditolak dengan `SESI_DICABUT` pada permintaan berikutnya.
+ * - Owner dan Manager yang belum memasang aplikasi autentikator mendaftar dulu dengan token tantangan
+ *   (`perluPendaftaran: true`), lalu mengirim kode pertama ke `verifikasiDuaLangkah` (TASK-012).
  */
 
 /** Tujuh peran internal (PRD bagian 2). Pelanggan tidak punya akun internal. */
@@ -81,14 +87,50 @@ export const skemaResponsMasuk = z.discriminatedUnion("langkah", [
       /** Token sementara untuk satu kali verifikasi dua langkah; bukan token sesi. */
       tokenTantangan: z.string().min(32),
       kedaluwarsa: skemaWaktu,
+      /**
+       * `true` bila akun belum memasang aplikasi autentikator: klien membuka layar pendaftaran
+       * (`pendaftaranDuaLangkah`) dulu. Tidak ada di respons lama, jadi klien menganggap kosong = `false`.
+       */
+      perluPendaftaran: z.boolean().optional(),
     })
     .strict(),
 ]);
 
-export const skemaPermintaanDuaLangkah = z
+/** Kode cadangan `XXXXX-XXXXX`; huruf kecil dan tanpa tanda hubung juga diterima. */
+export const skemaKodeCadangan = z
+  .string()
+  .regex(/^[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}$/, "Kode cadangan harus 10 huruf atau angka, misalnya ABCDE-FGH23.");
+
+/** Kode TOTP 6 angka dari aplikasi autentikator, atau satu kode cadangan sekali pakai bila HP hilang. */
+export const skemaPermintaanDuaLangkah = z.union([
+  z
+    .object({
+      tokenTantangan: z.string().min(32),
+      kode: z.string().regex(/^\d{6}$/, "Kode verifikasi harus 6 angka."),
+    })
+    .strict(),
+  z
+    .object({
+      tokenTantangan: z.string().min(32),
+      kodeCadangan: skemaKodeCadangan,
+    })
+    .strict(),
+]);
+
+export const skemaPermintaanPendaftaranDuaLangkah = z
   .object({
     tokenTantangan: z.string().min(32),
-    kode: z.string().regex(/^\d{6}$/, "Kode verifikasi harus 6 angka."),
+  })
+  .strict();
+
+export const skemaResponsPendaftaranDuaLangkah = z
+  .object({
+    /** Isi kode QR yang dipindai aplikasi autentikator (format `otpauth://totp/…`). */
+    uriOtpauth: z.string().startsWith("otpauth://totp/"),
+    /** Rahasia yang sama dalam base32 berkelompok, untuk diketik manual bila kamera tidak bisa dipakai. */
+    kunciManual: z.string().min(16),
+    /** Kode cadangan sekali pakai. Hanya ditampilkan sekali; server menyimpan hash-nya saja. */
+    kodeCadangan: z.array(skemaKodeCadangan).min(1),
   })
   .strict();
 
@@ -103,6 +145,7 @@ export const skemaResponsKeluar = z.object({ status: z.literal("keluar") }).stri
 
 export type ResponsMasuk = z.infer<typeof skemaResponsMasuk>;
 export type SesiBaru = z.infer<typeof skemaSesiBaru>;
+export type ResponsPendaftaranDuaLangkah = z.infer<typeof skemaResponsPendaftaranDuaLangkah>;
 
 /** POST /api/v1/akses/masuk — login dengan nomor HP dan kata sandi. */
 export const endpointMasuk = {
@@ -141,7 +184,7 @@ export const endpointVerifikasiDuaLangkah = {
   ringkasan: "Verifikasi dua langkah dengan kode TOTP 6 angka",
   permintaan: skemaPermintaanDuaLangkah,
   respons: { status: 200, deskripsi: "Kode benar, sesi baru dibuat", skema: skemaSesiBaru },
-  galat: ["VALIDASI_GAGAL", "KODE_VERIFIKASI_SALAH", "TANTANGAN_KEDALUWARSA"],
+  galat: ["VALIDASI_GAGAL", "KODE_VERIFIKASI_SALAH", "TANTANGAN_KEDALUWARSA", "AKUN_TERKUNCI"],
   contoh: [
     { nama: "permintaan", jenis: "permintaan", berkas: "dua-langkah-permintaan.json", data: contohDuaLangkahPermintaan },
     { nama: "berhasil", jenis: "berhasil", berkas: "dua-langkah-berhasil.json", data: contohDuaLangkahBerhasil },
@@ -154,6 +197,51 @@ export const endpointVerifikasiDuaLangkah = {
     },
   ],
 } as const satisfies KontrakEndpoint<typeof skemaSesiBaru>;
+
+/**
+ * POST /api/v1/akses/dua-langkah/pendaftaran — pasang aplikasi autentikator (TASK-012).
+ * Hanya untuk akun yang verifikasi dua langkahnya belum aktif; pendaftaran baru aktif setelah kode pertama
+ * diterima `verifikasiDuaLangkah`. Memanggil lagi sebelum aktif mengganti rahasia dan kode cadangan.
+ */
+export const endpointPendaftaranDuaLangkah = {
+  id: "pendaftaranDuaLangkah",
+  metode: "POST",
+  jalur: "/api/v1/akses/dua-langkah/pendaftaran",
+  ringkasan: "Daftarkan aplikasi autentikator (kode QR dan kode cadangan)",
+  permintaan: skemaPermintaanPendaftaranDuaLangkah,
+  respons: {
+    status: 200,
+    deskripsi: "Rahasia TOTP baru untuk kode QR dan kode cadangan sekali pakai",
+    skema: skemaResponsPendaftaranDuaLangkah,
+  },
+  galat: ["VALIDASI_GAGAL", "TANTANGAN_KEDALUWARSA", "DUA_LANGKAH_SUDAH_AKTIF"],
+  contoh: [
+    {
+      nama: "permintaan",
+      jenis: "permintaan",
+      berkas: "pendaftaran-dua-langkah-permintaan.json",
+      data: contohPendaftaranPermintaan,
+    },
+    {
+      nama: "berhasil",
+      jenis: "berhasil",
+      berkas: "pendaftaran-dua-langkah-berhasil.json",
+      data: contohPendaftaranBerhasil,
+    },
+    {
+      nama: "tantangan-kedaluwarsa",
+      jenis: "galat",
+      berkas: "pendaftaran-dua-langkah-tantangan-kedaluwarsa.json",
+      data: contohPendaftaranTantanganKedaluwarsa,
+    },
+    {
+      nama: "sudah-aktif",
+      jenis: "galat",
+      berkas: "pendaftaran-dua-langkah-sudah-aktif.json",
+      data: contohPendaftaranSudahAktif,
+    },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsPendaftaranDuaLangkah>;
 
 /** GET /api/v1/akses/sesi — periksa sesi saat aplikasi dibuka dengan PIN atau sidik jari. */
 export const endpointPeriksaSesi = {
@@ -183,5 +271,11 @@ export const endpointKeluar = {
 
 export const kontrakAkses: KontrakModul = {
   modul: "akses",
-  endpoint: [endpointMasuk, endpointVerifikasiDuaLangkah, endpointPeriksaSesi, endpointKeluar],
+  endpoint: [
+    endpointMasuk,
+    endpointVerifikasiDuaLangkah,
+    endpointPendaftaranDuaLangkah,
+    endpointPeriksaSesi,
+    endpointKeluar,
+  ],
 };

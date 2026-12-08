@@ -85,6 +85,31 @@
           "berkas": "akses/dua-langkah-tantangan-kedaluwarsa.json"
         }
       ],
+      "pendaftaranDuaLangkah": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "akses/pendaftaran-dua-langkah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/pendaftaran-dua-langkah-berhasil.json"
+        },
+        {
+          "nama": "tantangan-kedaluwarsa",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/pendaftaran-dua-langkah-tantangan-kedaluwarsa.json"
+        },
+        {
+          "nama": "sudah-aktif",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "akses/pendaftaran-dua-langkah-sudah-aktif.json"
+        }
+      ],
       "periksaSesi": [
         {
           "nama": "aktif",

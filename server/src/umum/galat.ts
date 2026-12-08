@@ -25,6 +25,10 @@ const KATALOG_GALAT = {
     pesan: "Kode verifikasi salah. Periksa kode di aplikasi autentikator lalu coba lagi.",
   },
   TANTANGAN_KEDALUWARSA: { status: 401, pesan: "Waktu verifikasi habis. Silakan masuk lagi." },
+  DUA_LANGKAH_SUDAH_AKTIF: {
+    status: 409,
+    pesan: "Verifikasi dua langkah akun ini sudah aktif. Masukkan kode dari aplikasi autentikator.",
+  },
   SESI_KEDALUWARSA: { status: 401, pesan: "Sesi Anda sudah berakhir. Silakan masuk lagi." },
   SESI_DICABUT: {
     status: 401,

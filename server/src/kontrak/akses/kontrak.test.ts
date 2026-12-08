@@ -4,6 +4,7 @@ import {
   skemaPermintaanDuaLangkah,
   skemaPermintaanMasuk,
   skemaResponsMasuk,
+  skemaResponsPendaftaranDuaLangkah,
 } from "@/kontrak/akses/kontrak";
 
 /** Aturan khusus kontrak akses (AKS-02, AKS-03) di luar tes data contoh umum. */
@@ -38,6 +39,43 @@ describe("verifikasi dua langkah", () => {
 
   it.each(["12345", "1234567", "12a456", "12 456"])("menolak kode %s", (kode) => {
     expect(skemaPermintaanDuaLangkah.safeParse({ tokenTantangan, kode }).success).toBe(false);
+  });
+
+  it.each(["ABCDE-FGH23", "abcde-fgh23", "ABCDEFGH23"])("menerima kode cadangan %s", (kodeCadangan) => {
+    expect(skemaPermintaanDuaLangkah.safeParse({ tokenTantangan, kodeCadangan }).success).toBe(true);
+  });
+
+  it.each(["ABCD-FGH23", "ABCDE-FGH2345", "ABCDE_FGH23", ""])("menolak kode cadangan %s", (kodeCadangan) => {
+    expect(skemaPermintaanDuaLangkah.safeParse({ tokenTantangan, kodeCadangan }).success).toBe(false);
+  });
+
+  it("menolak tanpa kode, dan menolak kode TOTP bersama kode cadangan sekaligus", () => {
+    expect(skemaPermintaanDuaLangkah.safeParse({ tokenTantangan }).success).toBe(false);
+    expect(
+      skemaPermintaanDuaLangkah.safeParse({ tokenTantangan, kode: "012345", kodeCadangan: "ABCDE-FGH23" }).success,
+    ).toBe(false);
+  });
+});
+
+describe("pendaftaran dua langkah", () => {
+  const respons = {
+    uriOtpauth: "otpauth://totp/Desain%20Aja%20Dulu:Owner?secret=ABC&issuer=Desain%20Aja%20Dulu",
+    kunciManual: "ABCD EFGH IJKL MNOP",
+    kodeCadangan: ["ABCDE-FGH23"],
+  };
+
+  it("menerima respons berisi URI otpauth, kunci manual, dan kode cadangan", () => {
+    expect(skemaResponsPendaftaranDuaLangkah.safeParse(respons).success).toBe(true);
+  });
+
+  it("menolak URI yang bukan otpauth://totp/", () => {
+    expect(skemaResponsPendaftaranDuaLangkah.safeParse({ ...respons, uriOtpauth: "https://contoh.id" }).success).toBe(
+      false,
+    );
+  });
+
+  it("menolak daftar kode cadangan kosong", () => {
+    expect(skemaResponsPendaftaranDuaLangkah.safeParse({ ...respons, kodeCadangan: [] }).success).toBe(false);
   });
 });
 
