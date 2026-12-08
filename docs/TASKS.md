@@ -70,7 +70,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 5 | TASK-009 | Kontrak API dan data contoh | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 6 | TASK-005 | Sistem desain sekali jalan | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
-| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] |
+| 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [ ] menunggu tinjauan Owner |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
@@ -286,8 +286,8 @@ Langkah:
 3. Tautan dalam (deep link) dari notifikasi membuka layar dengan induk logis.
 4. Keadaan bertahan saat layar diputar atau aplikasi dimatikan sistem.
 Kriteria selesai:
-- [ ] Ketujuh uji navigasi `komponen-dan-navigasi.md` bagian 3.3 punya tes UI dan lulus
-- [ ] KB-A, KB-L, KB-G
+- [x] Ketujuh uji navigasi `komponen-dan-navigasi.md` bagian 3.3 punya tes UI dan lulus (enam uji Android di `app-internal/src/test/.../navigasi/`; uji web dicakup tes Playwright TASK-008)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus; uji di HP asli dan tablet, tinjauan Owner, dan keputusan N8 belum)
 Bergantung pada: TASK-006
 
 ### TASK-008: Kerangka web manajemen
