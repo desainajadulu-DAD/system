@@ -74,7 +74,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [x] Digabung (PR #13); tampilan I11 di PR #14 |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
-| 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
+| 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
 | 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
@@ -321,7 +321,7 @@ Langkah:
 Kriteria selesai:
 - [x] Nomor HP ganda ditolak basis data (juga bila ditulis `+628…` atau `628…`)
 - [x] Akun tidak bisa dihapus bila punya riwayat (hanya dinonaktifkan); kontrak `pengguna` lebih ketat: akun tidak pernah dihapus
-- [ ] KB-S, KB-D, KB-G (ESLint, tsc, 534 tes dengan PostgreSQL asli, migrasi maju-mundur, dan `npm audit` lulus; GitHub Actions hijau di PR #16; tinjauan Owner dan keputusan N18 belum)
+- [x] KB-S, KB-D, KB-G (ESLint, tsc, 534 tes dengan PostgreSQL asli, migrasi maju-mundur, dan `npm audit` lulus; GitHub Actions hijau di PR #16; disetujui Owner, keputusan N18 diputuskan 8 Desember 2026)
 Bergantung pada: TASK-018
 
 ### TASK-011: Login, sesi, kunci gagal login, blokir jarak jauh
