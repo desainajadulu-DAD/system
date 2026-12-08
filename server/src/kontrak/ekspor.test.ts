@@ -93,3 +93,16 @@ describe("berkasEkspor", () => {
     expect(diDisk).toEqual(diharapkan);
   });
 });
+
+describe("parameter jalur", () => {
+  it("setiap {nama} di jalur menjadi parameter path wajib di OpenAPI", () => {
+    const get = ambil(buatOpenApi(), "paths", "/api/v1/pengguna/{id}", "get");
+    expect(ambil(get, "parameters")).toEqual([
+      { name: "id", in: "path", required: true, schema: { type: "string", minLength: 1 } },
+    ]);
+  });
+
+  it("jalur tanpa parameter tidak memuat daftar parameter", () => {
+    expect(ambil(buatOpenApi(), "paths", "/api/v1/kesehatan", "get")).not.toHaveProperty("parameters");
+  });
+});

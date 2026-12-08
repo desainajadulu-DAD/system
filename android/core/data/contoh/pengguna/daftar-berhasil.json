@@ -1,0 +1,76 @@
+{
+  "pengguna": [
+    {
+      "id": "usr-surya",
+      "nama": "Surya",
+      "nomorHp": "081200000001",
+      "peran": "OWNER",
+      "status": "AKTIF",
+      "sesiAktif": 2,
+      "terakhirAktif": "2026-12-08T07:45:00+07:00"
+    },
+    {
+      "id": "usr-ananda",
+      "nama": "Ananda Syafira",
+      "nomorHp": "081200000002",
+      "peran": "MANAGER",
+      "status": "AKTIF",
+      "sesiAktif": 1,
+      "terakhirAktif": "2026-12-08T07:30:00+07:00"
+    },
+    {
+      "id": "usr-ayura",
+      "nama": "Ayura",
+      "nomorHp": "081200000003",
+      "peran": "ADMIN",
+      "status": "AKTIF",
+      "sesiAktif": 2,
+      "terakhirAktif": "2026-12-08T07:58:00+07:00"
+    },
+    {
+      "id": "usr-bima",
+      "nama": "Bima",
+      "nomorHp": "081200000004",
+      "peran": "DESAINER",
+      "status": "AKTIF",
+      "sesiAktif": 1,
+      "terakhirAktif": "2026-12-07T17:10:00+07:00"
+    },
+    {
+      "id": "usr-bunga",
+      "nama": "Bunga",
+      "nomorHp": "081200000005",
+      "peran": "PERIKLANAN",
+      "status": "AKTIF",
+      "sesiAktif": 0,
+      "terakhirAktif": null
+    },
+    {
+      "id": "usr-heru",
+      "nama": "Heru",
+      "nomorHp": "081200000006",
+      "peran": "KEPALA_PRODUKSI",
+      "status": "AKTIF",
+      "sesiAktif": 1,
+      "terakhirAktif": "2026-12-08T07:05:00+07:00"
+    },
+    {
+      "id": "usr-contoh-diblokir",
+      "nama": "Produksi Contoh",
+      "nomorHp": "081200000007",
+      "peran": "PRODUKSI",
+      "status": "DIBLOKIR",
+      "sesiAktif": 0,
+      "terakhirAktif": "2026-12-05T16:20:00+07:00"
+    },
+    {
+      "id": "usr-contoh-nonaktif",
+      "nama": "Mantan Karyawan Contoh",
+      "nomorHp": "081200000008",
+      "peran": "PRODUKSI",
+      "status": "NONAKTIF",
+      "sesiAktif": 0,
+      "terakhirAktif": "2026-12-01T15:00:00+07:00"
+    }
+  ]
+}

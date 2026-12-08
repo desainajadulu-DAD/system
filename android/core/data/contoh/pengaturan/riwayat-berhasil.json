@@ -1,0 +1,79 @@
+{
+  "riwayat": [
+    {
+      "id": "rwy-005",
+      "kunci": "revisi_gratis_desain_3d",
+      "label": "Revisi gratis desain 3D",
+      "jenis": "kali",
+      "nilaiLama": null,
+      "nilaiBaru": 2,
+      "pengubah": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "waktu": "2026-12-06T10:00:00+07:00",
+      "berlakuMulai": "2026-12-06",
+      "alasan": "Nilai awal dari keputusan Owner 6 Desember 2026."
+    },
+    {
+      "id": "rwy-004",
+      "kunci": "revisi_gratis_printshop",
+      "label": "Revisi gratis printshop",
+      "jenis": "kali",
+      "nilaiLama": null,
+      "nilaiBaru": 3,
+      "pengubah": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "waktu": "2026-12-06T10:00:00+07:00",
+      "berlakuMulai": "2026-12-06",
+      "alasan": "Nilai awal dari keputusan Owner 6 Desember 2026."
+    },
+    {
+      "id": "rwy-003",
+      "kunci": "tindak_lanjut_penawaran",
+      "label": "Pengingat tindak lanjut penawaran",
+      "jenis": "hari",
+      "nilaiLama": null,
+      "nilaiBaru": 1,
+      "pengubah": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "waktu": "2026-12-06T10:00:00+07:00",
+      "berlakuMulai": "2026-12-06",
+      "alasan": "Nilai awal dari keputusan Owner 6 Desember 2026."
+    },
+    {
+      "id": "rwy-002",
+      "kunci": "batas_persetujuan_owner",
+      "label": "Batas persetujuan Owner",
+      "jenis": "rupiah",
+      "nilaiLama": null,
+      "nilaiBaru": 30000,
+      "pengubah": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "waktu": "2026-12-06T10:00:00+07:00",
+      "berlakuMulai": "2026-12-06",
+      "alasan": "Nilai awal dari keputusan Owner 6 Desember 2026."
+    },
+    {
+      "id": "rwy-001",
+      "kunci": "dp_persen",
+      "label": "Persentase DP",
+      "jenis": "persen_bp",
+      "nilaiLama": null,
+      "nilaiBaru": 5000,
+      "pengubah": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "waktu": "2026-12-06T10:00:00+07:00",
+      "berlakuMulai": "2026-12-06",
+      "alasan": "Nilai awal dari keputusan Owner 6 Desember 2026."
+    }
+  ]
+}

@@ -91,7 +91,7 @@ Diuji dengan rumus kontras WCAG. Batas aman teks biasa: 4,5.
 
 ## 4. Efek kaca dan mode gelap
 
-- **Latar (diubah Owner 8 Desember 2026, keputusan I9):** putih netral di mode terang. Di layar lebar (tablet), isi formulir berada di kartu putih bergaris tipis di atas Arang 50. Gradasi ungu 50 ke teal 50 tidak lagi dipakai sebagai latar layar.
+- **Latar (diubah Owner 8 Desember 2026, keputusan I11):** putih netral di mode terang. Di layar lebar (tablet), isi formulir berada di kartu putih bergaris tipis di atas Arang 50. Gradasi ungu 50 ke teal 50 tidak lagi dipakai sebagai latar layar.
 - **Tulisan:** judul dan teks utama Arang 500, teks sekunder Arang 400, rata kiri. Ungu tidak dipakai untuk judul; ungu hanya untuk tombol utama, elemen aktif, dan ikon aksi utama.
 - **Kartu kaca:** putih semi-transparan dengan blur dan garis tepi putih tipis. Di Android, blur hanya untuk layar ringkasan; layar kasir memakai kartu padat agar ringan.
 - **Mode gelap:** latar arang 800–900; ungu dan teal memakai nada 200–300 untuk teks dan ikon.

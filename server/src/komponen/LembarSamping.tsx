@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { TombolIkon } from "./Tombol";
 import gaya from "./lapisan.module.css";
 
@@ -37,6 +37,19 @@ export function TautanLembar({ href, onClick, ...props }: ComponentProps<typeof 
   );
 }
 
+/** Fungsi penutup lembar; dipakai juga formulir di dalam lembar setelah berhasil disimpan. */
+export function useTutupLembar(hrefTutup: string): () => void {
+  const router = useRouter();
+  return useCallback(() => {
+    if (sessionStorage.getItem(KUNCI_SESI) === alamatSekarang()) {
+      sessionStorage.removeItem(KUNCI_SESI);
+      router.back();
+    } else {
+      router.replace(hrefTutup, { scroll: false });
+    }
+  }, [router, hrefTutup]);
+}
+
 export interface PropsLembarSamping {
   judul: string;
   /** Alamat layar tanpa parameter lembar; dipakai bila tidak ada riwayat untuk kembali. */
@@ -46,22 +59,13 @@ export interface PropsLembarSamping {
 
 export function LembarSamping({ judul, hrefTutup, children }: PropsLembarSamping): ReactNode {
   const ref = useRef<HTMLDialogElement>(null);
-  const router = useRouter();
+  const tutup = useTutupLembar(hrefTutup);
   const idJudul = useId();
 
   useEffect(() => {
     const dialog = ref.current;
     if (dialog !== null && !dialog.open) dialog.showModal();
   }, []);
-
-  function tutup(): void {
-    if (sessionStorage.getItem(KUNCI_SESI) === alamatSekarang()) {
-      sessionStorage.removeItem(KUNCI_SESI);
-      router.back();
-    } else {
-      router.replace(hrefTutup, { scroll: false });
-    }
-  }
 
   return (
     <dialog

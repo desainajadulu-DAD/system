@@ -46,7 +46,7 @@ export const skemaPengguna = z
   .strict();
 
 /** Waktu dalam format ISO 8601 dengan zona waktu, misalnya `2026-12-15T08:00:00+07:00`. */
-const skemaWaktu = z.iso.datetime({ offset: true });
+export const skemaWaktu = z.iso.datetime({ offset: true });
 
 /** Sesi baru setelah login (dan verifikasi dua langkah bila perlu). */
 export const skemaSesiBaru = z
@@ -62,7 +62,7 @@ export const skemaSesiBaru = z
  * Nomor HP Indonesia: `08…`, `628…`, atau `+628…`. Panjang nomor belum ditetapkan (keputusan terbuka I10),
  * jadi hanya awalan dan angka yang diperiksa.
  */
-const skemaNomorHp = z.string().regex(/^(?:\+62|62|0)8\d+$/, "Nomor HP harus diawali 08, 628, atau +628.");
+export const skemaNomorHp = z.string().regex(/^(?:\+62|62|0)8\d+$/, "Nomor HP harus diawali 08, 628, atau +628.");
 
 export const skemaPermintaanMasuk = z
   .object({

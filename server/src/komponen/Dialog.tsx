@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { KolomTeks } from "./Kolom";
-import { TombolBahaya, TombolTeks, TombolUtama } from "./Tombol";
+import { TombolBahaya, TombolKedua, TombolTeks, TombolUtama } from "./Tombol";
 import gaya from "./lapisan.module.css";
 
 /**
@@ -63,6 +63,8 @@ export interface PropsDialogKonfirmasi {
   onKonfirmasi: () => void;
   onBatal: () => void;
   memuat?: boolean;
+  /** Isian tambahan di dalam dialog, misalnya pilihan peran baru. */
+  children?: ReactNode;
 }
 
 /** Konfirmasi untuk aksi penting. */
@@ -75,6 +77,7 @@ export function DialogKonfirmasi({
   onKonfirmasi,
   onBatal,
   memuat = false,
+  children,
 }: PropsDialogKonfirmasi): ReactNode {
   return (
     <DialogDasar
@@ -90,11 +93,13 @@ export function DialogKonfirmasi({
           </TombolUtama>
         </>
       }
-    />
+    >
+      {children}
+    </DialogDasar>
   );
 }
 
-export interface PropsDialogBerbahaya extends Omit<PropsDialogKonfirmasi, "onKonfirmasi"> {
+export interface PropsDialogBerbahaya extends Omit<PropsDialogKonfirmasi, "onKonfirmasi" | "children"> {
   /** Dipanggil dengan alasan yang sudah diisi (void, refund, pembatalan wajib beralasan). */
   onKonfirmasi: (alasan: string) => void;
 }
@@ -157,5 +162,32 @@ export function DialogBerbahaya({
         required
       />
     </DialogDasar>
+  );
+}
+
+export interface PropsDialogBuangPerubahan {
+  terbuka: boolean;
+  onBuang: () => void;
+  onBatal: () => void;
+  /** Bila ada, tombol "Simpan draf" ditampilkan (`docs/desain/komponen-dan-navigasi.md` bagian 3.2). */
+  onSimpanDraf?: () => void;
+}
+
+/** Dialog saat meninggalkan formulir yang belum disimpan: Simpan draf, Buang, atau Batal. */
+export function DialogBuangPerubahan({ terbuka, onBuang, onBatal, onSimpanDraf }: PropsDialogBuangPerubahan): ReactNode {
+  return (
+    <DialogDasar
+      terbuka={terbuka}
+      judul="Buang perubahan?"
+      isi="Isian di formulir ini belum disimpan dan akan hilang bila Anda keluar."
+      onTutup={onBatal}
+      aksi={
+        <>
+          <TombolTeks onClick={onBatal}>Batal</TombolTeks>
+          {onSimpanDraf !== undefined ? <TombolKedua onClick={onSimpanDraf}>Simpan draf</TombolKedua> : null}
+          <TombolBahaya onClick={onBuang}>Buang</TombolBahaya>
+        </>
+      }
+    />
   );
 }

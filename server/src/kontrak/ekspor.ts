@@ -83,6 +83,14 @@ function operasiOpenApi(modul: string, endpoint: KontrakEndpoint): ObjekJson {
     tags: [modul],
     responses,
   };
+  // `{id}` di jalur menjadi parameter path wajib, misalnya `/api/v1/pengguna/{id}`.
+  const parameter = [...endpoint.jalur.matchAll(/\{([^}]+)\}/g)].map(([, nama]) => ({
+    name: nama,
+    in: "path",
+    required: true,
+    schema: { type: "string", minLength: 1 },
+  }));
+  if (parameter.length > 0) operasi.parameters = parameter;
   if (endpoint.permintaan) {
     operasi.requestBody = {
       required: true,

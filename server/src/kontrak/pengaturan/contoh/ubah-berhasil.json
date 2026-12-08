@@ -1,0 +1,26 @@
+{
+  "pengaturan": {
+    "kunci": "batas_persetujuan_owner",
+    "label": "Batas persetujuan Owner",
+    "kelompok": "Persetujuan",
+    "keterangan": "Diskon, refund, void, PO, dan penyesuaian di atas nilai ini butuh persetujuan Owner.",
+    "jenis": "rupiah",
+    "nilai": 30000,
+    "sumber": "Keputusan A5",
+    "berlakuSejak": "2026-12-06",
+    "diubahOleh": {
+      "id": "usr-surya",
+      "nama": "Surya"
+    },
+    "diubahPada": "2026-12-06T10:00:00+07:00",
+    "terjadwal": {
+      "nilai": 35000,
+      "berlakuMulai": "2026-12-15",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-08T10:30:00+07:00"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "permintaan": {
+    "id": "apv-0007",
+    "nomor": "APV-0007",
+    "jenis": "DISKON",
+    "ringkasan": "Diskon penawaran spanduk Kafe Senja",
+    "nominalRp": 50000,
+    "rujukan": {
+      "jenis": "PENAWARAN",
+      "nomor": "CONTOH-PNW-0012"
+    },
+    "pemohon": {
+      "id": "usr-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    "diajukan": "2026-12-08T09:10:00+07:00",
+    "status": "MENUNGGU",
+    "langkah": [
+      {
+        "urutan": 1,
+        "peranPenyetuju": "MANAGER",
+        "tindakan": "PERIKSA",
+        "status": "MENUNGGU",
+        "oleh": null,
+        "waktu": null,
+        "alasan": null
+      },
+      {
+        "urutan": 2,
+        "peranPenyetuju": "OWNER",
+        "tindakan": "SETUJUI",
+        "status": "MENUNGGU",
+        "oleh": null,
+        "waktu": null,
+        "alasan": null
+      }
+    ],
+    "rincian": [
+      {
+        "label": "Pelanggan",
+        "nilai": "Kafe Senja"
+      },
+      {
+        "label": "Harga sebelum diskon",
+        "nilai": "Rp450.000"
+      },
+      {
+        "label": "Diskon diminta",
+        "nilai": "Rp50.000"
+      },
+      {
+        "label": "Alasan pemohon",
+        "nilai": "Pelanggan langganan, pesan 3 spanduk sekaligus"
+      }
+    ],
+    "lampiran": [
+      {
+        "nama": "Percakapan WhatsApp pelanggan.png",
+        "url": "/contoh/lampiran/percakapan-diskon.png"
+      }
+    ]
+  }
+}

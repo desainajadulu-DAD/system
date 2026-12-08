@@ -73,7 +73,7 @@ private const val BATAS_LUMINANS_GELAP = 0.5f
 internal const val TAG_KARTU_AKSES = "kartu_akses"
 
 /**
- * Kerangka bersama layar akses, berpatokan pada Now in Android dan compose-samples (keputusan I9):
+ * Kerangka bersama layar akses, berpatokan pada Now in Android dan compose-samples (keputusan I11):
  * [kepala] (ikon atau avatar), judul, keterangan, lalu [isi]; nama usaha di kaki layar. Isi diletakkan di tengah
  * tinggi layar agar tidak menempel di atas. Formulir rata kiri; layar kunci memakai [rataTengah].
  * Di layar lebar (tablet) isinya berada di kartu putih bergaris tipis di atas latar abu muda.

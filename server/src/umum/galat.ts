@@ -30,6 +30,24 @@ const KATALOG_GALAT = {
     status: 401,
     pesan: "Sesi Anda di HP ini dicabut oleh Owner. Silakan masuk lagi atau hubungi Owner.",
   },
+
+  // Pengguna, pengaturan, dan persetujuan (AKS-04, AKS-05, PGT-01, APV-02, TASK-018).
+  AKSES_DITOLAK: { status: 403, pesan: "Peran Anda tidak boleh membuka atau mengubah data ini." },
+  TIDAK_DITEMUKAN: { status: 404, pesan: "Data yang dicari tidak ditemukan." },
+  NOMOR_HP_SUDAH_DIPAKAI: {
+    status: 409,
+    pesan: "Nomor HP ini sudah dipakai akun lain. Satu nomor HP hanya untuk satu akun.",
+  },
+  TIDAK_BOLEH_AKUN_SENDIRI: {
+    status: 409,
+    pesan: "Anda tidak bisa memblokir, menonaktifkan, atau mengubah peran akun Anda sendiri.",
+  },
+  STATUS_AKUN_TIDAK_SESUAI: { status: 409, pesan: "Status akun saat ini tidak memungkinkan tindakan ini." },
+  PERSETUJUAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Permintaan ini sudah diputuskan sebelumnya." },
+  TIDAK_BOLEH_MENYETUJUI_SENDIRI: {
+    status: 403,
+    pesan: "Anda tidak bisa memutuskan permintaan yang Anda ajukan sendiri.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

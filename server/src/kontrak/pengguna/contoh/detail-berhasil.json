@@ -1,0 +1,27 @@
+{
+  "pengguna": {
+    "id": "usr-ayura",
+    "nama": "Ayura",
+    "nomorHp": "081200000003",
+    "peran": "ADMIN",
+    "status": "AKTIF",
+    "sesiAktif": 2,
+    "terakhirAktif": "2026-12-08T07:58:00+07:00",
+    "dibuat": "2026-12-01T09:00:00+07:00",
+    "alasanStatus": null,
+    "sesi": [
+      {
+        "id": "ses-ayura-1",
+        "namaPerangkat": "Samsung A15",
+        "dibuat": "2026-12-01T09:05:00+07:00",
+        "terakhirDipakai": "2026-12-08T07:58:00+07:00"
+      },
+      {
+        "id": "ses-ayura-2",
+        "namaPerangkat": "Tablet kasir",
+        "dibuat": "2026-12-03T10:00:00+07:00",
+        "terakhirDipakai": "2026-12-07T18:00:00+07:00"
+      }
+    ]
+  }
+}

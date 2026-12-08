@@ -1,0 +1,65 @@
+{
+  "permintaan": {
+    "id": "apv-0006",
+    "nomor": "APV-0006",
+    "jenis": "PEMBATALAN_REFUND",
+    "ringkasan": "Pembatalan pesanan stiker Toko Makmur Jaya",
+    "nominalRp": 150000,
+    "rujukan": {
+      "jenis": "PESANAN",
+      "nomor": "CONTOH-0021"
+    },
+    "pemohon": {
+      "id": "usr-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    "diajukan": "2026-12-07T15:40:00+07:00",
+    "status": "DISETUJUI",
+    "langkah": [
+      {
+        "urutan": 1,
+        "peranPenyetuju": "MANAGER",
+        "tindakan": "PERIKSA",
+        "status": "SETUJU",
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda Syafira"
+        },
+        "waktu": "2026-12-07T16:05:00+07:00",
+        "alasan": "Desain belum dimulai, sesuai catatan pesanan."
+      },
+      {
+        "urutan": 2,
+        "peranPenyetuju": "OWNER",
+        "tindakan": "SETUJUI",
+        "status": "SETUJU",
+        "oleh": {
+          "id": "usr-surya",
+          "nama": "Surya"
+        },
+        "waktu": "2026-12-08T10:00:00+07:00",
+        "alasan": null
+      }
+    ],
+    "rincian": [
+      {
+        "label": "Pelanggan",
+        "nilai": "Toko Makmur Jaya"
+      },
+      {
+        "label": "DP diterima",
+        "nilai": "Rp150.000"
+      },
+      {
+        "label": "Tahap pesanan",
+        "nilai": "Menunggu desain"
+      },
+      {
+        "label": "Alasan pemohon",
+        "nilai": "Pelanggan batal karena acara diundur"
+      }
+    ],
+    "lampiran": []
+  }
+}
