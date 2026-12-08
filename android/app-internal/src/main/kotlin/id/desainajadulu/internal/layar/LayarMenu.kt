@@ -1,6 +1,7 @@
 package id.desainajadulu.internal.layar
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.akses.Pengguna
@@ -37,6 +41,9 @@ import kotlinx.coroutines.launch
 
 /** Batas lebar tombol di layar lebar (tablet), sama dengan lebar formulir layar akses. */
 private val LEBAR_TOMBOL_MAKSIMAL = 480.dp
+
+/** Penanda uji kartu akun di layar Lainnya. */
+internal const val TAG_KARTU_AKUN = "kartu_akun"
 
 /** Jeda tekan kembali kedua di Beranda agar aplikasi keluar. */
 const val JEDA_KELUAR_MS = 2_000L
@@ -87,25 +94,22 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
         Column(
-            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4),
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4).widthIn(max = LEBAR_TOMBOL_MAKSIMAL),
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
         ) {
-            Text(text = stringResource(R.string.lainnya_akun), style = MaterialTheme.typography.titleMedium)
-            Text(text = pengguna.nama, style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = stringResource(
-                    R.string.lainnya_peran,
-                    peran?.let {
-                        stringResource(it.label)
-                    } ?: pengguna.peran
-                ),
-                style = MaterialTheme.typography.bodyMedium
+                text = stringResource(R.string.lainnya_akun),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            KartuAkun(
+                nama = pengguna.nama,
+                peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             TombolKedua(
                 teks = stringResource(R.string.lainnya_keluar),
                 onKlik = { tanyaKeluar = true },
-                modifier =
-                Modifier.padding(top = TokenDad.Jarak.j2).widthIn(max = LEBAR_TOMBOL_MAKSIMAL).fillMaxWidth()
+                modifier = Modifier.padding(top = TokenDad.Jarak.j4).fillMaxWidth()
             )
         }
     }
@@ -120,5 +124,27 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
             },
             onTutup = { tanyaKeluar = false }
         )
+    }
+}
+
+/** Kartu akun bergaris tipis: nama sebagai teks utama, peran sebagai teks sekunder (keputusan I9). */
+@Composable
+private fun KartuAkun(nama: String, peran: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag(TAG_KARTU_AKUN),
+        shape = RoundedCornerShape(TokenDad.Sudut.sedang),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(
+            modifier = Modifier.padding(TokenDad.Jarak.j4),
+            verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)
+        ) {
+            Text(text = nama, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.lainnya_peran, peran),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }

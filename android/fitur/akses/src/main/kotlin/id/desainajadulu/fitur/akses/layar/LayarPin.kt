@@ -1,6 +1,7 @@
 package id.desainajadulu.fitur.akses.layar
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -136,18 +137,11 @@ internal fun LayarBukaKunci(
             },
             aktif = !proses.sedangMemproses
         )
-        if (keadaan.biometrikAktif) {
-            TombolKedua(
-                teks = stringResource(R.string.akses_buka_biometrik),
-                onKlik = mintaBiometrik,
-                modifier = Modifier.fillMaxWidth(),
-                aktif = !proses.sedangMemproses
-            )
-        }
-        TombolTeks(
-            teks = stringResource(R.string.akses_lupa_pin),
-            onKlik = { tanyaLupaPin = true },
-            modifier = Modifier.align(Alignment.CenterHorizontally)
+        TombolBawahKunci(
+            biometrikAktif = keadaan.biometrikAktif,
+            aktif = !proses.sedangMemproses,
+            onBiometrik = mintaBiometrik,
+            onLupaPin = { tanyaLupaPin = true }
         )
     }
     if (tanyaLupaPin) {
@@ -159,6 +153,29 @@ internal fun LayarBukaKunci(
             onTutup = { tanyaLupaPin = false }
         )
     }
+}
+
+/** Tombol di bawah papan PIN: buka dengan sidik jari (bila aktif) dan "Lupa PIN" di tengah. */
+@Composable
+private fun ColumnScope.TombolBawahKunci(
+    biometrikAktif: Boolean,
+    aktif: Boolean,
+    onBiometrik: () -> Unit,
+    onLupaPin: () -> Unit
+) {
+    if (biometrikAktif) {
+        TombolKedua(
+            teks = stringResource(R.string.akses_buka_biometrik),
+            onKlik = onBiometrik,
+            modifier = Modifier.fillMaxWidth(),
+            aktif = aktif
+        )
+    }
+    TombolTeks(
+        teks = stringResource(R.string.akses_lupa_pin),
+        onKlik = onLupaPin,
+        modifier = Modifier.align(Alignment.CenterHorizontally)
+    )
 }
 
 /** Konfirmasi "Lupa PIN": sesi di HP dihapus dan pengguna masuk lagi dengan kata sandi. */
