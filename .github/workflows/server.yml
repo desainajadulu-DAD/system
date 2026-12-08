@@ -7,11 +7,17 @@ on:
   pull_request:
     paths:
       - "server/**"
+      # Berkas turunan kontrak API; tes kontrak memastikan isinya sama dengan hasil ekspor.
+      - "docs/api/**"
+      - "android/core/data/contoh/**"
       - ".github/workflows/server.yml"
   push:
     branches: [main]
     paths:
       - "server/**"
+      # Berkas turunan kontrak API; tes kontrak memastikan isinya sama dengan hasil ekspor.
+      - "docs/api/**"
+      - "android/core/data/contoh/**"
       - ".github/workflows/server.yml"
 
 permissions:
