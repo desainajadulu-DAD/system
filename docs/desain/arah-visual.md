@@ -29,6 +29,7 @@ Referensi: https://codexrui.com/components/dashboard-v63 (React, Tailwind, TypeS
 ## 2. Palet warna
 
 Nada 500 adalah warna asli logo. Nada 50–300 = campuran dengan putih; 600–900 = campuran dengan hitam.
+Arang 400 (`#5F6367`) ditambahkan 8 Desember 2026 untuk teks sekunder: Arang 300 hanya 4,38:1 di atas putih (di bawah 4,5), Arang 400 6,1:1.
 
 | Nada | Ungu | Teal | Oranye | Arang |
 |---|---|---|---|---|
@@ -36,6 +37,7 @@ Nada 500 adalah warna asli logo. Nada 50–300 = campuran dengan putih; 600–90
 | 100 | `#E4DCEF` | `#D4EEEF` | `#FCECD3` | `#D5D6D7` |
 | 200 | `#C9B9DF` | `#A9DDE0` | `#FAD9A6` | `#ABADAF` |
 | 300 | `#A78DCB` | `#73C8CC` | `#F7C16F` | `#76797C` |
+| 400 | — | — | — | `#5F6367` |
 | **500** | **`#784FAF`** | **`#28AAB1`** | **`#F29F21`** | **`#2D3136`** |
 | 600 | `#664395` | `#229096` | `#CE871C` | `#262A2E` |
 | 700 | `#54377A` | `#1C777C` | `#A96F17` | `#202226` |
@@ -89,7 +91,8 @@ Diuji dengan rumus kontras WCAG. Batas aman teks biasa: 4,5.
 
 ## 4. Efek kaca dan mode gelap
 
-- **Latar:** gradasi lembut ungu 50 ke teal 50.
+- **Latar (diubah Owner 8 Desember 2026, keputusan I9):** putih netral di mode terang. Di layar lebar (tablet), isi formulir berada di kartu putih bergaris tipis di atas Arang 50. Gradasi ungu 50 ke teal 50 tidak lagi dipakai sebagai latar layar.
+- **Tulisan:** judul dan teks utama Arang 500, teks sekunder Arang 400, rata kiri. Ungu tidak dipakai untuk judul; ungu hanya untuk tombol utama, elemen aktif, dan ikon aksi utama.
 - **Kartu kaca:** putih semi-transparan dengan blur dan garis tepi putih tipis. Di Android, blur hanya untuk layar ringkasan; layar kasir memakai kartu padat agar ringan.
 - **Mode gelap:** latar arang 800–900; ungu dan teal memakai nada 200–300 untuk teks dan ikon.
 

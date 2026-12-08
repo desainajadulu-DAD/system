@@ -46,7 +46,7 @@ Susunan token mengikuti tiga lapis UI UX Pro Max:
 | `error` / `onError` | Galat, gagal | `#B3261E` / `#FFFFFF` | Merah standar Material 3 |
 | `errorContainer` / `onErrorContainer` | Latar pesan galat | `#F9DEDC` / `#410E0B` | Merah standar Material 3 |
 | `background`, `surface` / `onSurface` | Latar dan teks utama | `#FFFFFF` / `#2D3136` | Putih / Arang 500 (13,09) |
-| `surfaceVariant` / `onSurfaceVariant` | Latar abu, teks sekunder | `#EEEFEF` / `#2D3136` | Arang 50 / Arang 500 |
+| `surfaceVariant` / `onSurfaceVariant` | Latar abu, teks sekunder | `#EEEFEF` / `#5F6367` | Arang 50 / Arang 400 (6,1 di putih; 5,3 di Arang 50) |
 | `surfaceContainerLowest` … `Highest` | Lapisan kartu dan lembar | `#FFFFFF`, `#F4F1F9`, `#EEEFEF`, `#E4DCEF`, `#D5D6D7` | Putih, Ungu 50, Arang 50, Ungu 100, Arang 100 |
 | `outline` / `outlineVariant` | Garis tepi (bukan teks) | `#76797C` / `#ABADAF` | Arang 300 / Arang 200 |
 | `inverseSurface` / `inverseOnSurface` | Snackbar | `#2D3136` / `#EEEFEF` | Arang 500 / Arang 50 |
