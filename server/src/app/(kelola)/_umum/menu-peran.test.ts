@@ -52,4 +52,19 @@ describe("menu bilah samping per peran", () => {
       expect(punyaAkses("ADMIN", kode)).toBe(true);
     }
   });
+
+  // Keputusan N16 (TASK-018): Pengguna dan Pengaturan hanya Owner; antrean persetujuan Owner, Manager, Admin.
+  it("Pengguna dan Pengaturan hanya untuk Owner", () => {
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "pengguna"), peran).toBe(peran === "OWNER");
+      expect(punyaAkses(peran, "pengaturan"), peran).toBe(peran === "OWNER");
+    }
+  });
+
+  it("antrean persetujuan untuk Owner, Manager, dan Admin saja", () => {
+    const boleh = new Set(["OWNER", "MANAGER", "ADMIN"]);
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "persetujuan"), peran).toBe(boleh.has(peran));
+    }
+  });
 });

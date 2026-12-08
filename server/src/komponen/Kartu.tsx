@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { kelas, type KeadaanKomponen, type KeadaanPratinjau } from "./keadaan";
 import { KerangkaMemuat } from "./KeadaanLayar";
-import { kelompokWarnaStatus, labelStatus, type StatusPesanan } from "./status-pesanan";
+import { kelompokWarnaStatus, labelStatus, type KelompokWarnaStatus, type StatusPesanan } from "./status-pesanan";
 import gaya from "./kartu.module.css";
 
 /**
@@ -62,6 +62,19 @@ export function ChipStatus({ status }: { status: StatusPesanan }): ReactNode {
   const label = labelStatus(status);
   return (
     <span className={kelas(gaya.chip, gaya[kelompokWarnaStatus(status)])} data-status={status} data-keadaan="normal">
+      <span className="sr-only">Status: </span>
+      {label}
+    </span>
+  );
+}
+
+/**
+ * Chip berwarna untuk status selain status pesanan, misalnya status akun atau permintaan persetujuan.
+ * Warna memakai lima kelompok status yang sama dengan chip pesanan.
+ */
+export function ChipWarna({ warna, label }: { warna: KelompokWarnaStatus; label: string }): ReactNode {
+  return (
+    <span className={kelas(gaya.chip, gaya[warna])} data-keadaan="normal">
       <span className="sr-only">Status: </span>
       {label}
     </span>
