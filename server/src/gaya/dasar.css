@@ -1,0 +1,23 @@
+/* Gaya dasar halaman web DAD dari token (token.css). Komponen menyusul di TASK-008. */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--dad-warna-latar-gradasi-awal), var(--dad-warna-latar-gradasi-akhir));
+  color: var(--dad-warna-on-surface);
+  font-family: var(--dad-huruf-keluarga);
+  font-size: var(--dad-huruf-isi-ukuran);
+  font-weight: var(--dad-huruf-isi-tebal);
+  line-height: var(--dad-huruf-isi-tinggi-baris);
+  /* Angka sama lebar agar rupiah dan jumlah selalu rata. */
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--dad-warna-tautan);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}

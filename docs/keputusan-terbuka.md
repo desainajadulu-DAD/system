@@ -135,6 +135,10 @@ Rincian di `docs/desain/arah-visual.md`.
 |---|---|---|---|
 | I1 | Template codexrui | Dibeli untuk web manajemen, atau hanya inspirasi gaya. | Terbuka |
 | I2 | Tampilan cerah, font Plus Jakarta Sans, dan daftar animasi | Disetujui Owner secara lisan. | **Diputuskan** 6 Desember 2026 |
+| I3 | Warna chip status di mode gelap | `arah-visual.md` hanya memberi warna status untuk latar terang. Sistem desain (TASK-005) memakai nilai yang sama di mode gelap karena chip membawa latarnya sendiri dan lulus kontras. Perlu dipastikan Owner, atau dibuat versi gelap tersendiri. | Terbuka |
+| I4 | Berkas font Plus Jakarta Sans | Owner mengizinkan pengunduhan dari https://github.com/tokotype/PlusJakartaSans (SIL OFL 1.1). Ketebalan 400, 500, 600 dipasang di Android (TTF) dan web (WOFF2) beserta lisensinya. | **Diputuskan** 8 Desember 2026 |
+| I5 | Ungu tua di `identitas-merek.md` | `docs/brand/identitas-merek.md` menyebut Ungu tua `#583A83`, sedangkan palet `arah-visual.md` memakai Ungu 700 `#54377A`. Sistem desain mengikuti palet `arah-visual.md` dan tidak memakai `#583A83`. | Terbuka |
+| I6 | Urutan TASK-005 sebelum TASK-009 | TASK-005 tertulis bergantung pada TASK-009 (kontrak API), tetapi dikerjakan lebih dulu atas permintaan Owner untuk fokus UI/UX (8 Desember 2026). Isi TASK-005 tidak memakai kontrak API. Cabangnya bertumpu pada cabang TASK-004, jadi di-merge setelah TASK-002 sampai TASK-004. | Dicatat |
 
 ## J. Kanal digital
 

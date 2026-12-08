@@ -11,6 +11,7 @@ on:
       - "docs/api/**"
       - "android/core/data/contoh/**"
       - ".github/workflows/server.yml"
+      - "docs/desain/token-dad.json"
   push:
     branches: [main]
     paths:
@@ -19,6 +20,7 @@ on:
       - "docs/api/**"
       - "android/core/data/contoh/**"
       - ".github/workflows/server.yml"
+      - "docs/desain/token-dad.json"
 
 permissions:
   contents: read

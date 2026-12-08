@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import "@/gaya/huruf.css";
+import "@/gaya/token.css";
+import "@/gaya/dasar.css";
 
-// Tata letak dasar. Warna, huruf, dan komponen web manajemen menyusul di TASK-005 dan TASK-008.
+// Tata letak dasar dengan token sistem desain (TASK-005). Komponen web manajemen menyusul di TASK-008.
 export const metadata: Metadata = {
   title: "Sistem DAD",
   description: "Server dan web manajemen Desain Aja Dulu",
