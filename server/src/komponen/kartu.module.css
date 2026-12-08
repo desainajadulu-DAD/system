@@ -1,0 +1,106 @@
+/* Kartu, chip status, dan lencana web DAD, setara KartuDad.kt dan ChipStatus. */
+
+.kartu {
+  display: block;
+  position: relative;
+  padding: var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-on-surface);
+  text-decoration: none;
+  transition:
+    transform var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard),
+    box-shadow var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard);
+}
+
+.padat {
+  background: var(--dad-warna-surface-container-lowest);
+  border: 1px solid var(--dad-warna-outline-variant);
+  box-shadow: var(--dad-bayangan-1);
+}
+
+/* Kartu kaca: blur 16 dengan garis 1 px kacaGaris (sistem-desain.md bagian 2). */
+.kaca {
+  background: var(--dad-warna-kaca-isi);
+  border: 1px solid var(--dad-warna-kaca-garis);
+  box-shadow: var(--dad-bayangan-1);
+  backdrop-filter: blur(var(--dad-kaca-blur));
+}
+
+/* Bila pengguna meminta transparansi dikurangi, kartu kaca diganti kartu padat. */
+@media (prefers-reduced-transparency: reduce) {
+  .kaca {
+    background: var(--dad-warna-surface-container-lowest);
+    backdrop-filter: none;
+  }
+}
+
+a.kartu:hover {
+  box-shadow: var(--dad-bayangan-2);
+}
+
+a.kartu:active,
+.pratinjauDitekan {
+  transform: scale(0.97);
+  box-shadow: var(--dad-bayangan-2);
+}
+
+a.kartu:focus-visible,
+.pratinjauFokus {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.nonaktif {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid;
+  border-radius: var(--dad-sudut-kecil);
+  font-size: var(--dad-huruf-label-kecil-ukuran);
+  font-weight: var(--dad-huruf-label-kecil-tebal);
+  line-height: var(--dad-huruf-label-kecil-tinggi-baris);
+  white-space: nowrap;
+}
+
+.draf {
+  background: var(--dad-status-draf-latar);
+  color: var(--dad-status-draf-teks);
+  border-color: var(--dad-status-draf-garis);
+}
+
+.menunggu {
+  background: var(--dad-status-menunggu-latar);
+  color: var(--dad-status-menunggu-teks);
+  border-color: var(--dad-status-menunggu-garis);
+}
+
+.dikerjakan {
+  background: var(--dad-status-dikerjakan-latar);
+  color: var(--dad-status-dikerjakan-teks);
+  border-color: var(--dad-status-dikerjakan-garis);
+}
+
+.bermasalah {
+  background: var(--dad-status-bermasalah-latar);
+  color: var(--dad-status-bermasalah-teks);
+  border-color: var(--dad-status-bermasalah-garis);
+}
+
+.selesai {
+  background: var(--dad-status-selesai-latar);
+  color: var(--dad-status-selesai-teks);
+  border-color: var(--dad-status-selesai-garis);
+}
+
+.lencana {
+  composes: chip;
+  min-height: 22px;
+  padding: 0 var(--dad-jarak-2);
+  border-radius: 999px;
+}

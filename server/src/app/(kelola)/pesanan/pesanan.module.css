@@ -1,0 +1,70 @@
+/* Layar pesanan (kerangka TASK-008). */
+
+.formSaring {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(160px, 1fr) minmax(220px, 2fr) auto;
+  align-items: end;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-4);
+}
+
+@media (max-width: 960px) {
+  .formSaring {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nomor {
+  color: var(--dad-warna-tautan);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+}
+
+.nomor:hover {
+  text-decoration: underline;
+}
+
+.tenggat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  white-space: nowrap;
+}
+
+.lihatCepat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.lihatCepat:hover {
+  background: var(--dad-warna-surface-container-high);
+}
+
+.lihatCepat:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.rincian {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--dad-jarak-3) var(--dad-jarak-5);
+  margin: 0;
+}
+
+.rincian dt {
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.rincian dd {
+  margin: 0;
+}
+
+.aksiLembar {
+  margin-top: var(--dad-jarak-5);
+}

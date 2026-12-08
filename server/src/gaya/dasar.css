@@ -1,4 +1,4 @@
-/* Gaya dasar halaman web DAD dari token (token.css). Komponen menyusul di TASK-008. */
+/* Gaya dasar halaman web DAD dari token (token.css). Komponen ada di src/komponen (TASK-008). */
 
 body {
   margin: 0;
@@ -20,4 +20,14 @@ a {
 :focus-visible {
   outline: 2px solid var(--dad-warna-primary);
   outline-offset: 2px;
+}
+
+/* Teks hanya untuk pembaca layar. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
