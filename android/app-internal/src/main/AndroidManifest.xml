@@ -14,6 +14,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Tautan dalam dari notifikasi, misalnya dad://tim/pesanan/{nomor} (TASK-007). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="tim"
+                    android:scheme="dad" />
+            </intent-filter>
         </activity>
     </application>
 
