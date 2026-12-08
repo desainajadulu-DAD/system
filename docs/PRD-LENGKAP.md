@@ -2857,7 +2857,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [x] |
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [x] Digabung (PR #13); tampilan I11 di PR #14 |
-| 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] menunggu tinjauan Owner |
+| 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
 | 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
