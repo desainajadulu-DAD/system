@@ -1,0 +1,346 @@
+{
+  "permintaan": [
+    {
+      "id": "apv-0007",
+      "nomor": "APV-0007",
+      "jenis": "DISKON",
+      "ringkasan": "Diskon penawaran spanduk Kafe Senja",
+      "nominalRp": 50000,
+      "rujukan": {
+        "jenis": "PENAWARAN",
+        "nomor": "CONTOH-PNW-0012"
+      },
+      "pemohon": {
+        "id": "usr-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "diajukan": "2026-12-08T09:10:00+07:00",
+      "status": "MENUNGGU",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "MANAGER",
+          "tindakan": "PERIKSA",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        },
+        {
+          "urutan": 2,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Pelanggan",
+          "nilai": "Kafe Senja"
+        },
+        {
+          "label": "Harga sebelum diskon",
+          "nilai": "Rp450.000"
+        },
+        {
+          "label": "Diskon diminta",
+          "nilai": "Rp50.000"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Pelanggan langganan, pesan 3 spanduk sekaligus"
+        }
+      ],
+      "lampiran": [
+        {
+          "nama": "Percakapan WhatsApp pelanggan.png",
+          "url": "/contoh/lampiran/percakapan-diskon.png"
+        }
+      ]
+    },
+    {
+      "id": "apv-0006",
+      "nomor": "APV-0006",
+      "jenis": "PEMBATALAN_REFUND",
+      "ringkasan": "Pembatalan pesanan stiker Toko Makmur Jaya",
+      "nominalRp": 150000,
+      "rujukan": {
+        "jenis": "PESANAN",
+        "nomor": "CONTOH-0021"
+      },
+      "pemohon": {
+        "id": "usr-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "diajukan": "2026-12-07T15:40:00+07:00",
+      "status": "MENUNGGU",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "MANAGER",
+          "tindakan": "PERIKSA",
+          "status": "SETUJU",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira"
+          },
+          "waktu": "2026-12-07T16:05:00+07:00",
+          "alasan": "Desain belum dimulai, sesuai catatan pesanan."
+        },
+        {
+          "urutan": 2,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Pelanggan",
+          "nilai": "Toko Makmur Jaya"
+        },
+        {
+          "label": "DP diterima",
+          "nilai": "Rp150.000"
+        },
+        {
+          "label": "Tahap pesanan",
+          "nilai": "Menunggu desain"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Pelanggan batal karena acara diundur"
+        }
+      ],
+      "lampiran": []
+    },
+    {
+      "id": "apv-0005",
+      "nomor": "APV-0005",
+      "jenis": "PERUBAHAN_HARGA",
+      "ringkasan": "Harga kartu nama per kotak naik",
+      "nominalRp": null,
+      "rujukan": {
+        "jenis": "KATALOG",
+        "nomor": "P05"
+      },
+      "pemohon": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "diajukan": "2026-12-07T11:00:00+07:00",
+      "status": "MENUNGGU",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Produk",
+          "nilai": "Kartu nama, 1 kotak"
+        },
+        {
+          "label": "Harga lama",
+          "nilai": "Rp40.000"
+        },
+        {
+          "label": "Harga baru",
+          "nilai": "Rp45.000"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Harga kertas art carton naik dari pemasok"
+        }
+      ],
+      "lampiran": []
+    },
+    {
+      "id": "apv-0004",
+      "nomor": "APV-0004",
+      "jenis": "VOID",
+      "ringkasan": "Void transaksi kasir salah input",
+      "nominalRp": 45000,
+      "rujukan": {
+        "jenis": "TRANSAKSI_KASIR",
+        "nomor": "CONTOH-KSR-0098"
+      },
+      "pemohon": {
+        "id": "usr-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "diajukan": "2026-12-06T14:20:00+07:00",
+      "status": "DISETUJUI",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "MANAGER",
+          "tindakan": "PERIKSA",
+          "status": "SETUJU",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira"
+          },
+          "waktu": "2026-12-06T14:35:00+07:00",
+          "alasan": null
+        },
+        {
+          "urutan": 2,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "SETUJU",
+          "oleh": {
+            "id": "usr-surya",
+            "nama": "Surya"
+          },
+          "waktu": "2026-12-06T15:00:00+07:00",
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Transaksi",
+          "nilai": "Stempel otomatis"
+        },
+        {
+          "label": "Nilai",
+          "nilai": "Rp45.000"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Terinput dua kali"
+        }
+      ],
+      "lampiran": []
+    },
+    {
+      "id": "apv-0003",
+      "nomor": "APV-0003",
+      "jenis": "QC_TOLAK",
+      "ringkasan": "QC tolak banner Klinik Sehat Bersama",
+      "nominalRp": 80000,
+      "rujukan": {
+        "jenis": "PESANAN",
+        "nomor": "CONTOH-0017"
+      },
+      "pemohon": {
+        "id": "usr-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "diajukan": "2026-12-05T10:30:00+07:00",
+      "status": "DITOLAK",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "MANAGER",
+          "tindakan": "PERIKSA",
+          "status": "TOLAK",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira"
+          },
+          "waktu": "2026-12-05T11:00:00+07:00",
+          "alasan": "Warna masih dalam batas toleransi proof yang disetujui pelanggan."
+        },
+        {
+          "urutan": 2,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "DILEWATI",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Produk",
+          "nilai": "Banner 3 x 1 m"
+        },
+        {
+          "label": "Biaya cetak ulang",
+          "nilai": "Rp80.000"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Warna lebih gelap dari proof"
+        }
+      ],
+      "lampiran": []
+    },
+    {
+      "id": "apv-0002",
+      "nomor": "APV-0002",
+      "jenis": "PENYESUAIAN_STOK",
+      "ringkasan": "Penyesuaian stok vinyl rusak",
+      "nominalRp": 120000,
+      "rujukan": {
+        "jenis": "STOK",
+        "nomor": "Vinyl frontlite 280 g"
+      },
+      "pemohon": {
+        "id": "usr-heru",
+        "nama": "Heru",
+        "peran": "KEPALA_PRODUKSI"
+      },
+      "diajukan": "2026-12-04T17:15:00+07:00",
+      "status": "MENUNGGU",
+      "langkah": [
+        {
+          "urutan": 1,
+          "peranPenyetuju": "MANAGER",
+          "tindakan": "PERIKSA",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        },
+        {
+          "urutan": 2,
+          "peranPenyetuju": "OWNER",
+          "tindakan": "SETUJUI",
+          "status": "MENUNGGU",
+          "oleh": null,
+          "waktu": null,
+          "alasan": null
+        }
+      ],
+      "rincian": [
+        {
+          "label": "Bahan",
+          "nilai": "Vinyl frontlite 280 g"
+        },
+        {
+          "label": "Jumlah",
+          "nilai": "4 m²"
+        },
+        {
+          "label": "Nilai",
+          "nilai": "Rp120.000"
+        },
+        {
+          "label": "Alasan pemohon",
+          "nilai": "Gulungan basah terkena bocor atap"
+        }
+      ],
+      "lampiran": []
+    }
+  ]
+}

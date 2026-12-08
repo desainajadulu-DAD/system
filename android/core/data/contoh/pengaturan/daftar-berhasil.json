@@ -1,0 +1,136 @@
+{
+  "pengaturan": [
+    {
+      "kunci": "dp_persen",
+      "label": "Persentase DP",
+      "kelompok": "Pembayaran",
+      "keterangan": "Pesanan masuk produksi setelah DP ini terverifikasi.",
+      "jenis": "persen_bp",
+      "nilai": 5000,
+      "sumber": "SOP operasional",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-06T10:00:00+07:00",
+      "terjadwal": null
+    },
+    {
+      "kunci": "rekening_resmi",
+      "label": "Rekening dan e-wallet resmi",
+      "kelompok": "Pembayaran",
+      "keterangan": "Tujuan transfer yang dicantumkan di invoice.",
+      "jenis": "teks",
+      "nilai": null,
+      "sumber": "Keputusan G1 (terbuka)",
+      "berlakuSejak": null,
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "batas_persetujuan_owner",
+      "label": "Batas persetujuan Owner",
+      "kelompok": "Persetujuan",
+      "keterangan": "Diskon, refund, void, PO, dan penyesuaian di atas nilai ini butuh persetujuan Owner.",
+      "jenis": "rupiah",
+      "nilai": 30000,
+      "sumber": "Keputusan A5",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-06T10:00:00+07:00",
+      "terjadwal": null
+    },
+    {
+      "kunci": "tindak_lanjut_penawaran",
+      "label": "Pengingat tindak lanjut penawaran",
+      "kelompok": "Penawaran dan desain",
+      "keterangan": "Penawaran tanpa jawaban selama ini memunculkan pengingat.",
+      "jenis": "hari",
+      "nilai": 1,
+      "sumber": "Keputusan E5",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-06T10:00:00+07:00",
+      "terjadwal": null
+    },
+    {
+      "kunci": "revisi_gratis_printshop",
+      "label": "Revisi gratis printshop",
+      "kelompok": "Penawaran dan desain",
+      "keterangan": "Revisi desain tanpa biaya untuk Jalur Cetak.",
+      "jenis": "kali",
+      "nilai": 3,
+      "sumber": "Keputusan E4",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-06T10:00:00+07:00",
+      "terjadwal": null
+    },
+    {
+      "kunci": "revisi_gratis_desain_3d",
+      "label": "Revisi gratis desain 3D",
+      "kelompok": "Penawaran dan desain",
+      "keterangan": "Revisi desain 3D tanpa biaya untuk Jalur Proyek.",
+      "jenis": "kali",
+      "nilai": 2,
+      "sumber": "Keputusan E4",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": {
+        "id": "usr-surya",
+        "nama": "Surya"
+      },
+      "diubahPada": "2026-12-06T10:00:00+07:00",
+      "terjadwal": null
+    },
+    {
+      "kunci": "lokasi_absensi",
+      "label": "Titik lokasi absensi",
+      "kelompok": "Absensi",
+      "keterangan": "Koordinat toko dan workshop untuk absen swafoto.",
+      "jenis": "teks",
+      "nilai": null,
+      "sumber": "Keputusan N3 (terbuka)",
+      "berlakuSejak": null,
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "radius_absensi",
+      "label": "Radius absensi",
+      "kelompok": "Absensi",
+      "keterangan": "Jarak maksimal dari titik lokasi agar absen dianggap sah.",
+      "jenis": "meter",
+      "nilai": null,
+      "sumber": "Keputusan N3 (terbuka)",
+      "berlakuSejak": null,
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "jam_kerja",
+      "label": "Jam kerja",
+      "kelompok": "Absensi",
+      "keterangan": "Jam masuk dan pulang per hari.",
+      "jenis": "teks",
+      "nilai": null,
+      "sumber": "Keputusan N6 (terbuka)",
+      "berlakuSejak": null,
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    }
+  ]
+}

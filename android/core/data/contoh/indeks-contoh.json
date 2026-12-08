@@ -113,6 +113,242 @@
           "berkas": "akses/keluar-berhasil.json"
         }
       ]
+    },
+    "pengguna": {
+      "daftarPengguna": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pengguna/akses-ditolak.json"
+        }
+      ],
+      "detailPengguna": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pengguna/detail-tidak-ditemukan.json"
+        }
+      ],
+      "buatPengguna": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengguna/buat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pengguna/buat-berhasil.json"
+        },
+        {
+          "nama": "nomor-dipakai",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pengguna/buat-nomor-dipakai.json"
+        }
+      ],
+      "ubahPengguna": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengguna/ubah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/ubah-berhasil.json"
+        },
+        {
+          "nama": "akun-sendiri",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pengguna/ubah-akun-sendiri.json"
+        }
+      ],
+      "blokirPengguna": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengguna/blokir-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/blokir-berhasil.json"
+        },
+        {
+          "nama": "akun-sendiri",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pengguna/blokir-akun-sendiri.json"
+        }
+      ],
+      "bukaBlokirPengguna": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengguna/buka-blokir-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/buka-blokir-berhasil.json"
+        },
+        {
+          "nama": "status-salah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pengguna/buka-blokir-status-salah.json"
+        }
+      ],
+      "nonaktifkanPengguna": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengguna/nonaktifkan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/nonaktifkan-berhasil.json"
+        }
+      ],
+      "cabutSesiPengguna": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengguna/cabut-sesi-berhasil.json"
+        }
+      ]
+    },
+    "pengaturan": {
+      "daftarPengaturan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengaturan/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pengaturan/akses-ditolak.json"
+        }
+      ],
+      "ubahPengaturan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pengaturan/ubah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengaturan/ubah-berhasil.json"
+        },
+        {
+          "nama": "nilai-salah",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "pengaturan/ubah-nilai-salah.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pengaturan/ubah-tidak-ditemukan.json"
+        }
+      ],
+      "riwayatPengaturan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pengaturan/riwayat-berhasil.json"
+        }
+      ]
+    },
+    "persetujuan": {
+      "daftarPersetujuan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "persetujuan/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "persetujuan/akses-ditolak.json"
+        }
+      ],
+      "detailPersetujuan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "persetujuan/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "persetujuan/detail-tidak-ditemukan.json"
+        }
+      ],
+      "keputusanPersetujuan": [
+        {
+          "nama": "permintaan-setuju",
+          "jenis": "permintaan",
+          "berkas": "persetujuan/keputusan-permintaan-setuju.json"
+        },
+        {
+          "nama": "permintaan-tolak",
+          "jenis": "permintaan",
+          "berkas": "persetujuan/keputusan-permintaan-tolak.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "persetujuan/keputusan-berhasil.json"
+        },
+        {
+          "nama": "sudah-diputuskan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "persetujuan/keputusan-sudah-diputuskan.json"
+        },
+        {
+          "nama": "diri-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "persetujuan/keputusan-diri-sendiri.json"
+        }
+      ]
     }
   }
 }

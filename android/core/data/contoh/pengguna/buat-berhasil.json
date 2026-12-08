@@ -1,0 +1,15 @@
+{
+  "pengguna": {
+    "id": "usr-rina",
+    "nama": "Rina",
+    "nomorHp": "081200000009",
+    "peran": "PRODUKSI",
+    "status": "AKTIF",
+    "sesiAktif": 0,
+    "terakhirAktif": null,
+    "dibuat": "2026-12-08T09:00:00+07:00",
+    "alasanStatus": null,
+    "sesi": []
+  },
+  "kataSandiSementara": "contoh-Sementara-7Q4m"
+}

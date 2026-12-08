@@ -1,0 +1,14 @@
+{
+  "pengguna": {
+    "id": "usr-contoh-diblokir",
+    "nama": "Produksi Contoh",
+    "nomorHp": "081200000007",
+    "peran": "PRODUKSI",
+    "status": "AKTIF",
+    "sesiAktif": 0,
+    "terakhirAktif": "2026-12-05T16:20:00+07:00",
+    "dibuat": "2026-12-01T09:00:00+07:00",
+    "alasanStatus": null,
+    "sesi": []
+  }
+}
