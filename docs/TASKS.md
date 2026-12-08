@@ -76,7 +76,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
 | 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
@@ -348,8 +348,8 @@ Langkah:
 1. Pendaftaran TOTP dengan kode QR dan kode cadangan sekali pakai (disimpan sebagai hash).
 2. Login peran `OWNER` dan `MANAGER` ditolak tanpa kode TOTP yang benar.
 Kriteria selesai:
-- [ ] Tes: tanpa kode ditolak, kode salah ditolak, kode benar diterima, kode cadangan hanya sekali (AKS-03)
-- [ ] KB-S, KB-G
+- [x] Tes: tanpa kode ditolak, kode salah ditolak, kode benar diterima, kode cadangan hanya sekali (AKS-03) (`server/tes/integrasi/dua-langkah.test.ts`, `dua-langkah-http.test.ts`, `src/modul/akses/totp.test.ts`)
+- [ ] KB-S, KB-G (gerbang lokal lulus: lint, tsc, 645 tes, audit 0 kerentanan; GitHub Actions dan tinjauan Owner belum. Keputusan N21–N23 menunggu Owner)
 Bergantung pada: TASK-011
 
 ### TASK-013: Pemeriksa hak akses per endpoint

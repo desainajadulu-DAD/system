@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 08-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 09-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -2860,7 +2860,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
 | 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
@@ -3132,8 +3132,8 @@ Langkah:
 1. Pendaftaran TOTP dengan kode QR dan kode cadangan sekali pakai (disimpan sebagai hash).
 2. Login peran `OWNER` dan `MANAGER` ditolak tanpa kode TOTP yang benar.
 Kriteria selesai:
-- [ ] Tes: tanpa kode ditolak, kode salah ditolak, kode benar diterima, kode cadangan hanya sekali (AKS-03)
-- [ ] KB-S, KB-G
+- [x] Tes: tanpa kode ditolak, kode salah ditolak, kode benar diterima, kode cadangan hanya sekali (AKS-03) (`server/tes/integrasi/dua-langkah.test.ts`, `dua-langkah-http.test.ts`, `src/modul/akses/totp.test.ts`)
+- [ ] KB-S, KB-G (gerbang lokal lulus: lint, tsc, 645 tes, audit 0 kerentanan; GitHub Actions dan tinjauan Owner belum. Keputusan N21–N23 menunggu Owner)
 Bergantung pada: TASK-011
 
 #### TASK-013: Pemeriksa hak akses per endpoint
@@ -4497,3 +4497,6 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N18 | Matriks hak akses awal dan peran Pelanggan (TASK-010) | TASK-010 meminta "8 peran dari PRD bagian 2", sedangkan kontrak `akses` hanya memuat 7 peran akun internal. Ditempuh tanpa mengubah kontrak: tabel `peran` memuat 8 baris, `PELANGGAN` ditandai bukan akun internal dan ditolak basis data bila dipasang ke akun karyawan. Matriks hak akses awal per modul (`LIHAT`, `KELOLA`, `SETUJUI`) disusun dari PRD bagian 2 dan 4, `docs/workflow-tim.md` bagian 2, serta N16 dan N17, dengan sumber tiap baris di `server/src/db/migrasi/0005_data_awal_peran_hak_akses.ts`. Yang perlu dikonfirmasi Owner: (a) Manager hanya melihat katalog (tidak mengelola), (b) Admin hanya melihat modul notifikasi karena templat diubah Manager (NTF-02), (c) Produksi boleh mencatat instalasi di serah terima, (d) Manager tidak mendapat akses stok, BOM/HPP, dan kanal digital karena PRD tidak menyebutnya. Hak atas data milik sendiri (absen, izin, slip gaji) berlaku untuk semua karyawan dan diperiksa di modulnya. Pemeriksaan per endpoint dibangun di TASK-013. Owner menyetujui matriks dan keempat butir (a)–(d) apa adanya saat menyetujui PR #16. | **Diputuskan** 8 Desember 2026 |
 | N19 | Login Owner dan Manager sebelum TASK-012 (TASK-011) | Verifikasi dua langkah (AKS-03) baru dibuat di TASK-012. **Diputuskan Owner 8 Desember 2026:** AKS-03 tidak dilonggarkan; kata sandi Owner/Manager yang benar dijawab `verifikasi_dua_langkah` tanpa sesi, sehingga keduanya belum bisa masuk lewat API sampai TASK-012 selesai. | Diputuskan |
 | N20 | Hitungan gagal masuk setelah terkunci (TASK-011) | Saat akun terkunci 15 menit (AKS-06), hitungan gagal kembali ke nol, jadi setelah kunci habis tersedia 5 percobaan baru (penebak tetap dibatasi 5 percobaan per 15 menit). Pilihan lain: hitungan dibiarkan sehingga satu kali salah setelah kunci habis langsung mengunci lagi. | Menunggu konfirmasi Owner |
+| N21 | Batas salah kode dua langkah (TASK-012) | PRD tidak menyebut batas salah kode TOTP. Tanpa batas, orang yang sudah tahu kata sandi bisa mencoba sejuta kode. Ditempuh tanpa angka baru: salah kode TOTP atau kode cadangan dihitung **bersama** salah kata sandi di hitungan AKS-06 (5 kali berturut-turut → akun terkunci 15 menit dan tantangan dibatalkan). Kata sandi benar untuk Owner/Manager tidak lagi menolkan hitungan; hitungan baru nol setelah kode dua langkah benar, agar salah kode tidak bisa diulang dengan masuk ulang. Kode diterima dalam selisih jam ±30 detik (satu langkah TOTP, saran RFC 6238), dan satu kode tidak bisa dipakai dua kali. | Menunggu konfirmasi Owner |
+| N22 | Jumlah dan bentuk kode cadangan (TASK-012) | PRD hanya menyebut "kode cadangan sekali pakai". Nilai sementara: **10 kode** berbentuk `XXXXX-XXXXX` (tanpa 0, 1, I, O), ditampilkan sekali saat pendaftaran dan disimpan sebagai hash; diatur di `JUMLAH_KODE_CADANGAN` (`server/src/modul/akses/rahasia-dua-langkah.ts`). Kode cadangan baru berlaku setelah pendaftaran dikonfirmasi dengan kode TOTP pertama. Membuat kode cadangan baru setelah habis belum ada. | Menunggu konfirmasi Owner |
+| N23 | Pendaftaran pertama dan reset dua langkah (TASK-012) | Owner/Manager yang belum memasang aplikasi autentikator mendaftar sendiri setelah kata sandi benar (`perluPendaftaran: true` di respons masuk, lalu `POST /api/v1/akses/dua-langkah/pendaftaran`). Akibatnya, sebelum pendaftaran pertama selesai, siapa pun yang tahu kata sandi akun itu bisa mendaftarkan HP-nya; peristiwanya tercatat di jejak audit (`DUA_LANGKAH_DIDAFTARKAN`). Yang belum dibuat: (a) layar pendaftaran dengan kode QR di Android dan web (perlu task frontend; server sudah memberi isi kode QR `uriOtpauth`), (b) reset dua langkah bila HP hilang dan kode cadangan habis (oleh Owner untuk Manager, lewat skrip server untuk Owner). Server wajib diberi `DUA_LANGKAH_KUNCI` (32 byte acak base64) untuk mengenkripsi rahasia TOTP; kunci yang hilang membuat semua akun harus mendaftar ulang. | Menunggu konfirmasi Owner |
