@@ -22,7 +22,7 @@ Semua cek dijalankan pada 7 Desember 2026 dengan perintah di kolom "Cara cek" PR
 | 3 | Docker Desktop (engine) | 29.9.2 | Lulus (`docker run --rm hello-world`) |
 | 4 | Android Studio | 2026.2.2 (build AI-262.10968.63.2622.17032966) | Terpasang lewat winget `Google.AndroidStudio` |
 | 4 | JDK bawaan Android Studio (JBR) | OpenJDK 25.0.4.1 | Lulus |
-| 4 | Android SDK Platform | android-36, android-36.1 | Terpasang |
+| 4 | Android SDK Platform | android-36, android-36.1, android-37.1 | Terpasang; 37.1 ditambahkan di TASK-003 (8 Desember 2026) karena Compose 1.13 dan AndroidX terkini mewajibkan `compileSdk` 37.1 |
 | 4 | Android SDK Build-Tools | 36.0.0, 36.1.0, 37.0.0 | Terpasang |
 | 4 | Android SDK Platform-Tools (`adb`) | 37.0.0 | Lulus; ditambahkan ke PATH pengguna, `ANDROID_HOME` disetel |
 | 4 | Android SDK Command-line Tools | 12.0 | Terpasang |
@@ -32,7 +32,7 @@ Semua cek dijalankan pada 7 Desember 2026 dengan perintah di kolom "Cara cek" PR
 | 7 | HP Android tim dan tablet | Android 16 (lihat bagian 4) | Versi dari Owner; `adb devices` dengan perangkat fisik belum dijalankan |
 | 8 | Printer struk Bluetooth | — | Ditunda atas keputusan Owner (7 Desember 2026) |
 
-Catatan cek nomor 4: PRD meminta "proyek contoh bisa dijalankan di emulator". Yang sudah dibuktikan di TASK-001 adalah emulator boot penuh. Proyek Android pertama baru dibuat di TASK-003, jadi uji jalan proyek di emulator dilakukan di sana.
+Catatan cek nomor 4: PRD meminta "proyek contoh bisa dijalankan di emulator". Yang sudah dibuktikan di TASK-001 adalah emulator boot penuh. Proyek Android pertama baru dibuat di TASK-003, jadi uji jalan proyek di emulator dilakukan di sana. Hasil TASK-003 (8 Desember 2026): `app-internal` dan `app-member` terpasang dan terbuka di `DAD_Pixel_API36`. Emulator butuh ruang kosong sekitar 8 GB di drive C:; bila kurang, emulator menolak menyala.
 
 ## 3. Skill dan plugin Claude Code
 

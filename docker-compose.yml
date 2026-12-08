@@ -1,0 +1,32 @@
+# PostgreSQL lokal untuk pengembangan dan tes (TASK-002).
+# Hanya untuk komputer pengembang; port diikat ke 127.0.0.1 agar tidak terbuka ke jaringan.
+# Sandi diambil dari berkas `.env` di folder ini (salin dari `.env.example`).
+# Isi satu kontainer:
+#   - basis data `dad`     : pengembangan harian
+#   - basis data `dad_tes` : khusus tes otomatis, boleh dikosongkan kapan saja
+#   - role `dad_migrasi`   : pemilik skema, menjalankan migrasi
+#   - role `dad_aplikasi`  : dipakai server, hanya baca/tulis data (tanpa SUPERUSER, tanpa membuat role)
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: dad-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}
+      DAD_MIGRASI_SANDI: ${DAD_MIGRASI_SANDI:?Isi DAD_MIGRASI_SANDI di .env}
+      DAD_APLIKASI_SANDI: ${DAD_APLIKASI_SANDI:?Isi DAD_APLIKASI_SANDI di .env}
+      TZ: Asia/Jakarta
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dad-postgres-data:/var/lib/postgresql
+      - ./server/db-lokal/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dad_tes"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dad-postgres-data:

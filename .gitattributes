@@ -1,0 +1,2 @@
+# Skrip shell wajib berakhiran baris LF agar bisa dijalankan di kontainer Linux.
+*.sh text eol=lf

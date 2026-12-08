@@ -1,0 +1,34 @@
+# Konfigurasi detekt DAD: aturan bawaan ditambah aturan yang lebih ketat.
+# Peringatan apa pun membuat pemeriksaan gagal.
+config:
+  validation: true
+  warningsAsErrors: true
+
+complexity:
+  LongMethod:
+    allowedLines: 60
+  LongParameterList:
+    allowedFunctionParameters: 8
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Preview']
+    excludes: ['**/test/**', '**/androidTest/**']
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+  ForbiddenComment:
+    active: true
+  WildcardImport:
+    active: true
+  MaxLineLength:
+    maxLineLength: 120
