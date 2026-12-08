@@ -23,6 +23,11 @@ export interface JagaPerubahan {
   dialog: ReactNode;
   /** Pindah layar tanpa bertanya, misalnya setelah formulir berhasil disimpan. */
   keluar: (href: string) => void;
+  /**
+   * Jalankan `lanjut` setelah entri penjaga dilepas. Panggil bersamaan dengan membuat formulir bersih
+   * (misalnya setelah tersimpan) bila langkah berikutnya memakai riwayat, seperti menutup lembar samping.
+   */
+  setelahBersih: (lanjut: () => void) => void;
 }
 
 /**
@@ -32,6 +37,8 @@ export interface JagaPerubahan {
  * Tombol kembali tidak bisa dibatalkan browser, jadi saat formulir mulai berubah penjaga menambah satu
  * entri riwayat berisi alamat yang sama. Kembali hanya melepas entri itu; layar tetap, lalu dialog
  * bertanya. "Batal" memasang entri penjaga lagi; "Buang" mundur sekali lagi ke layar sebelumnya.
+ * Saat formulir kembali bersih (misalnya sudah tersimpan), entri penjaga dilepas lagi agar riwayat
+ * browser sama seperti sebelum formulir diisi.
  */
 export function useJagaPerubahan({ kotor, onSimpanDraf }: { kotor: boolean; onSimpanDraf?: () => void }): JagaPerubahan {
   const router = useRouter();
@@ -39,13 +46,20 @@ export function useJagaPerubahan({ kotor, onSimpanDraf }: { kotor: boolean; onSi
   const kotorRef = useRef(kotor);
   const penjagaTerpasang = useRef(false);
   const dilepas = useRef(false);
+  /** Sedang mundur untuk melepas entri penjaga sendiri; `popstate` berikutnya bukan tombol kembali. */
+  const melepas = useRef(false);
+  const lanjutSetelahLepas = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     kotorRef.current = kotor;
+    if (dilepas.current) return;
     if (kotor && !penjagaTerpasang.current) {
       // Salin `history.state` agar data router Next.js di entri penjaga tetap utuh.
       history.pushState(history.state, "", location.href);
       penjagaTerpasang.current = true;
+    } else if (!kotor && penjagaTerpasang.current && !melepas.current) {
+      melepas.current = true;
+      history.back();
     }
   }, [kotor]);
 
@@ -65,8 +79,16 @@ export function useJagaPerubahan({ kotor, onSimpanDraf }: { kotor: boolean; onSi
       // Entri penjaga baru saja dilepas; router tidak perlu tahu karena alamatnya sama.
       e.stopImmediatePropagation();
       penjagaTerpasang.current = false;
-      if (kotorRef.current) setTujuan({ jenis: "kembali" });
-      else history.back();
+      if (melepas.current) {
+        melepas.current = false;
+        const lanjut = lanjutSetelahLepas.current;
+        lanjutSetelahLepas.current = null;
+        lanjut?.();
+      } else if (kotorRef.current) {
+        setTujuan({ jenis: "kembali" });
+      } else {
+        history.back();
+      }
     }
 
     function diKlik(e: MouseEvent): void {
@@ -130,5 +152,10 @@ export function useJagaPerubahan({ kotor, onSimpanDraf }: { kotor: boolean; onSi
     />
   );
 
-  return { dialog, keluar: pindah };
+  const setelahBersih = useCallback((lanjut: () => void) => {
+    if (penjagaTerpasang.current) lanjutSetelahLepas.current = lanjut;
+    else lanjut();
+  }, []);
+
+  return { dialog, keluar: pindah, setelahBersih };
 }

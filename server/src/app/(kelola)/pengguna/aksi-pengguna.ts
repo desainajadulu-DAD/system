@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type { DetailPengguna, PermintaanBuatPengguna, PermintaanUbahPengguna } from "@/kontrak/pengguna/kontrak";
 import { bacaPelakuContoh } from "../_umum/peran-contoh";
@@ -14,7 +14,11 @@ import { repositoriPengguna } from "./_data/repositori-pengguna";
 
 function segarkan<T>(hasil: HasilApi<T>): HasilApi<T> {
   // Daftar dan detail sama-sama berubah; seluruh bagian /pengguna dimuat ulang.
-  if (hasil.ok) revalidatePath("/pengguna", "layout");
+  if (hasil.ok) {
+    revalidatePath("/pengguna", "layout");
+    // Halaman yang disimpan untuk tombol kembali juga dibuang agar tidak menampilkan data lama.
+    refresh();
+  }
   return hasil;
 }
 
