@@ -14,6 +14,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!--
+                Tautan dalam dad://tim/... sengaja tidak diekspor lewat intent-filter: notifikasi memakai intent
+                eksplisit (AktivitasUtama.intentDetailPesanan) yang tetap dicocokkan Navigation. Tanpa bendera
+                tugas baru dari aplikasi lain, riwayat induk tidak tersusun dan tombol kembali menutup aplikasi.
+            -->
         </activity>
     </application>
 

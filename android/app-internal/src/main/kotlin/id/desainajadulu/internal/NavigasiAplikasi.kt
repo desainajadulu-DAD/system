@@ -1,24 +1,65 @@
 package id.desainajadulu.internal
 
+import androidx.activity.compose.LocalActivity
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
-import id.desainajadulu.core.desain.LayarSambutan
-import id.desainajadulu.core.umum.formatTanggal
+import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
+import id.desainajadulu.internal.layar.LayarBeranda
+import id.desainajadulu.internal.layar.LayarLainnya
+import id.desainajadulu.internal.layar.LayarSegera
+import id.desainajadulu.internal.navigasi.KerangkaAplikasi
+import id.desainajadulu.internal.navigasi.PeranInternal
+import id.desainajadulu.internal.navigasi.Rute
+import id.desainajadulu.internal.navigasi.grafPesanan
+import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
+import kotlinx.coroutines.launch
 
+/**
+ * Akar navigasi aplikasi internal. Setiap menu utama adalah graf bersarang dengan riwayatnya sendiri.
+ * Peran contoh disimpan dengan `rememberSaveable` sampai login dibuat di TASK-017.
+ */
 @Composable
-fun NavigasiAplikasi(sekarang: Instant) {
+fun NavigasiAplikasi(sekarang: Instant, onKeluar: (() -> Unit)? = null) {
     val pengendali = rememberNavController()
-    NavHost(navController = pengendali, startDestination = Rute.SAMBUTAN) {
-        composable(Rute.SAMBUTAN) {
-            LayarSambutan(
-                judul = stringResource(R.string.sambutan_judul),
-                keterangan = stringResource(R.string.sambutan_keterangan),
-                tanggal = stringResource(R.string.sambutan_tanggal, formatTanggal(sekarang))
-            )
+    val statusSnackbar = remember { SnackbarHostState() }
+    // Snackbar diluncurkan di cakupan aplikasi agar tidak ikut batal saat layar pemanggilnya ditutup.
+    val cakupan = rememberCoroutineScope()
+    val tampilkanPesan: (VisualSnackbarDad) -> Unit = { pesan -> cakupan.launch { statusSnackbar.showSnackbar(pesan) } }
+    var peran by rememberSaveable { mutableStateOf(PeranInternal.OWNER) }
+    val aktivitas = LocalActivity.current
+    val keluar: () -> Unit = onKeluar ?: { aktivitas?.finish() }
+
+    KerangkaAplikasi(pengendali, menuUntukPeran(peran), statusSnackbar) { modifier ->
+        NavHost(navController = pengendali, startDestination = Rute.GRAF_BERANDA, modifier = modifier) {
+            navigation(startDestination = Rute.BERANDA, route = Rute.GRAF_BERANDA) {
+                composable(Rute.BERANDA) { LayarBeranda(sekarang, statusSnackbar, onKeluar = keluar) }
+            }
+            grafPesanan(pengendali, tampilkanPesan)
+            navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
+                composable(Rute.KASIR) {
+                    LayarSegera(stringResource(R.string.menu_kasir), stringResource(R.string.kasir_keterangan))
+                }
+            }
+            navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
+                composable(Rute.PRODUKSI) {
+                    LayarSegera(stringResource(R.string.menu_produksi), stringResource(R.string.produksi_keterangan))
+                }
+            }
+            navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
+                composable(Rute.LAINNYA) { LayarLainnya(peran, onPilihPeran = { peran = it }) }
+            }
         }
     }
 }
