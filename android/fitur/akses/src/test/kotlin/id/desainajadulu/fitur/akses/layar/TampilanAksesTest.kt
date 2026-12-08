@@ -2,15 +2,20 @@ package id.desainajadulu.fitur.akses.layar
 
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.desain.TemaDad
@@ -29,7 +34,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,10 +41,14 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Uji tata letak layar akses sesuai keputusan I9 (8 Desember 2026): nama usaha di atas, judul dan formulir
- * rata kiri, papan PIN tetap di tengah, dan kartu putih hanya di layar lebar.
+ * Uji tata letak layar akses (keputusan I9 dan rancangan ulang berpatokan Now in Android/compose-samples):
+ * formulir rata kiri dengan kaki nama usaha, kata sandi bisa ditampilkan, layar kunci di tengah dengan avatar,
+ * sidik jari di papan PIN, dan kartu putih hanya di layar lebar.
  */
 @RunWith(RobolectricTestRunner::class)
+// Ukuran HP umum (Pixel 6-an). Bawaan Robolectric 320 x 470 dp terlalu pendek untuk layar akses yang kini
+// berisi ikon kepala dan kaki merek; di layar sependek itu formulir tetap bisa digulir.
+@Config(qualifiers = "w411dp-h891dp")
 class TampilanAksesTest {
     @get:Rule
     val aturan = createComposeRule()
@@ -73,10 +81,23 @@ class TampilanAksesTest {
     }
 
     @Test
-    fun `layar masuk menampilkan nama usaha di atas judul`() {
+    fun `kaki layar masuk menampilkan nama usaha dan tagline`() {
         pasang()
-        aturan.onNodeWithText("Desain Aja Dulu").assertIsDisplayed()
-        assertTrue(atas(aturan.onNodeWithText("Desain Aja Dulu")) < atas(aturan.onNodeWithText("Masuk ke DAD Tim")))
+        aturan.onNodeWithText("Desain Aja Dulu").performScrollTo().assertIsDisplayed()
+        aturan.onNodeWithText("Workshop & Printshop").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `tombol mata kata sandi berganti antara tampilkan dan sembunyikan`() {
+        pasang()
+        aturan.onAllNodesWithContentDescription("Sembunyikan kata sandi").assertCountEquals(0)
+
+        aturan.onNodeWithContentDescription("Tampilkan kata sandi").performClick()
+        aturan.onNodeWithContentDescription("Sembunyikan kata sandi").assertIsDisplayed()
+        aturan.onAllNodesWithContentDescription("Tampilkan kata sandi").assertCountEquals(0)
+
+        aturan.onNodeWithContentDescription("Sembunyikan kata sandi").performClick()
+        aturan.onNodeWithContentDescription("Tampilkan kata sandi").assertIsDisplayed()
     }
 
     @Test
@@ -88,15 +109,20 @@ class TampilanAksesTest {
     }
 
     @Test
-    fun `layar kunci judul rata kiri dan papan PIN tetap di tengah`() {
+    fun `layar kunci menampilkan avatar dan judul di tengah seperti layar kunci HP`() {
         pasang(PenyimpanSesiMemori(sesiDenganPin()))
-        assertSama(
-            kiri(aturan.onNodeWithText("Masukkan PIN untuk membuka aplikasi.")),
-            kiri(aturan.onNodeWithText("Halo, Admin Contoh"))
-        )
-        val layar = aturan.onRoot().getUnclippedBoundsInRoot()
-        val penanda = aturan.onNodeWithContentDescription("PIN, 0 dari 6 angka terisi").getUnclippedBoundsInRoot()
-        assertSama((layar.left + layar.right) / 2, (penanda.left + penanda.right) / 2)
+        val tengahLayar = tengah(aturan.onRoot())
+        aturan.onNodeWithContentDescription("Admin Contoh").assertIsDisplayed()
+        assertSama(tengahLayar, tengah(aturan.onNodeWithContentDescription("Admin Contoh")))
+        assertSama(tengahLayar, tengah(aturan.onNodeWithText("Halo, Admin Contoh")))
+        assertSama(tengahLayar, tengah(aturan.onNodeWithContentDescription("PIN, 0 dari 6 angka terisi")))
+    }
+
+    @Test
+    fun `sidik jari aktif tampil sebagai tombol di papan PIN, bukan tombol panjang`() {
+        pasang(PenyimpanSesiMemori(sesiDenganPin(biometrikAktif = true)))
+        aturan.onNodeWithContentDescription("Buka dengan sidik jari").assertIsDisplayed()
+        aturan.onAllNodesWithText("Buka dengan sidik jari").assertCountEquals(0)
     }
 
     @Test
@@ -114,7 +140,8 @@ class TampilanAksesTest {
 
     private fun kiri(simpul: SemanticsNodeInteraction): Dp = simpul.getUnclippedBoundsInRoot().left
 
-    private fun atas(simpul: SemanticsNodeInteraction): Dp = simpul.getUnclippedBoundsInRoot().top
+    private fun tengah(simpul: SemanticsNodeInteraction): Dp =
+        simpul.getUnclippedBoundsInRoot().let { (it.left + it.right) / 2 }
 
     private fun assertSama(diharapkan: Dp, sebenarnya: Dp) {
         assertEquals(diharapkan.value, sebenarnya.value, TOLERANSI.value)

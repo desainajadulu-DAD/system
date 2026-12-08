@@ -2,6 +2,7 @@ package id.desainajadulu.internal.layar
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -20,12 +21,13 @@ class LayarLainnyaTest {
     val aturan = createComposeRule()
 
     @Test
-    fun `nama dan peran pengguna tampil di dalam kartu akun`() {
+    fun `avatar, nama, dan peran pengguna tampil di kepala profil`() {
         val pengguna = Pengguna(id = "u-1", nama = "Surya Contoh", peran = "OWNER")
         aturan.setContent { TemaDad { LayarLainnya(pengguna, PeranInternal.OWNER, onKeluarAkun = {}) } }
 
         val diKartu = hasAnyAncestor(hasTestTag(TAG_KARTU_AKUN))
         aturan.onNode(hasText("Surya Contoh") and diKartu).assertIsDisplayed()
         aturan.onNode(hasText("Peran: Owner") and diKartu).assertIsDisplayed()
+        aturan.onNode(hasContentDescription("Surya Contoh") and diKartu).assertIsDisplayed()
     }
 }

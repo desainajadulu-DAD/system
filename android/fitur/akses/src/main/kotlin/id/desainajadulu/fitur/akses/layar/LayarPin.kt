@@ -1,7 +1,6 @@
 package id.desainajadulu.fitur.akses.layar
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,9 +10,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.komponen.AvatarInisial
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
-import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.akses.HasilBiometrik
@@ -24,6 +25,8 @@ import id.desainajadulu.fitur.akses.PesanAkses
 import id.desainajadulu.fitur.akses.ProsesAkses
 import id.desainajadulu.fitur.akses.R
 import id.desainajadulu.fitur.akses.TeksBiometrik
+
+private val UKURAN_AVATAR_KUNCI = 72.dp
 
 /**
  * Membuat PIN 6 angka dalam dua langkah (buat, lalu ulangi). Tombol kembali di langkah kedua kembali ke
@@ -61,6 +64,7 @@ internal fun LayarTawarBiometrik(proses: ProsesAkses, peminta: PemintaBiometrik,
     BackHandler(enabled = !proses.sedangMemproses) { onPilih(false) }
     KerangkaLayarAkses(
         judul = stringResource(R.string.akses_judul_tawar_biometrik),
+        kepala = { IkonKepalaAkses(painterResource(R.drawable.akses_ikon_sidik_jari)) },
         keterangan = stringResource(R.string.akses_keterangan_tawar_biometrik)
     ) {
         pesanGagal?.let { TeksGalat(it) }
@@ -126,7 +130,9 @@ internal fun LayarBukaKunci(
     }
     KerangkaLayarAkses(
         judul = stringResource(R.string.akses_judul_buka, keadaan.pengguna.nama),
-        keterangan = stringResource(R.string.akses_keterangan_buka)
+        keterangan = stringResource(R.string.akses_keterangan_buka),
+        kepala = { AvatarInisial(nama = keadaan.pengguna.nama, ukuran = UKURAN_AVATAR_KUNCI) },
+        rataTengah = true
     ) {
         GalatBukaKunci(proses.galat, keadaan.sisaPercobaan, pesanGagal)
         PapanPin(
@@ -135,13 +141,13 @@ internal fun LayarBukaKunci(
                 aksi.hapusGalat()
                 isian.ketikPin(it, aksi::bukaDenganPin)
             },
-            aktif = !proses.sedangMemproses
-        )
-        TombolBawahKunci(
-            biometrikAktif = keadaan.biometrikAktif,
             aktif = !proses.sedangMemproses,
-            onBiometrik = mintaBiometrik,
-            onLupaPin = { tanyaLupaPin = true }
+            onBiometrik = mintaBiometrik.takeIf { keadaan.biometrikAktif }
+        )
+        TombolTeks(
+            teks = stringResource(R.string.akses_lupa_pin),
+            onKlik = { tanyaLupaPin = true },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
         )
     }
     if (tanyaLupaPin) {
@@ -153,29 +159,6 @@ internal fun LayarBukaKunci(
             onTutup = { tanyaLupaPin = false }
         )
     }
-}
-
-/** Tombol di bawah papan PIN: buka dengan sidik jari (bila aktif) dan "Lupa PIN" di tengah. */
-@Composable
-private fun ColumnScope.TombolBawahKunci(
-    biometrikAktif: Boolean,
-    aktif: Boolean,
-    onBiometrik: () -> Unit,
-    onLupaPin: () -> Unit
-) {
-    if (biometrikAktif) {
-        TombolKedua(
-            teks = stringResource(R.string.akses_buka_biometrik),
-            onKlik = onBiometrik,
-            modifier = Modifier.fillMaxWidth(),
-            aktif = aktif
-        )
-    }
-    TombolTeks(
-        teks = stringResource(R.string.akses_lupa_pin),
-        onKlik = onLupaPin,
-        modifier = Modifier.align(Alignment.CenterHorizontally)
-    )
 }
 
 /** Konfirmasi "Lupa PIN": sesi di HP dihapus dan pengguna masuk lagi dengan kata sandi. */
@@ -194,9 +177,10 @@ private fun DialogLupaPin(onKonfirmasi: () -> Unit, onTutup: () -> Unit) {
 @Composable
 private fun GalatBukaKunci(galat: PesanAkses?, sisaPercobaan: Int, pesanBiometrik: String?) {
     when {
-        galat?.kode == KodeAkses.PIN_SALAH -> TeksGalat(stringResource(R.string.akses_pin_salah, sisaPercobaan))
-        galat != null -> TeksGalat(teksPesan(galat))
-        pesanBiometrik != null -> TeksGalat(pesanBiometrik)
+        galat?.kode == KodeAkses.PIN_SALAH ->
+            TeksGalat(stringResource(R.string.akses_pin_salah, sisaPercobaan), rataTengah = true)
+        galat != null -> TeksGalat(teksPesan(galat), rataTengah = true)
+        pesanBiometrik != null -> TeksGalat(pesanBiometrik, rataTengah = true)
     }
 }
 

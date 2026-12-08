@@ -45,9 +45,13 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** Uji layar akses: login, verifikasi dua langkah, PIN, sidik jari, dan sesi dicabut (TASK-017). */
 @RunWith(RobolectricTestRunner::class)
+// Ukuran HP umum (Pixel 6-an). Bawaan Robolectric 320 x 470 dp terlalu pendek untuk layar akses yang kini
+// berisi ikon kepala dan kaki merek; di layar sependek itu formulir tetap bisa digulir.
+@Config(qualifiers = "w411dp-h891dp")
 class GerbangAksesTest {
     @get:Rule
     val aturan = createComposeRule()
@@ -252,7 +256,8 @@ class GerbangAksesTest {
         aturan.onNodeWithText("Halo, Admin Contoh").assertIsDisplayed()
 
         peminta.hasil = HasilBiometrik.Berhasil
-        aturan.onNodeWithText("Buka dengan sidik jari").performScrollTo().performClick()
+        // Tombol sidik jari kini berupa ikon di papan PIN (pola layar kunci HP).
+        aturan.onNodeWithContentDescription("Buka dengan sidik jari").performScrollTo().performClick()
 
         aturan.onNodeWithText("Isi aplikasi untuk Admin Contoh").assertIsDisplayed()
         assertEquals(2, peminta.jumlahDiminta)

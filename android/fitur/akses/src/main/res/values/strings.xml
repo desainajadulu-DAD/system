@@ -3,6 +3,9 @@
 <resources>
     <!-- Nama usaha di atas judul layar akses; sementara pengganti logo (keputusan I9, H2) -->
     <string name="akses_nama_usaha">Desain Aja Dulu</string>
+    <string name="akses_tagline_usaha">Workshop &amp; Printshop</string>
+    <string name="akses_tampilkan_sandi">Tampilkan kata sandi</string>
+    <string name="akses_sembunyikan_sandi">Sembunyikan kata sandi</string>
 
     <!-- Layar masuk -->
     <string name="akses_judul_masuk">Masuk ke DAD Tim</string>
