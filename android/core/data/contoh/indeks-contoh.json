@@ -16,6 +16,103 @@
           "berkas": "kesehatan/basis-data-mati.json"
         }
       ]
+    },
+    "akses": {
+      "masuk": [
+        {
+          "nama": "permintaan-owner",
+          "jenis": "permintaan",
+          "berkas": "akses/masuk-permintaan-owner.json"
+        },
+        {
+          "nama": "permintaan-admin",
+          "jenis": "permintaan",
+          "berkas": "akses/masuk-permintaan-admin.json"
+        },
+        {
+          "nama": "selesai",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/masuk-selesai.json"
+        },
+        {
+          "nama": "perlu-dua-langkah",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/masuk-perlu-dua-langkah.json"
+        },
+        {
+          "nama": "kredensial-salah",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/masuk-kredensial-salah.json"
+        },
+        {
+          "nama": "akun-terkunci",
+          "jenis": "galat",
+          "status": 423,
+          "berkas": "akses/masuk-akun-terkunci.json"
+        },
+        {
+          "nama": "akun-diblokir",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "akses/masuk-akun-diblokir.json"
+        }
+      ],
+      "verifikasiDuaLangkah": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "akses/dua-langkah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/dua-langkah-berhasil.json"
+        },
+        {
+          "nama": "kode-salah",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/dua-langkah-kode-salah.json"
+        },
+        {
+          "nama": "tantangan-kedaluwarsa",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/dua-langkah-tantangan-kedaluwarsa.json"
+        }
+      ],
+      "periksaSesi": [
+        {
+          "nama": "aktif",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/sesi-aktif.json"
+        },
+        {
+          "nama": "dicabut",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/sesi-dicabut.json"
+        },
+        {
+          "nama": "kedaluwarsa",
+          "jenis": "galat",
+          "status": 401,
+          "berkas": "akses/sesi-kedaluwarsa.json"
+        }
+      ],
+      "keluar": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/keluar-berhasil.json"
+        }
+      ]
     }
   }
 }
