@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -25,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -61,6 +63,7 @@ fun KolomTeks(
     saringanMasukan: InputTransformation? = null,
     tampilan: OutputTransformation? = null,
     satuBaris: Boolean = true,
+    ikonDepan: Painter? = null,
     sumberInteraksi: MutableInteractionSource? = null
 ) {
     val sumber = sumberInteraksi ?: remember { MutableInteractionSource() }
@@ -96,6 +99,8 @@ fun KolomTeks(
             enabled = aktif,
             readOnly = memuat,
             placeholder = petunjuk?.let { { Text(it) } },
+            // Ikon depan hanya hiasan; arti kolom sudah dibacakan dari labelnya.
+            leadingIcon = ikonDepan?.let { { Icon(it, contentDescription = null) } },
             trailingIcon =
             when {
                 memuat -> {
