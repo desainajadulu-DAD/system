@@ -12,7 +12,12 @@ export type JenisPeristiwaAudit =
   | "MASUK_GAGAL"
   | "AKUN_TERKUNCI"
   | "AKUN_DIBLOKIR"
-  | "SESI_DICABUT_SEMUA";
+  | "SESI_DICABUT_SEMUA"
+  // Verifikasi dua langkah (TASK-012).
+  | "DUA_LANGKAH_DIDAFTARKAN"
+  | "DUA_LANGKAH_DIAKTIFKAN"
+  | "DUA_LANGKAH_GAGAL"
+  | "KODE_CADANGAN_DIPAKAI";
 
 export interface PeristiwaAudit {
   jenis: JenisPeristiwaAudit;

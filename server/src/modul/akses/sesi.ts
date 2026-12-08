@@ -1,4 +1,4 @@
-import { sql, type Kysely } from "kysely";
+import { sql, type Kysely, type Transaction } from "kysely";
 import { denganTransaksi } from "@/db/transaksi";
 import type { Basisdata } from "@/db/skema";
 import {
@@ -30,6 +30,47 @@ const PERAN_DUA_LANGKAH = new Set(["OWNER", "MANAGER"]);
 /** Masa berlaku token tantangan dua langkah, sama dengan data contoh kontrak (5 menit). */
 const LAMA_TANTANGAN_MD = 5 * 60 * 1000;
 
+/** Nama perangkat yang disimpan; nama kosong setelah dipangkas diganti "Perangkat". */
+export function namaPerangkatBersih(nama: string): string {
+  return nama.trim() || "Perangkat";
+}
+
+export interface SesiTersimpan {
+  token: string;
+  kedaluwarsa: Date;
+}
+
+/**
+ * Buat perangkat dan sesi baru di dalam transaksi pemanggil. Dipakai login tanpa dua langkah (`masuk`)
+ * dan setelah kode dua langkah benar (`verifikasiDuaLangkah`), sehingga keduanya membuat sesi dengan cara sama.
+ */
+export async function buatSesiBaru(
+  trx: Transaction<Basisdata>,
+  penggunaId: string,
+  namaPerangkat: string,
+  masaSesiHari: number,
+): Promise<SesiTersimpan> {
+  const token = buatToken();
+  const { id: perangkatId } = await trx
+    .insertInto("perangkat")
+    .values({ pengguna_id: penggunaId, nama: namaPerangkatBersih(namaPerangkat), dibuat_oleh: penggunaId })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  const { kedaluwarsa_pada } = await trx
+    .insertInto("sesi")
+    .values({
+      pengguna_id: penggunaId,
+      perangkat_id: perangkatId,
+      token_hash: hashToken(token),
+      kedaluwarsa_pada: sql<Date>`now() + make_interval(days => ${masaSesiHari})`,
+      dibuat_oleh: penggunaId,
+    })
+    .returning("kedaluwarsa_pada")
+    .executeTakeFirstOrThrow();
+  await trx.updateTable("pengguna").set({ terakhir_aktif_pada: sql`now()` }).where("id", "=", penggunaId).execute();
+  return { token, kedaluwarsa: kedaluwarsa_pada };
+}
+
 /**
  * Hash tiruan untuk nomor HP yang tidak terdaftar. Kata sandi tetap dicocokkan agar waktu jawaban
  * sama dengan nomor terdaftar, sehingga penyerang tidak bisa menebak nomor mana yang punya akun.
@@ -42,7 +83,7 @@ function ambilHashTiruan(): Promise<string> {
 
 type HasilPercobaan =
   | { jenis: "galat"; kode: KodeGalat }
-  | { jenis: "dua_langkah"; tokenTantangan: string; kedaluwarsa: Date }
+  | { jenis: "dua_langkah"; tokenTantangan: string; kedaluwarsa: Date; perluPendaftaran: boolean }
   | { jenis: "sesi"; token: string; kedaluwarsa: Date; pengguna: { id: string; nama: string; peran: string } };
 
 /** POST /api/v1/akses/masuk */
@@ -107,40 +148,38 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
     if (akun.status === "DIBLOKIR") return { jenis: "galat", kode: "AKUN_DIBLOKIR" };
     if (akun.status === "NONAKTIF") return { jenis: "galat", kode: "AKUN_NONAKTIF" };
 
+    if (PERAN_DUA_LANGKAH.has(akun.peran)) {
+      // Owner dan Manager belum mendapat sesi; token tantangan sekali pakai disimpan sebagai hash (TASK-012).
+      // Hitungan gagal sengaja tidak dinolkan di sini: baru nol setelah kode dua langkah benar, sehingga
+      // salah kode tidak bisa diulang tanpa batas dengan masuk ulang memakai kata sandi yang sudah diketahui.
+      const tokenTantangan = buatToken();
+      const kedaluwarsa = new Date(sekarang.getTime() + LAMA_TANTANGAN_MD);
+      await trx
+        .insertInto("tantangan_dua_langkah")
+        .values({
+          pengguna_id: akun.id,
+          token_hash: hashToken(tokenTantangan),
+          nama_perangkat: namaPerangkatBersih(data.namaPerangkat),
+          dibuat_pada: sekarang,
+          kedaluwarsa_pada: kedaluwarsa,
+          dibuat_oleh: akun.id,
+        })
+        .execute();
+      const terdaftar = await trx
+        .selectFrom("dua_langkah_pengguna")
+        .select("id")
+        .where("pengguna_id", "=", akun.id)
+        .where("aktif_pada", "is not", null)
+        .executeTakeFirst();
+      return { jenis: "dua_langkah", tokenTantangan, kedaluwarsa, perluPendaftaran: terdaftar === undefined };
+    }
+
     await trx
       .updateTable("pengguna")
       .set({ gagal_masuk_berturut: 0, terkunci_sampai: null })
       .where("id", "=", akun.id)
       .execute();
-
-    if (PERAN_DUA_LANGKAH.has(akun.peran)) {
-      // Penyimpanan dan verifikasi tantangan dibuat di TASK-012; sampai itu Owner dan Manager
-      // belum bisa mendapat sesi (keputusan Owner 8 Desember 2026: AKS-03 tidak dilonggarkan).
-      return {
-        jenis: "dua_langkah",
-        tokenTantangan: buatToken(),
-        kedaluwarsa: new Date(sekarang.getTime() + LAMA_TANTANGAN_MD),
-      };
-    }
-
-    const token = buatToken();
-    const { id: perangkatId } = await trx
-      .insertInto("perangkat")
-      .values({ pengguna_id: akun.id, nama: data.namaPerangkat.trim() || "Perangkat", dibuat_oleh: akun.id })
-      .returning("id")
-      .executeTakeFirstOrThrow();
-    const { kedaluwarsa_pada } = await trx
-      .insertInto("sesi")
-      .values({
-        pengguna_id: akun.id,
-        perangkat_id: perangkatId,
-        token_hash: hashToken(token),
-        kedaluwarsa_pada: sql<Date>`now() + make_interval(days => ${opsi.masaSesiHari})`,
-        dibuat_oleh: akun.id,
-      })
-      .returning("kedaluwarsa_pada")
-      .executeTakeFirstOrThrow();
-    await trx.updateTable("pengguna").set({ terakhir_aktif_pada: sekarang }).where("id", "=", akun.id).execute();
+    const sesiBaru = await buatSesiBaru(trx, akun.id, data.namaPerangkat, opsi.masaSesiHari);
     opsi.catatAudit({
       jenis: "MASUK_BERHASIL",
       penggunaId: akun.id,
@@ -149,8 +188,8 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
     });
     return {
       jenis: "sesi",
-      token,
-      kedaluwarsa: kedaluwarsa_pada,
+      token: sesiBaru.token,
+      kedaluwarsa: sesiBaru.kedaluwarsa,
       pengguna: { id: akun.id, nama: akun.nama, peran: akun.peran },
     };
   });
@@ -163,6 +202,7 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
         langkah: "verifikasi_dua_langkah",
         tokenTantangan: hasil.tokenTantangan,
         kedaluwarsa: waktuWib(hasil.kedaluwarsa),
+        perluPendaftaran: hasil.perluPendaftaran,
       };
     case "sesi":
       return {
