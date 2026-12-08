@@ -38,7 +38,11 @@ private val MENU_PERAN: Map<PeranInternal, Set<MenuUtama>> =
         PeranInternal.PRODUKSI to setOf(MenuUtama.PRODUKSI)
     )
 
-fun menuUntukPeran(peran: PeranInternal): List<MenuUtama> {
-    val izin = MENU_PERAN.getValue(peran) + MenuUtama.BERANDA + MenuUtama.LAINNYA
+/**
+ * Menu untuk [peran]. Peran yang belum dikenal aplikasi (`null`, misalnya peran baru di server) hanya mendapat
+ * Beranda dan Lainnya, sesuai prinsip akses seminimal mungkin.
+ */
+fun menuUntukPeran(peran: PeranInternal?): List<MenuUtama> {
+    val izin = peran?.let { MENU_PERAN.getValue(it) }.orEmpty() + MenuUtama.BERANDA + MenuUtama.LAINNYA
     return MenuUtama.entries.filter { it in izin }
 }

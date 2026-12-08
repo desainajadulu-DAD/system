@@ -75,9 +75,12 @@ dependencies {
     implementation(project(":core:umum"))
     implementation(project(":core:jaringan"))
     implementation(project(":core:data"))
+    implementation(project(":fitur:akses"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
+    // FragmentActivity dibutuhkan BiometricPrompt (buka aplikasi dengan sidik jari, TASK-017).
+    implementation(libs.androidx.fragment)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)

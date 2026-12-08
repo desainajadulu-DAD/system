@@ -16,7 +16,7 @@ class ModulDataTest {
 
     @Test
     fun `repositori kesehatan dari konfigurasi build membaca data contoh kontrak`() = runTest {
-        val repo = ModulData.kesehatanRepository(ModulData.pabrikRepositori())
+        val repo = ModulData.kesehatanRepository(ModulData.buatPabrik())
         assertTrue(repo is FakeKesehatanRepository)
         assertTrue(repo.periksa() is HasilData.Berhasil)
     }

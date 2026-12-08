@@ -64,6 +64,12 @@
     <!-- Layar menu lain -->
     <string name="kasir_keterangan">Layar kasir dibuat di tahap pembayaran.</string>
     <string name="produksi_keterangan">Antrean desain, SPK, dan QC dibuat di tahap alur kerja.</string>
-    <string name="lainnya_peran_contoh">Peran contoh</string>
-    <string name="lainnya_peran_keterangan">Hanya untuk meninjau isi menu per peran sebelum ada login.</string>
+
+    <!-- Akun di menu Lainnya (TASK-017) -->
+    <string name="lainnya_akun">Akun</string>
+    <string name="lainnya_peran">Peran: %1$s</string>
+    <string name="lainnya_keluar">Keluar dari akun</string>
+    <string name="lainnya_keluar_judul">Keluar dari akun?</string>
+    <string name="lainnya_keluar_isi">PIN dan sidik jari di HP ini akan dihapus. Untuk masuk lagi, pakai nomor HP dan kata sandi.</string>
+    <string name="lainnya_keluar_konfirmasi">Keluar</string>
 </resources>

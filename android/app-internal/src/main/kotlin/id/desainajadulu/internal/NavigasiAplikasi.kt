@@ -3,17 +3,14 @@ package id.desainajadulu.internal
 import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.internal.layar.LayarBeranda
 import id.desainajadulu.internal.layar.LayarLainnya
@@ -28,16 +25,16 @@ import kotlinx.coroutines.launch
 
 /**
  * Akar navigasi aplikasi internal. Setiap menu utama adalah graf bersarang dengan riwayatnya sendiri.
- * Peran contoh disimpan dengan `rememberSaveable` sampai login dibuat di TASK-017.
+ * Menu bawah mengikuti peran [pengguna] dari sesi login; [onKeluarAkun] menghapus sesi di HP ini.
  */
 @Composable
-fun NavigasiAplikasi(sekarang: Instant, onKeluar: (() -> Unit)? = null) {
+fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> Unit, onKeluar: (() -> Unit)? = null) {
     val pengendali = rememberNavController()
     val statusSnackbar = remember { SnackbarHostState() }
     // Snackbar diluncurkan di cakupan aplikasi agar tidak ikut batal saat layar pemanggilnya ditutup.
     val cakupan = rememberCoroutineScope()
     val tampilkanPesan: (VisualSnackbarDad) -> Unit = { pesan -> cakupan.launch { statusSnackbar.showSnackbar(pesan) } }
-    var peran by rememberSaveable { mutableStateOf(PeranInternal.OWNER) }
+    val peran = PeranInternal.dariKode(pengguna.peran)
     val aktivitas = LocalActivity.current
     val keluar: () -> Unit = onKeluar ?: { aktivitas?.finish() }
 
@@ -58,7 +55,7 @@ fun NavigasiAplikasi(sekarang: Instant, onKeluar: (() -> Unit)? = null) {
                 }
             }
             navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
-                composable(Rute.LAINNYA) { LayarLainnya(peran, onPilihPeran = { peran = it }) }
+                composable(Rute.LAINNYA) { LayarLainnya(pengguna, peran, onKeluarAkun) }
             }
         }
     }
