@@ -70,6 +70,10 @@ Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
 | D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
 | D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
 | D6 | Perlindungan cabang `main` di GitHub | Ditemukan di TASK-001 (7 Desember 2026): GitHub menolak dengan pesan "Upgrade to GitHub Pro or make this repository public". Repositori `desainajadulu-DAD/system` privat di paket gratis. Pilihan: berlangganan GitHub Pro, atau tetap tanpa perlindungan dengan disiplin semua perubahan lewat pull request. Membuat repositori publik tidak disarankan karena berisi data bisnis. Sampai diputuskan, `main` tidak terlindungi. | Terbuka |
+| D7 | Sumber data bawaan per build | Ditetapkan sementara di TASK-009 (8 Desember 2026): Android debug dan web pengembangan memakai data contoh; Android rilis dan web produksi memakai API. Bisa diganti lewat `-Pdad.sumberData` (Android) dan `NEXT_PUBLIC_SUMBER_DATA` (web). Mohon konfirmasi Owner. | Terbuka |
+| D8 | Alamat API staging dan produksi | Belum ditetapkan, sehingga `dad.alamatApi` dan `NEXT_PUBLIC_ALAMAT_API` masih kosong. Build rilis Android dengan sumber `api` gagal saat repositori pertama dipakai bila alamat kosong; build rilis belum dibuat. Terkait D2 (hosting). | Terbuka |
+| D9 | Data contoh ikut di APK | Data contoh kontrak dibundel di semua build Android (sekitar beberapa KB) agar repositori palsu bisa dipakai di HP. Pilihan nanti: hanya di build debug. Data contoh tidak boleh berisi data pelanggan asli. | Terbuka |
+| D10 | Letak berkas turunan kontrak | Dokumen OpenAPI ditulis ke `docs/api/openapi.json`; data contoh Android ke `android/core/data/contoh/` dengan indeks `indeks-contoh.json`. Keduanya dibuat `npm run kontrak:ekspor` dan dijaga tes. | Tafsiran TASK-009, mohon konfirmasi |
 
 ## E. Workflow tim
 

@@ -1,0 +1,21 @@
+{
+  "catatan": "Dibuat otomatis dari server/src/kontrak dengan `npm run kontrak:ekspor`. Jangan diedit langsung.",
+  "modul": {
+    "kesehatan": {
+      "periksaKesehatan": [
+        {
+          "nama": "sehat",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kesehatan/sehat.json"
+        },
+        {
+          "nama": "basis-data-mati",
+          "jenis": "galat",
+          "status": 503,
+          "berkas": "kesehatan/basis-data-mati.json"
+        }
+      ]
+    }
+  }
+}

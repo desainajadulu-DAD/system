@@ -12,7 +12,8 @@
     "tes:pantau": "vitest",
     "db:migrasi": "tsx src/db/cli-migrasi.ts maju",
     "db:mundur": "tsx src/db/cli-migrasi.ts mundur",
-    "tes:e2e": "playwright test"
+    "tes:e2e": "playwright test",
+    "kontrak:ekspor": "tsx skrip/ekspor-kontrak.ts"
   },
   "dependencies": {
     "kysely": "^0.29.9",

@@ -15,6 +15,14 @@ const KATALOG_GALAT = {
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;
 
+/** Semua kode galat yang dikenal API, untuk skema kontrak dan dokumen OpenAPI. */
+export const DAFTAR_KODE_GALAT = Object.keys(KATALOG_GALAT) as [KodeGalat, ...KodeGalat[]];
+
+/** Status HTTP dan pesan bawaan satu kode galat. */
+export function entriGalat(kode: KodeGalat): { status: number; pesan: string } {
+  return KATALOG_GALAT[kode];
+}
+
 /** Bentuk respons galat seragam untuk semua endpoint `/api/v1`. */
 export interface ResponsGalat {
   kode: KodeGalat;
