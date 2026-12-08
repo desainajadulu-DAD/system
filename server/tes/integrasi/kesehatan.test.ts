@@ -5,6 +5,8 @@ import type * as ModulKoneksi from "@/db/koneksi";
 import type { Basisdata } from "@/db/skema";
 import { GalatAplikasi } from "@/umum/galat";
 import { periksaKesehatan } from "@/modul/kesehatan/layanan";
+import { skemaGalatUntuk } from "@/kontrak/jenis";
+import { endpointPeriksaKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { buatDbAplikasiTes } from "../bantuan";
 
 // `connection()` hanya berlaku di dalam permintaan Next.js; di tes cukup diganti fungsi kosong.
@@ -49,7 +51,11 @@ describe("GET /api/v1/kesehatan", () => {
     const res = await GET();
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await res.json()).toEqual({ status: "sehat", basisData: "tersambung" });
+    const isi: unknown = await res.json();
+    expect(isi).toEqual({ status: "sehat", basisData: "tersambung" });
+    // Tes kontrak: respons API asli harus lolos skema yang sama dengan yang dipakai layar.
+    expect(res.status).toBe(endpointPeriksaKesehatan.respons.status);
+    expect(endpointPeriksaKesehatan.respons.skema.safeParse(isi).success).toBe(true);
     vi.doUnmock("@/db/koneksi");
   });
 
@@ -63,7 +69,9 @@ describe("GET /api/v1/kesehatan", () => {
     const { GET } = await import("@/app/api/v1/kesehatan/route");
     const res = await GET();
     expect(res.status).toBe(503);
-    expect(await res.json()).toEqual({
+    const isi: unknown = await res.json();
+    expect(skemaGalatUntuk(endpointPeriksaKesehatan.galat).safeParse(isi).success).toBe(true);
+    expect(isi).toEqual({
       kode: "BASIS_DATA_TIDAK_TERSEDIA",
       pesan: "Basis data sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi.",
     });
