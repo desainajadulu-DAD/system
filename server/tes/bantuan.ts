@@ -40,6 +40,6 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
  * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
  */
 export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
-  await sql`TRUNCATE sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(db);
+  await sql`TRUNCATE kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(db);
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
 }

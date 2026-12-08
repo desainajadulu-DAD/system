@@ -73,6 +73,34 @@ export interface TabelSesi extends KolomStandar {
   cara_berakhir: CaraBerakhirSesi | null;
 }
 
+export interface TabelTantanganDuaLangkah extends KolomStandar {
+  pengguna_id: string;
+  /** SHA-256 token tantangan (32 byte); token aslinya tidak disimpan. */
+  token_hash: Buffer;
+  /** Nama perangkat dari permintaan masuk, dipakai saat sesi dibuat setelah kode benar. */
+  nama_perangkat: string;
+  kedaluwarsa_pada: Waktu;
+  /** Terisi saat tantangan dipakai membuat sesi atau dibatalkan karena akun terkunci (sekali pakai). */
+  dipakai_pada: Waktu | null;
+}
+
+export interface TabelDuaLangkahPengguna extends KolomStandar {
+  pengguna_id: string;
+  /** Rahasia TOTP terenkripsi AES-256-GCM (IV + tag + isi, 48 byte). */
+  rahasia_terenkripsi: Buffer;
+  /** Kosong selama pendaftaran belum dikonfirmasi dengan kode pertama. */
+  aktif_pada: Waktu | null;
+  /** Langkah waktu TOTP terakhir yang diterima; kode di langkah ini atau sebelumnya ditolak. */
+  langkah_terakhir: ColumnType<string | null, number | string | null | undefined, number | string | null>;
+}
+
+export interface TabelKodeCadanganDuaLangkah extends KolomStandar {
+  dua_langkah_id: string;
+  /** SHA-256 kode cadangan yang dinormalkan (32 byte). */
+  kode_hash: Buffer;
+  dipakai_pada: Waktu | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -80,4 +108,7 @@ export interface Basisdata {
   peran_pengguna: TabelPeranPengguna;
   perangkat: TabelPerangkat;
   sesi: TabelSesi;
+  tantangan_dua_langkah: TabelTantanganDuaLangkah;
+  dua_langkah_pengguna: TabelDuaLangkahPengguna;
+  kode_cadangan_dua_langkah: TabelKodeCadanganDuaLangkah;
 }

@@ -44,7 +44,17 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
-const TABEL_AKSES = ["pengguna", "peran", "hak_akses", "peran_pengguna", "perangkat", "sesi"];
+const TABEL_AKSES = [
+  "pengguna",
+  "peran",
+  "hak_akses",
+  "peran_pengguna",
+  "perangkat",
+  "sesi",
+  "tantangan_dua_langkah",
+  "dua_langkah_pengguna",
+  "kode_cadangan_dua_langkah",
+];
 
 describe("migrasi maju dan mundur di basis data kosong", () => {
   it("mundur sampai kosong lalu maju lagi tanpa galat", async () => {
@@ -90,6 +100,13 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
       INSERT INTO perangkat (pengguna_id, nama) VALUES (${id}, 'HP uji') RETURNING id`.execute(db);
     await sql`INSERT INTO sesi (pengguna_id, perangkat_id, token_hash, kedaluwarsa_pada)
               VALUES (${id}, ${perangkat.rows[0].id}, ${Buffer.alloc(32, 1)}, now() + interval '1 day')`.execute(db);
+    await sql`INSERT INTO tantangan_dua_langkah (pengguna_id, token_hash, nama_perangkat, kedaluwarsa_pada)
+              VALUES (${id}, ${Buffer.alloc(32, 2)}, 'HP uji', now() + interval '5 minutes')`.execute(db);
+    const duaLangkah = await sql<{ id: string }>`
+      INSERT INTO dua_langkah_pengguna (pengguna_id, rahasia_terenkripsi) VALUES (${id}, ${Buffer.alloc(48, 3)})
+      RETURNING id`.execute(db);
+    await sql`INSERT INTO kode_cadangan_dua_langkah (dua_langkah_id, kode_hash)
+              VALUES (${duaLangkah.rows[0].id}, ${Buffer.alloc(32, 4)})`.execute(db);
 
     await mundurkanSemuaMigrasi(db);
     for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);
@@ -106,8 +123,9 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
-    // 0006 (kolom kunci gagal masuk) dimundurkan dulu walau akun sudah punya data hitungan.
+    // 0007 (tabel dua langkah) dan 0006 (kolom kunci gagal masuk) dimundurkan dulu walau akun sudah punya data hitungan.
     await sql`UPDATE pengguna SET gagal_masuk_berturut = 3, terkunci_sampai = now()`.execute(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0007_tabel_dua_langkah"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0006_kunci_gagal_masuk"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0005_data_awal_peran_hak_akses"]);
     const sisa = await sql<{ kode: string }>`SELECT kode FROM peran`.execute(db);
