@@ -1,5 +1,6 @@
 package id.desainajadulu.core.desain.komponen
 
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -11,15 +12,20 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import id.desainajadulu.core.desain.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,6 +48,18 @@ class TombolDadTest {
             .performClick()
 
         assertEquals(1, jumlahKlik)
+    }
+
+    @Test
+    fun `lebar dari modifier dipakai tombol, tanpa lebar tombol selebar isinya`() {
+        aturan.pasang {
+            TombolUtama(teks = "Lebar", onKlik = {}, modifier = Modifier.width(300.dp))
+            TombolKedua(teks = "Pas", onKlik = {})
+        }
+
+        aturan.onNodeWithText("Lebar").assertWidthIsEqualTo(300.dp)
+        val lebarPas = aturan.onNodeWithText("Pas").getUnclippedBoundsInRoot().width
+        assertTrue("Tombol tanpa lebar harus selebar isinya, bukan $lebarPas", lebarPas < 300.dp)
     }
 
     @Test

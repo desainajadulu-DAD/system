@@ -1,18 +1,15 @@
 package id.desainajadulu.internal.layar
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,13 +17,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
+import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
@@ -34,6 +34,9 @@ import id.desainajadulu.internal.navigasi.PeranInternal
 import java.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+/** Batas lebar tombol di layar lebar (tablet), sama dengan lebar formulir layar akses. */
+private val LEBAR_TOMBOL_MAKSIMAL = 480.dp
 
 /** Jeda tekan kembali kedua di Beranda agar aplikasi keluar. */
 const val JEDA_KELUAR_MS = 2_000L
@@ -74,36 +77,48 @@ fun LayarSegera(judul: String, keterangan: String) {
     }
 }
 
-/** Menu Lainnya. Sementara berisi pemilih peran contoh untuk meninjau isi menu per peran. */
+/**
+ * Menu Lainnya: akun yang sedang masuk dan tombol keluar dari akun. Keluar menghapus sesi, PIN, dan sidik jari
+ * di HP ini, jadi selalu dikonfirmasi dulu. [peran] `null` berarti kode peran belum dikenal aplikasi.
+ */
 @Composable
-fun LayarLainnya(peran: PeranInternal, onPilihPeran: (PeranInternal) -> Unit) {
+fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit) {
+    var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
-        Text(
-            text = stringResource(R.string.lainnya_peran_contoh),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4)
-        )
-        Text(
-            text = stringResource(R.string.lainnya_peran_keterangan),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2)
-        )
-        Column(Modifier.selectableGroup()) {
-            PeranInternal.entries.forEach { pilihan ->
-                Row(
-                    modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
-                        .selectable(selected = pilihan == peran, role = Role.RadioButton) { onPilihPeran(pilihan) }
-                        .padding(horizontal = TokenDad.Jarak.j4),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = pilihan == peran, onClick = null)
-                    Text(stringResource(pilihan.label), modifier = Modifier.padding(start = TokenDad.Jarak.j3))
-                }
-            }
+        Column(
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4),
+            verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+        ) {
+            Text(text = stringResource(R.string.lainnya_akun), style = MaterialTheme.typography.titleMedium)
+            Text(text = pengguna.nama, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = stringResource(
+                    R.string.lainnya_peran,
+                    peran?.let {
+                        stringResource(it.label)
+                    } ?: pengguna.peran
+                ),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            TombolKedua(
+                teks = stringResource(R.string.lainnya_keluar),
+                onKlik = { tanyaKeluar = true },
+                modifier =
+                Modifier.padding(top = TokenDad.Jarak.j2).widthIn(max = LEBAR_TOMBOL_MAKSIMAL).fillMaxWidth()
+            )
         }
+    }
+    if (tanyaKeluar) {
+        DialogKonfirmasi(
+            judul = stringResource(R.string.lainnya_keluar_judul),
+            isi = stringResource(R.string.lainnya_keluar_isi),
+            teksKonfirmasi = stringResource(R.string.lainnya_keluar_konfirmasi),
+            onKonfirmasi = {
+                tanyaKeluar = false
+                onKeluarAkun()
+            },
+            onTutup = { tanyaKeluar = false }
+        )
     }
 }

@@ -239,19 +239,6 @@ class UjiNavigasiKembaliTest {
         aturan.tekanKembali()
         aturan.chipSaringan(qc).assertIsSelected()
     }
-
-    @Test
-    fun `menu bawah mengikuti peran contoh`() {
-        aturan.bukaMenu("Lainnya")
-        aturan.onNode(
-            hasText("Produksi") and !hasAnyAncestor(hasTestTag(TAG_MENU_BAWAH))
-        ).performScrollTo().performClick()
-
-        aturan.onAllNodes(itemMenu("Pesanan")).assertCountEquals(0)
-        aturan.onAllNodes(itemMenu("Kasir")).assertCountEquals(0)
-        aturan.onNode(itemMenu("Produksi")).assertIsDisplayed()
-        aturan.onNode(itemMenu("Beranda")).assertIsDisplayed()
-    }
 }
 
 /** Jeda antar ketukan yang masih di tengah animasi transisi Navigation. */

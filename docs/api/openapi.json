@@ -8,6 +8,9 @@
   "tags": [
     {
       "name": "kesehatan"
+    },
+    {
+      "name": "akses"
     }
   ],
   "paths": {
@@ -108,6 +111,660 @@
                     "value": {
                       "kode": "BASIS_DATA_TIDAK_TERSEDIA",
                       "pesan": "Basis data sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/akses/masuk": {
+      "post": {
+        "operationId": "masuk",
+        "summary": "Masuk dengan nomor HP dan kata sandi",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Login diterima: sesi baru, atau perlu verifikasi dua langkah (Owner dan Manager)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "langkah": {
+                          "type": "string",
+                          "const": "selesai"
+                        },
+                        "sesi": {
+                          "type": "object",
+                          "properties": {
+                            "token": {
+                              "type": "string",
+                              "minLength": 32
+                            },
+                            "kedaluwarsa": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "pengguna": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "peran": {
+                                  "type": "string",
+                                  "enum": [
+                                    "OWNER",
+                                    "MANAGER",
+                                    "ADMIN",
+                                    "DESAINER",
+                                    "PERIKLANAN",
+                                    "KEPALA_PRODUKSI",
+                                    "PRODUKSI"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "nama",
+                                "peran"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "token",
+                            "kedaluwarsa",
+                            "pengguna"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "langkah",
+                        "sesi"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "langkah": {
+                          "type": "string",
+                          "const": "verifikasi_dua_langkah"
+                        },
+                        "tokenTantangan": {
+                          "type": "string",
+                          "minLength": 32
+                        },
+                        "kedaluwarsa": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "langkah",
+                        "tokenTantangan",
+                        "kedaluwarsa"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "examples": {
+                  "selesai": {
+                    "value": {
+                      "langkah": "selesai",
+                      "sesi": {
+                        "token": "contoh-token-sesi-admin-bukan-rahasia-0001",
+                        "kedaluwarsa": "2027-01-07T08:00:00+07:00",
+                        "pengguna": {
+                          "id": "contoh-pengguna-admin",
+                          "nama": "Admin Contoh",
+                          "peran": "ADMIN"
+                        }
+                      }
+                    }
+                  },
+                  "perlu-dua-langkah": {
+                    "value": {
+                      "langkah": "verifikasi_dua_langkah",
+                      "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia",
+                      "kedaluwarsa": "2026-12-08T08:05:00+07:00"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: KREDENSIAL_SALAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "KREDENSIAL_SALAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "kredensial-salah": {
+                    "value": {
+                      "kode": "KREDENSIAL_SALAH",
+                      "pesan": "Nomor HP atau kata sandi salah."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKUN_DIBLOKIR, AKUN_NONAKTIF",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKUN_DIBLOKIR",
+                        "AKUN_NONAKTIF"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akun-diblokir": {
+                    "value": {
+                      "kode": "AKUN_DIBLOKIR",
+                      "pesan": "Akun Anda diblokir. Hubungi Owner."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Galat: AKUN_TERKUNCI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKUN_TERKUNCI"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akun-terkunci": {
+                    "value": {
+                      "kode": "AKUN_TERKUNCI",
+                      "pesan": "Akun terkunci 15 menit karena 5 kali gagal masuk berturut-turut. Coba lagi nanti atau hubungi Owner."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nomorHp": {
+                    "type": "string",
+                    "pattern": "^(?:\\+62|62|0)8\\d+$"
+                  },
+                  "kataSandi": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "namaPerangkat": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "nomorHp",
+                  "kataSandi",
+                  "namaPerangkat"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan-owner": {
+                  "value": {
+                    "nomorHp": "081200000001",
+                    "kataSandi": "contoh-sandi-owner",
+                    "namaPerangkat": "HP Contoh"
+                  }
+                },
+                "permintaan-admin": {
+                  "value": {
+                    "nomorHp": "081200000003",
+                    "kataSandi": "contoh-sandi-admin",
+                    "namaPerangkat": "HP Contoh"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/akses/dua-langkah": {
+      "post": {
+        "operationId": "verifikasiDuaLangkah",
+        "summary": "Verifikasi dua langkah dengan kode TOTP 6 angka",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Kode benar, sesi baru dibuat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "minLength": 32
+                    },
+                    "kedaluwarsa": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "pengguna": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "peran": {
+                          "type": "string",
+                          "enum": [
+                            "OWNER",
+                            "MANAGER",
+                            "ADMIN",
+                            "DESAINER",
+                            "PERIKLANAN",
+                            "KEPALA_PRODUKSI",
+                            "PRODUKSI"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nama",
+                        "peran"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "token",
+                    "kedaluwarsa",
+                    "pengguna"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "token": "contoh-token-sesi-owner-bukan-rahasia-0001",
+                      "kedaluwarsa": "2027-01-07T08:00:00+07:00",
+                      "pengguna": {
+                        "id": "contoh-pengguna-owner",
+                        "nama": "Owner Contoh",
+                        "peran": "OWNER"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: KODE_VERIFIKASI_SALAH, TANTANGAN_KEDALUWARSA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "KODE_VERIFIKASI_SALAH",
+                        "TANTANGAN_KEDALUWARSA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "kode-salah": {
+                    "value": {
+                      "kode": "KODE_VERIFIKASI_SALAH",
+                      "pesan": "Kode verifikasi salah. Periksa kode di aplikasi autentikator lalu coba lagi."
+                    }
+                  },
+                  "tantangan-kedaluwarsa": {
+                    "value": {
+                      "kode": "TANTANGAN_KEDALUWARSA",
+                      "pesan": "Waktu verifikasi habis. Silakan masuk lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tokenTantangan": {
+                    "type": "string",
+                    "minLength": 32
+                  },
+                  "kode": {
+                    "type": "string",
+                    "pattern": "^\\d{6}$"
+                  }
+                },
+                "required": [
+                  "tokenTantangan",
+                  "kode"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia",
+                    "kode": "246810"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/akses/sesi": {
+      "get": {
+        "operationId": "periksaSesi",
+        "summary": "Periksa apakah sesi perangkat ini masih berlaku",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesi masih berlaku",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kedaluwarsa": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "pengguna": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "peran": {
+                          "type": "string",
+                          "enum": [
+                            "OWNER",
+                            "MANAGER",
+                            "ADMIN",
+                            "DESAINER",
+                            "PERIKLANAN",
+                            "KEPALA_PRODUKSI",
+                            "PRODUKSI"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nama",
+                        "peran"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "kedaluwarsa",
+                    "pengguna"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "aktif": {
+                    "value": {
+                      "kedaluwarsa": "2027-01-07T08:00:00+07:00",
+                      "pengguna": {
+                        "id": "contoh-pengguna-owner",
+                        "nama": "Owner Contoh",
+                        "peran": "OWNER"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: SESI_KEDALUWARSA, SESI_DICABUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "SESI_KEDALUWARSA",
+                        "SESI_DICABUT"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "dicabut": {
+                    "value": {
+                      "kode": "SESI_DICABUT",
+                      "pesan": "Sesi Anda di HP ini dicabut oleh Owner. Silakan masuk lagi atau hubungi Owner."
+                    }
+                  },
+                  "kedaluwarsa": {
+                    "value": {
+                      "kode": "SESI_KEDALUWARSA",
+                      "pesan": "Sesi Anda sudah berakhir. Silakan masuk lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/akses/keluar": {
+      "post": {
+        "operationId": "keluar",
+        "summary": "Keluar dan akhiri sesi perangkat ini",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesi diakhiri",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "keluar"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "status": "keluar"
                     }
                   }
                 }

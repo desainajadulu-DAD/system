@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks layar akses (TASK-017). Awalan akses_ mencegah bentrok dengan teks modul lain. -->
+<resources>
+    <!-- Layar masuk -->
+    <string name="akses_judul_masuk">Masuk ke DAD Tim</string>
+    <string name="akses_keterangan_masuk">Gunakan nomor HP dan kata sandi akun pribadi Anda.</string>
+    <string name="akses_nomor_hp">Nomor HP</string>
+    <string name="akses_nomor_hp_petunjuk">Contoh: 081234567890</string>
+    <string name="akses_kata_sandi">Kata sandi</string>
+    <string name="akses_tombol_masuk">Masuk</string>
+    <string name="akses_nomor_wajib">Nomor HP wajib diisi</string>
+    <string name="akses_nomor_tidak_valid">Nomor HP harus diawali 08, 628, atau +628</string>
+    <string name="akses_sandi_wajib">Kata sandi wajib diisi</string>
+
+    <!-- Verifikasi dua langkah -->
+    <string name="akses_judul_dua_langkah">Verifikasi dua langkah</string>
+    <string name="akses_keterangan_dua_langkah">Buka aplikasi autentikator di HP Anda, lalu masukkan 6 angka kode untuk DAD Tim.</string>
+    <string name="akses_kode">Kode verifikasi</string>
+    <string name="akses_kode_petunjuk">6 angka</string>
+    <string name="akses_kode_tidak_valid">Kode harus 6 angka</string>
+    <string name="akses_tombol_verifikasi">Verifikasi</string>
+    <string name="akses_kembali_ke_masuk">Kembali ke halaman masuk</string>
+
+    <!-- PIN -->
+    <string name="akses_judul_buat_pin">Buat PIN 6 angka</string>
+    <string name="akses_keterangan_buat_pin">PIN dipakai untuk membuka aplikasi dengan cepat di HP ini. Jangan beri tahu siapa pun.</string>
+    <string name="akses_judul_ulangi_pin">Ulangi PIN</string>
+    <string name="akses_keterangan_ulangi_pin">Masukkan PIN yang sama sekali lagi.</string>
+    <string name="akses_pin_tidak_sama">PIN tidak sama. Buat PIN lagi dari awal.</string>
+    <string name="akses_pin_terisi">PIN, %1$d dari 6 angka terisi</string>
+    <string name="akses_hapus_angka">Hapus angka</string>
+
+    <!-- Buka aplikasi -->
+    <string name="akses_judul_buka">Halo, %1$s</string>
+    <string name="akses_keterangan_buka">Masukkan PIN untuk membuka aplikasi.</string>
+    <string name="akses_pin_salah">PIN salah. Sisa %1$d kali percobaan.</string>
+    <string name="akses_buka_biometrik">Buka dengan sidik jari</string>
+    <string name="akses_lupa_pin">Lupa PIN? Masuk dengan kata sandi</string>
+    <string name="akses_lupa_pin_judul">Masuk dengan kata sandi?</string>
+    <string name="akses_lupa_pin_isi">PIN dan sidik jari di HP ini akan dihapus. Anda perlu masuk lagi dengan nomor HP dan kata sandi.</string>
+    <string name="akses_lupa_pin_konfirmasi">Masuk lagi</string>
+
+    <!-- Sidik jari -->
+    <string name="akses_judul_tawar_biometrik">Buka dengan sidik jari?</string>
+    <string name="akses_keterangan_tawar_biometrik">Buka aplikasi lebih cepat dengan sidik jari yang terdaftar di HP ini. PIN tetap bisa dipakai.</string>
+    <string name="akses_aktifkan_biometrik">Aktifkan sidik jari</string>
+    <string name="akses_nanti_saja">Nanti saja</string>
+    <string name="akses_biometrik_judul">Buka DAD Tim</string>
+    <string name="akses_biometrik_judul_aktifkan">Aktifkan sidik jari</string>
+    <string name="akses_biometrik_subjudul">Sentuh sensor sidik jari</string>
+    <string name="akses_biometrik_pakai_pin">Pakai PIN</string>
+    <string name="akses_biometrik_batal">Batal</string>
+
+    <!-- Galat dari aplikasi (galat dari server memakai pesan server) -->
+    <string name="akses_galat_jaringan">Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.</string>
+    <string name="akses_galat_respons">Jawaban server tidak dikenali. Coba lagi atau hubungi Owner.</string>
+    <string name="akses_galat_pin_terlalu_sering">PIN salah %1$d kali. Demi keamanan, silakan masuk lagi dengan nomor HP dan kata sandi.</string>
+    <string name="akses_galat_sesi_rusak">Data masuk di HP ini tidak bisa dibaca. Silakan masuk lagi.</string>
+    <string name="akses_galat_umum">Terjadi kesalahan. Coba lagi.</string>
+</resources>
