@@ -1,0 +1,68 @@
+/* Galeri komponen: setiap komponen dengan semua keadaannya, untuk tinjauan Owner dan tes Playwright. */
+
+.bagian {
+  margin-bottom: var(--dad-jarak-6);
+}
+
+.bagian h2 {
+  margin: 0 0 var(--dad-jarak-1);
+  font-size: var(--dad-huruf-label-ukuran);
+  font-weight: 600;
+  line-height: var(--dad-huruf-label-tinggi-baris);
+}
+
+.bagian > p {
+  margin: 0 0 var(--dad-jarak-3);
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.kisi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--dad-jarak-4);
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+}
+
+.kisiLebar {
+  composes: kisi;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.contoh {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+}
+
+.contoh > * {
+  max-width: 100%;
+}
+
+.contoh figcaption {
+  font-size: var(--dad-huruf-label-kecil-ukuran);
+  font-weight: var(--dad-huruf-label-kecil-tebal);
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.penuh {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.chip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+}
+
+.barisDemo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-3);
+}

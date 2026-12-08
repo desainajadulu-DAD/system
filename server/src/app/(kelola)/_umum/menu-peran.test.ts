@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { DAFTAR_MODUL, menuUntukPeran, PERAN_INTERNAL, punyaAkses, type KodeModul } from "./menu-peran";
+
+// Isi bilah samping per peran mengikuti PRD bagian 2 dan workflow-tim.md bagian 2 (prinsip akses seminimal mungkin).
+describe("menu bilah samping per peran", () => {
+  it("memuat tujuh peran internal tanpa PELANGGAN", () => {
+    expect(PERAN_INTERNAL).toEqual([
+      "OWNER",
+      "MANAGER",
+      "ADMIN",
+      "DESAINER",
+      "PERIKLANAN",
+      "KEPALA_PRODUKSI",
+      "PRODUKSI",
+    ]);
+  });
+
+  it("setiap peran diawali Beranda, tanpa modul ganda atau tak dikenal", () => {
+    const kodeSah = new Set(DAFTAR_MODUL.map((m) => m.kode));
+    for (const peran of PERAN_INTERNAL) {
+      const kode = menuUntukPeran(peran).map((m) => m.kode);
+      expect(kode[0], peran).toBe("beranda");
+      expect(new Set(kode).size, peran).toBe(kode.length);
+      for (const k of kode) expect(kodeSah.has(k), `${peran}: ${k}`).toBe(true);
+    }
+  });
+
+  it("Owner melihat semua modul", () => {
+    expect(menuUntukPeran("OWNER").map((m) => m.kode)).toEqual(DAFTAR_MODUL.map((m) => m.kode));
+  });
+
+  it.each<[string, readonly KodeModul[]]>([
+    ["DESAINER", ["pembayaran", "kasir", "pengeluaran", "penggajian"]],
+    ["PERIKLANAN", ["pesanan", "pembayaran", "kasir", "pengeluaran", "penggajian"]],
+    ["KEPALA_PRODUKSI", ["pembayaran", "kasir", "pengeluaran", "penggajian"]],
+    ["PRODUKSI", ["pembayaran", "kasir", "pengeluaran", "penggajian", "laporan", "pengaturan"]],
+    ["ADMIN", ["penggajian", "pengaturan"]],
+  ])("%s tidak melihat modul terlarang", (peran, terlarang) => {
+    for (const kode of terlarang) {
+      expect(punyaAkses(peran as (typeof PERAN_INTERNAL)[number], kode), `${peran}: ${kode}`).toBe(false);
+    }
+  });
+
+  it("Manager memegang verifikasi pembayaran, pengeluaran, dan laporan", () => {
+    for (const kode of ["pembayaran", "pengeluaran", "laporan"] as const) {
+      expect(punyaAkses("MANAGER", kode)).toBe(true);
+    }
+  });
+
+  it("Admin memegang pelanggan, penawaran, kasir, dan pencatatan pembayaran", () => {
+    for (const kode of ["pelanggan", "penawaran", "kasir", "pembayaran"] as const) {
+      expect(punyaAkses("ADMIN", kode)).toBe(true);
+    }
+  });
+});
