@@ -1,5 +1,6 @@
-import type { Kysely } from "kysely";
+import { sql, type Kysely } from "kysely";
 import { buatDb } from "@/db/koneksi";
+import { up as isiDataAwalAkses } from "@/db/migrasi/0005_data_awal_peran_hak_akses";
 import type { Basisdata } from "@/db/skema";
 
 /** Nama basis data dari URL koneksi PostgreSQL. */
@@ -32,4 +33,13 @@ export function buatDbMigrasiTes(): Kysely<Basisdata> {
 /** Koneksi role aplikasi ke basis data tes. */
 export function buatDbAplikasiTes(): Kysely<Basisdata> {
   return buatDb(pastikanBasisDataTes(process.env.DATABASE_URL, "DATABASE_URL"), 2);
+}
+
+/**
+ * Kosongkan tabel akses (akun, peran, sesi) lalu isi lagi data awal peran dan hak akses.
+ * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
+ */
+export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
+  await sql`TRUNCATE sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(db);
+  await isiDataAwalAkses(db as unknown as Kysely<unknown>);
 }

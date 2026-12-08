@@ -4,7 +4,7 @@ import { sql } from "kysely";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { daftarMigrasi } from "@/db/migrasi";
 import { jalankanMigrasiSampaiTerbaru, mundurkanSemuaMigrasi, mundurkanSatuMigrasi } from "@/db/migrator";
-import { buatDbAplikasiTes, buatDbMigrasiTes } from "../bantuan";
+import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
 
 const db = buatDbMigrasiTes();
 
@@ -39,19 +39,31 @@ describe("daftar migrasi", () => {
   });
 });
 
+async function tabelAda(nama: string): Promise<boolean> {
+  const { rows } = await sql<{ ada: boolean }>`SELECT to_regclass(${`public.${nama}`}) IS NOT NULL AS ada`.execute(db);
+  return rows[0]?.ada ?? false;
+}
+
+const TABEL_AKSES = ["pengguna", "peran", "hak_akses", "peran_pengguna", "perangkat", "sesi"];
+
 describe("migrasi maju dan mundur di basis data kosong", () => {
   it("mundur sampai kosong lalu maju lagi tanpa galat", async () => {
     await mundurkanSemuaMigrasi(db);
     expect(await fungsiAda("tolak_ubah_hapus")).toBe(false);
+    for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);
 
     await jalankanMigrasiSampaiTerbaru(db);
     expect(await fungsiAda("tolak_ubah_hapus")).toBe(true);
+    for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(true);
+  });
 
-    await mundurkanSatuMigrasi(db);
+  it("setiap migrasi bisa dimundurkan satu per satu lalu dimajukan lagi", async () => {
+    const jumlah = Object.keys(daftarMigrasi).length;
+    for (let i = 0; i < jumlah; i++) {
+      expect(await mundurkanSatuMigrasi(db)).toHaveLength(1);
+    }
     expect(await fungsiAda("tolak_ubah_hapus")).toBe(false);
-
-    await jalankanMigrasiSampaiTerbaru(db);
-    expect(await fungsiAda("tolak_ubah_hapus")).toBe(true);
+    expect(await jalankanMigrasiSampaiTerbaru(db)).toHaveLength(jumlah);
   });
 });
 
@@ -65,6 +77,45 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
 
     const { rows } = await sql<{ jumlah: string }>`SELECT sum(nominal_rp)::text AS jumlah FROM uji_isi_migrasi`.execute(db);
     expect(rows[0]?.jumlah).toBe("2650000");
+  });
+
+  it("tabel akses berisi akun dan sesi tetap bisa dimundurkan sampai kosong lalu dimajukan lagi", async () => {
+    await kosongkanDataAkses(db);
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pengguna (nama, nomor_hp, kata_sandi_hash)
+      VALUES ('Uji Migrasi', '081299990000', '$argon2id$v=19$m=19456,t=2,p=1$YQ$YQ') RETURNING id`.execute(db);
+    const id = rows[0].id;
+    await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id) SELECT ${id}, id FROM peran WHERE kode = 'ADMIN'`.execute(db);
+    const perangkat = await sql<{ id: string }>`
+      INSERT INTO perangkat (pengguna_id, nama) VALUES (${id}, 'HP uji') RETURNING id`.execute(db);
+    await sql`INSERT INTO sesi (pengguna_id, perangkat_id, token_hash, kedaluwarsa_pada)
+              VALUES (${id}, ${perangkat.rows[0].id}, ${Buffer.alloc(32, 1)}, now() + interval '1 day')`.execute(db);
+
+    await mundurkanSemuaMigrasi(db);
+    for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);
+    await jalankanMigrasiSampaiTerbaru(db);
+    const peran = await sql<{ n: number }>`SELECT count(*)::int AS n FROM peran`.execute(db);
+    expect(peran.rows[0]?.n).toBe(8);
+  });
+
+  it("memundurkan data awal peran tidak menghapus peran yang sedang dipakai akun", async () => {
+    await kosongkanDataAkses(db);
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pengguna (nama, nomor_hp, kata_sandi_hash)
+      VALUES ('Uji Migrasi', '081299990001', '$argon2id$v=19$m=19456,t=2,p=1$YQ$YQ') RETURNING id`.execute(db);
+    await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
+              SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
+
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0005_data_awal_peran_hak_akses"]);
+    const sisa = await sql<{ kode: string }>`SELECT kode FROM peran`.execute(db);
+    expect(sisa.rows.map((r) => r.kode)).toEqual(["DESAINER"]);
+    const hak = await sql<{ n: number }>`SELECT count(*)::int AS n FROM hak_akses`.execute(db);
+    expect(hak.rows[0]?.n).toBe(0);
+
+    await jalankanMigrasiSampaiTerbaru(db);
+    const peran = await sql<{ n: number }>`SELECT count(*)::int AS n FROM peran`.execute(db);
+    expect(peran.rows[0]?.n).toBe(8);
+    await kosongkanDataAkses(db);
   });
 });
 
@@ -101,7 +152,7 @@ describe("0001 fungsi tolak_ubah_hapus (tabel append-only)", () => {
   });
 
   it("migrasi mundur ditolak selama fungsi masih dipakai trigger (tidak ada CASCADE diam-diam)", async () => {
-    await expect(mundurkanSatuMigrasi(db)).rejects.toThrow(/Migrasi mundur gagal/);
+    await expect(mundurkanSemuaMigrasi(db)).rejects.toThrow(/Migrasi mundur gagal di "0001_fungsi_tolak_ubah_hapus"/);
     expect(await fungsiAda("tolak_ubah_hapus")).toBe(true);
   });
 });

@@ -12,6 +12,7 @@
     "tes:pantau": "vitest",
     "db:migrasi": "tsx src/db/cli-migrasi.ts maju",
     "db:mundur": "tsx src/db/cli-migrasi.ts mundur",
+    "akun:owner": "tsx skrip/buat-akun-owner.ts",
     "tes:e2e": "playwright test",
     "kontrak:ekspor": "tsx skrip/ekspor-kontrak.ts"
   },
@@ -38,6 +39,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24.7"
   }
 }
