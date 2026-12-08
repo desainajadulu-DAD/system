@@ -1,0 +1,121 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Sistem Desain Aja Dulu",
+    "version": "1",
+    "description": "Dibuat otomatis dari server/src/kontrak dengan `npm run kontrak:ekspor`. Jangan diedit langsung."
+  },
+  "tags": [
+    {
+      "name": "kesehatan"
+    }
+  ],
+  "paths": {
+    "/api/v1/kesehatan": {
+      "get": {
+        "operationId": "periksaKesehatan",
+        "summary": "Periksa server dan koneksi basis data",
+        "tags": [
+          "kesehatan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server dan basis data sehat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "sehat"
+                    },
+                    "basisData": {
+                      "type": "string",
+                      "const": "tersambung"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "basisData"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "sehat": {
+                    "value": {
+                      "status": "sehat",
+                      "basisData": "tersambung"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Galat: GALAT_INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "GALAT_INTERNAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Galat: BASIS_DATA_TIDAK_TERSEDIA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "BASIS_DATA_TIDAK_TERSEDIA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "basis-data-mati": {
+                    "value": {
+                      "kode": "BASIS_DATA_TIDAK_TERSEDIA",
+                      "pesan": "Basis data sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

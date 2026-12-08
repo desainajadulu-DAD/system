@@ -1,10 +1,9 @@
 import { sql, type Kysely } from "kysely";
+import type { ResponsKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { buatGalat } from "@/umum/galat";
 
-export interface StatusKesehatan {
-  status: "sehat";
-  basisData: "tersambung";
-}
+/** Bentuknya diambil dari kontrak `src/kontrak/kesehatan/` agar server tidak bisa menyimpang. */
+export type StatusKesehatan = ResponsKesehatan;
 
 /** Periksa koneksi basis data dengan kueri ringan. Gagal -> galat BASIS_DATA_TIDAK_TERSEDIA (503). */
 export async function periksaKesehatan<DB>(db: Kysely<DB>): Promise<StatusKesehatan> {

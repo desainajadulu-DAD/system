@@ -5,6 +5,13 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Sumber data (TASK-009): `contoh` = repositori palsu dari data contoh kontrak, `api` = server sungguhan.
+// Bawaan: debug memakai data contoh, rilis memakai API. Ganti lewat properti Gradle, misalnya
+// ./gradlew assembleDebug -Pdad.sumberData=api -Pdad.alamatApi=https://alamat-server
+val sumberDataDebug = providers.gradleProperty("dad.sumberData").getOrElse("contoh")
+val sumberDataRilis = providers.gradleProperty("dad.sumberData").getOrElse("api")
+val alamatApi = providers.gradleProperty("dad.alamatApi").getOrElse("")
+
 android {
     namespace = "id.desainajadulu.member"
     compileSdk {
@@ -29,7 +36,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "SUMBER_DATA", "\"$sumberDataDebug\"")
+            buildConfigField("String", "ALAMAT_API", "\"$alamatApi\"")
+        }
         release {
+            buildConfigField("String", "SUMBER_DATA", "\"$sumberDataRilis\"")
+            buildConfigField("String", "ALAMAT_API", "\"$alamatApi\"")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -42,6 +55,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -72,6 +86,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
