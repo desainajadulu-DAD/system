@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
@@ -77,9 +78,12 @@ internal fun LayarTawarBiometrik(proses: ProsesAkses, peminta: PemintaBiometrik,
             modifier = Modifier.fillMaxWidth(),
             memuat = proses.sedangMemproses
         )
-        TombolTeks(stringResource(R.string.akses_nanti_saja), onKlik = {
-            onPilih(false)
-        }, aktif = !proses.sedangMemproses)
+        TombolTeks(
+            teks = stringResource(R.string.akses_nanti_saja),
+            onKlik = { onPilih(false) },
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            aktif = !proses.sedangMemproses
+        )
     }
 }
 
@@ -140,7 +144,11 @@ internal fun LayarBukaKunci(
                 aktif = !proses.sedangMemproses
             )
         }
-        TombolTeks(stringResource(R.string.akses_lupa_pin), onKlik = { tanyaLupaPin = true })
+        TombolTeks(
+            teks = stringResource(R.string.akses_lupa_pin),
+            onKlik = { tanyaLupaPin = true },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
     }
     if (tanyaLupaPin) {
         DialogLupaPin(

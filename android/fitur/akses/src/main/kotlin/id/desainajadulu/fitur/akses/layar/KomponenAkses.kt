@@ -1,9 +1,11 @@
 package id.desainajadulu.fitur.akses.layar
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -30,6 +32,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -41,7 +45,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.KodeGalatKlien
 import id.desainajadulu.core.desain.TokenDad
@@ -56,32 +59,74 @@ private val LEBAR_MAKSIMAL = 480.dp
 private val UKURAN_TOMBOL_ANGKA = 72.dp
 private val UKURAN_TITIK_PIN = 14.dp
 
-/** Kerangka bersama layar akses: judul, keterangan, dan isi di tengah layar yang bisa digulir. */
+/** Lebar layar mulai tablet; di atas batas ini formulir diletakkan di kartu. */
+private val BATAS_LAYAR_LEBAR = 600.dp
+private const val BATAS_LUMINANS_GELAP = 0.5f
+
+/** Penanda uji untuk kartu formulir yang hanya muncul di layar lebar (tablet). */
+internal const val TAG_KARTU_AKSES = "kartu_akses"
+
+/**
+ * Kerangka bersama layar akses (keputusan I9): nama usaha, judul, dan keterangan rata kiri di atas latar netral.
+ * Di layar lebar (tablet) isinya berada di kartu putih bergaris tipis di atas latar abu muda.
+ */
 @Composable
 internal fun KerangkaLayarAkses(judul: String, keterangan: String, isi: @Composable ColumnScope.() -> Unit) {
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
-            Column(
-                modifier =
-                Modifier
-                    .safeDrawingPadding()
-                    .widthIn(max = LEBAR_MAKSIMAL)
-                    .fillMaxWidth()
-                    .padding(horizontal = TokenDad.Jarak.j5, vertical = TokenDad.Jarak.j7),
-                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = judul,
-                    modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center
-                )
-                Text(text = keterangan, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                isi()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val layarLebar = maxWidth >= BATAS_LAYAR_LEBAR
+        val warna = MaterialTheme.colorScheme
+        // Mode gelap: kartu lebih terang dari latar; mode terang: kartu putih di atas abu muda.
+        val gelap = warna.background.luminance() < BATAS_LUMINANS_GELAP
+        val latar = if (layarLebar && !gelap) warna.surfaceContainer else warna.background
+        Surface(Modifier.fillMaxSize(), color = latar) {
+            Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+                val lebar = Modifier.safeDrawingPadding().widthIn(max = LEBAR_MAKSIMAL).fillMaxWidth()
+                if (layarLebar) {
+                    Surface(
+                        modifier = lebar.padding(vertical = TokenDad.Jarak.j7).testTag(TAG_KARTU_AKSES),
+                        shape = RoundedCornerShape(TokenDad.Sudut.besar),
+                        color = if (gelap) warna.surfaceContainer else warna.surface,
+                        border = BorderStroke(1.dp, warna.outlineVariant)
+                    ) {
+                        IsiKerangka(judul, keterangan, Modifier.padding(TokenDad.Jarak.j6), isi)
+                    }
+                } else {
+                    val jarak = Modifier.padding(horizontal = TokenDad.Jarak.j5, vertical = TokenDad.Jarak.j6)
+                    IsiKerangka(judul, keterangan, lebar.then(jarak), isi)
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun IsiKerangka(
+    judul: String,
+    keterangan: String,
+    modifier: Modifier,
+    isi: @Composable ColumnScope.() -> Unit
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)) {
+        Text(
+            text = stringResource(R.string.akses_nama_usaha),
+            modifier = Modifier.padding(bottom = TokenDad.Jarak.j5),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+            Text(
+                text = judul,
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = keterangan,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        isi()
     }
 }
 
@@ -105,8 +150,7 @@ internal fun TeksGalat(teks: String, modifier: Modifier = Modifier) {
         text = teks,
         modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.error,
-        textAlign = TextAlign.Center
+        color = MaterialTheme.colorScheme.error
     )
 }
 
@@ -173,7 +217,7 @@ internal object SaringanKode : InputTransformation {
 internal fun PapanPin(pin: String, onUbah: (String) -> Unit, aktif: Boolean, modifier: Modifier = Modifier) {
     val tambah: (String) -> Unit = { angka -> if (pin.length < HashPin.PANJANG_PIN) onUbah(pin + angka) }
     Column(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
     ) {
@@ -199,7 +243,7 @@ private fun PenandaPin(terisi: Int, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
     ) {
         repeat(HashPin.PANJANG_PIN) { i ->
-            val warna = MaterialTheme.colorScheme.primary
+            val warna = MaterialTheme.colorScheme.onSurface
             val titik = Modifier.size(UKURAN_TITIK_PIN).border(2.dp, warna, CircleShape)
             Box(if (i < terisi) titik.background(warna, CircleShape) else titik)
         }
@@ -213,7 +257,7 @@ private fun TombolAngka(angka: String, aktif: Boolean, onKlik: () -> Unit) {
         enabled = aktif,
         modifier = Modifier.size(UKURAN_TOMBOL_ANGKA),
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(angka, style = MaterialTheme.typography.headlineSmall)

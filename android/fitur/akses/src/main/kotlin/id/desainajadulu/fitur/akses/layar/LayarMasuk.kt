@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -89,6 +90,7 @@ internal fun LayarDuaLangkah(
         TombolTeks(
             teks = stringResource(R.string.akses_kembali_ke_masuk),
             onKlik = onBatal,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
             aktif = !proses.sedangMemproses
         )
     }
