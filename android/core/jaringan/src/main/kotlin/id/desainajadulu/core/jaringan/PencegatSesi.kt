@@ -49,10 +49,10 @@ class PencegatSesi(private val pemegang: PemegangSesi) : Interceptor {
                 KlienApi.json.parseToJsonElement(teks) as? JsonObject
             } catch (_: SerializationException) {
                 null
-            } ?: return null
-        val kode = (objek["kode"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return null
-        val pesan = (objek["pesan"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        return kode to pesan
+            }
+        val kode = (objek?.get("kode") as? JsonPrimitive)?.takeIf { it.isString }?.content
+        val pesan = (objek?.get("pesan") as? JsonPrimitive)?.takeIf { it.isString }?.content
+        return kode?.let { it to pesan }
     }
 
     companion object {
