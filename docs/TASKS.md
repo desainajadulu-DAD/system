@@ -72,7 +72,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 7 | TASK-006 | Komponen dasar Android | G0 · Fondasi | Fondasi | [x] |
 | 8 | TASK-007 | Kerangka navigasi Android dan aturan kembali | G0 · Fondasi | Fondasi | [x] |
 | 9 | TASK-008 | Kerangka web manajemen | G0 · Fondasi | Fondasi | [x] |
-| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] |
+| 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [ ] Menunggu tinjauan Owner |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [ ] |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [ ] |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] |
@@ -423,9 +423,9 @@ Langkah:
 2. Token disimpan terenkripsi; sesi dicabut membawa pengguna ke layar login dengan pesan jelas.
 3. Layar TOTP untuk Owner dan Manager.
 Kriteria selesai:
-- [ ] Alur login, PIN, sidik jari, dan sesi dicabut teruji
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Alur login, PIN, sidik jari, dan sesi dicabut teruji (tes unit `PengelolaAkses`, 20 uji layar `GerbangAksesTest`, dan uji ujung ke ujung `UjiAksesAplikasiTest` di aplikasi internal)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 215 tes unit, build debug; uji di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak `akses` di `server/src/kontrak/akses/`; menunggu persetujuan Owner dan keputusan N9–N15, D11–D12)
 Bergantung pada: TASK-009, TASK-007
 
 ### TASK-018: Layar pengguna, pengaturan, persetujuan (web)
