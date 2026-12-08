@@ -1,0 +1,137 @@
+/* Kolom isian web DAD, setara KolomDad.kt. */
+
+.wadah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dad-jarak-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--dad-huruf-label-kecil-ukuran);
+  font-weight: var(--dad-huruf-label-kecil-tebal);
+  line-height: var(--dad-huruf-label-kecil-tinggi-baris);
+  color: var(--dad-warna-on-surface);
+}
+
+.bingkai {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface-container-lowest);
+  transition: border-color var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard);
+}
+
+.bingkai:focus-within,
+.pratinjauFokus {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+  border-color: var(--dad-warna-primary);
+}
+
+.awalan {
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.masukan {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 46px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.masukan:focus {
+  outline: none;
+}
+
+.masukan::placeholder {
+  color: var(--dad-warna-on-surface-variant);
+  opacity: 1;
+}
+
+.galat .bingkai {
+  border-color: var(--dad-warna-error);
+  border-width: 2px;
+}
+
+.nonaktif .bingkai {
+  border-color: color-mix(in srgb, var(--dad-warna-on-surface) 12%, transparent);
+  background: color-mix(in srgb, var(--dad-warna-on-surface) 4%, transparent);
+}
+
+.nonaktif .masukan,
+.nonaktif .label {
+  color: color-mix(in srgb, var(--dad-warna-on-surface) 38%, transparent);
+}
+
+.memuat .bingkai {
+  background: var(--dad-warna-surface-container-high);
+}
+
+.penanda {
+  display: inline-flex;
+  color: var(--dad-status-selesai-teks);
+}
+
+.penandaGalat {
+  display: inline-flex;
+  color: var(--dad-warna-error);
+}
+
+.keterangan {
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.pesanGalat {
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+  color: var(--dad-warna-error);
+}
+
+.pilihan {
+  appearance: none;
+  cursor: pointer;
+  padding-right: var(--dad-jarak-5);
+}
+
+.panah {
+  position: absolute;
+  right: var(--dad-jarak-2);
+  pointer-events: none;
+  display: inline-flex;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.indikator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--dad-warna-primary);
+  border-right-color: transparent;
+  animation: putar 800ms linear infinite;
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indikator {
+    animation-duration: 2400ms;
+  }
+}

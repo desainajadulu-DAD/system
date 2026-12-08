@@ -1,0 +1,75 @@
+/* Kerangka memuat, layar kosong, dan layar galat, setara KeadaanLayar.kt. */
+
+.kerangka {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dad-jarak-3);
+}
+
+.balok {
+  height: 16px;
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface-container-high);
+  animation: denyut 1200ms var(--dad-animasi-kurva-standard) infinite alternate;
+}
+
+.balok:first-child {
+  width: 60%;
+  height: 20px;
+}
+
+.balok:nth-child(3n) {
+  width: 80%;
+}
+
+@keyframes denyut {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Indikator memuat boleh berulang, tetapi dihentikan bila pengguna meminta animasi dikurangi. */
+@media (prefers-reduced-motion: reduce) {
+  .balok {
+    animation: none;
+  }
+}
+
+.layar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dad-jarak-3);
+  padding: var(--dad-jarak-6) var(--dad-jarak-4);
+  text-align: center;
+}
+
+.ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+}
+
+.ikonGalat {
+  composes: ikon;
+  background: var(--dad-warna-error-container);
+  color: var(--dad-warna-on-error-container);
+}
+
+.judul {
+  margin: 0;
+  font-size: var(--dad-huruf-label-ukuran);
+  font-weight: 600;
+  line-height: var(--dad-huruf-label-tinggi-baris);
+}
+
+.penjelasan {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--dad-warna-on-surface-variant);
+}
