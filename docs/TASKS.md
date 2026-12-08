@@ -438,7 +438,7 @@ Langkah:
 2. Layar pengaturan dengan riwayat perubahan.
 3. Antrean persetujuan dengan detail, setuju atau tolak dengan alasan.
 Kriteria selesai:
-- [ ] Peran selain Owner tidak bisa membuka layar ini (tes Playwright)
+- [ ] Pengguna dan Pengaturan hanya bisa dibuka Owner; antrean persetujuan hanya Owner, Manager, dan Admin (keputusan N16; tes Playwright)
 - [ ] KB-S, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-017, TASK-008
