@@ -5,6 +5,10 @@ import id.desainajadulu.core.data.akses.ApiAksesRepository
 import id.desainajadulu.core.data.akses.FakeAksesRepository
 import id.desainajadulu.core.data.akses.LayananAksesApi
 import id.desainajadulu.core.data.contoh.PembacaContoh
+import id.desainajadulu.core.data.katalog.ApiKatalogRepository
+import id.desainajadulu.core.data.katalog.FakeKatalogRepository
+import id.desainajadulu.core.data.katalog.KatalogRepository
+import id.desainajadulu.core.data.katalog.LayananKatalogApi
 import id.desainajadulu.core.data.kesehatan.ApiKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.FakeKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.KesehatanRepository
@@ -36,5 +40,10 @@ class PabrikRepositori(
     fun akses(): AksesRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeAksesRepository(pembacaContoh)
         SumberData.API -> ApiAksesRepository(retrofit.create(LayananAksesApi::class.java))
+    }
+
+    fun katalog(): KatalogRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> FakeKatalogRepository(pembacaContoh)
+        SumberData.API -> ApiKatalogRepository(retrofit.create(LayananKatalogApi::class.java))
     }
 }
