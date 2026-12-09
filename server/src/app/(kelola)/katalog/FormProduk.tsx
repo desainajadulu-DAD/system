@@ -126,6 +126,8 @@ function susunIsi(isian: Isian, baru: boolean): { ok: true; isi: unknown } | { o
  */
 export function FormProduk({ produk }: { produk: ProdukKelola | null }): ReactNode {
   const baru = produk === null;
+  // Harga dibaca per satuan jual, jadi satuan terkunci begitu ada harga atau usulan harga (N37).
+  const satuanTerkunci = produk !== null && produk.varian.some((v) => v.harga !== null || v.hargaMenunggu !== null);
   const { tampilkan } = useSnackbar();
   const [awal] = useState(() => isianAwal(produk));
   const [isian, setIsian] = useState(awal);
@@ -238,6 +240,8 @@ export function FormProduk({ produk }: { produk: ProdukKelola | null }): ReactNo
             ubah("satuanJual", e.target.value);
           }}
           pesanGalat={galat.satuanJual}
+          nonaktif={satuanTerkunci}
+          alasanNonaktif="Tidak bisa diganti: varian produk ini sudah punya harga atau usulan harga."
           required
         />
         <KolomPilihan

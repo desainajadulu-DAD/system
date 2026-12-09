@@ -36,6 +36,12 @@ async function produk(master: ReturnType<typeof siapkan>["master"], id: string):
   return hasil.data;
 }
 
+async function produkUntuk(master: ReturnType<typeof siapkan>["master"], pelaku: Pelaku, id: string): Promise<ProdukKelola> {
+  const hasil = await master.detail(pelaku, id);
+  if (!hasil.ok) throw new Error(hasil.galat.pesan);
+  return hasil.data;
+}
+
 function varian(p: ProdukKelola, id: string) {
   const v = p.varian.find((x) => x.id === id);
   if (v === undefined) throw new Error(`Varian ${id} tidak ada.`);
@@ -183,6 +189,34 @@ describe("buat dan ubah produk (hanya Owner, keputusan N18a)", () => {
     expect(hasil.data).toMatchObject({ kode: "P01", jalur: "CETAK", nama: "Paperbag Custom Premium", subkategori: "Tas kertas" });
     expect(hasil.data.checklist.find((c) => c.kunci === "ESTIMASI")?.terpenuhi).toBe(true);
     expect(hasil.data.checklist.find((c) => c.kunci === "SATUAN_PRODUKSI")?.terpenuhi).toBe(true);
+  });
+
+  it("satuan jual tidak bisa diganti selama ada varian berharga, agar arti harga dan riwayatnya tidak berubah diam-diam", async () => {
+    const { master } = siapkan();
+    const awal = await produk(master, "prd-p07");
+    const isi = {
+      nama: awal.nama,
+      kategori: awal.kategori,
+      subkategori: awal.subkategori,
+      satuanJual: "LBR",
+      satuanProduksi: awal.satuanProduksi,
+      bolehKasir: awal.bolehKasir,
+      estimasi: awal.estimasi,
+    };
+    const ditolak = await master.ubah(OWNER, "prd-p07", isi);
+    expect(ditolak.ok).toBe(false);
+    if (!ditolak.ok) {
+      expect(ditolak.galat.kode).toBe("SATUAN_JUAL_SUDAH_BERHARGA");
+      expect(ditolak.galat.pesan).toContain("Nota NCR");
+    }
+    expect((await produk(master, "prd-p07")).satuanJual).toBe("BLOK");
+    // Data lain tetap bisa diubah selama satuan jual tidak berganti.
+    const namaBaru = await master.ubah(OWNER, "prd-p07", { ...isi, satuanJual: "BLOK", nama: "Nota NCR 2 ply" });
+    expect(namaBaru.ok && namaBaru.data.nama).toBe("Nota NCR 2 ply");
+    // Produk tanpa harga bebas mengganti satuan jual.
+    const p01 = await produk(master, "prd-p01");
+    const bebas = await master.ubah(OWNER, "prd-p01", { ...isi, nama: p01.nama, kategori: p01.kategori, satuanJual: "SET" });
+    expect(bebas.ok && bebas.data.satuanJual).toBe("SET");
   });
 });
 
@@ -362,6 +396,19 @@ describe("perubahan harga menunggu persetujuan Owner (MST-05)", () => {
 
     const riwayat = await master.riwayatHarga(OWNER, "prd-p04");
     expect(riwayat.ok && riwayat.data.riwayat[0]).toMatchObject({ status: "MENUNGGU", hargaLama: HARGA_DTF_LAMA, berlakuSejak: null });
+  });
+
+  it("usulan yang menunggu hanya terlihat oleh peran alur harga; Periklanan hanya melihat harga berlaku (N34d)", async () => {
+    const { master } = siapkan();
+    await master.ajukanHarga(MANAGER, "prd-p04", "var-p04-dtf", USUL_DTF);
+    for (const pelaku of [OWNER, MANAGER, ADMIN]) {
+      expect(varian(await produkUntuk(master, pelaku, "prd-p04"), "var-p04-dtf").hargaMenunggu).not.toBeNull();
+    }
+    const iklan = await produkUntuk(master, PERIKLANAN, "prd-p04");
+    expect(varian(iklan, "var-p04-dtf").hargaMenunggu).toBeNull();
+    expect(varian(iklan, "var-p04-dtf").harga).toEqual(HARGA_DTF_LAMA);
+    const daftar = await master.daftar(PERIKLANAN);
+    expect(daftar.ok && daftar.data.flatMap((p) => p.varian).every((v) => v.hargaMenunggu === null)).toBe(true);
   });
 
   it("setelah Owner menyetujui: harga baru berlaku dan harga lama tersimpan di riwayat", async () => {

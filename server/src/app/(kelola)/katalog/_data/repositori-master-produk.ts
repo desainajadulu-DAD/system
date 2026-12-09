@@ -159,7 +159,11 @@ export function buatRepositoriMasterProdukContoh({
   }
 
   /** Bentuk kontrak: checklist, adaHarga, dan harga menunggu dihitung dari data tersimpan dan riwayat. */
-  function susun(s: ProdukSimpan): ProdukKelola {
+  /**
+   * `lihatUsulan`: usulan harga yang menunggu (harga, nomor, pemohon) hanya untuk peran alur harga; peran lain
+   * seperti Periklanan hanya melihat harga yang berlaku (keputusan N34d).
+   */
+  function susun(s: ProdukSimpan, lihatUsulan = true): ProdukKelola {
     const varian = s.data.varian.map((v) => {
       const m = menungguUntuk(v.id)?.riwayat;
       const hargaMenunggu =
@@ -172,8 +176,9 @@ export function buatRepositoriMasterProdukContoh({
       { ...s.data, varian: varian.map((v) => ({ ...v, menunggu: v.hargaMenunggu !== null })) },
       s.manual,
     );
+    const tampil = lihatUsulan ? varian : varian.map((v) => ({ ...v, hargaMenunggu: null }));
     return skemaProdukKelola.parse(
-      structuredClone({ ...s.data, adaHarga: varian.some((v) => v.harga !== null), checklist, varian }),
+      structuredClone({ ...s.data, adaHarga: varian.some((v) => v.harga !== null), checklist, varian: tampil }),
     );
   }
 
@@ -243,14 +248,15 @@ export function buatRepositoriMasterProdukContoh({
     async daftar(pelaku) {
       if (!PERAN_LIHAT_KATALOG.has(pelaku.peran)) return gagal("AKSES_DITOLAK");
       await selaraskan();
-      return berhasil([...produk.values()].map(susun).sort((a, b) => a.kode.localeCompare(b.kode)));
+      const lihatUsulan = PERAN_RIWAYAT_HARGA.has(pelaku.peran);
+      return berhasil([...produk.values()].map((p) => susun(p, lihatUsulan)).sort((a, b) => a.kode.localeCompare(b.kode)));
     },
 
     async detail(pelaku, id) {
       if (!PERAN_LIHAT_KATALOG.has(pelaku.peran)) return gagal("AKSES_DITOLAK");
       await selaraskan();
       const siap = cariProduk(id);
-      return siap.ok ? berhasil(susun(siap.simpan)) : siap;
+      return siap.ok ? berhasil(susun(siap.simpan, PERAN_RIWAYAT_HARGA.has(pelaku.peran))) : siap;
     },
 
     async buat(pelaku, isi) {
@@ -287,7 +293,18 @@ export function buatRepositoriMasterProdukContoh({
       if (!siap.ok) return siap;
       const cek = periksaIsi(skemaPermintaanUbahProduk, isi);
       if (!cek.ok) return cek;
-      Object.assign(siap.simpan.data, cek.data);
+      const data = siap.simpan.data;
+      if (cek.data.satuanJual !== data.satuanJual) {
+        // Harga dan riwayat harga dibaca per satuan jual; mengganti satuan diam-diam mengubah arti harga (MST-05).
+        const berharga = data.varian.filter((v) => v.harga !== null || menungguUntuk(v.id) !== undefined);
+        if (berharga.length > 0) {
+          return gagal(
+            "SATUAN_JUAL_SUDAH_BERHARGA",
+            `Satuan jual ${data.satuanJual} tidak bisa diganti karena varian ${berharga.map((v) => v.nama).join(", ")} sudah punya harga atau usulan harga.`,
+          );
+        }
+      }
+      Object.assign(data, cek.data);
       return berhasil(susun(siap.simpan));
     },
 

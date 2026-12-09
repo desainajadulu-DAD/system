@@ -83,6 +83,10 @@ const KATALOG_GALAT = {
     pesan: "Checklist aktivasi belum lengkap. Lengkapi semua butir sebelum mengaktifkan produk.",
   },
   STATUS_PRODUK_TIDAK_SESUAI: { status: 409, pesan: "Status produk saat ini tidak memungkinkan tindakan ini." },
+  SATUAN_JUAL_SUDAH_BERHARGA: {
+    status: 409,
+    pesan: "Satuan jual tidak bisa diganti karena varian produk ini sudah punya harga atau usulan harga.",
+  },
   PRODUK_SUDAH_DIPAKAI: {
     status: 409,
     pesan: "Produk yang sudah dipakai transaksi tidak bisa dihapus. Nonaktifkan saja.",

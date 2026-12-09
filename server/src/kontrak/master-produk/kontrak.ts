@@ -341,7 +341,10 @@ export const endpointBuatProduk = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsProdukKelola>;
 
-/** PATCH /api/v1/master/produk/{id} — ubah data produk; kode dan jalur tidak bisa diubah (Owner). */
+/**
+ * PATCH /api/v1/master/produk/{id} — ubah data produk; kode dan jalur tidak bisa diubah (Owner). Satuan jual
+ * terkunci selama ada varian berharga atau usulan harga menunggu, karena harga dan riwayatnya dibaca per satuan jual.
+ */
 export const endpointUbahProduk = {
   id: "ubahProduk",
   metode: "PATCH",
@@ -349,7 +352,7 @@ export const endpointUbahProduk = {
   ringkasan: "Ubah data produk",
   permintaan: skemaPermintaanUbahProduk,
   respons: { status: 200, deskripsi: "Produk sesudah diubah", skema: skemaResponsProdukKelola },
-  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "SATUAN_JUAL_SUDAH_BERHARGA"],
   contoh: [
     { nama: "permintaan", jenis: "permintaan", berkas: "ubah-permintaan.json", data: contohUbahPermintaan },
     { nama: "berhasil", jenis: "berhasil", berkas: "ubah-berhasil.json", data: contohUbahBerhasil },

@@ -14668,6 +14668,33 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Galat: SATUAN_JUAL_SUDAH_BERHARGA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "SATUAN_JUAL_SUDAH_BERHARGA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
           }
         },
         "parameters": [

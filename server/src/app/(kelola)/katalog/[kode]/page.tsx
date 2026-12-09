@@ -31,10 +31,10 @@ export function generateMetadata(): { title: string } {
   return { title: "Rincian produk · Sistem DAD" };
 }
 
-const KOLOM_VARIAN: KolomTabel[] = ["Varian", "MOQ", "Kelipatan", "Harga berlaku", "Usulan harga", "Aksi"].map((judul) => ({
-  kunci: judul,
-  judul,
-}));
+function kolomVarian(alurHarga: boolean): KolomTabel[] {
+  const judul = ["Varian", "MOQ", "Kelipatan", "Harga berlaku", ...(alurHarga ? ["Usulan harga", "Aksi"] : [])];
+  return judul.map((j) => ({ kunci: j, judul: j }));
+}
 
 function teksEstimasi(p: ProdukKelola): string {
   if (p.estimasi === null) return "Belum ditetapkan";
@@ -65,11 +65,31 @@ function SelUsulan({ v, satuan, pelaku }: { v: VarianKelola; satuan: string; pel
   );
 }
 
+function SelAksiVarian({ v, kelola, ajukan, href }: { v: VarianKelola; kelola: boolean; ajukan: boolean; href: string }): ReactNode {
+  const labelHarga = kelola ? "Ubah harga" : "Usulkan harga";
+  return (
+    <div className={gaya.aksiBaris}>
+      {kelola ? (
+        <TautanLembar href={`${href}?varian=${v.id}`} className={gaya.chipSaring} aria-label={`Ubah varian ${v.nama}`}>
+          Ubah varian
+        </TautanLembar>
+      ) : null}
+      {ajukan && v.hargaMenunggu === null ? (
+        <TautanLembar href={`${href}?harga=${v.id}`} className={gaya.chipSaring} aria-label={`${labelHarga} ${v.nama}`}>
+          {labelHarga}
+        </TautanLembar>
+      ) : null}
+    </div>
+  );
+}
+
 function TabelVarian({ p, pelaku, href }: { p: ProdukKelola; pelaku: Pelaku; href: string }): ReactNode {
   const kelola = PERAN_KELOLA_PRODUK.has(pelaku.peran);
   const ajukan = PERAN_AJUKAN_HARGA.has(pelaku.peran) && p.status !== "NONAKTIF";
+  // Peran di luar alur harga (Periklanan) hanya melihat harga yang berlaku, tanpa usulan (keputusan N34d).
+  const alurHarga = PERAN_RIWAYAT_HARGA.has(pelaku.peran);
   return (
-    <Tabel keterangan="Varian dan harga" kolom={KOLOM_VARIAN}>
+    <Tabel keterangan="Varian dan harga" kolom={kolomVarian(alurHarga)}>
       {p.varian.map((v) => (
         <tr key={v.id} data-testid={`varian-${v.id}`}>
           <td>
@@ -81,23 +101,16 @@ function TabelVarian({ p, pelaku, href }: { p: ProdukKelola; pelaku: Pelaku; hre
             {v.kelipatan === null ? <span className={gaya.samar}>Bebas</span> : `${String(v.kelipatan)} ${p.satuanJual}`}
           </td>
           <td data-testid="harga-berlaku">{teksHarga(v.harga, p.satuanJual)}</td>
-          <td>
-            <SelUsulan v={v} satuan={p.satuanJual} pelaku={pelaku} />
-          </td>
-          <td>
-            <div className={gaya.aksiBaris}>
-              {kelola ? (
-                <TautanLembar href={`${href}?varian=${v.id}`} className={gaya.chipSaring} aria-label={`Ubah varian ${v.nama}`}>
-                  Ubah varian
-                </TautanLembar>
-              ) : null}
-              {ajukan && v.hargaMenunggu === null ? (
-                <TautanLembar href={`${href}?harga=${v.id}`} className={gaya.chipSaring} aria-label={`Ubah harga ${v.nama}`}>
-                  {kelola ? "Ubah harga" : "Usulkan harga"}
-                </TautanLembar>
-              ) : null}
-            </div>
-          </td>
+          {alurHarga ? (
+            <>
+              <td>
+                <SelUsulan v={v} satuan={p.satuanJual} pelaku={pelaku} />
+              </td>
+              <td>
+                <SelAksiVarian v={v} kelola={kelola} ajukan={ajukan} href={href} />
+              </td>
+            </>
+          ) : null}
         </tr>
       ))}
     </Tabel>
