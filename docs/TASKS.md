@@ -81,7 +81,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] |
+| 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner |
 | 20 | TASK-023 | Layar master produk dan harga (web) | G1 · Katalog dan harga | Frontend | [ ] |
 | 21 | TASK-019 | Master satuan dan konversi | G1 · Katalog dan harga | Backend | [ ] |
 | 22 | TASK-020 | Master produk dan data awal P01–W06 | G1 · Katalog dan harga | Backend | [ ] |
@@ -499,9 +499,9 @@ Langkah:
 1. Daftar produk dengan saring jalur dan kategori; detail produk dengan MOQ, durasi, varian.
 2. Kalkulator dengan isian ukuran dan jumlah; pesan galat bila di bawah MOQ.
 Kriteria selesai:
-- [ ] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021 (`KalkulatorHargaContohTest` membandingkan repositori palsu dengan setiap pasangan permintaan-hasil kontrak: banner 300 × 100 cm Rp75.000, stiker A3, nota 40 blok Rp600.000, kaos DTF 1 pcs ditolak MOQ; harga contoh rekaan, lihat N31)
+- [ ] KB-A, KB-L, KB-G (gerbang lokal lulus: ktlint, detekt, 299 tes unit dan Compose Android, uji navigasi kembali katalog; tangkapan layar Robolectric HP, tablet, gelap. Uji manual di HP asli dan tablet, GitHub Actions, dan tinjauan Owner belum)
+- [ ] KB-F (kontrak `server/src/kontrak/katalog/` dan data contoh lolos skema; layar memakai repositori palsu; menunggu persetujuan tampilan dari Owner dan keputusan N31–N33)
 Bergantung pada: TASK-016
 
 ### TASK-023: Layar master produk dan harga (web)
