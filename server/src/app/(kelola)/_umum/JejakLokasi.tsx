@@ -9,7 +9,12 @@ import gaya from "./kelola.module.css";
 
 const LABEL_KHUSUS: Partial<Record<string, string>> = { "galeri-komponen": "Galeri komponen" };
 /** Label potongan alamat di bawah modul yang bukan nomor atau kode data. */
-const LABEL_ANAK: Partial<Record<string, string>> = { baru: "Baru", riwayat: "Riwayat perubahan" };
+const LABEL_ANAK: Partial<Record<string, string>> = {
+  baru: "Baru",
+  riwayat: "Riwayat perubahan",
+  ubah: "Ubah",
+  "riwayat-harga": "Riwayat harga",
+};
 
 function labelPotongan(potongan: string, indeks: number): string {
   if (indeks === 0) return cariModul(potongan)?.label ?? LABEL_KHUSUS[potongan] ?? potongan;

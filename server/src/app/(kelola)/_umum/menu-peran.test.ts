@@ -67,4 +67,12 @@ describe("menu bilah samping per peran", () => {
       expect(punyaAkses(peran, "persetujuan"), peran).toBe(boleh.has(peran));
     }
   });
+
+  // Keputusan N33 dan N34 (TASK-023): Katalog dan harga sama dengan izin MST LIHAT di server.
+  it("Katalog dan harga untuk Owner, Manager, Admin, dan Periklanan saja", () => {
+    const boleh = new Set(["OWNER", "MANAGER", "ADMIN", "PERIKLANAN"]);
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "katalog"), peran).toBe(boleh.has(peran));
+    }
+  });
 });

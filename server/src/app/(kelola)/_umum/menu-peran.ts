@@ -99,7 +99,19 @@ const MENU_PERAN: Record<Exclude<PeranInternal, "OWNER">, readonly KodeModul[]> 
   // kehadirannya sendiri; Manager juga menyetujui izin di modul yang sama.
   // Verifikasi, tutup kasir, pengeluaran, penggajian (draf), tutup pesanan, laporan.
   // Antrean persetujuan: Manager memeriksa sebelum Owner menyetujui (keputusan N16, workflow-tim.md bagian 6).
-  MANAGER: ["beranda", "pesanan", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
+  // Katalog: melihat dan mengusulkan perubahan harga, sama dengan izin MST LIHAT di server (keputusan N33, N34).
+  MANAGER: [
+    "beranda",
+    "pesanan",
+    "pembayaran",
+    "kasir",
+    "pengeluaran",
+    "katalog",
+    "absensi",
+    "penggajian",
+    "persetujuan",
+    "laporan",
+  ],
   // Pelanggan, penawaran (butuh kalkulator di katalog), kasir, pencatatan pembayaran, SPK, QC dan serah terima printshop.
   ADMIN: [
     "beranda",
