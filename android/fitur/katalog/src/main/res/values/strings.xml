@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Umum -->
+    <string name="katalog_kembali">Kembali</string>
+    <string name="katalog_judul">Katalog dan harga</string>
+    <string name="katalog_belum_ditetapkan">Belum ditetapkan</string>
+    <string name="katalog_harga_lewat_penawaran">Harga lewat penawaran</string>
+    <string name="katalog_galat_jaringan">Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.</string>
+    <string name="katalog_galat_umum">Terjadi kesalahan. Coba lagi beberapa saat lagi.</string>
+
+    <!-- Jalur dan status produk (MST-02) -->
+    <string name="katalog_jalur_cetak">Cetak</string>
+    <string name="katalog_jalur_proyek">Proyek</string>
+    <string name="katalog_status_draf">Draf</string>
+    <string name="katalog_status_perlu_verifikasi">Perlu verifikasi</string>
+    <string name="katalog_status_aktif">Aktif</string>
+    <string name="katalog_status_nonaktif">Nonaktif</string>
+
+    <!-- Daftar produk -->
+    <string name="katalog_saringan">Saringan produk</string>
+    <string name="katalog_saringan_semua">Semua</string>
+    <string name="katalog_kategori_chip">Kategori: %1$s</string>
+    <string name="katalog_kategori_judul">Pilih kategori</string>
+    <string name="katalog_kategori_semua">Semua kategori</string>
+    <string name="katalog_kartu_keterangan">%1$s · %2$s · %3$s</string>
+    <string name="katalog_kosong_judul">Belum ada produk</string>
+    <string name="katalog_kosong_keterangan">Produk yang ditambahkan di web manajemen akan tampil di sini.</string>
+    <string name="katalog_kosong_saringan_keterangan">Tidak ada produk yang cocok dengan saringan ini.</string>
+    <string name="katalog_kosong_aksi">Hapus saringan</string>
+
+    <!-- Detail produk -->
+    <string name="katalog_detail_kode">Kode</string>
+    <string name="katalog_detail_jalur">Jalur</string>
+    <string name="katalog_detail_kategori">Kategori</string>
+    <string name="katalog_detail_satuan">Satuan jual</string>
+    <string name="katalog_detail_status">Status</string>
+    <string name="katalog_detail_estimasi">Estimasi pengerjaan</string>
+    <string name="katalog_detail_varian">Varian</string>
+    <string name="katalog_detail_moq">MOQ</string>
+    <string name="katalog_detail_kelipatan">Kelipatan pesanan</string>
+    <string name="katalog_detail_harga">Harga</string>
+    <string name="katalog_estimasi_hari_kerja">%1$d–%2$d hari kerja</string>
+    <string name="katalog_estimasi_minggu">%1$d–%2$d minggu</string>
+    <string name="katalog_moq">Minimal %1$d %2$s</string>
+    <string name="katalog_kelipatan">Kelipatan %1$d %2$s</string>
+    <string name="katalog_harga_per_m2">%1$s per m²</string>
+    <string name="katalog_harga_per_satuan">%1$s per %2$s</string>
+    <string name="katalog_tingkat_rentang">%1$d–%2$d %3$s: %4$s</string>
+    <string name="katalog_tingkat_terbuka">Mulai %1$d %2$s: %3$s</string>
+    <string name="katalog_hitung_harga">Hitung harga</string>
+    <string name="katalog_alasan_tanpa_harga">Belum ada harga resmi. Buat penawaran untuk produk ini.</string>
+
+    <!-- Kalkulator (MST-07) -->
+    <string name="kalkulator_judul">Hitung harga</string>
+    <string name="kalkulator_varian">Varian</string>
+    <string name="kalkulator_lebar">Lebar (cm)</string>
+    <string name="kalkulator_tinggi">Tinggi (cm)</string>
+    <string name="kalkulator_jumlah">Jumlah (%1$s)</string>
+    <string name="kalkulator_hitung">Hitung</string>
+    <string name="kalkulator_total">Total harga</string>
+    <string name="kalkulator_rincian_m2">%1$s m² × %2$s per m² × %3$d %4$s</string>
+    <string name="kalkulator_rincian_satuan">%1$d %2$s × %3$s</string>
+    <string name="kalkulator_pembulatan_sementara">Pembulatan sementara: ke rupiah terdekat, menunggu keputusan Owner (N4).</string>
+    <string name="kalkulator_pembulatan_rupiah_terdekat">Dibulatkan ke rupiah terdekat.</string>
+    <string name="kalkulator_pembulatan_rupiah_atas">Dibulatkan ke atas ke rupiah penuh.</string>
+    <string name="kalkulator_pembulatan_ratusan">Dibulatkan ke ratusan rupiah.</string>
+    <string name="kalkulator_galat_jumlah_kosong">Isi jumlah dulu.</string>
+    <string name="kalkulator_galat_jumlah_maksimal">Jumlah paling banyak 1.000.000 per hitungan.</string>
+    <string name="kalkulator_galat_ukuran_kosong">Isi lebar dan tinggi dalam cm.</string>
+    <string name="kalkulator_galat_ukuran_maksimal">Lebar dan tinggi paling besar 10.000 cm.</string>
+</resources>
