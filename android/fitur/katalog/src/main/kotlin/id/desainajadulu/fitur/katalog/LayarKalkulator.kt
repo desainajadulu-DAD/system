@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -207,7 +207,10 @@ private fun KolomAngka(
     pesanGalat: String? = null,
     akhir: Boolean = false
 ) {
-    val status: TextFieldState = rememberTextFieldState(nilai)
+    // Sumber kebenaran isian adalah ViewModel (tersimpan di SavedStateHandle). Status kolom tidak disimpan
+    // terpisah: bila dipulihkan sendiri, LaunchedEffect(nilai) di komposisi baru bisa menimpanya dengan nilai
+    // ViewModel yang berbeda, dan isian hilang setelah layar diputar.
+    val status: TextFieldState = remember { TextFieldState(nilai) }
     LaunchedEffect(status) { snapshotFlow { status.text.toString() }.collect(onUbah) }
     LaunchedEffect(nilai) {
         if (status.text.toString() != nilai) status.edit { replace(0, length, nilai) }
