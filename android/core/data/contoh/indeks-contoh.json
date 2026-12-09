@@ -374,6 +374,33 @@
           "berkas": "persetujuan/keputusan-diri-sendiri.json"
         }
       ]
+    },
+    "jejak-audit": {
+      "cariJejakAudit": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "jejak-audit/cari-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "jejak-audit/cari-berhasil.json"
+        },
+        {
+          "nama": "rentang-salah",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "jejak-audit/cari-rentang-salah.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "jejak-audit/akses-ditolak.json"
+        }
+      ]
     }
   }
 }

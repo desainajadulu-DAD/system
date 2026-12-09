@@ -1,0 +1,38 @@
+{
+  "jejak": [
+    {
+      "id": "0b7e9d2c-41a5-4f3e-8c6d-2a1b0c9d8e7f",
+      "waktu": "2026-12-08T14:05:12+07:00",
+      "tindakan": "AKUN_DIBLOKIR",
+      "pelaku": { "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "nama": "Surya" },
+      "objek": { "jenis": "pengguna", "id": "6f1c2a4e-8b3d-4c7a-9e21-5d4b3a2c1f00" },
+      "dataSebelum": { "status": "AKTIF" },
+      "dataSesudah": { "status": "DIBLOKIR" },
+      "alasan": "HP karyawan hilang di jalan",
+      "namaPerangkat": "Laptop kantor"
+    },
+    {
+      "id": "5c4d3e2f-1a0b-4c9d-8e7f-6a5b4c3d2e1f",
+      "waktu": "2026-12-08T09:12:40+07:00",
+      "tindakan": "AKUN_TERKUNCI",
+      "pelaku": { "id": "6f1c2a4e-8b3d-4c7a-9e21-5d4b3a2c1f00", "nama": "Rina" },
+      "objek": { "jenis": "pengguna", "id": "6f1c2a4e-8b3d-4c7a-9e21-5d4b3a2c1f00" },
+      "dataSebelum": null,
+      "dataSesudah": { "terkunciSampai": "2026-12-08T09:27:40+07:00" },
+      "alasan": null,
+      "namaPerangkat": null
+    },
+    {
+      "id": "9a8b7c6d-5e4f-4a3b-9c1d-0e9f8a7b6c5d",
+      "waktu": "2026-12-08T09:12:40+07:00",
+      "tindakan": "MASUK_GAGAL",
+      "pelaku": { "id": "6f1c2a4e-8b3d-4c7a-9e21-5d4b3a2c1f00", "nama": "Rina" },
+      "objek": { "jenis": "pengguna", "id": "6f1c2a4e-8b3d-4c7a-9e21-5d4b3a2c1f00" },
+      "dataSebelum": null,
+      "dataSesudah": { "gagalMasukBerturut": 5 },
+      "alasan": null,
+      "namaPerangkat": "Samsung A15"
+    }
+  ],
+  "berikutnya": "1042"
+}
