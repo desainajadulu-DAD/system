@@ -80,7 +80,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
+| 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] |
 | 20 | TASK-023 | Layar master produk dan harga (web) | G1 · Katalog dan harga | Frontend | [ ] |
 | 21 | TASK-019 | Master satuan dan konversi | G1 · Katalog dan harga | Backend | [ ] |
@@ -407,10 +407,10 @@ Langkah:
 2. Jenis persetujuan dari `docs/workflow-tim.md` bagian 6 dan blueprint bagian 9; batas nominal dari pengaturan.
 3. Pemanggil (misalnya penawaran) menunggu status `DISETUJUI` sebelum lanjut; notifikasi ke Owner disiapkan sebagai kejadian.
 Kriteria selesai:
-- [ ] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09)
-- [ ] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-017, TASK-018 tersambung ke API, tes kontrak lulus)
+- [x] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09) (diperiksa server `putuskanPersetujuan` dan `CHECK langkah_persetujuan_pemohon_bukan_penyetuju`; Manager pemohon langsung diteruskan ke Owner)
+- [x] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01) (`ajukanPersetujuan` membandingkan dengan pengaturan `batas_persetujuan_owner` yang berlaku saat diajukan; Rp30.000 tidak masuk, Rp30.001 masuk; gerbang pemanggil `pastikanDisetujui`; kejadian `PERSETUJUAN_DIBUTUHKAN` untuk Owner di tabel `kejadian`)
+- [ ] KB-S, KB-D, KB-G (gerbang lokal lulus: lint, tsc, 886 tes, audit 0 kerentanan, migrasi 0011–0013 maju-mundur; GitHub Actions dan tinjauan Owner belum. Keputusan N29 menunggu Owner)
+- [ ] KB-K (API `/api/v1/persetujuan` memenuhi kontrak tanpa mengubah bentuknya dan tes kontrak lulus; layar TASK-017 dan TASK-018 **belum** tersambung karena web dan Android belum punya login berbasis sesi, lihat N30)
 Bergantung pada: TASK-015
 
 ### TASK-017: Login, PIN, dan sidik jari Android
