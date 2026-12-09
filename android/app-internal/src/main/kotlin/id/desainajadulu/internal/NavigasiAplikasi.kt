@@ -5,6 +5,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -13,11 +14,11 @@ import androidx.navigation.compose.rememberNavController
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.internal.layar.LayarBeranda
-import id.desainajadulu.internal.layar.LayarLainnya
 import id.desainajadulu.internal.layar.LayarSegera
 import id.desainajadulu.internal.navigasi.KerangkaAplikasi
 import id.desainajadulu.internal.navigasi.PeranInternal
 import id.desainajadulu.internal.navigasi.Rute
+import id.desainajadulu.internal.navigasi.grafLainnya
 import id.desainajadulu.internal.navigasi.grafPesanan
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
@@ -37,6 +38,9 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
     val peran = PeranInternal.dariKode(pengguna.peran)
     val aktivitas = LocalActivity.current
     val keluar: () -> Unit = onKeluar ?: { aktivitas?.finish() }
+    // Satu pabrik repositori milik aplikasi: sumber data (contoh atau API) dan token sesi ikut darinya.
+    val konteks = LocalContext.current
+    val katalog = remember { (konteks.applicationContext as AplikasiDadTim).pabrikRepositori.katalog() }
 
     KerangkaAplikasi(pengendali, menuUntukPeran(peran), statusSnackbar) { modifier ->
         NavHost(navController = pengendali, startDestination = Rute.GRAF_BERANDA, modifier = modifier) {
@@ -54,9 +58,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                     LayarSegera(stringResource(R.string.menu_produksi), stringResource(R.string.produksi_keterangan))
                 }
             }
-            navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
-                composable(Rute.LAINNYA) { LayarLainnya(pengguna, peran, onKeluarAkun) }
-            }
+            grafLainnya(pengendali, pengguna, peran, katalog, onKeluarAkun)
         }
     }
 }

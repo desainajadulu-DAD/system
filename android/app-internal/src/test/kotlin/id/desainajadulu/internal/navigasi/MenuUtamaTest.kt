@@ -45,4 +45,15 @@ class MenuUtamaTest {
             assertTrue(peran.name, MenuUtama.KASIR in menuUntukPeran(peran))
         }
     }
+
+    @Test
+    fun `katalog dan harga hanya untuk peran yang punya izin lihat MST`() {
+        // Sama dengan migrasi 0005: OWNER, MANAGER, ADMIN, dan PERIKLANAN boleh melihat master data (MST).
+        val boleh = PeranInternal.entries.filter { bolehBukaKatalog(it) }
+        assertEquals(
+            listOf(PeranInternal.OWNER, PeranInternal.MANAGER, PeranInternal.ADMIN, PeranInternal.PERIKLANAN),
+            boleh
+        )
+        assertFalse(bolehBukaKatalog(null))
+    }
 }

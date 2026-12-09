@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -94,5 +95,19 @@ class NavigasiAplikasiTest {
         aturanCompose.onNode(hasText("Lainnya") and hasAnyAncestor(hasTestTag(TAG_REL_NAVIGASI))).performClick()
         val lebar = aturanCompose.onNodeWithText("Keluar dari akun").getUnclippedBoundsInRoot().width
         assertTrue("Lebar tombol $lebar melebihi 480 dp", lebar <= 480.dp)
+    }
+
+    @Test
+    fun `katalog dan harga tampil di Lainnya untuk periklanan, tidak untuk desainer`() {
+        pasang("PERIKLANAN")
+        aturanCompose.onNode(itemMenu("Lainnya")).performClick()
+        aturanCompose.onNodeWithText("Katalog dan harga").assertIsDisplayed()
+    }
+
+    @Test
+    fun `desainer tidak melihat katalog dan harga`() {
+        pasang("DESAINER")
+        aturanCompose.onNode(itemMenu("Lainnya")).performClick()
+        aturanCompose.onAllNodesWithText("Katalog dan harga").assertCountEquals(0)
     }
 }

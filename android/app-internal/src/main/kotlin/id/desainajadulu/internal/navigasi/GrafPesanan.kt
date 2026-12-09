@@ -38,7 +38,7 @@ const val KUNCI_ADA_PERUBAHAN = "ada_perubahan"
  * Aksi navigasi hanya dijalankan bila layar ini masih teratas dan aktif. Tanpa penjaga ini,
  * ketukan ganda selama animasi transisi bisa menutup dua layar sekaligus (aturan 3.1 butir 1).
  */
-private fun NavBackStackEntry.masihAktif(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
+internal fun NavBackStackEntry.masihAktif(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
 
 /**
  * Graf menu Pesanan: daftar → detail → ubah catatan. Detail juga bisa dibuka dari notifikasi lewat

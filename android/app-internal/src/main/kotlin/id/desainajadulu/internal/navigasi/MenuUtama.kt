@@ -39,6 +39,16 @@ private val MENU_PERAN: Map<PeranInternal, Set<MenuUtama>> =
     )
 
 /**
+ * Peran yang punya izin lihat master data (MST) di server (migrasi 0005): katalog untuk penawaran, kasir, dan
+ * konten. Server tetap memeriksa izin; ini hanya menyembunyikan pintu yang pasti ditolak.
+ */
+private val PERAN_KATALOG =
+    setOf(PeranInternal.OWNER, PeranInternal.MANAGER, PeranInternal.ADMIN, PeranInternal.PERIKLANAN)
+
+/** `true` bila [peran] boleh membuka Katalog dan harga dari menu Lainnya. Peran yang belum dikenal: tidak. */
+fun bolehBukaKatalog(peran: PeranInternal?): Boolean = peran in PERAN_KATALOG
+
+/**
  * Menu untuk [peran]. Peran yang belum dikenal aplikasi (`null`, misalnya peran baru di server) hanya mendapat
  * Beranda dan Lainnya, sesuai prinsip akses seminimal mungkin.
  */
