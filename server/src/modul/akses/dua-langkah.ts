@@ -8,6 +8,7 @@ import {
   type ResponsPendaftaranDuaLangkah,
   type SesiBaru,
 } from "@/kontrak/akses/kontrak";
+import { catatAudit } from "@/modul/audit/catat";
 import { buatGalat, type KodeGalat } from "@/umum/galat";
 import { waktuWib } from "@/umum/waktu";
 import { akibatGagalMasuk } from "./aturan-masuk";
@@ -135,11 +136,12 @@ export async function daftarDuaLangkah(
       )
       .execute();
 
-    opsi.catatAudit({
-      jenis: "DUA_LANGKAH_DIDAFTARKAN",
-      penggunaId: tantangan.pengguna_id,
+    await catatAudit(trx, {
+      tindakan: "DUA_LANGKAH_DIDAFTARKAN",
       pelakuId: tantangan.pengguna_id,
-      rincian: { namaPerangkat: tantangan.nama_perangkat },
+      jenisObjek: "pengguna",
+      objekId: tantangan.pengguna_id,
+      namaPerangkat: tantangan.nama_perangkat,
     });
 
     const base32 = enkodeBase32(rahasia);
@@ -237,14 +239,17 @@ export async function verifikasiDuaLangkah(
         .set({ gagal_masuk_berturut: akibat.gagalBerturut, terkunci_sampai: akibat.terkunciSampai })
         .where("id", "=", penggunaId)
         .execute();
-      opsi.catatAudit({
-        jenis: "DUA_LANGKAH_GAGAL",
-        penggunaId,
+      // Seperti salah kata sandi, transaksi tetap disimpan sehingga catatan ini ikut tersimpan.
+      await catatAudit(trx, {
+        tindakan: "DUA_LANGKAH_GAGAL",
         pelakuId: penggunaId,
-        rincian: {
-          gagalBerturut: tantangan.gagal_masuk_berturut + 1,
+        jenisObjek: "pengguna",
+        objekId: penggunaId,
+        dataSesudah: {
+          gagalMasukBerturut: tantangan.gagal_masuk_berturut + 1,
           cara: "kode" in data ? "TOTP" : "KODE_CADANGAN",
         },
+        namaPerangkat: tantangan.nama_perangkat,
       });
       if (akibat.terkunciSampai === null) return { jenis: "galat", kode: "KODE_VERIFIKASI_SALAH" };
       // Akun terkunci: tantangan ini batal, jadi setelah kunci habis pengguna wajib masuk lagi dengan kata sandi.
@@ -253,11 +258,12 @@ export async function verifikasiDuaLangkah(
         .set({ dipakai_pada: sql`now()`, diubah_pada: sql`now()`, diubah_oleh: penggunaId, versi: sql`versi + 1` })
         .where("id", "=", tantangan.id)
         .execute();
-      opsi.catatAudit({
-        jenis: "AKUN_TERKUNCI",
-        penggunaId,
+      await catatAudit(trx, {
+        tindakan: "AKUN_TERKUNCI",
         pelakuId: penggunaId,
-        rincian: { terkunciSampai: waktuWib(akibat.terkunciSampai) },
+        jenisObjek: "pengguna",
+        objekId: penggunaId,
+        dataSesudah: { terkunciSampai: waktuWib(akibat.terkunciSampai) },
       });
       return { jenis: "galat", kode: "AKUN_TERKUNCI" };
     }
@@ -274,22 +280,23 @@ export async function verifikasiDuaLangkah(
       .execute();
     const sesi = await buatSesiBaru(trx, penggunaId, tantangan.nama_perangkat, opsi.masaSesiHari);
 
+    const objek = { pelakuId: penggunaId, jenisObjek: "pengguna", objekId: penggunaId } as const;
     if (cocok.baruAktif) {
-      opsi.catatAudit({ jenis: "DUA_LANGKAH_DIAKTIFKAN", penggunaId, pelakuId: penggunaId });
+      await catatAudit(trx, { ...objek, tindakan: "DUA_LANGKAH_DIAKTIFKAN", namaPerangkat: tantangan.nama_perangkat });
     }
     if (cocok.sisaKodeCadangan !== undefined) {
-      opsi.catatAudit({
-        jenis: "KODE_CADANGAN_DIPAKAI",
-        penggunaId,
-        pelakuId: penggunaId,
-        rincian: { sisaKodeCadangan: cocok.sisaKodeCadangan },
+      await catatAudit(trx, {
+        ...objek,
+        tindakan: "KODE_CADANGAN_DIPAKAI",
+        dataSesudah: { sisaKodeCadangan: cocok.sisaKodeCadangan },
+        namaPerangkat: tantangan.nama_perangkat,
       });
     }
-    opsi.catatAudit({
-      jenis: "MASUK_BERHASIL",
-      penggunaId,
-      pelakuId: penggunaId,
-      rincian: { namaPerangkat: tantangan.nama_perangkat, cara: cocok.cara },
+    await catatAudit(trx, {
+      ...objek,
+      tindakan: "MASUK_BERHASIL",
+      dataSesudah: { cara: cocok.cara },
+      namaPerangkat: tantangan.nama_perangkat,
     });
 
     return {

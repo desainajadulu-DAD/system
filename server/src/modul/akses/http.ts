@@ -1,14 +1,13 @@
 import { bacaKonfigurasi, bacaKunciDuaLangkah } from "@/umum/konfigurasi";
 import { buatGalat } from "@/umum/galat";
 import type { OpsiDuaLangkah } from "./dua-langkah";
-import { catatAuditSementara } from "./jejak-sementara";
 import type { OpsiSesi } from "./sesi";
 
 /** Bantuan route handler modul akses. */
 
-/** Opsi layanan sesi untuk server yang berjalan: masa sesi dari konfigurasi, audit ke pencatat sementara. */
+/** Opsi layanan sesi untuk server yang berjalan: masa sesi dari konfigurasi. Audit ditulis lewat `catatAudit()`. */
 export function opsiServer(): OpsiSesi {
-  return { masaSesiHari: bacaKonfigurasi().masaSesiHari, catatAudit: catatAuditSementara };
+  return { masaSesiHari: bacaKonfigurasi().masaSesiHari };
 }
 
 /** Opsi endpoint dua langkah: opsi sesi ditambah kunci rahasia TOTP dari `DUA_LANGKAH_KUNCI`. */

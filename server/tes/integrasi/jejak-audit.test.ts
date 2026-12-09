@@ -192,11 +192,11 @@ describe("catatAudit() di transaksi yang sama dengan tindakan (R10)", () => {
   });
 
   it("kata biasa yang mirip tidak ikut ditolak", async () => {
-    await expect(
-      denganTransaksi(db, (trx) =>
-        catatAudit(trx, { ...entriBlokir(), dataSesudah: { sisaKodeCadangan: 9, pinjaman: 1, spinner: "x" } }),
-      ),
-    ).resolves.toMatchObject({ id: expect.any(String) });
+    const { id } = await denganTransaksi(db, (trx) =>
+      catatAudit(trx, { ...entriBlokir(), dataSesudah: { sisaKodeCadangan: 9, pinjaman: 1, spinner: "x" } }),
+    );
+    const baris = await db.selectFrom("jejak_audit").select("data_sesudah").where("id", "=", id).executeTakeFirstOrThrow();
+    expect(baris.data_sesudah).toEqual({ sisaKodeCadangan: 9, pinjaman: 1, spinner: "x" });
   });
 });
 

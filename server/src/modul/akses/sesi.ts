@@ -6,11 +6,11 @@ import {
   skemaPeran,
   type ResponsMasuk,
 } from "@/kontrak/akses/kontrak";
+import { catatAudit } from "@/modul/audit/catat";
 import { buatGalat, type KodeGalat } from "@/umum/galat";
 import { waktuWib } from "@/umum/waktu";
 import { akibatGagalMasuk } from "./aturan-masuk";
 import { cocokkanKataSandi, hashKataSandi } from "./kata-sandi";
-import type { PencatatAudit } from "./jejak-sementara";
 import { buatToken, hashToken } from "./token-sesi";
 
 /**
@@ -21,7 +21,6 @@ import { buatToken, hashToken } from "./token-sesi";
 export interface OpsiSesi {
   /** Masa berlaku sesi dalam hari (keputusan N12, dari `SESI_MASA_BERLAKU_HARI`). */
   masaSesiHari: number;
-  catatAudit: PencatatAudit;
 }
 
 /** Peran yang wajib verifikasi dua langkah sebelum mendapat sesi (AKS-03). */
@@ -128,18 +127,22 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
         .set({ gagal_masuk_berturut: akibat.gagalBerturut, terkunci_sampai: akibat.terkunciSampai })
         .where("id", "=", akun.id)
         .execute();
-      opsi.catatAudit({
-        jenis: "MASUK_GAGAL",
-        penggunaId: akun.id,
+      // Transaksi ini tetap disimpan walau login ditolak, jadi catatan gagal masuk dan kunci ikut tersimpan.
+      await catatAudit(trx, {
+        tindakan: "MASUK_GAGAL",
         pelakuId: akun.id,
-        rincian: { gagalBerturut: akun.gagal_masuk_berturut + 1, namaPerangkat: data.namaPerangkat },
+        jenisObjek: "pengguna",
+        objekId: akun.id,
+        dataSesudah: { gagalMasukBerturut: akun.gagal_masuk_berturut + 1 },
+        namaPerangkat: namaPerangkatBersih(data.namaPerangkat),
       });
       if (akibat.terkunciSampai === null) return { jenis: "galat", kode: "KREDENSIAL_SALAH" };
-      opsi.catatAudit({
-        jenis: "AKUN_TERKUNCI",
-        penggunaId: akun.id,
+      await catatAudit(trx, {
+        tindakan: "AKUN_TERKUNCI",
         pelakuId: akun.id,
-        rincian: { terkunciSampai: waktuWib(akibat.terkunciSampai) },
+        jenisObjek: "pengguna",
+        objekId: akun.id,
+        dataSesudah: { terkunciSampai: waktuWib(akibat.terkunciSampai) },
       });
       return { jenis: "galat", kode: "AKUN_TERKUNCI" };
     }
@@ -180,11 +183,12 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
       .where("id", "=", akun.id)
       .execute();
     const sesiBaru = await buatSesiBaru(trx, akun.id, data.namaPerangkat, opsi.masaSesiHari);
-    opsi.catatAudit({
-      jenis: "MASUK_BERHASIL",
-      penggunaId: akun.id,
+    await catatAudit(trx, {
+      tindakan: "MASUK_BERHASIL",
       pelakuId: akun.id,
-      rincian: { namaPerangkat: data.namaPerangkat },
+      jenisObjek: "pengguna",
+      objekId: akun.id,
+      namaPerangkat: namaPerangkatBersih(data.namaPerangkat),
     });
     return {
       jenis: "sesi",
@@ -218,6 +222,8 @@ export async function masuk(db: Kysely<Basisdata>, permintaan: unknown, opsi: Op
 
 export interface SesiBerlaku {
   sesiId: string;
+  /** Nama perangkat sesi ini, disalin ke jejak audit tindakan yang dilakukan lewat sesi ini (APV-03). */
+  namaPerangkat: string;
   /** Data akun pemilik sesi, untuk pemeriksaan hak akses di endpoint. */
   pelaku: { id: string; peran: string };
   /** Isi respons GET /api/v1/akses/sesi. */
@@ -239,8 +245,10 @@ export async function periksaSesi(db: Kysely<Basisdata>, token: string | null): 
     .innerJoin("pengguna as p", "p.id", "s.pengguna_id")
     .innerJoin("peran_pengguna as pp", "pp.pengguna_id", "p.id")
     .innerJoin("peran as r", "r.id", "pp.peran_id")
+    .innerJoin("perangkat as pr", "pr.id", "s.perangkat_id")
     .select([
       "s.id",
+      "pr.nama as nama_perangkat",
       "s.kedaluwarsa_pada",
       "s.cara_berakhir",
       "p.id as pengguna_id",
@@ -265,6 +273,7 @@ export async function periksaSesi(db: Kysely<Basisdata>, token: string | null): 
   const peran = skemaPeran.parse(sesi.peran);
   return {
     sesiId: sesi.id,
+    namaPerangkat: sesi.nama_perangkat,
     pelaku: { id: sesi.pengguna_id, peran },
     respons: {
       kedaluwarsa: waktuWib(sesi.kedaluwarsa_pada),

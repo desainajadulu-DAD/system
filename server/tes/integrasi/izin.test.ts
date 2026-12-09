@@ -106,8 +106,6 @@ async function harapGalat(janji: Promise<unknown>, kode: KodeGalat): Promise<voi
 }
 
 beforeAll(async () => {
-  // Audit sementara menulis ke keluaran standar; dibungkam agar hasil tes mudah dibaca.
-  vi.spyOn(process.stdout, "write").mockImplementation(() => true);
   await kosongkanDataAkses(dbMigrasi);
   const idOwner = (await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: "081300000000", kataSandi: SANDI })).id;
   for (const [urutan, peran] of PERAN_INTERNAL.entries()) {
@@ -135,6 +133,7 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
         "GET /api/v1/kesehatan",
         "POST /api/v1/pengguna/[id]/blokir",
         "POST /api/v1/pengguna/[id]/cabut-sesi",
+        "POST /api/v1/jejak-audit/cari",
       ]),
     );
   });
@@ -157,6 +156,8 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
       "GET /api/v1/akses/sesi": { jenis: "sesi" },
       "POST /api/v1/pengguna/[id]/blokir": { jenis: "hak", modul: "AKS", tindakan: "KELOLA" },
       "POST /api/v1/pengguna/[id]/cabut-sesi": { jenis: "hak", modul: "AKS", tindakan: "KELOLA" },
+      // TASK-014: pencarian jejak audit hanya Owner dan Manager (APV-05, keputusan terbuka N25).
+      "POST /api/v1/jejak-audit/cari": { jenis: "hak", modul: "APV", tindakan: "SETUJUI" },
     });
   });
 });
@@ -164,6 +165,10 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
 describe("matriks hak akses per endpoint (U18)", () => {
   it("blokir dan cabut sesi hanya untuk Owner (keputusan N16)", async () => {
     expect(await peranBerhak("AKS", "KELOLA")).toEqual(["OWNER"]);
+  });
+
+  it("pencarian jejak audit hanya untuk Owner dan Manager (APV-05)", async () => {
+    expect(await peranBerhak("APV", "SETUJUI")).toEqual(["MANAGER", "OWNER"]);
   });
 
   it.each(endpointBerhak.map((e) => [e.nama, e] as const))(

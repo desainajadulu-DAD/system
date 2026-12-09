@@ -6,10 +6,15 @@ import { skemaResponsPengguna } from "@/kontrak/pengguna/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { hashKataSandi } from "@/modul/akses/kata-sandi";
 import { blokirPengguna, cabutSemuaSesi } from "@/modul/akses/kelola-akun";
-import type { PeristiwaAudit } from "@/modul/akses/jejak-sementara";
 import { keluar, masuk, periksaSesi, type OpsiSesi } from "@/modul/akses/sesi";
 import { GalatAplikasi, type KodeGalat } from "@/umum/galat";
-import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
+import {
+  bacaAuditSetelah,
+  buatDbAplikasiTes,
+  buatDbMigrasiTes,
+  kosongkanDataAkses,
+  urutanAuditTerakhir,
+} from "../bantuan";
 
 /**
  * TASK-011: login, sesi, kunci gagal login, dan blokir jarak jauh.
@@ -25,8 +30,11 @@ const HP_OWNER = "081200000001";
 const HP_ADMIN = "081200000003";
 const HP_MANAGER = "081200000005";
 
-let audit: PeristiwaAudit[] = [];
-const opsi: OpsiSesi = { masaSesiHari: 30, catatAudit: (p) => audit.push(p) };
+const opsi: OpsiSesi = { masaSesiHari: 30 };
+
+/** Penanda catatan audit terakhir sebelum tiap tes; jejak audit tidak bisa dihapus, jadi dibaca yang sesudahnya. */
+let penandaAudit = "0";
+const audit = () => bacaAuditSetelah(db, penandaAudit);
 
 let idOwner: string;
 let idAdmin: string;
@@ -67,7 +75,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  audit = [];
+  penandaAudit = await urutanAuditTerakhir(db);
   await sql`UPDATE sesi SET diakhiri_pada = now(), cara_berakhir = 'KELUAR' WHERE diakhiri_pada IS NULL`.execute(db);
   await sql`UPDATE pengguna SET status = 'AKTIF', alasan_status = NULL, gagal_masuk_berturut = 0, terkunci_sampai = NULL`.execute(
     db,
@@ -140,9 +148,14 @@ describe("kunci setelah 5 kali gagal (AKS-06)", () => {
     await harapGalat(masukAdmin("salah-sekali"), "AKUN_TERKUNCI");
     await harapGalat(masukAdmin(), "AKUN_TERKUNCI");
 
-    expect(audit.filter((p) => p.jenis === "MASUK_GAGAL")).toHaveLength(5);
-    expect(audit.filter((p) => p.jenis === "AKUN_TERKUNCI")).toEqual([
-      expect.objectContaining({ jenis: "AKUN_TERKUNCI", penggunaId: idAdmin }),
+    // Login ditolak, tetapi catatan gagal masuk dan kunci tetap tersimpan (transaksinya tetap disimpan).
+    const catatan = await audit();
+    expect(catatan.filter((p) => p.tindakan === "MASUK_GAGAL").map((p) => p.dataSesudah)).toEqual(
+      [1, 2, 3, 4, 5].map((n) => ({ gagalMasukBerturut: n })),
+    );
+    expect(catatan.filter((p) => p.tindakan === "MASUK_GAGAL").every((p) => p.namaPerangkat === "Samsung A15")).toBe(true);
+    expect(catatan.filter((p) => p.tindakan === "AKUN_TERKUNCI")).toEqual([
+      expect.objectContaining({ tindakan: "AKUN_TERKUNCI", objekId: idAdmin, pelakuId: idAdmin }),
     ]);
 
     const { rows } = await sql<{ menit: number }>`
@@ -201,50 +214,58 @@ describe("periksa sesi dan keluar", () => {
 describe("Owner memblokir dan mencabut sesi dari jarak jauh (AKS-04)", () => {
   it("blokir: sesi yang sudah ada ditolak SESI_DICABUT pada permintaan berikutnya", async () => {
     const token = await tokenAdmin();
-    const hasil = await blokirPengguna(db, { id: idOwner, peran: "OWNER" }, idAdmin, { alasan: "HP hilang" }, opsi);
+    const owner = { id: idOwner, peran: "OWNER", namaPerangkat: "Laptop kantor" };
+    const hasil = await blokirPengguna(db, owner, idAdmin, { alasan: "HP hilang" });
     expect(skemaResponsPengguna.parse(hasil)).toEqual(hasil);
     expect(hasil.pengguna).toMatchObject({ status: "DIBLOKIR", alasanStatus: "HP hilang", sesiAktif: 0 });
     await harapGalat(periksaSesi(db, token), "SESI_DICABUT");
-    expect(audit.filter((p) => p.jenis === "AKUN_DIBLOKIR")).toEqual([
-      expect.objectContaining({ penggunaId: idAdmin, pelakuId: idOwner, rincian: { alasan: "HP hilang" } }),
+    expect((await audit()).filter((p) => p.tindakan === "AKUN_DIBLOKIR")).toEqual([
+      expect.objectContaining({
+        objekId: idAdmin,
+        pelakuId: idOwner,
+        alasan: "HP hilang",
+        namaPerangkat: "Laptop kantor",
+        dataSebelum: { status: "AKTIF" },
+        dataSesudah: { status: "DIBLOKIR" },
+      }),
     ]);
   });
 
   it("cabut semua sesi: sesi ditolak SESI_DICABUT, akun tetap aktif dan bisa masuk lagi", async () => {
     const token1 = await tokenAdmin();
     const token2 = await tokenAdmin();
-    const hasil = await cabutSemuaSesi(db, { id: idOwner, peran: "OWNER" }, idAdmin, opsi);
+    const hasil = await cabutSemuaSesi(db, { id: idOwner, peran: "OWNER" }, idAdmin);
     expect(hasil.pengguna).toMatchObject({ status: "AKTIF", sesiAktif: 0 });
     await harapGalat(periksaSesi(db, token1), "SESI_DICABUT");
     await harapGalat(periksaSesi(db, token2), "SESI_DICABUT");
     expect((await masukAdmin()).langkah).toBe("selesai");
-    expect(audit.filter((p) => p.jenis === "SESI_DICABUT_SEMUA")).toEqual([
-      expect.objectContaining({ penggunaId: idAdmin, pelakuId: idOwner, rincian: { jumlahSesi: 2 } }),
+    expect((await audit()).filter((p) => p.tindakan === "SESI_DICABUT_SEMUA")).toEqual([
+      expect.objectContaining({ objekId: idAdmin, pelakuId: idOwner, dataSesudah: { jumlahSesi: 2 } }),
     ]);
   });
 
   it("selain Owner ditolak AKSES_DITOLAK, tanpa mengubah apa pun", async () => {
     const token = await tokenAdmin();
-    await harapGalat(blokirPengguna(db, { id: idAdmin, peran: "ADMIN" }, idOwner, { alasan: "coba" }, opsi), "AKSES_DITOLAK");
-    await harapGalat(cabutSemuaSesi(db, { id: idAdmin, peran: "MANAGER" }, idOwner, opsi), "AKSES_DITOLAK");
+    await harapGalat(blokirPengguna(db, { id: idAdmin, peran: "ADMIN" }, idOwner, { alasan: "coba" }), "AKSES_DITOLAK");
+    await harapGalat(cabutSemuaSesi(db, { id: idAdmin, peran: "MANAGER" }, idOwner), "AKSES_DITOLAK");
     await expect(periksaSesi(db, token)).resolves.toBeDefined();
-    expect(audit.filter((p) => p.jenis !== "MASUK_BERHASIL")).toEqual([]);
+    expect((await audit()).filter((p) => p.tindakan !== "MASUK_BERHASIL")).toEqual([]);
   });
 
   it("Owner tidak bisa memblokir akunnya sendiri", async () => {
-    await harapGalat(blokirPengguna(db, { id: idOwner, peran: "OWNER" }, idOwner, { alasan: "coba" }, opsi), "TIDAK_BOLEH_AKUN_SENDIRI");
+    await harapGalat(blokirPengguna(db, { id: idOwner, peran: "OWNER" }, idOwner, { alasan: "coba" }), "TIDAK_BOLEH_AKUN_SENDIRI");
   });
 
   it("akun yang sudah diblokir tidak bisa diblokir lagi; id tak dikenal TIDAK_DITEMUKAN", async () => {
     const pelaku = { id: idOwner, peran: "OWNER" } as const;
-    await blokirPengguna(db, pelaku, idAdmin, { alasan: "HP hilang" }, opsi);
-    await harapGalat(blokirPengguna(db, pelaku, idAdmin, { alasan: "lagi" }, opsi), "STATUS_AKUN_TIDAK_SESUAI");
-    await harapGalat(blokirPengguna(db, pelaku, "00000000-0000-4000-8000-000000000000", { alasan: "x" }, opsi), "TIDAK_DITEMUKAN");
-    await harapGalat(cabutSemuaSesi(db, pelaku, "bukan-uuid", opsi), "TIDAK_DITEMUKAN");
+    await blokirPengguna(db, pelaku, idAdmin, { alasan: "HP hilang" });
+    await harapGalat(blokirPengguna(db, pelaku, idAdmin, { alasan: "lagi" }), "STATUS_AKUN_TIDAK_SESUAI");
+    await harapGalat(blokirPengguna(db, pelaku, "00000000-0000-4000-8000-000000000000", { alasan: "x" }), "TIDAK_DITEMUKAN");
+    await harapGalat(cabutSemuaSesi(db, pelaku, "bukan-uuid"), "TIDAK_DITEMUKAN");
   });
 
   it("alasan blokir wajib diisi", async () => {
-    const galat = await blokirPengguna(db, { id: idOwner, peran: "OWNER" }, idAdmin, { alasan: "  " }, opsi).catch((g: unknown) => g);
+    const galat = await blokirPengguna(db, { id: idOwner, peran: "OWNER" }, idAdmin, { alasan: "  " }).catch((g: unknown) => g);
     expect((galat as { name?: string }).name).toBe("ZodError");
   });
 });
