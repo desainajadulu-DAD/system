@@ -11,6 +11,7 @@ const KEADAAN_PER_KOMPONEN: Record<string, readonly string[]> = {
   "tombol-whatsapp": ["normal", "ditekan", "fokus", "nonaktif", "galat"],
   "kolom-teks": ["normal", "fokus", "nonaktif", "memuat", "galat", "kosong", "berhasil"],
   "kolom-rupiah": ["normal", "fokus", "nonaktif", "memuat", "galat", "kosong", "berhasil"],
+  "kotak-centang": ["normal", "ditekan", "fokus", "nonaktif", "memuat", "galat", "berhasil"],
   kartu: ["normal", "ditekan", "fokus", "nonaktif", "memuat"],
   "chip-status": ["normal"],
   tabel: ["normal", "memuat", "galat", "kosong"],

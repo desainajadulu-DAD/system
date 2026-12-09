@@ -1,0 +1,107 @@
+/* Kotak centang web DAD (TASK-023). Warna dari token sistem desain; area sentuh minimal 48 px. */
+
+.wadah {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dad-jarak-3);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-2) var(--dad-jarak-2);
+  border-radius: var(--dad-sudut-kecil);
+  transition: background-color var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard);
+}
+
+.wadah:hover:not(.nonaktif):not(.memuat) {
+  background: color-mix(in srgb, var(--dad-warna-on-surface) 6%, transparent);
+}
+
+.wadah:active:not(.nonaktif):not(.memuat),
+.pratinjauDitekan {
+  background: color-mix(in srgb, var(--dad-warna-on-surface) 10%, transparent);
+}
+
+.kotak {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--dad-warna-primary);
+  cursor: pointer;
+}
+
+.kotak:focus-visible,
+.pratinjauFokus .kotak {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.teks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--dad-jarak-1);
+  min-width: 0;
+}
+
+.label {
+  cursor: pointer;
+  color: var(--dad-warna-on-surface);
+}
+
+.keterangan {
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.pesanGalat {
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+  color: var(--dad-warna-error);
+}
+
+.galat .kotak {
+  outline: 2px solid var(--dad-warna-error);
+  outline-offset: 1px;
+}
+
+.nonaktif .kotak,
+.nonaktif .label,
+.memuat .kotak,
+.memuat .label {
+  cursor: not-allowed;
+}
+
+.nonaktif .label {
+  color: color-mix(in srgb, var(--dad-warna-on-surface) 38%, transparent);
+}
+
+.penanda {
+  display: inline-flex;
+  color: var(--dad-status-selesai-teks);
+}
+
+.indikator {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--dad-warna-primary);
+  border-right-color: transparent;
+  animation: putar 800ms linear infinite;
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wadah {
+    transition: none;
+  }
+
+  .indikator {
+    animation-duration: 2400ms;
+  }
+}

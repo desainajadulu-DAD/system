@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ChipStatus, Kartu, Lencana } from "@/komponen/Kartu";
 import { KerangkaMemuat, LayarGalat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { KolomPilihan, KolomTeks } from "@/komponen/Kolom";
+import { KotakCentang } from "@/komponen/KotakCentang";
 import { DAFTAR_STATUS_PESANAN } from "@/komponen/status-pesanan";
 import { Tabel } from "@/komponen/Tabel";
 import {
@@ -203,6 +204,32 @@ export default function HalamanGaleri(): ReactNode {
 
       <Bagian id="kolom-rupiah" judul="Kolom rupiah" keterangan="Pemisah ribuan otomatis, hanya bilangan bulat rupiah.">
         <GaleriKolomRupiah />
+      </Bagian>
+
+      <Bagian id="kotak-centang" judul="Kotak centang" keterangan="Seluruh baris bisa diklik. Dipakai checklist aktivasi produk.">
+        <div className={gaya.kisiLebar}>
+          <Contoh judul="Normal">
+            <KotakCentang label="HPP sudah dihitung" />
+          </Contoh>
+          <Contoh judul="Ditekan">
+            <KotakCentang label="HPP sudah dihitung" pratinjau="ditekan" />
+          </Contoh>
+          <Contoh judul="Fokus">
+            <KotakCentang label="HPP sudah dihitung" defaultChecked pratinjau="fokus" />
+          </Contoh>
+          <Contoh judul="Nonaktif">
+            <KotakCentang label="Harga jual sudah disetujui" nonaktif alasanNonaktif="Dihitung otomatis dari data produk" />
+          </Contoh>
+          <Contoh judul="Memuat">
+            <KotakCentang label="HPP sudah dihitung" defaultChecked memuat />
+          </Contoh>
+          <Contoh judul="Galat">
+            <KotakCentang label="HPP sudah dihitung" pesanGalat="Gagal menyimpan. Coba lagi." />
+          </Contoh>
+          <Contoh judul="Berhasil">
+            <KotakCentang label="HPP sudah dihitung" defaultChecked berhasil keterangan="Tersimpan" />
+          </Contoh>
+        </div>
       </Bagian>
 
       <Bagian id="kartu" judul="Kartu" keterangan="Kartu kaca untuk ringkasan, kartu padat untuk kasir dan formulir.">
