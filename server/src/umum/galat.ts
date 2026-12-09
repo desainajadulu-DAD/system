@@ -53,6 +53,16 @@ const KATALOG_GALAT = {
     pesan: "Anda tidak bisa memutuskan permintaan yang Anda ajukan sendiri.",
   },
 
+  // Antrean persetujuan untuk modul pemanggil (APV-01, TASK-016): pesan spesifik menyebut nomor permintaannya.
+  PERSETUJUAN_BELUM_DISETUJUI: {
+    status: 409,
+    pesan: "Tindakan ini menunggu persetujuan. Lanjutkan setelah permintaannya disetujui.",
+  },
+  PERSETUJUAN_SUDAH_DIAJUKAN: {
+    status: 409,
+    pesan: "Permintaan persetujuan untuk data ini masih menunggu keputusan.",
+  },
+
   // Pengaturan sistem (PGT-03, TASK-015): pesan spesifik menyebut nama pengaturan yang kosong.
   PENGATURAN_KOSONG: {
     status: 409,

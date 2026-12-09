@@ -137,6 +137,9 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
         "GET /api/v1/pengaturan",
         "PUT /api/v1/pengaturan/[kunci]",
         "GET /api/v1/pengaturan/riwayat",
+        "GET /api/v1/persetujuan",
+        "GET /api/v1/persetujuan/[id]",
+        "POST /api/v1/persetujuan/[id]/keputusan",
       ]),
     );
   });
@@ -165,6 +168,10 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
       "GET /api/v1/pengaturan": { jenis: "hak", modul: "PGT", tindakan: "LIHAT" },
       "PUT /api/v1/pengaturan/[kunci]": { jenis: "hak", modul: "PGT", tindakan: "KELOLA" },
       "GET /api/v1/pengaturan/riwayat": { jenis: "hak", modul: "PGT", tindakan: "LIHAT" },
+      // Antrean persetujuan (TASK-016): membuka APV LIHAT (Owner, Manager, Admin; N16), memutuskan APV SETUJUI.
+      "GET /api/v1/persetujuan": { jenis: "hak", modul: "APV", tindakan: "LIHAT" },
+      "GET /api/v1/persetujuan/[id]": { jenis: "hak", modul: "APV", tindakan: "LIHAT" },
+      "POST /api/v1/persetujuan/[id]/keputusan": { jenis: "hak", modul: "APV", tindakan: "SETUJUI" },
     });
   });
 });
@@ -177,6 +184,11 @@ describe("matriks hak akses per endpoint (U18)", () => {
   it("pengaturan sistem hanya untuk Owner (keputusan N16, TASK-015)", async () => {
     expect(await peranBerhak("PGT", "LIHAT")).toEqual(["OWNER"]);
     expect(await peranBerhak("PGT", "KELOLA")).toEqual(["OWNER"]);
+  });
+
+  it("antrean persetujuan dibuka Owner, Manager, dan Admin; diputuskan Owner dan Manager (N16, N17, TASK-016)", async () => {
+    expect(await peranBerhak("APV", "LIHAT")).toEqual(["ADMIN", "MANAGER", "OWNER"]);
+    expect(await peranBerhak("APV", "SETUJUI")).toEqual(["MANAGER", "OWNER"]);
   });
 
   it("pencarian jejak audit hanya untuk Owner dan Manager (APV-05)", async () => {

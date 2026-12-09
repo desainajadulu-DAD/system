@@ -24,10 +24,13 @@ export type TindakanAudit =
   | "DUA_LANGKAH_GAGAL"
   | "KODE_CADANGAN_DIPAKAI"
   // Pengaturan sistem (TASK-015).
-  | "PENGATURAN_DIUBAH";
+  | "PENGATURAN_DIUBAH"
+  // Antrean persetujuan (TASK-016).
+  | "PERSETUJUAN_DIAJUKAN"
+  | "PERSETUJUAN_DIPUTUSKAN";
 
 /** Jenis objek yang terkena tindakan, sama dengan nama tabelnya. */
-export type JenisObjekAudit = "pengguna" | "pengaturan";
+export type JenisObjekAudit = "pengguna" | "pengaturan" | "persetujuan";
 
 export interface EntriAudit {
   tindakan: TindakanAudit;
