@@ -401,6 +401,104 @@
           "berkas": "jejak-audit/akses-ditolak.json"
         }
       ]
+    },
+    "katalog": {
+      "daftarProduk": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "katalog/akses-ditolak.json"
+        }
+      ],
+      "detailProduk": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "katalog/detail-tidak-ditemukan.json"
+        }
+      ],
+      "hitungHarga": [
+        {
+          "nama": "permintaan-banner",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-banner.json"
+        },
+        {
+          "nama": "permintaan-stiker",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-stiker.json"
+        },
+        {
+          "nama": "permintaan-kaos-dtf",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-kaos-dtf.json"
+        },
+        {
+          "nama": "permintaan-nota",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-nota.json"
+        },
+        {
+          "nama": "permintaan-paperbag",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-paperbag.json"
+        },
+        {
+          "nama": "permintaan-banner-tanpa-ukuran",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-permintaan-banner-tanpa-ukuran.json"
+        },
+        {
+          "nama": "banner",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-banner.json"
+        },
+        {
+          "nama": "stiker",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-stiker.json"
+        },
+        {
+          "nama": "nota",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-nota.json"
+        },
+        {
+          "nama": "kaos-dtf-di-bawah-moq",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "katalog/hitung-kaos-dtf-di-bawah-moq.json"
+        },
+        {
+          "nama": "paperbag-lewat-penawaran",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "katalog/hitung-paperbag-lewat-penawaran.json"
+        },
+        {
+          "nama": "banner-tanpa-ukuran",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "katalog/hitung-banner-tanpa-ukuran.json"
+        }
+      ]
     }
   }
 }

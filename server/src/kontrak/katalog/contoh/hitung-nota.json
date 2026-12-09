@@ -1,0 +1,17 @@
+{
+  "hitungan": {
+    "produkId": "prd-p07",
+    "varianId": "var-p07-ncr",
+    "metode": "PER_SATUAN",
+    "jumlah": 40,
+    "satuan": "BLOK",
+    "ukuran": null,
+    "luasCm2": null,
+    "hargaSatuanRp": 15000,
+    "totalRp": 600000,
+    "pembulatan": {
+      "aturan": "KE_RUPIAH_TERDEKAT",
+      "sementara": true
+    }
+  }
+}

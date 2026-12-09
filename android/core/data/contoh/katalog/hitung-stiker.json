@@ -1,0 +1,17 @@
+{
+  "hitungan": {
+    "produkId": "prd-p10",
+    "varianId": "var-p10-a3",
+    "metode": "PER_SATUAN",
+    "jumlah": 10,
+    "satuan": "LBR",
+    "ukuran": null,
+    "luasCm2": null,
+    "hargaSatuanRp": 10000,
+    "totalRp": 100000,
+    "pembulatan": {
+      "aturan": "KE_RUPIAH_TERDEKAT",
+      "sementara": true
+    }
+  }
+}

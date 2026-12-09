@@ -63,6 +63,14 @@ const KATALOG_GALAT = {
     pesan: "Permintaan persetujuan untuk data ini masih menunggu keputusan.",
   },
 
+  // Kalkulator harga (MST-07, MST-08, R14; TASK-022): pesan spesifik menyebut produk, MOQ, dan satuannya.
+  JUMLAH_DI_BAWAH_MOQ: { status: 400, pesan: "Jumlah di bawah minimal pesanan (MOQ) produk ini." },
+  JUMLAH_BUKAN_KELIPATAN: { status: 400, pesan: "Jumlah tidak sesuai kelipatan pesanan produk ini." },
+  HARGA_LEWAT_PENAWARAN: {
+    status: 409,
+    pesan: "Produk ini belum punya harga resmi. Harga dibuat lewat penawaran.",
+  },
+
   // Pengaturan sistem (PGT-03, TASK-015): pesan spesifik menyebut nama pengaturan yang kosong.
   PENGATURAN_KOSONG: {
     status: 409,

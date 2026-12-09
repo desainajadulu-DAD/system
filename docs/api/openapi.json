@@ -23,6 +23,9 @@
     },
     {
       "name": "jejak-audit"
+    },
+    {
+      "name": "katalog"
     }
   ],
   "paths": {
@@ -8048,6 +8051,1579 @@
                     "dari": "2026-12-01",
                     "sampai": "2026-12-08",
                     "batas": 50
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/katalog/produk": {
+      "get": {
+        "operationId": "daftarProduk",
+        "summary": "Daftar produk katalog dua jalur",
+        "tags": [
+          "katalog"
+        ],
+        "responses": {
+          "200": {
+            "description": "Semua produk, urut kode",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "produk": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "kode": {
+                            "type": "string",
+                            "pattern": "^[PW]\\d{2}[A-Z0-9-]*$"
+                          },
+                          "nama": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "jalur": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          },
+                          "kategori": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "satuanJual": {
+                            "type": "string",
+                            "pattern": "^[A-Z0-9]+$"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "DRAF",
+                              "PERLU_VERIFIKASI",
+                              "AKTIF",
+                              "NONAKTIF"
+                            ]
+                          },
+                          "adaHarga": {
+                            "type": "boolean"
+                          },
+                          "estimasi": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "maks": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "satuan": {
+                                    "type": "string",
+                                    "enum": [
+                                      "HARI_KERJA",
+                                      "MINGGU"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "maks",
+                                  "satuan"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "varian": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "moq": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "kelipatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "harga": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "metode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "PER_M2",
+                                            "PER_SATUAN"
+                                          ]
+                                        },
+                                        "tingkat": {
+                                          "minItems": 1,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "jumlahMin": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "jumlahMaks": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              "hargaRp": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9007199254740991
+                                              }
+                                            },
+                                            "required": [
+                                              "jumlahMin",
+                                              "jumlahMaks",
+                                              "hargaRp"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "metode",
+                                        "tingkat"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "nama",
+                                "moq",
+                                "kelipatan",
+                                "catatan",
+                                "harga"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kode",
+                          "nama",
+                          "jalur",
+                          "kategori",
+                          "satuanJual",
+                          "status",
+                          "adaHarga",
+                          "estimasi",
+                          "varian"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "produk"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "produk": [
+                        {
+                          "id": "prd-p01",
+                          "kode": "P01",
+                          "nama": "Paperbag Custom",
+                          "jalur": "CETAK",
+                          "kategori": "Kemasan",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p01-standar",
+                              "nama": "Standar",
+                              "moq": 100,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p02",
+                          "kode": "P02",
+                          "nama": "Tote Bag Custom",
+                          "jalur": "CETAK",
+                          "kategori": "Tas & Apparel",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p02-standar",
+                              "nama": "Standar",
+                              "moq": 100,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p03",
+                          "kode": "P03",
+                          "nama": "Paper Cup Custom",
+                          "jalur": "CETAK",
+                          "kategori": "Kemasan",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p03-standar",
+                              "nama": "Standar",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Katalog menyebut 500–1.000 PCS; MOQ final menunggu konfirmasi Owner.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p04",
+                          "kode": "P04",
+                          "nama": "Kaos & Hoodie",
+                          "jalur": "CETAK",
+                          "kategori": "Apparel",
+                          "satuanJual": "PCS",
+                          "status": "AKTIF",
+                          "adaHarga": true,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p04-dtf",
+                              "nama": "DTF",
+                              "moq": 2,
+                              "kelipatan": null,
+                              "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+                              "harga": {
+                                "metode": "PER_SATUAN",
+                                "tingkat": [
+                                  {
+                                    "jumlahMin": 2,
+                                    "jumlahMaks": 11,
+                                    "hargaRp": 85000
+                                  },
+                                  {
+                                    "jumlahMin": 12,
+                                    "jumlahMaks": null,
+                                    "hargaRp": 75000
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "var-p04-sablon",
+                              "nama": "Sablon",
+                              "moq": 12,
+                              "kelipatan": null,
+                              "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+                              "harga": {
+                                "metode": "PER_SATUAN",
+                                "tingkat": [
+                                  {
+                                    "jumlahMin": 12,
+                                    "jumlahMaks": null,
+                                    "hargaRp": 70000
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p05",
+                          "kode": "P05",
+                          "nama": "ID Card & Lanyard",
+                          "jalur": "CETAK",
+                          "kategori": "Identitas",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p05-instan",
+                              "nama": "ID card instan",
+                              "moq": 1,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            },
+                            {
+                              "id": "var-p05-bulk",
+                              "nama": "ID card bulk",
+                              "moq": 50,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p06",
+                          "kode": "P06",
+                          "nama": "Stempel",
+                          "jalur": "CETAK",
+                          "kategori": "Identitas & Administrasi",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p06-standar",
+                              "nama": "Standar",
+                              "moq": 1,
+                              "kelipatan": null,
+                              "catatan": "Dapat dipesan satuan.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p07",
+                          "kode": "P07",
+                          "nama": "Nota / Invoice / NCR",
+                          "jalur": "CETAK",
+                          "kategori": "Administrasi",
+                          "satuanJual": "BLOK",
+                          "status": "AKTIF",
+                          "adaHarga": true,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p07-ncr",
+                              "nama": "Nota NCR",
+                              "moq": 40,
+                              "kelipatan": null,
+                              "catatan": "1 blok = 50 lembar.",
+                              "harga": {
+                                "metode": "PER_SATUAN",
+                                "tingkat": [
+                                  {
+                                    "jumlahMin": 40,
+                                    "jumlahMaks": null,
+                                    "hargaRp": 15000
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p08",
+                          "kode": "P08",
+                          "nama": "Packaging Custom",
+                          "jalur": "CETAK",
+                          "kategori": "Kemasan",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p08-standar",
+                              "nama": "Standar",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "100–500 PCS sesuai tipe; MOQ final menunggu konfirmasi Owner.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p09",
+                          "kode": "P09",
+                          "nama": "Menu / Brosur / Flyer",
+                          "jalur": "CETAK",
+                          "kategori": "Media Promosi",
+                          "satuanJual": "LBR",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p09-standar",
+                              "nama": "Standar",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Minimum sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p10",
+                          "kode": "P10",
+                          "nama": "Sticker Custom",
+                          "jalur": "CETAK",
+                          "kategori": "Label & Sticker",
+                          "satuanJual": "LBR",
+                          "status": "AKTIF",
+                          "adaHarga": true,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p10-a3",
+                              "nama": "A3",
+                              "moq": 1,
+                              "kelipatan": null,
+                              "catatan": "Minimum 1 lembar ukuran A3.",
+                              "harga": {
+                                "metode": "PER_SATUAN",
+                                "tingkat": [
+                                  {
+                                    "jumlahMin": 1,
+                                    "jumlahMaks": null,
+                                    "hargaRp": 10000
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p11",
+                          "kode": "P11",
+                          "nama": "Undangan",
+                          "jalur": "CETAK",
+                          "kategori": "Media Cetak",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p11-standar",
+                              "nama": "Standar",
+                              "moq": 100,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p12",
+                          "kode": "P12",
+                          "nama": "Banner / Spanduk",
+                          "jalur": "CETAK",
+                          "kategori": "Media Promosi",
+                          "satuanJual": "PCS",
+                          "status": "AKTIF",
+                          "adaHarga": true,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-p12-standar",
+                              "nama": "Ukuran custom",
+                              "moq": 1,
+                              "kelipatan": null,
+                              "catatan": "Dijual per PCS; harga dihitung dari luas (m²).",
+                              "harga": {
+                                "metode": "PER_M2",
+                                "tingkat": [
+                                  {
+                                    "jumlahMin": 1,
+                                    "jumlahMaks": null,
+                                    "hargaRp": 25000
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w01",
+                          "kode": "W01",
+                          "nama": "Desain 3D Interior & Eksterior",
+                          "jalur": "PROYEK",
+                          "kategori": "Desain",
+                          "satuanJual": "PROYEK",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": {
+                            "min": 3,
+                            "maks": 7,
+                            "satuan": "HARI_KERJA"
+                          },
+                          "varian": [
+                            {
+                              "id": "var-w01-standar",
+                              "nama": "Proyek desain",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Render 3D HD dan denah; ruang lingkup ditetapkan di penawaran.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w02",
+                          "kode": "W02",
+                          "nama": "Gerobak Custom",
+                          "jalur": "PROYEK",
+                          "kategori": "Produk Fabrikasi",
+                          "satuanJual": "UNIT",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": {
+                            "min": 2,
+                            "maks": 3,
+                            "satuan": "MINGGU"
+                          },
+                          "varian": [
+                            {
+                              "id": "var-w02-standar",
+                              "nama": "Custom",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Ukuran custom mulai 80 × 60 cm; spesifikasi di penawaran.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w03",
+                          "kode": "W03",
+                          "nama": "Container Booth",
+                          "jalur": "PROYEK",
+                          "kategori": "Produk Fabrikasi",
+                          "satuanJual": "UNIT",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": {
+                            "min": 2,
+                            "maks": 3,
+                            "satuan": "MINGGU"
+                          },
+                          "varian": [
+                            {
+                              "id": "var-w03-10ft",
+                              "nama": "10 ft",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            },
+                            {
+                              "id": "var-w03-20ft",
+                              "nama": "20 ft",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            },
+                            {
+                              "id": "var-w03-40ft",
+                              "nama": "40 ft",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": null,
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w04",
+                          "kode": "W04",
+                          "nama": "Furniture Cafe & Bar",
+                          "jalur": "PROYEK",
+                          "kategori": "Furniture",
+                          "satuanJual": "PCS",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": {
+                            "min": 2,
+                            "maks": 3,
+                            "satuan": "MINGGU"
+                          },
+                          "varian": [
+                            {
+                              "id": "var-w04-standar",
+                              "nama": "Custom",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "PCS untuk satu barang, SET untuk paket; isi paket dirinci di penawaran.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w05",
+                          "kode": "W05",
+                          "nama": "Signage & Neon Box",
+                          "jalur": "PROYEK",
+                          "kategori": "Signage",
+                          "satuanJual": "UNIT",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": null,
+                          "varian": [
+                            {
+                              "id": "var-w05-standar",
+                              "nama": "Custom",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Ukuran custom mengikuti desain dan lokasi pemasangan.",
+                              "harga": null
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w06",
+                          "kode": "W06",
+                          "nama": "Fit-out & Interior",
+                          "jalur": "PROYEK",
+                          "kategori": "Jasa Konstruksi Interior",
+                          "satuanJual": "PROYEK",
+                          "status": "DRAF",
+                          "adaHarga": false,
+                          "estimasi": {
+                            "min": 3,
+                            "maks": 4,
+                            "satuan": "MINGGU"
+                          },
+                          "varian": [
+                            {
+                              "id": "var-w06-standar",
+                              "nama": "Proyek fit-out",
+                              "moq": null,
+                              "kelipatan": null,
+                              "catatan": "Luas area dan daftar pekerjaan dirinci di penawaran.",
+                              "harga": null
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akses-ditolak": {
+                    "value": {
+                      "kode": "AKSES_DITOLAK",
+                      "pesan": "Peran Anda tidak boleh membuka atau mengubah data ini."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/katalog/produk/{id}": {
+      "get": {
+        "operationId": "detailProduk",
+        "summary": "Detail produk dengan MOQ, estimasi, dan varian",
+        "tags": [
+          "katalog"
+        ],
+        "responses": {
+          "200": {
+            "description": "Produk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "produk": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kode": {
+                          "type": "string",
+                          "pattern": "^[PW]\\d{2}[A-Z0-9-]*$"
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "jalur": {
+                          "type": "string",
+                          "enum": [
+                            "CETAK",
+                            "PROYEK"
+                          ]
+                        },
+                        "kategori": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "satuanJual": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9]+$"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "DRAF",
+                            "PERLU_VERIFIKASI",
+                            "AKTIF",
+                            "NONAKTIF"
+                          ]
+                        },
+                        "adaHarga": {
+                          "type": "boolean"
+                        },
+                        "estimasi": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "min": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                },
+                                "maks": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                },
+                                "satuan": {
+                                  "type": "string",
+                                  "enum": [
+                                    "HARI_KERJA",
+                                    "MINGGU"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "min",
+                                "maks",
+                                "satuan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "varian": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "moq": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "kelipatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "catatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "harga": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "metode": {
+                                        "type": "string",
+                                        "enum": [
+                                          "PER_M2",
+                                          "PER_SATUAN"
+                                        ]
+                                      },
+                                      "tingkat": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "jumlahMin": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "jumlahMaks": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "hargaRp": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "jumlahMin",
+                                            "jumlahMaks",
+                                            "hargaRp"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "metode",
+                                      "tingkat"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nama",
+                              "moq",
+                              "kelipatan",
+                              "catatan",
+                              "harga"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kode",
+                        "nama",
+                        "jalur",
+                        "kategori",
+                        "satuanJual",
+                        "status",
+                        "adaHarga",
+                        "estimasi",
+                        "varian"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "produk"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "produk": {
+                        "id": "prd-p04",
+                        "kode": "P04",
+                        "nama": "Kaos & Hoodie",
+                        "jalur": "CETAK",
+                        "kategori": "Apparel",
+                        "satuanJual": "PCS",
+                        "status": "AKTIF",
+                        "adaHarga": true,
+                        "estimasi": null,
+                        "varian": [
+                          {
+                            "id": "var-p04-dtf",
+                            "nama": "DTF",
+                            "moq": 2,
+                            "kelipatan": null,
+                            "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+                            "harga": {
+                              "metode": "PER_SATUAN",
+                              "tingkat": [
+                                {
+                                  "jumlahMin": 2,
+                                  "jumlahMaks": 11,
+                                  "hargaRp": 85000
+                                },
+                                {
+                                  "jumlahMin": 12,
+                                  "jumlahMaks": null,
+                                  "hargaRp": 75000
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "var-p04-sablon",
+                            "nama": "Sablon",
+                            "moq": 12,
+                            "kelipatan": null,
+                            "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+                            "harga": {
+                              "metode": "PER_SATUAN",
+                              "tingkat": [
+                                {
+                                  "jumlahMin": 12,
+                                  "jumlahMaks": null,
+                                  "hargaRp": 70000
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Produk tidak ditemukan."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/katalog/hitung-harga": {
+      "post": {
+        "operationId": "hitungHarga",
+        "summary": "Hitung harga dari ukuran dan jumlah",
+        "tags": [
+          "katalog"
+        ],
+        "responses": {
+          "200": {
+            "description": "Hasil hitungan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hitungan": {
+                      "type": "object",
+                      "properties": {
+                        "produkId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "varianId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "metode": {
+                          "type": "string",
+                          "enum": [
+                            "PER_M2",
+                            "PER_SATUAN"
+                          ]
+                        },
+                        "jumlah": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "satuan": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9]+$"
+                        },
+                        "ukuran": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "lebarCm": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 10000
+                                },
+                                "tinggiCm": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 10000
+                                }
+                              },
+                              "required": [
+                                "lebarCm",
+                                "tinggiCm"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "luasCm2": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "hargaSatuanRp": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "totalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "pembulatan": {
+                          "type": "object",
+                          "properties": {
+                            "aturan": {
+                              "type": "string",
+                              "enum": [
+                                "KE_RUPIAH_TERDEKAT",
+                                "KE_RUPIAH_ATAS",
+                                "KE_RATUSAN"
+                              ]
+                            },
+                            "sementara": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "aturan",
+                            "sementara"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "produkId",
+                        "varianId",
+                        "metode",
+                        "jumlah",
+                        "satuan",
+                        "ukuran",
+                        "luasCm2",
+                        "hargaSatuanRp",
+                        "totalRp",
+                        "pembulatan"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "hitungan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "banner": {
+                    "value": {
+                      "hitungan": {
+                        "produkId": "prd-p12",
+                        "varianId": "var-p12-standar",
+                        "metode": "PER_M2",
+                        "jumlah": 1,
+                        "satuan": "PCS",
+                        "ukuran": {
+                          "lebarCm": 300,
+                          "tinggiCm": 100
+                        },
+                        "luasCm2": 30000,
+                        "hargaSatuanRp": 25000,
+                        "totalRp": 75000,
+                        "pembulatan": {
+                          "aturan": "KE_RUPIAH_TERDEKAT",
+                          "sementara": true
+                        }
+                      }
+                    }
+                  },
+                  "stiker": {
+                    "value": {
+                      "hitungan": {
+                        "produkId": "prd-p10",
+                        "varianId": "var-p10-a3",
+                        "metode": "PER_SATUAN",
+                        "jumlah": 10,
+                        "satuan": "LBR",
+                        "ukuran": null,
+                        "luasCm2": null,
+                        "hargaSatuanRp": 10000,
+                        "totalRp": 100000,
+                        "pembulatan": {
+                          "aturan": "KE_RUPIAH_TERDEKAT",
+                          "sementara": true
+                        }
+                      }
+                    }
+                  },
+                  "nota": {
+                    "value": {
+                      "hitungan": {
+                        "produkId": "prd-p07",
+                        "varianId": "var-p07-ncr",
+                        "metode": "PER_SATUAN",
+                        "jumlah": 40,
+                        "satuan": "BLOK",
+                        "ukuran": null,
+                        "luasCm2": null,
+                        "hargaSatuanRp": 15000,
+                        "totalRp": 600000,
+                        "pembulatan": {
+                          "aturan": "KE_RUPIAH_TERDEKAT",
+                          "sementara": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL, JUMLAH_DI_BAWAH_MOQ, JUMLAH_BUKAN_KELIPATAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL",
+                        "JUMLAH_DI_BAWAH_MOQ",
+                        "JUMLAH_BUKAN_KELIPATAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "kaos-dtf-di-bawah-moq": {
+                    "value": {
+                      "kode": "JUMLAH_DI_BAWAH_MOQ",
+                      "pesan": "Jumlah minimal Kaos & Hoodie (DTF) adalah 2 PCS."
+                    }
+                  },
+                  "banner-tanpa-ukuran": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Isi lebar dan tinggi (cm) untuk Banner / Spanduk."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: HARGA_LEWAT_PENAWARAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "HARGA_LEWAT_PENAWARAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "paperbag-lewat-penawaran": {
+                    "value": {
+                      "kode": "HARGA_LEWAT_PENAWARAN",
+                      "pesan": "Paperbag Custom (Standar) belum punya harga resmi. Harga dibuat lewat penawaran."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "varianId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "jumlah": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "ukuran": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "lebarCm": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10000
+                          },
+                          "tinggiCm": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10000
+                          }
+                        },
+                        "required": [
+                          "lebarCm",
+                          "tinggiCm"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "varianId",
+                  "jumlah",
+                  "ukuran"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan-banner": {
+                  "value": {
+                    "varianId": "var-p12-standar",
+                    "jumlah": 1,
+                    "ukuran": {
+                      "lebarCm": 300,
+                      "tinggiCm": 100
+                    }
+                  }
+                },
+                "permintaan-stiker": {
+                  "value": {
+                    "varianId": "var-p10-a3",
+                    "jumlah": 10,
+                    "ukuran": null
+                  }
+                },
+                "permintaan-kaos-dtf": {
+                  "value": {
+                    "varianId": "var-p04-dtf",
+                    "jumlah": 1,
+                    "ukuran": null
+                  }
+                },
+                "permintaan-nota": {
+                  "value": {
+                    "varianId": "var-p07-ncr",
+                    "jumlah": 40,
+                    "ukuran": null
+                  }
+                },
+                "permintaan-paperbag": {
+                  "value": {
+                    "varianId": "var-p01-standar",
+                    "jumlah": 100,
+                    "ukuran": null
+                  }
+                },
+                "permintaan-banner-tanpa-ukuran": {
+                  "value": {
+                    "varianId": "var-p12-standar",
+                    "jumlah": 1,
+                    "ukuran": null
                   }
                 }
               }

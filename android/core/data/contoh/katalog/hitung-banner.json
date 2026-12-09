@@ -1,0 +1,20 @@
+{
+  "hitungan": {
+    "produkId": "prd-p12",
+    "varianId": "var-p12-standar",
+    "metode": "PER_M2",
+    "jumlah": 1,
+    "satuan": "PCS",
+    "ukuran": {
+      "lebarCm": 300,
+      "tinggiCm": 100
+    },
+    "luasCm2": 30000,
+    "hargaSatuanRp": 25000,
+    "totalRp": 75000,
+    "pembulatan": {
+      "aturan": "KE_RUPIAH_TERDEKAT",
+      "sementara": true
+    }
+  }
+}
