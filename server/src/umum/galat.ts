@@ -89,6 +89,12 @@ const KATALOG_GALAT = {
     pesan: "Asisten AI belum diaktifkan di server ini. Owner perlu mengisi pengaturan asisten.",
   },
   ASISTEN_GAGAL: { status: 502, pesan: "Layanan AI sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi." },
+
+  // Pengaturan sistem (PGT-03, TASK-015): pesan spesifik menyebut nama pengaturan yang kosong.
+  PENGATURAN_KOSONG: {
+    status: 409,
+    pesan: "Pengaturan yang dibutuhkan belum diisi Owner. Isi dulu di menu Pengaturan.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;
