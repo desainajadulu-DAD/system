@@ -40,7 +40,7 @@ export const skemaKodeSatuan = z.string().regex(/^[A-Z0-9]+$/, "Kode satuan huru
 export const skemaEstimasi = z
   .object({ min: z.int().min(1), maks: z.int().min(1), satuan: z.enum(["HARI_KERJA", "MINGGU"]) })
   .strict()
-  .refine((e) => e.maks >= e.min, { message: "Estimasi maks tidak boleh lebih kecil dari min.", path: ["maks"] });
+  .refine((e) => e.maks >= e.min, { error: "Estimasi maks tidak boleh lebih kecil dari min.", path: ["maks"] });
 
 /** Satu rentang jumlah daftar harga (MST-05). `jumlahMaks: null` berarti tanpa batas atas. */
 export const skemaTingkatHarga = z
@@ -62,8 +62,8 @@ export const skemaHarga = z
       if (t.jumlahMaks === null && i < harga.tingkat.length - 1) {
         ctx.addIssue({ code: "custom", message: "Hanya rentang terakhir yang boleh tanpa batas atas.", path: ["tingkat", i] });
       }
-      const sebelum = harga.tingkat[i - 1];
-      if (sebelum?.jumlahMaks != null && t.jumlahMin <= sebelum.jumlahMaks) {
+      const batasSebelum = i > 0 ? harga.tingkat[i - 1].jumlahMaks : null;
+      if (batasSebelum !== null && t.jumlahMin <= batasSebelum) {
         ctx.addIssue({ code: "custom", message: "Rentang jumlah tumpang tindih.", path: ["tingkat", i] });
       }
     });
