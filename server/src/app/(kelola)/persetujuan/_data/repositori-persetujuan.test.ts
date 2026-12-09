@@ -145,3 +145,73 @@ describe("putuskan persetujuan", () => {
     expect(hasil.ok && hasil.data.langkah[0]?.alasan).toBe("sesuai kebijakan");
   });
 });
+
+describe("ajukan persetujuan dari modul lain (dipakai master produk, TASK-023)", () => {
+  const ISI = {
+    jenis: "PERUBAHAN_HARGA" as const,
+    ringkasan: "Perubahan harga P04 Kaos & Hoodie · DTF",
+    nominalRp: null,
+    rujukan: { jenis: "VARIAN_PRODUK", id: "var-p04-dtf", nomor: "P04 · DTF" },
+    rincian: [{ label: "Alasan pemohon", nilai: "Harga tinta naik" }],
+    lampiran: [],
+  };
+
+  it("Manager: permintaan baru bernomor berikutnya, langsung ke Owner, tampil di antrean", async () => {
+    const r = repo();
+    const hasil = await r.ajukan(MANAGER, ISI);
+    expect(hasil).toMatchObject({ ok: true, status: 201, data: { perluPersetujuan: true, id: "apv-0008", nomor: "APV-0008" } });
+    const detail = await r.detail(OWNER, "apv-0008");
+    expect(detail.ok).toBe(true);
+    if (!detail.ok) return;
+    expect(detail.data).toMatchObject({
+      jenis: "PERUBAHAN_HARGA",
+      status: "MENUNGGU",
+      pemohon: { id: MANAGER.id, peran: "MANAGER" },
+      rujukan: { jenis: "VARIAN_PRODUK", nomor: "P04 · DTF" },
+      diajukan: "2026-12-08T10:00:00+07:00",
+    });
+    expect(detail.data.langkah.map((l) => `${l.peranPenyetuju}:${l.tindakan}`)).toEqual(["OWNER:SETUJUI"]);
+  });
+
+  it("Admin: Manager memeriksa dulu lalu Owner menyetujui (workflow-tim 6)", async () => {
+    const r = repo();
+    await r.ajukan(ADMIN, ISI);
+    const detail = await r.detail(ADMIN, "apv-0008");
+    expect(detail.ok && detail.data.langkah.map((l) => `${l.peranPenyetuju}:${l.tindakan}`)).toEqual([
+      "MANAGER:PERIKSA",
+      "OWNER:SETUJUI",
+    ]);
+  });
+
+  it("Owner tidak masuk antrean (N29e)", async () => {
+    const r = repo();
+    expect(await r.ajukan(OWNER, ISI)).toMatchObject({ ok: true, data: { perluPersetujuan: false, sebab: "PEMOHON_OWNER" } });
+    const daftar = await r.daftar(OWNER);
+    expect(daftar.ok && daftar.data.length).toBe(6);
+  });
+
+  it("objek yang sama tidak bisa diajukan lagi selama masih menunggu", async () => {
+    const r = repo();
+    await r.ajukan(MANAGER, ISI);
+    const kedua = await r.ajukan(ADMIN, ISI);
+    expect(kedua).toMatchObject({ ok: false, status: 409, galat: { kode: "PERSETUJUAN_SUDAH_DIAJUKAN" } });
+    expect(!kedua.ok && kedua.galat.pesan).toContain("APV-0008");
+  });
+
+  it("setelah diputuskan, objek yang sama boleh diajukan lagi", async () => {
+    const r = repo();
+    await r.ajukan(MANAGER, ISI);
+    await r.putuskan(OWNER, "apv-0008", { keputusan: "TOLAK", alasan: "Belum waktunya" });
+    expect(await r.ajukan(MANAGER, ISI)).toMatchObject({ ok: true, data: { nomor: "APV-0009" } });
+  });
+
+  it("peran di luar antrean ditolak", async () => {
+    expect(await repo().ajukan(DESAINER, ISI)).toMatchObject({ ok: false, galat: { kode: "AKSES_DITOLAK" } });
+  });
+
+  it("bacaUntukModul membaca status tanpa saringan peran, dan null bila tidak ada", async () => {
+    const r = repo();
+    expect((await r.bacaUntukModul("apv-0004"))?.status).toBe("DISETUJUI");
+    expect(await r.bacaUntukModul("apv-9999")).toBeNull();
+  });
+});

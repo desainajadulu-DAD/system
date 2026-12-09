@@ -1,13 +1,16 @@
+import { z } from "zod";
 import type { HasilApi } from "@/contoh/jenis";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohDaftar from "@/kontrak/persetujuan/contoh/daftar-berhasil.json";
 import {
+  skemaJenisPersetujuan,
   skemaPermintaanKeputusan,
   skemaPermintaanPersetujuan,
   type LangkahPersetujuan,
   type PermintaanKeputusan,
   type PermintaanPersetujuan,
 } from "@/kontrak/persetujuan/kontrak";
+import { susunLangkah } from "@/modul/persetujuan/aturan";
 import type { Pelaku } from "../../_umum/peran-contoh";
 
 /**
@@ -19,7 +22,35 @@ export interface RepositoriPersetujuan {
   daftar(pelaku: Pelaku): Promise<HasilApi<PermintaanPersetujuan[]>>;
   detail(pelaku: Pelaku, id: string): Promise<HasilApi<PermintaanPersetujuan>>;
   putuskan(pelaku: Pelaku, id: string, isi: PermintaanKeputusan): Promise<HasilApi<PermintaanPersetujuan>>;
+  /**
+   * Ajukan permintaan dari modul lain, meniru `ajukanPersetujuan` di server (TASK-016): Owner tidak masuk
+   * antrean (N29e), satu objek hanya boleh punya satu permintaan menunggu per jenis (N29g).
+   */
+  ajukan(pelaku: Pelaku, isi: IsiPengajuanContoh): Promise<HasilApi<HasilPengajuanContoh>>;
+  /** Status permintaan untuk modul pemanggil (misalnya master produk), tanpa saringan peran penampil. */
+  bacaUntukModul(id: string): Promise<PermintaanPersetujuan | null>;
 }
+
+/** Isi pengajuan dari modul pemanggil; `rujukan.id` dipakai memeriksa permintaan ganda, tidak ditampilkan. */
+export const skemaIsiPengajuanContoh = z
+  .object({
+    jenis: skemaJenisPersetujuan,
+    ringkasan: z.string().trim().min(1).max(200),
+    nominalRp: z.int().min(0).nullable(),
+    rujukan: z
+      .object({ jenis: z.string().min(1), id: z.string().min(1), nomor: z.string().trim().min(1).max(100) })
+      .strict()
+      .nullable(),
+    rincian: z.array(z.object({ label: z.string().trim().min(1), nilai: z.string().trim().min(1) }).strict()).max(30),
+    lampiran: z.array(z.object({ nama: z.string().min(1), url: z.string().min(1) }).strict()).max(20),
+  })
+  .strict();
+
+export type IsiPengajuanContoh = z.infer<typeof skemaIsiPengajuanContoh>;
+
+export type HasilPengajuanContoh =
+  | { perluPersetujuan: false; sebab: "PEMOHON_OWNER" }
+  | { perluPersetujuan: true; id: string; nomor: string; status: "MENUNGGU" };
 
 /** Peran yang boleh membuka antrean (keputusan N16). */
 const PERAN_ANTREAN = new Set<Pelaku["peran"]>(["OWNER", "MANAGER", "ADMIN"]);
@@ -46,6 +77,13 @@ function dataAwal(): Map<string, PermintaanPersetujuan> {
 /** Repositori baru dengan data awal segar; dipakai tes. Layar memakai {@link repositoriPersetujuan}. */
 export function buatRepositoriPersetujuanContoh(sekarang: () => Date = () => new Date()): RepositoriPersetujuan {
   const data = dataAwal();
+  /** Id objek rujukan per permintaan (kontrak hanya menampilkan jenis dan nomornya). */
+  const idRujukan = new Map<string, string>();
+
+  function nomorBerikutnya(): number {
+    const angka = [...data.values()].map((p) => Number(/(\d+)$/.exec(p.nomor)?.[1] ?? 0));
+    return Math.max(0, ...angka) + 1;
+  }
 
   /** Pintu bersama: peran boleh membuka antrean, dan permintaan ada serta terlihat oleh pelaku. */
   function cari(pelaku: Pelaku, id: string) {
@@ -108,6 +146,61 @@ export function buatRepositoriPersetujuanContoh(sekarang: () => Date = () => new
       const baru = skemaPermintaanPersetujuan.parse({ ...p, langkah, status });
       data.set(baru.id, baru);
       return berhasil(structuredClone(baru));
+    },
+
+    ajukan(pelaku, isi) {
+      const cek = periksaIsi(skemaIsiPengajuanContoh, isi);
+      if (!cek.ok) return cek;
+      if (!PERAN_ANTREAN.has(pelaku.peran)) return gagal("AKSES_DITOLAK");
+      if (pelaku.peran === "OWNER") return berhasil({ perluPersetujuan: false as const, sebab: "PEMOHON_OWNER" as const });
+
+      const { rujukan } = cek.data;
+      if (rujukan !== null) {
+        const menunggu = [...data.values()].find(
+          (p) =>
+            p.status === "MENUNGGU" &&
+            p.jenis === cek.data.jenis &&
+            p.rujukan?.jenis === rujukan.jenis &&
+            idRujukan.get(p.id) === rujukan.id,
+        );
+        if (menunggu !== undefined) {
+          return gagal("PERSETUJUAN_SUDAH_DIAJUKAN", `Permintaan ${menunggu.nomor} untuk data ini masih menunggu keputusan.`);
+        }
+      }
+
+      const urut = nomorBerikutnya();
+      const id = `apv-${String(urut).padStart(4, "0")}`;
+      const nomor = `APV-${String(urut).padStart(4, "0")}`;
+      const langkah = susunLangkah(cek.data.jenis, pelaku.peran, cek.data.nominalRp).map((l, i): LangkahPersetujuan => ({
+        ...l,
+        urutan: i + 1,
+        status: "MENUNGGU",
+        oleh: null,
+        waktu: null,
+        alasan: null,
+      }));
+      const baru = skemaPermintaanPersetujuan.parse({
+        id,
+        nomor,
+        jenis: cek.data.jenis,
+        ringkasan: cek.data.ringkasan,
+        nominalRp: cek.data.nominalRp,
+        rujukan: rujukan === null ? null : { jenis: rujukan.jenis, nomor: rujukan.nomor },
+        pemohon: { id: pelaku.id, nama: pelaku.nama, peran: pelaku.peran },
+        diajukan: waktuWib(sekarang()),
+        status: "MENUNGGU",
+        langkah,
+        rincian: cek.data.rincian,
+        lampiran: cek.data.lampiran,
+      });
+      data.set(id, baru);
+      if (rujukan !== null) idRujukan.set(id, rujukan.id);
+      return berhasil({ perluPersetujuan: true as const, id, nomor, status: "MENUNGGU" as const }, 201);
+    },
+
+    bacaUntukModul(id) {
+      const p = data.get(id);
+      return p === undefined ? null : structuredClone(p);
     },
   };
   return jadikanJanji(sinkron);
