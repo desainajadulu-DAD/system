@@ -57,6 +57,10 @@ const TABEL_AKSES = [
   "jejak_audit",
   "pengaturan",
   "riwayat_pengaturan",
+  "penghitung_dokumen",
+  "persetujuan",
+  "langkah_persetujuan",
+  "kejadian",
 ];
 
 describe("migrasi maju dan mundur di basis data kosong", () => {
@@ -114,6 +118,14 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
               VALUES (${id}, 'MASUK_BERHASIL', 'pengguna', ${id}, '{"cara":"TOTP"}')`.execute(db);
     await sql`INSERT INTO riwayat_pengaturan (pengaturan_id, jenis, nilai_baru_angka, berlaku_mulai, alasan, dibuat_oleh)
               SELECT id, jenis, 6000, current_date + 1, 'Uji migrasi', ${id} FROM pengaturan WHERE kunci = 'dp_persen'`.execute(db);
+    await sql`INSERT INTO penghitung_dokumen (jenis, tahun, nomor_terakhir) VALUES ('APV', 2026, 1)`.execute(db);
+    const persetujuan = await sql<{ id: string }>`
+      INSERT INTO persetujuan (nomor, jenis, ringkasan, nominal_rp, pemohon_id, pemohon_nama, pemohon_peran)
+      VALUES ('APV-2026-0001', 'DISKON', 'Uji migrasi', 50000, ${id}, 'Uji Migrasi', 'ADMIN') RETURNING id`.execute(db);
+    await sql`INSERT INTO langkah_persetujuan (persetujuan_id, pemohon_id, urutan, peran_penyetuju, tindakan)
+              VALUES (${persetujuan.rows[0].id}, ${id}, 1, 'OWNER', 'SETUJUI')`.execute(db);
+    await sql`INSERT INTO kejadian (jenis, peran_tujuan, jenis_objek, objek_id, pelaku_id)
+              VALUES ('PERSETUJUAN_DIBUTUHKAN', 'OWNER', 'persetujuan', ${persetujuan.rows[0].id}, ${id})`.execute(db);
 
     await mundurkanSemuaMigrasi(db);
     for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);
@@ -130,9 +142,12 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
-    // 0010 dan 0009 (pengaturan), 0008 (jejak audit), 0007 (tabel dua langkah), dan 0006 (kolom kunci gagal masuk) dimundurkan dulu
+    // 0013 (kejadian), 0012 (persetujuan), 0011 (penghitung dokumen), 0010 dan 0009 (pengaturan), 0008 (jejak audit), 0007 (tabel dua langkah), dan 0006 (kolom kunci gagal masuk) dimundurkan dulu
     // walau akun sudah punya data hitungan.
     await sql`UPDATE pengguna SET gagal_masuk_berturut = 3, terkunci_sampai = now()`.execute(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0013_tabel_kejadian"]);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0012_tabel_persetujuan"]);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0011_tabel_penghitung_dokumen"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0009_tabel_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0008_tabel_jejak_audit"]);
@@ -154,6 +169,9 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
 describe("0010 data awal pengaturan", () => {
   it("mundur menghapus data awal lalu maju mengisinya lagi dengan nilai keputusan Owner", async () => {
     await kosongkanDataAkses(db);
+    for (const nama of ["0013_tabel_kejadian", "0012_tabel_persetujuan", "0011_tabel_penghitung_dokumen"]) {
+      expect(await mundurkanSatuMigrasi(db)).toEqual([nama]);
+    }
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
     const kosong = await sql<{ n: number }>`SELECT count(*)::int AS n FROM pengaturan`.execute(db);
     expect(kosong.rows[0]?.n).toBe(0);

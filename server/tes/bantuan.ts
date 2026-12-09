@@ -1,4 +1,4 @@
-import { sql, type Kysely } from "kysely";
+import { sql, type Kysely, type Transaction } from "kysely";
 import { buatDb } from "@/db/koneksi";
 import { up as isiDataAwalAkses } from "@/db/migrasi/0005_data_awal_peran_hak_akses";
 import { up as isiDataAwalPengaturan } from "@/db/migrasi/0010_data_awal_pengaturan";
@@ -36,6 +36,18 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
   return buatDb(pastikanBasisDataTes(process.env.DATABASE_URL, "DATABASE_URL"), 2);
 }
 
+/** Tabel append-only yang punya pemicu `<tabel>_tolak_kosongkan` dan ikut dikosongkan bersama data akses. */
+const TABEL_TOLAK_KOSONGKAN_AKSES = ["jejak_audit", "riwayat_pengaturan"] as const;
+/** Tabel antrean persetujuan (TASK-016) yang menolak TRUNCATE. */
+const TABEL_TOLAK_KOSONGKAN_PERSETUJUAN = ["kejadian", "langkah_persetujuan", "persetujuan", "penghitung_dokumen"] as const;
+
+/** Matikan atau nyalakan pemicu penolak TRUNCATE; hanya dipanggil di dalam transaksi pengosongan basis data tes. */
+async function aturPemicuKosongkan(trx: Transaction<Basisdata>, aksi: "DISABLE" | "ENABLE", tabel: readonly string[]): Promise<void> {
+  for (const nama of tabel) {
+    await sql`ALTER TABLE ${sql.table(nama)} ${sql.raw(aksi)} TRIGGER ${sql.id(`${nama}_tolak_kosongkan`)}`.execute(trx);
+  }
+}
+
 /**
  * Kosongkan tabel akses (akun, peran, sesi) lalu isi lagi data awal peran dan hak akses.
  * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
@@ -46,11 +58,10 @@ export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
     // transaksi ini agar akun uji bisa dikosongkan; bila ada galat, ALTER ikut dibatalkan.
     // `riwayat_pengaturan` juga append-only dan merujuk akun, jadi ikut dikosongkan dengan cara yang sama;
     // `pengaturan` ikut karena kolom `dibuat_oleh`/`diubah_oleh` merujuk `pengguna`, lalu data awalnya diisi lagi.
-    await sql`ALTER TABLE jejak_audit DISABLE TRIGGER jejak_audit_tolak_kosongkan`.execute(trx);
-    await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
-    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
-    await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
-    await sql`ALTER TABLE jejak_audit ENABLE TRIGGER jejak_audit_tolak_kosongkan`.execute(trx);
+    // Antrean persetujuan dan kejadian (TASK-016) juga merujuk akun dan menolak TRUNCATE, jadi ikut dengan cara sama.
+    await aturPemicuKosongkan(trx, "DISABLE", [...TABEL_TOLAK_KOSONGKAN_AKSES, ...TABEL_TOLAK_KOSONGKAN_PERSETUJUAN]);
+    await sql`TRUNCATE kejadian, langkah_persetujuan, persetujuan, penghitung_dokumen, jejak_audit, riwayat_pengaturan, pengaturan, kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await aturPemicuKosongkan(trx, "ENABLE", [...TABEL_TOLAK_KOSONGKAN_AKSES, ...TABEL_TOLAK_KOSONGKAN_PERSETUJUAN]);
   });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
   await isiDataAwalPengaturan(db as unknown as Kysely<unknown>);
@@ -65,6 +76,18 @@ export async function kosongkanRiwayatPengaturan(db: Kysely<Basisdata>): Promise
     await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
     await sql`TRUNCATE riwayat_pengaturan`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+  });
+}
+
+/**
+ * Kosongkan antrean persetujuan, kejadian, dan penghitung nomor dokumen (TASK-016), agar setiap tes mulai dari
+ * antrean kosong dan nomor `0001`. Hanya untuk basis data tes: pemicu penolak `TRUNCATE` dimatikan sebentar.
+ */
+export async function kosongkanDataPersetujuan(db: Kysely<Basisdata>): Promise<void> {
+  await db.transaction().execute(async (trx) => {
+    await aturPemicuKosongkan(trx, "DISABLE", TABEL_TOLAK_KOSONGKAN_PERSETUJUAN);
+    await sql`TRUNCATE kejadian, langkah_persetujuan, persetujuan, penghitung_dokumen`.execute(trx);
+    await aturPemicuKosongkan(trx, "ENABLE", TABEL_TOLAK_KOSONGKAN_PERSETUJUAN);
   });
 }
 
