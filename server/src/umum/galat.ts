@@ -52,6 +52,12 @@ const KATALOG_GALAT = {
     status: 403,
     pesan: "Anda tidak bisa memutuskan permintaan yang Anda ajukan sendiri.",
   },
+
+  // Pengaturan sistem (PGT-03, TASK-015): pesan spesifik menyebut nama pengaturan yang kosong.
+  PENGATURAN_KOSONG: {
+    status: 409,
+    pesan: "Pengaturan yang dibutuhkan belum diisi Owner. Isi dulu di menu Pengaturan.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;
