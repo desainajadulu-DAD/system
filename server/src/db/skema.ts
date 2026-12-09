@@ -8,6 +8,7 @@ import type { ColumnType, Generated } from "kysely";
 /** Waktu dibaca sebagai `Date`; boleh ditulis sebagai `Date` atau teks ISO. */
 type Waktu = ColumnType<Date, Date | string, Date | string>;
 type WaktuBawaan = ColumnType<Date, Date | string | undefined, Date | string>;
+type SekaliTulis<S, I = S> = ColumnType<S, I, never>;
 
 /** Kolom standar PRD 6.1 yang diisi bawaan basis data. */
 interface KolomStandar {

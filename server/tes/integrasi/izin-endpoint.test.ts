@@ -164,6 +164,13 @@ describe("matriks peran", () => {
       expect(await punyaHak(db, peran, "AKS", "KELOLA"), peran).toBe(peran === "OWNER");
     }
   });
+
+  it("pengaturan sistem hanya Owner (N16, TASK-015)", async () => {
+    for (const peran of skemaPeran.options) {
+      expect(await punyaHak(db, peran, "PGT", "LIHAT"), peran).toBe(peran === "OWNER");
+      expect(await punyaHak(db, peran, "PGT", "KELOLA"), peran).toBe(peran === "OWNER");
+    }
+  });
 });
 
 describe("data milik sendiri", () => {

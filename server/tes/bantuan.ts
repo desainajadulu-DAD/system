@@ -63,3 +63,36 @@ export async function kosongkanRiwayatPengaturan(db: Kysely<Basisdata>): Promise
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
   });
 }
+
+/** Satu catatan jejak audit dalam bentuk yang mudah dibandingkan di tes. */
+export interface CatatanAuditUji {
+  tindakan: string;
+  pelakuId: string | null;
+  jenisObjek: string;
+  objekId: string | null;
+  dataSebelum: Record<string, unknown> | null;
+  dataSesudah: Record<string, unknown> | null;
+  alasan: string | null;
+  namaPerangkat: string | null;
+}
+
+/** Penanda posisi jejak audit (jumlah baris saat ini); catatan audit tidak bisa dihapus, jadi jumlahnya hanya bertambah. */
+export async function urutanAuditTerakhir(db: Kysely<Basisdata>): Promise<number> {
+  const { rows } = await sql<{ n: number }>`SELECT count(*)::int AS n FROM jejak_audit`.execute(db);
+  return rows[0].n;
+}
+
+/** Catatan audit yang ditulis setelah penanda, urut sesuai waktu ditulis. */
+export async function bacaAuditSetelah(db: Kysely<Basisdata>, penanda: number): Promise<CatatanAuditUji[]> {
+  const baris = await db.selectFrom("jejak_audit").selectAll().orderBy("dibuat_pada").orderBy("id").offset(penanda).limit(1000).execute();
+  return baris.map((b) => ({
+    tindakan: b.tindakan,
+    pelakuId: b.pelaku_id,
+    jenisObjek: b.jenis_objek,
+    objekId: b.objek_id,
+    dataSebelum: b.data_sebelum,
+    dataSesudah: b.data_sesudah,
+    alasan: b.alasan,
+    namaPerangkat: b.perangkat,
+  }));
+}
