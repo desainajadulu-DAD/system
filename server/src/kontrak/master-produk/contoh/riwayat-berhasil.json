@@ -1,0 +1,68 @@
+{
+  "produk": {
+    "id": "prd-p04",
+    "kode": "P04",
+    "nama": "Kaos & Hoodie"
+  },
+  "riwayat": [
+    {
+      "id": "rwh-awal-var-p04-sablon",
+      "varianId": "var-p04-sablon",
+      "varianNama": "Sablon",
+      "hargaLama": null,
+      "hargaBaru": {
+        "metode": "PER_SATUAN",
+        "tingkat": [
+          {
+            "jumlahMin": 12,
+            "jumlahMaks": null,
+            "hargaRp": 70000
+          }
+        ]
+      },
+      "status": "BERLAKU",
+      "alasan": "Harga awal data contoh (keputusan N31).",
+      "pemohon": {
+        "id": "usr-surya",
+        "nama": "Surya",
+        "peran": "OWNER"
+      },
+      "diajukan": "2026-12-01T09:00:00+07:00",
+      "persetujuan": null,
+      "diputuskan": null,
+      "berlakuSejak": "2026-12-01T09:00:00+07:00"
+    },
+    {
+      "id": "rwh-awal-var-p04-dtf",
+      "varianId": "var-p04-dtf",
+      "varianNama": "DTF",
+      "hargaLama": null,
+      "hargaBaru": {
+        "metode": "PER_SATUAN",
+        "tingkat": [
+          {
+            "jumlahMin": 2,
+            "jumlahMaks": 11,
+            "hargaRp": 85000
+          },
+          {
+            "jumlahMin": 12,
+            "jumlahMaks": null,
+            "hargaRp": 75000
+          }
+        ]
+      },
+      "status": "BERLAKU",
+      "alasan": "Harga awal data contoh (keputusan N31).",
+      "pemohon": {
+        "id": "usr-surya",
+        "nama": "Surya",
+        "peran": "OWNER"
+      },
+      "diajukan": "2026-12-01T09:00:00+07:00",
+      "persetujuan": null,
+      "diputuskan": null,
+      "berlakuSejak": "2026-12-01T09:00:00+07:00"
+    }
+  ]
+}

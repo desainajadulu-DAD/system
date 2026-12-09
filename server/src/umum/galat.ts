@@ -71,6 +71,23 @@ const KATALOG_GALAT = {
     pesan: "Produk ini belum punya harga resmi. Harga dibuat lewat penawaran.",
   },
 
+  // Master produk dan harga (MST-02, MST-03, MST-09; TASK-023): pesan spesifik menyebut kode, butir, atau nomor.
+  KODE_PRODUK_SUDAH_DIPAKAI: { status: 409, pesan: "Kode produk ini sudah dipakai produk lain." },
+  VARIAN_SUDAH_ADA: { status: 409, pesan: "Nama varian ini sudah ada di produk ini." },
+  CHECKLIST_OTOMATIS: {
+    status: 409,
+    pesan: "Butir checklist ini dihitung otomatis dari data produk dan tidak bisa dicentang manual.",
+  },
+  CHECKLIST_BELUM_LENGKAP: {
+    status: 409,
+    pesan: "Checklist aktivasi belum lengkap. Lengkapi semua butir sebelum mengaktifkan produk.",
+  },
+  STATUS_PRODUK_TIDAK_SESUAI: { status: 409, pesan: "Status produk saat ini tidak memungkinkan tindakan ini." },
+  PRODUK_SUDAH_DIPAKAI: {
+    status: 409,
+    pesan: "Produk yang sudah dipakai transaksi tidak bisa dihapus. Nonaktifkan saja.",
+  },
+
   // Pengaturan sistem (PGT-03, TASK-015): pesan spesifik menyebut nama pengaturan yang kosong.
   PENGATURAN_KOSONG: {
     status: 409,

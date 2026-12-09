@@ -1,0 +1,18 @@
+{
+  "harga": {
+    "metode": "PER_SATUAN",
+    "tingkat": [
+      {
+        "jumlahMin": 2,
+        "jumlahMaks": 11,
+        "hargaRp": 90000
+      },
+      {
+        "jumlahMin": 12,
+        "jumlahMaks": null,
+        "hargaRp": 80000
+      }
+    ]
+  },
+  "alasan": "Harga tinta DTF naik dari pemasok"
+}

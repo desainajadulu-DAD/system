@@ -1,0 +1,16 @@
+{
+  "kode": "P13",
+  "nama": "Kalender Meja",
+  "kategori": "Media Cetak",
+  "subkategori": null,
+  "satuanJual": "PCS",
+  "satuanProduksi": "PCS",
+  "bolehKasir": false,
+  "estimasi": null,
+  "varianAwal": {
+    "nama": "Standar",
+    "moq": null,
+    "kelipatan": null,
+    "catatan": null
+  }
+}

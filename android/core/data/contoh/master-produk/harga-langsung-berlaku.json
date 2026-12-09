@@ -1,0 +1,158 @@
+{
+  "produk": {
+    "id": "prd-p04",
+    "kode": "P04",
+    "nama": "Kaos & Hoodie",
+    "jalur": "CETAK",
+    "kategori": "Apparel",
+    "satuanJual": "PCS",
+    "status": "AKTIF",
+    "adaHarga": true,
+    "estimasi": null,
+    "subkategori": null,
+    "satuanProduksi": "PCS",
+    "bolehKasir": false,
+    "dipakaiTransaksi": true,
+    "alasanNonaktif": null,
+    "checklist": [
+      {
+        "kunci": "KODE_UNIK",
+        "label": "Kode produk unik",
+        "sumber": "OTOMATIS",
+        "terpenuhi": true,
+        "catatan": null
+      },
+      {
+        "kunci": "KATEGORI",
+        "label": "Kategori dan subkategori benar",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "SATUAN_JUAL",
+        "label": "Satuan jual sudah ditetapkan",
+        "sumber": "OTOMATIS",
+        "terpenuhi": true,
+        "catatan": null
+      },
+      {
+        "kunci": "SATUAN_PRODUKSI",
+        "label": "Satuan produksi sudah ditetapkan",
+        "sumber": "OTOMATIS",
+        "terpenuhi": true,
+        "catatan": null
+      },
+      {
+        "kunci": "SATUAN_BAHAN",
+        "label": "Satuan pembelian bahan sudah ditetapkan",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "KONVERSI",
+        "label": "Konversi satuan telah diverifikasi",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "VARIAN",
+        "label": "Ukuran dan varian lengkap",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "MOQ_KELIPATAN",
+        "label": "MOQ dan kelipatan order dibedakan",
+        "sumber": "OTOMATIS",
+        "terpenuhi": true,
+        "catatan": null
+      },
+      {
+        "kunci": "BOM",
+        "label": "BOM dan kebutuhan bahan tersedia",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "HPP",
+        "label": "HPP sudah dihitung",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      },
+      {
+        "kunci": "HARGA",
+        "label": "Harga jual sudah disetujui",
+        "sumber": "OTOMATIS",
+        "terpenuhi": true,
+        "catatan": null
+      },
+      {
+        "kunci": "ESTIMASI",
+        "label": "Estimasi pengerjaan sudah ditetapkan",
+        "sumber": "OTOMATIS",
+        "terpenuhi": false,
+        "catatan": "Estimasi pengerjaan belum diisi di data produk."
+      },
+      {
+        "kunci": "CONTOH_DOKUMEN",
+        "label": "Contoh quotation/invoice sudah diuji",
+        "sumber": "MANUAL",
+        "terpenuhi": true,
+        "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+      }
+    ],
+    "varian": [
+      {
+        "id": "var-p04-dtf",
+        "nama": "DTF",
+        "moq": 2,
+        "kelipatan": null,
+        "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+        "harga": {
+          "metode": "PER_SATUAN",
+          "tingkat": [
+            {
+              "jumlahMin": 2,
+              "jumlahMaks": 11,
+              "hargaRp": 90000
+            },
+            {
+              "jumlahMin": 12,
+              "jumlahMaks": null,
+              "hargaRp": 80000
+            }
+          ]
+        },
+        "hargaMenunggu": null
+      },
+      {
+        "id": "var-p04-sablon",
+        "nama": "Sablon",
+        "moq": 12,
+        "kelipatan": null,
+        "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+        "harga": {
+          "metode": "PER_SATUAN",
+          "tingkat": [
+            {
+              "jumlahMin": 12,
+              "jumlahMaks": null,
+              "hargaRp": 70000
+            }
+          ]
+        },
+        "hargaMenunggu": null
+      }
+    ]
+  },
+  "pengajuan": {
+    "perluPersetujuan": false,
+    "berlakuSejak": "2026-12-09T10:00:00+07:00"
+  }
+}

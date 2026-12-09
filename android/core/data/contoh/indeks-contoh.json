@@ -499,6 +499,184 @@
           "berkas": "katalog/hitung-banner-tanpa-ukuran.json"
         }
       ]
+    },
+    "master-produk": {
+      "daftarProdukKelola": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "master-produk/akses-ditolak.json"
+        }
+      ],
+      "detailProdukKelola": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "master-produk/detail-tidak-ditemukan.json"
+        }
+      ],
+      "buatProduk": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/buat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "master-produk/buat-berhasil.json"
+        },
+        {
+          "nama": "kode-dipakai",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "master-produk/buat-kode-dipakai.json"
+        }
+      ],
+      "ubahProduk": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/ubah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/ubah-berhasil.json"
+        }
+      ],
+      "buatVarian": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/varian-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "master-produk/varian-berhasil.json"
+        }
+      ],
+      "ubahVarian": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/ubah-varian-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/ubah-varian-berhasil.json"
+        }
+      ],
+      "tandaiChecklist": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/checklist-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/checklist-berhasil.json"
+        },
+        {
+          "nama": "butir-otomatis",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "master-produk/checklist-otomatis.json"
+        }
+      ],
+      "ubahStatusProduk": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/status-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/status-berhasil.json"
+        },
+        {
+          "nama": "checklist-belum-lengkap",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "master-produk/status-checklist-belum-lengkap.json"
+        }
+      ],
+      "hapusProduk": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/hapus-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/hapus-berhasil.json"
+        },
+        {
+          "nama": "sudah-dipakai",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "master-produk/hapus-sudah-dipakai.json"
+        }
+      ],
+      "ajukanHarga": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "master-produk/harga-permintaan.json"
+        },
+        {
+          "nama": "menunggu-persetujuan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/harga-menunggu-persetujuan.json"
+        },
+        {
+          "nama": "langsung-berlaku",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/harga-langsung-berlaku.json"
+        },
+        {
+          "nama": "sudah-diajukan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "master-produk/harga-sudah-diajukan.json"
+        }
+      ],
+      "riwayatHarga": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "master-produk/riwayat-berhasil.json"
+        }
+      ]
     }
   }
 }

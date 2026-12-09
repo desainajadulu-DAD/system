@@ -1,0 +1,2270 @@
+{
+  "produk": [
+    {
+      "id": "prd-p01",
+      "kode": "P01",
+      "nama": "Paperbag Custom",
+      "jalur": "CETAK",
+      "kategori": "Kemasan",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p01-standar",
+          "nama": "Standar",
+          "moq": 100,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p02",
+      "kode": "P02",
+      "nama": "Tote Bag Custom",
+      "jalur": "CETAK",
+      "kategori": "Tas & Apparel",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "PCS",
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p02-standar",
+          "nama": "Standar",
+          "moq": 100,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p03",
+      "kode": "P03",
+      "nama": "Paper Cup Custom",
+      "jalur": "CETAK",
+      "kategori": "Kemasan",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Standar."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p03-standar",
+          "nama": "Standar",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Katalog menyebut 500–1.000 PCS; MOQ final menunggu konfirmasi Owner.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p04",
+      "kode": "P04",
+      "nama": "Kaos & Hoodie",
+      "jalur": "CETAK",
+      "kategori": "Apparel",
+      "satuanJual": "PCS",
+      "status": "AKTIF",
+      "adaHarga": true,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "PCS",
+      "bolehKasir": false,
+      "dipakaiTransaksi": true,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p04-dtf",
+          "nama": "DTF",
+          "moq": 2,
+          "kelipatan": null,
+          "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+          "harga": {
+            "metode": "PER_SATUAN",
+            "tingkat": [
+              {
+                "jumlahMin": 2,
+                "jumlahMaks": 11,
+                "hargaRp": 85000
+              },
+              {
+                "jumlahMin": 12,
+                "jumlahMaks": null,
+                "hargaRp": 75000
+              }
+            ]
+          },
+          "hargaMenunggu": null
+        },
+        {
+          "id": "var-p04-sablon",
+          "nama": "Sablon",
+          "moq": 12,
+          "kelipatan": null,
+          "catatan": "Ukuran XS–XXXL adalah varian, bukan satuan.",
+          "harga": {
+            "metode": "PER_SATUAN",
+            "tingkat": [
+              {
+                "jumlahMin": 12,
+                "jumlahMaks": null,
+                "hargaRp": 70000
+              }
+            ]
+          },
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p05",
+      "kode": "P05",
+      "nama": "ID Card & Lanyard",
+      "jalur": "CETAK",
+      "kategori": "Identitas",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "PCS",
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian ID card instan, ID card bulk."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p05-instan",
+          "nama": "ID card instan",
+          "moq": 1,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        },
+        {
+          "id": "var-p05-bulk",
+          "nama": "ID card bulk",
+          "moq": 50,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p06",
+      "kode": "P06",
+      "nama": "Stempel",
+      "jalur": "CETAK",
+      "kategori": "Identitas & Administrasi",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "PCS",
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p06-standar",
+          "nama": "Standar",
+          "moq": 1,
+          "kelipatan": null,
+          "catatan": "Dapat dipesan satuan.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p07",
+      "kode": "P07",
+      "nama": "Nota / Invoice / NCR",
+      "jalur": "CETAK",
+      "kategori": "Administrasi",
+      "satuanJual": "BLOK",
+      "status": "AKTIF",
+      "adaHarga": true,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": true,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p07-ncr",
+          "nama": "Nota NCR",
+          "moq": 40,
+          "kelipatan": null,
+          "catatan": "1 blok = 50 lembar.",
+          "harga": {
+            "metode": "PER_SATUAN",
+            "tingkat": [
+              {
+                "jumlahMin": 40,
+                "jumlahMaks": null,
+                "hargaRp": 15000
+              }
+            ]
+          },
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p08",
+      "kode": "P08",
+      "nama": "Packaging Custom",
+      "jalur": "CETAK",
+      "kategori": "Kemasan",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Standar."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p08-standar",
+          "nama": "Standar",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "100–500 PCS sesuai tipe; MOQ final menunggu konfirmasi Owner.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p09",
+      "kode": "P09",
+      "nama": "Menu / Brosur / Flyer",
+      "jalur": "CETAK",
+      "kategori": "Media Promosi",
+      "satuanJual": "LBR",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "LBR",
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Standar."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p09-standar",
+          "nama": "Standar",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Minimum sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p10",
+      "kode": "P10",
+      "nama": "Sticker Custom",
+      "jalur": "CETAK",
+      "kategori": "Label & Sticker",
+      "satuanJual": "LBR",
+      "status": "AKTIF",
+      "adaHarga": true,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": true,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p10-a3",
+          "nama": "A3",
+          "moq": 1,
+          "kelipatan": null,
+          "catatan": "Minimum 1 lembar ukuran A3.",
+          "harga": {
+            "metode": "PER_SATUAN",
+            "tingkat": [
+              {
+                "jumlahMin": 1,
+                "jumlahMaks": null,
+                "hargaRp": 10000
+              }
+            ]
+          },
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p11",
+      "kode": "P11",
+      "nama": "Undangan",
+      "jalur": "CETAK",
+      "kategori": "Media Cetak",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": "PCS",
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Standar."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p11-standar",
+          "nama": "Standar",
+          "moq": 100,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-p12",
+      "kode": "P12",
+      "nama": "Banner / Spanduk",
+      "jalur": "CETAK",
+      "kategori": "Media Promosi",
+      "satuanJual": "PCS",
+      "status": "AKTIF",
+      "adaHarga": true,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": true,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": true,
+          "catatan": "Data contoh: dianggap sudah diperiksa saat diaktifkan (N36)."
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-p12-standar",
+          "nama": "Ukuran custom",
+          "moq": 1,
+          "kelipatan": null,
+          "catatan": "Dijual per PCS; harga dihitung dari luas (m²).",
+          "harga": {
+            "metode": "PER_M2",
+            "tingkat": [
+              {
+                "jumlahMin": 1,
+                "jumlahMaks": null,
+                "hargaRp": 25000
+              }
+            ]
+          },
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w01",
+      "kode": "W01",
+      "nama": "Desain 3D Interior & Eksterior",
+      "jalur": "PROYEK",
+      "kategori": "Desain",
+      "satuanJual": "PROYEK",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": {
+        "min": 3,
+        "maks": 7,
+        "satuan": "HARI_KERJA"
+      },
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Proyek desain."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Proyek desain."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w01-standar",
+          "nama": "Proyek desain",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Render 3D HD dan denah; ruang lingkup ditetapkan di penawaran.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w02",
+      "kode": "W02",
+      "nama": "Gerobak Custom",
+      "jalur": "PROYEK",
+      "kategori": "Produk Fabrikasi",
+      "satuanJual": "UNIT",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": {
+        "min": 2,
+        "maks": 3,
+        "satuan": "MINGGU"
+      },
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Custom."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Custom."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w02-standar",
+          "nama": "Custom",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Ukuran custom mulai 80 × 60 cm; spesifikasi di penawaran.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w03",
+      "kode": "W03",
+      "nama": "Container Booth",
+      "jalur": "PROYEK",
+      "kategori": "Produk Fabrikasi",
+      "satuanJual": "UNIT",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": {
+        "min": 2,
+        "maks": 3,
+        "satuan": "MINGGU"
+      },
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian 10 ft, 20 ft, 40 ft."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian 10 ft, 20 ft, 40 ft."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w03-10ft",
+          "nama": "10 ft",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        },
+        {
+          "id": "var-w03-20ft",
+          "nama": "20 ft",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        },
+        {
+          "id": "var-w03-40ft",
+          "nama": "40 ft",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": null,
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w04",
+      "kode": "W04",
+      "nama": "Furniture Cafe & Bar",
+      "jalur": "PROYEK",
+      "kategori": "Furniture",
+      "satuanJual": "PCS",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": {
+        "min": 2,
+        "maks": 3,
+        "satuan": "MINGGU"
+      },
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Custom."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Custom."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w04-standar",
+          "nama": "Custom",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "PCS untuk satu barang, SET untuk paket; isi paket dirinci di penawaran.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w05",
+      "kode": "W05",
+      "nama": "Signage & Neon Box",
+      "jalur": "PROYEK",
+      "kategori": "Signage",
+      "satuanJual": "UNIT",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": null,
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Custom."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Custom."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Estimasi pengerjaan belum diisi di data produk."
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w05-standar",
+          "nama": "Custom",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Ukuran custom mengikuti desain dan lokasi pemasangan.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    },
+    {
+      "id": "prd-w06",
+      "kode": "W06",
+      "nama": "Fit-out & Interior",
+      "jalur": "PROYEK",
+      "kategori": "Jasa Konstruksi Interior",
+      "satuanJual": "PROYEK",
+      "status": "DRAF",
+      "adaHarga": false,
+      "estimasi": {
+        "min": 3,
+        "maks": 4,
+        "satuan": "MINGGU"
+      },
+      "subkategori": null,
+      "satuanProduksi": null,
+      "bolehKasir": false,
+      "dipakaiTransaksi": false,
+      "alasanNonaktif": null,
+      "checklist": [
+        {
+          "kunci": "KODE_UNIK",
+          "label": "Kode produk unik",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "KATEGORI",
+          "label": "Kategori dan subkategori benar",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_JUAL",
+          "label": "Satuan jual sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "SATUAN_PRODUKSI",
+          "label": "Satuan produksi sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Satuan produksi belum diisi di data produk."
+        },
+        {
+          "kunci": "SATUAN_BAHAN",
+          "label": "Satuan pembelian bahan sudah ditetapkan",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "KONVERSI",
+          "label": "Konversi satuan telah diverifikasi",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "VARIAN",
+          "label": "Ukuran dan varian lengkap",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "MOQ_KELIPATAN",
+          "label": "MOQ dan kelipatan order dibedakan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "MOQ belum ditetapkan untuk varian Proyek fit-out."
+        },
+        {
+          "kunci": "BOM",
+          "label": "BOM dan kebutuhan bahan tersedia",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HPP",
+          "label": "HPP sudah dihitung",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        },
+        {
+          "kunci": "HARGA",
+          "label": "Harga jual sudah disetujui",
+          "sumber": "OTOMATIS",
+          "terpenuhi": false,
+          "catatan": "Belum ada harga resmi untuk varian Proyek fit-out."
+        },
+        {
+          "kunci": "ESTIMASI",
+          "label": "Estimasi pengerjaan sudah ditetapkan",
+          "sumber": "OTOMATIS",
+          "terpenuhi": true,
+          "catatan": null
+        },
+        {
+          "kunci": "CONTOH_DOKUMEN",
+          "label": "Contoh quotation/invoice sudah diuji",
+          "sumber": "MANUAL",
+          "terpenuhi": false,
+          "catatan": null
+        }
+      ],
+      "varian": [
+        {
+          "id": "var-w06-standar",
+          "nama": "Proyek fit-out",
+          "moq": null,
+          "kelipatan": null,
+          "catatan": "Luas area dan daftar pekerjaan dirinci di penawaran.",
+          "harga": null,
+          "hargaMenunggu": null
+        }
+      ]
+    }
+  ]
+}
