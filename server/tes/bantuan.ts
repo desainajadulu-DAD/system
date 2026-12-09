@@ -1,6 +1,7 @@
 import { sql, type Kysely } from "kysely";
 import { buatDb } from "@/db/koneksi";
 import { up as isiDataAwalAkses } from "@/db/migrasi/0005_data_awal_peran_hak_akses";
+import { up as isiDataAwalPengaturan } from "@/db/migrasi/0010_data_awal_pengaturan";
 import type { Basisdata } from "@/db/skema";
 
 /** Nama basis data dari URL koneksi PostgreSQL. */
@@ -40,6 +41,25 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
  * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
  */
 export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
-  await sql`TRUNCATE jejak_audit, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(db);
+  await db.transaction().execute(async (trx) => {
+    // `riwayat_pengaturan` append-only dan menolak TRUNCATE. Hanya di basis data tes, pemicunya dimatikan sebentar
+    // di dalam transaksi ini; `pengaturan` ikut dikosongkan karena merujuk akun, lalu data awalnya diisi lagi.
+    await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+  });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
+  await isiDataAwalPengaturan(db as unknown as Kysely<unknown>);
+}
+
+/**
+ * Kosongkan riwayat pengaturan saja (data awal `pengaturan` tetap), agar setiap tes pengaturan mulai dari
+ * nilai keputusan Owner. Hanya untuk basis data tes: pemicu penolak `TRUNCATE` dimatikan sebentar di transaksi ini.
+ */
+export async function kosongkanRiwayatPengaturan(db: Kysely<Basisdata>): Promise<void> {
+  await db.transaction().execute(async (trx) => {
+    await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+    await sql`TRUNCATE riwayat_pengaturan`.execute(trx);
+    await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+  });
 }

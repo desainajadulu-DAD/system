@@ -7,6 +7,8 @@ import * as m0005 from "./0005_data_awal_peran_hak_akses";
 import * as m0006 from "./0006_penguncian_masuk_tantangan";
 import * as m0007 from "./0007_dua_langkah";
 import * as m0008 from "./0008_jejak_audit";
+import * as m0009 from "./0009_tabel_pengaturan";
+import * as m0010 from "./0010_data_awal_pengaturan";
 
 /**
  * Daftar migrasi berurutan. Nama kunci = nama berkas tanpa `.ts`.
@@ -22,4 +24,6 @@ export const daftarMigrasi: Record<string, Migration> = {
   "0006_penguncian_masuk_tantangan": m0006,
   "0007_dua_langkah": m0007,
   "0008_jejak_audit": m0008,
+  "0009_tabel_pengaturan": m0009,
+  "0010_data_awal_pengaturan": m0010,
 };
