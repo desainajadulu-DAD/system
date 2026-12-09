@@ -9,8 +9,9 @@ import type { PencatatAudit } from "./jejak-sementara";
 /**
  * Blokir akun dan cabut semua sesi dari jarak jauh (TASK-011 langkah 3; AKS-04).
  *
- * Hanya Owner yang boleh (keputusan N16). Pemeriksa hak akses umum per endpoint dibuat di TASK-013;
- * sampai itu pemeriksaan peran ditulis langsung di sini.
+ * Hanya Owner yang boleh (keputusan N16). Endpoint-nya sudah dijaga `denganIzin(hakAkses("AKS", "KELOLA"))`
+ * (TASK-013); pemeriksaan Owner di sini tetap dipertahankan sebagai lapis kedua bila layanan dipanggil
+ * dari tempat lain, misalnya server action web.
  * Pencabutan sesi saat akun diblokir dilakukan trigger basis data di transaksi yang sama (migrasi 0004),
  * jadi tidak ada sela waktu di mana akun sudah diblokir tetapi sesinya masih berlaku.
  */

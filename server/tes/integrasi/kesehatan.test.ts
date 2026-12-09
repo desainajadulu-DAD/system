@@ -48,7 +48,7 @@ describe("GET /api/v1/kesehatan", () => {
       ambilDb: (): Kysely<Basisdata> => dbSehat,
     }));
     const { GET } = await import("@/app/api/v1/kesehatan/route");
-    const res = await GET();
+    const res = await GET(new Request("http://localhost/api/v1/kesehatan"));
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
     const isi: unknown = await res.json();
@@ -67,7 +67,7 @@ describe("GET /api/v1/kesehatan", () => {
       ambilDb: (): Kysely<Basisdata> => dbMati,
     }));
     const { GET } = await import("@/app/api/v1/kesehatan/route");
-    const res = await GET();
+    const res = await GET(new Request("http://localhost/api/v1/kesehatan"));
     expect(res.status).toBe(503);
     const isi: unknown = await res.json();
     expect(skemaGalatUntuk(endpointPeriksaKesehatan.galat).safeParse(isi).success).toBe(true);
