@@ -1054,7 +1054,7 @@ Langkah:
 1. Buka kasir, keranjang dengan pencarian produk, varian, jumlah, validasi MOQ; draf keranjang di Room.
 2. Pembayaran tunai atau non-tunai; tutup kasir.
 3. Indikator dasar KSR-05: pesanan siap diambil, jatuh tempo hari ini, saldo pelanggan yang dilayani.
-4. Tata letak tablet dua panel.
+4. Tata letak tablet dua panel; perangkat, orientasi, dan susunan panel mengikuti keputusan O1–O8 di `docs/keputusan-terbuka.md` (wajib diputuskan sebelum task ini dimulai).
 Kriteria selesai:
 - [ ] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
 - [ ] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)

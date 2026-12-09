@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 08-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 09-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -3838,7 +3838,7 @@ Langkah:
 1. Buka kasir, keranjang dengan pencarian produk, varian, jumlah, validasi MOQ; draf keranjang di Room.
 2. Pembayaran tunai atau non-tunai; tutup kasir.
 3. Indikator dasar KSR-05: pesanan siap diambil, jatuh tempo hari ini, saldo pelanggan yang dilayani.
-4. Tata letak tablet dua panel.
+4. Tata letak tablet dua panel; perangkat, orientasi, dan susunan panel mengikuti keputusan O1–O8 di `docs/keputusan-terbuka.md` (wajib diputuskan sebelum task ini dimulai).
 Kriteria selesai:
 - [ ] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
 - [ ] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)
@@ -4470,6 +4470,21 @@ Rincian di `docs/model-dua-jalur.md`.
 | No | Hal | Catatan | Status |
 |---|---|---|---|
 | K1 | Model satu inti, dua jalur | Jalur Cetak dan Jalur Proyek dengan inti bersama, termasuk pesanan gabungan. | **Diputuskan: disetujui, termasuk pesanan gabungan** |
+
+### O. Layar kasir di tablet (penelusuran 9 Desember 2026)
+
+Ditemukan saat memeriksa kesiapan POS kasir Android untuk tablet posisi mendatar (landscape). Keadaan di `main` per 9 Desember 2026: menu Kasir baru membuka layar sementara, modul `android/fitur/kasir/` belum ada, dan semua tes serta tangkapan layar tablet berukuran tegak. Aplikasi menganggap layar "tablet" bila lebarnya minimal 600 dp (`KerangkaAplikasi.kt`), tanpa melihat orientasi. TASK-071 hanya menulis "Tata letak tablet dua panel". Butir di bawah perlu diputuskan sebelum TASK-071 (tahap frontend) dimulai; tidak ada angka atau susunan yang diisi tanpa keputusan Owner.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| O1 | Perangkat meja kasir | Kasir dipakai di tablet, HP, atau keduanya; model dan ukuran layarnya. Saat ini "Tablet kasir" hanya muncul di data contoh, dan model perangkat tim belum dicatat (`docs/lingkungan.md` bagian 4). | Terbuka |
+| O2 | Orientasi layar kasir | Pilihan: (a) layar kasir dikunci mendatar di tablet, (b) mengikuti putaran layar dengan tata letak untuk tegak dan mendatar. Aplikasi saat ini tidak mengunci orientasi. | Terbuka |
+| O3 | Susunan dua panel | Panel mana di kiri dan kanan (katalog dan pencarian, atau keranjang dan total), perbandingan lebar kedua panel, dan letak papan angka, pilihan metode bayar, serta kembalian. | Terbuka |
+| O4 | Menu samping di layar kasir | Di tablet, menu bawah diganti menu samping (rel navigasi). Pilihan: menu samping tetap tampil di layar kasir, atau disembunyikan agar ruang kerja kasir lebih luas. | Terbuka |
+| O5 | HP posisi mendatar | Karena patokan tablet hanya lebar 600 dp, HP yang diputar mendatar ikut dianggap tablet. Perlu diputuskan apakah kasir di HP mendatar memakai dua panel atau tetap satu panel. | Terbuka |
+| O6 | Ukuran tombol papan angka kasir | Aturan umum yang ada hanya area sentuh minimal 48 × 48 dp (`docs/desain/komponen-dan-navigasi.md`). Perlu diputuskan apakah papan angka kasir memakai ukuran lebih besar agar cepat dipakai di meja. | Terbuka |
+| O7 | Letak indikator dan cetak struk | Letak indikator KSR-05 dan tombol cetak struk di tata letak tablet. Isi indikator masih menunggu D4; printer Bluetooth sudah ada (D1). | Terbuka |
+| O8 | Cara menguji tablet mendatar | Usul: TASK-071 menambah tes ukuran mendatar (misalnya `w1280dp-h800dp`) di samping ukuran tegak yang sudah ada, pratinjau Compose tablet mendatar, tangkapan layar mendatar untuk tinjauan KB-F, dan uji di tablet asli posisi mendatar. Ukuran pastinya menyesuaikan O1. | Menunggu konfirmasi Owner |
 
 ### N. Pertanyaan baru dari penyusunan PRD (6 Desember 2026)
 
