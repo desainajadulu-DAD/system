@@ -77,7 +77,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] |
+| 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
 | 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
@@ -362,8 +362,8 @@ Langkah:
 2. Tes matriks: untuk setiap endpoint, setiap peran yang tidak berhak mendapat 403.
 3. Aturan data milik sendiri (karyawan hanya melihat slip dan absensinya sendiri) disiapkan sebagai fungsi bantu.
 Kriteria selesai:
-- [ ] Tes yang memindai semua endpoint dan gagal bila ada endpoint tanpa deklarasi hak akses (AKS-05, R11)
-- [ ] KB-S, KB-G
+- [x] Tes yang memindai semua endpoint dan gagal bila ada endpoint tanpa deklarasi hak akses (AKS-05, R11) (`server/tes/integrasi/izin.test.ts` dengan pemindai `server/tes/rute-api.ts`; tes matriks 403 per peran dan fungsi bantu data milik sendiri di berkas yang sama)
+- [ ] KB-S, KB-G (gerbang lokal lulus: lint, tsc, 668 tes, audit 0 kerentanan; GitHub Actions dan tinjauan Owner belum. Keputusan N24 menunggu Owner)
 Bergantung pada: TASK-011
 
 ### TASK-014: Jejak audit append-only
