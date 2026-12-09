@@ -135,6 +135,9 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
         "GET /api/v1/kesehatan",
         "POST /api/v1/pengguna/[id]/blokir",
         "POST /api/v1/pengguna/[id]/cabut-sesi",
+        "GET /api/v1/pengaturan",
+        "PUT /api/v1/pengaturan/[kunci]",
+        "GET /api/v1/pengaturan/riwayat",
       ]),
     );
   });
@@ -157,6 +160,10 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
       "GET /api/v1/akses/sesi": { jenis: "sesi" },
       "POST /api/v1/pengguna/[id]/blokir": { jenis: "hak", modul: "AKS", tindakan: "KELOLA" },
       "POST /api/v1/pengguna/[id]/cabut-sesi": { jenis: "hak", modul: "AKS", tindakan: "KELOLA" },
+      // Pengaturan sistem (TASK-015): melihat PGT LIHAT, mengubah PGT KELOLA; keduanya hanya Owner (N16).
+      "GET /api/v1/pengaturan": { jenis: "hak", modul: "PGT", tindakan: "LIHAT" },
+      "PUT /api/v1/pengaturan/[kunci]": { jenis: "hak", modul: "PGT", tindakan: "KELOLA" },
+      "GET /api/v1/pengaturan/riwayat": { jenis: "hak", modul: "PGT", tindakan: "LIHAT" },
     });
   });
 });
@@ -164,6 +171,11 @@ describe("pemindai endpoint (AKS-05, R11)", () => {
 describe("matriks hak akses per endpoint (U18)", () => {
   it("blokir dan cabut sesi hanya untuk Owner (keputusan N16)", async () => {
     expect(await peranBerhak("AKS", "KELOLA")).toEqual(["OWNER"]);
+  });
+
+  it("pengaturan sistem hanya untuk Owner (keputusan N16, TASK-015)", async () => {
+    expect(await peranBerhak("PGT", "LIHAT")).toEqual(["OWNER"]);
+    expect(await peranBerhak("PGT", "KELOLA")).toEqual(["OWNER"]);
   });
 
   it.each(endpointBerhak.map((e) => [e.nama, e] as const))(
