@@ -8,13 +8,18 @@ import {
 } from "@/kontrak/akses/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { daftarDuaLangkah, verifikasiDuaLangkah, type OpsiDuaLangkah } from "@/modul/akses/dua-langkah";
-import type { PeristiwaAudit } from "@/modul/akses/jejak-sementara";
 import { hashKataSandi } from "@/modul/akses/kata-sandi";
 import { masuk, periksaSesi } from "@/modul/akses/sesi";
 import { hashToken } from "@/modul/akses/token-sesi";
 import { dekodeBase32, kodeTotp, langkahWaktu } from "@/modul/akses/totp";
 import { GalatAplikasi, type KodeGalat } from "@/umum/galat";
-import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
+import {
+  bacaAuditSetelah,
+  buatDbAplikasiTes,
+  buatDbMigrasiTes,
+  kosongkanDataAkses,
+  urutanAuditTerakhir,
+} from "../bantuan";
 
 /**
  * TASK-012: verifikasi dua langkah (TOTP) wajib untuk Owner dan Manager (AKS-03).
@@ -28,12 +33,11 @@ const SANDI = "sandi-uji-panjang-1";
 const HP_OWNER = "081200000001";
 const HP_MANAGER = "081200000005";
 
-let audit: PeristiwaAudit[] = [];
-const opsi: OpsiDuaLangkah = {
-  masaSesiHari: 30,
-  catatAudit: (p) => audit.push(p),
-  kunciRahasia: randomBytes(32),
-};
+const opsi: OpsiDuaLangkah = { masaSesiHari: 30, kunciRahasia: randomBytes(32) };
+
+/** Penanda catatan audit terakhir sebelum tiap tes; jejak audit tidak bisa dihapus, jadi dibaca yang sesudahnya. */
+let penandaAudit = "0";
+const audit = () => bacaAuditSetelah(db, penandaAudit);
 
 let idOwner: string;
 let idManager: string;
@@ -97,7 +101,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  audit = [];
+  penandaAudit = await urutanAuditTerakhir(db);
   // Setiap tes mulai dari akun tanpa dua langkah, tanpa sesi, dan tanpa hitungan gagal.
   await sql`TRUNCATE kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah`.execute(dbMigrasi);
   await sql`UPDATE sesi SET diakhiri_pada = now(), cara_berakhir = 'KELUAR' WHERE diakhiri_pada IS NULL`.execute(db);
@@ -142,7 +146,7 @@ describe("pendaftaran TOTP dengan kode QR dan kode cadangan", () => {
     expect(uri.protocol).toBe("otpauth:");
     expect(dekodeBase32(uri.searchParams.get("secret") ?? "")).toEqual(rahasia);
     expect(respons.kodeCadangan).toHaveLength(10);
-    expect(audit.map((p) => p.jenis)).toContain("DUA_LANGKAH_DIDAFTARKAN");
+    expect((await audit()).map((p) => p.tindakan)).toContain("DUA_LANGKAH_DIDAFTARKAN");
   });
 
   it("basis data hanya menyimpan rahasia terenkripsi dan hash kode cadangan", async () => {
@@ -203,7 +207,12 @@ describe("verifikasi kode TOTP (AKS-03)", () => {
     );
     expect(await jumlahSesi(idOwner)).toBe(0);
     expect(await gagalBerturut(idOwner)).toBe(1);
-    expect(audit.at(-1)).toMatchObject({ jenis: "DUA_LANGKAH_GAGAL", penggunaId: idOwner });
+    expect((await audit()).at(-1)).toMatchObject({
+      tindakan: "DUA_LANGKAH_GAGAL",
+      pelakuId: idOwner,
+      objekId: idOwner,
+      dataSesudah: { gagalMasukBerturut: 1, cara: "TOTP" },
+    });
   });
 
   it("normal: kode benar diterima, sesi 30 hari dibuat, dan sesi itu berlaku", async () => {
@@ -219,7 +228,7 @@ describe("verifikasi kode TOTP (AKS-03)", () => {
       SELECT p.nama FROM sesi s JOIN perangkat p ON p.id = s.perangkat_id
       WHERE s.token_hash = ${hashToken(sesi.token)}`.execute(db);
     expect(rows[0].nama).toBe("Samsung A55");
-    expect(audit.map((p) => p.jenis)).toEqual(
+    expect((await audit()).map((p) => p.tindakan)).toEqual(
       expect.arrayContaining(["DUA_LANGKAH_DIAKTIFKAN", "MASUK_BERHASIL"]),
     );
   });
@@ -293,9 +302,14 @@ describe("kode cadangan sekali pakai", () => {
     const pertama = await tantangan();
     const sesi = await verifikasiDuaLangkah(db, { tokenTantangan: pertama.tokenTantangan, kodeCadangan }, opsi);
     expect(sesi.pengguna.id).toBe(idOwner);
-    expect(audit.at(-1)).toMatchObject({ jenis: "MASUK_BERHASIL", rincian: { cara: "KODE_CADANGAN" } });
-    expect(audit).toContainEqual(
-      expect.objectContaining({ jenis: "KODE_CADANGAN_DIPAKAI", rincian: { sisaKodeCadangan: 9 } }),
+    const catatan = await audit();
+    expect(catatan.at(-1)).toMatchObject({
+      tindakan: "MASUK_BERHASIL",
+      dataSesudah: { cara: "KODE_CADANGAN" },
+      namaPerangkat: "Samsung A55",
+    });
+    expect(catatan).toContainEqual(
+      expect.objectContaining({ tindakan: "KODE_CADANGAN_DIPAKAI", dataSesudah: { sisaKodeCadangan: 9 } }),
     );
 
     const kedua = await tantangan();
@@ -345,7 +359,7 @@ describe("batas salah kode mengikuti kunci gagal masuk (AKS-06)", () => {
       verifikasiDuaLangkah(db, { tokenTantangan, kode: kodePada(rahasia, 20) }, opsi),
       "AKUN_TERKUNCI",
     );
-    expect(audit.map((p) => p.jenis)).toContain("AKUN_TERKUNCI");
+    expect((await audit()).map((p) => p.tindakan)).toContain("AKUN_TERKUNCI");
     // Kode benar pun tidak lagi diterima dengan tantangan yang sama.
     await harapGalat(
       verifikasiDuaLangkah(db, { tokenTantangan, kode: kodePada(rahasia) }, opsi),

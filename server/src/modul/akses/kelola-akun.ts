@@ -2,9 +2,9 @@ import { sql, type Kysely } from "kysely";
 import { denganTransaksi } from "@/db/transaksi";
 import type { Basisdata } from "@/db/skema";
 import { skemaPermintaanAlasan, type DetailPengguna } from "@/kontrak/pengguna/kontrak";
+import { catatAudit } from "@/modul/audit/catat";
 import { buatGalat } from "@/umum/galat";
 import { ambilDetailPengguna } from "./baca-pengguna";
-import type { PencatatAudit } from "./jejak-sementara";
 
 /**
  * Blokir akun dan cabut semua sesi dari jarak jauh (TASK-011 langkah 3; AKS-04).
@@ -14,15 +14,14 @@ import type { PencatatAudit } from "./jejak-sementara";
  * dari tempat lain, misalnya server action web.
  * Pencabutan sesi saat akun diblokir dilakukan trigger basis data di transaksi yang sama (migrasi 0004),
  * jadi tidak ada sela waktu di mana akun sudah diblokir tetapi sesinya masih berlaku.
+ * Jejak audit ditulis di transaksi yang sama (TASK-014, R10): bila audit gagal, blokir dan pencabutan ikut batal.
  */
 
 export interface Pelaku {
   id: string;
   peran: string;
-}
-
-export interface OpsiKelolaAkun {
-  catatAudit: PencatatAudit;
+  /** Nama perangkat sesi pelaku, disalin ke jejak audit. */
+  namaPerangkat?: string;
 }
 
 const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -44,7 +43,6 @@ export async function blokirPengguna(
   pelaku: Pelaku,
   idTarget: string,
   permintaan: unknown,
-  opsi: OpsiKelolaAkun,
 ): Promise<{ pengguna: DetailPengguna }> {
   wajibOwner(pelaku);
   const { alasan } = skemaPermintaanAlasan.parse(permintaan);
@@ -72,9 +70,18 @@ export async function blokirPengguna(
       })
       .where("id", "=", idTarget)
       .execute();
+    await catatAudit(trx, {
+      tindakan: "AKUN_DIBLOKIR",
+      pelakuId: pelaku.id,
+      jenisObjek: "pengguna",
+      objekId: idTarget,
+      dataSebelum: { status: akun.status },
+      dataSesudah: { status: "DIBLOKIR" },
+      alasan,
+      namaPerangkat: pelaku.namaPerangkat ?? null,
+    });
   });
 
-  opsi.catatAudit({ jenis: "AKUN_DIBLOKIR", penggunaId: idTarget, pelakuId: pelaku.id, rincian: { alasan } });
   return detailWajibAda(db, idTarget);
 }
 
@@ -83,12 +90,11 @@ export async function cabutSemuaSesi(
   db: Kysely<Basisdata>,
   pelaku: Pelaku,
   idTarget: string,
-  opsi: OpsiKelolaAkun,
 ): Promise<{ pengguna: DetailPengguna }> {
   wajibOwner(pelaku);
   if (!POLA_UUID.test(idTarget)) throw buatGalat("TIDAK_DITEMUKAN");
 
-  const jumlah = await denganTransaksi(db, async (trx) => {
+  await denganTransaksi(db, async (trx) => {
     const akun = await trx.selectFrom("pengguna").select("id").where("id", "=", idTarget).executeTakeFirst();
     if (!akun) throw buatGalat("TIDAK_DITEMUKAN");
     const hasil = await trx
@@ -103,14 +109,15 @@ export async function cabutSemuaSesi(
       .where("pengguna_id", "=", idTarget)
       .where("diakhiri_pada", "is", null)
       .executeTakeFirst();
-    return Number(hasil.numUpdatedRows);
+    await catatAudit(trx, {
+      tindakan: "SESI_DICABUT_SEMUA",
+      pelakuId: pelaku.id,
+      jenisObjek: "pengguna",
+      objekId: idTarget,
+      dataSesudah: { jumlahSesi: Number(hasil.numUpdatedRows) },
+      namaPerangkat: pelaku.namaPerangkat ?? null,
+    });
   });
 
-  opsi.catatAudit({
-    jenis: "SESI_DICABUT_SEMUA",
-    penggunaId: idTarget,
-    pelakuId: pelaku.id,
-    rincian: { jumlahSesi: jumlah },
-  });
   return detailWajibAda(db, idTarget);
 }

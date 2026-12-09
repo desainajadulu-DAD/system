@@ -26,8 +26,6 @@ const kirim = (handler: (p: Request) => Promise<Response>, isi: unknown) =>
 
 beforeAll(async () => {
   vi.stubEnv("DUA_LANGKAH_KUNCI", randomBytes(32).toString("base64"));
-  // Audit sementara menulis ke keluaran standar; dibungkam agar hasil tes mudah dibaca.
-  vi.spyOn(process.stdout, "write").mockImplementation(() => true);
   await kosongkanDataAkses(dbMigrasi);
   await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: HP_OWNER, kataSandi: SANDI });
 });

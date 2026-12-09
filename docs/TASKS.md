@@ -78,7 +78,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 13 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 14 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 15 | TASK-013 | Pemeriksa hak akses per endpoint | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] |
+| 16 | TASK-014 | Jejak audit append-only | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
 | 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] |
@@ -376,9 +376,9 @@ Langkah:
 2. Fungsi `catatAudit()` yang wajib dipanggil di dalam transaksi yang sama dengan tindakan.
 3. Endpoint pencarian untuk Owner dan Manager (per orang, objek, rentang tanggal).
 Kriteria selesai:
-- [ ] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
-- [ ] Bila tindakan gagal, catatan audit ikut batal (satu transaksi)
-- [ ] KB-S, KB-D, KB-G
+- [x] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04) (migrasi `server/src/db/migrasi/0008_tabel_jejak_audit.ts`, juga menolak `TRUNCATE`; tes `server/tes/integrasi/jejak-audit.test.ts` untuk role aplikasi dan role migrasi)
+- [x] Bila tindakan gagal, catatan audit ikut batal (satu transaksi) (`catatAudit(trx, ...)` di `server/src/modul/audit/catat.ts`; pencatat sementara TASK-011/012 diganti; pencarian `POST /api/v1/jejak-audit/cari` untuk Owner dan Manager, peran lain 403)
+- [ ] KB-S, KB-D, KB-G (gerbang lokal lulus: lint, tsc, 711 tes, audit 0 kerentanan, migrasi maju-mundur; GitHub Actions dan tinjauan Owner belum. Keputusan N25 dan N26 menunggu Owner)
 Bergantung pada: TASK-013
 
 ### TASK-015: Pengaturan sistem dengan riwayat
