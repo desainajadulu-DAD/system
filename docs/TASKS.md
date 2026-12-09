@@ -82,7 +82,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 17 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 18 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 19 | TASK-022 | Layar katalog dan kalkulator Android | G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner |
-| 20 | TASK-023 | Layar master produk dan harga (web) | G1 · Katalog dan harga | Frontend | [ ] |
+| 20 | TASK-023 | Layar master produk dan harga (web) | G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner |
 | 21 | TASK-019 | Master satuan dan konversi | G1 · Katalog dan harga | Backend | [ ] |
 | 22 | TASK-020 | Master produk dan data awal P01–W06 | G1 · Katalog dan harga | Backend | [ ] |
 | 23 | TASK-021 | Daftar harga dan kalkulator harga | G1 · Katalog dan harga | Backend | [ ] |
@@ -513,9 +513,9 @@ Langkah:
 1. Tabel produk, formulir produk dan varian, checklist aktivasi.
 2. Formulir harga yang mengirim permintaan persetujuan; riwayat harga.
 Kriteria selesai:
-- [ ] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05) (usulan Manager dan Admin masuk antrean Persetujuan dan harga lama tetap berlaku sampai keputusan akhir Owner; usulan ditolak tidak mengubah harga; perubahan oleh Owner langsung berlaku (N29e); diuji di `repositori-master-produk.test.ts` dan `tes/e2e/katalog.spec.ts`)
+- [ ] KB-S, KB-L, KB-G (gerbang lokal lulus: ESLint, `tsc`, tes Vitest, `npm audit`, 20 tes e2e katalog (73 tes e2e seluruhnya) termasuk navigasi kembali dan "Buang perubahan?", galeri kotak centang; tangkapan layar komputer, tablet, HP, gelap di `docs/tangkapan-layar/task-023/`. Uji di HP asli dan tablet, GitHub Actions, dan tinjauan Owner belum)
+- [ ] KB-F (kontrak `server/src/kontrak/master-produk/` dan 27 data contoh lolos skema; layar memakai repositori palsu di `server/src/app/(kelola)/katalog/` (bukan `produk`, mengikuti kode menu Katalog); menunggu persetujuan tampilan Owner dan keputusan N34–N37)
 Bergantung pada: TASK-022
 
 ### TASK-024: Data pelanggan (server)
