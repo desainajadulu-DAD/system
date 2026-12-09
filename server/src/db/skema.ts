@@ -126,6 +126,47 @@ export interface TabelJejakAudit {
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+/** Jenis nilai pengaturan (migrasi 0009), sama dengan kontrak `pengaturan`. */
+export type JenisPengaturanDb = "persen_bp" | "rupiah" | "hari" | "kali" | "meter" | "teks";
+
+/** BIGINT dibaca sebagai teks oleh driver `pg`; ditulis sebagai angka. */
+type AngkaBesar = ColumnType<string, number | string, number | string>;
+
+/**
+ * Pengaturan sistem (migrasi 0009; PGT-01). Kunci, jenis, dan nilai awal tidak bisa diubah (pemicu);
+ * nilai sesudahnya dibaca dari `riwayat_pengaturan`.
+ */
+export interface TabelPengaturan extends KolomStandar {
+  kunci: string;
+  jenis: JenisPengaturanDb;
+  label: string;
+  kelompok: string;
+  keterangan: string;
+  sumber: string;
+  urutan: number;
+  nilai_awal_angka: AngkaBesar | null;
+  nilai_awal_teks: string | null;
+  /** Tanggal kalender (`DATE`), dibaca sebagai `Date` tengah malam waktu server; pakai `to_char` saat membaca. */
+  berlaku_sejak: ColumnType<Date, string, string> | null;
+}
+
+/** Riwayat perubahan pengaturan, append-only (migrasi 0009; PGT-02). */
+export interface TabelRiwayatPengaturan {
+  id: SekaliTulis<string, string | undefined>;
+  urutan: SekaliTulis<string, never>;
+  pengaturan_id: SekaliTulis<string>;
+  jenis: SekaliTulis<JenisPengaturanDb>;
+  nilai_lama_angka: SekaliTulis<string | null, number | null | undefined>;
+  nilai_lama_teks: SekaliTulis<string | null, string | null | undefined>;
+  nilai_baru_angka: SekaliTulis<string | null, number | null | undefined>;
+  nilai_baru_teks: SekaliTulis<string | null, string | null | undefined>;
+  berlaku_mulai: SekaliTulis<Date, string>;
+  alasan: SekaliTulis<string>;
+  membatalkan_id: SekaliTulis<string | null, string | null | undefined>;
+  dibuat_oleh: SekaliTulis<string>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -137,4 +178,6 @@ export interface Basisdata {
   dua_langkah_pengguna: TabelDuaLangkahPengguna;
   kode_cadangan_dua_langkah: TabelKodeCadanganDuaLangkah;
   jejak_audit: TabelJejakAudit;
+  pengaturan: TabelPengaturan;
+  riwayat_pengaturan: TabelRiwayatPengaturan;
 }

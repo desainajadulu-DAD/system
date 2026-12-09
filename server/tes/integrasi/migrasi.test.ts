@@ -55,6 +55,8 @@ const TABEL_AKSES = [
   "dua_langkah_pengguna",
   "kode_cadangan_dua_langkah",
   "jejak_audit",
+  "pengaturan",
+  "riwayat_pengaturan",
 ];
 
 describe("migrasi maju dan mundur di basis data kosong", () => {
@@ -110,6 +112,8 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
               VALUES (${duaLangkah.rows[0].id}, ${Buffer.alloc(32, 4)})`.execute(db);
     await sql`INSERT INTO jejak_audit (pelaku_id, tindakan, jenis_objek, objek_id, data_sesudah)
               VALUES (${id}, 'MASUK_BERHASIL', 'pengguna', ${id}, '{"cara":"TOTP"}')`.execute(db);
+    await sql`INSERT INTO riwayat_pengaturan (pengaturan_id, jenis, nilai_baru_angka, berlaku_mulai, alasan, dibuat_oleh)
+              SELECT id, jenis, 6000, current_date + 1, 'Uji migrasi', ${id} FROM pengaturan WHERE kunci = 'dp_persen'`.execute(db);
 
     await mundurkanSemuaMigrasi(db);
     for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);
@@ -126,9 +130,11 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
-    // 0008 (jejak audit), 0007 (tabel dua langkah), dan 0006 (kolom kunci gagal masuk) dimundurkan dulu
+    // 0010 dan 0009 (pengaturan), 0008 (jejak audit), 0007 (tabel dua langkah), dan 0006 (kolom kunci gagal masuk) dimundurkan dulu
     // walau akun sudah punya data hitungan.
     await sql`UPDATE pengguna SET gagal_masuk_berturut = 3, terkunci_sampai = now()`.execute(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0009_tabel_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0008_tabel_jejak_audit"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0007_tabel_dua_langkah"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0006_kunci_gagal_masuk"]);
@@ -142,6 +148,21 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     const peran = await sql<{ n: number }>`SELECT count(*)::int AS n FROM peran`.execute(db);
     expect(peran.rows[0]?.n).toBe(8);
     await kosongkanDataAkses(db);
+  });
+});
+
+describe("0010 data awal pengaturan", () => {
+  it("mundur menghapus data awal lalu maju mengisinya lagi dengan nilai keputusan Owner", async () => {
+    await kosongkanDataAkses(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
+    const kosong = await sql<{ n: number }>`SELECT count(*)::int AS n FROM pengaturan`.execute(db);
+    expect(kosong.rows[0]?.n).toBe(0);
+
+    await jalankanMigrasiSampaiTerbaru(db);
+    const { rows } = await sql<{ kunci: string; nilai_awal_angka: string | null }>`
+      SELECT kunci, nilai_awal_angka FROM pengaturan ORDER BY urutan`.execute(db);
+    expect(rows).toHaveLength(9);
+    expect(rows.find((r) => r.kunci === "dp_persen")?.nilai_awal_angka).toBe("5000");
   });
 });
 
