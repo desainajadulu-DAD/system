@@ -17,6 +17,8 @@ export async function aksiPutuskanPersetujuan(
   const hasil = await repositoriPersetujuan().putuskan(await bacaPelakuContoh(), id, isi);
   if (hasil.ok) {
     revalidatePath("/persetujuan", "layout");
+    // Persetujuan perubahan harga mengubah harga katalog (MST-05).
+    revalidatePath("/katalog", "layout");
     refresh();
   }
   return hasil;
