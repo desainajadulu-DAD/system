@@ -40,6 +40,50 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
  * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
  */
 export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
-  await sql`TRUNCATE kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(db);
+  await db.transaction().execute(async (trx) => {
+    // `jejak_audit` menolak TRUNCATE (APV-04). Hanya di basis data tes, pemicunya dimatikan sebentar di dalam
+    // transaksi ini agar akun uji bisa dikosongkan; bila ada galat, ALTER ikut dibatalkan.
+    await sql`ALTER TABLE jejak_audit DISABLE TRIGGER jejak_audit_tolak_kosongkan`.execute(trx);
+    await sql`TRUNCATE jejak_audit, kode_cadangan_dua_langkah, dua_langkah_pengguna, tantangan_dua_langkah, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await sql`ALTER TABLE jejak_audit ENABLE TRIGGER jejak_audit_tolak_kosongkan`.execute(trx);
+  });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
+}
+
+/** Satu baris `jejak_audit` dalam bentuk yang mudah dibandingkan di tes. */
+export interface CatatanAuditUji {
+  tindakan: string;
+  pelakuId: string;
+  jenisObjek: string;
+  objekId: string;
+  dataSebelum: unknown;
+  dataSesudah: unknown;
+  alasan: string | null;
+  namaPerangkat: string | null;
+}
+
+/** Nomor urut catatan audit terakhir; tes memakainya sebagai penanda karena catatan audit tidak bisa dihapus. */
+export async function urutanAuditTerakhir(db: Kysely<Basisdata>): Promise<string> {
+  const { rows } = await sql<{ urutan: string }>`SELECT coalesce(max(urutan), 0)::text AS urutan FROM jejak_audit`.execute(db);
+  return rows[0].urutan;
+}
+
+/** Catatan audit yang ditulis setelah penanda `setelahUrutan`, urut sesuai waktu ditulis. */
+export async function bacaAuditSetelah(db: Kysely<Basisdata>, setelahUrutan: string): Promise<CatatanAuditUji[]> {
+  const baris = await db
+    .selectFrom("jejak_audit")
+    .selectAll()
+    .where("urutan", ">", setelahUrutan)
+    .orderBy("urutan")
+    .execute();
+  return baris.map((b) => ({
+    tindakan: b.tindakan,
+    pelakuId: b.pelaku_id,
+    jenisObjek: b.jenis_objek,
+    objekId: b.objek_id,
+    dataSebelum: b.data_sebelum,
+    dataSesudah: b.data_sesudah,
+    alasan: b.alasan,
+    namaPerangkat: b.nama_perangkat,
+  }));
 }

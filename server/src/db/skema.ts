@@ -101,6 +101,31 @@ export interface TabelKodeCadanganDuaLangkah extends KolomStandar {
   dipakai_pada: Waktu | null;
 }
 
+/** Kolom yang hanya ditulis sekali: bentuk baca `S`, bentuk tulis `I`, tidak pernah diubah (`UPDATE`). */
+type SekaliTulis<S, I = S> = ColumnType<S, I, never>;
+
+/** Isi `data_sebelum`/`data_sesudah`: objek JSON, ditulis sebagai teks JSON. */
+export type DataAuditDb = Record<string, unknown>;
+
+/**
+ * Jejak audit append-only (migrasi 0008; APV-03, APV-04). Tidak memakai `KolomStandar` karena baris tidak
+ * pernah berubah: semua kolom `never` saat `UPDATE`, dan basis data menolak `UPDATE`/`DELETE`/`TRUNCATE`.
+ */
+export interface TabelJejakAudit {
+  id: SekaliTulis<string, string | undefined>;
+  /** BIGINT identitas, dibaca sebagai teks oleh driver `pg`. */
+  urutan: SekaliTulis<string, never>;
+  pelaku_id: SekaliTulis<string>;
+  tindakan: SekaliTulis<string>;
+  jenis_objek: SekaliTulis<string>;
+  objek_id: SekaliTulis<string>;
+  data_sebelum: SekaliTulis<DataAuditDb | null, string | null | undefined>;
+  data_sesudah: SekaliTulis<DataAuditDb | null, string | null | undefined>;
+  alasan: SekaliTulis<string | null, string | null | undefined>;
+  nama_perangkat: SekaliTulis<string | null, string | null | undefined>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -111,4 +136,5 @@ export interface Basisdata {
   tantangan_dua_langkah: TabelTantanganDuaLangkah;
   dua_langkah_pengguna: TabelDuaLangkahPengguna;
   kode_cadangan_dua_langkah: TabelKodeCadanganDuaLangkah;
+  jejak_audit: TabelJejakAudit;
 }
