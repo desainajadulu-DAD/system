@@ -17,7 +17,7 @@ const angka = (teks: string): number => Number(teks.replace(/\D/g, ""));
 
 /** Buka lembar harga satu varian, naikkan harga rentang pertama Rp1.000, lalu kirim. Mengembalikan harga baru. */
 async function kirimHargaBaru(page: Page, baris: Locator, namaVarian: string, labelHarga: string, tombol: string): Promise<number> {
-  await baris.getByRole("link", { name: `Ubah harga ${namaVarian}` }).click();
+  await baris.getByRole("link", { name: new RegExp(`^(Ubah|Usulkan) harga ${namaVarian}$`) }).click();
   const lembar = page.getByRole("dialog", { name: `Harga ${namaVarian}` });
   await expect(lembar).toBeVisible();
   const kolom = lembar.getByLabel(labelHarga).first();
@@ -54,7 +54,7 @@ test.describe("hak akses katalog", () => {
     await expect(page.getByRole("link", { name: "Tambah varian" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Status produk" })).toHaveCount(0);
     await expect(page.getByTestId("checklist-KATEGORI").getByRole("checkbox")).toBeDisabled();
-    await expect(page.getByTestId("varian-var-p04-dtf").getByRole("link", { name: "Ubah harga DTF" })).toHaveText("Usulkan harga");
+    await expect(page.getByTestId("varian-var-p04-dtf").getByRole("link", { name: "Usulkan harga DTF" })).toHaveText("Usulkan harga");
     await page.goto("/katalog/baru");
     await expect(page.getByRole("heading", { name: "Hanya Owner yang mengubah data produk" })).toBeVisible();
     await expect(page.getByRole("form", { name: "Produk baru" })).toHaveCount(0);
@@ -64,7 +64,8 @@ test.describe("hak akses katalog", () => {
     await pakaiPeran(context, "PERIKLANAN");
     await page.goto("/katalog/P04");
     await expect(page.getByTestId("harga-berlaku").first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Ubah harga/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /^(Ubah|Usulkan) harga/ })).toHaveCount(0);
+    await expect(page.getByRole("columnheader", { name: "Usulan harga" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Riwayat harga" })).toHaveCount(0);
     await page.goto("/katalog/P04/riwayat-harga");
     await expect(page.getByRole("heading", { name: "Riwayat harga tidak terbuka untuk peran ini" })).toBeVisible();
@@ -92,11 +93,18 @@ test.describe("MST-05: harga baru berlaku hanya setelah Owner menyetujui", () =>
     await expect(usulan).toContainText("Menunggu persetujuan Owner");
     await expect(usulan).toContainText(rupiah(baru));
     // Selama usulan menunggu, varian ini tidak bisa diusulkan lagi.
-    await expect(baris.getByRole("link", { name: "Ubah harga DTF" })).toHaveCount(0);
+    await expect(baris.getByRole("link", { name: "Usulkan harga DTF" })).toHaveCount(0);
 
     const tautan = usulan.getByRole("link", { name: /^APV-\d+$/ });
     const nomor = (await tautan.textContent()) ?? "";
     const alamat = (await tautan.getAttribute("href")) ?? "";
+
+    // Periklanan hanya melihat harga yang berlaku, tanpa kolom usulan (keputusan N34d).
+    await pakaiPeran(context, "PERIKLANAN");
+    await page.goto("/katalog/P04");
+    await expect(baris.getByTestId("harga-berlaku")).toHaveText(hargaLama);
+    await expect(page.getByRole("columnheader", { name: "Usulan harga" })).toHaveCount(0);
+    await expect(page.getByText(nomor)).toHaveCount(0);
 
     // Owner melihat usulan yang sama dan harga lama masih berlaku sebelum memutuskan.
     await pakaiPeran(context, "OWNER");
@@ -203,7 +211,8 @@ test.describe("produk dan checklist (Owner)", () => {
     await page.reload();
     await expect(kotak).toBeChecked({ checked: !tercentang });
 
-    await kotak.click();
+    // Seluruh baris adalah area klik: klik di tepi baris (bantalan), bukan di kotak atau teks label.
+    await page.getByTestId("checklist-KATEGORI").locator("label").click({ position: { x: 4, y: 4 } });
     await expect(ringkasan).toContainText(`${String(awal)} dari 13`);
     await expect(page.getByTestId("checklist-KODE_UNIK").getByRole("checkbox")).toBeDisabled();
   });
@@ -236,7 +245,7 @@ test.describe("navigasi kembali katalog", () => {
   test("lembar harga yang sudah diisi: kembali menanyakan Buang perubahan?", async ({ page, context }) => {
     await pakaiPeran(context, "MANAGER");
     await page.goto("/katalog/P04");
-    await page.getByRole("link", { name: "Ubah harga DTF" }).click();
+    await page.getByRole("link", { name: "Usulkan harga DTF" }).click();
     const lembar = page.getByRole("dialog", { name: "Harga DTF" });
     await lembar.getByLabel("Alasan perubahan").fill("Belum yakin");
 
@@ -252,6 +261,29 @@ test.describe("navigasi kembali katalog", () => {
     await expect(lembar).toBeHidden();
     await expect(page).toHaveURL(/\/katalog\/P04$/);
     await expect(page.getByTestId("varian-var-p04-dtf").getByTestId("usulan-harga")).toHaveCount(0);
+  });
+
+  test("lembar harga yang sudah diisi: tombol Tutup kedua setelah Batal tetap menanyakan Buang perubahan?", async ({ page, context }) => {
+    await pakaiPeran(context, "MANAGER");
+    await page.goto("/katalog/P04");
+    await page.getByRole("link", { name: "Usulkan harga DTF" }).click();
+    const lembar = page.getByRole("dialog", { name: "Harga DTF" });
+    await lembar.getByLabel("Alasan perubahan").fill("Belum yakin");
+    const tanya = page.getByRole("dialog", { name: "Buang perubahan?" });
+
+    await lembar.getByRole("button", { name: "Tutup" }).click();
+    await expect(tanya).toBeVisible();
+    await tanya.getByRole("button", { name: "Batal" }).click();
+    await expect(lembar.getByLabel("Alasan perubahan")).toHaveValue("Belum yakin");
+
+    await lembar.getByRole("button", { name: "Tutup" }).click();
+    await expect(tanya).toBeVisible();
+    await tanya.getByRole("button", { name: "Buang" }).click();
+    await expect(lembar).toBeHidden();
+    await expect(page).toHaveURL(/\/katalog\/P04$/);
+    // Kembali sesudahnya tidak membuka lembar kosong lagi.
+    await page.goBack();
+    await expect(lembar).toBeHidden();
   });
 
   test("formulir produk baru yang sudah diisi: kembali menanyakan Buang perubahan?", async ({ page, context }) => {
