@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 import { Ikon } from "./ikon";
 import { kelas, type KeadaanKomponen, type KeadaanPratinjau } from "./keadaan";
@@ -5,7 +7,9 @@ import gaya from "./kotak-centang.module.css";
 
 /**
  * Kotak centang web DAD (TASK-023), misalnya untuk checklist aktivasi produk. Label di kanan kotak, keterangan
- * atau pesan galat di bawah label. Seluruh baris bisa diklik dan tingginya minimal 48 px (area sentuh).
+ * atau pesan galat di bawah label. Seluruh baris (termasuk keterangan) adalah label sehingga bisa diklik, dan
+ * tingginya minimal 48 px (area sentuh). Saat menyimpan, kotak tidak dinonaktifkan agar fokus papan ketik tidak
+ * hilang; klik diabaikan dan `aria-disabled` dipasang.
  * Keadaan Kosong tidak relevan: kotak yang belum dicentang adalah keadaan Normal.
  */
 export interface PropsKotakCentang extends Omit<ComponentPropsWithRef<"input">, "type" | "disabled"> {
@@ -43,6 +47,7 @@ export function KotakCentang({
   pratinjau,
   id,
   className,
+  onClick,
   ...masukan
 }: PropsKotakCentang): ReactNode {
   const idBawaan = useId();
@@ -50,8 +55,10 @@ export function KotakCentang({
   const keadaan = keadaanKotak({ label, pesanGalat, nonaktif, memuat, berhasil, pratinjau });
   const teksBawah = pesanGalat ?? (nonaktif ? alasanNonaktif : undefined) ?? keterangan;
   const idKeterangan = teksBawah === undefined ? undefined : `${idKotak}-keterangan`;
+  const idLabel = `${idKotak}-label`;
   return (
-    <div
+    <label
+      htmlFor={idKotak}
       className={kelas(
         gaya.wadah,
         keadaan === "galat" && gaya.galat,
@@ -68,27 +75,34 @@ export function KotakCentang({
         id={idKotak}
         type="checkbox"
         className={gaya.kotak}
-        disabled={nonaktif || memuat}
+        disabled={nonaktif}
+        aria-disabled={memuat || undefined}
         aria-busy={memuat || undefined}
+        aria-labelledby={idLabel}
+        onClick={(e) => {
+          // Selama menyimpan, perubahan baru ditolak tanpa memindahkan fokus (lihat komentar komponen).
+          if (memuat) e.preventDefault();
+          else onClick?.(e);
+        }}
         aria-invalid={pesanGalat !== undefined || undefined}
         aria-describedby={idKeterangan}
       />
-      <div className={gaya.teks}>
-        <label htmlFor={idKotak} className={gaya.label}>
+      <span className={gaya.teks}>
+        <span id={idLabel} className={gaya.label}>
           {label}
-        </label>
+        </span>
         {teksBawah !== undefined ? (
           <span id={idKeterangan} className={keadaan === "galat" ? gaya.pesanGalat : gaya.keterangan}>
             {teksBawah}
           </span>
         ) : null}
-      </div>
+      </span>
       {memuat ? <span className={gaya.indikator} role="progressbar" aria-label="Menyimpan" /> : null}
       {keadaan === "berhasil" ? (
         <span className={gaya.penanda} role="img" aria-label="Tersimpan">
           <Ikon nama="centang" ukuran={20} />
         </span>
       ) : null}
-    </div>
+    </label>
   );
 }

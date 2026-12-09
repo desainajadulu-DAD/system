@@ -41,8 +41,10 @@ export function TautanLembar({ href, onClick, ...props }: ComponentProps<typeof 
 export function useTutupLembar(hrefTutup: string): () => void {
   const router = useRouter();
   return useCallback(() => {
+    // Kunci tidak dihapus di sini: bila formulir di lembar belum disimpan, `router.back()` ditahan dialog
+    // "Buang perubahan?". Setelah "Batal", penutupan berikutnya harus kembali lewat jalur yang sama, bukan
+    // `router.replace` yang membuang isian tanpa bertanya. Kunci hanya cocok selama alamat lembar itu terbuka.
     if (sessionStorage.getItem(KUNCI_SESI) === alamatSekarang()) {
-      sessionStorage.removeItem(KUNCI_SESI);
       router.back();
     } else {
       router.replace(hrefTutup, { scroll: false });

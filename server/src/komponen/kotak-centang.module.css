@@ -8,6 +8,12 @@
   padding: var(--dad-jarak-2) var(--dad-jarak-2);
   border-radius: var(--dad-sudut-kecil);
   transition: background-color var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard);
+  cursor: pointer;
+}
+
+.wadah.nonaktif,
+.wadah.memuat {
+  cursor: not-allowed;
 }
 
 .wadah:hover:not(.nonaktif):not(.memuat) {
