@@ -90,7 +90,16 @@ function operasiOpenApi(modul: string, endpoint: KontrakEndpoint): ObjekJson {
     required: true,
     schema: { type: "string", minLength: 1 },
   }));
-  if (parameter.length > 0) operasi.parameters = parameter;
+  // Parameter kueri, misalnya filter pencarian `?dari=2026-12-01`.
+  const skemaKueri = endpoint.kueri ? skemaJson(endpoint.kueri, "input") : { properties: {} };
+  const wajib = (skemaKueri.required as string[] | undefined) ?? [];
+  const kueri = Object.entries(skemaKueri.properties as Record<string, ObjekJson>).map(([nama, skema]) => ({
+    name: nama,
+    in: "query",
+    required: wajib.includes(nama),
+    schema: skema,
+  }));
+  if (parameter.length + kueri.length > 0) operasi.parameters = [...parameter, ...kueri];
   if (endpoint.permintaan) {
     operasi.requestBody = {
       required: true,
@@ -117,8 +126,7 @@ export function buatOpenApi(daftar: readonly KontrakModul[] = DAFTAR_KONTRAK): O
     info: {
       title: "API Sistem Desain Aja Dulu",
       version: "1",
-      description:
-        "Dibuat otomatis dari server/src/kontrak dengan `npm run kontrak:ekspor`. Jangan diedit langsung.",
+      description: "Dibuat otomatis dari server/src/kontrak dengan `npm run kontrak:ekspor`. Jangan diedit langsung.",
     },
     tags: daftar.map((k) => ({ name: k.modul })),
     paths,

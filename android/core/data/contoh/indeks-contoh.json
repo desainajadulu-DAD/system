@@ -503,6 +503,27 @@
           "berkas": "kasir/indikator-berhasil.json"
         }
       ]
+    },
+    "audit": {
+      "cariAudit": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "audit/cari-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "audit/cari-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "audit/cari-akses-ditolak.json"
+        }
+      ]
     }
   }
 }
