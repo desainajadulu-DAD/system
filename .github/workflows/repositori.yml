@@ -28,14 +28,14 @@ jobs:
           done
           exit $gagal
 
-      - name: 16 skill proyek lengkap
+      - name: 17 skill proyek lengkap
         run: |
           gagal=0
           for skill in kerja-bertahap prd-profesional dad-postgres \
                        vercel-react-best-practices supabase-postgres-best-practices database-migrations \
                        postgresql-table-design postgresql-code-review security-and-hardening \
                        accessibility-engineering ci-cd-and-automation observability-and-instrumentation \
-                       security-audit diagram-design motion-dev-animations token-saver-claude-code; do
+                       security-audit diagram-design motion-dev-animations token-saver-claude-code unslop-anything; do
             if [ -f ".claude/skills/$skill/SKILL.md" ]; then echo "[OK] $skill"; else echo "::error::Skill $skill tidak ditemukan"; gagal=1; fi
           done
           exit $gagal

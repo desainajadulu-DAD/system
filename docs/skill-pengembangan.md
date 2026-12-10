@@ -30,6 +30,7 @@ Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 7 Desember 20
 | 13 | Security Audit | `cloudflare/security-audit-skill` | ±83 ribu | Audit keamanan kode milik sendiri dalam enam fase, setiap temuan diverifikasi ulang. Bersifat bertahan, bukan menyerang | Sebelum go-live dan sebelum rilis aplikasi member |
 | 14 | Motion.dev Animations | `199-biotechnologies/motion-dev-animations-skill` | ±250 | Animasi web (web manajemen dan tautan status) dengan pustaka Motion; menghormati pengaturan kurangi gerakan | Animasi web (TASK-079) |
 | 15 | Token Saver for Claude Code | `otnc/skills_ai-agent-saving-tech` (satu skill saja: `token-saver-claude-code`, commit `189dda7`) | ±6 | Kerja hemat token tanpa menurunkan mutu: baca seperlunya, keluaran perintah ringkas, aturan kapan memakai subagent, saran `/clear`, `/compact`, `/model`; skrip audit baca-saja untuk CLAUDE.md, MCP, skill, dan pengaturan | Semua tahap, bila batas pemakaian hampir habis atau saat audit hemat token |
+| 16 | Unslop Anything | `erkamyaman/unslop-anything` (satu skill saja, commit `4282ec5`) | ±3,5 ribu | Meninjau dan memperbaiki tampilan yang terlihat generik/buatan AI di Jetpack Compose dan Next.js: tata letak terasa asli Android, hierarki jelas, keadaan kosong/gagal jujur, aksesibilitas. Perintah `review`, `treat`, `scan` | Desain UI/UX dan setiap tinjauan layar (Frontend) |
 
 Catatan lisensi:
 
@@ -39,6 +40,7 @@ Catatan lisensi:
 - Skill 9–13 dipasang **per skill**, bukan seluruh koleksinya, agar hemat token. Koleksi `affaan-m/everything-claude-code` dan `wshobson/agents` berisi ratusan skill dan agent.
 - `addyosmani/agent-skills`, `cloudflare/security-audit-skill`, dan `motion-dev-animations-skill` menjalankan skrip pembantu; baca isinya sekali saat TASK-001.
 - **Token Saver** diperiksa 10 Desember 2026: lisensi MIT, isi hanya teks petunjuk dan satu skrip `scripts/audit.mjs` yang **hanya membaca** berkas (modul `fs`, `os`, `path`; tanpa jaringan, tanpa menjalankan perintah lain, tanpa menulis berkas). Contoh hook di `references/levers.md` yang otomatis menyetujui perintah Bash (`permissionDecision: "allow"`) **tidak dipasang**. Intinya sudah diterjemahkan ke aturan 7–9 di bagian 4a `CLAUDE.md`, jadi potongan `assets/always-on.md` tidak perlu ditempel.
+- **Unslop Anything** diperiksa 10 Desember 2026: lisensi MIT; skrip `detect.js`, `record.js`, `hook.js` hanya memakai modul `fs` dan `path` (tanpa jaringan, tanpa menjalankan perintah lain); menulis berkas hanya ke `.unslop-anything/` dan berkas laporan yang diminta. Aturan pakai: (1) palet, font, dan animasi tetap dari `docs/desain/arah-visual.md` dan `docs/brand/`, jadi perintah `style` (material-you, ios-native, monochrome, editorial) **tidak dipakai** untuk mengganti identitas visual; (2) saran `npx unslop-anything hook` **tidak dijalankan** karena mengunduh paket dari internet; (3) laporan dan perubahan disampaikan dalam Bahasa Indonesia.
 
 ## Cara memasang di Claude Code (PC)
 
@@ -126,6 +128,9 @@ npx skills add <pemilik/repo> --skill <nama-skill> -a claude-code -y
 | `JuliusBrussee/caveman` (±126 ribu bintang) | Lisensi Apache-2.0, bukan MIT; juga memasang proxy lokal yang mencegat lalu lintas agen |
 | Skill gaya "caveman" berlisensi MIT (`kuba-guzik/caveman-micro`, `GabrielBarberini/laconic`, `mocasus/paleo`) | Memangkas tata bahasa jawaban (gaya bahasa Inggris patah-patah). Bertentangan dengan aturan Bahasa Indonesia yang jelas untuk Owner; penghematannya hanya di sisi jawaban, sedangkan pemborosan terbesar ada di konteks dan pembacaan berkas |
 | `vagkaratzas/token-saviour` | Mengarahkan tugas ke alat dan server MCP pihak ketiga yang harus dipasang terpisah; menambah permukaan risiko |
+| `Meet-Miyani/compose-skill` (MIT) | Arsitektur, data, dan navigasi Compose; tumpang tindih dengan Android Skills yang sudah dipasang |
+| `charliesbot/android-design`, `ceorkm/mobile-app-ui-design`, `awesome-skills/mobile-app-design` | Tanpa berkas lisensi |
+| `aldefy/compose-skill`, `skydoves/compose-performance-skills`, `new-silvermoon/awesome-android-agent-skills`, `noumanzindani/mobile-app-uiux-pro-max-skill` | Bukan MIT (Apache-2.0 atau tidak jelas) |
 
 ## Sumber
 
@@ -144,5 +149,6 @@ npx skills add <pemilik/repo> --skill <nama-skill> -a claude-code -y
 - https://github.com/199-biotechnologies/motion-dev-animations-skill
 - https://github.com/Leonxlnx/taste-skill
 - https://github.com/otnc/skills_ai-agent-saving-tech
+- https://github.com/erkamyaman/unslop-anything
 - https://github.com/bytebase/dbhub
 - https://app.opencve.io/cve/CVE-2026-85620

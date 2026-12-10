@@ -53,13 +53,13 @@ for skill in kerja-bertahap prd-profesional dad-postgres \
   vercel-react-best-practices supabase-postgres-best-practices database-migrations \
   postgresql-table-design postgresql-code-review security-and-hardening \
   accessibility-engineering ci-cd-and-automation observability-and-instrumentation \
-  security-audit diagram-design motion-dev-animations token-saver-claude-code; do
+  security-audit diagram-design motion-dev-animations token-saver-claude-code unslop-anything; do
   if [ -f ".claude/skills/$skill/SKILL.md" ]; then ok "$skill"; else salah "$skill tidak ditemukan (jalankan git pull)"; fi
 done
 
 echo
 if [ "$gagal" -eq 0 ]; then
-  echo "Semua siap: 4 plugin dan 16 skill. Tutup lalu buka ulang Claude Code, kemudian ketik /plugin untuk memeriksa."
+  echo "Semua siap: 4 plugin dan 17 skill. Tutup lalu buka ulang Claude Code, kemudian ketik /plugin untuk memeriksa."
 else
   echo "$gagal langkah gagal. Baca pesan di atas, perbaiki, lalu jalankan ulang skrip ini."
   exit 1
