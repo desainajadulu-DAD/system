@@ -1,0 +1,45 @@
+{
+  "akun": {
+    "demo": true,
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099",
+      "email": null,
+      "anggotaSejak": "2026-11-01T03:00:00.000Z"
+    },
+    "persetujuan": {
+      "promosiWhatsapp": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      },
+      "promosiEmail": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      }
+    },
+    "riwayatPesanan": [],
+    "program": {
+      "aktif": false,
+      "demo": false,
+      "aturan": {
+        "setiapBelanjaRp": null,
+        "poinPerKelipatan": null,
+        "nilaiTukarPoinRp": null,
+        "minimumTransaksiRp": null,
+        "plafonPemakaianBp": null,
+        "masaBerlakuPoinBulan": null,
+        "syaratTerbit": null,
+        "kategoriDikecualikan": [],
+        "bolehGabungVoucher": null
+      },
+      "tier": [],
+      "tierSaatIni": null,
+      "belanjaTerhitungRp": 0,
+      "saldoPoin": 0,
+      "riwayatPoin": [],
+      "voucher": []
+    }
+  }
+}

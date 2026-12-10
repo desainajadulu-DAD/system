@@ -1,0 +1,64 @@
+{
+  "topik": [
+    {
+      "kode": "CARA_ORDER",
+      "judul": "Cara order",
+      "isi": "Produk siap beli bisa langsung dibeli lewat keranjang. Pekerjaan custom (booth, gerobak, signage, interior, desain) dimulai dengan permintaan penawaran. Setelah penawaran Anda setujui, pesanan dibuat dan Anda membayar DP.",
+      "diperbaruiPada": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kode": "PEMBAYARAN",
+      "judul": "Pembayaran",
+      "isi": "Pembayaran online hanya lewat transfer ke rekening resmi atas nama usaha atau QRIS resmi DAD. Jangan membayar ke rekening pribadi siapa pun.",
+      "diperbaruiPada": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kode": "VERIFIKASI_MANUAL",
+      "judul": "Verifikasi manual",
+      "isi": "Bukti bayar yang Anda unggah bukan tanda lunas. Staf DAD mencocokkan dana yang benar-benar masuk di mutasi rekening atau dasbor QRIS. Pesanan diproses setelah pembayaran terverifikasi.",
+      "diperbaruiPada": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kode": "DP_PEMBATALAN",
+      "judul": "DP dan pembatalan",
+      "isi": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan. Barang diserahkan setelah sisa pembayaran lunas.",
+      "diperbaruiPada": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kode": "REVISI_DESAIN",
+      "judul": "Revisi desain",
+      "isi": null,
+      "diperbaruiPada": null
+    },
+    {
+      "kode": "PRODUKSI_ESTIMASI",
+      "judul": "Produksi dan estimasi waktu",
+      "isi": null,
+      "diperbaruiPada": null
+    },
+    {
+      "kode": "PENGAMBILAN_PENGIRIMAN",
+      "judul": "Pengambilan dan pengiriman",
+      "isi": null,
+      "diperbaruiPada": null
+    },
+    {
+      "kode": "REFUND",
+      "judul": "Refund",
+      "isi": null,
+      "diperbaruiPada": null
+    },
+    {
+      "kode": "POIN_MEMBER",
+      "judul": "Poin dan member",
+      "isi": null,
+      "diperbaruiPada": null
+    },
+    {
+      "kode": "PRIVASI",
+      "judul": "Privasi data",
+      "isi": null,
+      "diperbaruiPada": null
+    }
+  ]
+}

@@ -73,6 +73,15 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Pembayaran pesanan ini sudah diverifikasi staf. Bukti baru tidak diperlukan.",
   },
+  PENAWARAN_KEDALUWARSA: {
+    status: 409,
+    pesan: "Masa berlaku penawaran ini sudah habis. Minta penawaran baru lewat DAD.",
+  },
+  PENAWARAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Penawaran ini sudah Anda putuskan sebelumnya." },
+  PENAWARAN_BERUBAH: {
+    status: 409,
+    pesan: "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru.",
+  },
 
   // Asisten AI web manajemen (OpenUI, keputusan N22).
   ASISTEN_TIDAK_AKTIF: {

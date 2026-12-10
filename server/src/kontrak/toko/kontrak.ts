@@ -2,6 +2,18 @@ import { z } from "zod";
 import { skemaWaktu } from "@/kontrak/akses/kontrak";
 import type { KontrakEndpoint, KontrakModul } from "@/kontrak/jenis";
 import { DAFTAR_STATUS_PESANAN } from "@/komponen/status-pesanan";
+import contohAkunDemo from "./contoh/akun-demo.json";
+import contohAkunProgramBelumDiatur from "./contoh/akun-program-belum-diatur.json";
+import contohBantuanBerhasil from "./contoh/bantuan-berhasil.json";
+import contohKeputusanKedaluwarsa from "./contoh/keputusan-kedaluwarsa.json";
+import contohKeputusanSetuju from "./contoh/keputusan-setuju-berhasil.json";
+import contohKeputusanSetujuPermintaan from "./contoh/keputusan-setuju-permintaan.json";
+import contohKeputusanTolak from "./contoh/keputusan-tolak-berhasil.json";
+import contohKeputusanTolakPermintaan from "./contoh/keputusan-tolak-permintaan.json";
+import contohPenawaranKedaluwarsa from "./contoh/penawaran-kedaluwarsa.json";
+import contohPenawaranMenunggu from "./contoh/penawaran-menunggu-persetujuan.json";
+import contohPersetujuanBerhasil from "./contoh/persetujuan-berhasil.json";
+import contohPersetujuanPermintaan from "./contoh/persetujuan-permintaan.json";
 import contohBuktiBerhasil from "./contoh/bukti-berhasil.json";
 import contohBuktiPermintaan from "./contoh/bukti-permintaan.json";
 import contohBuktiSudahDiverifikasi from "./contoh/bukti-sudah-diverifikasi.json";
@@ -337,6 +349,282 @@ const skemaResponsPenawaran = z
   .strict();
 
 // ---------------------------------------------------------------------------------------------
+// Penawaran dari staf dan keputusan pelanggan (TASK-131)
+// ---------------------------------------------------------------------------------------------
+
+export const skemaStatusPenawaran = z.enum(["MENUNGGU_PERSETUJUAN", "DISETUJUI", "DITOLAK", "KEDALUWARSA"]);
+
+const skemaBarisPenawaran = z
+  .object({
+    deskripsi: z.string().trim().min(1).max(300),
+    jumlah: z.int().min(1).max(100_000),
+    satuan: z.string().trim().min(1).max(30).nullable(),
+    hargaSatuanRp: skemaRupiah,
+    subtotalRp: skemaRupiah,
+  })
+  .strict()
+  .refine((b) => b.subtotalRp === b.hargaSatuanRp * b.jumlah, { error: "Subtotal harus harga × jumlah." });
+
+const skemaKeputusanPenawaran = z
+  .object({
+    jenis: z.enum(["SETUJU", "TOLAK"]),
+    pada: skemaWaktu,
+    alasan: skemaTeksOpsional,
+    /** Nomor pesanan yang terbentuk saat pelanggan menyetujui. */
+    nomorPesanan: z.string().min(1).nullable(),
+  })
+  .strict()
+  .refine((k) => (k.jenis === "SETUJU") === (k.nomorPesanan !== null), {
+    error: "Nomor pesanan hanya dan wajib ada untuk penawaran yang disetujui.",
+  });
+
+/**
+ * Penawaran disusun staf dari permintaan penawaran. Nominal DP (`dpRp`) ditulis staf di penawaran,
+ * sehingga tidak ada pembulatan otomatis (aturan pembulatan N4 belum diputuskan). Nilai yang tidak
+ * diisi staf bernilai `null` dan tampil "Belum diatur".
+ */
+export const skemaPenawaranToko = z
+  .object({
+    nomor: z.string().min(1),
+    demo: z.boolean(),
+    /** Naik setiap kali staf merevisi; keputusan pelanggan wajib menyebut versi yang dibaca. */
+    versi: z.int().min(1),
+    status: skemaStatusPenawaran,
+    nomorPermintaan: z.string().min(1),
+    kodeProduk: z.string().min(1).nullable(),
+    judul: z.string().trim().min(1).max(150),
+    dibuatPada: skemaWaktu,
+    berlakuSampai: skemaWaktu.nullable(),
+    pelanggan: z.object({ nama: z.string().min(1), whatsappTersamar: z.string().min(4) }).strict(),
+    caraAmbil: skemaCaraAmbil,
+    baris: z.array(skemaBarisPenawaran).min(1).max(50),
+    totalRp: skemaRupiah,
+    aturanBayar: skemaAturanBayar,
+    /** Nominal yang dibayar lebih dulu: DP, atau seluruh total bila aturan `PENUH`. */
+    dpRp: skemaRupiah,
+    sisaSetelahDpRp: skemaRupiah,
+    ketentuanRevisi: skemaTeksOpsional,
+    estimasiPengerjaan: skemaTeksOpsional,
+    ketentuanPembatalan: skemaTeksOpsional,
+    catatan: skemaTeksOpsional,
+    keputusan: skemaKeputusanPenawaran.nullable(),
+  })
+  .strict()
+  .refine((p) => p.totalRp === p.baris.reduce((t, b) => t + b.subtotalRp, 0), {
+    error: "Total harus jumlah subtotal.",
+  })
+  .refine((p) => p.dpRp + p.sisaSetelahDpRp === p.totalRp, { error: "DP ditambah sisa harus sama dengan total." })
+  .refine((p) => (p.aturanBayar.jenis === "PENUH" ? p.sisaSetelahDpRp === 0 : p.dpRp > 0 && p.sisaSetelahDpRp > 0), {
+    error: "Nominal DP tidak sesuai aturan bayar.",
+  })
+  .refine(
+    (p) => {
+      if (p.status === "DISETUJUI") return p.keputusan?.jenis === "SETUJU";
+      if (p.status === "DITOLAK") return p.keputusan?.jenis === "TOLAK";
+      return p.keputusan === null;
+    },
+    { error: "Keputusan tidak sesuai status penawaran." },
+  );
+
+export const skemaPermintaanKeputusanPenawaran = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    versi: z.int().min(1),
+    keputusan: z.enum(["SETUJU", "TOLAK"]),
+    /** Wajib saat menyetujui: metode untuk membayar DP atau pelunasan pertama. */
+    metodeBayar: skemaMetodeBayarToko.nullable(),
+    alasan: skemaTeksOpsional,
+    setujuKetentuan: z.boolean(),
+  })
+  .strict()
+  .refine((p) => p.keputusan === "TOLAK" || (p.metodeBayar !== null && p.setujuKetentuan), {
+    error: "Pilih metode bayar dan setujui ketentuan penawaran.",
+    path: ["setujuKetentuan"],
+  })
+  .refine((p) => p.keputusan === "SETUJU" || p.metodeBayar === null, {
+    error: "Metode bayar hanya diisi saat menyetujui.",
+    path: ["metodeBayar"],
+  });
+
+const skemaResponsPenawaranToko = z.object({ penawaran: skemaPenawaranToko }).strict();
+const skemaResponsKeputusanPenawaran = z
+  .object({ penawaran: skemaPenawaranToko, pesanan: skemaPesananToko.nullable() })
+  .strict()
+  .refine((r) => (r.penawaran.status === "DISETUJUI") === (r.pesanan !== null), {
+    error: "Pesanan hanya terbentuk saat penawaran disetujui.",
+  });
+
+// ---------------------------------------------------------------------------------------------
+// Akun member: profil, persetujuan komunikasi, riwayat, poin, tier, voucher (TASK-131)
+// ---------------------------------------------------------------------------------------------
+
+const skemaSumberPersetujuan = z.enum(["CHECKOUT", "PERMINTAAN_PENAWARAN", "AKUN", "STAF"]);
+
+const skemaSatuPersetujuan = z
+  .object({ aktif: z.boolean(), diubahPada: skemaWaktu.nullable(), sumber: skemaSumberPersetujuan.nullable() })
+  .strict()
+  .refine((p) => (p.diubahPada === null) === (p.sumber === null), {
+    error: "Waktu dan sumber perubahan persetujuan harus diisi bersama.",
+  });
+
+/**
+ * Persetujuan promosi per kanal, terpisah dari pesan transaksi (status pesanan dan tagihan) yang
+ * memang diperlukan untuk menjalankan pesanan. Setiap perubahan dicatat waktu dan sumbernya.
+ */
+export const skemaPersetujuanKomunikasi = z
+  .object({ promosiWhatsapp: skemaSatuPersetujuan, promosiEmail: skemaSatuPersetujuan })
+  .strict();
+
+export const skemaJenisMutasiPoin = z.enum(["DAPAT", "PAKAI", "PEMBALIK", "PENYESUAIAN", "KEDALUWARSA"]);
+
+const skemaMutasiPoin = z
+  .object({
+    id: z.string().min(1),
+    waktu: skemaWaktu,
+    jenis: skemaJenisMutasiPoin,
+    /** Positif menambah saldo, negatif mengurangi. */
+    poin: z.int().refine((n) => n !== 0, { error: "Mutasi poin tidak boleh nol." }),
+    keterangan: z.string().min(1).max(200),
+    nomorPesanan: z.string().min(1).nullable(),
+  })
+  .strict()
+  .refine(
+    (m) => {
+      if (m.jenis === "DAPAT") return m.poin > 0;
+      if (m.jenis === "PAKAI" || m.jenis === "KEDALUWARSA") return m.poin < 0;
+      return true;
+    },
+    { error: "Tanda poin tidak sesuai jenis mutasi." },
+  );
+
+const skemaTier = z
+  .object({
+    kode: z.string().min(1),
+    nama: z.string().min(1).max(60),
+    minimalBelanjaRp: skemaRupiah.nullable(),
+    benefit: z.array(z.string().min(1).max(200)),
+  })
+  .strict();
+
+const skemaVoucher = z
+  .object({
+    kode: z.string().min(1),
+    nama: z.string().min(1).max(100),
+    potonganRp: z.int().min(1).nullable(),
+    potonganBp: skemaBasisPoin.nullable(),
+    minimumBelanjaRp: skemaRupiah.nullable(),
+    berlakuSampai: skemaWaktu.nullable(),
+    memenuhiSyarat: z.boolean(),
+    alasanTidakMemenuhi: skemaTeksOpsional,
+    demo: z.boolean(),
+  })
+  .strict()
+  .refine((v) => (v.potonganRp === null) !== (v.potonganBp === null), {
+    error: "Voucher memakai salah satu: potongan rupiah atau persen.",
+  })
+  .refine((v) => v.memenuhiSyarat === (v.alasanTidakMemenuhi === null), {
+    error: "Alasan wajib ada hanya bila voucher belum memenuhi syarat.",
+  });
+
+/**
+ * Aturan program member diisi admin lewat wizard (TASK-133). Kolom yang belum diatur bernilai
+ * `null` dan tampil "Belum diatur"; selama program tidak aktif, poin tidak bertambah.
+ */
+const skemaAturanProgram = z
+  .object({
+    setiapBelanjaRp: z.int().min(1).nullable(),
+    poinPerKelipatan: z.int().min(1).nullable(),
+    nilaiTukarPoinRp: z.int().min(1).nullable(),
+    minimumTransaksiRp: skemaRupiah.nullable(),
+    plafonPemakaianBp: skemaBasisPoin.nullable(),
+    masaBerlakuPoinBulan: z.int().min(1).max(120).nullable(),
+    /** Poin terbit setelah pesanan lunas dan selesai; poin dibatalkan lewat mutasi pembalik bila refund. */
+    syaratTerbit: skemaTeksOpsional,
+    kategoriDikecualikan: z.array(z.string().min(1)),
+    bolehGabungVoucher: z.boolean().nullable(),
+  })
+  .strict();
+
+const skemaProgramMember = z
+  .object({
+    aktif: z.boolean(),
+    demo: z.boolean(),
+    aturan: skemaAturanProgram,
+    tier: z.array(skemaTier),
+    tierSaatIni: z.string().min(1).nullable(),
+    belanjaTerhitungRp: skemaRupiah,
+    saldoPoin: z.int().min(0),
+    riwayatPoin: z.array(skemaMutasiPoin),
+    voucher: z.array(skemaVoucher),
+  })
+  .strict()
+  .refine((p) => p.tierSaatIni === null || p.tier.some((t) => t.kode === p.tierSaatIni), {
+    error: "Tier saat ini harus salah satu tier program.",
+  })
+  .refine((p) => p.aktif || (p.saldoPoin === 0 && p.riwayatPoin.length === 0 && p.voucher.length === 0), {
+    error: "Program yang belum aktif tidak punya poin atau voucher.",
+  });
+
+const skemaRingkasanPesananAkun = z
+  .object({
+    nomor: z.string().min(1),
+    demo: z.boolean(),
+    dibuatPada: skemaWaktu,
+    status: z.enum(DAFTAR_STATUS_PESANAN),
+    statusBayar: skemaStatusBayar,
+    totalRp: skemaRupiah,
+  })
+  .strict();
+
+export const skemaAkunToko = z
+  .object({
+    demo: z.boolean(),
+    pelanggan: z
+      .object({
+        nama: z.string().min(1),
+        whatsappTersamar: z.string().min(4),
+        email: z.email().nullable(),
+        anggotaSejak: skemaWaktu,
+      })
+      .strict(),
+    persetujuan: skemaPersetujuanKomunikasi,
+    riwayatPesanan: z.array(skemaRingkasanPesananAkun),
+    program: skemaProgramMember,
+  })
+  .strict()
+  .refine((a) => a.pelanggan.email !== null || !a.persetujuan.promosiEmail.aktif, {
+    error: "Promosi email tidak bisa aktif tanpa alamat email.",
+  });
+
+export const skemaPermintaanUbahPersetujuan = z
+  .object({ kunciIdempotensi: skemaKunciIdempotensi, promosiWhatsapp: z.boolean(), promosiEmail: z.boolean() })
+  .strict();
+
+const skemaResponsAkun = z.object({ akun: skemaAkunToko }).strict();
+const skemaResponsPersetujuan = z.object({ persetujuan: skemaPersetujuanKomunikasi }).strict();
+
+// ---------------------------------------------------------------------------------------------
+// Bantuan dan kebijakan (teks dari pengaturan admin, keputusan T6)
+// ---------------------------------------------------------------------------------------------
+
+export const skemaTopikBantuan = z
+  .object({
+    kode: z.string().regex(/^[A-Z_]+$/),
+    judul: z.string().min(1).max(100),
+    isi: z.string().trim().min(1).max(5000).nullable(),
+    diperbaruiPada: skemaWaktu.nullable(),
+  })
+  .strict()
+  .refine((t) => (t.isi === null) === (t.diperbaruiPada === null), {
+    error: "Topik yang terisi wajib punya waktu pembaruan.",
+  });
+
+const skemaResponsBantuan = z
+  .object({ topik: z.array(skemaTopikBantuan) })
+  .strict()
+  .refine((r) => new Set(r.topik.map((t) => t.kode)).size === r.topik.length, { error: "Kode topik harus unik." });
+
+// ---------------------------------------------------------------------------------------------
 // Endpoint
 // ---------------------------------------------------------------------------------------------
 
@@ -463,6 +751,105 @@ export const endpointPermintaanPenawaran = {
   ],
 } as const satisfies KontrakEndpoint;
 
+export const endpointPenawaranToko = {
+  id: "penawaranToko",
+  metode: "GET",
+  jalur: "/api/v1/toko/penawaran/{nomor}",
+  ringkasan: "Rincian penawaran dari staf untuk diperiksa pelanggan",
+  respons: { status: 200, deskripsi: "Penawaran", skema: skemaResponsPenawaranToko },
+  galat: ["TIDAK_DITEMUKAN"],
+  contoh: [
+    {
+      nama: "menunggu-persetujuan",
+      jenis: "berhasil",
+      berkas: "penawaran-menunggu-persetujuan.json",
+      data: contohPenawaranMenunggu,
+    },
+    { nama: "kedaluwarsa", jenis: "berhasil", berkas: "penawaran-kedaluwarsa.json", data: contohPenawaranKedaluwarsa },
+  ],
+} as const satisfies KontrakEndpoint;
+
+export const endpointKeputusanPenawaran = {
+  id: "keputusanPenawaranToko",
+  metode: "POST",
+  jalur: "/api/v1/toko/penawaran/{nomor}/keputusan",
+  ringkasan: "Pelanggan menyetujui atau menolak penawaran; setuju membentuk pesanan menunggu DP",
+  permintaan: skemaPermintaanKeputusanPenawaran,
+  respons: { status: 200, deskripsi: "Penawaran diputuskan", skema: skemaResponsKeputusanPenawaran },
+  galat: [
+    "VALIDASI_GAGAL",
+    "TIDAK_DITEMUKAN",
+    "PENAWARAN_KEDALUWARSA",
+    "PENAWARAN_SUDAH_DIPUTUSKAN",
+    "PENAWARAN_BERUBAH",
+    "CHECKOUT_TERTUTUP",
+  ],
+  contoh: [
+    {
+      nama: "setuju-permintaan",
+      jenis: "permintaan",
+      berkas: "keputusan-setuju-permintaan.json",
+      data: contohKeputusanSetujuPermintaan,
+    },
+    { nama: "setuju-berhasil", jenis: "berhasil", berkas: "keputusan-setuju-berhasil.json", data: contohKeputusanSetuju },
+    {
+      nama: "tolak-permintaan",
+      jenis: "permintaan",
+      berkas: "keputusan-tolak-permintaan.json",
+      data: contohKeputusanTolakPermintaan,
+    },
+    { nama: "tolak-berhasil", jenis: "berhasil", berkas: "keputusan-tolak-berhasil.json", data: contohKeputusanTolak },
+    { nama: "kedaluwarsa", jenis: "galat", berkas: "keputusan-kedaluwarsa.json", data: contohKeputusanKedaluwarsa },
+  ],
+} as const satisfies KontrakEndpoint;
+
+export const endpointAkunToko = {
+  id: "akunToko",
+  metode: "GET",
+  jalur: "/api/v1/toko/akun",
+  ringkasan: "Profil member, persetujuan komunikasi, riwayat pesanan, poin, tier, dan voucher",
+  respons: { status: 200, deskripsi: "Akun member", skema: skemaResponsAkun },
+  galat: ["SESI_KEDALUWARSA"],
+  contoh: [
+    { nama: "demo", jenis: "berhasil", berkas: "akun-demo.json", data: contohAkunDemo },
+    {
+      nama: "program-belum-diatur",
+      jenis: "berhasil",
+      berkas: "akun-program-belum-diatur.json",
+      data: contohAkunProgramBelumDiatur,
+    },
+  ],
+} as const satisfies KontrakEndpoint;
+
+export const endpointUbahPersetujuanToko = {
+  id: "ubahPersetujuanToko",
+  metode: "PUT",
+  jalur: "/api/v1/toko/akun/persetujuan",
+  ringkasan: "Ubah persetujuan promosi per kanal; tercatat waktu dan sumbernya",
+  permintaan: skemaPermintaanUbahPersetujuan,
+  respons: { status: 200, deskripsi: "Persetujuan terbaru", skema: skemaResponsPersetujuan },
+  galat: ["VALIDASI_GAGAL", "SESI_KEDALUWARSA"],
+  contoh: [
+    {
+      nama: "permintaan",
+      jenis: "permintaan",
+      berkas: "persetujuan-permintaan.json",
+      data: contohPersetujuanPermintaan,
+    },
+    { nama: "berhasil", jenis: "berhasil", berkas: "persetujuan-berhasil.json", data: contohPersetujuanBerhasil },
+  ],
+} as const satisfies KontrakEndpoint;
+
+export const endpointBantuanToko = {
+  id: "bantuanToko",
+  metode: "GET",
+  jalur: "/api/v1/toko/bantuan",
+  ringkasan: "Topik Bantuan dan kebijakan; teks diisi admin, yang kosong bernilai null",
+  respons: { status: 200, deskripsi: "Daftar topik", skema: skemaResponsBantuan },
+  galat: [],
+  contoh: [{ nama: "berhasil", jenis: "berhasil", berkas: "bantuan-berhasil.json", data: contohBantuanBerhasil }],
+} as const satisfies KontrakEndpoint;
+
 export const kontrakToko: KontrakModul = {
   modul: "toko",
   endpoint: [
@@ -473,6 +860,11 @@ export const kontrakToko: KontrakModul = {
     endpointPesananToko,
     endpointBuktiBayarToko,
     endpointPermintaanPenawaran,
+    endpointPenawaranToko,
+    endpointKeputusanPenawaran,
+    endpointAkunToko,
+    endpointUbahPersetujuanToko,
+    endpointBantuanToko,
   ],
 };
 
@@ -487,3 +879,8 @@ export type PermintaanBukti = z.infer<typeof skemaPermintaanBukti>;
 export type PermintaanPenawaran = z.infer<typeof skemaPermintaanPenawaran>;
 export type MetodeBayarToko = z.infer<typeof skemaMetodeBayarToko>;
 export type StatusBayar = z.infer<typeof skemaStatusBayar>;
+export type PenawaranToko = z.infer<typeof skemaPenawaranToko>;
+export type PermintaanKeputusanPenawaran = z.infer<typeof skemaPermintaanKeputusanPenawaran>;
+export type AkunToko = z.infer<typeof skemaAkunToko>;
+export type PersetujuanKomunikasi = z.infer<typeof skemaPersetujuanKomunikasi>;
+export type TopikBantuan = z.infer<typeof skemaTopikBantuan>;

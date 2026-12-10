@@ -644,6 +644,85 @@
           "status": 201,
           "berkas": "toko/penawaran-berhasil.json"
         }
+      ],
+      "penawaranToko": [
+        {
+          "nama": "menunggu-persetujuan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/penawaran-menunggu-persetujuan.json"
+        },
+        {
+          "nama": "kedaluwarsa",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/penawaran-kedaluwarsa.json"
+        }
+      ],
+      "keputusanPenawaranToko": [
+        {
+          "nama": "setuju-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/keputusan-setuju-permintaan.json"
+        },
+        {
+          "nama": "setuju-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/keputusan-setuju-berhasil.json"
+        },
+        {
+          "nama": "tolak-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/keputusan-tolak-permintaan.json"
+        },
+        {
+          "nama": "tolak-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/keputusan-tolak-berhasil.json"
+        },
+        {
+          "nama": "kedaluwarsa",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/keputusan-kedaluwarsa.json"
+        }
+      ],
+      "akunToko": [
+        {
+          "nama": "demo",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/akun-demo.json"
+        },
+        {
+          "nama": "program-belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/akun-program-belum-diatur.json"
+        }
+      ],
+      "ubahPersetujuanToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/persetujuan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/persetujuan-berhasil.json"
+        }
+      ],
+      "bantuanToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/bantuan-berhasil.json"
+        }
       ]
     }
   }

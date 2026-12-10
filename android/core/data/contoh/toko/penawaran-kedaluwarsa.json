@@ -1,0 +1,39 @@
+{
+  "penawaran": {
+    "nomor": "DEMO-PNW-0002",
+    "demo": true,
+    "versi": 2,
+    "status": "KEDALUWARSA",
+    "nomorPermintaan": "DEMO-INQ-0002",
+    "kodeProduk": null,
+    "judul": "Signage custom (penawaran DEMO)",
+    "dibuatPada": "2026-11-20T03:00:00.000Z",
+    "berlakuSampai": "2026-12-01T16:59:59.000Z",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099"
+    },
+    "caraAmbil": "AMBIL_DI_TEMPAT",
+    "baris": [
+      {
+        "deskripsi": "Signage custom (DEMO)",
+        "jumlah": 1,
+        "satuan": "unit",
+        "hargaSatuanRp": 3000000,
+        "subtotalRp": 3000000
+      }
+    ],
+    "totalRp": 3000000,
+    "aturanBayar": {
+      "jenis": "DP",
+      "dpBp": 5000
+    },
+    "dpRp": 1500000,
+    "sisaSetelahDpRp": 1500000,
+    "ketentuanRevisi": null,
+    "estimasiPengerjaan": null,
+    "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan. Barang diserahkan setelah sisa pembayaran lunas.",
+    "catatan": null,
+    "keputusan": null
+  }
+}
