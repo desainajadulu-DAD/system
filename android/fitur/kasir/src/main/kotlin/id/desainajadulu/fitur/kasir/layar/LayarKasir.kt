@@ -150,7 +150,7 @@ private fun AturanKembaliKasir(keadaan: KeadaanKasir, model: KasirViewModel) {
             onKonfirmasi = {
                 tanyaTinggalkan = false
                 teruskanKembali = true
-                model.batalkanTransaksi()
+                model.transaksiBaru()
             },
             onTutup = { tanyaTinggalkan = false }
         )

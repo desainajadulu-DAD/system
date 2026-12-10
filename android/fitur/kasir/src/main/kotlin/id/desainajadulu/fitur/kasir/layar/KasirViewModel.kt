@@ -92,6 +92,7 @@ class KasirViewModel : ViewModel() {
         it.copy(langkah = LangkahKasir.SELESAI, transaksiTerakhir = transaksi, urutanTransaksi = urutan)
     }
 
+    /** Mulai transaksi baru; juga dipakai saat kasir mengonfirmasi meninggalkan transaksi belum selesai. */
     fun transaksiBaru() = keadaanInternal.update {
         it.copy(
             langkah = LangkahKasir.BELANJA,
@@ -116,9 +117,6 @@ class KasirViewModel : ViewModel() {
         if (sebelumnya != null) keadaanInternal.update { it.copy(langkah = sebelumnya) }
         return sebelumnya != null
     }
-
-    /** Mengosongkan keranjang setelah kasir mengonfirmasi meninggalkan transaksi. */
-    fun batalkanTransaksi() = transaksiBaru()
 
     private companion object {
         const val PANJANG_NOMOR = 4
