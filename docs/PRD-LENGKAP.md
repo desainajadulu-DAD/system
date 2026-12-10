@@ -2861,8 +2861,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 10 | TASK-017 | Login, PIN, dan sidik jari Android | G1 · Akun dan keamanan | Frontend | [x] Digabung (PR #13); tampilan I11 di PR #14 |
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
-| 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] dikerjakan |
-| 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] dikerjakan, menunggu persetujuan Owner |
+| 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
+| 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
