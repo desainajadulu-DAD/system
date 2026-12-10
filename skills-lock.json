@@ -35,6 +35,13 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "openui": {
+      "commit": "e900a62473992e070c5e6c5696ee7e2e4c5522eb",
+      "computedHash": "382b89b72b3b47429c4337f35b389ecd380725ba08d6192116442b752cfd149c",
+      "skillPath": "skills/openui/SKILL.md",
+      "source": "thesysdev/skills",
+      "sourceType": "github"
+    },
     "postgresql-code-review": {
       "commit": "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e",
       "computedHash": "a847ed08b9b1f786e9e7048e93a701f0fe20a92717d96b02b21b87301c8a4edf",
