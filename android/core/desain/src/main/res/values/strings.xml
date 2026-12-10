@@ -37,4 +37,9 @@
     <string name="dad_status_siap_diserahkan">Siap diserahkan</string>
     <string name="dad_status_selesai">Selesai</string>
     <string name="dad_status_dibatalkan">Dibatalkan</string>
+
+    <!-- Merek -->
+    <string name="dad_nama_merek">Desain Aja Dulu</string>
+    <string name="dad_tagline_merek">Workshop &amp; Printshop</string>
+    <string name="dad_logo">Logo Desain Aja Dulu</string>
 </resources>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kasir_judul">Kasir</string>
+    <string name="kasir_label_data_contoh">Data contoh · harga bukan harga resmi</string>
+
+    <!-- Buka kasir (KSR-01) -->
+    <string name="kasir_buka_judul">Kasir belum dibuka</string>
+    <string name="kasir_buka_keterangan">Hitung uang di laci, lalu isi saldo awal. Transaksi tunai baru bisa dicatat setelah kasir dibuka.</string>
+    <string name="kasir_buka_saldo">Saldo awal (hasil hitung)</string>
+    <string name="kasir_buka_petunjuk">Isi 0 bila laci kosong</string>
+    <string name="kasir_buka_tombol">Buka kasir</string>
+    <string name="kasir_buka_alasan">Isi saldo awal dulu</string>
+
+    <!-- Kepala dan spanduk -->
+    <string name="kasir_sapa">Halo, %1$s</string>
+    <string name="kasir_sapa_tanpa_nama">Halo!</string>
+    <string name="kasir_sapa_keterangan">Pilih produk untuk pesanan pelanggan.</string>
+    <string name="kasir_cari_petunjuk">Cari stempel, ID card, stiker…</string>
+    <string name="kasir_spanduk_status">Kasir buka</string>
+    <string name="kasir_spanduk_judul">Siap melayani pelanggan</string>
+    <string name="kasir_spanduk_isi">Ketuk produk untuk menambahkannya ke pesanan.</string>
+    <string name="kasir_spanduk_ringkasan">Saldo awal %1$s · %2$d transaksi sesi ini</string>
+    <string name="kasir_saldo_laci">Saldo awal laci</string>
+
+    <!-- Produk -->
+    <string name="kasir_kategori_judul">Kategori</string>
+    <string name="kasir_produk_judul">Produk</string>
+    <string name="kasir_jumlah_produk">%1$d produk</string>
+    <string name="kasir_per_satuan">per %1$s</string>
+    <string name="kasir_cari_label">Cari produk</string>
+    <string name="kasir_kategori">Kategori produk</string>
+    <string name="kasir_produk_kosong_judul">Produk tidak ditemukan</string>
+    <string name="kasir_produk_kosong_keterangan">Coba kata lain atau pilih kategori Semua.</string>
+    <string name="kasir_produk_kosong_aksi">Tampilkan semua</string>
+    <string name="kasir_harga_per">%1$s / %2$s</string>
+    <string name="kasir_minimal">Min. %1$d %2$s</string>
+    <string name="kasir_di_keranjang">×%1$d</string>
+    <string name="kasir_tambah_ke_keranjang">Tambah %1$s %2$s ke keranjang</string>
+
+    <!-- Keranjang -->
+    <string name="kasir_keranjang_judul">Keranjang</string>
+    <string name="kasir_keranjang_kosong_judul">Keranjang masih kosong</string>
+    <string name="kasir_keranjang_kosong_keterangan">Ketuk produk untuk menambahkannya.</string>
+    <string name="kasir_ringkasan_barang">%1$d barang</string>
+    <string name="kasir_lihat_keranjang">Lihat keranjang</string>
+    <string name="kasir_kurangi">Kurangi %1$s</string>
+    <string name="kasir_tambahi">Tambah %1$s</string>
+    <string name="kasir_hapus_singkat">Hapus</string>
+    <string name="kasir_kembali">Kembali</string>
+    <string name="kasir_hapus">Hapus %1$s dari keranjang</string>
+    <string name="kasir_jumlah_satuan">%1$d %2$s</string>
+    <string name="kasir_galat_moq">Minimal %1$d %2$s untuk produk ini</string>
+    <string name="kasir_total">Total</string>
+    <string name="kasir_bayar_tombol">Bayar %1$s</string>
+    <string name="kasir_bayar_alasan_kosong">Keranjang masih kosong</string>
+    <string name="kasir_bayar_alasan_moq">Ada produk yang belum memenuhi jumlah minimal</string>
+
+    <!-- Bayar -->
+    <string name="kasir_bayar_judul">Pembayaran</string>
+    <string name="kasir_kembali_ke_keranjang">Kembali ke keranjang</string>
+    <string name="kasir_metode">Metode bayar</string>
+    <string name="kasir_metode_tunai">Tunai</string>
+    <string name="kasir_metode_qris">QRIS</string>
+    <string name="kasir_metode_transfer">Transfer</string>
+    <string name="kasir_diterima">Uang diterima</string>
+    <string name="kasir_uang_pas">Uang pas</string>
+    <string name="kasir_kembalian">Kembalian</string>
+    <string name="kasir_galat_kurang">Uang diterima kurang %1$s</string>
+    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\" sampai dicocokkan dengan mutasi rekening.</string>
+    <string name="kasir_selesaikan">Selesaikan pembayaran</string>
+    <string name="kasir_selesaikan_alasan">Isi uang diterima yang cukup</string>
+
+    <!-- Selesai -->
+    <string name="kasir_selesai_judul">Pembayaran tercatat</string>
+    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi</string>
+    <string name="kasir_selesai_lunas">Lunas tunai</string>
+    <string name="kasir_cetak_struk">Cetak struk</string>
+    <string name="kasir_cetak_belum">Printer struk belum disambungkan. Pengaturan printer menyusul.</string>
+    <string name="kasir_transaksi_baru">Transaksi baru</string>
+
+    <!-- Kembali dari transaksi belum selesai -->
+    <string name="kasir_tinggalkan_judul">Tinggalkan transaksi?</string>
+    <string name="kasir_tinggalkan_isi">Keranjang berisi %1$d barang belum dibayar. Barang di keranjang akan dihapus.</string>
+    <string name="kasir_tinggalkan_ya">Tinggalkan</string>
+    <!-- Draf, indikator, dan tutup kasir (TASK-071b; docs/desain/kasir-tutup-dan-draf.md) -->
+    <string name="kasir_draf_dipulihkan">Keranjang belum selesai dipulihkan (%1$d barang)</string>
+    <string name="kasir_indikator_siap_diambil">Siap diambil</string>
+    <string name="kasir_indikator_jatuh_tempo">Jatuh tempo hari ini</string>
+    <string name="kasir_tutup_tombol">Tutup kasir</string>
+    <string name="kasir_tutup_alasan_keranjang">Selesaikan atau tinggalkan transaksi dulu sebelum tutup kasir</string>
+    <string name="kasir_tutup_judul">Tutup kasir</string>
+    <string name="kasir_tutup_ringkasan">Ringkasan sesi</string>
+    <string name="kasir_tutup_saldo_awal">Saldo awal laci</string>
+    <string name="kasir_tutup_tunai_masuk">Tunai masuk (%1$d transaksi)</string>
+    <string name="kasir_tutup_seharusnya">Seharusnya di laci</string>
+    <string name="kasir_tutup_non_tunai">Non-tunai %1$s tidak masuk laci; menunggu verifikasi mutasi rekening.</string>
+    <string name="kasir_tutup_hitung">Hitung uang di laci</string>
+    <string name="kasir_tutup_hitung_petunjuk">Isi jumlah lembar atau keping untuk tiap pecahan.</string>
+    <string name="kasir_tutup_kurangi">Kurangi %1$s</string>
+    <string name="kasir_tutup_tambahi">Tambah %1$s</string>
+    <string name="kasir_tutup_jumlah_lembar">Jumlah %1$s</string>
+    <string name="kasir_tutup_selisih">Selisih</string>
+    <string name="kasir_tutup_pas">Pas</string>
+    <string name="kasir_tutup_kurang">Kurang %1$s</string>
+    <string name="kasir_tutup_lebih">Lebih %1$s</string>
+    <string name="kasir_tutup_alasan">Alasan selisih</string>
+    <string name="kasir_tutup_alasan_petunjuk">Contoh: kembalian salah hitung pada transaksi terakhir</string>
+    <string name="kasir_tutup_alasan_wajib">Alasan selisih wajib diisi</string>
+    <string name="kasir_tutup_catatan_permanen">Setelah ditutup, sesi tidak bisa diubah. Manager memverifikasi hasil hitung.</string>
+    <string name="kasir_tutup_konfirmasi_judul">Tutup kasir sekarang?</string>
+    <string name="kasir_tutup_konfirmasi_pas">Uang di laci pas dengan catatan.</string>
+    <string name="kasir_tutup_konfirmasi_kurang">Uang di laci kurang %1$s dari catatan. Selisih dicatat bersama alasannya.</string>
+    <string name="kasir_tutup_konfirmasi_lebih">Uang di laci lebih %1$s dari catatan. Selisih dicatat bersama alasannya.</string>
+    <string name="kasir_tutup_hitung_ulang">Hitung ulang</string>
+    <string name="kasir_hasil_judul">Kasir ditutup</string>
+    <string name="kasir_hasil_menunggu">Menunggu verifikasi Manager</string>
+    <string name="kasir_hasil_dihitung">Uang dihitung</string>
+    <string name="kasir_hasil_catatan">Serahkan uang laci sesuai SOP. Hasil hitung tersimpan dan tidak bisa diubah.</string>
+    <string name="kasir_hasil_buka_baru">Buka kasir baru</string>
+</resources>

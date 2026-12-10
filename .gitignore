@@ -1,3 +1,6 @@
 # Berkas rahasia lokal
 .env
 .env.local
+
+# Salinan hasil (tangkapan layar, APK) untuk dikirim ke Owner; bukan bagian kode
+hasil-kasir/

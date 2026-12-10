@@ -1,0 +1,27 @@
+{
+  "kunciIdempotensi": "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+  "rincianPecahan": [
+    {
+      "pecahanRp": 100000,
+      "jumlah": 2
+    },
+    {
+      "pecahanRp": 50000,
+      "jumlah": 1
+    },
+    {
+      "pecahanRp": 20000,
+      "jumlah": 2
+    },
+    {
+      "pecahanRp": 10000,
+      "jumlah": 1
+    },
+    {
+      "pecahanRp": 2000,
+      "jumlah": 2
+    }
+  ],
+  "uangFisikRp": 304000,
+  "alasanSelisih": "Kembalian pelanggan stempel terlebih Rp 1.000; sudah dicek ulang dengan struk."
+}

@@ -1,0 +1,37 @@
+{
+  "transaksi": {
+    "id": "trx-contoh-0001",
+    "nomor": "KSR-CONTOH-0001",
+    "sesiId": "ksr-contoh-0001",
+    "kasir": {
+      "id": "usr-ayura",
+      "nama": "Ayura"
+    },
+    "dibuatPada": "2026-12-10T09:12:00+07:00",
+    "baris": [
+      {
+        "kodeProduk": "CTH-STP-01",
+        "nama": "Stempel Flash",
+        "varian": "Persegi 3×5 cm",
+        "satuan": "pcs",
+        "hargaSatuanRp": 75000,
+        "jumlah": 1,
+        "subtotalRp": 75000
+      },
+      {
+        "kodeProduk": "CTH-IDC-01",
+        "nama": "ID Card Instan",
+        "varian": "PVC 0,76 mm, 1 sisi",
+        "satuan": "pcs",
+        "hargaSatuanRp": 15000,
+        "jumlah": 2,
+        "subtotalRp": 30000
+      }
+    ],
+    "totalRp": 105000,
+    "metode": "TUNAI",
+    "diterimaRp": 150000,
+    "kembalianRp": 45000,
+    "status": "LUNAS"
+  }
+}

@@ -71,3 +71,12 @@ jobs:
             android/**/build/reports/
             android/**/build/test-results/
           retention-days: 7
+
+      - name: Simpan tangkapan layar untuk tinjauan Owner
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tangkapan-layar-android
+          path: android/**/build/tangkapan-layar/
+          if-no-files-found: ignore
+          retention-days: 14

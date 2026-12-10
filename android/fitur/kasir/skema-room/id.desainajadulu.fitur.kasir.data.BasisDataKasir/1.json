@@ -1,0 +1,306 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "09d9d33d80091c2f1ecc3abc9c3f3e27",
+    "entities": [
+      {
+        "tableName": "sesi_kasir",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `saldoAwalRp` INTEGER NOT NULL, `dibukaPada` INTEGER NOT NULL, `ditutupPada` INTEGER, `uangFisikRp` INTEGER, `seharusnyaRp` INTEGER, `alasanSelisih` TEXT, `rincianPecahan` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "saldoAwalRp",
+            "columnName": "saldoAwalRp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dibukaPada",
+            "columnName": "dibukaPada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ditutupPada",
+            "columnName": "ditutupPada",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "uangFisikRp",
+            "columnName": "uangFisikRp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "seharusnyaRp",
+            "columnName": "seharusnyaRp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "alasanSelisih",
+            "columnName": "alasanSelisih",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rincianPecahan",
+            "columnName": "rincianPecahan",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "transaksi_kasir",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`nomor` TEXT NOT NULL, `kunciIdempotensi` TEXT NOT NULL, `sesiId` TEXT NOT NULL, `metode` TEXT NOT NULL, `totalRp` INTEGER NOT NULL, `diterimaRp` INTEGER, `kembalianRp` INTEGER, `dibuatPada` INTEGER NOT NULL, `terkirim` INTEGER NOT NULL, PRIMARY KEY(`kunciIdempotensi`))",
+        "fields": [
+          {
+            "fieldPath": "nomor",
+            "columnName": "nomor",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kunciIdempotensi",
+            "columnName": "kunciIdempotensi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sesiId",
+            "columnName": "sesiId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metode",
+            "columnName": "metode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalRp",
+            "columnName": "totalRp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diterimaRp",
+            "columnName": "diterimaRp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kembalianRp",
+            "columnName": "kembalianRp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dibuatPada",
+            "columnName": "dibuatPada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "terkirim",
+            "columnName": "terkirim",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "kunciIdempotensi"
+          ]
+        }
+      },
+      {
+        "tableName": "baris_transaksi_kasir",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`kunciTransaksi` TEXT NOT NULL, `urutan` INTEGER NOT NULL, `kodeProduk` TEXT NOT NULL, `nama` TEXT NOT NULL, `varian` TEXT NOT NULL, `kategori` TEXT NOT NULL, `satuan` TEXT NOT NULL, `hargaSatuanRp` INTEGER NOT NULL, `moq` INTEGER NOT NULL, `jumlah` INTEGER NOT NULL, PRIMARY KEY(`kunciTransaksi`, `urutan`))",
+        "fields": [
+          {
+            "fieldPath": "kunciTransaksi",
+            "columnName": "kunciTransaksi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "urutan",
+            "columnName": "urutan",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kodeProduk",
+            "columnName": "kodeProduk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nama",
+            "columnName": "nama",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "varian",
+            "columnName": "varian",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategori",
+            "columnName": "kategori",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "satuan",
+            "columnName": "satuan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hargaSatuanRp",
+            "columnName": "hargaSatuanRp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moq",
+            "columnName": "moq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jumlah",
+            "columnName": "jumlah",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "kunciTransaksi",
+            "urutan"
+          ]
+        }
+      },
+      {
+        "tableName": "draf_baris_keranjang",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`kodeProduk` TEXT NOT NULL, `urutan` INTEGER NOT NULL, `nama` TEXT NOT NULL, `varian` TEXT NOT NULL, `kategori` TEXT NOT NULL, `satuan` TEXT NOT NULL, `hargaRp` INTEGER NOT NULL, `moq` INTEGER NOT NULL, `jumlah` INTEGER NOT NULL, PRIMARY KEY(`kodeProduk`))",
+        "fields": [
+          {
+            "fieldPath": "kodeProduk",
+            "columnName": "kodeProduk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "urutan",
+            "columnName": "urutan",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nama",
+            "columnName": "nama",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "varian",
+            "columnName": "varian",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategori",
+            "columnName": "kategori",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "satuan",
+            "columnName": "satuan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hargaRp",
+            "columnName": "hargaRp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moq",
+            "columnName": "moq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jumlah",
+            "columnName": "jumlah",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "kodeProduk"
+          ]
+        }
+      },
+      {
+        "tableName": "draf_transaksi",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `langkah` TEXT NOT NULL, `metode` TEXT NOT NULL, `diterimaRp` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "langkah",
+            "columnName": "langkah",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metode",
+            "columnName": "metode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diterimaRp",
+            "columnName": "diterimaRp",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '09d9d33d80091c2f1ecc3abc9c3f3e27')"
+    ]
+  }
+}
