@@ -6,12 +6,15 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import id.desainajadulu.core.desain.TemaDad
 import java.io.File
@@ -42,10 +45,18 @@ class TampilanKasirTest {
     }
 
     private fun isiKeranjangContoh() {
-        aturan.onNodeWithContentDescription("Tambah Stempel Flash Persegi 3×5 cm ke keranjang").performClick()
-        aturan.onNodeWithContentDescription("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang").performClick()
-        aturan.onNodeWithContentDescription("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang").performClick()
+        tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        tambah("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang")
+        tambah("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang")
+        // Kembali ke atas agar tangkapan layar memperlihatkan kepala, spanduk, dan kategori.
+        aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
         aturan.waitForIdle()
+    }
+
+    /** Kisi produk bergulir bersama spanduk dan kategori, jadi kartu digulir ke layar dulu sebelum diketuk. */
+    private fun tambah(label: String) {
+        aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToNode(hasContentDescription(label))
+        aturan.onNodeWithContentDescription(label).performClick()
     }
 
     private fun simpan(nama: String) {

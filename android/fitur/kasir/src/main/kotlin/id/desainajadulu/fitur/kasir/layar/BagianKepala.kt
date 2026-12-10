@@ -1,0 +1,214 @@
+package id.desainajadulu.fitur.kasir.layar
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.FormatRupiah
+import id.desainajadulu.core.desain.komponen.TandaLogoDad
+import id.desainajadulu.fitur.kasir.R
+
+private val LEBAR_KOLOM_CARI = 340.dp
+private val UKURAN_LOGO_HP = 40.dp
+private val UKURAN_LOGO_SPANDUK_LEBAR = 96.dp
+private val UKURAN_LOGO_SPANDUK_HP = 64.dp
+private val UKURAN_HIASAN_LEBAR = 220.dp
+private val UKURAN_HIASAN_HP = 150.dp
+
+/**
+ * Kepala kasir: sapaan untuk kasir yang login dan kolom cari. Di HP logo DAD tampil di samping sapaan
+ * karena tidak ada bilah samping bermerek. Label "Data contoh" tampil selama harga belum resmi.
+ */
+@Composable
+internal fun KepalaKasir(namaKasir: String?, kataCari: TextFieldState, lebar: Boolean) {
+    val gayaSapaan = if (lebar) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge
+    val sapaan =
+        @Composable {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (!lebar) {
+                    TandaLogoDad(ukuran = UKURAN_LOGO_HP)
+                    Box(Modifier.size(TokenDad.Jarak.j3))
+                }
+                Column {
+                    Text(
+                        if (namaKasir.isNullOrBlank()) {
+                            stringResource(R.string.kasir_sapa_tanpa_nama)
+                        } else {
+                            stringResource(R.string.kasir_sapa, namaKasir)
+                        },
+                        style = gayaSapaan,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                    Text(
+                        stringResource(R.string.kasir_sapa_keterangan),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    if (lebar) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+                sapaan()
+                LabelDataContoh()
+            }
+            KolomCari(kataCari, Modifier.widthIn(max = LEBAR_KOLOM_CARI))
+        }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)) {
+            sapaan()
+            KolomCari(kataCari, Modifier.fillMaxWidth())
+            LabelDataContoh()
+        }
+    }
+}
+
+/** Kolom cari berbentuk pil dengan ikon kaca pembesar, seperti kolom cari aplikasi kasir modern. */
+@Composable
+private fun KolomCari(kataCari: TextFieldState, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.kasir_cari_label)
+    val skema = MaterialTheme.colorScheme
+    Surface(
+        shape = CircleShape,
+        color = skema.surfaceContainerLowest,
+        border = BorderStroke(1.dp, skema.outlineVariant),
+        modifier = modifier
+    ) {
+        Row(
+            modifier =
+            Modifier
+                .heightIn(min = TokenDad.Jarak.areaSentuhMinimal + TokenDad.Jarak.j1)
+                .padding(horizontal = TokenDad.Jarak.j4),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(painterResource(R.drawable.kasir_ikon_cari), contentDescription = null, tint = skema.primary)
+            BasicTextField(
+                state = kataCari,
+                lineLimits = TextFieldLineLimits.SingleLine,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = skema.onSurface),
+                cursorBrush = SolidColor(skema.primary),
+                modifier =
+                Modifier
+                    .weight(1f)
+                    .padding(start = TokenDad.Jarak.j3)
+                    .semantics { contentDescription = label },
+                decorator = { isi ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (kataCari.text.isEmpty()) {
+                            Text(
+                                stringResource(R.string.kasir_cari_petunjuk),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = skema.onSurfaceVariant,
+                                maxLines = 1
+                            )
+                        }
+                        isi()
+                    }
+                }
+            )
+        }
+    }
+}
+
+/**
+ * Spanduk ungu bermerek di atas daftar produk. Isinya keadaan kasir yang nyata (saldo awal dan jumlah transaksi
+ * sesi ini), bukan promo karangan: promo dan diskon menunggu aturan dari Owner.
+ */
+@Composable
+internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolean) {
+    val warna = warnaMerekKasir()
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(SUDUT_KARTU_KASIR))
+            .background(warna.gradasi)
+    ) {
+        HiasanMerek(warna, if (lebar) UKURAN_HIASAN_LEBAR else UKURAN_HIASAN_HP)
+        Row(
+            modifier = Modifier.padding(if (lebar) TokenDad.Jarak.j6 else TokenDad.Jarak.j5),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+                PilStatus(stringResource(R.string.kasir_spanduk_status), warna)
+                Text(
+                    stringResource(R.string.kasir_spanduk_judul),
+                    style = if (lebar) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = warna.teks
+                )
+                if (lebar) {
+                    Text(
+                        stringResource(R.string.kasir_spanduk_isi),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = warna.teks
+                    )
+                }
+                Text(
+                    stringResource(
+                        R.string.kasir_spanduk_ringkasan,
+                        FormatRupiah.teks(saldoAwalRp),
+                        jumlahTransaksi
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = warna.teks
+                )
+            }
+            Box(Modifier.size(TokenDad.Jarak.j4))
+            TandaLogoDad(
+                ukuran = if (lebar) UKURAN_LOGO_SPANDUK_LEBAR else UKURAN_LOGO_SPANDUK_HP,
+                dekoratif = true
+            )
+        }
+    }
+}
+
+/** Pil kecil di atas permukaan bermerek, dengan titik oranye sebagai penanda kasir aktif. */
+@Composable
+internal fun PilStatus(teks: String, warna: WarnaMerekKasir) {
+    Row(
+        modifier =
+        Modifier
+            .clip(CircleShape)
+            .background(warna.teks.copy(alpha = ALFA_PIL))
+            .padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j1),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+    ) {
+        Box(Modifier.size(TokenDad.Jarak.j2).clip(CircleShape).background(warna.aksen))
+        Text(teks, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = warna.teks)
+    }
+}
+
+private const val ALFA_PIL = 0.16f

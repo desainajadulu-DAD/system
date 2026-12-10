@@ -17,10 +17,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.KolomRupiah
+import id.desainajadulu.core.desain.komponen.MerekDad
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 
@@ -32,7 +34,15 @@ fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
     var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
     Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         KartuDad(modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_FORMULIR).padding(TokenDad.Jarak.j4)) {
-            Text(stringResource(R.string.kasir_buka_judul), style = MaterialTheme.typography.titleLarge)
+            MerekDad(
+                warnaTeks = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(bottom = TokenDad.Jarak.j4)
+            )
+            Text(
+                stringResource(R.string.kasir_buka_judul),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.ExtraBold
+            )
             Text(
                 stringResource(R.string.kasir_buka_keterangan),
                 style = MaterialTheme.typography.bodyMedium,
