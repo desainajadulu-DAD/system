@@ -11,7 +11,8 @@ const PARAMETER = { memory: 19_456, passes: 2, parallelism: 1 } as const;
 const PANJANG_GARAM = 16;
 const PANJANG_HASH = 32;
 
-const POLA_PHC = /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([A-Za-z0-9+/]+)\$([A-Za-z0-9+/]+)$/;
+const POLA_PHC =
+  /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([A-Za-z0-9+/]+)\$([A-Za-z0-9+/]+)$/;
 
 function turunkan(
   kataSandi: string,
@@ -45,10 +46,20 @@ export async function hashKataSandi(kataSandi: string): Promise<string> {
  * Cocokkan kata sandi dengan hash tersimpan, dengan perbandingan waktu tetap.
  * Hash yang rusak adalah galat data, jadi dilempar (tidak dianggap "tidak cocok" diam-diam).
  */
-export async function cocokkanKataSandi(kataSandi: string, hashTersimpan: string): Promise<boolean> {
+export async function cocokkanKataSandi(
+  kataSandi: string,
+  hashTersimpan: string,
+): Promise<boolean> {
   const cocok = POLA_PHC.exec(hashTersimpan);
   if (!cocok) throw new Error("Hash kata sandi tidak dikenali.");
-  const [, m, t, p, garamB64, hashB64] = cocok as unknown as [string, string, string, string, string, string];
+  const [, m, t, p, garamB64, hashB64] = cocok as unknown as [
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+  ];
   const harapan = Buffer.from(hashB64, "base64");
   const hasil = await turunkan(
     kataSandi,

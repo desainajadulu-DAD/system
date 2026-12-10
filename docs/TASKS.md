@@ -82,22 +82,22 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
-| 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 19 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 20 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 21 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 22 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 23 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 24 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
-| 25 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 26 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 27 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 28 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 29 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 30 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
-| 31 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
-| 32 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 33 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
+| 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
+| 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
+| 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
+| 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |

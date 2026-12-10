@@ -69,6 +69,21 @@ export interface TabelSesi extends KolomStandar {
   cara_berakhir: CaraBerakhirSesi | null;
 }
 
+export interface TabelPenguncianMasuk extends KolomStandar {
+  pengguna_id: string;
+  gagal_berturut: Generated<number>;
+  terkunci_sampai: Waktu | null;
+}
+
+export interface TabelTantanganDuaLangkah extends KolomStandar {
+  pengguna_id: string;
+  /** SHA-256 token tantangan (32 byte); token aslinya tidak disimpan. */
+  token_hash: Buffer;
+  nama_perangkat: string;
+  kedaluwarsa_pada: Waktu;
+  dipakai_pada: Waktu | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -76,4 +91,6 @@ export interface Basisdata {
   peran_pengguna: TabelPeranPengguna;
   perangkat: TabelPerangkat;
   sesi: TabelSesi;
+  penguncian_masuk: TabelPenguncianMasuk;
+  tantangan_dua_langkah: TabelTantanganDuaLangkah;
 }

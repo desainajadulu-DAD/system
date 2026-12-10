@@ -14,7 +14,8 @@ import { waktuWib } from "@/umum/waktu";
  * Hak akses (hanya Owner, keputusan N16) diperiksa pemanggil di endpoint (TASK-013).
  */
 
-const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const POLA_UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Sesi dihitung aktif bila belum diakhiri dan belum kedaluwarsa. */
 const sesiMasihAktif = sql<boolean>`s.diakhiri_pada IS NULL AND s.kedaluwarsa_pada > now()`;
@@ -42,7 +43,9 @@ function kueriRingkasan(db: Kysely<Basisdata>) {
     ]);
 }
 
-type BarisRingkasan = Awaited<ReturnType<ReturnType<typeof kueriRingkasan>["executeTakeFirstOrThrow"]>>;
+type BarisRingkasan = Awaited<
+  ReturnType<ReturnType<typeof kueriRingkasan>["executeTakeFirstOrThrow"]>
+>;
 
 function keRingkasan(baris: BarisRingkasan): RingkasanPengguna {
   return skemaRingkasanPengguna.parse({
@@ -52,25 +55,42 @@ function keRingkasan(baris: BarisRingkasan): RingkasanPengguna {
     peran: baris.peran,
     status: baris.status,
     sesiAktif: baris.sesi_aktif ?? 0,
-    terakhirAktif: baris.terakhir_aktif_pada === null ? null : waktuWib(baris.terakhir_aktif_pada),
+    terakhirAktif:
+      baris.terakhir_aktif_pada === null
+        ? null
+        : waktuWib(baris.terakhir_aktif_pada),
   });
 }
 
 /** Semua akun internal, termasuk yang diblokir dan nonaktif, urut nama. */
-export async function ambilDaftarPengguna(db: Kysely<Basisdata>): Promise<RingkasanPengguna[]> {
-  const baris = await kueriRingkasan(db).orderBy("p.nama").orderBy("p.id").execute();
+export async function ambilDaftarPengguna(
+  db: Kysely<Basisdata>,
+): Promise<RingkasanPengguna[]> {
+  const baris = await kueriRingkasan(db)
+    .orderBy("p.nama")
+    .orderBy("p.id")
+    .execute();
   return baris.map(keRingkasan);
 }
 
 /** Rincian satu akun beserta perangkat yang masih masuk; `null` bila tidak ditemukan. */
-export async function ambilDetailPengguna(db: Kysely<Basisdata>, id: string): Promise<DetailPengguna | null> {
+export async function ambilDetailPengguna(
+  db: Kysely<Basisdata>,
+  id: string,
+): Promise<DetailPengguna | null> {
   if (!POLA_UUID.test(id)) return null;
-  const baris = await kueriRingkasan(db).where("p.id", "=", id).executeTakeFirst();
+  const baris = await kueriRingkasan(db)
+    .where("p.id", "=", id)
+    .executeTakeFirst();
   if (!baris) return null;
 
   const sesi = await db
     .selectFrom("sesi as s")
-    .innerJoin("perangkat as d", (j) => j.onRef("d.id", "=", "s.perangkat_id").onRef("d.pengguna_id", "=", "s.pengguna_id"))
+    .innerJoin("perangkat as d", (j) =>
+      j
+        .onRef("d.id", "=", "s.perangkat_id")
+        .onRef("d.pengguna_id", "=", "s.pengguna_id"),
+    )
     .select(["s.id", "d.nama", "s.dibuat_pada", "s.terakhir_dipakai_pada"])
     .where("s.pengguna_id", "=", id)
     .where(sesiMasihAktif)

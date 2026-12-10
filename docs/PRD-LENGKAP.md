@@ -2866,22 +2866,22 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
-| 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 19 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 20 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
-| 21 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 22 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 23 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
-| 24 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
-| 25 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 26 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 27 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 28 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 29 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
-| 30 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
-| 31 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
-| 32 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 33 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
+| 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
+| 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
+| 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
+| 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
@@ -4643,7 +4643,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N9 | Batas salah PIN (TASK-017) | PIN 6 angka diperiksa di HP dan tidak pernah dikirim ke server. Setelah **5 kali salah berturut-turut**, sesi di HP dihapus dan pengguna wajib masuk lagi dengan nomor HP dan kata sandi. Angka 5 meniru batas gagal masuk AKS-06 karena PRD tidak menyebut batas PIN. | Menunggu konfirmasi Owner |
 | N10 | Kapan aplikasi terkunci (TASK-017) | Saat ini PIN atau sidik jari diminta setiap aplikasi dibuka dari keadaan mati (proses baru). Kunci otomatis setelah sekian menit di latar belakang belum dibuat karena lamanya belum ditentukan. | Terbuka |
 | N11 | PIN yang mudah ditebak (TASK-017) | PIN seperti 123456 atau 111111 belum ditolak. Pilihan: tolak daftar PIN lemah, atau biarkan. | Terbuka |
-| N12 | Masa berlaku sesi (TASK-017) | PRD belum menyebut berapa lama sesi login berlaku sebelum wajib masuk lagi. Data contoh kontrak memakai 30 hari hanya sebagai contoh; nilai sebenarnya ditetapkan server (TASK-011). | Terbuka |
+| N12 | Masa berlaku sesi (TASK-017) | PRD belum menyebut berapa lama sesi login berlaku sebelum wajib masuk lagi. Data contoh kontrak memakai 30 hari hanya sebagai contoh; nilai sebenarnya ditetapkan server (TASK-011). **Diputuskan Owner 10 Desember 2026: 30 hari**, dipakai di TASK-011 dan dipindah ke pengaturan sistem di TASK-015. Owner juga memutuskan TASK-012 (verifikasi dua langkah) dikerjakan tepat setelah TASK-011. | Diputuskan |
 | N13 | Buka kunci tanpa internet (TASK-017) | Bila server tidak terjangkau saat buka kunci, aplikasi tetap terbuka dengan PIN atau sidik jari agar kerja di toko tidak berhenti. Sesi yang dicabut Owner baru terdeteksi saat permintaan berikutnya ke server ditolak, lalu pengguna dibawa ke layar masuk dengan pesan. | Menunggu konfirmasi Owner |
 | N14 | Perubahan peran di HP (TASK-017) | Menu bawah memakai peran dari login terakhir. Bila Owner mengubah peran seseorang, menu di HP baru berubah setelah orang itu masuk lagi; hak akses sesungguhnya tetap diperiksa server per permintaan (TASK-013). Peran baru yang belum dikenal aplikasi hanya mendapat Beranda dan Lainnya. | Menunggu konfirmasi Owner |
 | N15 | Akun contoh untuk tinjauan (TASK-017) | Data contoh kontrak `akses` memakai akun rekaan: Owner `081200000001` (perlu kode verifikasi `246810`) dan Admin `081200000003`, dengan kata sandi contoh di `server/src/kontrak/akses/contoh/`. Bukan akun nyata dan tidak berlaku di server sungguhan. | Informasi |
