@@ -48,7 +48,11 @@ export interface PeristiwaAudit {
     | "KELUAR"
     | "SESI_DICABUT"
     | "AKUN_DIBLOKIR"
-    | "AKUN_DIBUKA";
+    | "AKUN_DIBUKA"
+    | "DUA_LANGKAH_DIDAFTARKAN"
+    | "DUA_LANGKAH_DIAKTIFKAN"
+    | "KODE_VERIFIKASI_SALAH"
+    | "KODE_CADANGAN_DIPAKAI";
   /** Akun yang terkena tindakan; `null` bila nomor HP tidak terdaftar. */
   penggunaId: string | null;
   /** Akun yang melakukan tindakan; sama dengan `penggunaId` untuk login dan keluar. */
@@ -85,7 +89,29 @@ function ambilHashTiruan(): Promise<string> {
 
 type HasilMasuk = { ok: true; respons: ResponsMasuk } | { ok: false; kode: KodeGalat };
 
-async function tulisPenguncian(
+/**
+ * Baris penguncian akun, dibuat bila belum ada lalu dikunci `FOR UPDATE` agar percobaan bersamaan
+ * (kata sandi maupun kode dua langkah) dihitung berurutan.
+ */
+export async function kunciPenguncian(
+  trx: Transaction<Basisdata>,
+  penggunaId: string,
+): Promise<{ gagal_berturut: number; terkunci: boolean }> {
+  await trx
+    .insertInto("penguncian_masuk")
+    .values({ pengguna_id: penggunaId })
+    .onConflict((oc) => oc.column("pengguna_id").doNothing())
+    .execute();
+  return trx
+    .selectFrom("penguncian_masuk")
+    .select(["gagal_berturut", sql<boolean>`coalesce(terkunci_sampai > now(), false)`.as("terkunci")])
+    .where("pengguna_id", "=", penggunaId)
+    .forUpdate()
+    .executeTakeFirstOrThrow();
+}
+
+/** Simpan hitungan gagal; `kunci` mengunci akun selama {@link MENIT_KUNCI} menit. */
+export async function tulisPenguncian(
   trx: Transaction<Basisdata>,
   penggunaId: string,
   gagal: number,
@@ -134,18 +160,7 @@ export async function masuk(
       return { ok: false, kode: "KREDENSIAL_SALAH" };
     }
 
-    // Satu baris penguncian per akun, dikunci `FOR UPDATE` agar login bersamaan dihitung berurutan.
-    await trx
-      .insertInto("penguncian_masuk")
-      .values({ pengguna_id: akun.id })
-      .onConflict((oc) => oc.column("pengguna_id").doNothing())
-      .execute();
-    const kunci = await trx
-      .selectFrom("penguncian_masuk")
-      .select(["gagal_berturut", sql<boolean>`coalesce(terkunci_sampai > now(), false)`.as("terkunci")])
-      .where("pengguna_id", "=", akun.id)
-      .forUpdate()
-      .executeTakeFirstOrThrow();
+    const kunci = await kunciPenguncian(trx, akun.id);
     if (kunci.terkunci) return { ok: false, kode: "AKUN_TERKUNCI" };
 
     if (!(await cocokkanKataSandi(data.kataSandi, akun.kata_sandi_hash))) {
@@ -172,7 +187,6 @@ export async function masuk(
 
     if (akun.status === "DIBLOKIR") return { ok: false, kode: "AKUN_DIBLOKIR" };
     if (akun.status === "NONAKTIF") return { ok: false, kode: "AKUN_NONAKTIF" };
-    if (kunci.gagal_berturut > 0) await tulisPenguncian(trx, akun.id, 0, false);
 
     if (PERAN_DUA_LANGKAH.has(akun.peran)) {
       const token = buatToken();
@@ -202,6 +216,9 @@ export async function masuk(
       };
     }
 
+    // Untuk Owner dan Manager hitungan gagal baru dikosongkan setelah kode dua langkah benar; bila dikosongkan di
+    // sini, penyerang yang tahu kata sandi bisa menebak kode tanpa pernah terkunci.
+    if (kunci.gagal_berturut > 0) await tulisPenguncian(trx, akun.id, 0, false);
     const sesi = await buatSesi(trx, akun.id, namaPerangkat);
     peristiwa.push({
       jenis: "MASUK_BERHASIL",
