@@ -13,6 +13,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -79,6 +80,10 @@ class TampilanBilahSampingTest {
     fun `kasir lengkap di tablet dengan bilah samping bermerek`() {
         pasang()
         menu("Kasir").performClick()
+        // Kasir membaca sesi dan draf dari basis data HP lebih dulu (asinkron).
+        aturan.waitUntil(BATAS_TUNGGU_MS) {
+            aturan.onAllNodesWithContentDescription("Saldo awal (hasil hitung)").fetchSemanticsNodes().isNotEmpty()
+        }
         aturan.onNodeWithContentDescription("Saldo awal (hasil hitung)").performTextInput("200000")
         aturan.onNodeWithText("Buka kasir").performClick()
         aturan.onNodeWithText("Halo, Kasir Contoh").assertIsDisplayed()
@@ -101,6 +106,8 @@ class TampilanBilahSampingTest {
     }
 
     private companion object {
+        const val BATAS_TUNGGU_MS = 5_000L
+
         const val KUALITAS = 100
     }
 }

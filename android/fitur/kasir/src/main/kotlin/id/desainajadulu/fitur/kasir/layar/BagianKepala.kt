@@ -1,7 +1,9 @@
 package id.desainajadulu.fitur.kasir.layar
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,12 +29,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.data.kasir.IndikatorKasir
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.WarnaStatus
+import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
 import id.desainajadulu.core.desain.komponen.TandaLogoDad
 import id.desainajadulu.fitur.kasir.R
@@ -146,7 +152,7 @@ private fun KolomCari(kataCari: TextFieldState, modifier: Modifier = Modifier) {
  * sesi ini), bukan promo karangan: promo dan diskon menunggu aturan dari Owner.
  */
 @Composable
-internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolean) {
+internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolean, onTutupKasir: () -> Unit) {
     val warna = warnaMerekKasir()
     Box(
         Modifier
@@ -184,6 +190,7 @@ internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolea
                     fontWeight = FontWeight.Bold,
                     color = warna.teks
                 )
+                TombolTutupKasir(warna, onTutupKasir)
             }
             Box(Modifier.size(TokenDad.Jarak.j4))
             TandaLogoDad(
@@ -212,3 +219,93 @@ internal fun PilStatus(teks: String, warna: WarnaMerekKasir) {
 }
 
 private const val ALFA_PIL = 0.16f
+
+/** Tombol pil putih di spanduk untuk masuk ke tutup kasir (KSR-06). */
+@Composable
+private fun TombolTutupKasir(warna: WarnaMerekKasir, onKlik: () -> Unit) {
+    val skema = MaterialTheme.colorScheme
+    Row(
+        modifier =
+        Modifier
+            .padding(top = TokenDad.Jarak.j2)
+            .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
+            .clip(CircleShape)
+            .background(warna.teks)
+            .clickable(role = Role.Button, onClick = onKlik)
+            .padding(horizontal = TokenDad.Jarak.j4),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+    ) {
+        Icon(painterResource(R.drawable.kasir_ikon_kunci), contentDescription = null, tint = skema.primary)
+        Text(
+            stringResource(R.string.kasir_tutup_tombol),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = skema.primary
+        )
+    }
+}
+
+/**
+ * Indikator dasar KSR-05: pesanan siap diambil dan jatuh tempo hari ini. Setiap ubin memakai ikon, angka,
+ * dan label sekaligus, bukan warna saja. Saldo pelanggan yang dilayani menyusul di TASK-114.
+ */
+@Composable
+internal fun BarisIndikator(indikator: IndikatorKasir) {
+    Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3), modifier = Modifier.fillMaxWidth()) {
+        UbinIndikator(
+            ikon = R.drawable.kasir_ikon_siap_ambil,
+            angka = indikator.siapDiambil,
+            label = stringResource(R.string.kasir_indikator_siap_diambil),
+            warna = WarnaStatusDad.selesai,
+            modifier = Modifier.weight(1f)
+        )
+        UbinIndikator(
+            ikon = R.drawable.kasir_ikon_jadwal,
+            angka = indikator.jatuhTempoHariIni,
+            label = stringResource(R.string.kasir_indikator_jatuh_tempo),
+            warna = WarnaStatusDad.menunggu,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun UbinIndikator(
+    @DrawableRes ikon: Int,
+    angka: Int,
+    label: String,
+    warna: WarnaStatus,
+    modifier: Modifier = Modifier
+) {
+    val skema = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(SUDUT_KARTU_KASIR),
+        color = skema.surfaceContainerLowest,
+        border = BorderStroke(1.dp, skema.outlineVariant),
+        modifier = modifier.semantics(mergeDescendants = true) {}
+    ) {
+        Row(
+            modifier = Modifier.padding(TokenDad.Jarak.j3),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
+        ) {
+            Box(
+                Modifier.size(UKURAN_IKON_INDIKATOR).clip(CircleShape).background(warna.latar),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(painterResource(ikon), contentDescription = null, tint = warna.teks)
+            }
+            Column {
+                Text(
+                    angka.toString(),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Text(label, style = MaterialTheme.typography.bodySmall, color = skema.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+private val UKURAN_IKON_INDIKATOR = 40.dp

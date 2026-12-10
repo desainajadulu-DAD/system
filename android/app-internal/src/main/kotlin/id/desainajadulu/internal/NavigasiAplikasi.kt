@@ -5,6 +5,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -47,9 +48,11 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             grafPesanan(pengendali, tampilkanPesan)
             navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
                 composable(Rute.KASIR) {
+                    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
                     LayarKasir(
                         onPesan = { pesan -> tampilkanPesan(VisualSnackbarDad(pesan)) },
-                        namaKasir = pengguna.nama
+                        namaKasir = pengguna.nama,
+                        repositori = aplikasi?.pabrikRepositori?.kasir()
                     )
                 }
             }

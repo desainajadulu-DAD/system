@@ -1,18 +1,33 @@
 package id.desainajadulu.fitur.kasir.layar
 
 import androidx.lifecycle.ViewModel
-import id.desainajadulu.fitur.kasir.model.DataContohKasir
+import androidx.lifecycle.viewModelScope
+import id.desainajadulu.core.data.HasilData
+import id.desainajadulu.core.data.kasir.FakeKasirRepository
+import id.desainajadulu.core.data.kasir.IndikatorKasir
+import id.desainajadulu.core.data.kasir.KasirRepository
+import id.desainajadulu.fitur.kasir.data.GudangKasir
+import id.desainajadulu.fitur.kasir.data.GudangKasirMemori
+import id.desainajadulu.fitur.kasir.model.DrafKasir
 import id.desainajadulu.fitur.kasir.model.HitungBayar
+import id.desainajadulu.fitur.kasir.model.HitungKas
 import id.desainajadulu.fitur.kasir.model.Keranjang
+import id.desainajadulu.fitur.kasir.model.LangkahKasir
 import id.desainajadulu.fitur.kasir.model.MetodeBayar
+import id.desainajadulu.fitur.kasir.model.MuatanKasir
 import id.desainajadulu.fitur.kasir.model.ProdukKasir
+import id.desainajadulu.fitur.kasir.model.RingkasanSesi
+import id.desainajadulu.fitur.kasir.model.SesiLokal
+import id.desainajadulu.fitur.kasir.model.TransaksiLokal
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-
-/** Langkah transaksi. Di HP tiap langkah satu layar; di tablet keranjang dan bayar ada di panel kanan. */
-enum class LangkahKasir { BELANJA, KERANJANG, BAYAR, SELESAI }
+import kotlinx.coroutines.launch
 
 /** Ringkasan transaksi yang baru dicatat, untuk layar berhasil dan struk. */
 data class TransaksiSelesai(
@@ -24,38 +39,97 @@ data class TransaksiSelesai(
 )
 
 data class KeadaanKasir(
-    /** `null` berarti kasir belum dibuka (KSR-01). */
-    val saldoAwalRp: Long? = null,
+    /** `false` selama penyimpanan di HP belum selesai dibaca; layar menunggu agar draf tidak tertimpa. */
+    val dimuat: Boolean = false,
+    /** Sesi yang sedang dibuka; `null` berarti kasir belum dibuka (KSR-01). */
+    val sesi: SesiLokal? = null,
+    val transaksiSesi: List<TransaksiLokal> = emptyList(),
     val langkah: LangkahKasir = LangkahKasir.BELANJA,
-    val kategori: String = DataContohKasir.KATEGORI_SEMUA,
     val keranjang: Keranjang = Keranjang(),
     val metode: MetodeBayar = MetodeBayar.TUNAI,
     val diterimaRp: Long? = null,
     val transaksiTerakhir: TransaksiSelesai? = null,
-    val urutanTransaksi: Int = 0
+    /** Jumlah barang dari draf yang dipulihkan saat layar dibuka; `0` bila tidak ada. */
+    val barangDipulihkan: Int = 0,
+    val indikator: IndikatorKasir? = null,
+    /** Terisi selama kasir berada di layar tutup kasir (KSR-06). */
+    val tutup: KeadaanTutup? = null,
+    /** Sesi yang baru ditutup, untuk layar hasil tutup kasir. */
+    val hasilTutup: SesiLokal? = null
 ) {
-    val kasirBuka: Boolean get() = saldoAwalRp != null
+    val kasirBuka: Boolean get() = sesi?.dibuka == true
+    val saldoAwalRp: Long? get() = sesi?.saldoAwalRp
+    val ringkasan: RingkasanSesi get() = RingkasanSesi.dari(transaksiSesi)
+    val seharusnyaDiLaciRp: Long get() = HitungKas.seharusnya(saldoAwalRp ?: 0, ringkasan)
     val kembalianRp: Long? get() = HitungBayar.kembalian(keranjang.totalRp, diterimaRp)
 
     /** Tunai wajib cukup; non-tunai cukup keranjang siap (dicatat menunggu verifikasi). */
     val bisaSelesaikan: Boolean
-        get() = keranjang.siapDibayar && (metode != MetodeBayar.TUNAI || kembalianRp != null)
+        get() = kasirBuka && keranjang.siapDibayar && (metode != MetodeBayar.TUNAI || kembalianRp != null)
+
+    /** Draf yang perlu disimpan; `null` bila tidak ada transaksi yang sedang berjalan. */
+    internal fun keDraf(): DrafKasir? = if (!kasirBuka || keranjang.kosong || langkah == LangkahKasir.SELESAI) {
+        null
+    } else {
+        DrafKasir(langkah, keranjang, metode, diterimaRp)
+    }
+}
+
+/** Menerapkan isi penyimpanan HP ke keadaan awal. Sesi yang sudah ditutup berarti kasir belum dibuka. */
+private fun KeadaanKasir.terapkan(muatan: MuatanKasir): KeadaanKasir {
+    val sesiBuka = muatan.sesi?.takeIf { it.dibuka }
+    val draf = muatan.draf?.takeIf { sesiBuka != null }
+    return copy(
+        dimuat = true,
+        sesi = sesiBuka,
+        transaksiSesi = if (sesiBuka == null) emptyList() else muatan.transaksi,
+        langkah = draf?.langkah ?: LangkahKasir.BELANJA,
+        keranjang = draf?.keranjang ?: Keranjang(),
+        metode = draf?.metode ?: MetodeBayar.TUNAI,
+        diterimaRp = draf?.diterimaRp,
+        barangDipulihkan = draf?.keranjang?.jumlahBarang ?: 0
+    )
 }
 
 /**
- * Status layar kasir (TASK-071a). Masih memakai [DataContohKasir]; penyimpanan draf keranjang di Room,
- * tutup kasir, dan sambungan API dikerjakan di TASK-071b dan TASK-070.
+ * Status layar kasir (TASK-071a, TASK-071b). Sesi, transaksi, dan draf disimpan di HP lewat [gudang];
+ * setiap perubahan keranjang tersimpan otomatis (KSR-03). Indikator KSR-05 dari [repositori].
+ * Pengiriman transaksi ke server dan nomor resmi dibuat di TASK-070.
  */
-class KasirViewModel : ViewModel() {
+class KasirViewModel(
+    private val gudang: GudangKasir = GudangKasirMemori(),
+    private val repositori: KasirRepository = FakeKasirRepository(),
+    private val jam: () -> Long = System::currentTimeMillis,
+    private val buatId: () -> String = { UUID.randomUUID().toString() }
+) : ViewModel() {
     private val keadaanInternal = MutableStateFlow(KeadaanKasir())
     val keadaan: StateFlow<KeadaanKasir> = keadaanInternal.asStateFlow()
 
-    fun bukaKasir(saldoAwalRp: Long) {
-        require(saldoAwalRp >= 0) { "Saldo awal tidak boleh negatif" }
-        keadaanInternal.update { it.copy(saldoAwalRp = saldoAwalRp) }
+    /** Alur tutup kasir (KSR-06), dipisah agar setiap kelas tetap kecil. */
+    val tutup = PengendaliTutupKasir(viewModelScope, keadaanInternal, gudang, jam)
+
+    init {
+        viewModelScope.launch {
+            val muatan = gudang.muat()
+            keadaanInternal.update { it.terapkan(muatan) }
+            // Simpan otomatis setiap kali draf berubah; nilai pertama sama dengan yang baru dimuat.
+            keadaanInternal.map { it.keDraf() }.distinctUntilChanged().drop(1).collect { gudang.simpanDraf(it) }
+        }
+        viewModelScope.launch {
+            val hasil = repositori.indikator()
+            if (hasil is HasilData.Berhasil) keadaanInternal.update { it.copy(indikator = hasil.data.indikator) }
+        }
     }
 
-    fun pilihKategori(kategori: String) = keadaanInternal.update { it.copy(kategori = kategori) }
+    fun bukaKasir(saldoAwalRp: Long) {
+        require(saldoAwalRp >= 0) { "Saldo awal tidak boleh negatif" }
+        if (keadaanInternal.value.kasirBuka) return
+        val sesi = SesiLokal(id = buatId(), saldoAwalRp = saldoAwalRp, dibukaPada = jam())
+        keadaanInternal.update {
+            it.copy(sesi = sesi, transaksiSesi = emptyList(), hasilTutup = null, transaksiTerakhir = null)
+        }
+        viewModelScope.launch { gudang.bukaSesi(sesi) }
+    }
 
     fun tambah(produk: ProdukKasir) = keadaanInternal.update { it.copy(keranjang = it.keranjang.tambah(produk)) }
 
@@ -76,20 +150,41 @@ class KasirViewModel : ViewModel() {
 
     fun ubahDiterima(nilai: Long?) = keadaanInternal.update { it.copy(diterimaRp = nilai) }
 
-    /** Mencatat transaksi. Nomor di sini nomor contoh; nomor resmi dibuat server (TASK-035). */
-    fun selesaikan() = keadaanInternal.update {
-        if (!it.bisaSelesaikan) return@update it
-        val urutan = it.urutanTransaksi + 1
-        val tunai = it.metode == MetodeBayar.TUNAI
+    /** Mencatat transaksi di HP. Nomor di sini nomor contoh; nomor resmi dibuat server (TASK-035, TASK-070). */
+    fun selesaikan() {
+        val sekarang = keadaanInternal.value
+        val sesi = sekarang.sesi
+        if (!sekarang.bisaSelesaikan || sesi == null) return
+        val tunai = sekarang.metode == MetodeBayar.TUNAI
+        val urutan = sekarang.transaksiSesi.size + 1
         val transaksi =
-            TransaksiSelesai(
+            TransaksiLokal(
                 nomor = "KSR-CONTOH-" + urutan.toString().padStart(PANJANG_NOMOR, '0'),
-                keranjang = it.keranjang,
-                metode = it.metode,
-                diterimaRp = if (tunai) it.diterimaRp ?: 0 else it.keranjang.totalRp,
-                kembalianRp = if (tunai) it.kembalianRp ?: 0 else 0
+                kunciIdempotensi = buatId(),
+                sesiId = sesi.id,
+                keranjang = sekarang.keranjang,
+                metode = sekarang.metode,
+                diterimaRp = if (tunai) sekarang.diterimaRp else null,
+                kembalianRp = if (tunai) sekarang.kembalianRp else null,
+                dibuatPada = jam()
             )
-        it.copy(langkah = LangkahKasir.SELESAI, transaksiTerakhir = transaksi, urutanTransaksi = urutan)
+        val selesai =
+            TransaksiSelesai(
+                nomor = transaksi.nomor,
+                keranjang = transaksi.keranjang,
+                metode = transaksi.metode,
+                diterimaRp = transaksi.diterimaRp ?: transaksi.totalRp,
+                kembalianRp = transaksi.kembalianRp ?: 0
+            )
+        keadaanInternal.update {
+            it.copy(
+                langkah = LangkahKasir.SELESAI,
+                transaksiTerakhir = selesai,
+                transaksiSesi = it.transaksiSesi + transaksi,
+                barangDipulihkan = 0
+            )
+        }
+        viewModelScope.launch { gudang.catatTransaksi(transaksi) }
     }
 
     /** Mulai transaksi baru; juga dipakai saat kasir mengonfirmasi meninggalkan transaksi belum selesai. */
@@ -98,7 +193,8 @@ class KasirViewModel : ViewModel() {
             langkah = LangkahKasir.BELANJA,
             keranjang = Keranjang(),
             metode = MetodeBayar.TUNAI,
-            diterimaRp = null
+            diterimaRp = null,
+            barangDipulihkan = 0
         )
     }
 

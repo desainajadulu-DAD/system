@@ -22,15 +22,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import id.desainajadulu.core.data.kasir.FakeKasirRepository
+import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.desain.LocalWarnaTambahanDad
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.fitur.kasir.R
+import id.desainajadulu.fitur.kasir.data.BasisDataKasir
+import id.desainajadulu.fitur.kasir.data.GudangKasirRoom
+import id.desainajadulu.fitur.kasir.model.LangkahKasir
 
 const val TAG_LAYAR_KASIR = "layar_kasir"
 const val TAG_PANEL_KERANJANG = "panel_keranjang"
@@ -52,34 +60,74 @@ fun LayarKasir(
     onPesan: (String) -> Unit,
     modifier: Modifier = Modifier,
     namaKasir: String? = null,
-    model: KasirViewModel = viewModel()
+    repositori: KasirRepository? = null,
+    model: KasirViewModel = modelKasir(repositori)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
     val kataCari = rememberTextFieldState()
     AturanKembaliKasir(keadaan, model)
+    PemberitahuanDrafDipulihkan(keadaan.barangDipulihkan, onPesan)
+    val alasanBelumBisaTutup = stringResource(R.string.kasir_tutup_alasan_keranjang)
+    val onTutupKasir = { if (!model.tutup.mulai()) onPesan(alasanBelumBisaTutup) }
 
     Surface(
         modifier = modifier.fillMaxSize().testTag(TAG_LAYAR_KASIR),
         color = LocalWarnaTambahanDad.current.latarGradasiAwal
     ) {
-        if (!keadaan.kasirBuka) {
-            BagianBukaKasir(onBuka = model::bukaKasir, modifier = Modifier.fillMaxSize())
-            return@Surface
+        val hasilTutup = keadaan.hasilTutup
+        when {
+            // Penyimpanan HP dibaca sangat cepat; layar kosong sesaat lebih baik daripada formulir yang berkedip.
+            !keadaan.dimuat -> Unit
+            hasilTutup != null -> BagianHasilTutup(hasilTutup, onSelesai = model.tutup::selesai)
+            !keadaan.kasirBuka -> BagianBukaKasir(onBuka = model::bukaKasir, modifier = Modifier.fillMaxSize())
+            keadaan.tutup != null -> BagianTutupKasir(keadaan, model.tutup)
+            else ->
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val isi = IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir)
+                    if (maxWidth >= LEBAR_DUA_PANEL) TataLetakDuaPanel(isi) else TataLetakSatuPanel(isi)
+                }
         }
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val isi = IsiKasir(keadaan, model, kataCari, namaKasir, onPesan)
-            if (maxWidth >= LEBAR_DUA_PANEL) TataLetakDuaPanel(isi) else TataLetakSatuPanel(isi)
+    }
+}
+
+/** ViewModel kasir dengan penyimpanan Room milik aplikasi. */
+@Composable
+private fun modelKasir(repositori: KasirRepository?): KasirViewModel {
+    val aplikasi = LocalContext.current.applicationContext
+    return viewModel(
+        factory =
+        viewModelFactory {
+            initializer {
+                KasirViewModel(
+                    gudang = GudangKasirRoom(BasisDataKasir.dari(aplikasi).dao()),
+                    repositori = repositori ?: FakeKasirRepository()
+                )
+            }
+        }
+    )
+}
+
+/** Snackbar sekali saat keranjang yang belum selesai dipulihkan (UI UX Pro Max: confirmation messages). */
+@Composable
+private fun PemberitahuanDrafDipulihkan(jumlahBarang: Int, onPesan: (String) -> Unit) {
+    var sudahDiberitahu by rememberSaveable { mutableStateOf(false) }
+    val pesan = stringResource(R.string.kasir_draf_dipulihkan, jumlahBarang)
+    LaunchedEffect(jumlahBarang) {
+        if (jumlahBarang > 0 && !sudahDiberitahu) {
+            sudahDiberitahu = true
+            onPesan(pesan)
         }
     }
 }
 
 /** Semua yang dibutuhkan tata letak kasir, agar fungsi tata letak tidak menerima banyak parameter lepas. */
-private class IsiKasir(
+internal class IsiKasir(
     val keadaan: KeadaanKasir,
     val model: KasirViewModel,
     val kataCari: TextFieldState,
     val namaKasir: String?,
-    val onPesan: (String) -> Unit
+    val onPesan: (String) -> Unit,
+    val onTutupKasir: () -> Unit
 )
 
 @Composable
@@ -89,7 +137,7 @@ private fun TataLetakSatuPanel(isi: IsiKasir) {
     when (keadaan.langkah) {
         LangkahKasir.BELANJA ->
             Column(Modifier.fillMaxSize()) {
-                BagianProduk(keadaan, model, isi.kataCari, isi.namaKasir, lebar = false, Modifier.weight(1f))
+                BagianProduk(keadaan, model, isi, lebar = false, Modifier.weight(1f))
                 BilahRingkasanKeranjang(keadaan.keranjang, onLihat = model::lihatKeranjang)
             }
         LangkahKasir.KERANJANG ->
@@ -119,7 +167,7 @@ private fun TataLetakDuaPanel(isi: IsiKasir) {
         return
     }
     Row(Modifier.fillMaxSize()) {
-        BagianProduk(keadaan, model, isi.kataCari, isi.namaKasir, lebar = true, Modifier.weight(1f))
+        BagianProduk(keadaan, model, isi, lebar = true, Modifier.weight(1f))
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerLowest,
             shadowElevation = TokenDad.Bayangan.level3,
@@ -152,10 +200,17 @@ private fun AturanKembaliKasir(keadaan: KeadaanKasir, model: KasirViewModel) {
     val pengirim = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val adaTransaksi = !keadaan.keranjang.kosong && keadaan.langkah != LangkahKasir.SELESAI
 
-    BackHandler(enabled = keadaan.langkah != LangkahKasir.BELANJA && keadaan.langkah != LangkahKasir.SELESAI) {
+    val diLayarTutup = keadaan.tutup != null || keadaan.hasilTutup != null
+    BackHandler(enabled = keadaan.hasilTutup != null) { model.tutup.selesai() }
+    BackHandler(enabled = keadaan.tutup != null && keadaan.hasilTutup == null) { model.tutup.batal() }
+    BackHandler(
+        enabled = !diLayarTutup && keadaan.langkah != LangkahKasir.BELANJA && keadaan.langkah != LangkahKasir.SELESAI
+    ) {
         model.mundur()
     }
-    BackHandler(enabled = keadaan.langkah == LangkahKasir.BELANJA && adaTransaksi) { tanyaTinggalkan = true }
+    BackHandler(enabled = !diLayarTutup && keadaan.langkah == LangkahKasir.BELANJA && adaTransaksi) {
+        tanyaTinggalkan = true
+    }
 
     // Setelah keranjang dikosongkan, penangan di atas nonaktif sehingga kembali diteruskan ke navigasi aplikasi.
     LaunchedEffect(teruskanKembali, adaTransaksi) {

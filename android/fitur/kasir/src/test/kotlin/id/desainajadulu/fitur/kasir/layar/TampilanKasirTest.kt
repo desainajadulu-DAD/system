@@ -6,13 +6,20 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -26,7 +33,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Uji layar kasir (TASK-071a) dan pembuat tangkapan layar untuk tinjauan Owner.
+ * Uji layar kasir (TASK-071a, TASK-071b) dan pembuat tangkapan layar untuk tinjauan Owner.
  * Gambar disimpan di `fitur/kasir/build/tangkapan-layar/`.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -121,6 +128,53 @@ class TampilanKasirTest {
         pasang(gelap = true)
         isiKeranjangContoh()
         simpan("07-hp-gelap")
+    }
+
+    @Test
+    fun `indikator siap diambil dan jatuh tempo tampil di daftar produk`() {
+        pasang()
+        aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToNode(hasText("Siap diambil"))
+        aturan.onNodeWithText("Jatuh tempo hari ini").assertIsDisplayed()
+    }
+
+    @Test
+    fun `tutup kasir dengan selisih wajib beralasan lalu menunggu verifikasi`() {
+        pasang()
+        aturan.onNodeWithText("Tutup kasir").performClick()
+        aturan.onNodeWithTag(TAG_LAYAR_TUTUP_KASIR).assertIsDisplayed()
+        aturan.onNodeWithText("Seharusnya di laci").assertExists()
+        aturan.onNodeWithContentDescription("Tambah Rp 100.000").performClick()
+        aturan.onNodeWithContentDescription("Tambah Rp 50.000").performClick()
+        aturan.onNodeWithContentDescription("Jumlah Rp 20.000").performTextInput("2")
+        aturan.onNodeWithText("Kurang Rp 10.000").assertExists()
+        simpan("08-hp-tutup-kasir")
+
+        aturan.onAllNodesWithText("Tutup kasir").filterToOne(hasClickAction()).performScrollTo().performClick()
+        aturan.onNodeWithText("Alasan selisih wajib diisi").assertExists()
+
+        aturan.onNodeWithContentDescription("Alasan selisih").performTextInput("Kembalian salah hitung")
+        aturan.onAllNodesWithText("Tutup kasir").filterToOne(hasClickAction()).performScrollTo().performClick()
+        aturan.onNodeWithText("Tutup kasir sekarang?").assertIsDisplayed()
+        simpan("09-hp-tutup-konfirmasi")
+        aturan.onAllNodesWithText("Tutup kasir").filterToOne(hasClickAction() and hasAnyAncestor(isDialog()))
+            .performClick()
+        aturan.onNodeWithTag(TAG_HASIL_TUTUP_KASIR).assertIsDisplayed()
+        aturan.onNodeWithText("Menunggu verifikasi Manager").assertIsDisplayed()
+        simpan("10-hp-tutup-hasil")
+
+        aturan.onNodeWithText("Buka kasir baru").performClick()
+        aturan.onNodeWithText("Kasir belum dibuka").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp")
+    fun `tablet tutup kasir dua kolom`() {
+        pasang()
+        aturan.onNodeWithText("Tutup kasir").performClick()
+        aturan.onNodeWithContentDescription("Tambah Rp 100.000").performClick()
+        aturan.onNodeWithContentDescription("Tambah Rp 100.000").performClick()
+        aturan.onNodeWithText("Pas").assertIsDisplayed()
+        simpan("11-tablet-tutup-kasir")
     }
 
     private companion object {

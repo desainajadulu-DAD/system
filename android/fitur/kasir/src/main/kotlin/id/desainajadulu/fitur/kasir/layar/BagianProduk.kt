@@ -24,13 +24,16 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,15 +71,16 @@ private val UKURAN_IKON_UBIN = 44.dp
  * ubin kategori, lalu kisi produk. Satu ketukan pada kartu menambah produk ke keranjang (KSR-03).
  */
 @Composable
-fun BagianProduk(
+internal fun BagianProduk(
     keadaan: KeadaanKasir,
     model: KasirViewModel,
-    kataCari: TextFieldState,
-    namaKasir: String?,
+    isi: IsiKasir,
     lebar: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val produk = DataContohKasir.saring(keadaan.kategori, kataCari.text.toString())
+    val kataCari = isi.kataCari
+    var kategori by rememberSaveable { mutableStateOf(DataContohKasir.KATEGORI_SEMUA) }
+    val produk = DataContohKasir.saring(kategori, kataCari.text.toString())
     val jarak = if (lebar) TokenDad.Jarak.j5 else TokenDad.Jarak.j4
     LazyVerticalGrid(
         columns = GridCells.Adaptive(LEBAR_MINIMAL_KARTU),
@@ -85,9 +89,10 @@ fun BagianProduk(
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4),
         modifier = modifier.testTag(TAG_GRID_PRODUK)
     ) {
-        selebar { KepalaKasir(namaKasir, kataCari, lebar) }
-        selebar { SpandukKasir(keadaan.saldoAwalRp ?: 0, keadaan.urutanTransaksi, lebar) }
-        selebar { BarisKategori(keadaan.kategori, model::pilihKategori) }
+        selebar { KepalaKasir(isi.namaKasir, kataCari, lebar) }
+        selebar { SpandukKasir(keadaan.saldoAwalRp ?: 0, keadaan.ringkasan.jumlahTransaksi, lebar, isi.onTutupKasir) }
+        keadaan.indikator?.let { indikator -> selebar { BarisIndikator(indikator) } }
+        selebar { BarisKategori(kategori, onPilih = { kategori = it }) }
         selebar {
             JudulKelompok(
                 stringResource(R.string.kasir_produk_judul),
@@ -102,7 +107,7 @@ fun BagianProduk(
                     teksAksi = stringResource(R.string.kasir_produk_kosong_aksi),
                     onAksi = {
                         kataCari.clearText()
-                        model.pilihKategori(DataContohKasir.KATEGORI_SEMUA)
+                        kategori = DataContohKasir.KATEGORI_SEMUA
                     }
                 )
             }
