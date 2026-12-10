@@ -1,10 +1,14 @@
 import { z } from "zod";
 import type { KontrakEndpoint, KontrakModul } from "@/kontrak/jenis";
+import contohDuaLangkahBelumAktif from "./contoh/dua-langkah-belum-aktif.json";
 import contohDuaLangkahBerhasil from "./contoh/dua-langkah-berhasil.json";
 import contohDuaLangkahKodeSalah from "./contoh/dua-langkah-kode-salah.json";
 import contohDuaLangkahPermintaan from "./contoh/dua-langkah-permintaan.json";
 import contohDuaLangkahTantanganKedaluwarsa from "./contoh/dua-langkah-tantangan-kedaluwarsa.json";
 import contohKeluarBerhasil from "./contoh/keluar-berhasil.json";
+import contohPendaftaranBerhasil from "./contoh/pendaftaran-dua-langkah-berhasil.json";
+import contohPendaftaranPermintaan from "./contoh/pendaftaran-dua-langkah-permintaan.json";
+import contohPendaftaranSudahAktif from "./contoh/pendaftaran-dua-langkah-sudah-aktif.json";
 import contohMasukAkunDiblokir from "./contoh/masuk-akun-diblokir.json";
 import contohMasukAkunTerkunci from "./contoh/masuk-akun-terkunci.json";
 import contohMasukKredensialSalah from "./contoh/masuk-kredensial-salah.json";
@@ -88,7 +92,25 @@ export const skemaResponsMasuk = z.discriminatedUnion("langkah", [
 export const skemaPermintaanDuaLangkah = z
   .object({
     tokenTantangan: z.string().min(32),
-    kode: z.string().regex(/^\d{6}$/, "Kode verifikasi harus 6 angka."),
+    /** Kode TOTP 6 angka, atau kode cadangan sekali pakai `XXXX-XXXX` bila HP autentikator hilang. */
+    kode: z
+      .string()
+      .trim()
+      .regex(/^(?:\d{6}|[A-Za-z2-9]{4}-?[A-Za-z2-9]{4})$/, "Kode verifikasi harus 6 angka atau kode cadangan XXXX-XXXX."),
+  })
+  .strict();
+
+export const skemaPermintaanPendaftaranDuaLangkah = z.object({ tokenTantangan: z.string().min(32) }).strict();
+
+/**
+ * Pendaftaran aplikasi autentikator. `uriOtpauth` ditampilkan sebagai kode QR; `rahasia` untuk diketik manual.
+ * Kode cadangan hanya ditampilkan sekali ini; server hanya menyimpan hash-nya.
+ */
+export const skemaResponsPendaftaranDuaLangkah = z
+  .object({
+    uriOtpauth: z.string().startsWith("otpauth://totp/"),
+    rahasia: z.string().regex(/^[A-Z2-7]+$/),
+    kodeCadangan: z.array(z.string().regex(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/)).length(10),
   })
   .strict();
 
@@ -133,15 +155,57 @@ export const endpointMasuk = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsMasuk>;
 
-/** POST /api/v1/akses/dua-langkah — verifikasi kode TOTP 6 angka. */
+/**
+ * POST /api/v1/akses/dua-langkah/pendaftaran — daftarkan aplikasi autentikator saat Owner atau Manager
+ * pertama kali masuk (setelah kata sandi benar). Boleh diulang selama belum dikonfirmasi; pendaftaran baru
+ * mengganti rahasia dan kode cadangan sebelumnya. Dikonfirmasi oleh kode pertama di `/akses/dua-langkah`.
+ */
+export const endpointPendaftaranDuaLangkah = {
+  id: "pendaftaranDuaLangkah",
+  metode: "POST",
+  jalur: "/api/v1/akses/dua-langkah/pendaftaran",
+  ringkasan: "Daftarkan aplikasi autentikator (kode QR dan kode cadangan)",
+  permintaan: skemaPermintaanPendaftaranDuaLangkah,
+  respons: {
+    status: 200,
+    deskripsi: "Kode QR dan kode cadangan; aktif setelah kode pertama benar",
+    skema: skemaResponsPendaftaranDuaLangkah,
+  },
+  galat: ["VALIDASI_GAGAL", "TANTANGAN_KEDALUWARSA", "DUA_LANGKAH_SUDAH_AKTIF"],
+  contoh: [
+    {
+      nama: "permintaan",
+      jenis: "permintaan",
+      berkas: "pendaftaran-dua-langkah-permintaan.json",
+      data: contohPendaftaranPermintaan,
+    },
+    { nama: "berhasil", jenis: "berhasil", berkas: "pendaftaran-dua-langkah-berhasil.json", data: contohPendaftaranBerhasil },
+    {
+      nama: "sudah-aktif",
+      jenis: "galat",
+      berkas: "pendaftaran-dua-langkah-sudah-aktif.json",
+      data: contohPendaftaranSudahAktif,
+    },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsPendaftaranDuaLangkah>;
+
+/** POST /api/v1/akses/dua-langkah — verifikasi kode TOTP 6 angka atau kode cadangan. */
 export const endpointVerifikasiDuaLangkah = {
   id: "verifikasiDuaLangkah",
   metode: "POST",
   jalur: "/api/v1/akses/dua-langkah",
-  ringkasan: "Verifikasi dua langkah dengan kode TOTP 6 angka",
+  ringkasan: "Verifikasi dua langkah dengan kode TOTP 6 angka atau kode cadangan",
   permintaan: skemaPermintaanDuaLangkah,
   respons: { status: 200, deskripsi: "Kode benar, sesi baru dibuat", skema: skemaSesiBaru },
-  galat: ["VALIDASI_GAGAL", "KODE_VERIFIKASI_SALAH", "TANTANGAN_KEDALUWARSA"],
+  galat: [
+    "VALIDASI_GAGAL",
+    "KODE_VERIFIKASI_SALAH",
+    "TANTANGAN_KEDALUWARSA",
+    "DUA_LANGKAH_BELUM_AKTIF",
+    "AKUN_TERKUNCI",
+    "AKUN_DIBLOKIR",
+    "AKUN_NONAKTIF",
+  ],
   contoh: [
     { nama: "permintaan", jenis: "permintaan", berkas: "dua-langkah-permintaan.json", data: contohDuaLangkahPermintaan },
     { nama: "berhasil", jenis: "berhasil", berkas: "dua-langkah-berhasil.json", data: contohDuaLangkahBerhasil },
@@ -152,6 +216,7 @@ export const endpointVerifikasiDuaLangkah = {
       berkas: "dua-langkah-tantangan-kedaluwarsa.json",
       data: contohDuaLangkahTantanganKedaluwarsa,
     },
+    { nama: "belum-aktif", jenis: "galat", berkas: "dua-langkah-belum-aktif.json", data: contohDuaLangkahBelumAktif },
   ],
 } as const satisfies KontrakEndpoint<typeof skemaSesiBaru>;
 
@@ -183,5 +248,5 @@ export const endpointKeluar = {
 
 export const kontrakAkses: KontrakModul = {
   modul: "akses",
-  endpoint: [endpointMasuk, endpointVerifikasiDuaLangkah, endpointPeriksaSesi, endpointKeluar],
+  endpoint: [endpointMasuk, endpointPendaftaranDuaLangkah, endpointVerifikasiDuaLangkah, endpointPeriksaSesi, endpointKeluar],
 };
