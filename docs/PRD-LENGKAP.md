@@ -3173,7 +3173,7 @@ Langkah:
 2. Fungsi `catatAudit()` yang wajib dipanggil di dalam transaksi yang sama dengan tindakan.
 3. Endpoint pencarian untuk Owner dan Manager (per orang, objek, rentang tanggal).
 Kriteria selesai:
-- [ ] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
+- [x] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
 - [x] Bila tindakan gagal, catatan audit ikut batal (satu transaksi)
 - [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-013
