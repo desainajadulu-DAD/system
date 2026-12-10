@@ -77,6 +77,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":fitur:akses"))
     implementation(project(":fitur:kasir"))
+    implementation(project(":fitur:asisten"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

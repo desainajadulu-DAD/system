@@ -24,6 +24,7 @@ object Rute {
 
     const val GRAF_LAINNYA = "graf_lainnya"
     const val LAINNYA = "lainnya"
+    const val ASISTEN = "lainnya/asisten"
 
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 
