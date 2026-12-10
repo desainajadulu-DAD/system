@@ -1,4 +1,4 @@
-import { ZodError } from "zod";
+import { ZodError, type ZodType } from "zod";
 
 /**
  * Katalog galat API (PRD 8.4). `kode` untuk program, `pesan` untuk pengguna dalam bahasa Indonesia.
@@ -102,6 +102,13 @@ function pesanValidasi(galat: ZodError): string {
     .map((isu) => (isu.path.length > 0 ? `${isu.path.map(String).join(".")}: ${isu.message}` : isu.message))
     .join("; ");
   return `${KATALOG_GALAT.VALIDASI_GAGAL.pesan} ${rincian}`;
+}
+
+/** Periksa data dengan skema zod; gagal berarti `GalatAplikasi` `VALIDASI_GAGAL` dengan rincian bidangnya. */
+export function validasi<T>(skema: ZodType<T>, data: unknown): T {
+  const hasil = skema.safeParse(data);
+  if (!hasil.success) throw buatGalat("VALIDASI_GAGAL", pesanValidasi(hasil.error));
+  return hasil.data;
 }
 
 /**
