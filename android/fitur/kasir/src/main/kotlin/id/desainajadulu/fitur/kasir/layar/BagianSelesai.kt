@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
@@ -32,7 +33,6 @@ import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.MetodeBayar
-import id.desainajadulu.core.desain.R as RDesain
 
 private val LEBAR_MAKSIMAL_STRUK = 480.dp
 private val UKURAN_LINGKARAN = 64.dp
@@ -102,8 +102,9 @@ private fun RingkasanStruk(transaksi: TransaksiSelesai) {
     KartuDad(modifier = Modifier.fillMaxWidth()) {
         Text(transaksi.nomor, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         transaksi.keranjang.baris.forEach { baris ->
+            val produk = baris.produk
             BarisStruk(
-                kiri = "${baris.produk.nama} ${baris.produk.varian}\n${baris.jumlah} × ${FormatRupiah.teks(baris.produk.hargaRp)}",
+                kiri = "${produk.nama} ${produk.varian}\n${baris.jumlah} × ${FormatRupiah.teks(produk.hargaRp)}",
                 kanan = FormatRupiah.teks(baris.subtotalRp)
             )
         }

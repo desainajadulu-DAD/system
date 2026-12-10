@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
 import id.desainajadulu.core.desain.komponen.LayarKosong
@@ -34,7 +35,6 @@ import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.BarisKeranjang
 import id.desainajadulu.fitur.kasir.model.Keranjang
-import id.desainajadulu.core.desain.R as RDesain
 
 private val LEBAR_JUMLAH = 56.dp
 

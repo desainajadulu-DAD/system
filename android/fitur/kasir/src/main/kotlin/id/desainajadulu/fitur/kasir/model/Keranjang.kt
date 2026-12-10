@@ -70,8 +70,7 @@ object HitungBayar {
     private const val PECAHAN_BULAT = 50_000L
 
     /** Kembalian tunai; `null` bila uang diterima kurang dari total atau belum diisi. */
-    fun kembalian(totalRp: Long, diterimaRp: Long?): Long? =
-        diterimaRp?.takeIf { it >= totalRp }?.let { it - totalRp }
+    fun kembalian(totalRp: Long, diterimaRp: Long?): Long? = diterimaRp?.takeIf { it >= totalRp }?.let { it - totalRp }
 
     /**
      * Saran nominal uang diterima untuk tombol cepat: uang pas, lalu pembulatan ke atas kelipatan

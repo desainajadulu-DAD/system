@@ -18,8 +18,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -159,7 +159,11 @@ private fun KartuProduk(produk: ProdukKasir, diKeranjang: Int, onTambah: () -> U
 @Composable
 private fun TandaKategori(kategori: String) {
     val (latar, teks) = warnaKategori(kategori)
-    Surface(shape = RoundedCornerShape(TokenDad.Sudut.sedang), color = latar, modifier = Modifier.size(UKURAN_TANDA_KATEGORI)) {
+    Surface(
+        shape = RoundedCornerShape(TokenDad.Sudut.sedang),
+        color = latar,
+        modifier = Modifier.size(UKURAN_TANDA_KATEGORI)
+    ) {
         Box(contentAlignment = Alignment.Center) {
             Text(kategori.take(1), style = MaterialTheme.typography.titleMedium, color = teks)
         }

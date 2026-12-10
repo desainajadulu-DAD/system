@@ -60,7 +60,11 @@ fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
 /** Penanda bahwa layar masih memakai data contoh, agar harga contoh tidak dikira harga resmi. */
 @Composable
 internal fun LabelDataContoh(modifier: Modifier = Modifier) {
-    Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small, modifier = modifier) {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = MaterialTheme.shapes.small,
+        modifier = modifier
+    ) {
         Text(
             stringResource(R.string.kasir_label_data_contoh),
             style = MaterialTheme.typography.labelSmall,
@@ -69,4 +73,3 @@ internal fun LabelDataContoh(modifier: Modifier = Modifier) {
         )
     }
 }
-
