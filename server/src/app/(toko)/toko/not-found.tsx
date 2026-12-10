@@ -6,7 +6,7 @@ export default function TidakDitemukanToko(): ReactNode {
   return (
     <LayarKosong
       judul="Halaman tidak ditemukan"
-      penjelasan="Produk atau pesanan ini tidak ada atau sudah tidak tersedia."
+      penjelasan="Produk, pesanan, atau penawaran ini tidak ada atau sudah tidak tersedia."
       aksi={<Link href="/toko/katalog">Kembali ke katalog</Link>}
     />
   );

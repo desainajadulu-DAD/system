@@ -66,3 +66,18 @@ export function NavBawah(): ReactNode {
     </nav>
   );
 }
+
+/** Tombol akun di header, tampil di HP dan layar lebar (menu bawah sudah penuh lima item). */
+export function TautanAkun(): ReactNode {
+  const pathname = usePathname();
+  return (
+    <Link
+      href="/toko/akun"
+      className={gaya.tautanAkun}
+      aria-label="Akun saya"
+      aria-current={pathname.startsWith("/toko/akun") ? "page" : undefined}
+    >
+      <Ikon nama="pelanggan" ukuran={22} />
+    </Link>
+  );
+}

@@ -15,6 +15,13 @@ import { metodeTersedia } from "./keranjang";
 
 export type StatusPenawaran = PenawaranToko["status"];
 
+export const LABEL_STATUS_PENAWARAN: Record<StatusPenawaran, string> = {
+  MENUNGGU_PERSETUJUAN: "Menunggu Persetujuan Anda",
+  DISETUJUI: "Disetujui",
+  DITOLAK: "Ditolak",
+  KEDALUWARSA: "Kedaluwarsa",
+};
+
 /** Penawaran menunggu yang lewat `berlakuSampai` dianggap kedaluwarsa walau belum diproses server. */
 export function statusEfektifPenawaran(penawaran: PenawaranToko, sekarang: Date): StatusPenawaran {
   if (penawaran.status !== "MENUNGGU_PERSETUJUAN" || penawaran.berlakuSampai === null) return penawaran.status;

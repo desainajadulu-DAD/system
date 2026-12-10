@@ -999,6 +999,13 @@
   gap: var(--dad-jarak-2);
 }
 
+fieldset.pilihanRadio {
+  min-width: 0;
+  margin: 0 0 var(--dad-jarak-3);
+  padding: 0;
+  border: 0;
+}
+
 .opsiRadio {
   display: grid;
   grid-template-columns: 24px 1fr;
@@ -1314,7 +1321,8 @@
 }
 
 .chipBayar[data-status="DP_TERVERIFIKASI"],
-.chipBayar[data-status="LUNAS"] {
+.chipBayar[data-status="LUNAS"],
+.chipBayar[data-status="DISETUJUI"] {
   border-color: var(--dad-status-selesai-garis);
   background: var(--dad-status-selesai-latar);
   color: var(--dad-status-selesai-teks);
@@ -1330,6 +1338,12 @@
   border-color: var(--dad-status-bermasalah-garis);
   background: var(--dad-status-bermasalah-latar);
   color: var(--dad-status-bermasalah-teks);
+}
+
+.chipBayar[data-status="KEDALUWARSA"] {
+  border-color: var(--dad-status-draf-garis);
+  background: var(--dad-status-draf-latar);
+  color: var(--dad-status-draf-teks);
 }
 
 .nominalBesar {
@@ -1354,4 +1368,143 @@
 /* Gambar kecil di keranjang: cukup ikon, tanpa label foto. */
 .barisKeranjang .catatanFoto {
   display: none;
+}
+
+/* --- TASK-131: akun member, penawaran --------------------------------------------------------- */
+
+.tautanAkun {
+  composes: tombolIkonHeader;
+  margin-left: auto;
+}
+
+@media (min-width: 840px) {
+  .navAtas {
+    margin-left: auto;
+  }
+
+  .tautanAkun {
+    margin-left: 0;
+  }
+}
+
+.saldoPoin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dad-jarak-2);
+}
+
+.saldoPoin small {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-isi-ukuran);
+  font-weight: 500;
+}
+
+.progresTier {
+  display: grid;
+  gap: var(--dad-jarak-1);
+  margin-top: var(--dad-jarak-3);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.progresTier progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--dad-warna-primary);
+}
+
+.daftarVoucher,
+.daftarTier,
+.daftarRiwayat {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daftarVoucher li {
+  display: grid;
+  gap: 2px;
+  padding: var(--dad-jarak-3);
+  border: 1px dashed var(--dad-warna-tertiary);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+}
+
+.daftarVoucher li[data-memenuhi="false"] {
+  border-color: var(--dad-warna-outline-variant);
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.daftarTier {
+  margin-top: var(--dad-jarak-3);
+}
+
+.daftarTier li {
+  display: grid;
+  gap: 2px;
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+}
+
+.daftarTier li[aria-current="true"] {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+}
+
+.daftarRiwayat li {
+  display: flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  border-bottom: 1px solid var(--dad-warna-surface-variant);
+}
+
+.daftarRiwayat li:last-child {
+  border-bottom: 0;
+}
+
+.daftarRiwayat a {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  justify-items: start;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-2) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.barisSakelar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dad-jarak-3);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-2) 0;
+  border-bottom: 1px solid var(--dad-warna-surface-variant);
+}
+
+.barisSakelar > span {
+  display: grid;
+  gap: 2px;
+}
+
+.barisSakelar input {
+  flex: none;
+  width: 44px;
+  height: 24px;
+  accent-color: var(--dad-warna-primary);
+}
+
+.barisSakelar + button,
+.barisSakelar + .gagal {
+  margin-top: var(--dad-jarak-3);
+}
+
+.ringkasan dd {
+  white-space: nowrap;
 }

@@ -16450,20 +16450,20 @@
                         },
                         "riwayatPesanan": [
                           {
+                            "nomor": "DEMO-TK-0001",
+                            "demo": true,
+                            "dibuatPada": "2026-12-10T03:15:00.000Z",
+                            "status": "MENUNGGU_DP",
+                            "statusBayar": "MENUNGGU_PEMBAYARAN",
+                            "totalRp": 240000
+                          },
+                          {
                             "nomor": "DEMO-PR-0001",
                             "demo": true,
                             "dibuatPada": "2026-12-08T02:00:00.000Z",
                             "status": "PROSES_DESAIN",
                             "statusBayar": "DP_TERVERIFIKASI",
                             "totalRp": 10000000
-                          },
-                          {
-                            "nomor": "DEMO-TK-0000",
-                            "demo": true,
-                            "dibuatPada": "2026-11-05T04:00:00.000Z",
-                            "status": "SELESAI",
-                            "statusBayar": "LUNAS",
-                            "totalRp": 240000
                           }
                         ],
                         "program": {

@@ -2,20 +2,43 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ReactNode, SyntheticEvent } from "react";
+import { useState, type ReactNode, type SyntheticEvent } from "react";
+import type { PenawaranToko } from "@/kontrak/toko/kontrak";
 import { teksRupiah } from "@/komponen/format-rupiah";
 import { Ikon } from "@/komponen/ikon";
 import { LayarKosong } from "@/komponen/KeadaanLayar";
 import { LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
-import { useDaftarPesananDemo } from "../_data/penyimpanan-lokal";
+import { LABEL_STATUS_PENAWARAN, statusEfektifPenawaran } from "@/modul/toko/penawaran";
+import { useDaftarPesananDemo, usePenawaranDemo } from "../_data/penyimpanan-lokal";
+import { LencanaDemo } from "../_komponen/Umum";
 import { teksForm } from "../_komponen/form";
 import gaya from "../toko.module.css";
 
 /**
- * Daftar pesanan di perangkat ini dan pencarian dengan nomor (TASK-130). Riwayat lengkap per akun
- * ada di halaman akun member (TASK-131).
+ * Daftar pesanan di perangkat ini, penawaran untuk pelanggan, dan pencarian dengan nomor (TASK-130,
+ * TASK-131). Riwayat lengkap per akun ada di halaman akun member.
  */
-export function DaftarPesanan(): ReactNode {
+function KartuPenawaran({ contoh }: { contoh: PenawaranToko }): ReactNode {
+  const { penawaran: p } = usePenawaranDemo(contoh);
+  const [sekarang] = useState(() => new Date());
+  const status = statusEfektifPenawaran(p, sekarang);
+  return (
+    <li className={gaya.kotak}>
+      <Link href={`/toko/penawaran/${encodeURIComponent(p.nomor)}`} className={gaya.nomorPesanan}>
+        {p.nomor}
+      </Link>{" "}
+      {p.demo ? <LencanaDemo /> : null}
+      <p className={gaya.opsiKecil}>
+        {p.judul} · {teksRupiah(p.totalRp)}
+      </p>
+      <span className={gaya.chipBayar} data-status={status}>
+        {LABEL_STATUS_PENAWARAN[status]}
+      </span>
+    </li>
+  );
+}
+
+export function DaftarPesanan({ penawaran }: { penawaran: PenawaranToko[] }): ReactNode {
   const router = useRouter();
   const daftar = useDaftarPesananDemo();
 
@@ -37,6 +60,16 @@ export function DaftarPesanan(): ReactNode {
           <Ikon nama="kanan" ukuran={20} />
         </button>
       </form>
+      {penawaran.length > 0 ? (
+        <>
+          <h2 className={gaya.judulBagian}>Penawaran untuk Anda</h2>
+          <ul className={gaya.daftarKeranjang}>
+            {penawaran.map((p) => (
+              <KartuPenawaran key={p.nomor} contoh={p} />
+            ))}
+          </ul>
+        </>
+      ) : null}
       <h2 className={gaya.judulBagian}>Di perangkat ini</h2>
       {daftar.length === 0 ? (
         <LayarKosong

@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { PenyediaSnackbar } from "@/komponen/Snackbar";
 import { bacaProfilToko } from "./_data/repositori-toko";
 import { PitaLuring } from "./_komponen/Luring";
-import { NavAtas, NavBawah } from "./_komponen/Navigasi";
+import { NavAtas, NavBawah, TautanAkun } from "./_komponen/Navigasi";
 import gaya from "./toko.module.css";
 
 export const metadata: Metadata = {
@@ -45,6 +45,9 @@ export default async function TataLetakToko({ children }: { children: ReactNode 
             </Link>
             <Suspense fallback={null}>
               <NavAtas />
+            </Suspense>
+            <Suspense fallback={null}>
+              <TautanAkun />
             </Suspense>
           </div>
         </header>
