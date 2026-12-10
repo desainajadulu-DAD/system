@@ -15,15 +15,13 @@ import type { z } from "zod";
 type ResponsPendaftaranDuaLangkah = z.infer<typeof skemaResponsPendaftaranDuaLangkah>;
 import { buatGalat, validasi, type KodeGalat } from "@/umum/galat";
 import {
+  auditAkun,
   BATAS_GAGAL_MASUK,
   buatSesi,
   hashToken,
   kunciPenguncian,
   MENIT_KUNCI,
-  pencatatAuditLog,
   tulisPenguncian,
-  type PencatatAudit,
-  type PeristiwaAudit,
 } from "./sesi";
 import {
   base32,
@@ -66,11 +64,10 @@ export async function daftarDuaLangkah(
   db: Kysely<Basisdata>,
   masukan: unknown,
   kunci: Buffer,
-  catat: PencatatAudit = pencatatAuditLog,
 ): Promise<ResponsPendaftaranDuaLangkah> {
   const { tokenTantangan } = validasi(skemaPermintaanPendaftaranDuaLangkah, masukan);
   const hasil = await denganTransaksi(db, async (trx) => {
-    const { pengguna_id: penggunaId } = await ambilTantangan(trx, tokenTantangan);
+    const { pengguna_id: penggunaId, nama_perangkat: perangkat } = await ambilTantangan(trx, tokenTantangan);
     const akun = await trx.selectFrom("pengguna").select("nama").where("id", "=", penggunaId).executeTakeFirstOrThrow();
     const ada = await trx
       .selectFrom("dua_langkah")
@@ -121,12 +118,13 @@ export async function daftarDuaLangkah(
       )
       .execute();
 
+    // Rahasia dan kode cadangan tidak pernah masuk jejak audit.
+    await auditAkun(trx, "DUA_LANGKAH_DIDAFTARKAN", penggunaId, penggunaId, { perangkat });
     return {
       penggunaId,
       respons: { uriOtpauth: uriOtpauth(rahasia, akun.nama), rahasia: base32(rahasia), kodeCadangan },
     };
   });
-  catat({ jenis: "DUA_LANGKAH_DIDAFTARKAN", penggunaId: hasil.penggunaId, pelakuId: hasil.penggunaId });
   return skemaResponsPendaftaranDuaLangkah.parse(hasil.respons);
 }
 
@@ -137,15 +135,14 @@ export async function verifikasiDuaLangkah(
   db: Kysely<Basisdata>,
   masukan: unknown,
   kunci: Buffer,
-  catat: PencatatAudit = pencatatAuditLog,
   waktuMs: number = Date.now(),
 ): Promise<SesiBaru> {
   const data = validasi(skemaPermintaanDuaLangkah, masukan);
-  const peristiwa: PeristiwaAudit[] = [];
 
   const hasil = await denganTransaksi(db, async (trx): Promise<HasilVerifikasi> => {
     const tantangan = await ambilTantangan(trx, data.tokenTantangan);
     const penggunaId = tantangan.pengguna_id;
+    const perangkat = tantangan.nama_perangkat;
     const penguncian = await kunciPenguncian(trx, penggunaId);
     if (penguncian.terkunci) return { ok: false, kode: "AKUN_TERKUNCI" };
 
@@ -191,22 +188,28 @@ export async function verifikasiDuaLangkah(
         .returning("id")
         .executeTakeFirst();
       benar = dipakai !== undefined;
-      if (benar) peristiwa.push({ jenis: "KODE_CADANGAN_DIPAKAI", penggunaId, pelakuId: penggunaId });
+      if (benar) await auditAkun(trx, "KODE_CADANGAN_DIPAKAI", penggunaId, penggunaId, { perangkat });
     }
 
     if (!benar) {
       const gagal = penguncian.gagal_berturut + 1;
       if (gagal >= BATAS_GAGAL_MASUK) {
         await tulisPenguncian(trx, penggunaId, 0, true);
-        peristiwa.push({ jenis: "AKUN_TERKUNCI", penggunaId, pelakuId: null, rincian: { menit: MENIT_KUNCI } });
+        await auditAkun(trx, "AKUN_TERKUNCI", penggunaId, null, {
+          perangkat,
+          dataSesudah: { menit: MENIT_KUNCI, sebab: "KODE_VERIFIKASI_SALAH" },
+        });
         return { ok: false, kode: "AKUN_TERKUNCI" };
       }
       await tulisPenguncian(trx, penggunaId, gagal, false);
-      peristiwa.push({ jenis: "KODE_VERIFIKASI_SALAH", penggunaId, pelakuId: null, rincian: { gagalBerturut: gagal } });
+      await auditAkun(trx, "KODE_VERIFIKASI_SALAH", penggunaId, null, {
+        perangkat,
+        dataSesudah: { gagalBerturut: gagal },
+      });
       return { ok: false, kode: "KODE_VERIFIKASI_SALAH" };
     }
 
-    if (dl.aktif_pada === null) peristiwa.push({ jenis: "DUA_LANGKAH_DIAKTIFKAN", penggunaId, pelakuId: penggunaId });
+    if (dl.aktif_pada === null) await auditAkun(trx, "DUA_LANGKAH_DIAKTIFKAN", penggunaId, penggunaId, { perangkat });
     await trx
       .updateTable("dua_langkah")
       .set({
@@ -231,14 +234,13 @@ export async function verifikasiDuaLangkah(
     if (penguncian.gagal_berturut > 0) await tulisPenguncian(trx, penggunaId, 0, false);
 
     const sesi = await buatSesi(trx, penggunaId, tantangan.nama_perangkat);
-    peristiwa.push({ jenis: "MASUK_BERHASIL", penggunaId, pelakuId: penggunaId });
+    await auditAkun(trx, "MASUK_BERHASIL", penggunaId, penggunaId, { perangkat });
     return {
       ok: true,
       sesi: { ...sesi, pengguna: { id: penggunaId, nama: akun.nama, peran: skemaPeran.parse(akun.peran) } },
     };
   });
 
-  peristiwa.forEach(catat);
   if (!hasil.ok) throw buatGalat(hasil.kode);
   return skemaSesiBaru.parse(hasil.sesi);
 }

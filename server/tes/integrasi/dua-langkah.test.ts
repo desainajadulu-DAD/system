@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { skemaResponsPendaftaranDuaLangkah, skemaSesiBaru } from "@/kontrak/akses/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { daftarDuaLangkah, verifikasiDuaLangkah } from "@/modul/akses/dua-langkah";
-import { masuk, periksaSesi, type PeristiwaAudit } from "@/modul/akses/sesi";
+import { masuk, periksaSesi } from "@/modul/akses/sesi";
 import { dariBase32, kodeTotp, langkahDari } from "@/modul/akses/totp";
 import { GalatAplikasi } from "@/umum/galat";
 import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
@@ -24,13 +24,16 @@ const WAKTU = 1_900_000_000_000;
 let idOwner: string;
 let rahasia: Buffer;
 let kodeCadangan: string[];
-let jejak: PeristiwaAudit[];
-const audit = (p: PeristiwaAudit): void => {
-  jejak.push(p);
-};
+let mulai: string;
+/** Tindakan jejak audit sejak awal tes ini, urut waktu. */
+async function tindakanAudit(): Promise<string[]> {
+  const { rows } = await sql<{ tindakan: string }>`
+    SELECT tindakan FROM jejak_audit WHERE dibuat_pada >= ${mulai}::timestamptz ORDER BY dibuat_pada, id`.execute(db);
+  return rows.map((r) => r.tindakan);
+}
 
 async function tantangan(): Promise<string> {
-  const hasil = await masuk(db, { nomorHp: "081200000001", kataSandi: SANDI, namaPerangkat: "HP Owner" }, audit);
+  const hasil = await masuk(db, { nomorHp: "081200000001", kataSandi: SANDI, namaPerangkat: "HP Owner" });
   if (hasil.langkah !== "verifikasi_dua_langkah") throw new Error("Owner seharusnya diminta dua langkah.");
   return hasil.tokenTantangan;
 }
@@ -48,7 +51,7 @@ async function kodeGalat(janji: Promise<unknown>): Promise<string> {
 }
 
 const verifikasi = (tokenTantangan: string, kode: unknown, waktu = WAKTU) =>
-  verifikasiDuaLangkah(db, { tokenTantangan, kode }, KUNCI, audit, waktu);
+  verifikasiDuaLangkah(db, { tokenTantangan, kode }, KUNCI, waktu);
 
 beforeAll(async () => {
   await kosongkanDataAkses(dbMigrasi);
@@ -56,7 +59,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  jejak = [];
+  mulai = (await sql<{ t: string }>`SELECT now()::text AS t`.execute(db)).rows[0].t;
   await sql`UPDATE penguncian_masuk SET gagal_berturut = 0, terkunci_sampai = NULL`.execute(db);
   await sql`UPDATE pengguna SET status = 'AKTIF', alasan_status = NULL WHERE id = ${idOwner}`.execute(db);
 });
@@ -117,7 +120,7 @@ describe("pendaftaran aplikasi autentikator", () => {
     const sesi = await verifikasi(token, kodeSaat(WAKTU));
     expect(skemaSesiBaru.parse(sesi).pengguna).toEqual({ id: idOwner, nama: "Pemilik", peran: "OWNER" });
     expect((await periksaSesi(db, sesi.token)).respons.pengguna.peran).toBe("OWNER");
-    expect(jejak.map((p) => p.jenis)).toEqual(expect.arrayContaining(["DUA_LANGKAH_DIAKTIFKAN", "MASUK_BERHASIL"]));
+    expect(await tindakanAudit()).toEqual(expect.arrayContaining(["DUA_LANGKAH_DIAKTIFKAN", "MASUK_BERHASIL"]));
 
     expect(await kodeGalat(verifikasi(token, kodeSaat(WAKTU + 30_000), WAKTU + 30_000))).toBe("TANTANGAN_KEDALUWARSA");
     expect(await kodeGalat(daftarDuaLangkah(db, { tokenTantangan: await tantangan() }, KUNCI))).toBe(
@@ -136,7 +139,7 @@ describe("setelah aktif", () => {
   it("kode cadangan diterima sekali saja, huruf kecil pun boleh", async () => {
     const kode = kodeCadangan[1];
     expect((await verifikasi(await tantangan(), kode.toLowerCase())).pengguna.peran).toBe("OWNER");
-    expect(jejak.map((p) => p.jenis)).toContain("KODE_CADANGAN_DIPAKAI");
+    expect(await tindakanAudit()).toContain("KODE_CADANGAN_DIPAKAI");
     expect(await kodeGalat(verifikasi(await tantangan(), kode))).toBe("KODE_VERIFIKASI_SALAH");
   });
 

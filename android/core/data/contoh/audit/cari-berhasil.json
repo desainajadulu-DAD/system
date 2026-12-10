@@ -1,0 +1,29 @@
+{
+  "entri": [
+    {
+      "id": "c0a80101-0000-4000-8000-000000000101",
+      "waktu": "2026-12-15T09:12:00+07:00",
+      "pelaku": { "id": "c0a80101-0000-4000-8000-000000000001", "nama": "Owner Contoh" },
+      "tindakan": "AKUN_DIBLOKIR",
+      "jenisObjek": "PENGGUNA",
+      "objekId": "c0a80101-0000-4000-8000-000000000003",
+      "dataSebelum": { "status": "AKTIF" },
+      "dataSesudah": { "status": "DIBLOKIR" },
+      "alasan": "HP hilang",
+      "perangkat": "Laptop toko"
+    },
+    {
+      "id": "c0a80101-0000-4000-8000-000000000100",
+      "waktu": "2026-12-15T08:40:00+07:00",
+      "pelaku": null,
+      "tindakan": "AKUN_TERKUNCI",
+      "jenisObjek": "PENGGUNA",
+      "objekId": "c0a80101-0000-4000-8000-000000000003",
+      "dataSebelum": null,
+      "dataSesudah": { "menit": 15 },
+      "alasan": null,
+      "perangkat": "Samsung A15"
+    }
+  ],
+  "kursorBerikutnya": null
+}
