@@ -48,6 +48,9 @@ const KATALOG_GALAT = {
     status: 403,
     pesan: "Anda tidak bisa memutuskan permintaan yang Anda ajukan sendiri.",
   },
+  KASIR_BELUM_DIBUKA: { status: 409, pesan: "Kasir belum dibuka. Buka kasir dengan saldo awal dulu." },
+  KASIR_SUDAH_DIBUKA: { status: 409, pesan: "Kasir sudah dibuka. Tutup kasir yang sedang berjalan dulu." },
+  SESI_KASIR_SUDAH_DITUTUP: { status: 409, pesan: "Sesi kasir ini sudah ditutup dan tidak bisa diubah." },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

@@ -1,0 +1,21 @@
+{
+  "sesi": {
+    "id": "ksr-contoh-0001",
+    "nomor": "KSR-CONTOH-20261210-01",
+    "status": "DIBUKA",
+    "kasir": {
+      "id": "usr-ayura",
+      "nama": "Ayura"
+    },
+    "dibukaPada": "2026-12-10T08:05:00+07:00",
+    "saldoAwalRp": 200000,
+    "ringkasan": {
+      "jumlahTransaksi": 0,
+      "tunaiMasukRp": 0,
+      "nonTunaiMenungguRp": 0,
+      "seharusnyaDiLaciRp": 200000
+    },
+    "penutupan": null,
+    "verifikasi": null
+  }
+}

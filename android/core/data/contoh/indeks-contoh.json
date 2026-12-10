@@ -349,6 +349,135 @@
           "berkas": "persetujuan/keputusan-diri-sendiri.json"
         }
       ]
+    },
+    "kasir": {
+      "sesiKasirAktif": [
+        {
+          "nama": "buka",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/sesi-aktif-buka.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/sesi-aktif-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir/akses-ditolak.json"
+        }
+      ],
+      "bukaKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir/buka-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir/buka-berhasil.json"
+        },
+        {
+          "nama": "sudah-dibuka",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir/buka-sudah-dibuka.json"
+        }
+      ],
+      "buatTransaksiKasir": [
+        {
+          "nama": "permintaan-tunai",
+          "jenis": "permintaan",
+          "berkas": "kasir/transaksi-permintaan-tunai.json"
+        },
+        {
+          "nama": "tunai",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir/transaksi-berhasil-tunai.json"
+        },
+        {
+          "nama": "permintaan-qris",
+          "jenis": "permintaan",
+          "berkas": "kasir/transaksi-permintaan-qris.json"
+        },
+        {
+          "nama": "qris",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir/transaksi-berhasil-qris.json"
+        },
+        {
+          "nama": "uang-kurang",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "kasir/transaksi-uang-kurang.json"
+        },
+        {
+          "nama": "kasir-belum-dibuka",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir/transaksi-kasir-belum-dibuka.json"
+        }
+      ],
+      "tutupKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir/tutup-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/tutup-berhasil.json"
+        },
+        {
+          "nama": "tanpa-alasan",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "kasir/tutup-tanpa-alasan.json"
+        },
+        {
+          "nama": "sudah-ditutup",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir/tutup-sudah-ditutup.json"
+        }
+      ],
+      "verifikasiTutupKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir/verifikasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/verifikasi-berhasil.json"
+        },
+        {
+          "nama": "diri-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir/verifikasi-diri-sendiri.json"
+        }
+      ],
+      "indikatorKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/indikator-berhasil.json"
+        }
+      ]
     }
   }
 }

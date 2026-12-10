@@ -1,0 +1,23 @@
+{
+  "indikator": {
+    "siapDiambil": 3,
+    "jatuhTempoHariIni": 1,
+    "pesananSiap": [
+      {
+        "nomor": "CONTOH-001",
+        "pelanggan": "Pelanggan Contoh A",
+        "ringkasan": "Stempel Flash 2 pcs"
+      },
+      {
+        "nomor": "CONTOH-002",
+        "pelanggan": "Pelanggan Contoh B",
+        "ringkasan": "ID Card Instan 10 pcs"
+      },
+      {
+        "nomor": "CONTOH-003",
+        "pelanggan": "Pelanggan Contoh C",
+        "ringkasan": "Stiker Vinyl 5 lembar"
+      }
+    ]
+  }
+}

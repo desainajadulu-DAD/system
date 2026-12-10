@@ -1,0 +1,59 @@
+{
+  "sesi": {
+    "id": "ksr-contoh-0001",
+    "nomor": "KSR-CONTOH-20261210-01",
+    "status": "TERVERIFIKASI",
+    "kasir": {
+      "id": "usr-ayura",
+      "nama": "Ayura"
+    },
+    "dibukaPada": "2026-12-10T08:05:00+07:00",
+    "saldoAwalRp": 200000,
+    "ringkasan": {
+      "jumlahTransaksi": 2,
+      "tunaiMasukRp": 105000,
+      "nonTunaiMenungguRp": 25000,
+      "seharusnyaDiLaciRp": 305000
+    },
+    "penutupan": {
+      "rincianPecahan": [
+        {
+          "pecahanRp": 100000,
+          "jumlah": 2
+        },
+        {
+          "pecahanRp": 50000,
+          "jumlah": 1
+        },
+        {
+          "pecahanRp": 20000,
+          "jumlah": 2
+        },
+        {
+          "pecahanRp": 10000,
+          "jumlah": 1
+        },
+        {
+          "pecahanRp": 2000,
+          "jumlah": 2
+        }
+      ],
+      "uangFisikRp": 304000,
+      "selisihRp": -1000,
+      "alasanSelisih": "Kembalian pelanggan stempel terlebih Rp 1.000; sudah dicek ulang dengan struk.",
+      "ditutupOleh": {
+        "id": "usr-ayura",
+        "nama": "Ayura"
+      },
+      "ditutupPada": "2026-12-10T20:02:00+07:00"
+    },
+    "verifikasi": {
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda"
+      },
+      "pada": "2026-12-10T20:30:00+07:00",
+      "catatan": "Selisih sesuai struk KSR-CONTOH-0001."
+    }
+  }
+}

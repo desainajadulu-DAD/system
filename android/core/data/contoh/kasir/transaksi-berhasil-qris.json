@@ -1,0 +1,28 @@
+{
+  "transaksi": {
+    "id": "trx-contoh-0002",
+    "nomor": "KSR-CONTOH-0002",
+    "sesiId": "ksr-contoh-0001",
+    "kasir": {
+      "id": "usr-ayura",
+      "nama": "Ayura"
+    },
+    "dibuatPada": "2026-12-10T10:40:00+07:00",
+    "baris": [
+      {
+        "kodeProduk": "CTH-STK-01",
+        "nama": "Stiker Vinyl",
+        "varian": "A3, potong kiss-cut",
+        "satuan": "lembar",
+        "hargaSatuanRp": 25000,
+        "jumlah": 1,
+        "subtotalRp": 25000
+      }
+    ],
+    "totalRp": 25000,
+    "metode": "QRIS",
+    "diterimaRp": null,
+    "kembalianRp": null,
+    "status": "MENUNGGU_VERIFIKASI"
+  }
+}
