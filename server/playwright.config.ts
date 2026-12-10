@@ -1,4 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { config as muatEnv } from "dotenv";
+
+// Basis data tes (`dad_tes`, sudah dimigrasi) untuk sesi Owner di tes asisten.
+muatEnv({ path: ".env.test", quiet: true });
 
 // Tes ujung ke ujung web manajemen (TASK-008): tombol kembali dan muat ulang browser.
 // Jalankan dengan `npm run tes:e2e`. Server dev dinyalakan otomatis di port 3100.
@@ -34,6 +38,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
       env: {
+        DATABASE_URL: process.env.DATABASE_URL ?? "",
         ASISTEN_AI_AKTIF: "1",
         THESYS_API_KEY: "kunci-tiruan-bukan-rahasia",
         ASISTEN_AI_MODEL: "tiruan/model-tes",
