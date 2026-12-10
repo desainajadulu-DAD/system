@@ -1,7 +1,8 @@
-// Fitur kasir (TASK-071a): buka kasir, keranjang, pembayaran, dan ringkasan struk dengan data contoh.
+// Fitur kasir (TASK-071a, TASK-071b): buka kasir, keranjang, pembayaran, struk, draf Room, dan tutup kasir.
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -31,6 +32,11 @@ android {
     }
 }
 
+ksp {
+    // Skema Room disimpan di repositori agar setiap perubahan tabel lokal terlihat dan punya migrasi.
+    arg("room.schemaLocation", "$projectDir/skema-room")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
@@ -40,6 +46,8 @@ kotlin {
 
 dependencies {
     implementation(project(":core:desain"))
+    implementation(project(":core:data"))
+    ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
