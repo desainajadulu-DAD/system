@@ -89,7 +89,7 @@ class TampilanKasirTest {
         isiKeranjangContoh()
         aturan.onNodeWithText("Lihat keranjang").performClick()
         aturan.onNodeWithText("Bayar Rp 105.000").performClick()
-        aturan.onNodeWithText("Uang diterima").performTextInput("100000")
+        aturan.onNodeWithContentDescription("Uang diterima").performTextInput("100000")
         aturan.onNodeWithText("Uang diterima kurang Rp 5.000").assertIsDisplayed()
         aturan.onNodeWithText("Selesaikan pembayaran").assertIsNotEnabled()
     }
