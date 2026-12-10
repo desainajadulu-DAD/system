@@ -2862,7 +2862,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 11 | TASK-018 | Layar pengguna, pengaturan, persetujuan (web) | G1 · Akun dan keamanan | Frontend | [x] PR #15 digabung |
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] dikerjakan |
-| 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
+| 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] dikerjakan, menunggu persetujuan Owner |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
@@ -3951,8 +3951,8 @@ Langkah:
 3. Indikator dasar KSR-05: pesanan siap diambil, jatuh tempo hari ini, saldo pelanggan yang dilayani.
 4. Tata letak tablet dua panel.
 Kriteria selesai:
-- [ ] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
-- [ ] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)
+- [x] Keranjang selamat bila aplikasi ditutup; dialog konfirmasi saat kembali dari transaksi belum selesai
+- [x] Tidak ada intro logo atau animasi penahan di layar kasir (KSR-09)
 - [ ] KB-A, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-017 (jalur cepat POS; semula TASK-069)

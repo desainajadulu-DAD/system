@@ -13,7 +13,7 @@ Hasil skill **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, comm
 | UX Forms: *Unsaved Changes Warning* | **Diambil** | Keranjang disimpan otomatis sebagai draf; kembali dari transaksi belum selesai tetap ditanya |
 | UX Interaction: *Confirmation Dialogs* untuk tindakan yang tidak bisa dibatalkan | **Diambil** | Tutup kasir dikonfirmasi dengan nominal dan tombol spesifik "Tutup kasir" / "Hitung ulang" |
 | UX Feedback: *Submit Feedback*, *Confirmation Messages* | **Diambil** | Setelah tutup kasir tampil layar hasil dengan status "Menunggu verifikasi Manager"; draf yang dipulihkan diberi tahu lewat snackbar |
-| UX Forms: *Submit Button Not Pre-Disabled* | **Disesuaikan** | Sistem desain DAD memakai tombol nonaktif **dengan alasan tertulis di bawahnya** (`TombolUtama.alasanNonaktif`), sehingga yang kurang tetap terlihat. Dipertahankan agar konsisten di semua layar |
+| UX Forms: *Submit Button Not Pre-Disabled* | **Disesuaikan** | Layar bayar tetap memakai tombol nonaktif **dengan alasan tertulis di bawahnya** (`TombolUtama.alasanNonaktif`). Layar tutup kasir mengikuti aturan ini: tombol "Tutup kasir" selalu aktif, isian diperiksa saat ditekan, dan galat tampil di bawah kolom alasan |
 | UX Data: *Not Color Alone* | **Diambil** | Selisih kurang/lebih/pas memakai ikon, kata, dan warna sekaligus |
 | Pro rules: target sentuh ≥ 48 dp, ikon vektor, kontras 4,5:1 di terang dan gelap | **Diambil** | Tombol tambah/kurang pecahan 48 dp; ikon Material vektor; warna dari token |
 
