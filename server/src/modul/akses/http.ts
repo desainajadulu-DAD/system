@@ -47,16 +47,6 @@ export async function wajibSesi(db: Kysely<Basisdata>, permintaan: Request): Pro
   return periksaSesi(db, token);
 }
 
-/**
- * Hanya Owner (keputusan N16: kelola akun hanya Owner).
- * Pemeriksa hak akses umum per endpoint dibuat di TASK-013 dan menggantikan fungsi ini.
- */
-export async function wajibOwner(db: Kysely<Basisdata>, permintaan: Request): Promise<SesiAktif> {
-  const sesi = await wajibSesi(db, permintaan);
-  if (sesi.respons.pengguna.peran !== "OWNER") throw buatGalat("AKSES_DITOLAK");
-  return sesi;
-}
-
 /** Isi JSON permintaan; isi kosong dibaca sebagai `{}` agar skema yang memberi pesan galatnya. */
 export async function bacaJson(permintaan: Request): Promise<unknown> {
   const teks = await permintaan.text();
