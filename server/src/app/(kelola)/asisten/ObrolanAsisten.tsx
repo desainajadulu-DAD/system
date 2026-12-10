@@ -48,6 +48,7 @@ export function ObrolanAsisten(): ReactNode {
   const [draf, setDraf] = useState("");
   const [mengalir, setMengalir] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
   const pembatal = useRef<AbortController | null>(null);
   const ujung = useRef<HTMLDivElement>(null);
   const idKolom = useId();
@@ -69,19 +70,28 @@ export function ObrolanAsisten(): ReactNode {
     setDaftar([...riwayat, { peran: "asisten", isi: "" }]);
     setDraf("");
     setGalat(null);
+    setStatus(null);
     setMengalir(true);
     const pengendali = new AbortController();
     pembatal.current = pengendali;
     try {
-      await bacaAliranAsisten(riwayat, pengendali.signal, (jawaban) => {
-        setDaftar([...riwayat, { peran: "asisten", isi: jawaban }]);
-      });
+      await bacaAliranAsisten(
+        riwayat,
+        pengendali.signal,
+        (jawaban) => {
+          setStatus(null);
+          setDaftar([...riwayat, { peran: "asisten", isi: jawaban }]);
+        },
+        fetch,
+        setStatus,
+      );
     } catch (alasan) {
       if (!pengendali.signal.aborted) setGalat(alasan instanceof Error ? alasan.message : String(alasan));
       // Jawaban kosong dibuang agar riwayat yang dikirim ulang tetap sah.
       setDaftar((sekarang) => sekarang.filter((p, i) => !(i === sekarang.length - 1 && p.peran === "asisten" && p.isi === "")));
     } finally {
       setMengalir(false);
+      setStatus(null);
       pembatal.current = null;
     }
   }
@@ -90,7 +100,10 @@ export function ObrolanAsisten(): ReactNode {
     if (aksi.type === BuiltinActionType.ContinueConversation) {
       void kirim(keTeksModel(aksi), aksi.humanFriendlyMessage);
     } else if (aksi.type === BuiltinActionType.OpenUrl) {
-      window.open(String(aksi.params.url), "_blank", "noopener,noreferrer");
+      const alamat = String(aksi.params.url);
+      // Tautan internal (mis. /pesanan/DAD-…) dibuka di tab yang sama; tautan luar di tab baru.
+      if (alamat.startsWith("/") && !alamat.startsWith("//")) window.location.assign(alamat);
+      else window.open(alamat, "_blank", "noopener,noreferrer");
     }
   }
 
@@ -139,7 +152,7 @@ export function ObrolanAsisten(): ReactNode {
                 <div key={i} className={gaya.pesanAsisten} data-testid="jawaban-asisten">
                   {p.isi === "" ? (
                     <p className={gaya.memuat} role="status">
-                      Asisten sedang menyusun jawaban…
+                      {status ?? "Asisten sedang menyusun jawaban…"}
                     </p>
                   ) : (
                     <Renderer

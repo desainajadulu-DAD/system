@@ -10,6 +10,7 @@ const PESAN_PUTUS = "Sambungan ke server terputus. Periksa internet lalu coba la
 /**
  * Kirim riwayat ke POST /api/v1/asisten dan baca aliran NDJSON.
  * `diperbarui` menerima seluruh jawaban sejauh ini setiap ada potongan baru.
+ * `berstatus` menerima teks kemajuan dari server (mis. "Mengambil data kasir…") saat asisten memakai alat.
  * Galat dari server dilempar sebagai `Error` dengan pesan berbahasa Indonesia apa adanya.
  */
 export async function bacaAliranAsisten(
@@ -17,6 +18,7 @@ export async function bacaAliranAsisten(
   sinyal: AbortSignal,
   diperbarui: (jawaban: string) => void,
   ambil: typeof fetch = fetch,
+  berstatus: (status: string) => void = () => undefined,
 ): Promise<string> {
   let respons: Response;
   try {
@@ -47,8 +49,15 @@ export async function bacaAliranAsisten(
     sisa = baris.pop() ?? "";
     for (const satu of baris) {
       if (satu.trim() === "") continue;
-      const potongan = JSON.parse(satu) as { jenis: "teks"; isi: string } | { jenis: "galat"; pesan: string };
+      const potongan = JSON.parse(satu) as
+        | { jenis: "teks"; isi: string }
+        | { jenis: "status"; isi: string }
+        | { jenis: "galat"; pesan: string };
       if (potongan.jenis === "galat") throw new Error(potongan.pesan);
+      if (potongan.jenis === "status") {
+        berstatus(potongan.isi);
+        continue;
+      }
       jawaban += potongan.isi;
       diperbarui(jawaban);
     }
