@@ -1,19 +1,11 @@
-import { connection } from "next/server";
-import { ambilDb } from "@/db/koneksi";
+import { endpoint } from "@/modul/akses/izin";
 import { periksaKesehatan } from "@/modul/kesehatan/layanan";
-import { responsGalat } from "@/umum/galat";
 
 /**
  * GET /api/v1/kesehatan
  * 200 `{ status: "sehat", basisData: "tersambung" }` atau 503 `{ kode, pesan }` bila basis data mati.
  */
-export async function GET(): Promise<Response> {
-  // Wajib diperiksa saat permintaan, tidak boleh di-prerender saat build (Cache Components).
-  await connection();
-  try {
-    const hasil = await periksaKesehatan(ambilDb());
-    return Response.json(hasil, { headers: { "Cache-Control": "no-store" } });
-  } catch (galat) {
-    return responsGalat(galat);
-  }
-}
+export const GET = endpoint(
+  { jenis: "publik", alasan: "Pemantauan server dan basis data dari luar; tidak membuka data apa pun." },
+  async ({ db }) => Response.json(await periksaKesehatan(db), { headers: { "Cache-Control": "no-store" } }),
+);
