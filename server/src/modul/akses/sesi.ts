@@ -13,6 +13,7 @@ import {
 import { skemaPermintaanAlasan, type DetailPengguna } from "@/kontrak/pengguna/kontrak";
 import { buatGalat, validasi, type KodeGalat } from "@/umum/galat";
 import { waktuWib } from "@/umum/waktu";
+import { catatAudit, type EntriBaruAudit } from "@/modul/audit/layanan";
 import { ambilDetailPengguna } from "./baca-pengguna";
 import { cocokkanKataSandi, hashKataSandi } from "./kata-sandi";
 
@@ -38,34 +39,34 @@ const MENIT_JEDA_TERAKHIR_DIPAKAI = 5;
 
 const PERAN_DUA_LANGKAH = new Set(["OWNER", "MANAGER"]);
 
-/** Peristiwa jejak audit. Sementara dicatat ke log server sampai tabel audit TASK-014 tersedia. */
-export interface PeristiwaAudit {
-  jenis:
-    | "MASUK_BERHASIL"
-    | "MASUK_GAGAL"
-    | "AKUN_TERKUNCI"
-    | "TANTANGAN_DUA_LANGKAH_DIBUAT"
-    | "KELUAR"
-    | "SESI_DICABUT"
-    | "AKUN_DIBLOKIR"
-    | "AKUN_DIBUKA"
-    | "DUA_LANGKAH_DIDAFTARKAN"
-    | "DUA_LANGKAH_DIAKTIFKAN"
-    | "KODE_VERIFIKASI_SALAH"
-    | "KODE_CADANGAN_DIPAKAI";
-  /** Akun yang terkena tindakan; `null` bila nomor HP tidak terdaftar. */
-  penggunaId: string | null;
-  /** Akun yang melakukan tindakan; sama dengan `penggunaId` untuk login dan keluar. */
-  pelakuId: string | null;
-  rincian?: Record<string, string | number>;
+/** Tindakan modul akses di jejak audit; objeknya selalu akun (`PENGGUNA`). */
+export type TindakanAuditAkses =
+  | "MASUK_BERHASIL"
+  | "MASUK_GAGAL"
+  | "AKUN_TERKUNCI"
+  | "TANTANGAN_DUA_LANGKAH_DIBUAT"
+  | "KELUAR"
+  | "SESI_DICABUT"
+  | "AKUN_DIBLOKIR"
+  | "AKUN_DIBUKA"
+  | "DUA_LANGKAH_DIDAFTARKAN"
+  | "DUA_LANGKAH_DIAKTIFKAN"
+  | "KODE_VERIFIKASI_SALAH"
+  | "KODE_CADANGAN_DIPAKAI";
+
+/**
+ * Catat tindakan akses ke jejak audit di transaksi yang sama (TASK-014). Nomor HP dan kata sandi tidak pernah
+ * ikut dicatat; `penggunaId` kosong bila nomor HP tidak terdaftar.
+ */
+export function auditAkun(
+  trx: Transaction<Basisdata>,
+  tindakan: TindakanAuditAkses,
+  penggunaId: string | null,
+  pelakuId: string | null,
+  opsi: Pick<EntriBaruAudit, "dataSebelum" | "dataSesudah" | "alasan" | "perangkat"> = {},
+): Promise<void> {
+  return catatAudit(trx, { pelakuId, tindakan, jenisObjek: "PENGGUNA", objekId: penggunaId, ...opsi });
 }
-
-export type PencatatAudit = (peristiwa: PeristiwaAudit) => void;
-
-/** Pencatat sementara: satu baris JSON di log server. Nomor HP dan kata sandi tidak pernah ikut dicatat. */
-export const pencatatAuditLog: PencatatAudit = (peristiwa) => {
-  process.stdout.write(`[audit] ${JSON.stringify({ ...peristiwa, waktu: new Date().toISOString() })}\n`);
-};
 
 export function buatToken(): string {
   return randomBytes(32).toString("base64url");
@@ -130,16 +131,10 @@ export async function tulisPenguncian(
 }
 
 /** POST /api/v1/akses/masuk. Melempar `GalatAplikasi` untuk setiap penolakan. */
-export async function masuk(
-  db: Kysely<Basisdata>,
-  masukan: unknown,
-  catat: PencatatAudit = pencatatAuditLog,
-): Promise<ResponsMasuk> {
+export async function masuk(db: Kysely<Basisdata>, masukan: unknown): Promise<ResponsMasuk> {
   const data = validasi(skemaPermintaanMasuk, masukan);
   const namaPerangkat = data.namaPerangkat.trim();
   if (namaPerangkat === "") throw buatGalat("VALIDASI_GAGAL", "Nama perangkat wajib diisi.");
-  const peristiwa: PeristiwaAudit[] = [];
-
   const hasil = await denganTransaksi(db, async (trx): Promise<HasilMasuk> => {
     const akun = await trx
       .selectFrom("pengguna as p")
@@ -151,11 +146,9 @@ export async function masuk(
 
     if (!akun) {
       await cocokkanKataSandi(data.kataSandi, await ambilHashTiruan());
-      peristiwa.push({
-        jenis: "MASUK_GAGAL",
-        penggunaId: null,
-        pelakuId: null,
-        rincian: { sebab: "NOMOR_TIDAK_TERDAFTAR" },
+      await auditAkun(trx, "MASUK_GAGAL", null, null, {
+        perangkat: namaPerangkat,
+        dataSesudah: { sebab: "NOMOR_TIDAK_TERDAFTAR" },
       });
       return { ok: false, kode: "KREDENSIAL_SALAH" };
     }
@@ -167,20 +160,16 @@ export async function masuk(
       const gagal = kunci.gagal_berturut + 1;
       if (gagal >= BATAS_GAGAL_MASUK) {
         await tulisPenguncian(trx, akun.id, 0, true);
-        peristiwa.push({
-          jenis: "AKUN_TERKUNCI",
-          penggunaId: akun.id,
-          pelakuId: null,
-          rincian: { menit: MENIT_KUNCI },
+        await auditAkun(trx, "AKUN_TERKUNCI", akun.id, null, {
+          perangkat: namaPerangkat,
+          dataSesudah: { menit: MENIT_KUNCI, sebab: "KATA_SANDI_SALAH" },
         });
         return { ok: false, kode: "AKUN_TERKUNCI" };
       }
       await tulisPenguncian(trx, akun.id, gagal, false);
-      peristiwa.push({
-        jenis: "MASUK_GAGAL",
-        penggunaId: akun.id,
-        pelakuId: null,
-        rincian: { gagalBerturut: gagal },
+      await auditAkun(trx, "MASUK_GAGAL", akun.id, null, {
+        perangkat: namaPerangkat,
+        dataSesudah: { gagalBerturut: gagal },
       });
       return { ok: false, kode: "KREDENSIAL_SALAH" };
     }
@@ -201,11 +190,7 @@ export async function masuk(
         })
         .returning("kedaluwarsa_pada")
         .executeTakeFirstOrThrow();
-      peristiwa.push({
-        jenis: "TANTANGAN_DUA_LANGKAH_DIBUAT",
-        penggunaId: akun.id,
-        pelakuId: akun.id,
-      });
+      await auditAkun(trx, "TANTANGAN_DUA_LANGKAH_DIBUAT", akun.id, akun.id, { perangkat: namaPerangkat });
       return {
         ok: true,
         respons: {
@@ -220,11 +205,7 @@ export async function masuk(
     // sini, penyerang yang tahu kata sandi bisa menebak kode tanpa pernah terkunci.
     if (kunci.gagal_berturut > 0) await tulisPenguncian(trx, akun.id, 0, false);
     const sesi = await buatSesi(trx, akun.id, namaPerangkat);
-    peristiwa.push({
-      jenis: "MASUK_BERHASIL",
-      penggunaId: akun.id,
-      pelakuId: akun.id,
-    });
+    await auditAkun(trx, "MASUK_BERHASIL", akun.id, akun.id, { perangkat: namaPerangkat });
     return {
       ok: true,
       respons: {
@@ -242,7 +223,6 @@ export async function masuk(
     };
   });
 
-  peristiwa.forEach(catat);
   if (!hasil.ok) throw buatGalat(hasil.kode);
   return skemaResponsMasuk.parse(hasil.respons);
 }
@@ -352,32 +332,31 @@ export async function periksaSesi(db: Kysely<Basisdata>, token: string): Promise
 }
 
 /** POST /api/v1/akses/keluar. Selalu berhasil, termasuk untuk token tidak dikenal atau sudah berakhir. */
-export async function keluar(
-  db: Kysely<Basisdata>,
-  token: string | null,
-  catat: PencatatAudit = pencatatAuditLog,
-): Promise<{ status: "keluar" }> {
-  if (token !== null && token !== "") {
-    const sesi = await db
-      .updateTable("sesi")
+export async function keluar(db: Kysely<Basisdata>, token: string | null): Promise<{ status: "keluar" }> {
+  if (token === null || token === "") return { status: "keluar" };
+  await denganTransaksi(db, async (trx) => {
+    const sesi = await trx
+      .updateTable("sesi as s")
       .set({
         diakhiri_pada: sql<Date>`now()`,
         cara_berakhir: "KELUAR",
         diubah_pada: sql<Date>`now()`,
-        diubah_oleh: sql<string>`pengguna_id`,
-        versi: sql<number>`versi + 1`,
+        diubah_oleh: sql<string>`s.pengguna_id`,
+        versi: sql<number>`s.versi + 1`,
       })
-      .where("token_hash", "=", hashToken(token))
-      .where("diakhiri_pada", "is", null)
-      .returning("pengguna_id")
+      .from("perangkat as d")
+      .whereRef("d.id", "=", "s.perangkat_id")
+      .where("s.token_hash", "=", hashToken(token))
+      .where("s.diakhiri_pada", "is", null)
+      .returning(["s.pengguna_id", "s.id", "d.nama"])
       .executeTakeFirst();
-    if (sesi)
-      catat({
-        jenis: "KELUAR",
-        penggunaId: sesi.pengguna_id,
-        pelakuId: sesi.pengguna_id,
+    if (sesi) {
+      await auditAkun(trx, "KELUAR", sesi.pengguna_id, sesi.pengguna_id, {
+        perangkat: sesi.nama,
+        dataSesudah: { sesiId: sesi.id },
       });
-  }
+    }
+  });
   return { status: "keluar" };
 }
 
@@ -408,7 +387,6 @@ export async function blokirPengguna(
   pelakuId: string,
   id: string,
   masukan: unknown,
-  catat: PencatatAudit = pencatatAuditLog,
 ): Promise<DetailPengguna> {
   const { alasan } = validasi(skemaPermintaanAlasan, masukan);
   if (id === pelakuId) throw buatGalat("TIDAK_BOLEH_AKUN_SENDIRI");
@@ -416,12 +394,11 @@ export async function blokirPengguna(
     const akun = await kunciAkun(trx, id);
     if (akun.status !== "AKTIF") throw buatGalat("STATUS_AKUN_TIDAK_SESUAI");
     await ubahStatus(trx, id, "DIBLOKIR", alasan, pelakuId);
-  });
-  catat({
-    jenis: "AKUN_DIBLOKIR",
-    penggunaId: id,
-    pelakuId,
-    rincian: { alasan },
+    await auditAkun(trx, "AKUN_DIBLOKIR", id, pelakuId, {
+      dataSebelum: { status: akun.status },
+      dataSesudah: { status: "DIBLOKIR" },
+      alasan,
+    });
   });
   return detailSetelah(db, id);
 }
@@ -432,19 +409,17 @@ export async function bukaBlokirPengguna(
   pelakuId: string,
   id: string,
   masukan: unknown,
-  catat: PencatatAudit = pencatatAuditLog,
 ): Promise<DetailPengguna> {
   const { alasan } = validasi(skemaPermintaanAlasan, masukan);
   await denganTransaksi(db, async (trx) => {
     const akun = await kunciAkun(trx, id);
     if (akun.status !== "DIBLOKIR") throw buatGalat("STATUS_AKUN_TIDAK_SESUAI");
     await ubahStatus(trx, id, "AKTIF", null, pelakuId);
-  });
-  catat({
-    jenis: "AKUN_DIBUKA",
-    penggunaId: id,
-    pelakuId,
-    rincian: { alasan },
+    await auditAkun(trx, "AKUN_DIBUKA", id, pelakuId, {
+      dataSebelum: { status: akun.status },
+      dataSesudah: { status: "AKTIF" },
+      alasan,
+    });
   });
   return detailSetelah(db, id);
 }
@@ -470,13 +445,8 @@ async function ubahStatus(
 }
 
 /** POST /api/v1/pengguna/{id}/cabut-sesi. Semua perangkat keluar; akun tetap aktif. */
-export async function cabutSesiPengguna(
-  db: Kysely<Basisdata>,
-  pelakuId: string,
-  id: string,
-  catat: PencatatAudit = pencatatAuditLog,
-): Promise<DetailPengguna> {
-  const jumlah = await denganTransaksi(db, async (trx) => {
+export async function cabutSesiPengguna(db: Kysely<Basisdata>, pelakuId: string, id: string): Promise<DetailPengguna> {
+  await denganTransaksi(db, async (trx) => {
     await kunciAkun(trx, id);
     const hasil = await trx
       .updateTable("sesi")
@@ -490,13 +460,7 @@ export async function cabutSesiPengguna(
       .where("pengguna_id", "=", id)
       .where("diakhiri_pada", "is", null)
       .executeTakeFirst();
-    return Number(hasil.numUpdatedRows);
-  });
-  catat({
-    jenis: "SESI_DICABUT",
-    penggunaId: id,
-    pelakuId,
-    rincian: { jumlahSesi: jumlah },
+    await auditAkun(trx, "SESI_DICABUT", id, pelakuId, { dataSesudah: { jumlahSesi: Number(hasil.numUpdatedRows) } });
   });
   return detailSetelah(db, id);
 }

@@ -12,7 +12,6 @@ import {
   keluar,
   masuk,
   periksaSesi,
-  type PeristiwaAudit,
 } from "@/modul/akses/sesi";
 import { GalatAplikasi } from "@/umum/galat";
 import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
@@ -29,10 +28,13 @@ const PERANGKAT = "Samsung A15";
 
 let idOwner: string;
 let idAdmin: string;
-let jejak: PeristiwaAudit[];
-const audit = (p: PeristiwaAudit): void => {
-  jejak.push(p);
-};
+let mulai: string;
+/** Tindakan jejak audit sejak awal tes ini, urut waktu. */
+async function tindakanAudit(): Promise<string[]> {
+  const { rows } = await sql<{ tindakan: string }>`
+    SELECT tindakan FROM jejak_audit WHERE dibuat_pada >= ${mulai}::timestamptz ORDER BY dibuat_pada, id`.execute(db);
+  return rows.map((r) => r.tindakan);
+}
 
 async function tambah(nama: string, nomorHp: string, peran: string): Promise<string> {
   const hash = await hashKataSandi(SANDI);
@@ -55,7 +57,7 @@ async function kodeGalat(janji: Promise<unknown>): Promise<string> {
 }
 
 async function masukAdmin(): Promise<string> {
-  const hasil = await masuk(db, { nomorHp: "081200000003", kataSandi: SANDI, namaPerangkat: PERANGKAT }, audit);
+  const hasil = await masuk(db, { nomorHp: "081200000003", kataSandi: SANDI, namaPerangkat: PERANGKAT });
   if (hasil.langkah !== "selesai") throw new Error("Admin seharusnya langsung mendapat sesi.");
   return hasil.sesi.token;
 }
@@ -73,7 +75,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  jejak = [];
+  mulai = (await sql<{ t: string }>`SELECT now()::text AS t`.execute(db)).rows[0].t;
   await sql`UPDATE pengguna SET status = 'AKTIF', alasan_status = NULL WHERE id = ${idAdmin}`.execute(db);
   await sql`UPDATE penguncian_masuk SET gagal_berturut = 0, terkunci_sampai = NULL`.execute(db);
 });
@@ -86,7 +88,7 @@ afterAll(async () => {
 
 describe("masuk", () => {
   it("peran tanpa dua langkah langsung mendapat sesi 30 hari; hanya hash token yang disimpan", async () => {
-    const hasil = await masuk(db, { nomorHp: "+6281200000003", kataSandi: SANDI, namaPerangkat: PERANGKAT }, audit);
+    const hasil = await masuk(db, { nomorHp: "+6281200000003", kataSandi: SANDI, namaPerangkat: PERANGKAT });
     expect(skemaResponsMasuk.parse(hasil)).toEqual(hasil);
     if (hasil.langkah !== "selesai") throw new Error("langkah salah");
     expect(hasil.sesi.pengguna).toEqual({
@@ -100,19 +102,15 @@ describe("masuk", () => {
              count(*) FILTER (WHERE token_hash = sha256(convert_to(${hasil.sesi.token}, 'UTF8')))::int AS cocok
       FROM sesi WHERE pengguna_id = ${idAdmin} GROUP BY 1 ORDER BY 1 DESC LIMIT 1`.execute(db);
     expect(rows[0]).toEqual({ hari: 30, cocok: 1 });
-    expect(jejak.map((p) => p.jenis)).toContain("MASUK_BERHASIL");
+    expect(await tindakanAudit()).toContain("MASUK_BERHASIL");
   });
 
   it("Owner dan Manager mendapat tantangan dua langkah, bukan token sesi", async () => {
-    const hasil = await masuk(
-      db,
-      {
-        nomorHp: "081200000001",
-        kataSandi: "sandi-owner-uji-1",
-        namaPerangkat: "Laptop",
-      },
-      audit,
-    );
+    const hasil = await masuk(db, {
+      nomorHp: "081200000001",
+      kataSandi: "sandi-owner-uji-1",
+      namaPerangkat: "Laptop",
+    });
     expect(skemaResponsMasuk.parse(hasil).langkah).toBe("verifikasi_dua_langkah");
     const { rows } = await sql<{
       n: number;
@@ -123,34 +121,26 @@ describe("masuk", () => {
   it("nomor tidak terdaftar dan kata sandi salah sama-sama KREDENSIAL_SALAH", async () => {
     expect(
       await kodeGalat(
-        masuk(
-          db,
-          {
-            nomorHp: "081299999999",
-            kataSandi: SANDI,
-            namaPerangkat: PERANGKAT,
-          },
-          audit,
-        ),
+        masuk(db, {
+          nomorHp: "081299999999",
+          kataSandi: SANDI,
+          namaPerangkat: PERANGKAT,
+        }),
       ),
     ).toBe("KREDENSIAL_SALAH");
     expect(
       await kodeGalat(
-        masuk(
-          db,
-          {
-            nomorHp: "081200000003",
-            kataSandi: "salah",
-            namaPerangkat: PERANGKAT,
-          },
-          audit,
-        ),
+        masuk(db, {
+          nomorHp: "081200000003",
+          kataSandi: "salah",
+          namaPerangkat: PERANGKAT,
+        }),
       ),
     ).toBe("KREDENSIAL_SALAH");
   });
 
   it("masukan tidak valid ditolak VALIDASI_GAGAL", async () => {
-    expect(await kodeGalat(masuk(db, { nomorHp: "12345", kataSandi: SANDI, namaPerangkat: PERANGKAT }, audit))).toBe(
+    expect(await kodeGalat(masuk(db, { nomorHp: "12345", kataSandi: SANDI, namaPerangkat: PERANGKAT }))).toBe(
       "VALIDASI_GAGAL",
     );
   });
@@ -161,11 +151,10 @@ describe("masuk", () => {
       kataSandi: "salah",
       namaPerangkat: PERANGKAT,
     };
-    for (let i = 1; i < BATAS_GAGAL_MASUK; i++)
-      expect(await kodeGalat(masuk(db, salah, audit))).toBe("KREDENSIAL_SALAH");
-    expect(await kodeGalat(masuk(db, salah, audit))).toBe("AKUN_TERKUNCI");
-    expect(await kodeGalat(masuk(db, { ...salah, kataSandi: SANDI }, audit))).toBe("AKUN_TERKUNCI");
-    expect(jejak.filter((p) => p.jenis === "AKUN_TERKUNCI")).toHaveLength(1);
+    for (let i = 1; i < BATAS_GAGAL_MASUK; i++) expect(await kodeGalat(masuk(db, salah))).toBe("KREDENSIAL_SALAH");
+    expect(await kodeGalat(masuk(db, salah))).toBe("AKUN_TERKUNCI");
+    expect(await kodeGalat(masuk(db, { ...salah, kataSandi: SANDI }))).toBe("AKUN_TERKUNCI");
+    expect((await tindakanAudit()).filter((t) => t === "AKUN_TERKUNCI")).toHaveLength(1);
 
     const { rows } = await sql<{ menit: number }>`
       SELECT round(extract(epoch FROM terkunci_sampai - now()) / 60)::int AS menit
@@ -188,7 +177,7 @@ describe("masuk", () => {
       kataSandi: "salah",
       namaPerangkat: PERANGKAT,
     };
-    const hasil = await Promise.all(Array.from({ length: 3 }, () => kodeGalat(masuk(db, salah, audit))));
+    const hasil = await Promise.all(Array.from({ length: 3 }, () => kodeGalat(masuk(db, salah))));
     expect(hasil).toEqual(["KREDENSIAL_SALAH", "KREDENSIAL_SALAH", "KREDENSIAL_SALAH"]);
     const { rows } = await sql<{ gagal_berturut: number }>`
       SELECT gagal_berturut FROM penguncian_masuk WHERE pengguna_id = ${idAdmin}`.execute(db);
@@ -230,7 +219,7 @@ describe("periksaSesi dan keluar", () => {
 describe("blokir jarak jauh oleh Owner (AKS-04)", () => {
   it("cabut sesi: token lama ditolak SESI_DICABUT, akun tetap aktif dan bisa masuk lagi", async () => {
     const token = await masukAdmin();
-    const detail = await cabutSesiPengguna(db, idOwner, idAdmin, audit);
+    const detail = await cabutSesiPengguna(db, idOwner, idAdmin);
     expect(skemaDetailPengguna.parse(detail)).toMatchObject({
       status: "AKTIF",
       sesiAktif: 0,
@@ -238,12 +227,12 @@ describe("blokir jarak jauh oleh Owner (AKS-04)", () => {
     });
     expect(await kodeGalat(periksaSesi(db, token))).toBe("SESI_DICABUT");
     await masukAdmin();
-    expect(jejak.map((p) => p.jenis)).toContain("SESI_DICABUT");
+    expect(await tindakanAudit()).toContain("SESI_DICABUT");
   });
 
   it("blokir mencabut semua sesi dan menolak login; buka blokir mengaktifkan lagi", async () => {
     const token = await masukAdmin();
-    const detail = await blokirPengguna(db, idOwner, idAdmin, { alasan: "HP hilang" }, audit);
+    const detail = await blokirPengguna(db, idOwner, idAdmin, { alasan: "HP hilang" });
     expect(detail).toMatchObject({
       status: "DIBLOKIR",
       alasanStatus: "HP hilang",
@@ -251,26 +240,34 @@ describe("blokir jarak jauh oleh Owner (AKS-04)", () => {
     });
     expect(await kodeGalat(periksaSesi(db, token))).toBe("SESI_DICABUT");
     expect(await kodeGalat(masukAdmin())).toBe("AKUN_DIBLOKIR");
-    expect(await kodeGalat(blokirPengguna(db, idOwner, idAdmin, { alasan: "lagi" }, audit))).toBe(
-      "STATUS_AKUN_TIDAK_SESUAI",
-    );
+    expect(await kodeGalat(blokirPengguna(db, idOwner, idAdmin, { alasan: "lagi" }))).toBe("STATUS_AKUN_TIDAK_SESUAI");
 
-    expect(await bukaBlokirPengguna(db, idOwner, idAdmin, { alasan: "HP ketemu" }, audit)).toMatchObject({
+    expect(await bukaBlokirPengguna(db, idOwner, idAdmin, { alasan: "HP ketemu" })).toMatchObject({
       status: "AKTIF",
     });
     await masukAdmin();
-    expect(jejak.map((p) => p.jenis)).toEqual(expect.arrayContaining(["AKUN_DIBLOKIR", "AKUN_DIBUKA"]));
+    expect(await tindakanAudit()).toEqual(expect.arrayContaining(["AKUN_DIBLOKIR", "AKUN_DIBUKA"]));
+    const { rows } = await sql<Record<string, unknown>>`
+      SELECT pelaku_id, objek_id, data_sebelum, data_sesudah, alasan FROM jejak_audit
+      WHERE tindakan = 'AKUN_DIBLOKIR' AND dibuat_pada >= ${mulai}::timestamptz`.execute(db);
+    expect(rows).toEqual([
+      {
+        pelaku_id: idOwner,
+        objek_id: idAdmin,
+        data_sebelum: { status: "AKTIF" },
+        data_sesudah: { status: "DIBLOKIR" },
+        alasan: "HP hilang",
+      },
+    ]);
   });
 
   it("Owner tidak bisa memblokir akun sendiri; alasan wajib; id tak dikenal TIDAK_DITEMUKAN", async () => {
-    expect(await kodeGalat(blokirPengguna(db, idOwner, idOwner, { alasan: "uji" }, audit))).toBe(
-      "TIDAK_BOLEH_AKUN_SENDIRI",
-    );
-    expect(await kodeGalat(blokirPengguna(db, idOwner, idAdmin, { alasan: "  " }, audit))).toBe("VALIDASI_GAGAL");
+    expect(await kodeGalat(blokirPengguna(db, idOwner, idOwner, { alasan: "uji" }))).toBe("TIDAK_BOLEH_AKUN_SENDIRI");
+    expect(await kodeGalat(blokirPengguna(db, idOwner, idAdmin, { alasan: "  " }))).toBe("VALIDASI_GAGAL");
     const asing = "00000000-0000-4000-8000-000000000000";
-    expect(await kodeGalat(blokirPengguna(db, idOwner, asing, { alasan: "uji" }, audit))).toBe("TIDAK_DITEMUKAN");
-    expect(await kodeGalat(cabutSesiPengguna(db, idOwner, "bukan-uuid", audit))).toBe("TIDAK_DITEMUKAN");
-    expect(await kodeGalat(bukaBlokirPengguna(db, idOwner, idAdmin, { alasan: "uji" }, audit))).toBe(
+    expect(await kodeGalat(blokirPengguna(db, idOwner, asing, { alasan: "uji" }))).toBe("TIDAK_DITEMUKAN");
+    expect(await kodeGalat(cabutSesiPengguna(db, idOwner, "bukan-uuid"))).toBe("TIDAK_DITEMUKAN");
+    expect(await kodeGalat(bukaBlokirPengguna(db, idOwner, idAdmin, { alasan: "uji" }))).toBe(
       "STATUS_AKUN_TIDAK_SESUAI",
     );
   });
