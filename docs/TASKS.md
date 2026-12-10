@@ -59,7 +59,7 @@ Setiap task menyertakan satu atau lebih blok ini di kriteria selesainya.
 
 ## Urutan kerja per fitur
 
-**Jalur cepat POS (keputusan Owner 10 Desember 2026):** aplikasi Android dan kasir (POS) didahulukan. Urutan 13–27 hanya memuat task yang dibutuhkan kasir agar bisa dipakai di toko: layar kasir, katalog, struk, layar harga, login dan hak akses server, jejak audit, katalog dan harga server, kasir server, testing, lalu deploy. Penawaran, pesanan proyek, desain, dan produksi menyusul sesudahnya.
+**Jalur cepat POS (keputusan Owner 10 Desember 2026):** aplikasi Android dan kasir (POS) didahulukan. Urutan 13–32 hanya memuat task yang dibutuhkan kasir agar bisa dipakai di toko: layar kasir, katalog, struk, layar harga, login dan hak akses server, jejak audit, katalog dan harga server, kasir server, pelanggan dan catatan pesanan di kasir, antrean siap diambil, batal transaksi, laporan harian, testing, lalu deploy. Pelunasan pesanan proyek di kasir (TASK-118) menyusul setelah pencatatan pembayaran (TASK-036). Penawaran, pesanan proyek, desain, dan produksi menyusul sesudahnya.
 
 Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.md`: Frontend (layar dengan data contoh, disetujui Owner) → Backend (API dan basis data, sambungkan layar) → Testing → Deploy (staging, lalu produksi dengan persetujuan Owner). Campuran berarti kedua tahap dalam satu task, tetap berurutan frontend lalu backend.
 
@@ -89,73 +89,79 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 22 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 23 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 24 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
-| 25 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
-| 26 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
-| 27 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 28 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
-| 29 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
-| 30 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
-| 31 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
-| 32 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
-| 33 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
-| 34 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
-| 35 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
-| 36 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
-| 37 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
-| 38 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
-| 39 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
-| 40 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
-| 41 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
-| 42 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
-| 43 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
-| 44 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
-| 45 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
-| 46 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
-| 47 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
-| 48 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
-| 49 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
-| 50 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
-| 51 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
-| 52 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
-| 53 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
-| 54 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
-| 55 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 56 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 57 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
-| 58 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
-| 59 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
-| 60 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
-| 61 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
-| 62 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
-| 63 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
-| 64 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
-| 65 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
-| 66 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
-| 67 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
-| 68 | TASK-077 | Ringkasan Owner dan laporan | G4 · Laporan | Campuran | [ ] |
-| 69 | TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 · Laporan | Testing | [ ] |
-| 70 | TASK-079 | Animasi wajib | G4 · Animasi | Frontend | [ ] |
-| 71 | TASK-080 | Intro logo | G4 · Animasi | Frontend | [ ] menunggu H1 |
-| 72 | TASK-081 | Cadangan harian dan uji pemulihan | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu N5 |
-| 73 | TASK-084 | UAT dan go-live | G4 · UAT dan go-live | Testing | [ ] |
-| 74 | TASK-102 | Layar gaji dan stok Android dan web | G5 · Layar G5 | Frontend | [ ] |
-| 75 | TASK-090 | Data karyawan dan pengaturan gaji | G5 · Gaji | Backend | [ ] |
-| 76 | TASK-091 | Hitung gaji dan peringatan | G5 · Gaji | Backend | [ ] menunggu N4 |
-| 77 | TASK-092 | Periode gaji dan persetujuan | G5 · Gaji | Backend | [ ] |
-| 78 | TASK-093 | Slip gaji PDF | G5 · Gaji | Backend | [ ] |
-| 79 | TASK-094 | Master pendukung | G5 · Stok dan biaya | Backend | [ ] |
-| 80 | TASK-095 | Mutasi dan saldo stok | G5 · Stok dan biaya | Backend | [ ] |
-| 81 | TASK-096 | Pembelian dan penerimaan barang | G5 · Stok dan biaya | Backend | [ ] |
-| 82 | TASK-097 | Stok opname | G5 · Stok dan biaya | Backend | [ ] |
-| 83 | TASK-098 | BOM, HPP, laba per pesanan | G5 · Stok dan biaya | Backend | [ ] |
-| 84 | TASK-099 | Pengeluaran dan kas kecil | G5 · Stok dan biaya | Backend | [ ] |
-| 85 | TASK-100 | Impor data awal | G5 · Data dan pemasaran | Backend | [ ] menunggu M1 |
-| 86 | TASK-101 | Arsip desain dan laporan pemasaran | G5 · Data dan pemasaran | Campuran | [ ] |
-| 87 | TASK-109 | Testing gelombang G5 | G5 · Uji dan deploy G5 | Testing | [ ] |
-| 88 | TASK-110 | API katalog publik dan kalkulator situs | G6 · Situs, kanal, member, lanjutan | Backend | [ ] |
-| 89 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
-| 90 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
-| 91 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 25 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 26 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 28 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 29 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 30 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
+| 31 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
+| 32 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
+| 33 | TASK-012 | Verifikasi dua langkah | G1 · Akun dan keamanan | Backend | [ ] |
+| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
+| 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
+| 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
+| 37 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
+| 38 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
+| 39 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
+| 40 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
+| 41 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
+| 42 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
+| 43 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
+| 44 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
+| 45 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
+| 46 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
+| 47 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
+| 48 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
+| 49 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
+| 50 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
+| 51 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
+| 52 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
+| 53 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
+| 54 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
+| 55 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
+| 56 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
+| 57 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
+| 58 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
+| 59 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
+| 60 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
+| 61 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 62 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 64 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 65 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 66 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
+| 67 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
+| 68 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
+| 69 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
+| 70 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
+| 71 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
+| 72 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
+| 73 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
+| 74 | TASK-077 | Ringkasan Owner dan laporan | G4 · Laporan | Campuran | [ ] |
+| 75 | TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 · Laporan | Testing | [ ] |
+| 76 | TASK-079 | Animasi wajib | G4 · Animasi | Frontend | [ ] |
+| 77 | TASK-080 | Intro logo | G4 · Animasi | Frontend | [ ] menunggu H1 |
+| 78 | TASK-081 | Cadangan harian dan uji pemulihan | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu N5 |
+| 79 | TASK-084 | UAT dan go-live | G4 · UAT dan go-live | Testing | [ ] |
+| 80 | TASK-102 | Layar gaji dan stok Android dan web | G5 · Layar G5 | Frontend | [ ] |
+| 81 | TASK-090 | Data karyawan dan pengaturan gaji | G5 · Gaji | Backend | [ ] |
+| 82 | TASK-091 | Hitung gaji dan peringatan | G5 · Gaji | Backend | [ ] menunggu N4 |
+| 83 | TASK-092 | Periode gaji dan persetujuan | G5 · Gaji | Backend | [ ] |
+| 84 | TASK-093 | Slip gaji PDF | G5 · Gaji | Backend | [ ] |
+| 85 | TASK-094 | Master pendukung | G5 · Stok dan biaya | Backend | [ ] |
+| 86 | TASK-095 | Mutasi dan saldo stok | G5 · Stok dan biaya | Backend | [ ] |
+| 87 | TASK-096 | Pembelian dan penerimaan barang | G5 · Stok dan biaya | Backend | [ ] |
+| 88 | TASK-097 | Stok opname | G5 · Stok dan biaya | Backend | [ ] |
+| 89 | TASK-098 | BOM, HPP, laba per pesanan | G5 · Stok dan biaya | Backend | [ ] |
+| 90 | TASK-099 | Pengeluaran dan kas kecil | G5 · Stok dan biaya | Backend | [ ] |
+| 91 | TASK-100 | Impor data awal | G5 · Data dan pemasaran | Backend | [ ] menunggu M1 |
+| 92 | TASK-101 | Arsip desain dan laporan pemasaran | G5 · Data dan pemasaran | Campuran | [ ] |
+| 93 | TASK-109 | Testing gelombang G5 | G5 · Uji dan deploy G5 | Testing | [ ] |
+| 94 | TASK-110 | API katalog publik dan kalkulator situs | G6 · Situs, kanal, member, lanjutan | Backend | [ ] |
+| 95 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 96 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
+| 97 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
 
 ---
 
@@ -1063,6 +1069,91 @@ Kriteria selesai:
 - [ ] U04 dan U14 lulus ujung ke ujung
 - [ ] KB-G
 Bergantung pada: TASK-070
+
+### TASK-114: Pelanggan di kasir
+Fitur: F-070
+Tujuan: Setiap transaksi kasir tahu siapa pelanggannya, untuk struk WhatsApp, riwayat, dan pesan ulang.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Material 3, DAD Postgres
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`
+Langkah:
+1. Frontend: pilih pelanggan dari pencarian nama atau nomor WhatsApp, tambah pelanggan baru dalam satu lembar bawah, atau pilih "Pelanggan umum" tanpa data.
+2. Backend: transaksi menyimpan rujukan pelanggan dan salinan nama serta nomor saat transaksi dibuat. Tabel pelanggan memakai tabel yang nanti dipakai TASK-024, bukan tabel terpisah.
+3. Nomor WhatsApp hanya terlihat oleh peran yang berhak (`docs/workflow-pelanggan.md` bagian 8).
+Kriteria selesai:
+- [ ] Transaksi tanpa pelanggan tetap bisa dengan "Pelanggan umum"
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-070
+
+### TASK-115: Catatan pesanan kasir
+Fitur: F-070
+Tujuan: Isi stempel, nama di ID card, atau file desain tercatat di pesanan, tidak tercecer di chat.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Material 3
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`
+Langkah:
+1. Frontend: catatan per baris keranjang (teks stempel, ukuran huruf, warna tinta), foto dari kamera, dan lampiran file asli.
+2. Backend: catatan dan lampiran tersimpan sebagai bagian salinan transaksi; berkas asli tanpa kompresi.
+3. Produk yang wajib catatan (misalnya stempel) tidak bisa dibayar sebelum catatan terisi.
+Kriteria selesai:
+- [ ] Catatan tampil di struk dan di antrean produksi (TASK-116)
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-114
+
+### TASK-116: Antrean pesanan kasir dan status siap diambil
+Fitur: F-070
+Tujuan: Bima melihat pesanan kasir yang harus dicetak; Ayura tahu kapan barang siap diserahkan (`docs/workflow-tim.md` 4.1).
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Material 3
+Berkas/area: `android/fitur/kasir/`, `android/app-internal/`, `server/src/modul/kasir`
+Langkah:
+1. Status pesanan kasir: dibayar → dikerjakan → diperiksa → siap diambil → diserahkan. Status mengikuti peran: Bima mengerjakan, Ayura memeriksa dan menyerahkan.
+2. Nomor ambil pada struk; pencarian dengan nomor ambil di kasir.
+3. Pesan WhatsApp "siap diambil" satu ketuk ke pelanggan yang punya nomor.
+Kriteria selesai:
+- [ ] Serah terima tercatat dengan waktu dan petugas
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-115
+
+### TASK-117: Batal (void) transaksi kasir
+Fitur: F-070
+Tujuan: Salah input bisa dikoreksi tanpa menghapus transaksi (aturan tidak ada tombol hapus).
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), DAD Postgres, Security and Hardening
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`
+Langkah:
+1. Void membuat transaksi pembalik yang merujuk transaksi asal, dengan alasan wajib.
+2. Void perlu persetujuan peran yang berwenang dan pencatat tidak boleh menyetujui void-nya sendiri **[menunggu keputusan N21]**.
+3. Uang tunai dikembalikan hanya untuk void di sesi kasir yang sama; refund setelah tutup kasir mengikuti `docs/alur-pembayaran.md` bagian 7 (tidak dari laci).
+Kriteria selesai:
+- [ ] Transaksi asal tetap terlihat dengan tanda dibatalkan; tutup kasir menghitung void
+- [ ] Jejak audit mencatat siapa, kapan, alasan, dan penyetuju
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-070, TASK-014
+
+### TASK-118: Terima pelunasan pesanan proyek di kasir
+Fitur: F-070, F-036
+Tujuan: Pelanggan pesanan besar yang datang ke toko bisa melunasi di kasir, dan sisa tagihan langsung terlihat.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), DAD Postgres
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`, `server/src/modul/pembayaran`
+Langkah:
+1. Cari pesanan dengan nomor pesanan atau nama pelanggan; tampilkan invoice terbuka dan sisa tagihan.
+2. Pembayaran tunai masuk laci dan dialokasikan ke invoice; non-tunai menunggu verifikasi seperti biasa.
+3. Pembayaran lebih menjadi saldo pelanggan (`docs/alur-pembayaran.md` bagian 6).
+Kriteria selesai:
+- [ ] Tombol serah terima tetap terkunci sampai saldo nol
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-036, TASK-070
+
+### TASK-119: Laporan harian kasir untuk Owner
+Fitur: F-070
+Tujuan: Owner melihat penjualan, metode bayar, selisih kas, dan void hari itu tanpa membuka setiap transaksi.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Data Visualization
+Berkas/area: `server/src/modul/kasir`, web manajemen, `android/app-internal/`
+Langkah:
+1. Ringkasan per sesi kasir: jumlah transaksi, total per metode, produk terlaris, void, dan selisih tutup kasir.
+2. Daftar non-tunai yang belum terverifikasi.
+3. Ekspor ke spreadsheet.
+Kriteria selesai:
+- [ ] Angka laporan sama dengan jumlah transaksi dan tutup kasir
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-070, TASK-117
 
 ### TASK-071: Layar kasir Android
 Dipecah (aturan 7): **TASK-071a** langkah 1 tanpa draf Room, langkah 2 tanpa tutup kasir, dan langkah 4, memakai data contoh di modul `fitur/kasir` (harga contoh, bukan harga resmi). **TASK-071b** sisanya: kontrak API kasir dan data contoh di `server/src/kontrak/kasir/`, draf keranjang di Room, tutup kasir, dan indikator KSR-05 (menunggu D4).
