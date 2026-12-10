@@ -1,5 +1,14 @@
 package id.desainajadulu.fitur.katalog.layar
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +30,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -117,7 +128,12 @@ private fun BagianVarianProduk(
     varianDipilih: VarianProdukKatalog?,
     onPilih: (VarianProdukKatalog) -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+    Column(
+        modifier = Modifier.animateContentSize(
+            spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
+        ),
+        verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+    ) {
         Text(
             text = stringResource(R.string.katalog_detail_varian),
             style = MaterialTheme.typography.titleMedium,
@@ -157,9 +173,14 @@ private fun BagianVarianProduk(
 
 @Composable
 private fun BagianKalkulator(produk: ProdukKatalog, keadaan: KeadaanKatalog, vm: KatalogViewModel) {
+    val haptic = LocalHapticFeedback.current
     KartuDad(modifier = Modifier.fillMaxWidth()) {
         Column(
-            modifier = Modifier.padding(TokenDad.Jarak.j4),
+            modifier = Modifier
+                .padding(TokenDad.Jarak.j4)
+                .animateContentSize(
+                    spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
+                ),
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
         ) {
             Text(
@@ -181,7 +202,10 @@ private fun BagianKalkulator(produk: ProdukKatalog, keadaan: KeadaanKatalog, vm:
             IsianJumlah(produk.satuanJual, keadaan.jumlahInput, vm)
             TombolUtama(
                 teks = stringResource(R.string.katalog_kalkulator_hitung),
-                onKlik = vm::hitungHarga,
+                onKlik = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    vm.hitungHarga()
+                },
                 modifier = Modifier.fillMaxWidth()
             )
             keadaan.galatKalkulator?.let { galat ->
@@ -221,6 +245,7 @@ private fun IsianUkuran(panjang: String, lebar: String, vm: KatalogViewModel) {
 
 @Composable
 private fun IsianJumlah(satuanJual: String, jumlah: String, vm: KatalogViewModel) {
+    val haptic = LocalHapticFeedback.current
     val labelKurang = stringResource(R.string.katalog_kalkulator_kurangi)
     val labelTambah = stringResource(R.string.katalog_kalkulator_tambah)
     Row(
@@ -229,7 +254,10 @@ private fun IsianJumlah(satuanJual: String, jumlah: String, vm: KatalogViewModel
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
     ) {
         OutlinedButton(
-            onClick = { vm.geserJumlah(naik = false) },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                vm.geserJumlah(naik = false)
+            },
             modifier = Modifier.heightIn(min = TINGGI_SENTUH_MIN).semantics { contentDescription = labelKurang }
         ) {
             Text("-")
@@ -243,7 +271,10 @@ private fun IsianJumlah(satuanJual: String, jumlah: String, vm: KatalogViewModel
             modifier = Modifier.weight(1f)
         )
         OutlinedButton(
-            onClick = { vm.geserJumlah(naik = true) },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                vm.geserJumlah(naik = true)
+            },
             modifier = Modifier.heightIn(min = TINGGI_SENTUH_MIN).semantics { contentDescription = labelTambah }
         ) {
             Text("+")
@@ -263,12 +294,20 @@ private fun KartuHasilKalkulator(hasil: HasilKalkulator.Berhasil) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Text(
-            text = FormatRupiah.teks(hasil.totalRp),
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Bold
-        )
+        AnimatedContent(
+            targetState = hasil.totalRp,
+            transitionSpec = {
+                (slideInVertically { -it / 2 } + fadeIn()).togetherWith(slideOutVertically { it / 2 } + fadeOut())
+            },
+            label = "odometer_total_kalkulator"
+        ) { total ->
+            Text(
+                text = FormatRupiah.teks(total),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            )
+        }
         Text(
             text = stringResource(R.string.katalog_kalkulator_harga_satuan, FormatRupiah.teks(hasil.hargaSatuanRp)),
             style = MaterialTheme.typography.bodySmall

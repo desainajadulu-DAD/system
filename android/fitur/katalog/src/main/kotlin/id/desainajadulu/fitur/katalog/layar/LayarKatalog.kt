@@ -1,7 +1,18 @@
 package id.desainajadulu.fitur.katalog.layar
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -27,12 +38,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,6 +65,8 @@ import id.desainajadulu.fitur.katalog.R
 
 internal const val TAG_DAFTAR_KATALOG = "daftar_katalog"
 internal val LEBAR_KONTEN_MAKS = 720.dp
+private const val SKALA_TEKAN_KARTU = 0.98f
+private const val BAGIAN_GESER_LAYAR = 4
 
 /**
  * Layar katalog produk dan kalkulator harga (TASK-022).
@@ -90,10 +108,26 @@ fun LayarKatalog(onKembali: () -> Unit, repositori: KatalogRepository? = null, m
             )
         }
     ) { padding ->
-        if (produkAktif != null) {
-            DetailDanKalkulator(produkAktif, keadaan, vm, Modifier.padding(padding))
-        } else {
-            DaftarProdukKatalog(keadaan, vm, Modifier.padding(padding))
+        val pegas = spring<IntOffset>(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        )
+        AnimatedContent(
+            targetState = produkAktif,
+            modifier = Modifier.padding(padding),
+            transitionSpec = {
+                val masukDetail = targetState != null
+                val arahMasuk = if (masukDetail) 1 else -1
+                (slideInHorizontally(pegas) { it / BAGIAN_GESER_LAYAR * arahMasuk } + fadeIn())
+                    .togetherWith(slideOutHorizontally(pegas) { -it / BAGIAN_GESER_LAYAR * arahMasuk } + fadeOut())
+            },
+            label = "transisi_katalog"
+        ) { targetProduk ->
+            if (targetProduk != null) {
+                DetailDanKalkulator(targetProduk, keadaan, vm)
+            } else {
+                DaftarProdukKatalog(keadaan, vm)
+            }
         }
     }
 }
@@ -125,6 +159,7 @@ private fun DaftarProdukKatalog(keadaan: KeadaanKatalog, vm: KatalogViewModel, m
 
 @Composable
 private fun IsiDaftarKatalog(keadaan: KeadaanKatalog, vm: KatalogViewModel) {
+    val haptic = LocalHapticFeedback.current
     when {
         keadaan.sedangMemuat -> {
             Column(Modifier.padding(top = TokenDad.Jarak.j4)) {
@@ -159,7 +194,14 @@ private fun IsiDaftarKatalog(keadaan: KeadaanKatalog, vm: KatalogViewModel) {
                 verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
             ) {
                 items(keadaan.produkTersaring, key = { it.id }) { produk ->
-                    KartuProdukKatalog(produk = produk, onKlik = { vm.pilihProduk(produk) })
+                    KartuProdukKatalog(
+                        produk = produk,
+                        modifier = Modifier.animateItem(),
+                        onKlik = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            vm.pilihProduk(produk)
+                        }
+                    )
                 }
             }
         }
@@ -212,8 +254,22 @@ private fun BarisSaringKategori(daftarKategori: List<String>, kategoriDipilih: S
 }
 
 @Composable
-private fun KartuProdukKatalog(produk: ProdukKatalog, onKlik: () -> Unit) {
-    KartuDad(onKlik = onKlik, modifier = Modifier.fillMaxWidth()) {
+private fun KartuProdukKatalog(produk: ProdukKatalog, onKlik: () -> Unit, modifier: Modifier = Modifier) {
+    val interaksi = remember { MutableInteractionSource() }
+    val ditekan by interaksi.collectIsPressedAsState()
+    val skala by animateFloatAsState(
+        targetValue = if (ditekan) SKALA_TEKAN_KARTU else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+        label = "skala_kartu_katalog"
+    )
+    KartuDad(
+        onKlik = onKlik,
+        sumberInteraksi = interaksi,
+        modifier = modifier.fillMaxWidth().graphicsLayer {
+            scaleX = skala
+            scaleY = skala
+        }
+    ) {
         Column(
             modifier = Modifier.padding(TokenDad.Jarak.j4),
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
@@ -247,24 +303,29 @@ private fun KartuProdukKatalog(produk: ProdukKatalog, onKlik: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            val hargaDasar = produk.varian.firstOrNull()?.hargaSatuanRp
-            if (produk.punyaHargaResmi && hargaDasar != null) {
-                Text(
-                    text = stringResource(
-                        R.string.katalog_mulai_dari,
-                        FormatRupiah.teks(hargaDasar),
-                        produk.satuanJual.lowercase()
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            } else {
-                Text(
-                    text = stringResource(R.string.katalog_harga_penawaran),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.tertiary
-                )
-            }
+            HargaProdukRingkas(produk)
         }
+    }
+}
+
+@Composable
+private fun HargaProdukRingkas(produk: ProdukKatalog) {
+    val hargaDasar = produk.varian.firstOrNull()?.hargaSatuanRp
+    if (produk.punyaHargaResmi && hargaDasar != null) {
+        Text(
+            text = stringResource(
+                R.string.katalog_mulai_dari,
+                FormatRupiah.teks(hargaDasar),
+                produk.satuanJual.lowercase()
+            ),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary
+        )
+    } else {
+        Text(
+            text = stringResource(R.string.katalog_harga_penawaran),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.tertiary
+        )
     }
 }
