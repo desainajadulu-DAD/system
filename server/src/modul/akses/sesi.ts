@@ -125,7 +125,12 @@ export async function masuk(
 
     if (!akun) {
       await cocokkanKataSandi(data.kataSandi, await ambilHashTiruan());
-      peristiwa.push({ jenis: "MASUK_GAGAL", penggunaId: null, pelakuId: null, rincian: { sebab: "NOMOR_TIDAK_TERDAFTAR" } });
+      peristiwa.push({
+        jenis: "MASUK_GAGAL",
+        penggunaId: null,
+        pelakuId: null,
+        rincian: { sebab: "NOMOR_TIDAK_TERDAFTAR" },
+      });
       return { ok: false, kode: "KREDENSIAL_SALAH" };
     }
 
@@ -147,11 +152,21 @@ export async function masuk(
       const gagal = kunci.gagal_berturut + 1;
       if (gagal >= BATAS_GAGAL_MASUK) {
         await tulisPenguncian(trx, akun.id, 0, true);
-        peristiwa.push({ jenis: "AKUN_TERKUNCI", penggunaId: akun.id, pelakuId: null, rincian: { menit: MENIT_KUNCI } });
+        peristiwa.push({
+          jenis: "AKUN_TERKUNCI",
+          penggunaId: akun.id,
+          pelakuId: null,
+          rincian: { menit: MENIT_KUNCI },
+        });
         return { ok: false, kode: "AKUN_TERKUNCI" };
       }
       await tulisPenguncian(trx, akun.id, gagal, false);
-      peristiwa.push({ jenis: "MASUK_GAGAL", penggunaId: akun.id, pelakuId: null, rincian: { gagalBerturut: gagal } });
+      peristiwa.push({
+        jenis: "MASUK_GAGAL",
+        penggunaId: akun.id,
+        pelakuId: null,
+        rincian: { gagalBerturut: gagal },
+      });
       return { ok: false, kode: "KREDENSIAL_SALAH" };
     }
 
@@ -172,7 +187,11 @@ export async function masuk(
         })
         .returning("kedaluwarsa_pada")
         .executeTakeFirstOrThrow();
-      peristiwa.push({ jenis: "TANTANGAN_DUA_LANGKAH_DIBUAT", penggunaId: akun.id, pelakuId: akun.id });
+      peristiwa.push({
+        jenis: "TANTANGAN_DUA_LANGKAH_DIBUAT",
+        penggunaId: akun.id,
+        pelakuId: akun.id,
+      });
       return {
         ok: true,
         respons: {
@@ -184,12 +203,24 @@ export async function masuk(
     }
 
     const sesi = await buatSesi(trx, akun.id, namaPerangkat);
-    peristiwa.push({ jenis: "MASUK_BERHASIL", penggunaId: akun.id, pelakuId: akun.id });
+    peristiwa.push({
+      jenis: "MASUK_BERHASIL",
+      penggunaId: akun.id,
+      pelakuId: akun.id,
+    });
     return {
       ok: true,
       respons: {
         langkah: "selesai",
-        sesi: { token: sesi.token, kedaluwarsa: sesi.kedaluwarsa, pengguna: { id: akun.id, nama: akun.nama, peran: skemaPeran.parse(akun.peran) } },
+        sesi: {
+          token: sesi.token,
+          kedaluwarsa: sesi.kedaluwarsa,
+          pengguna: {
+            id: akun.id,
+            nama: akun.nama,
+            peran: skemaPeran.parse(akun.peran),
+          },
+        },
       },
     };
   });
@@ -220,7 +251,11 @@ export async function buatSesi(
     (
       await trx
         .insertInto("perangkat")
-        .values({ pengguna_id: penggunaId, nama: namaPerangkat, dibuat_oleh: penggunaId })
+        .values({
+          pengguna_id: penggunaId,
+          nama: namaPerangkat,
+          dibuat_oleh: penggunaId,
+        })
         .returning("id")
         .executeTakeFirstOrThrow()
     ).id;
@@ -237,7 +272,11 @@ export async function buatSesi(
     })
     .returning("kedaluwarsa_pada")
     .executeTakeFirstOrThrow();
-  await trx.updateTable("pengguna").set({ terakhir_aktif_pada: sql<Date>`now()` }).where("id", "=", penggunaId).execute();
+  await trx
+    .updateTable("pengguna")
+    .set({ terakhir_aktif_pada: sql<Date>`now()` })
+    .where("id", "=", penggunaId)
+    .execute();
   return { token, kedaluwarsa: waktuWib(sesi.kedaluwarsa_pada) };
 }
 
@@ -262,7 +301,9 @@ export async function periksaSesi(db: Kysely<Basisdata>, token: string): Promise
       "s.kedaluwarsa_pada",
       "s.cara_berakhir",
       sql<boolean>`s.kedaluwarsa_pada <= now()`.as("lewat"),
-      sql<boolean>`s.terakhir_dipakai_pada < now() - make_interval(mins => ${MENIT_JEDA_TERAKHIR_DIPAKAI})`.as("perlu_diperbarui"),
+      sql<boolean>`s.terakhir_dipakai_pada < now() - make_interval(mins => ${MENIT_JEDA_TERAKHIR_DIPAKAI})`.as(
+        "perlu_diperbarui",
+      ),
       "p.id",
       "p.nama",
       "p.status",
@@ -313,7 +354,12 @@ export async function keluar(
       .where("diakhiri_pada", "is", null)
       .returning("pengguna_id")
       .executeTakeFirst();
-    if (sesi) catat({ jenis: "KELUAR", penggunaId: sesi.pengguna_id, pelakuId: sesi.pengguna_id });
+    if (sesi)
+      catat({
+        jenis: "KELUAR",
+        penggunaId: sesi.pengguna_id,
+        pelakuId: sesi.pengguna_id,
+      });
   }
   return { status: "keluar" };
 }
@@ -323,7 +369,12 @@ const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
 /** Kunci baris akun tujuan; `TIDAK_DITEMUKAN` bila tidak ada. */
 async function kunciAkun(trx: Transaction<Basisdata>, id: string) {
   if (!POLA_UUID.test(id)) throw buatGalat("TIDAK_DITEMUKAN");
-  const akun = await trx.selectFrom("pengguna").select(["id", "status"]).where("id", "=", id).forUpdate().executeTakeFirst();
+  const akun = await trx
+    .selectFrom("pengguna")
+    .select(["id", "status"])
+    .where("id", "=", id)
+    .forUpdate()
+    .executeTakeFirst();
   if (!akun) throw buatGalat("TIDAK_DITEMUKAN");
   return akun;
 }
@@ -349,7 +400,12 @@ export async function blokirPengguna(
     if (akun.status !== "AKTIF") throw buatGalat("STATUS_AKUN_TIDAK_SESUAI");
     await ubahStatus(trx, id, "DIBLOKIR", alasan, pelakuId);
   });
-  catat({ jenis: "AKUN_DIBLOKIR", penggunaId: id, pelakuId, rincian: { alasan } });
+  catat({
+    jenis: "AKUN_DIBLOKIR",
+    penggunaId: id,
+    pelakuId,
+    rincian: { alasan },
+  });
   return detailSetelah(db, id);
 }
 
@@ -367,7 +423,12 @@ export async function bukaBlokirPengguna(
     if (akun.status !== "DIBLOKIR") throw buatGalat("STATUS_AKUN_TIDAK_SESUAI");
     await ubahStatus(trx, id, "AKTIF", null, pelakuId);
   });
-  catat({ jenis: "AKUN_DIBUKA", penggunaId: id, pelakuId, rincian: { alasan } });
+  catat({
+    jenis: "AKUN_DIBUKA",
+    penggunaId: id,
+    pelakuId,
+    rincian: { alasan },
+  });
   return detailSetelah(db, id);
 }
 
@@ -414,6 +475,11 @@ export async function cabutSesiPengguna(
       .executeTakeFirst();
     return Number(hasil.numUpdatedRows);
   });
-  catat({ jenis: "SESI_DICABUT", penggunaId: id, pelakuId, rincian: { jumlahSesi: jumlah } });
+  catat({
+    jenis: "SESI_DICABUT",
+    penggunaId: id,
+    pelakuId,
+    rincian: { jumlahSesi: jumlah },
+  });
   return detailSetelah(db, id);
 }
