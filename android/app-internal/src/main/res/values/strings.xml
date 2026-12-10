@@ -64,7 +64,9 @@
     <!-- Layar menu lain -->
     <string name="produksi_keterangan">Antrean desain, SPK, dan QC dibuat di tahap alur kerja.</string>
 
-    <!-- Akun di menu Lainnya (TASK-017) -->
+    <!-- Akun di menu Lainnya (TASK-017, TASK-022) -->
+    <string name="lainnya_alat">Alat bantu</string>
+    <string name="lainnya_katalog">Katalog &amp; kalkulator</string>
     <string name="lainnya_akun">Akun</string>
     <string name="lainnya_peran">Peran: %1$s</string>
     <string name="lainnya_keluar">Keluar dari akun</string>

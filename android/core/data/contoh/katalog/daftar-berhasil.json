@@ -1,0 +1,165 @@
+{
+  "produk": [
+    {
+      "id": "prd-p01",
+      "kode": "P01",
+      "nama": "Banner & Spanduk",
+      "kategori": "Banner & Spanduk",
+      "subkategori": "Cetak Outdoor",
+      "jalur": "CETAK",
+      "satuanJual": "M2",
+      "satuanProduksi": "M2",
+      "caraHitung": "LUAS_M2",
+      "moq": 1,
+      "kelipatanOrder": 1,
+      "estimasiPengerjaan": "1–2 hari kerja",
+      "status": "AKTIF",
+      "bolehKasir": true,
+      "punyaHargaResmi": true,
+      "keteranganSatuan": "Dihitung dari luas (panjang × lebar dalam cm dikonversi ke m²)",
+      "varian": [
+        {
+          "id": "var-p01-280",
+          "nama": "Flexi China 280gr",
+          "catatan": "Standar spanduk luar ruang",
+          "punyaHargaResmi": true,
+          "hargaSatuanRp": 25000,
+          "tingkatHarga": [
+            { "minJumlah": 1, "maxJumlah": null, "hargaSatuanRp": 25000 }
+          ]
+        },
+        {
+          "id": "var-p01-340",
+          "nama": "Flexi Korea 340gr",
+          "catatan": "Lebih tebal dan tahan cuaca",
+          "punyaHargaResmi": true,
+          "hargaSatuanRp": 35000,
+          "tingkatHarga": [
+            { "minJumlah": 1, "maxJumlah": null, "hargaSatuanRp": 35000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prd-p03",
+      "kode": "P03",
+      "nama": "Stiker A3+ & Label",
+      "kategori": "Stiker & Label",
+      "subkategori": "Cetak Lembar A3+",
+      "jalur": "CETAK",
+      "satuanJual": "LEMBAR",
+      "satuanProduksi": "LEMBAR",
+      "caraHitung": "JUMLAH",
+      "moq": 1,
+      "kelipatanOrder": 1,
+      "estimasiPengerjaan": "1 hari kerja",
+      "status": "AKTIF",
+      "bolehKasir": true,
+      "punyaHargaResmi": true,
+      "keteranganSatuan": "Harga per lembar A3+ sesuai rentang jumlah",
+      "varian": [
+        {
+          "id": "var-p03-vinyl",
+          "nama": "Stiker Vinyl A3+",
+          "catatan": "Tahan air, cocok untuk label kemasan",
+          "punyaHargaResmi": true,
+          "hargaSatuanRp": 10000,
+          "tingkatHarga": [
+            { "minJumlah": 1, "maxJumlah": 9, "hargaSatuanRp": 10000 },
+            { "minJumlah": 10, "maxJumlah": 49, "hargaSatuanRp": 8000 },
+            { "minJumlah": 50, "maxJumlah": null, "hargaSatuanRp": 6500 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prd-p04",
+      "kode": "P04",
+      "nama": "Kaos Custom DTF",
+      "kategori": "Apparel",
+      "subkategori": "Sablon DTF",
+      "jalur": "CETAK",
+      "satuanJual": "PCS",
+      "satuanProduksi": "PCS",
+      "caraHitung": "JUMLAH",
+      "moq": 2,
+      "kelipatanOrder": 1,
+      "estimasiPengerjaan": "2–3 hari kerja",
+      "status": "AKTIF",
+      "bolehKasir": true,
+      "punyaHargaResmi": true,
+      "keteranganSatuan": "MOQ DTF 2 pcs (sablon manual MOQ 12 pcs)",
+      "varian": [
+        {
+          "id": "var-p04-dtf",
+          "nama": "Cotton Combed 30s + DTF",
+          "catatan": "Cetak DTF satuan minimal 2 pcs",
+          "punyaHargaResmi": true,
+          "hargaSatuanRp": 65000,
+          "tingkatHarga": [
+            { "minJumlah": 2, "maxJumlah": 11, "hargaSatuanRp": 65000 },
+            { "minJumlah": 12, "maxJumlah": null, "hargaSatuanRp": 58000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prd-p07",
+      "kode": "P07",
+      "nama": "Nota & Kwitansi NCR",
+      "kategori": "Dokumen & Cetak",
+      "subkategori": "Nota",
+      "jalur": "CETAK",
+      "satuanJual": "BLOK",
+      "satuanProduksi": "BLOK",
+      "caraHitung": "JUMLAH",
+      "moq": 40,
+      "kelipatanOrder": 40,
+      "estimasiPengerjaan": "3–5 hari kerja",
+      "status": "AKTIF",
+      "bolehKasir": true,
+      "punyaHargaResmi": true,
+      "keteranganSatuan": "1 blok = 50 lembar, minimal dan kelipatan 40 blok",
+      "varian": [
+        {
+          "id": "var-p07-2ply",
+          "nama": "NCR 2 Ply (1/2 Folio)",
+          "catatan": "Isi 50 set per blok",
+          "punyaHargaResmi": true,
+          "hargaSatuanRp": 12000,
+          "tingkatHarga": [
+            { "minJumlah": 40, "maxJumlah": null, "hargaSatuanRp": 12000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prd-w01",
+      "kode": "W01",
+      "nama": "Papan Nama & Neon Box",
+      "kategori": "Workshop",
+      "subkategori": "Signage",
+      "jalur": "PROYEK",
+      "satuanJual": "UNIT",
+      "satuanProduksi": "UNIT",
+      "caraHitung": "PENAWARAN",
+      "moq": 1,
+      "kelipatanOrder": 1,
+      "estimasiPengerjaan": "3–7 hari kerja",
+      "status": "AKTIF",
+      "bolehKasir": false,
+      "punyaHargaResmi": false,
+      "keteranganSatuan": "Harga lewat penawaran sesuai survei dan spesifikasi lapangan",
+      "varian": [
+        {
+          "id": "var-w01-neon",
+          "nama": "Neon Box Akrilik 2 Sisi",
+          "catatan": "Rangka besi hollow, lampu LED",
+          "punyaHargaResmi": false,
+          "hargaSatuanRp": null,
+          "tingkatHarga": []
+        }
+      ]
+    }
+  ]
+}

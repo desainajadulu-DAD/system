@@ -23,6 +23,9 @@
     },
     {
       "name": "kasir"
+    },
+    {
+      "name": "katalog"
     }
   ],
   "paths": {
@@ -10001,6 +10004,820 @@
                     "pesan"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/katalog/produk": {
+      "get": {
+        "operationId": "katalog.daftarProduk",
+        "summary": "Daftar produk katalog beserta varian, MOQ, kelipatan order, dan tingkat harga.",
+        "tags": [
+          "katalog"
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar produk katalog aktif.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "produk": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "kode": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nama": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "kategori": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "subkategori": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "jalur": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          },
+                          "satuanJual": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "satuanProduksi": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "caraHitung": {
+                            "type": "string",
+                            "enum": [
+                              "LUAS_M2",
+                              "JUMLAH",
+                              "PENAWARAN"
+                            ]
+                          },
+                          "moq": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "kelipatanOrder": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "estimasiPengerjaan": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "DRAF",
+                              "PERLU_VERIFIKASI",
+                              "AKTIF",
+                              "NONAKTIF"
+                            ]
+                          },
+                          "bolehKasir": {
+                            "type": "boolean"
+                          },
+                          "punyaHargaResmi": {
+                            "type": "boolean"
+                          },
+                          "keteranganSatuan": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "varian": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "catatan": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "punyaHargaResmi": {
+                                  "type": "boolean"
+                                },
+                                "hargaSatuanRp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "tingkatHarga": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "minJumlah": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "maxJumlah": {
+                                        "anyOf": [
+                                          {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "hargaSatuanRp": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "minJumlah",
+                                      "maxJumlah",
+                                      "hargaSatuanRp"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "nama",
+                                "catatan",
+                                "punyaHargaResmi",
+                                "hargaSatuanRp",
+                                "tingkatHarga"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kode",
+                          "nama",
+                          "kategori",
+                          "subkategori",
+                          "jalur",
+                          "satuanJual",
+                          "satuanProduksi",
+                          "caraHitung",
+                          "moq",
+                          "kelipatanOrder",
+                          "estimasiPengerjaan",
+                          "status",
+                          "bolehKasir",
+                          "punyaHargaResmi",
+                          "keteranganSatuan",
+                          "varian"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "produk"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "daftar": {
+                    "value": {
+                      "produk": [
+                        {
+                          "id": "prd-p01",
+                          "kode": "P01",
+                          "nama": "Banner & Spanduk",
+                          "kategori": "Banner & Spanduk",
+                          "subkategori": "Cetak Outdoor",
+                          "jalur": "CETAK",
+                          "satuanJual": "M2",
+                          "satuanProduksi": "M2",
+                          "caraHitung": "LUAS_M2",
+                          "moq": 1,
+                          "kelipatanOrder": 1,
+                          "estimasiPengerjaan": "1–2 hari kerja",
+                          "status": "AKTIF",
+                          "bolehKasir": true,
+                          "punyaHargaResmi": true,
+                          "keteranganSatuan": "Dihitung dari luas (panjang × lebar dalam cm dikonversi ke m²)",
+                          "varian": [
+                            {
+                              "id": "var-p01-280",
+                              "nama": "Flexi China 280gr",
+                              "catatan": "Standar spanduk luar ruang",
+                              "punyaHargaResmi": true,
+                              "hargaSatuanRp": 25000,
+                              "tingkatHarga": [
+                                {
+                                  "minJumlah": 1,
+                                  "maxJumlah": null,
+                                  "hargaSatuanRp": 25000
+                                }
+                              ]
+                            },
+                            {
+                              "id": "var-p01-340",
+                              "nama": "Flexi Korea 340gr",
+                              "catatan": "Lebih tebal dan tahan cuaca",
+                              "punyaHargaResmi": true,
+                              "hargaSatuanRp": 35000,
+                              "tingkatHarga": [
+                                {
+                                  "minJumlah": 1,
+                                  "maxJumlah": null,
+                                  "hargaSatuanRp": 35000
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p03",
+                          "kode": "P03",
+                          "nama": "Stiker A3+ & Label",
+                          "kategori": "Stiker & Label",
+                          "subkategori": "Cetak Lembar A3+",
+                          "jalur": "CETAK",
+                          "satuanJual": "LEMBAR",
+                          "satuanProduksi": "LEMBAR",
+                          "caraHitung": "JUMLAH",
+                          "moq": 1,
+                          "kelipatanOrder": 1,
+                          "estimasiPengerjaan": "1 hari kerja",
+                          "status": "AKTIF",
+                          "bolehKasir": true,
+                          "punyaHargaResmi": true,
+                          "keteranganSatuan": "Harga per lembar A3+ sesuai rentang jumlah",
+                          "varian": [
+                            {
+                              "id": "var-p03-vinyl",
+                              "nama": "Stiker Vinyl A3+",
+                              "catatan": "Tahan air, cocok untuk label kemasan",
+                              "punyaHargaResmi": true,
+                              "hargaSatuanRp": 10000,
+                              "tingkatHarga": [
+                                {
+                                  "minJumlah": 1,
+                                  "maxJumlah": 9,
+                                  "hargaSatuanRp": 10000
+                                },
+                                {
+                                  "minJumlah": 10,
+                                  "maxJumlah": 49,
+                                  "hargaSatuanRp": 8000
+                                },
+                                {
+                                  "minJumlah": 50,
+                                  "maxJumlah": null,
+                                  "hargaSatuanRp": 6500
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p04",
+                          "kode": "P04",
+                          "nama": "Kaos Custom DTF",
+                          "kategori": "Apparel",
+                          "subkategori": "Sablon DTF",
+                          "jalur": "CETAK",
+                          "satuanJual": "PCS",
+                          "satuanProduksi": "PCS",
+                          "caraHitung": "JUMLAH",
+                          "moq": 2,
+                          "kelipatanOrder": 1,
+                          "estimasiPengerjaan": "2–3 hari kerja",
+                          "status": "AKTIF",
+                          "bolehKasir": true,
+                          "punyaHargaResmi": true,
+                          "keteranganSatuan": "MOQ DTF 2 pcs (sablon manual MOQ 12 pcs)",
+                          "varian": [
+                            {
+                              "id": "var-p04-dtf",
+                              "nama": "Cotton Combed 30s + DTF",
+                              "catatan": "Cetak DTF satuan minimal 2 pcs",
+                              "punyaHargaResmi": true,
+                              "hargaSatuanRp": 65000,
+                              "tingkatHarga": [
+                                {
+                                  "minJumlah": 2,
+                                  "maxJumlah": 11,
+                                  "hargaSatuanRp": 65000
+                                },
+                                {
+                                  "minJumlah": 12,
+                                  "maxJumlah": null,
+                                  "hargaSatuanRp": 58000
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-p07",
+                          "kode": "P07",
+                          "nama": "Nota & Kwitansi NCR",
+                          "kategori": "Dokumen & Cetak",
+                          "subkategori": "Nota",
+                          "jalur": "CETAK",
+                          "satuanJual": "BLOK",
+                          "satuanProduksi": "BLOK",
+                          "caraHitung": "JUMLAH",
+                          "moq": 40,
+                          "kelipatanOrder": 40,
+                          "estimasiPengerjaan": "3–5 hari kerja",
+                          "status": "AKTIF",
+                          "bolehKasir": true,
+                          "punyaHargaResmi": true,
+                          "keteranganSatuan": "1 blok = 50 lembar, minimal dan kelipatan 40 blok",
+                          "varian": [
+                            {
+                              "id": "var-p07-2ply",
+                              "nama": "NCR 2 Ply (1/2 Folio)",
+                              "catatan": "Isi 50 set per blok",
+                              "punyaHargaResmi": true,
+                              "hargaSatuanRp": 12000,
+                              "tingkatHarga": [
+                                {
+                                  "minJumlah": 40,
+                                  "maxJumlah": null,
+                                  "hargaSatuanRp": 12000
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "prd-w01",
+                          "kode": "W01",
+                          "nama": "Papan Nama & Neon Box",
+                          "kategori": "Workshop",
+                          "subkategori": "Signage",
+                          "jalur": "PROYEK",
+                          "satuanJual": "UNIT",
+                          "satuanProduksi": "UNIT",
+                          "caraHitung": "PENAWARAN",
+                          "moq": 1,
+                          "kelipatanOrder": 1,
+                          "estimasiPengerjaan": "3–7 hari kerja",
+                          "status": "AKTIF",
+                          "bolehKasir": false,
+                          "punyaHargaResmi": false,
+                          "keteranganSatuan": "Harga lewat penawaran sesuai survei dan spesifikasi lapangan",
+                          "varian": [
+                            {
+                              "id": "var-w01-neon",
+                              "nama": "Neon Box Akrilik 2 Sisi",
+                              "catatan": "Rangka besi hollow, lampu LED",
+                              "punyaHargaResmi": false,
+                              "hargaSatuanRp": null,
+                              "tingkatHarga": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: SESI_KEDALUWARSA, SESI_DICABUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "SESI_KEDALUWARSA",
+                        "SESI_DICABUT"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Galat: BASIS_DATA_TIDAK_TERSEDIA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "BASIS_DATA_TIDAK_TERSEDIA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/katalog/hitung": {
+      "post": {
+        "operationId": "katalog.hitungHarga",
+        "summary": "Hitung harga produk dari varian, ukuran (untuk luas m²), dan jumlah; tolak di bawah MOQ atau di luar kelipatan.",
+        "tags": [
+          "katalog"
+        ],
+        "responses": {
+          "200": {
+            "description": "Hasil perhitungan harga dalam bilangan bulat rupiah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kodeProduk": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "namaProduk": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "namaVarian": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "satuanJual": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "caraHitung": {
+                      "type": "string",
+                      "enum": [
+                        "LUAS_M2",
+                        "JUMLAH"
+                      ]
+                    },
+                    "jumlah": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "panjangCm": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lebarCm": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "luasM2PerUnit": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hargaSatuanRp": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "totalRp": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "aturanPembulatan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kodeProduk",
+                    "namaProduk",
+                    "namaVarian",
+                    "satuanJual",
+                    "caraHitung",
+                    "jumlah",
+                    "panjangCm",
+                    "lebarCm",
+                    "luasM2PerUnit",
+                    "hargaSatuanRp",
+                    "totalRp",
+                    "aturanPembulatan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "hitung-banner-berhasil": {
+                    "value": {
+                      "kodeProduk": "P01",
+                      "namaProduk": "Banner & Spanduk",
+                      "namaVarian": "Flexi China 280gr",
+                      "satuanJual": "M2",
+                      "caraHitung": "LUAS_M2",
+                      "jumlah": 1,
+                      "panjangCm": 300,
+                      "lebarCm": 100,
+                      "luasM2PerUnit": "3,00 m²",
+                      "hargaSatuanRp": 25000,
+                      "totalRp": 75000,
+                      "aturanPembulatan": "Ke rupiah terdekat (sementara, menunggu keputusan N4)"
+                    }
+                  },
+                  "hitung-stiker-berhasil": {
+                    "value": {
+                      "kodeProduk": "P03",
+                      "namaProduk": "Stiker A3+ & Label",
+                      "namaVarian": "Stiker Vinyl A3+",
+                      "satuanJual": "LEMBAR",
+                      "caraHitung": "JUMLAH",
+                      "jumlah": 10,
+                      "panjangCm": null,
+                      "lebarCm": null,
+                      "luasM2PerUnit": null,
+                      "hargaSatuanRp": 8000,
+                      "totalRp": 80000,
+                      "aturanPembulatan": "Ke rupiah terdekat (sementara, menunggu keputusan N4)"
+                    }
+                  },
+                  "hitung-nota-berhasil": {
+                    "value": {
+                      "kodeProduk": "P07",
+                      "namaProduk": "Nota & Kwitansi NCR",
+                      "namaVarian": "NCR 2 Ply (1/2 Folio)",
+                      "satuanJual": "BLOK",
+                      "caraHitung": "JUMLAH",
+                      "jumlah": 40,
+                      "panjangCm": null,
+                      "lebarCm": null,
+                      "luasM2PerUnit": null,
+                      "hargaSatuanRp": 12000,
+                      "totalRp": 480000,
+                      "aturanPembulatan": "Ke rupiah terdekat (sementara, menunggu keputusan N4)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "hitung-bawah-moq": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Jumlah minimal pesanan (MOQ) untuk produk ini adalah 2 pcs."
+                    }
+                  },
+                  "hitung-tanpa-harga": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Produk ini belum memiliki harga resmi; harga lewat penawaran."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: SESI_KEDALUWARSA, SESI_DICABUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "SESI_KEDALUWARSA",
+                        "SESI_DICABUT"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kodeProduk": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "varianId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "jumlah": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "panjangCm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lebarCm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kodeProduk",
+                  "varianId",
+                  "jumlah",
+                  "panjangCm",
+                  "lebarCm"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "hitung-banner-permintaan": {
+                  "value": {
+                    "kodeProduk": "P01",
+                    "varianId": "var-p01-280",
+                    "jumlah": 1,
+                    "panjangCm": 300,
+                    "lebarCm": 100
+                  }
+                },
+                "hitung-stiker-permintaan": {
+                  "value": {
+                    "kodeProduk": "P03",
+                    "varianId": "var-p03-vinyl",
+                    "jumlah": 10,
+                    "panjangCm": null,
+                    "lebarCm": null
+                  }
+                },
+                "hitung-nota-permintaan": {
+                  "value": {
+                    "kodeProduk": "P07",
+                    "varianId": "var-p07-2ply",
+                    "jumlah": 40,
+                    "panjangCm": null,
+                    "lebarCm": null
+                  }
                 }
               }
             }

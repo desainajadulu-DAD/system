@@ -1,0 +1,14 @@
+{
+  "kodeProduk": "P07",
+  "namaProduk": "Nota & Kwitansi NCR",
+  "namaVarian": "NCR 2 Ply (1/2 Folio)",
+  "satuanJual": "BLOK",
+  "caraHitung": "JUMLAH",
+  "jumlah": 40,
+  "panjangCm": null,
+  "lebarCm": null,
+  "luasM2PerUnit": null,
+  "hargaSatuanRp": 12000,
+  "totalRp": 480000,
+  "aturanPembulatan": "Ke rupiah terdekat (sementara, menunggu keputusan N4)"
+}

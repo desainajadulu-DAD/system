@@ -99,7 +99,7 @@ fun LayarSegera(judul: String, keterangan: String) {
  * di HP ini, jadi selalu dikonfirmasi dulu. [peran] `null` berarti kode peran belum dikenal aplikasi.
  */
 @Composable
-fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit) {
+fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit, onBukaKatalog: () -> Unit = {}) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
@@ -109,6 +109,17 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Text(
+                text = stringResource(R.string.lainnya_alat),
+                modifier =
+                Modifier.padding(top = TokenDad.Jarak.j5, bottom = TokenDad.Jarak.j2).semantics { heading() },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            BarisMenuLainnya(
+                teks = stringResource(R.string.lainnya_katalog),
+                onKlik = onBukaKatalog
+            )
             Text(
                 text = stringResource(R.string.lainnya_akun),
                 modifier =
@@ -154,6 +165,24 @@ private fun KepalaProfil(nama: String, peran: String) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+@Composable
+private fun BarisMenuLainnya(teks: String, onKlik: () -> Unit) {
+    Surface(
+        onClick = onKlik,
+        modifier = Modifier.fillMaxWidth().heightIn(min = TINGGI_BARIS),
+        shape = MaterialTheme.shapes.medium
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
+        ) {
+            Icon(painterResource(R.drawable.ikon_pesanan), contentDescription = null)
+            Text(text = teks, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

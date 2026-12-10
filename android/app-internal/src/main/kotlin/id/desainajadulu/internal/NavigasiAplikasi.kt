@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.fitur.kasir.layar.LayarKasir
+import id.desainajadulu.fitur.katalog.layar.LayarKatalog
 import id.desainajadulu.internal.layar.LayarBeranda
 import id.desainajadulu.internal.layar.LayarLainnya
 import id.desainajadulu.internal.layar.LayarSegera
@@ -62,7 +63,21 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                 }
             }
             navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
-                composable(Rute.LAINNYA) { LayarLainnya(pengguna, peran, onKeluarAkun) }
+                composable(Rute.LAINNYA) {
+                    LayarLainnya(
+                        pengguna = pengguna,
+                        peran = peran,
+                        onKeluarAkun = onKeluarAkun,
+                        onBukaKatalog = { pengendali.navigate(Rute.KATALOG) }
+                    )
+                }
+                composable(Rute.KATALOG) {
+                    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+                    LayarKatalog(
+                        onKembali = { pengendali.popBackStack() },
+                        repositori = aplikasi?.pabrikRepositori?.katalog()
+                    )
+                }
             }
         }
     }

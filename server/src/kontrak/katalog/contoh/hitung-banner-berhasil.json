@@ -1,0 +1,14 @@
+{
+  "kodeProduk": "P01",
+  "namaProduk": "Banner & Spanduk",
+  "namaVarian": "Flexi China 280gr",
+  "satuanJual": "M2",
+  "caraHitung": "LUAS_M2",
+  "jumlah": 1,
+  "panjangCm": 300,
+  "lebarCm": 100,
+  "luasM2PerUnit": "3,00 m²",
+  "hargaSatuanRp": 25000,
+  "totalRp": 75000,
+  "aturanPembulatan": "Ke rupiah terdekat (sementara, menunggu keputusan N4)"
+}

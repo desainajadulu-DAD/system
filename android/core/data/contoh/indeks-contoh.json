@@ -478,6 +478,63 @@
           "berkas": "kasir/indikator-berhasil.json"
         }
       ]
+    },
+    "katalog": {
+      "katalog.daftarProduk": [
+        {
+          "nama": "daftar",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/daftar-berhasil.json"
+        }
+      ],
+      "katalog.hitungHarga": [
+        {
+          "nama": "hitung-banner-permintaan",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-banner-permintaan.json"
+        },
+        {
+          "nama": "hitung-banner-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-banner-berhasil.json"
+        },
+        {
+          "nama": "hitung-stiker-permintaan",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-stiker-permintaan.json"
+        },
+        {
+          "nama": "hitung-stiker-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-stiker-berhasil.json"
+        },
+        {
+          "nama": "hitung-nota-permintaan",
+          "jenis": "permintaan",
+          "berkas": "katalog/hitung-nota-permintaan.json"
+        },
+        {
+          "nama": "hitung-nota-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "katalog/hitung-nota-berhasil.json"
+        },
+        {
+          "nama": "hitung-bawah-moq",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "katalog/hitung-bawah-moq.json"
+        },
+        {
+          "nama": "hitung-tanpa-harga",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "katalog/hitung-tanpa-harga.json"
+        }
+      ]
     }
   }
 }
