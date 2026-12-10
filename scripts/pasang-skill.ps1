@@ -57,13 +57,13 @@ $daftar = @('kerja-bertahap', 'prd-profesional', 'dad-postgres',
     'vercel-react-best-practices', 'supabase-postgres-best-practices', 'database-migrations',
     'postgresql-table-design', 'postgresql-code-review', 'security-and-hardening',
     'accessibility-engineering', 'ci-cd-and-automation', 'observability-and-instrumentation',
-    'security-audit', 'diagram-design', 'motion-dev-animations', 'token-saver-claude-code', 'unslop-anything')
+    'security-audit', 'diagram-design', 'motion-dev-animations', 'token-saver-claude-code', 'unslop-anything', 'keputusan-mandiri')
 foreach ($skill in $daftar) {
     if (Test-Path ".claude\skills\$skill\SKILL.md") { Ok $skill } else { Salah "$skill tidak ditemukan (jalankan git pull)" }
 }
 
 if ($script:gagal -eq 0) {
-    Write-Host "`nSemua siap: 4 plugin dan 17 skill. Tutup lalu buka ulang Claude Code, kemudian ketik /plugin untuk memeriksa." -ForegroundColor Green
+    Write-Host "`nSemua siap: 4 plugin dan 18 skill. Tutup lalu buka ulang Claude Code, kemudian ketik /plugin untuk memeriksa." -ForegroundColor Green
 } else {
     Write-Host "`n$($script:gagal) langkah gagal. Baca pesan di atas, perbaiki, lalu jalankan ulang skrip ini." -ForegroundColor Yellow
     exit 1
