@@ -20,6 +20,9 @@
     },
     {
       "name": "persetujuan"
+    },
+    {
+      "name": "kasir"
     }
   ],
   "paths": {
@@ -7443,6 +7446,2561 @@
                     "keputusan": "TOLAK",
                     "alasan": "Diskon melebihi margin; tawarkan bonus pemasangan saja."
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/sesi-aktif": {
+      "get": {
+        "operationId": "sesiKasirAktif",
+        "summary": "Sesi kasir yang sedang dibuka",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesi aktif atau null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sesi": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "DIBUKA",
+                                "DITUTUP",
+                                "TERVERIFIKASI"
+                              ]
+                            },
+                            "kasir": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "nama"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "dibukaPada": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "saldoAwalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "ringkasan": {
+                              "type": "object",
+                              "properties": {
+                                "jumlahTransaksi": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "tunaiMasukRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "nonTunaiMenungguRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "seharusnyaDiLaciRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "jumlahTransaksi",
+                                "tunaiMasukRp",
+                                "nonTunaiMenungguRp",
+                                "seharusnyaDiLaciRp"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "penutupan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "rincianPecahan": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "pecahanRp": {
+                                            "anyOf": [
+                                              {
+                                                "type": "number",
+                                                "const": 100000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 50000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 20000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 10000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 5000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 2000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 1000
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 500
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 200
+                                              },
+                                              {
+                                                "type": "number",
+                                                "const": 100
+                                              }
+                                            ]
+                                          },
+                                          "jumlah": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          }
+                                        },
+                                        "required": [
+                                          "pecahanRp",
+                                          "jumlah"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "uangFisikRp": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "selisihRp": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "alasanSelisih": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 500
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "ditutupOleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "ditutupPada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "rincianPecahan",
+                                    "uangFisikRp",
+                                    "selisihRp",
+                                    "alasanSelisih",
+                                    "ditutupOleh",
+                                    "ditutupPada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "verifikasi": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    "catatan": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 500
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada",
+                                    "catatan"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "status",
+                            "kasir",
+                            "dibukaPada",
+                            "saldoAwalRp",
+                            "ringkasan",
+                            "penutupan",
+                            "verifikasi"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sesi"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "buka": {
+                    "value": {
+                      "sesi": {
+                        "id": "ksr-contoh-0001",
+                        "nomor": "KSR-CONTOH-20261210-01",
+                        "status": "DIBUKA",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibukaPada": "2026-12-10T08:05:00+07:00",
+                        "saldoAwalRp": 200000,
+                        "ringkasan": {
+                          "jumlahTransaksi": 2,
+                          "tunaiMasukRp": 105000,
+                          "nonTunaiMenungguRp": 25000,
+                          "seharusnyaDiLaciRp": 305000
+                        },
+                        "penutupan": null,
+                        "verifikasi": null
+                      }
+                    }
+                  },
+                  "kosong": {
+                    "value": {
+                      "sesi": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akses-ditolak": {
+                    "value": {
+                      "kode": "AKSES_DITOLAK",
+                      "pesan": "Peran Anda tidak membuka kasir."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/sesi": {
+      "post": {
+        "operationId": "bukaKasir",
+        "summary": "Buka kasir dengan saldo awal",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "201": {
+            "description": "Sesi kasir dibuka",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sesi": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "DIBUKA",
+                            "DITUTUP",
+                            "TERVERIFIKASI"
+                          ]
+                        },
+                        "kasir": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dibukaPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "saldoAwalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "ringkasan": {
+                          "type": "object",
+                          "properties": {
+                            "jumlahTransaksi": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "tunaiMasukRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "nonTunaiMenungguRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "seharusnyaDiLaciRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "jumlahTransaksi",
+                            "tunaiMasukRp",
+                            "nonTunaiMenungguRp",
+                            "seharusnyaDiLaciRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "penutupan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "rincianPecahan": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "pecahanRp": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "const": 100000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 50000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 20000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 10000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 5000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 2000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 1000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 500
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 200
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 100
+                                          }
+                                        ]
+                                      },
+                                      "jumlah": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "pecahanRp",
+                                      "jumlah"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "uangFisikRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "selisihRp": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "alasanSelisih": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "ditutupOleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "ditutupPada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "rincianPecahan",
+                                "uangFisikRp",
+                                "selisihRp",
+                                "alasanSelisih",
+                                "ditutupOleh",
+                                "ditutupPada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "verifikasi": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada",
+                                "catatan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "status",
+                        "kasir",
+                        "dibukaPada",
+                        "saldoAwalRp",
+                        "ringkasan",
+                        "penutupan",
+                        "verifikasi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "sesi"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "sesi": {
+                        "id": "ksr-contoh-0001",
+                        "nomor": "KSR-CONTOH-20261210-01",
+                        "status": "DIBUKA",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibukaPada": "2026-12-10T08:05:00+07:00",
+                        "saldoAwalRp": 200000,
+                        "ringkasan": {
+                          "jumlahTransaksi": 0,
+                          "tunaiMasukRp": 0,
+                          "nonTunaiMenungguRp": 0,
+                          "seharusnyaDiLaciRp": 200000
+                        },
+                        "penutupan": null,
+                        "verifikasi": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: KASIR_SUDAH_DIBUKA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "KASIR_SUDAH_DIBUKA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "sudah-dibuka": {
+                    "value": {
+                      "kode": "KASIR_SUDAH_DIBUKA",
+                      "pesan": "Kasir sudah dibuka. Tutup kasir yang sedang berjalan dulu."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "saldoAwalRp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "saldoAwalRp"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "8f1c2d3e-4b5a-4c6d-8e7f-901a2b3c4d5e",
+                    "saldoAwalRp": 200000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/transaksi": {
+      "post": {
+        "operationId": "buatTransaksiKasir",
+        "summary": "Catat transaksi kasir",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "201": {
+            "description": "Transaksi tercatat dengan salinan harga",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "transaksi": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sesiId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kasir": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "baris": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kodeProduk": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "varian": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "hargaSatuanRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "jumlah": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "subtotalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "kodeProduk",
+                              "nama",
+                              "varian",
+                              "satuan",
+                              "hargaSatuanRp",
+                              "jumlah",
+                              "subtotalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "totalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "metode": {
+                          "type": "string",
+                          "enum": [
+                            "TUNAI",
+                            "QRIS",
+                            "TRANSFER"
+                          ]
+                        },
+                        "diterimaRp": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "kembalianRp": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "LUNAS",
+                            "MENUNGGU_VERIFIKASI"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "sesiId",
+                        "kasir",
+                        "dibuatPada",
+                        "baris",
+                        "totalRp",
+                        "metode",
+                        "diterimaRp",
+                        "kembalianRp",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "transaksi"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tunai": {
+                    "value": {
+                      "transaksi": {
+                        "id": "trx-contoh-0001",
+                        "nomor": "KSR-CONTOH-0001",
+                        "sesiId": "ksr-contoh-0001",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibuatPada": "2026-12-10T09:12:00+07:00",
+                        "baris": [
+                          {
+                            "kodeProduk": "CTH-STP-01",
+                            "nama": "Stempel Flash",
+                            "varian": "Persegi 3×5 cm",
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 75000,
+                            "jumlah": 1,
+                            "subtotalRp": 75000
+                          },
+                          {
+                            "kodeProduk": "CTH-IDC-01",
+                            "nama": "ID Card Instan",
+                            "varian": "PVC 0,76 mm, 1 sisi",
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 15000,
+                            "jumlah": 2,
+                            "subtotalRp": 30000
+                          }
+                        ],
+                        "totalRp": 105000,
+                        "metode": "TUNAI",
+                        "diterimaRp": 150000,
+                        "kembalianRp": 45000,
+                        "status": "LUNAS"
+                      }
+                    }
+                  },
+                  "qris": {
+                    "value": {
+                      "transaksi": {
+                        "id": "trx-contoh-0002",
+                        "nomor": "KSR-CONTOH-0002",
+                        "sesiId": "ksr-contoh-0001",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibuatPada": "2026-12-10T10:40:00+07:00",
+                        "baris": [
+                          {
+                            "kodeProduk": "CTH-STK-01",
+                            "nama": "Stiker Vinyl",
+                            "varian": "A3, potong kiss-cut",
+                            "satuan": "lembar",
+                            "hargaSatuanRp": 25000,
+                            "jumlah": 1,
+                            "subtotalRp": 25000
+                          }
+                        ],
+                        "totalRp": 25000,
+                        "metode": "QRIS",
+                        "diterimaRp": null,
+                        "kembalianRp": null,
+                        "status": "MENUNGGU_VERIFIKASI"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "uang-kurang": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Uang diterima kurang Rp 5.000."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: KASIR_BELUM_DIBUKA, SESI_KASIR_SUDAH_DITUTUP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "KASIR_BELUM_DIBUKA",
+                        "SESI_KASIR_SUDAH_DITUTUP"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "kasir-belum-dibuka": {
+                    "value": {
+                      "kode": "KASIR_BELUM_DIBUKA",
+                      "pesan": "Kasir belum dibuka. Buka kasir dengan saldo awal dulu."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "sesiId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "baris": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kodeProduk": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "jumlah": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100000
+                        }
+                      },
+                      "required": [
+                        "kodeProduk",
+                        "jumlah"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "metode": {
+                    "type": "string",
+                    "enum": [
+                      "TUNAI",
+                      "QRIS",
+                      "TRANSFER"
+                    ]
+                  },
+                  "diterimaRp": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "sesiId",
+                  "baris",
+                  "metode",
+                  "diterimaRp"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan-tunai": {
+                  "value": {
+                    "kunciIdempotensi": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+                    "sesiId": "ksr-contoh-0001",
+                    "baris": [
+                      {
+                        "kodeProduk": "CTH-STP-01",
+                        "jumlah": 1
+                      },
+                      {
+                        "kodeProduk": "CTH-IDC-01",
+                        "jumlah": 2
+                      }
+                    ],
+                    "metode": "TUNAI",
+                    "diterimaRp": 150000
+                  }
+                },
+                "permintaan-qris": {
+                  "value": {
+                    "kunciIdempotensi": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                    "sesiId": "ksr-contoh-0001",
+                    "baris": [
+                      {
+                        "kodeProduk": "CTH-STK-01",
+                        "jumlah": 1
+                      }
+                    ],
+                    "metode": "QRIS",
+                    "diterimaRp": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/sesi/{id}/tutup": {
+      "post": {
+        "operationId": "tutupKasir",
+        "summary": "Tutup kasir dengan hasil hitung uang",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesi ditutup, menunggu verifikasi Manager",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sesi": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "DIBUKA",
+                            "DITUTUP",
+                            "TERVERIFIKASI"
+                          ]
+                        },
+                        "kasir": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dibukaPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "saldoAwalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "ringkasan": {
+                          "type": "object",
+                          "properties": {
+                            "jumlahTransaksi": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "tunaiMasukRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "nonTunaiMenungguRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "seharusnyaDiLaciRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "jumlahTransaksi",
+                            "tunaiMasukRp",
+                            "nonTunaiMenungguRp",
+                            "seharusnyaDiLaciRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "penutupan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "rincianPecahan": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "pecahanRp": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "const": 100000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 50000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 20000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 10000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 5000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 2000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 1000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 500
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 200
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 100
+                                          }
+                                        ]
+                                      },
+                                      "jumlah": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "pecahanRp",
+                                      "jumlah"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "uangFisikRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "selisihRp": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "alasanSelisih": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "ditutupOleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "ditutupPada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "rincianPecahan",
+                                "uangFisikRp",
+                                "selisihRp",
+                                "alasanSelisih",
+                                "ditutupOleh",
+                                "ditutupPada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "verifikasi": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada",
+                                "catatan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "status",
+                        "kasir",
+                        "dibukaPada",
+                        "saldoAwalRp",
+                        "ringkasan",
+                        "penutupan",
+                        "verifikasi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "sesi"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "sesi": {
+                        "id": "ksr-contoh-0001",
+                        "nomor": "KSR-CONTOH-20261210-01",
+                        "status": "DITUTUP",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibukaPada": "2026-12-10T08:05:00+07:00",
+                        "saldoAwalRp": 200000,
+                        "ringkasan": {
+                          "jumlahTransaksi": 2,
+                          "tunaiMasukRp": 105000,
+                          "nonTunaiMenungguRp": 25000,
+                          "seharusnyaDiLaciRp": 305000
+                        },
+                        "penutupan": {
+                          "rincianPecahan": [
+                            {
+                              "pecahanRp": 100000,
+                              "jumlah": 2
+                            },
+                            {
+                              "pecahanRp": 50000,
+                              "jumlah": 1
+                            },
+                            {
+                              "pecahanRp": 20000,
+                              "jumlah": 2
+                            },
+                            {
+                              "pecahanRp": 10000,
+                              "jumlah": 1
+                            },
+                            {
+                              "pecahanRp": 2000,
+                              "jumlah": 2
+                            }
+                          ],
+                          "uangFisikRp": 304000,
+                          "selisihRp": -1000,
+                          "alasanSelisih": "Kembalian pelanggan stempel terlebih Rp 1.000; sudah dicek ulang dengan struk.",
+                          "ditutupOleh": {
+                            "id": "usr-ayura",
+                            "nama": "Ayura"
+                          },
+                          "ditutupPada": "2026-12-10T20:02:00+07:00"
+                        },
+                        "verifikasi": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tanpa-alasan": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Alasan selisih wajib diisi karena hasil hitung kurang Rp 1.000."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: SESI_KASIR_SUDAH_DITUTUP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "SESI_KASIR_SUDAH_DITUTUP"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "sudah-ditutup": {
+                    "value": {
+                      "kode": "SESI_KASIR_SUDAH_DITUTUP",
+                      "pesan": "Sesi kasir ini sudah ditutup dan tidak bisa diubah."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "rincianPecahan": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "pecahanRp": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 100000
+                            },
+                            {
+                              "type": "number",
+                              "const": 50000
+                            },
+                            {
+                              "type": "number",
+                              "const": 20000
+                            },
+                            {
+                              "type": "number",
+                              "const": 10000
+                            },
+                            {
+                              "type": "number",
+                              "const": 5000
+                            },
+                            {
+                              "type": "number",
+                              "const": 2000
+                            },
+                            {
+                              "type": "number",
+                              "const": 1000
+                            },
+                            {
+                              "type": "number",
+                              "const": 500
+                            },
+                            {
+                              "type": "number",
+                              "const": 200
+                            },
+                            {
+                              "type": "number",
+                              "const": 100
+                            }
+                          ]
+                        },
+                        "jumlah": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000
+                        }
+                      },
+                      "required": [
+                        "pecahanRp",
+                        "jumlah"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "uangFisikRp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alasanSelisih": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "rincianPecahan",
+                  "uangFisikRp",
+                  "alasanSelisih"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+                    "rincianPecahan": [
+                      {
+                        "pecahanRp": 100000,
+                        "jumlah": 2
+                      },
+                      {
+                        "pecahanRp": 50000,
+                        "jumlah": 1
+                      },
+                      {
+                        "pecahanRp": 20000,
+                        "jumlah": 2
+                      },
+                      {
+                        "pecahanRp": 10000,
+                        "jumlah": 1
+                      },
+                      {
+                        "pecahanRp": 2000,
+                        "jumlah": 2
+                      }
+                    ],
+                    "uangFisikRp": 304000,
+                    "alasanSelisih": "Kembalian pelanggan stempel terlebih Rp 1.000; sudah dicek ulang dengan struk."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/sesi/{id}/verifikasi": {
+      "post": {
+        "operationId": "verifikasiTutupKasir",
+        "summary": "Verifikasi tutup kasir",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesi terverifikasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sesi": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "DIBUKA",
+                            "DITUTUP",
+                            "TERVERIFIKASI"
+                          ]
+                        },
+                        "kasir": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dibukaPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "saldoAwalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "ringkasan": {
+                          "type": "object",
+                          "properties": {
+                            "jumlahTransaksi": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "tunaiMasukRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "nonTunaiMenungguRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "seharusnyaDiLaciRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "jumlahTransaksi",
+                            "tunaiMasukRp",
+                            "nonTunaiMenungguRp",
+                            "seharusnyaDiLaciRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "penutupan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "rincianPecahan": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "pecahanRp": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "const": 100000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 50000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 20000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 10000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 5000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 2000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 1000
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 500
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 200
+                                          },
+                                          {
+                                            "type": "number",
+                                            "const": 100
+                                          }
+                                        ]
+                                      },
+                                      "jumlah": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "pecahanRp",
+                                      "jumlah"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "uangFisikRp": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "selisihRp": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "alasanSelisih": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "ditutupOleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "ditutupPada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "rincianPecahan",
+                                "uangFisikRp",
+                                "selisihRp",
+                                "alasanSelisih",
+                                "ditutupOleh",
+                                "ditutupPada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "verifikasi": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada",
+                                "catatan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "status",
+                        "kasir",
+                        "dibukaPada",
+                        "saldoAwalRp",
+                        "ringkasan",
+                        "penutupan",
+                        "verifikasi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "sesi"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "sesi": {
+                        "id": "ksr-contoh-0001",
+                        "nomor": "KSR-CONTOH-20261210-01",
+                        "status": "TERVERIFIKASI",
+                        "kasir": {
+                          "id": "usr-ayura",
+                          "nama": "Ayura"
+                        },
+                        "dibukaPada": "2026-12-10T08:05:00+07:00",
+                        "saldoAwalRp": 200000,
+                        "ringkasan": {
+                          "jumlahTransaksi": 2,
+                          "tunaiMasukRp": 105000,
+                          "nonTunaiMenungguRp": 25000,
+                          "seharusnyaDiLaciRp": 305000
+                        },
+                        "penutupan": {
+                          "rincianPecahan": [
+                            {
+                              "pecahanRp": 100000,
+                              "jumlah": 2
+                            },
+                            {
+                              "pecahanRp": 50000,
+                              "jumlah": 1
+                            },
+                            {
+                              "pecahanRp": 20000,
+                              "jumlah": 2
+                            },
+                            {
+                              "pecahanRp": 10000,
+                              "jumlah": 1
+                            },
+                            {
+                              "pecahanRp": 2000,
+                              "jumlah": 2
+                            }
+                          ],
+                          "uangFisikRp": 304000,
+                          "selisihRp": -1000,
+                          "alasanSelisih": "Kembalian pelanggan stempel terlebih Rp 1.000; sudah dicek ulang dengan struk.",
+                          "ditutupOleh": {
+                            "id": "usr-ayura",
+                            "nama": "Ayura"
+                          },
+                          "ditutupPada": "2026-12-10T20:02:00+07:00"
+                        },
+                        "verifikasi": {
+                          "oleh": {
+                            "id": "usr-ananda",
+                            "nama": "Ananda"
+                          },
+                          "pada": "2026-12-10T20:30:00+07:00",
+                          "catatan": "Selisih sesuai struk KSR-CONTOH-0001."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK, TIDAK_BOLEH_MENYETUJUI_SENDIRI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK",
+                        "TIDAK_BOLEH_MENYETUJUI_SENDIRI"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "diri-sendiri": {
+                    "value": {
+                      "kode": "TIDAK_BOLEH_MENYETUJUI_SENDIRI",
+                      "pesan": "Tutup kasir harus diverifikasi orang lain, bukan pencatatnya."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "catatan": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "catatan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "catatan": "Selisih sesuai struk KSR-CONTOH-0001."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/indikator": {
+      "get": {
+        "operationId": "indikatorKasir",
+        "summary": "Indikator layar kasir",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Jumlah pesanan siap diambil dan jatuh tempo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "indikator": {
+                      "type": "object",
+                      "properties": {
+                        "siapDiambil": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "jatuhTempoHariIni": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "pesananSiap": {
+                          "maxItems": 5,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "pelanggan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ringkasan": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "nomor",
+                              "pelanggan",
+                              "ringkasan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "siapDiambil",
+                        "jatuhTempoHariIni",
+                        "pesananSiap"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "indikator"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "indikator": {
+                        "siapDiambil": 3,
+                        "jatuhTempoHariIni": 1,
+                        "pesananSiap": [
+                          {
+                            "nomor": "CONTOH-001",
+                            "pelanggan": "Pelanggan Contoh A",
+                            "ringkasan": "Stempel Flash 2 pcs"
+                          },
+                          {
+                            "nomor": "CONTOH-002",
+                            "pelanggan": "Pelanggan Contoh B",
+                            "ringkasan": "ID Card Instan 10 pcs"
+                          },
+                          {
+                            "nomor": "CONTOH-003",
+                            "pelanggan": "Pelanggan Contoh C",
+                            "ringkasan": "Stiker Vinyl 5 lembar"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
                 }
               }
             }
