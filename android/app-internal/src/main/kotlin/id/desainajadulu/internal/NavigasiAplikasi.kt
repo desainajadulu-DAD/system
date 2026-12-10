@@ -12,6 +12,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
+import id.desainajadulu.fitur.kasir.layar.LayarKasir
 import id.desainajadulu.internal.layar.LayarBeranda
 import id.desainajadulu.internal.layar.LayarLainnya
 import id.desainajadulu.internal.layar.LayarSegera
@@ -45,9 +46,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
             grafPesanan(pengendali, tampilkanPesan)
             navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
-                composable(Rute.KASIR) {
-                    LayarSegera(stringResource(R.string.menu_kasir), stringResource(R.string.kasir_keterangan))
-                }
+                composable(Rute.KASIR) { LayarKasir(onPesan = { pesan -> tampilkanPesan(VisualSnackbarDad(pesan)) }) }
             }
             navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
                 composable(Rute.PRODUKSI) {

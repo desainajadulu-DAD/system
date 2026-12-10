@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kasir_judul">Kasir</string>
+    <string name="kasir_label_data_contoh">Data contoh · harga bukan harga resmi</string>
+
+    <!-- Buka kasir (KSR-01) -->
+    <string name="kasir_buka_judul">Kasir belum dibuka</string>
+    <string name="kasir_buka_keterangan">Hitung uang di laci, lalu isi saldo awal. Transaksi tunai baru bisa dicatat setelah kasir dibuka.</string>
+    <string name="kasir_buka_saldo">Saldo awal (hasil hitung)</string>
+    <string name="kasir_buka_petunjuk">Isi 0 bila laci kosong</string>
+    <string name="kasir_buka_tombol">Buka kasir</string>
+    <string name="kasir_buka_alasan">Isi saldo awal dulu</string>
+    <string name="kasir_status_buka">Kasir buka · saldo awal %1$s</string>
+
+    <!-- Produk -->
+    <string name="kasir_cari_label">Cari produk</string>
+    <string name="kasir_kategori">Kategori produk</string>
+    <string name="kasir_produk_kosong_judul">Produk tidak ditemukan</string>
+    <string name="kasir_produk_kosong_keterangan">Coba kata lain atau pilih kategori Semua.</string>
+    <string name="kasir_produk_kosong_aksi">Tampilkan semua</string>
+    <string name="kasir_harga_per">%1$s / %2$s</string>
+    <string name="kasir_minimal">Min. %1$d %2$s</string>
+    <string name="kasir_di_keranjang">%1$d di keranjang</string>
+    <string name="kasir_tambah_ke_keranjang">Tambah %1$s %2$s ke keranjang</string>
+
+    <!-- Keranjang -->
+    <string name="kasir_keranjang_judul">Keranjang</string>
+    <string name="kasir_keranjang_kosong_judul">Keranjang masih kosong</string>
+    <string name="kasir_keranjang_kosong_keterangan">Ketuk produk di kiri untuk menambahkannya.</string>
+    <string name="kasir_ringkasan_barang">%1$d barang</string>
+    <string name="kasir_lihat_keranjang">Lihat keranjang</string>
+    <string name="kasir_kurangi">Kurangi %1$s</string>
+    <string name="kasir_tambahi">Tambah %1$s</string>
+    <string name="kasir_hapus_singkat">Hapus</string>
+    <string name="kasir_kembali">Kembali</string>
+    <string name="kasir_hapus">Hapus %1$s dari keranjang</string>
+    <string name="kasir_jumlah_satuan">%1$d %2$s</string>
+    <string name="kasir_galat_moq">Minimal %1$d %2$s untuk produk ini</string>
+    <string name="kasir_total">Total</string>
+    <string name="kasir_bayar_tombol">Bayar %1$s</string>
+    <string name="kasir_bayar_alasan_kosong">Keranjang masih kosong</string>
+    <string name="kasir_bayar_alasan_moq">Ada produk yang belum memenuhi jumlah minimal</string>
+
+    <!-- Bayar -->
+    <string name="kasir_bayar_judul">Pembayaran</string>
+    <string name="kasir_kembali_ke_keranjang">Kembali ke keranjang</string>
+    <string name="kasir_metode">Metode bayar</string>
+    <string name="kasir_metode_tunai">Tunai</string>
+    <string name="kasir_metode_qris">QRIS</string>
+    <string name="kasir_metode_transfer">Transfer</string>
+    <string name="kasir_diterima">Uang diterima</string>
+    <string name="kasir_uang_pas">Uang pas</string>
+    <string name="kasir_kembalian">Kembalian</string>
+    <string name="kasir_galat_kurang">Uang diterima kurang %1$s</string>
+    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\" sampai dicocokkan dengan mutasi rekening.</string>
+    <string name="kasir_selesaikan">Selesaikan pembayaran</string>
+    <string name="kasir_selesaikan_alasan">Isi uang diterima yang cukup</string>
+
+    <!-- Selesai -->
+    <string name="kasir_selesai_judul">Pembayaran tercatat</string>
+    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi</string>
+    <string name="kasir_selesai_lunas">Lunas tunai</string>
+    <string name="kasir_cetak_struk">Cetak struk</string>
+    <string name="kasir_cetak_belum">Printer struk belum disambungkan. Pengaturan printer menyusul.</string>
+    <string name="kasir_transaksi_baru">Transaksi baru</string>
+
+    <!-- Kembali dari transaksi belum selesai -->
+    <string name="kasir_tinggalkan_judul">Tinggalkan transaksi?</string>
+    <string name="kasir_tinggalkan_isi">Keranjang berisi %1$d barang belum dibayar. Barang di keranjang akan dihapus.</string>
+    <string name="kasir_tinggalkan_ya">Tinggalkan</string>
+</resources>

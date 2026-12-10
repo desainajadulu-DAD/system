@@ -1,0 +1,88 @@
+package id.desainajadulu.fitur.kasir.model
+
+/**
+ * Produk yang boleh dijual di kasir (KSR-02): satu baris = satu varian siap jual.
+ * Uang selalu bilangan bulat rupiah (`Long`), tidak pernah pecahan (CLAUDE.md bagian 6).
+ *
+ * @property moq jumlah minimal pembelian (MOQ) dalam [satuan]; keranjang menolak bayar bila kurang.
+ */
+data class ProdukKasir(
+    val kode: String,
+    val nama: String,
+    val varian: String,
+    val kategori: String,
+    val satuan: String,
+    val hargaRp: Long,
+    val moq: Int = 1
+) {
+    init {
+        require(hargaRp >= 0) { "Harga tidak boleh negatif" }
+        require(moq >= 1) { "MOQ minimal 1" }
+    }
+}
+
+/** Satu baris keranjang. Menyimpan salinan produk saat ditambahkan (snapshot harga, CLAUDE.md bagian 6). */
+data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int) {
+    val subtotalRp: Long get() = produk.hargaRp * jumlah
+
+    /** `true` bila jumlah belum mencapai MOQ. */
+    val kurangDariMoq: Boolean get() = jumlah < produk.moq
+}
+
+/**
+ * Keranjang kasir yang tidak bisa diubah langsung (immutable): setiap perubahan menghasilkan keranjang baru,
+ * sehingga aman disimpan di `StateFlow` dan mudah dites.
+ */
+data class Keranjang(val baris: List<BarisKeranjang> = emptyList()) {
+    val totalRp: Long get() = baris.sumOf { it.subtotalRp }
+    val jumlahBarang: Int get() = baris.sumOf { it.jumlah }
+    val kosong: Boolean get() = baris.isEmpty()
+
+    /** Bisa dibayar bila tidak kosong dan semua baris memenuhi MOQ. */
+    val siapDibayar: Boolean get() = !kosong && baris.none { it.kurangDariMoq }
+
+    fun jumlahDari(kode: String): Int = baris.firstOrNull { it.produk.kode == kode }?.jumlah ?: 0
+
+    /** Menambah satu satuan. Produk baru langsung masuk sebanyak MOQ-nya agar tidak perlu diketuk berkali-kali. */
+    fun tambah(produk: ProdukKasir): Keranjang {
+        val ada = baris.any { it.produk.kode == produk.kode }
+        return if (ada) {
+            ubahJumlah(produk.kode, jumlahDari(produk.kode) + 1)
+        } else {
+            copy(baris = baris + BarisKeranjang(produk, produk.moq))
+        }
+    }
+
+    /** Mengganti jumlah; jumlah 0 atau kurang menghapus baris. */
+    fun ubahJumlah(kode: String, jumlah: Int): Keranjang = if (jumlah <= 0) {
+        hapus(kode)
+    } else {
+        copy(baris = baris.map { if (it.produk.kode == kode) it.copy(jumlah = jumlah) else it })
+    }
+
+    fun hapus(kode: String): Keranjang = copy(baris = baris.filterNot { it.produk.kode == kode })
+}
+
+/** Cara bayar di kasir. Non-tunai dicatat menunggu verifikasi mutasi (`docs/alur-pembayaran.md`). */
+enum class MetodeBayar { TUNAI, QRIS, TRANSFER }
+
+object HitungBayar {
+    private const val PECAHAN_BULAT = 50_000L
+
+    /** Kembalian tunai; `null` bila uang diterima kurang dari total atau belum diisi. */
+    fun kembalian(totalRp: Long, diterimaRp: Long?): Long? =
+        diterimaRp?.takeIf { it >= totalRp }?.let { it - totalRp }
+
+    /**
+     * Saran nominal uang diterima untuk tombol cepat: uang pas, lalu pembulatan ke atas kelipatan
+     * Rp 50.000 dan Rp 100.000. Ini perhitungan, bukan angka bisnis.
+     */
+    fun saranNominal(totalRp: Long): List<Long> {
+        if (totalRp <= 0) return emptyList()
+        val keAtas50 = bulatkanKeAtas(totalRp, PECAHAN_BULAT)
+        val keAtas100 = bulatkanKeAtas(totalRp, PECAHAN_BULAT * 2)
+        return listOf(totalRp, keAtas50, keAtas100).distinct()
+    }
+
+    private fun bulatkanKeAtas(nilai: Long, kelipatan: Long): Long = ((nilai + kelipatan - 1) / kelipatan) * kelipatan
+}

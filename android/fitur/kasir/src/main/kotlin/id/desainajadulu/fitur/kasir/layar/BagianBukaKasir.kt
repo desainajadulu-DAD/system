@@ -1,0 +1,72 @@
+package id.desainajadulu.fitur.kasir.layar
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.KartuDad
+import id.desainajadulu.core.desain.komponen.KolomRupiah
+import id.desainajadulu.core.desain.komponen.TombolUtama
+import id.desainajadulu.fitur.kasir.R
+
+private val LEBAR_MAKSIMAL_FORMULIR = 480.dp
+
+/** Buka kasir dengan saldo awal hasil hitung (KSR-01). Tanpa kasir dibuka tidak ada transaksi tunai. */
+@Composable
+fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
+    var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
+    Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+        KartuDad(modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_FORMULIR).padding(TokenDad.Jarak.j4)) {
+            Text(stringResource(R.string.kasir_buka_judul), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.kasir_buka_keterangan),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = TokenDad.Jarak.j2)
+            )
+            KolomRupiah(
+                nilai = saldo,
+                onNilaiBerubah = { saldo = it },
+                label = stringResource(R.string.kasir_buka_saldo),
+                petunjuk = stringResource(R.string.kasir_buka_petunjuk),
+                modifier = Modifier.fillMaxWidth()
+            )
+            TombolUtama(
+                teks = stringResource(R.string.kasir_buka_tombol),
+                onKlik = { saldo?.let(onBuka) },
+                aktif = saldo != null,
+                alasanNonaktif = stringResource(R.string.kasir_buka_alasan),
+                modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j4)
+            )
+        }
+    }
+}
+
+/** Penanda bahwa layar masih memakai data contoh, agar harga contoh tidak dikira harga resmi. */
+@Composable
+internal fun LabelDataContoh(modifier: Modifier = Modifier) {
+    Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small, modifier = modifier) {
+        Text(
+            stringResource(R.string.kasir_label_data_contoh),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j2, vertical = TokenDad.Jarak.j1)
+        )
+    }
+}
+
