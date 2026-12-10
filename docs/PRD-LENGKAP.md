@@ -2946,6 +2946,9 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 95 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
 | 96 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
 | 97 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 98 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
+| 99 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
+| 100 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
 
 ---
 
@@ -3939,6 +3942,47 @@ Kriteria selesai:
 - [ ] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-070, TASK-117
 
+#### TASK-120: Pindai QR nomor pesanan di kasir
+Fitur: F-070 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Kasir menemukan pesanan dengan memindai QR di nota atau tautan status, tanpa mengetik nomor.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/kasir/`, nota dan tautan status
+Langkah:
+1. QR berisi nomor pesanan saja (bukan data pribadi) dicetak di nota dan tautan status.
+2. Pindai dengan kamera di layar kasir; nomor tidak dikenal menampilkan pesan jelas.
+3. Izin kamera diminta saat dipakai; tanpa izin, kasir tetap bisa mengetik nomor.
+Kriteria selesai:
+- [ ] QR rusak atau asing tidak membuka pesanan lain
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-116
+
+#### TASK-121: Widget layar depan: omzet hari ini untuk Owner
+Fitur: F-076 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Owner melihat omzet dan DP menunggu verifikasi hari ini tanpa membuka aplikasi.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/app-internal/`
+Langkah:
+1. Widget (Jetpack Glance) hanya tampil untuk akun Owner yang masih masuk; keluar akun mengosongkan widget.
+2. Angka diambil dari server berkala; saat luring tampil waktu pembaruan terakhir.
+3. Pilihan menyembunyikan angka (privasi saat HP dilihat orang lain).
+Kriteria selesai:
+- [ ] Angka sama dengan laporan harian (TASK-119)
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-119
+
+#### TASK-122: Target bulanan dan perbandingan bulan lalu
+Fitur: F-076 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Owner menetapkan target omzet bulanan dan melihat kemajuannya dibanding bulan lalu.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Data Visualization
+Berkas/area: `server/src/modul/laporan`, web manajemen, `android/app-internal/`
+Langkah:
+1. Target diisi Owner di pengaturan (angka dari Owner, tidak diisi otomatis), tersimpan dengan riwayat.
+2. Grafik kemajuan harian terhadap target dan terhadap bulan lalu.
+Kriteria selesai:
+- [ ] Angka sama dengan laporan pembayaran terverifikasi
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-119, TASK-015
+
 #### TASK-071: Layar kasir Android
 Dipecah (aturan 7): **TASK-071a** langkah 1 tanpa draf Room, langkah 2 tanpa tutup kasir, dan langkah 4, memakai data contoh di modul `fitur/kasir` (harga contoh, bukan harga resmi). **TASK-071b** sisanya: kontrak API kasir dan data contoh di `server/src/kontrak/kasir/`, draf keranjang di Room, tutup kasir, dan indikator KSR-05 (menunggu D4).
 Fitur: F-070, F-072
@@ -4610,3 +4654,4 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N20 | Tampilan kasir bergaya aplikasi kasir modern dengan merek DAD | Atas permintaan Owner (gambar acuan dasbor kasir): bilah samping ungu dengan logo dan nama "Desain Aja Dulu · Workshop & Printshop" di tablet (versi ringkas ikon di 600–839 dp), sapaan kasir, spanduk ungu berisi keadaan kasir nyata (bukan promo karangan), ubin kategori berikon, kartu produk bergambar kategori, panel keranjang dengan kartu saldo laci. Logo memakai turunan sementara `dad_logo_tanda.png`: tanda DA dipotong dari `docs/brand/logo-dad.png` dan latar abunya dibuang. Diganti bila Owner menyerahkan logo transparan resmi (H1, H2). Ikon kategori dari Material Icons (Apache-2.0), sama dengan ikon aplikasi lainnya. | **Diputuskan Claude** 10 Desember 2026 |
 | N21 | Batal (void) transaksi kasir | Siapa yang menyetujui void (usulan: Manager/Ananda; void oleh Ananda disetujui Surya), dan sampai kapan void boleh dilakukan (usulan: hanya sebelum tutup kasir di sesi yang sama). Dibutuhkan TASK-117. | Terbuka |
 | N22 | Skill OpenUI tanpa lisensi MIT | Repositori `thesysdev/skills` tidak menyertakan lisensi, padahal aturan CLAUDE.md bagian 4 mewajibkan MIT. Owner memilih memasangnya ke proyek sebagai pengecualian, untuk asisten AI di web manajemen (tanya-jawab, dasbor kasir, demo obrolan). Isi skill hanya teks, sudah diperiksa. Penerapan (keputusan Claude): menu "Asisten AI" di web manajemen hanya untuk Owner; rute `/api/v1/asisten` mati sampai `ASISTEN_AI_AKTIF=1`, `THESYS_API_KEY`, dan `ASISTEN_AI_MODEL` diisi, dan **tidak boleh diaktifkan di server publik sebelum TASK-011** karena belum memeriksa pengguna; asisten hanya membaca data contoh dan tidak bisa mengubah data; riwayat obrolan hanya di browser. Perluasan "seluruh kemampuan" (permintaan Owner 10 Desember 2026): asisten mengambil data per pertanyaan lewat 4 alat baca-saja di server (`ringkasan_kasir`, `ringkasan_pesanan`, `cari_pesanan`, `cari_web`), menampilkan dasbor, grafik, tabel, tombol lanjutan, dan formulir; aturan bawaan OpenUI yang menyuruh model mengarang data realistis dibuang karena bertentangan dengan aturan "jangan mengarang angka bisnis"; pencarian web memakai Search API Gateway (kuota gratis 200 per bulan, lewat itu memakai kredit). Aplikasi Android: modul `fitur:asisten` (OpenUI Compose 1.3.0) dengan 15 komponen DAD sendiri (kartu, metrik, grafik batang dan garis, tabel, tombol lanjutan, formulir, tautan sumber); layar "Asisten AI" di menu Lainnya hanya untuk Owner; data contoh dulu (repositori palsu menyusun jawaban dari data contoh kasir), lalu server lewat `klien: "android"`. Server memakai spesifikasi pustaka Android (`openui-android.spec.json`, dibuat ulang dengan `./gradlew :fitur:asisten:openuiExportSpec`) dan prompt lengkap, bukan mode cloud, sesuai panduan OpenUI Android. Masih terbuka untuk Owner: model Gateway yang dipakai (biaya) dan apakah Manager atau peran lain boleh membuka asisten. | **Diputuskan Owner** 10 Desember 2026 |
+| N23 | Jalur terbit aplikasi tim di Play Store | Aplikasi pelanggan (`app-member`) dirancang untuk Play Store umum (MBR-05). Untuk aplikasi tim (Owner, kasir, karyawan) Claude menyarankan jalur pengujian tertutup atau privat di Play Console, bukan publik, karena isinya data internal toko. Menunggu keputusan Owner: privat/tertutup atau publik. | Menunggu Owner |
