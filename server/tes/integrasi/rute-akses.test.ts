@@ -1,5 +1,8 @@
+import { randomBytes } from "node:crypto";
 import { sql } from "kysely";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { POST as postDuaLangkah } from "@/app/api/v1/akses/dua-langkah/route";
+import { POST as postPendaftaran } from "@/app/api/v1/akses/dua-langkah/pendaftaran/route";
 import { POST as postKeluar } from "@/app/api/v1/akses/keluar/route";
 import { POST as postMasuk } from "@/app/api/v1/akses/masuk/route";
 import { GET as getSesi } from "@/app/api/v1/akses/sesi/route";
@@ -12,6 +15,7 @@ import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { ambilToken } from "@/modul/akses/http";
 import { hashKataSandi } from "@/modul/akses/kata-sandi";
 import { buatSesi } from "@/modul/akses/sesi";
+import { dariBase32, kodeTotp, langkahDari } from "@/modul/akses/totp";
 import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses } from "../bantuan";
 
 /** Route akses dan blokir jarak jauh (TASK-011): token lewat header Bearer (Android) atau cookie `httpOnly` (web). */
@@ -24,6 +28,8 @@ vi.mock("@/db/koneksi", async (asli) => ({
 }));
 // Log audit sementara tidak perlu memenuhi keluaran tes.
 vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+
+process.env.KUNCI_RAHASIA_TOTP = randomBytes(32).toString("base64");
 
 const dbMigrasi = buatDbMigrasiTes();
 const db = buatDbAplikasiTes();
@@ -199,5 +205,37 @@ describe("route blokir jarak jauh", () => {
       konteks(idAdmin),
     );
     expect(skemaResponsPengguna.parse(await buka.json()).pengguna.status).toBe("AKTIF");
+  });
+});
+
+describe("route dua langkah Owner (TASK-012)", () => {
+  it("masuk → pendaftaran kode QR → kode TOTP benar → sesi Owner dan cookie", async () => {
+    const res = await postMasuk(
+      minta("/akses/masuk", {
+        isi: { nomorHp: "081200000001", kataSandi: "sandi-owner-uji-1", namaPerangkat: "HP Owner" },
+      }),
+    );
+    const masuk = (await res.json()) as { langkah: string; tokenTantangan: string };
+    expect(masuk.langkah).toBe("verifikasi_dua_langkah");
+    expect(res.headers.get("set-cookie")).toBeNull();
+
+    const daftar = await postPendaftaran(
+      minta("/akses/dua-langkah/pendaftaran", { isi: { tokenTantangan: masuk.tokenTantangan } }),
+    );
+    expect(daftar.status).toBe(200);
+    const { rahasia } = (await daftar.json()) as { rahasia: string };
+
+    const salah = await postDuaLangkah(
+      minta("/akses/dua-langkah", { isi: { tokenTantangan: masuk.tokenTantangan, kode: "12" } }),
+    );
+    expect(salah.status).toBe(400);
+
+    const kode = kodeTotp(dariBase32(rahasia), langkahDari(Date.now()));
+    const benar = await postDuaLangkah(
+      minta("/akses/dua-langkah", { isi: { tokenTantangan: masuk.tokenTantangan, kode } }),
+    );
+    expect(benar.status).toBe(200);
+    expect(((await benar.json()) as { pengguna: { peran: string } }).pengguna.peran).toBe("OWNER");
+    expect(benar.headers.get("set-cookie")).toMatch(/^dad_sesi=/);
   });
 });

@@ -1,0 +1,16 @@
+{
+  "uriOtpauth": "otpauth://totp/Desain%20Aja%20Dulu:Owner%20Contoh?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Desain%20Aja%20Dulu&algorithm=SHA1&digits=6&period=30",
+  "rahasia": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+  "kodeCadangan": [
+    "CONT-OH2A",
+    "CONT-OH2B",
+    "CONT-OH2C",
+    "CONT-OH2D",
+    "CONT-OH2E",
+    "CONT-OH2F",
+    "CONT-OH2G",
+    "CONT-OH2H",
+    "CONT-OH2J",
+    "CONT-OH2K"
+  ]
+}

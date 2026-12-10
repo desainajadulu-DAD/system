@@ -60,6 +60,25 @@
           "berkas": "akses/masuk-akun-diblokir.json"
         }
       ],
+      "pendaftaranDuaLangkah": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "akses/pendaftaran-dua-langkah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "akses/pendaftaran-dua-langkah-berhasil.json"
+        },
+        {
+          "nama": "sudah-aktif",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "akses/pendaftaran-dua-langkah-sudah-aktif.json"
+        }
+      ],
       "verifikasiDuaLangkah": [
         {
           "nama": "permintaan",
@@ -83,6 +102,12 @@
           "jenis": "galat",
           "status": 401,
           "berkas": "akses/dua-langkah-tantangan-kedaluwarsa.json"
+        },
+        {
+          "nama": "belum-aktif",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "akses/dua-langkah-belum-aktif.json"
         }
       ],
       "periksaSesi": [

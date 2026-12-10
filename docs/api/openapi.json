@@ -446,10 +446,193 @@
         }
       }
     },
+    "/api/v1/akses/dua-langkah/pendaftaran": {
+      "post": {
+        "operationId": "pendaftaranDuaLangkah",
+        "summary": "Daftarkan aplikasi autentikator (kode QR dan kode cadangan)",
+        "tags": [
+          "akses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Kode QR dan kode cadangan; aktif setelah kode pertama benar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uriOtpauth": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^otpauth:\\/\\/totp\\/.*"
+                    },
+                    "rahasia": {
+                      "type": "string",
+                      "pattern": "^[A-Z2-7]+$"
+                    },
+                    "kodeCadangan": {
+                      "minItems": 10,
+                      "maxItems": 10,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z2-9]{4}-[A-Z2-9]{4}$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "uriOtpauth",
+                    "rahasia",
+                    "kodeCadangan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "uriOtpauth": "otpauth://totp/Desain%20Aja%20Dulu:Owner%20Contoh?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Desain%20Aja%20Dulu&algorithm=SHA1&digits=6&period=30",
+                      "rahasia": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+                      "kodeCadangan": [
+                        "CONT-OH2A",
+                        "CONT-OH2B",
+                        "CONT-OH2C",
+                        "CONT-OH2D",
+                        "CONT-OH2E",
+                        "CONT-OH2F",
+                        "CONT-OH2G",
+                        "CONT-OH2H",
+                        "CONT-OH2J",
+                        "CONT-OH2K"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Galat: TANTANGAN_KEDALUWARSA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TANTANGAN_KEDALUWARSA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: DUA_LANGKAH_SUDAH_AKTIF",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "DUA_LANGKAH_SUDAH_AKTIF"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "sudah-aktif": {
+                    "value": {
+                      "kode": "DUA_LANGKAH_SUDAH_AKTIF",
+                      "pesan": "Verifikasi dua langkah akun ini sudah aktif. Masukkan kode dari aplikasi autentikator."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tokenTantangan": {
+                    "type": "string",
+                    "minLength": 32
+                  }
+                },
+                "required": [
+                  "tokenTantangan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "tokenTantangan": "contoh-token-tantangan-owner-bukan-rahasia"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/akses/dua-langkah": {
       "post": {
         "operationId": "verifikasiDuaLangkah",
-        "summary": "Verifikasi dua langkah dengan kode TOTP 6 angka",
+        "summary": "Verifikasi dua langkah dengan kode TOTP 6 angka atau kode cadangan",
         "tags": [
           "akses"
         ],
@@ -593,6 +776,96 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Galat: AKUN_DIBLOKIR, AKUN_NONAKTIF",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKUN_DIBLOKIR",
+                        "AKUN_NONAKTIF"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: DUA_LANGKAH_BELUM_AKTIF",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "DUA_LANGKAH_BELUM_AKTIF"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "belum-aktif": {
+                    "value": {
+                      "kode": "DUA_LANGKAH_BELUM_AKTIF",
+                      "pesan": "Aplikasi autentikator belum didaftarkan. Pindai kode QR pendaftaran dulu."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Galat: AKUN_TERKUNCI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKUN_TERKUNCI"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -608,7 +881,7 @@
                   },
                   "kode": {
                     "type": "string",
-                    "pattern": "^\\d{6}$"
+                    "pattern": "^(?:\\d{6}|[A-Za-z2-9]{4}-?[A-Za-z2-9]{4})$"
                   }
                 },
                 "required": [

@@ -84,6 +84,23 @@ export interface TabelTantanganDuaLangkah extends KolomStandar {
   dipakai_pada: Waktu | null;
 }
 
+export interface TabelDuaLangkah extends KolomStandar {
+  pengguna_id: string;
+  /** Rahasia TOTP terenkripsi AES-256-GCM: IV 12 byte, tag 16 byte, lalu isi. */
+  rahasia_terenkripsi: Buffer;
+  aktif_pada: Waktu | null;
+  /** BIGINT dibaca pg sebagai teks. */
+  langkah_terakhir: ColumnType<string | null, string | number | null, string | number | null>;
+}
+
+export interface TabelKodeCadangan extends KolomStandar {
+  pengguna_id: string;
+  /** SHA-256 kode cadangan (32 byte). */
+  kode_hash: Buffer;
+  dipakai_pada: Waktu | null;
+  dibatalkan_pada: Waktu | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -93,4 +110,6 @@ export interface Basisdata {
   sesi: TabelSesi;
   penguncian_masuk: TabelPenguncianMasuk;
   tantangan_dua_langkah: TabelTantanganDuaLangkah;
+  dua_langkah: TabelDuaLangkah;
+  kode_cadangan: TabelKodeCadangan;
 }
