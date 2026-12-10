@@ -37,7 +37,7 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 
 | Tahap | Skill yang dipakai |
 |---|---|
-| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) dan **Kerja Bertahap** (`.claude/skills/kerja-bertahap/`), wajib untuk setiap task |
+| Semua tahap | Superpowers (rencana, TDD, tinjauan kode, debugging) dan **Kerja Bertahap** (`.claude/skills/kerja-bertahap/`), wajib untuk setiap task; **Token Saver** (`.claude/skills/token-saver-claude-code/`) bila batas pemakaian hampir habis atau untuk audit hemat token |
 | Perencanaan | PRD Profesional (`.claude/skills/prd-profesional/`), Diagram Design |
 | Desain UI/UX | UI UX Pro Max, **sekali di awal**, mengikuti `docs/desain/arah-visual.md` (warna, font, animasi) dan `docs/brand/`; hasilnya disimpan di `docs/desain/` |
 | Android | Material 3, Android Skills |
@@ -58,6 +58,9 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 4. **Penelusuran berkas besar** diserahkan ke subagent agar konteks utama tetap ringkas.
 5. **Jawaban ringkas.** Jangan menyalin isi berkas ke percakapan; sebut lokasi berkasnya.
 6. Jika percakapan sudah panjang, jalankan `/compact` sebelum melanjutkan.
+7. **Keluaran perintah dibuat ringkas.** Pakai `git status -s`, `git diff --stat`, `git log --oneline -n 20`; jalankan tes tersempit yang membuktikan perubahan, potong keluaran panjang dengan `tail`/`grep`; tes lengkap sekali di akhir.
+8. **Gabungkan langkah.** Panggilan alat yang tidak saling bergantung dikirim bersamaan; semua perubahan satu berkas dibuat dalam satu kali edit.
+9. **Hemat tidak boleh mengorbankan benar.** Masalah sulit, keamanan, uang, dan risiko kehilangan data dibaca dan dinalar seperlunya; verifikasi tidak pernah dilewati, cukup dibuat tepat sasaran. Bila permintaan ambigu, ajukan satu pertanyaan daripada menebak.
 
 ## 5. Pemeriksaan kualitas
 
@@ -106,8 +109,8 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
 | `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
-| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Memeriksa alat, memasang 4 plugin, dan memastikan 15 skill lengkap (Windows; Linux/macOS) |
-| `.claude/skills/` | 15 skill yang sudah diuji dan disertakan (3 buatan proyek, 12 dari repo MIT); lisensi di tiap folder |
+| `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Memeriksa alat, memasang 4 plugin, dan memastikan 16 skill lengkap (Windows; Linux/macOS) |
+| `.claude/skills/` | 16 skill yang sudah diuji dan disertakan (3 buatan proyek, 13 dari repo MIT); lisensi di tiap folder |
 | `.claude/settings.json`, `skills-lock.json` | Daftar plugin proyek dan kunci versi skill |
 | `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |
 | `android/` | Aplikasi internal dan aplikasi member (dibuat di TASK-003) |
