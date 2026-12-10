@@ -25,6 +25,9 @@
       "name": "kasir"
     },
     {
+      "name": "audit"
+    },
+    {
       "name": "toko"
     }
   ],
@@ -10282,6 +10285,325 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "operationId": "cariAudit",
+        "summary": "Cari jejak audit per orang, objek, dan rentang tanggal",
+        "tags": [
+          "audit"
+        ],
+        "responses": {
+          "200": {
+            "description": "Entri jejak audit, terbaru dulu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entri": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "waktu": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "pelaku": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nama"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tindakan": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9_]*$"
+                          },
+                          "jenisObjek": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9_]*$"
+                          },
+                          "objekId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "dataSebelum": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dataSesudah": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "alasan": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "perangkat": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "waktu",
+                          "pelaku",
+                          "tindakan",
+                          "jenisObjek",
+                          "objekId",
+                          "dataSebelum",
+                          "dataSesudah",
+                          "alasan",
+                          "perangkat"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "kursorBerikutnya": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entri",
+                    "kursorBerikutnya"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "entri": [
+                        {
+                          "id": "c0a80101-0000-4000-8000-000000000101",
+                          "waktu": "2026-12-15T09:12:00+07:00",
+                          "pelaku": {
+                            "id": "c0a80101-0000-4000-8000-000000000001",
+                            "nama": "Owner Contoh"
+                          },
+                          "tindakan": "AKUN_DIBLOKIR",
+                          "jenisObjek": "PENGGUNA",
+                          "objekId": "c0a80101-0000-4000-8000-000000000003",
+                          "dataSebelum": {
+                            "status": "AKTIF"
+                          },
+                          "dataSesudah": {
+                            "status": "DIBLOKIR"
+                          },
+                          "alasan": "HP hilang",
+                          "perangkat": "Laptop toko"
+                        },
+                        {
+                          "id": "c0a80101-0000-4000-8000-000000000100",
+                          "waktu": "2026-12-15T08:40:00+07:00",
+                          "pelaku": null,
+                          "tindakan": "AKUN_TERKUNCI",
+                          "jenisObjek": "PENGGUNA",
+                          "objekId": "c0a80101-0000-4000-8000-000000000003",
+                          "dataSebelum": null,
+                          "dataSesudah": {
+                            "menit": 15
+                          },
+                          "alasan": null,
+                          "perangkat": "Samsung A15"
+                        }
+                      ],
+                      "kursorBerikutnya": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akses-ditolak": {
+                    "value": {
+                      "kode": "AKSES_DITOLAK",
+                      "pesan": "Peran Anda tidak boleh membuka atau mengubah data ini."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pelaku",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "jenisObjek",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          },
+          {
+            "name": "objekId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "dari",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "sampai",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "sebelum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "batas",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ]
       }
     },
     "/api/v1/toko/profil": {

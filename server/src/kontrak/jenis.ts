@@ -34,6 +34,11 @@ export interface KontrakEndpoint<TRespons extends z.ZodType = z.ZodType> {
   ringkasan: string;
   /** Skema isi permintaan (JSON). Kosong bila endpoint tidak menerima isi. */
   permintaan?: z.ZodType;
+  /**
+   * Parameter kueri URL (`?nama=nilai`) untuk endpoint `GET`, misalnya filter pencarian. Semua nilai datang sebagai
+   * teks. Contoh `permintaan` untuk endpoint tanpa isi diperiksa dengan skema ini.
+   */
+  kueri?: z.ZodObject;
   /** Respons berhasil. */
   respons: { status: number; deskripsi: string; skema: TRespons };
   /** Kode galat yang mungkin dikembalikan; status HTTP diambil dari katalog galat. */
@@ -76,10 +81,11 @@ function uraikanIsu(galat: z.ZodError): string[] {
 export function periksaContoh(endpoint: KontrakEndpoint, jenis: JenisContoh, data: unknown): string[] {
   let skema: z.ZodType;
   if (jenis === "permintaan") {
-    if (!endpoint.permintaan) {
+    const skemaPermintaan = endpoint.permintaan ?? endpoint.kueri;
+    if (!skemaPermintaan) {
       return [`Endpoint ${endpoint.id} tidak punya skema permintaan, tetapi ada contoh permintaan.`];
     }
-    skema = endpoint.permintaan;
+    skema = skemaPermintaan;
   } else if (jenis === "berhasil") {
     skema = endpoint.respons.skema;
   } else {

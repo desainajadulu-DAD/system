@@ -84,8 +84,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
-| 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] |
+| 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
+| 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
@@ -401,9 +401,9 @@ Langkah:
 2. Fungsi `catatAudit()` yang wajib dipanggil di dalam transaksi yang sama dengan tindakan.
 3. Endpoint pencarian untuk Owner dan Manager (per orang, objek, rentang tanggal).
 Kriteria selesai:
-- [ ] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
-- [ ] Bila tindakan gagal, catatan audit ikut batal (satu transaksi)
-- [ ] KB-S, KB-D, KB-G
+- [x] `UPDATE`/`DELETE` pada `jejak_audit` ditolak basis data (APV-04)
+- [x] Bila tindakan gagal, catatan audit ikut batal (satu transaksi)
+- [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-013
 
 ### TASK-015: Pengaturan sistem dengan riwayat
