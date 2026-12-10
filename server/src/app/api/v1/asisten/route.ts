@@ -23,13 +23,14 @@ export async function POST(permintaan: Request): Promise<Response> {
     } catch (galat) {
       throw buatGalat("VALIDASI_GAGAL", "Isi permintaan harus JSON.", { cause: galat });
     }
-    const { pesan } = skemaPermintaanAsisten.parse(isi);
+    const { pesan, klien } = skemaPermintaanAsisten.parse(isi);
     const hariIni = tanggalWib(new Date());
     const aliran = alirkanJawaban(
       pesan,
       pemanggilGateway(konfigurasi),
       { cariWeb: pencariWebGateway(konfigurasi), hariIni },
       permintaan.signal,
+      klien,
     );
     return new Response(aliran, {
       headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },

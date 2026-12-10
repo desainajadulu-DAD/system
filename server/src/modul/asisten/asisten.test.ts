@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GalatAplikasi } from "@/umum/galat";
 import { DEKLARASI_ALAT, jalankanAlat, type KonteksAlat } from "./alat";
 import { bacaKonfigurasiAsisten } from "./konfigurasi";
-import { alirkanJawaban, MAKS_PUTARAN_ALAT, PROMPT_SISTEM, type PemanggilModel, type PotonganAliran, type PotonganModel } from "./layanan";
+import { alirkanJawaban, MAKS_PUTARAN_ALAT, PROMPT_SISTEM, PROMPT_SISTEM_ANDROID, type PemanggilModel, type PotonganAliran, type PotonganModel } from "./layanan";
 import { ATURAN_DIBUANG, promptOptions } from "./opsi-prompt";
 import { pencariWebGateway } from "./pencari-web";
 import { BATAS_PESAN, skemaPermintaanAsisten } from "./permintaan";
@@ -76,6 +76,23 @@ describe("prompt dan alat", () => {
     for (const aturan of ATURAN_DIBUANG) expect(PROMPT_SISTEM).not.toContain(aturan);
     expect(PROMPT_SISTEM).toContain("Never invent data");
     expect(PROMPT_SISTEM).toContain("Jangan pernah mengarang harga");
+  });
+
+  it("prompt Android memakai komponen Compose DAD, bukan pustaka web, dan tetap tanpa aturan mengarang data", () => {
+    for (const nama of ["Screen(", "MetricRow(", "BarChart(", "TextField(", "SourceLink("]) expect(PROMPT_SISTEM_ANDROID).toContain(nama);
+    expect(PROMPT_SISTEM_ANDROID).not.toContain("CardHeader(");
+    for (const aturan of ATURAN_DIBUANG) expect(PROMPT_SISTEM_ANDROID).not.toContain(aturan);
+    expect(PROMPT_SISTEM_ANDROID).toContain("Jangan pernah mengarang harga");
+  });
+
+  it("aplikasi Android memilih prompt Android; tanpa kolom klien tetap web", async () => {
+    const catatan: Parameters<PemanggilModel>[0][] = [];
+    await bacaSemua(
+      alirkanJawaban([{ peran: "pengguna", isi: "Halo" }], tiruan([[teks("x")]], catatan), konteks, new AbortController().signal, "android"),
+    );
+    expect(catatan[0]?.[0]?.content).toBe(PROMPT_SISTEM_ANDROID);
+    expect(skemaPermintaanAsisten.parse({ pesan: [{ peran: "pengguna", isi: "a" }] }).klien).toBe("web");
+    expect(skemaPermintaanAsisten.safeParse({ klien: "ios", pesan: [{ peran: "pengguna", isi: "a" }] }).success).toBe(false);
   });
 
   it("data tidak ditempel di prompt; diambil lewat empat alat baca-saja", () => {

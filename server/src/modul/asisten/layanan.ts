@@ -4,9 +4,10 @@ import type { ChatCompletionMessageParam } from "openai/resources/chat/completio
 import { DEKLARASI_ALAT, jalankanAlat, statusAlat, type KonteksAlat } from "./alat";
 import type { KonfigurasiAsisten } from "./konfigurasi";
 import { INSTRUKSI_ASISTEN } from "./konteks";
+import spesifikasiAndroid from "./openui-android.spec.json";
 import spesifikasi from "./openui.spec.json";
-import { promptOptions } from "./opsi-prompt";
-import type { PesanAsisten } from "./permintaan";
+import { promptOptions, promptOptionsAndroid } from "./opsi-prompt";
+import type { KlienAsisten, PesanAsisten } from "./permintaan";
 
 /** Satu baris NDJSON yang dikirim ke browser. */
 export type PotonganAliran =
@@ -38,6 +39,16 @@ export const PROMPT_SISTEM = generateSystemPrompt({
   promptOptions,
   instructions: INSTRUKSI_ASISTEN,
 });
+
+/**
+ * Prompt untuk aplikasi Android, dari spesifikasi pustaka Compose DAD (`./gradlew :fitur:asisten:openuiExportSpec`).
+ * Bukan mode cloud: pustakanya milik aplikasi, jadi prompt lengkap dikirim sesuai panduan OpenUI Android.
+ * Di luar mode cloud `instructions` diabaikan lang-core, jadi instruksi DAD ditempel di akhir.
+ */
+export const PROMPT_SISTEM_ANDROID = `${generateSystemPrompt({
+  library: spesifikasiAndroid,
+  promptOptions: promptOptionsAndroid,
+})}\n\n${INSTRUKSI_ASISTEN}`;
 
 /** Pemanggil sungguhan ke OpenUI Gateway lewat klien OpenAI. Kunci hanya ada di server. */
 export function pemanggilGateway(konfigurasi: KonfigurasiAsisten): PemanggilModel {
@@ -93,10 +104,11 @@ export function alirkanJawaban(
   panggil: PemanggilModel,
   konteks: KonteksAlat,
   sinyal: AbortSignal,
+  klien: KlienAsisten = "web",
 ): ReadableStream<Uint8Array> {
   const penyandi = new TextEncoder();
   const riwayat: ChatCompletionMessageParam[] = [
-    { role: "system", content: PROMPT_SISTEM },
+    { role: "system", content: klien === "android" ? PROMPT_SISTEM_ANDROID : PROMPT_SISTEM },
     ...pesan.map((p): ChatCompletionMessageParam =>
       p.peran === "pengguna" ? { role: "user", content: p.isi } : { role: "assistant", content: p.isi },
     ),
