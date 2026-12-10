@@ -101,6 +101,20 @@ export interface TabelKodeCadangan extends KolomStandar {
   dibatalkan_pada: Waktu | null;
 }
 
+/** Append-only: hanya `id`, `dibuat_pada`, dan isi; tidak ada kolom ubah karena baris tidak pernah diubah. */
+export interface TabelJejakAudit {
+  id: Generated<string>;
+  pelaku_id: string | null;
+  tindakan: string;
+  jenis_objek: string;
+  objek_id: string | null;
+  data_sebelum: ColumnType<Record<string, unknown> | null, string | null, never>;
+  data_sesudah: ColumnType<Record<string, unknown> | null, string | null, never>;
+  alasan: string | null;
+  perangkat: string | null;
+  dibuat_pada: WaktuBawaan;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -112,4 +126,5 @@ export interface Basisdata {
   tantangan_dua_langkah: TabelTantanganDuaLangkah;
   dua_langkah: TabelDuaLangkah;
   kode_cadangan: TabelKodeCadangan;
+  jejak_audit: TabelJejakAudit;
 }
