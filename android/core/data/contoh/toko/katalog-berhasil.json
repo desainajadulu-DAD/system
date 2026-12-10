@@ -1,0 +1,331 @@
+{
+  "kategori": [
+    {
+      "kode": "CETAK",
+      "nama": "Percetakan",
+      "jalur": "CETAK"
+    },
+    {
+      "kode": "DESAIN",
+      "nama": "Desain grafis & branding",
+      "jalur": "CETAK"
+    },
+    {
+      "kode": "W01",
+      "nama": "Desain 3D & perencanaan",
+      "jalur": "PROYEK"
+    },
+    {
+      "kode": "W02",
+      "nama": "Gerobak & booth",
+      "jalur": "PROYEK"
+    },
+    {
+      "kode": "W03",
+      "nama": "Bangunan modular",
+      "jalur": "PROYEK"
+    },
+    {
+      "kode": "W04",
+      "nama": "Furniture usaha",
+      "jalur": "PROYEK"
+    },
+    {
+      "kode": "W05",
+      "nama": "Signage",
+      "jalur": "PROYEK"
+    },
+    {
+      "kode": "W06",
+      "nama": "Interior & fit-out",
+      "jalur": "PROYEK"
+    }
+  ],
+  "produk": [
+    {
+      "kode": "DEMO-KN",
+      "nama": "[DEMO] Kartu Nama",
+      "kategoriKode": "CETAK",
+      "jalur": "CETAK",
+      "jenisJual": "SIAP_BELI",
+      "ringkasan": "Contoh produk siap beli untuk uji alur.",
+      "deskripsi": "Produk DEMO untuk menguji alur keranjang dan checkout. Harga dan opsi bukan harga resmi DAD.",
+      "foto": [],
+      "hargaRp": 50000,
+      "satuan": "kotak",
+      "opsi": [
+        {
+          "kode": "SISI",
+          "nama": "Sisi cetak",
+          "wajib": true,
+          "pilihan": [
+            {
+              "kode": "SATU",
+              "nama": "1 sisi",
+              "tambahanRp": 0
+            },
+            {
+              "kode": "DUA",
+              "nama": "2 sisi",
+              "tambahanRp": 15000
+            }
+          ]
+        },
+        {
+          "kode": "LAMINASI",
+          "nama": "Laminasi",
+          "wajib": false,
+          "pilihan": [
+            {
+              "kode": "TANPA",
+              "nama": "Tanpa laminasi",
+              "tambahanRp": 0
+            },
+            {
+              "kode": "DOFF",
+              "nama": "Doff",
+              "tambahanRp": 10000
+            }
+          ]
+        }
+      ],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "File desain siap cetak (PDF atau gambar) atau pesan desain terpisah.",
+      "aturanBayar": {
+        "jenis": "PENUH"
+      },
+      "bisaDibeli": true,
+      "alasanTidakBisaDibeli": [],
+      "demo": true
+    },
+    {
+      "kode": "DEMO-STK",
+      "nama": "[DEMO] Stiker Vinyl A3",
+      "kategoriKode": "CETAK",
+      "jalur": "CETAK",
+      "jenisJual": "SIAP_BELI",
+      "ringkasan": "Contoh produk siap beli dengan opsi potong.",
+      "deskripsi": "Produk DEMO untuk menguji opsi wajib. Harga bukan harga resmi DAD.",
+      "foto": [],
+      "hargaRp": 25000,
+      "satuan": "lembar",
+      "opsi": [
+        {
+          "kode": "POTONG",
+          "nama": "Potong",
+          "wajib": true,
+          "pilihan": [
+            {
+              "kode": "TANPA",
+              "nama": "Tanpa potong",
+              "tambahanRp": 0
+            },
+            {
+              "kode": "KONTUR",
+              "nama": "Potong kontur",
+              "tambahanRp": 5000
+            }
+          ]
+        }
+      ],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "File desain siap cetak.",
+      "aturanBayar": {
+        "jenis": "PENUH"
+      },
+      "bisaDibeli": true,
+      "alasanTidakBisaDibeli": [],
+      "demo": true
+    },
+    {
+      "kode": "DEMO-XB",
+      "nama": "[DEMO] X-Banner",
+      "kategoriKode": "CETAK",
+      "jalur": "CETAK",
+      "jenisJual": "SIAP_BELI",
+      "ringkasan": "Contoh produk yang aturan bayarnya belum diatur.",
+      "deskripsi": "Produk DEMO: harga sudah ada, tetapi aturan bayar belum diatur, sehingga hanya bisa diminta penawaran.",
+      "foto": [],
+      "hargaRp": 85000,
+      "satuan": "unit",
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "File desain siap cetak.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Aturan bayar belum diatur admin."
+      ],
+      "demo": true
+    },
+    {
+      "kode": "DEMO-SPD",
+      "nama": "[DEMO] Spanduk",
+      "kategoriKode": "CETAK",
+      "jalur": "CETAK",
+      "jenisJual": "SIAP_BELI",
+      "ringkasan": "Contoh produk yang harganya belum diatur.",
+      "deskripsi": "Produk DEMO: harga belum diatur, sehingga hanya bisa diminta penawaran.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": "m²",
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": null,
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Harga belum diatur admin.",
+        "Aturan bayar belum diatur admin."
+      ],
+      "demo": true
+    },
+    {
+      "kode": "DEMO-LOGO",
+      "nama": "[DEMO] Desain Logo & Identitas Merek",
+      "kategoriKode": "DESAIN",
+      "jalur": "CETAK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Contoh layanan desain lewat penawaran.",
+      "deskripsi": "Layanan DEMO. Isi layanan desain resmi diatur admin.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Referensi gaya, warna, dan nama usaha.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": true
+    },
+    {
+      "kode": "W01",
+      "nama": "Desain 3D Interior & Eksterior",
+      "kategoriKode": "W01",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Visualisasi cafe, retail, booth, dan eksterior sebelum produksi.",
+      "deskripsi": "Visualisasi cafe, retail, booth, dan eksterior usaha sebelum produksi atau eksekusi. Hasil: render 3D HD dan denah, dengan 2 kali revisi gratis.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": "14 hari kerja",
+      "kebutuhanBerkas": "Foto dan ukuran ruang atau objek, referensi gaya.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    },
+    {
+      "kode": "W02",
+      "nama": "Gerobak Custom",
+      "kategoriKode": "W02",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Food cart, coffee cart, dan gerobak usaha custom.",
+      "deskripsi": "Gerobak custom berangka besi hollow dengan badan MDF, HPL, atau kayu; finishing cat duco, HPL, atau vinyl branding. Ukuran custom, mulai 80 × 60 cm.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": "Rata-rata 2–3 minggu setelah brief dan penawaran disepakati",
+      "kebutuhanBerkas": "Ukuran yang diinginkan, foto referensi, logo usaha.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    },
+    {
+      "kode": "W03",
+      "nama": "Container Booth",
+      "kategoriKode": "W03",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Booth usaha dari kontainer 10 ft, 20 ft, atau 40 ft.",
+      "deskripsi": "Booth usaha berbasis kontainer ukuran 10 ft, 20 ft, atau 40 ft.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Lokasi, ukuran kontainer, foto referensi.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    },
+    {
+      "kode": "W04",
+      "nama": "Furniture Cafe & Usaha",
+      "kategoriKode": "W04",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Meja, kursi, lemari, bar counter, dan display custom.",
+      "deskripsi": "Furniture cafe dan perlengkapan usaha: meja, kursi, lemari, bar counter, display. Full custom.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Ukuran ruang, jumlah, foto referensi.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    },
+    {
+      "kode": "W05",
+      "nama": "Signage & Neon Box",
+      "kategoriKode": "W05",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Signage, neon box, round sign, huruf timbul 3D, pylon.",
+      "deskripsi": "Signage dan identitas bangunan: neon box, round sign, huruf timbul 3D, pylon. Ukuran custom.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Foto lokasi pemasangan, ukuran, logo.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    },
+    {
+      "kode": "W06",
+      "nama": "Fit-out Interior",
+      "kategoriKode": "W06",
+      "jalur": "PROYEK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Fit-out interior cafe dan retail mengikuti ukuran ruang.",
+      "deskripsi": "Pengerjaan interior cafe dan retail mengikuti ukuran ruang di lokasi.",
+      "foto": [],
+      "hargaRp": null,
+      "satuan": null,
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Denah atau ukuran ruang, foto lokasi, referensi gaya.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Pekerjaan custom: harga ditetapkan lewat penawaran."
+      ],
+      "demo": false
+    }
+  ]
+}

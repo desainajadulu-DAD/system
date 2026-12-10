@@ -5,6 +5,7 @@ import { kontrakKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { kontrakPengaturan } from "@/kontrak/pengaturan/kontrak";
 import { kontrakPengguna } from "@/kontrak/pengguna/kontrak";
 import { kontrakPersetujuan } from "@/kontrak/persetujuan/kontrak";
+import { kontrakToko } from "@/kontrak/toko/kontrak";
 
 /**
  * Daftar semua kontrak modul. Modul baru wajib didaftarkan di sini agar ikut dites,
@@ -17,4 +18,5 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakPengaturan,
   kontrakPersetujuan,
   kontrakKasir,
+  kontrakToko,
 ];

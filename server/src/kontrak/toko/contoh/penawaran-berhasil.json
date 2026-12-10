@@ -1,0 +1,8 @@
+{
+  "permintaan": {
+    "nomor": "DEMO-INQ-0001",
+    "demo": true,
+    "status": "INQUIRY",
+    "dibuatPada": "2026-12-10T03:20:00.000Z"
+  }
+}

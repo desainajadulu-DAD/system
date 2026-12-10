@@ -1,0 +1,45 @@
+{
+  "pesanan": {
+    "nomor": "DEMO-PR-0001",
+    "demo": true,
+    "dibuatPada": "2026-12-08T02:00:00.000Z",
+    "status": "PROSES_DESAIN",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099"
+    },
+    "caraAmbil": "AMBIL_DI_TEMPAT",
+    "baris": [
+      {
+        "kodeProduk": "W02",
+        "nama": "Gerobak Custom (penawaran DEMO)",
+        "opsi": [],
+        "jumlah": 1,
+        "hargaSatuanRp": 10000000,
+        "subtotalRp": 10000000,
+        "catatan": null
+      }
+    ],
+    "totalRp": 10000000,
+    "tagihan": {
+      "aturan": {
+        "jenis": "DP",
+        "dpBp": 5000
+      },
+      "nominalDimintaRp": 5000000,
+      "terverifikasiRp": 5000000,
+      "sisaRp": 5000000
+    },
+    "pembayaran": {
+      "metode": "QRIS",
+      "statusBayar": "DP_TERVERIFIKASI",
+      "alasanDitolak": null,
+      "buktiDiunggahPada": "2026-12-08T05:00:00.000Z",
+      "batasWaktuBayar": null
+    },
+    "instruksi": {
+      "metode": "QRIS",
+      "qris": null
+    }
+  }
+}

@@ -503,6 +503,127 @@
           "berkas": "kasir/indikator-berhasil.json"
         }
       ]
+    },
+    "toko": {
+      "profilToko": [
+        {
+          "nama": "demo",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/profil-demo.json"
+        },
+        {
+          "nama": "belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/profil-belum-diatur.json"
+        }
+      ],
+      "katalogToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/katalog-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/katalog-kosong.json"
+        }
+      ],
+      "detailProdukToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "toko/detail-tidak-ditemukan.json"
+        }
+      ],
+      "checkoutToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/checkout-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/checkout-berhasil.json"
+        },
+        {
+          "nama": "produk-tidak-bisa-dibeli",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/checkout-produk-tidak-bisa-dibeli.json"
+        },
+        {
+          "nama": "tertutup",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/checkout-tertutup.json"
+        }
+      ],
+      "pesananToko": [
+        {
+          "nama": "menunggu-pembayaran",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-menunggu-pembayaran.json"
+        },
+        {
+          "nama": "menunggu-verifikasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-menunggu-verifikasi.json"
+        },
+        {
+          "nama": "dp-terverifikasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-dp-terverifikasi.json"
+        }
+      ],
+      "buktiBayarToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/bukti-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/bukti-berhasil.json"
+        },
+        {
+          "nama": "sudah-diverifikasi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/bukti-sudah-diverifikasi.json"
+        }
+      ],
+      "permintaanPenawaranToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/penawaran-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/penawaran-berhasil.json"
+        }
+      ]
     }
   }
 }
