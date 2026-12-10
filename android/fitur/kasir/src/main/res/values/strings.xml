@@ -20,7 +20,7 @@
     <string name="kasir_produk_kosong_aksi">Tampilkan semua</string>
     <string name="kasir_harga_per">%1$s / %2$s</string>
     <string name="kasir_minimal">Min. %1$d %2$s</string>
-    <string name="kasir_di_keranjang">%1$d di keranjang</string>
+    <string name="kasir_di_keranjang">×%1$d</string>
     <string name="kasir_tambah_ke_keranjang">Tambah %1$s %2$s ke keranjang</string>
 
     <!-- Keranjang -->
