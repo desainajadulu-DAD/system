@@ -14,11 +14,16 @@
     "db:mundur": "tsx src/db/cli-migrasi.ts mundur",
     "akun:owner": "tsx skrip/buat-akun-owner.ts",
     "tes:e2e": "playwright test",
-    "kontrak:ekspor": "tsx skrip/ekspor-kontrak.ts"
+    "kontrak:ekspor": "tsx skrip/ekspor-kontrak.ts",
+    "asisten:spesifikasi": "npx @openuidev/cli@latest generate src/modul/asisten/pustaka-openui.tsx --spec --out src/modul/asisten/openui.spec.json"
   },
   "dependencies": {
+    "@openuidev/lang-core": "^1.3.0",
+    "@openuidev/react-lang": "^1.3.0",
+    "@openuidev/react-ui": "^0.20.3",
     "kysely": "^0.29.9",
     "next": "16.5.1",
+    "openai": "^7.72.0",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -40,5 +45,10 @@
   },
   "engines": {
     "node": ">=24.7"
+  },
+  "overrides": {
+    "@ag-ui/core": {
+      "zod": "$zod"
+    }
   }
 }

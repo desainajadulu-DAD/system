@@ -51,6 +51,13 @@ const KATALOG_GALAT = {
   KASIR_BELUM_DIBUKA: { status: 409, pesan: "Kasir belum dibuka. Buka kasir dengan saldo awal dulu." },
   KASIR_SUDAH_DIBUKA: { status: 409, pesan: "Kasir sudah dibuka. Tutup kasir yang sedang berjalan dulu." },
   SESI_KASIR_SUDAH_DITUTUP: { status: 409, pesan: "Sesi kasir ini sudah ditutup dan tidak bisa diubah." },
+
+  // Asisten AI web manajemen (OpenUI, keputusan N22).
+  ASISTEN_TIDAK_AKTIF: {
+    status: 503,
+    pesan: "Asisten AI belum diaktifkan di server ini. Owner perlu mengisi pengaturan asisten.",
+  },
+  ASISTEN_GAGAL: { status: 502, pesan: "Layanan AI sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi." },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

@@ -40,6 +40,7 @@ export interface Modul {
 
 export type KodeModul =
   | "beranda"
+  | "asisten"
   | "pesanan"
   | "pelanggan"
   | "penawaran"
@@ -63,6 +64,8 @@ export type KodeModul =
 /** Urutan di sini adalah urutan di bilah samping. */
 export const DAFTAR_MODUL: readonly Modul[] = [
   { kode: "beranda", label: "Beranda", kodePrd: "LAP", kelompok: "Utama", keterangan: "Ringkasan hari ini" },
+  // Asisten AI (OpenUI, keputusan N22): hanya Owner sampai hak akses peran lain diputuskan Owner.
+  { kode: "asisten", label: "Asisten AI", kodePrd: "AST", kelompok: "Utama", keterangan: "Tanya-jawab, dasbor kasir, dan demo dengan data contoh" },
   { kode: "pesanan", label: "Pesanan", kodePrd: "PSN", kelompok: "Operasional", keterangan: "Pesanan dua jalur" },
   { kode: "pelanggan", label: "Pelanggan", kodePrd: "PLG", kelompok: "Operasional", keterangan: "Data dan riwayat pelanggan" },
   { kode: "penawaran", label: "Penawaran", kodePrd: "PNW", kelompok: "Operasional", keterangan: "Penawaran dan versinya" },

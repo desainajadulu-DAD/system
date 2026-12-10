@@ -162,6 +162,9 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 95 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
 | 96 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
 | 97 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 98 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
+| 99 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
+| 100 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
 
 ---
 
@@ -1154,6 +1157,47 @@ Kriteria selesai:
 - [ ] Angka laporan sama dengan jumlah transaksi dan tutup kasir
 - [ ] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-070, TASK-117
+
+### TASK-120: Pindai QR nomor pesanan di kasir
+Fitur: F-070 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Kasir menemukan pesanan dengan memindai QR di nota atau tautan status, tanpa mengetik nomor.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/kasir/`, nota dan tautan status
+Langkah:
+1. QR berisi nomor pesanan saja (bukan data pribadi) dicetak di nota dan tautan status.
+2. Pindai dengan kamera di layar kasir; nomor tidak dikenal menampilkan pesan jelas.
+3. Izin kamera diminta saat dipakai; tanpa izin, kasir tetap bisa mengetik nomor.
+Kriteria selesai:
+- [ ] QR rusak atau asing tidak membuka pesanan lain
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-116
+
+### TASK-121: Widget layar depan: omzet hari ini untuk Owner
+Fitur: F-076 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Owner melihat omzet dan DP menunggu verifikasi hari ini tanpa membuka aplikasi.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/app-internal/`
+Langkah:
+1. Widget (Jetpack Glance) hanya tampil untuk akun Owner yang masih masuk; keluar akun mengosongkan widget.
+2. Angka diambil dari server berkala; saat luring tampil waktu pembaruan terakhir.
+3. Pilihan menyembunyikan angka (privasi saat HP dilihat orang lain).
+Kriteria selesai:
+- [ ] Angka sama dengan laporan harian (TASK-119)
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-119
+
+### TASK-122: Target bulanan dan perbandingan bulan lalu
+Fitur: F-076 (usulan Claude, disetujui Owner 10 Desember 2026)
+Tujuan: Owner menetapkan target omzet bulanan dan melihat kemajuannya dibanding bulan lalu.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Data Visualization
+Berkas/area: `server/src/modul/laporan`, web manajemen, `android/app-internal/`
+Langkah:
+1. Target diisi Owner di pengaturan (angka dari Owner, tidak diisi otomatis), tersimpan dengan riwayat.
+2. Grafik kemajuan harian terhadap target dan terhadap bulan lalu.
+Kriteria selesai:
+- [ ] Angka sama dengan laporan pembayaran terverifikasi
+- [ ] KB-A, KB-L, KB-G
+Bergantung pada: TASK-119, TASK-015
 
 ### TASK-071: Layar kasir Android
 Dipecah (aturan 7): **TASK-071a** langkah 1 tanpa draf Room, langkah 2 tanpa tutup kasir, dan langkah 4, memakai data contoh di modul `fitur/kasir` (harga contoh, bukan harga resmi). **TASK-071b** sisanya: kontrak API kasir dan data contoh di `server/src/kontrak/kasir/`, draf keranjang di Room, tutup kasir, dan indikator KSR-05 (menunggu D4).

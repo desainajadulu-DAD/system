@@ -4,6 +4,9 @@ import id.desainajadulu.core.data.akses.AksesRepository
 import id.desainajadulu.core.data.akses.ApiAksesRepository
 import id.desainajadulu.core.data.akses.FakeAksesRepository
 import id.desainajadulu.core.data.akses.LayananAksesApi
+import id.desainajadulu.core.data.asisten.ApiAsistenRepository
+import id.desainajadulu.core.data.asisten.AsistenRepository
+import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
@@ -15,6 +18,9 @@ import id.desainajadulu.core.data.kesehatan.KesehatanRepository
 import id.desainajadulu.core.data.kesehatan.LayananKesehatanApi
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
+import id.desainajadulu.core.jaringan.PencegatSesi
+import java.util.concurrent.TimeUnit
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 
 /**
@@ -45,5 +51,22 @@ class PabrikRepositori(
     fun kasir(): KasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeKasirRepository(pembacaContoh)
         SumberData.API -> ApiKasirRepository(retrofit.create(LayananKasirApi::class.java))
+    }
+
+    /**
+     * Asisten AI Owner. Aliran jawaban bisa lama (model memakai alat), jadi batas baca dilonggarkan;
+     * token sesi tetap dikirim lewat [PencegatSesi].
+     */
+    fun asisten(): AsistenRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> FakeAsistenRepository(pembacaContoh)
+        SumberData.API -> {
+            val klien = OkHttpClient.Builder().readTimeout(BATAS_BACA_ASISTEN_DETIK, TimeUnit.SECONDS)
+            pemegangSesi?.let { klien.addInterceptor(PencegatSesi(it)) }
+            ApiAsistenRepository(klien.build(), konfigurasi.alamatApi)
+        }
+    }
+
+    private companion object {
+        const val BATAS_BACA_ASISTEN_DETIK = 120L
     }
 }

@@ -66,6 +66,9 @@
 
     <!-- Akun di menu Lainnya (TASK-017) -->
     <string name="lainnya_akun">Akun</string>
+    <string name="lainnya_alat_owner">Alat Owner</string>
+    <string name="lainnya_asisten">Asisten AI</string>
+    <string name="akses_khusus_owner">Layar ini hanya untuk Owner.</string>
     <string name="lainnya_peran">Peran: %1$s</string>
     <string name="lainnya_keluar">Keluar dari akun</string>
     <string name="lainnya_keluar_judul">Keluar dari akun?</string>

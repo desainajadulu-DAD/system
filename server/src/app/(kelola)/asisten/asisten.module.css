@@ -1,0 +1,175 @@
+/* Layar Asisten AI (OpenUI, keputusan N22). Warna dan huruf dari token DAD, bukan bawaan OpenUI. */
+
+.wadah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dad-jarak-3);
+  min-height: min(70dvh, 760px);
+  font-family: var(--dad-huruf-keluarga);
+}
+
+.labelContoh {
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--dad-jarak-1) var(--dad-jarak-3);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-status-menunggu-latar);
+  color: var(--dad-status-menunggu-teks);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.daftarPesan {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--dad-jarak-4);
+  overflow-y: auto;
+}
+
+.sambutan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-6) var(--dad-jarak-4);
+  text-align: center;
+}
+
+.ikonSambutan {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+}
+
+.judulSambutan {
+  margin: 0;
+  font-size: var(--dad-huruf-judul-layar-ukuran);
+  font-weight: var(--dad-huruf-judul-layar-tebal);
+}
+
+.teksSambutan {
+  margin: 0;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.pilihanAwal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--dad-jarak-3);
+  width: 100%;
+  max-width: 860px;
+  margin-top: var(--dad-jarak-4);
+}
+
+.kartuAwal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dad-jarak-1);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-besar);
+  background: var(--dad-warna-surface-container-lowest);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard),
+    background-color var(--dad-animasi-mikro) var(--dad-animasi-kurva-standard);
+}
+
+.kartuAwal strong {
+  color: var(--dad-warna-primary);
+}
+
+.kartuAwal span {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.kartuAwal:hover {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-surface-container-low);
+}
+
+.kartuAwal:focus-visible {
+  outline: 3px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.pesanPengguna {
+  align-self: flex-end;
+  max-width: min(80%, 640px);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-besar) var(--dad-sudut-besar) var(--dad-sudut-kecil) var(--dad-sudut-besar);
+  background: var(--dad-warna-primary);
+  color: var(--dad-warna-on-primary);
+  white-space: pre-wrap;
+}
+
+.pesanAsisten {
+  align-self: stretch;
+  max-width: 100%;
+}
+
+.memuat {
+  margin: 0;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.galat {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border: 1px solid var(--dad-status-bermasalah-garis);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-status-bermasalah-latar);
+  color: var(--dad-status-bermasalah-teks);
+}
+
+.penyusun {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dad-jarak-2);
+  padding-top: var(--dad-jarak-3);
+  border-top: 1px solid var(--dad-warna-outline-variant);
+}
+
+.labelKolom {
+  font-size: var(--dad-huruf-label-ukuran);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.kolom {
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+  resize: vertical;
+}
+
+.kolom:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 1px;
+}
+
+.barisTombol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--dad-jarak-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartuAwal {
+    transition: none;
+  }
+}

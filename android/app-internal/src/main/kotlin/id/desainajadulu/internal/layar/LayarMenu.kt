@@ -1,6 +1,7 @@
 package id.desainajadulu.internal.layar
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -99,7 +100,7 @@ fun LayarSegera(judul: String, keterangan: String) {
  * di HP ini, jadi selalu dikonfirmasi dulu. [peran] `null` berarti kode peran belum dikenal aplikasi.
  */
 @Composable
-fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit) {
+fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit, onBukaAsisten: () -> Unit = {}) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
@@ -109,6 +110,11 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
+            if (peran == PeranInternal.OWNER) {
+                JudulBagian(stringResource(R.string.lainnya_alat_owner))
+                BarisMenu(R.drawable.ikon_asisten, stringResource(R.string.lainnya_asisten), onBukaAsisten)
+            }
             Text(
                 text = stringResource(R.string.lainnya_akun),
                 modifier =
@@ -159,6 +165,34 @@ private fun KepalaProfil(nama: String, peran: String) {
 }
 
 /** Baris "Keluar dari akun" berwarna galat, seperti tindakan berisiko di daftar pengaturan Material 3. */
+@Composable
+private fun JudulBagian(teks: String) {
+    Text(
+        text = teks,
+        modifier = Modifier.padding(top = TokenDad.Jarak.j5, bottom = TokenDad.Jarak.j2).semantics { heading() },
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+}
+
+@Composable
+private fun BarisMenu(@DrawableRes ikon: Int, teks: String, onKlik: () -> Unit) {
+    Surface(
+        onClick = onKlik,
+        modifier = Modifier.fillMaxWidth().heightIn(min = TINGGI_BARIS),
+        shape = MaterialTheme.shapes.medium
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
+        ) {
+            Icon(painterResource(ikon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(text = teks, style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
 @Composable
 private fun BarisKeluar(onKlik: () -> Unit) {
     Surface(

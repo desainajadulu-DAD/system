@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asisten_judul">Asisten Owner</string>
+    <string name="asisten_keterangan">Tanya apa saja soal kasir dan pesanan. Jawaban tampil sebagai kartu, grafik, dan tabel.</string>
+    <string name="asisten_label_data_contoh">Data contoh · belum data asli</string>
+    <string name="asisten_pembuka_kasir">Ringkasan kasir hari ini</string>
+    <string name="asisten_pembuka_pesanan">Pesanan siap diambil</string>
+    <string name="asisten_pembuka_cari">Cari pesanan</string>
+    <string name="asisten_pembuka_internet">Cari harga bahan di internet</string>
+    <string name="asisten_kolom_pesan">Pesan untuk asisten</string>
+    <string name="asisten_petunjuk_pesan">Contoh: berapa selisih kasir hari ini?</string>
+    <string name="asisten_kirim">Kirim</string>
+    <string name="asisten_hentikan">Hentikan</string>
+    <string name="asisten_obrolan_baru">Obrolan baru</string>
+    <string name="asisten_menyusun">Asisten sedang menyusun jawaban…</string>
+    <string name="asisten_galat_judul">Jawaban gagal dimuat</string>
+    <string name="asisten_coba_lagi">Coba lagi</string>
+    <string name="asisten_pesan_anda">Pesan Anda</string>
+    <string name="asisten_tautan_internal">Halaman %1$s dibuka di web manajemen.</string>
+    <string name="asisten_tautan_ditolak">Tautan ini tidak aman dibuka.</string>
+</resources>
