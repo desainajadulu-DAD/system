@@ -2952,7 +2952,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] menunggu T9 |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
 | 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
@@ -4472,7 +4472,7 @@ Langkah: daftar pesanan online dan permintaan penawaran; verifikasi dengan empat
 Kriteria selesai: KB-F, KB-L, KB-G
 Bergantung pada: TASK-130
 
-#### TASK-133: Panel member dan CRM (web) [menunggu keputusan T9]
+#### TASK-133: Panel member dan CRM (web)
 Langkah: wizard aturan program; profil pelanggan terpadu; segmen dengan dasar yang terlihat; pusat persetujuan; draf kampanye (AI hanya menyarankan, manusia menyetujui); funnel terukur vs estimasi.
 Kriteria selesai: KB-F, KB-L, KB-G
 
@@ -4741,7 +4741,7 @@ Dari permintaan Owner membangun toko online, panel verifikasi, member, dan CRM. 
 | T6 | Teks kebijakan | Pembatalan, refund, privasi, retensi data. Halaman Bantuan memakai teks yang diedit admin; sebelum diisi tampil "Belum diatur" dan checkout publik tertutup. Aturan G2 (DP tidak dikembalikan) sudah diputuskan dan ikut ditampilkan. | Terbuka |
 | T7 | Kanal notifikasi dan kampanye | WhatsApp Business API (berbayar) atau email resmi. Sampai diputuskan, notifikasi hanya tampil di akun/tautan status dan WhatsApp satu ketuk oleh staf; kampanye tersimpan sebagai draf. | Terbuka |
 | T8 | POS eksternal | Claude menganggap POS DAD = kasir di sistem ini (TASK-070). Bila ada aplikasi POS lain, Owner menyebut nama dan akses API-nya; adapter berlabel "Integrasi POS eksternal belum dikonfigurasi" sampai diuji. | Menunggu konfirmasi Owner |
-| T9 | Peran CRM marketer dan petugas verifikasi | Petugas verifikasi = Manager (alur yang ada). CRM marketer peran baru: usulan hanya melihat data kontak pelanggan yang setuju promosi dan menyusun draf kampanye, tanpa akses data pembayaran. Hak akses wajib disetujui Owner. | Menunggu Owner |
+| T9 | Peran CRM marketer dan petugas verifikasi | Petugas verifikasi = Manager (alur yang ada). Panel member dan CRM dibuka **Owner dan Manager**; peran CRM marketer baru tidak dibuat dulu. Dirinci Claude (least privilege): aturan program member (angka bisnis) dan persetujuan kampanye hanya Owner; Manager melihat pelanggan, segmen, persetujuan, funnel, dan menyusun draf kampanye. Admin dan peran lain tidak membuka CRM. | Diputuskan Owner 11 Desember 2026 |
 | T10 | Hasil verifikasi "Perlu Pemeriksaan" | Diputuskan Claude: bukan status baru; pembayaran tetap `MENUNGGU_VERIFIKASI` dengan tanda perlu pemeriksaan dan catatan. "Nominal Tidak Cocok" dan "Belum Masuk" = `DITOLAK` dengan kode alasan. Status pembayaran yang ada tidak berubah. | Diputuskan Claude 10 Desember 2026 |
 | T11 | Aturan DP per produk | Permintaan Owner: DP diatur per produk/jenis pekerjaan, tidak ditanam di kode. Aturan yang ada: DP 50% untuk pesanan proyek (A2, SOP). Diputuskan Claude: kolom pengaturan per produk/jenis dengan nilai awal Jalur Proyek 50% dari keputusan yang ada; produk siap beli kosong sampai diisi. Pembulatan nominal DP tetap menunggu N4. | Diputuskan Claude; angka produk siap beli menunggu Owner |
 | T12 | Metode bayar toko online | Diputuskan dari permintaan Owner: checkout online hanya transfer bank dan QRIS statis resmi; e-wallet dan tunai tetap di kasir toko fisik. | Diputuskan Owner 10 Desember 2026 |

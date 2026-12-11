@@ -104,6 +104,15 @@ flowchart LR
 - **Kampanye** hanya terkirim lewat kanal resmi yang sudah dikonfigurasi dan diuji; selain itu tersimpan sebagai draf. Draf buatan AI wajib disetujui manusia.
 - **Funnel**: metrik terukur (dari peristiwa server) dipisah dari estimasi dan diberi label.
 
+Rincian yang dikunci di TASK-133 (frontend panel member dan CRM, data contoh):
+
+- **Akses (T9):** Owner dan Manager. Aturan program dan persetujuan kampanye hanya Owner; Manager menyusun draf.
+- **Wizard aturan** empat langkah (perolehan poin, penukaran, tier, tinjau). Isian kosong tetap "Belum diatur"; tombol aktifkan terkunci sampai semua isian wajib dan tanggal berlaku terisi. Tier boleh kosong.
+- **Segmen** memakai dasar tertulis tanpa angka ambang: belum belanja, sekali, berulang, penawaran belum diputuskan, pernah menolak penawaran, setuju promosi. Segmen "lama tidak belanja" menunggu angka hari dari Owner.
+- **Kampanye**: penerima dihitung ulang setiap dibaca dan hanya pelanggan yang setuju di kanal itu (email wajib ada untuk kanal email). Draf tanpa penerima tidak bisa disetujui. Status hanya Draf dan Disetujui; pengiriman menunggu kanal resmi (T7, TASK-138).
+- **Saran AI** saat ini templat DEMO tanpa angka harga atau diskon, selalu membawa peringatan, dan tidak tersimpan sampai staf menyimpannya sebagai draf.
+- **Funnel** per bulan: tahap terukur, estimasi, dan belum diukur dipisah; persentase antartahap hanya dihitung di antara dua tahap terukur. Kunjungan toko belum diukur karena analitik pengunjung belum dipasang.
+
 ## 6. Asumsi kerja (bisa dikoreksi Owner)
 
 1. Toko online hanya menerima **transfer bank dan QRIS statis** atas nama usaha. E-wallet dan tunai tetap dipakai di kasir toko fisik, tidak di checkout online.
