@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 10-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 11-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -2949,6 +2949,18 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 98 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
 | 99 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
 | 100 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
+| 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] menunggu T9 |
+| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
+| 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
+| 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
+| 108 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
+| 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
+| 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
+| 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
+| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] menunggu D2, T2, G1 |
 
 ---
 
@@ -4432,6 +4444,64 @@ Bergantung pada: TASK-084 dan keputusan terkait
 
 ---
 
+### G7 Toko online
+
+Rincian, asumsi, dan blocker: `docs/toko-online.md`; keputusan: `docs/keputusan-terbuka.md` bagian T. Urutan relatif terhadap Jalur cepat POS menunggu T1.
+
+#### TASK-130: Toko online pelanggan (data contoh DEMO)
+Fitur: Toko online (permintaan Owner 10 Desember 2026)
+Tujuan: Pelanggan bisa menelusuri katalog, meminta penawaran, mengisi keranjang, checkout transfer/QRIS, dan melihat status bayar, dengan data contoh berlabel DEMO.
+Skill: Kerja Bertahap, Keputusan Mandiri, Vercel React Best Practices, Unslop Anything
+Berkas/area: `server/src/kontrak/toko/`, `server/src/modul/toko/`, `server/src/app/(toko)/toko/`
+Langkah:
+1. Kontrak `toko`: beranda, katalog, detail, checkout, status pesanan, unggah bukti, permintaan penawaran; data contoh lolos skema.
+2. Logika murni: syarat siap beli, keranjang terpisah (siap beli vs penawaran), syarat checkout, perpindahan status bayar (unggah bukti → `MENUNGGU_VERIFIKASI`, tidak pernah lunas), validasi berkas referensi.
+3. Layar mobile-first: beranda, katalog dan pencarian dengan filter, detail, form minta penawaran, keranjang, checkout, status pesanan; keadaan memuat, kosong, galat, sukses, luring.
+Kriteria selesai:
+- [ ] Nilai yang belum diatur tampil "Belum diatur"; tidak ada rekening, QRIS, harga, atau testimoni karangan
+- [ ] Unggah bukti tidak pernah menghasilkan status lunas (tes)
+- [ ] KB-F, KB-L, KB-G
+
+#### TASK-131: Persetujuan penawaran, akun member, poin, Bantuan (data contoh)
+Langkah: layar penawaran (rincian, DP, sisa, masa berlaku, revisi), setujui/tolak; akun (profil, persetujuan komunikasi terpisah, riwayat, poin, tier, voucher, aturan); Bantuan/FAQ dari teks pengaturan.
+Kriteria selesai: KB-F, KB-L, KB-G
+Bergantung pada: TASK-130
+
+#### TASK-132: Panel staf toko (web)
+Langkah: daftar pesanan online dan permintaan penawaran; verifikasi dengan empat hasil (T10) dan konfirmasi; kasus kurang/lebih/ganda/batal/refund; catatan internal; riwayat status; nota; rekonsiliasi harian dan ekspor CSV; checklist konfigurasi sebelum produksi.
+Kriteria selesai: KB-F, KB-L, KB-G
+Bergantung pada: TASK-130
+
+#### TASK-133: Panel member dan CRM (web) [menunggu keputusan T9]
+Langkah: wizard aturan program; profil pelanggan terpadu; segmen dengan dasar yang terlihat; pusat persetujuan; draf kampanye (AI hanya menyarankan, manusia menyetujui); funnel terukur vs estimasi.
+Kriteria selesai: KB-F, KB-L, KB-G
+
+#### TASK-134: Katalog dan pengaturan toko (server)
+Langkah: kolom jenis jual, aturan bayar per produk, opsi wajib, foto; endpoint publik katalog (hanya `AKTIF`); pengaturan toko dengan riwayat.
+Kriteria selesai: KB-S, KB-D, KB-K, KB-G
+Bergantung pada: TASK-020, TASK-021, TASK-015, TASK-130
+
+#### TASK-135: Checkout, bukti, verifikasi (server)
+Langkah: checkout idempotent membuat pesanan + invoice; unggah bukti ke penyimpanan berkas; verifikasi dua orang; kasus khusus lewat pembalik dan nota kredit; jejak audit.
+Kriteria selesai: KB-S, KB-D, KB-K, KB-G
+Bergantung pada: TASK-034 sampai TASK-038, TASK-050, TASK-132
+
+#### TASK-136: Akun pelanggan dan persetujuan (server) [menunggu keputusan D5]
+#### TASK-137: Buku poin dan tier (server) [menunggu keputusan T13]
+#### TASK-138: CRM dan adapter kanal (server) [menunggu keputusan T7, T9]
+#### TASK-139: Antrean kasir dan adapter POS eksternal (server) [menunggu keputusan T8]
+Rincian langkah keempat task ini dipecah setelah keputusannya keluar.
+
+#### TASK-140: Testing toko online
+Langkah: Playwright dan tes integrasi untuk 10 kriteria penerimaan di `docs/toko-online.md` bagian 8.
+Bergantung pada: TASK-134 sampai TASK-139
+
+#### TASK-141: Deploy toko [menunggu keputusan D2, T2, G1]
+Langkah: staging dengan data DEMO; produksi hanya dengan persetujuan Owner setelah Security Audit.
+Bergantung pada: TASK-140
+
+---
+
 # 14. Keputusan terbuka
 
 Sumber: `docs/keputusan-terbuka.md`
@@ -4656,3 +4726,28 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N22 | Skill OpenUI tanpa lisensi MIT | Repositori `thesysdev/skills` tidak menyertakan lisensi, padahal aturan CLAUDE.md bagian 4 mewajibkan MIT. Owner memilih memasangnya ke proyek sebagai pengecualian, untuk asisten AI di web manajemen (tanya-jawab, dasbor kasir, demo obrolan). Isi skill hanya teks, sudah diperiksa. Penerapan (keputusan Claude): menu "Asisten AI" di web manajemen hanya untuk Owner; rute `/api/v1/asisten` mati sampai `ASISTEN_AI_AKTIF=1`, `THESYS_API_KEY`, dan `ASISTEN_AI_MODEL` diisi, dan **tidak boleh diaktifkan di server publik sebelum TASK-011** karena belum memeriksa pengguna; asisten hanya membaca data contoh dan tidak bisa mengubah data; riwayat obrolan hanya di browser. Perluasan "seluruh kemampuan" (permintaan Owner 10 Desember 2026): asisten mengambil data per pertanyaan lewat 4 alat baca-saja di server (`ringkasan_kasir`, `ringkasan_pesanan`, `cari_pesanan`, `cari_web`), menampilkan dasbor, grafik, tabel, tombol lanjutan, dan formulir; aturan bawaan OpenUI yang menyuruh model mengarang data realistis dibuang karena bertentangan dengan aturan "jangan mengarang angka bisnis"; pencarian web memakai Search API Gateway (kuota gratis 200 per bulan, lewat itu memakai kredit). Aplikasi Android: modul `fitur:asisten` (OpenUI Compose 1.3.0) dengan 15 komponen DAD sendiri (kartu, metrik, grafik batang dan garis, tabel, tombol lanjutan, formulir, tautan sumber); layar "Asisten AI" di menu Lainnya hanya untuk Owner; data contoh dulu (repositori palsu menyusun jawaban dari data contoh kasir), lalu server lewat `klien: "android"`. Server memakai spesifikasi pustaka Android (`openui-android.spec.json`, dibuat ulang dengan `./gradlew :fitur:asisten:openuiExportSpec`) dan prompt lengkap, bukan mode cloud, sesuai panduan OpenUI Android. Masih terbuka untuk Owner: model Gateway yang dipakai (biaya) dan apakah Manager atau peran lain boleh membuka asisten. | **Diputuskan Owner** 10 Desember 2026 |
 | N23 | Jalur terbit aplikasi tim di Play Store | Aplikasi pelanggan (`app-member`) dirancang untuk Play Store umum (MBR-05). Untuk aplikasi tim (Owner, kasir, karyawan) Claude menyarankan jalur pengujian tertutup atau privat di Play Console, bukan publik, karena isinya data internal toko. Menunggu keputusan Owner: privat/tertutup atau publik. | Menunggu Owner |
 | N24 | Rincian verifikasi dua langkah (TASK-012) | Pendaftaran aplikasi autentikator dilakukan sendiri oleh Owner/Manager saat pertama kali masuk (kata sandi benar → kode QR → kode pertama mengaktifkan). 10 kode cadangan sekali pakai. Kode salah ikut hitungan kunci 5 kali gagal (AKS-06). Rahasia TOTP disimpan terenkripsi dengan kunci server `KUNCI_RAHASIA_TOTP` yang dibuat Owner saat pemasangan server. Owner yang kehilangan HP autentikator dan semua kode cadangannya belum punya jalur pemulihan; Manager dipulihkan Owner lewat fitur reset yang belum dibuat. | Diputuskan Claude 10 Desember 2026; jalur pemulihan Owner terbuka |
+
+### T. Toko online (10 Desember 2026)
+
+Dari permintaan Owner membangun toko online, panel verifikasi, member, dan CRM. Rincian: `docs/toko-online.md`.
+
+| No | Hal | Catatan | Status |
+|---|---|---|---|
+| T1 | Prioritas toko online | Jalur cepat POS (N19) sedang berjalan dan backend toko bergantung pada katalog, pesanan, dan pembayaran yang belum dibangun. Claude menaruh toko di gelombang G7: tahap frontend (data contoh DEMO) dikerjakan sekarang, backend menyusul task inti. Owner memilih: tetap begini, atau toko didahulukan setelah kasir server (TASK-070). | Menunggu Owner |
+| T2 | Alamat publik toko | Subdomain (misalnya toko.desainajadulu.com) atau jalur di situs yang sudah ada. Di repositori, toko ada di jalur `/toko` server yang sama. | Terbuka |
+| T3 | Produk siap beli | Belum ada produk dengan harga di dokumen (A8, katalog Workshop tanpa harga). Semua item tampil "Minta Penawaran" sampai Owner mengisi harga, opsi wajib, foto berizin, dan aturan bayar per produk. | Terbuka |
+| T4 | Batas waktu pembayaran, masa berlaku penawaran, ketentuan revisi online | Dibuat kolom pengaturan; kosong = tidak ditampilkan. | Terbuka |
+| T5 | Pengiriman | Area dan biaya kirim belum ada. Sementara checkout hanya menawarkan "Ambil di tempat"; pilihan kirim muncul setelah diatur. | Terbuka |
+| T6 | Teks kebijakan | Pembatalan, refund, privasi, retensi data. Halaman Bantuan memakai teks yang diedit admin; sebelum diisi tampil "Belum diatur" dan checkout publik tertutup. Aturan G2 (DP tidak dikembalikan) sudah diputuskan dan ikut ditampilkan. | Terbuka |
+| T7 | Kanal notifikasi dan kampanye | WhatsApp Business API (berbayar) atau email resmi. Sampai diputuskan, notifikasi hanya tampil di akun/tautan status dan WhatsApp satu ketuk oleh staf; kampanye tersimpan sebagai draf. | Terbuka |
+| T8 | POS eksternal | Claude menganggap POS DAD = kasir di sistem ini (TASK-070). Bila ada aplikasi POS lain, Owner menyebut nama dan akses API-nya; adapter berlabel "Integrasi POS eksternal belum dikonfigurasi" sampai diuji. | Menunggu konfirmasi Owner |
+| T9 | Peran CRM marketer dan petugas verifikasi | Petugas verifikasi = Manager (alur yang ada). CRM marketer peran baru: usulan hanya melihat data kontak pelanggan yang setuju promosi dan menyusun draf kampanye, tanpa akses data pembayaran. Hak akses wajib disetujui Owner. | Menunggu Owner |
+| T10 | Hasil verifikasi "Perlu Pemeriksaan" | Diputuskan Claude: bukan status baru; pembayaran tetap `MENUNGGU_VERIFIKASI` dengan tanda perlu pemeriksaan dan catatan. "Nominal Tidak Cocok" dan "Belum Masuk" = `DITOLAK` dengan kode alasan. Status pembayaran yang ada tidak berubah. | Diputuskan Claude 10 Desember 2026 |
+| T11 | Aturan DP per produk | Permintaan Owner: DP diatur per produk/jenis pekerjaan, tidak ditanam di kode. Aturan yang ada: DP 50% untuk pesanan proyek (A2, SOP). Diputuskan Claude: kolom pengaturan per produk/jenis dengan nilai awal Jalur Proyek 50% dari keputusan yang ada; produk siap beli kosong sampai diisi. Pembulatan nominal DP tetap menunggu N4. | Diputuskan Claude; angka produk siap beli menunggu Owner |
+| T12 | Metode bayar toko online | Diputuskan dari permintaan Owner: checkout online hanya transfer bank dan QRIS statis resmi; e-wallet dan tunai tetap di kasir toko fisik. | Diputuskan Owner 10 Desember 2026 |
+| T13 | Program member | Permintaan Owner menjawab sebagian D5/F6: ada poin, tier, voucher, dan aturan bisa diubah admin. Angka (poin per rupiah, nilai tukar, tier, masa berlaku) dan cara masuk akun (D5) belum diputuskan; program nonaktif sampai wizard diisi Owner. | Sebagian diputuskan |
+| T14 | Batas teknis unggahan toko | Diputuskan Claude: batas keras 20 MB per berkas di sisi server bila Owner belum mengatur batas (DSN-01 menyerahkan batas ke pengaturan); pengaturan hanya boleh menurunkannya. Jenis berkas: JPG, PNG, WEBP, PDF, dengan ekstensi harus cocok dengan jenisnya. Jumlah per unggahan dari pengaturan. | Diputuskan Claude 10 Desember 2026 |
+| T15 | Checkout langsung untuk produk ber-DP | Diputuskan Claude: checkout langsung hanya untuk produk beraturan bayar penuh. Produk ber-DP dipesan lewat penawaran sampai aturan pembulatan nominal DP (N4) diputuskan. Produk dengan aturan bayar berbeda dipesan terpisah. | Diputuskan Claude 10 Desember 2026 |
+| T16 | Nominal DP di penawaran | Diputuskan Claude: nominal DP ditulis staf di setiap penawaran (bukan dihitung otomatis), sehingga tidak bergantung pada aturan pembulatan N4. Kontrak memastikan DP + sisa = total. Penawaran punya nomor versi; persetujuan pelanggan atas versi lama ditolak (`PENAWARAN_BERUBAH`). Masa berlaku kosong berarti tidak kedaluwarsa otomatis. | Diputuskan Claude 10 Desember 2026 |
+| T17 | Tolak penawaran dan persetujuan promosi | Diputuskan Claude: alasan menolak penawaran opsional bagi pelanggan. Persetujuan promosi dicatat per kanal (WhatsApp, email) beserta waktu dan sumbernya; promosi email tidak bisa aktif tanpa alamat email. Pemberitahuan pesanan bukan promosi dan tidak bisa dimatikan pelanggan. | Diputuskan Claude 10 Desember 2026 |
+| T18 | Hak akses panel toko online | Diputuskan Claude dari peran yang sudah ada, **mohon dikonfirmasi Owner karena menyangkut hak akses**: Owner, Manager, dan Admin membuka panel toko online; Admin melihat pesanan, menambah catatan, dan membuka kasus, tetapi tidak memverifikasi pembayaran. Verifikasi oleh Manager atau Owner, dan tidak boleh oleh orang yang mencatat pembayaran itu. Kasus diselesaikan Manager atau Owner (bukan pembukanya, kecuali Owner); refund hanya disetujui Owner. Rekonsiliasi harian dan checklist produksi hanya Owner dan Manager. | Diputuskan Claude 11 Desember 2026, menunggu konfirmasi Owner |

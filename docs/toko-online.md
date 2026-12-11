@@ -69,6 +69,15 @@ Pesanan siap beli Jalur Cetak masuk antrean kasir (TASK-116: dibayar → dikerja
 
 Setiap pilihan wajib mencatat metode, nominal terverifikasi, referensi aman (tanpa PIN/OTP/kata sandi), waktu, dan akun staf; semuanya masuk jejak audit.
 
+Rincian yang dikunci di TASK-132 (frontend panel staf, data contoh):
+
+- **Nominal Tidak Cocok tidak menambah dana terverifikasi.** Sistem membuka kasus kurang/lebih bayar berisi selisihnya. Penyelesaian sementara: pelanggan mentransfer kekurangan dan mengunggah bukti baru, lalu staf memverifikasi kedua transfer bersama dengan menyebut kedua baris mutasi di referensi. Pencatatan dana sebagian menyusul bersama modul pembayaran (TASK-036) dan sambungan toko (TASK-135).
+- **Pelunasan online setelah DP belum bisa diunggah pelanggan** (`bolehUnggahBukti` menolak setelah DP terverifikasi). Celah ini ditutup di TASK-135; sementara pelunasan lewat kasir.
+- **Antrean kasir** diisi sekali per pembayaran terverifikasi dengan kunci kiriman `nomor:idPembayaran`, sehingga kiriman ulang tidak membuat antrean ganda. POS eksternal tetap tertulis "belum dikonfigurasi" (T8).
+- **Refund** selalu menunggu Owner dan dibayar ke rekening atas nama pelanggan, bukan dari laci kasir. Kasus pembatalan mengingatkan aturan G2 (DP tidak dikembalikan bila pelanggan membatalkan).
+- **Rekonsiliasi harian** menjumlahkan dana terverifikasi per metode menurut tanggal WIB; ekspor CSV dijaga dari injeksi rumus spreadsheet. Selisih dicatat sebagai kasus, tidak diubah di layar rekonsiliasi.
+- **Checklist produksi** menahan mode DEMO sampai semua butir wajib terpenuhi dan Owner menyetujui.
+
 ## 4. Arsitektur
 
 ```mermaid
