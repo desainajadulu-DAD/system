@@ -165,6 +165,18 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 98 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
 | 99 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
 | 100 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
+| 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
+| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
+| 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
+| 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
+| 108 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
+| 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
+| 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
+| 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
+| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] menunggu D2, T2, G1 |
 
 ---
 
@@ -1645,3 +1657,61 @@ Skill: PRD Profesional (untuk merinci), lalu skill sesuai jenis task
 Langkah:
 1. Untuk setiap fitur, rinci dulu kebutuhan dan task dengan skill PRD Profesional, minta persetujuan Owner, lalu tambahkan task baru di berkas ini.
 Bergantung pada: TASK-084 dan keputusan terkait
+
+---
+
+## G7 Toko online
+
+Rincian, asumsi, dan blocker: `docs/toko-online.md`; keputusan: `docs/keputusan-terbuka.md` bagian T. Urutan relatif terhadap Jalur cepat POS menunggu T1.
+
+### TASK-130: Toko online pelanggan (data contoh DEMO)
+Fitur: Toko online (permintaan Owner 10 Desember 2026)
+Tujuan: Pelanggan bisa menelusuri katalog, meminta penawaran, mengisi keranjang, checkout transfer/QRIS, dan melihat status bayar, dengan data contoh berlabel DEMO.
+Skill: Kerja Bertahap, Keputusan Mandiri, Vercel React Best Practices, Unslop Anything
+Berkas/area: `server/src/kontrak/toko/`, `server/src/modul/toko/`, `server/src/app/(toko)/toko/`
+Langkah:
+1. Kontrak `toko`: beranda, katalog, detail, checkout, status pesanan, unggah bukti, permintaan penawaran; data contoh lolos skema.
+2. Logika murni: syarat siap beli, keranjang terpisah (siap beli vs penawaran), syarat checkout, perpindahan status bayar (unggah bukti → `MENUNGGU_VERIFIKASI`, tidak pernah lunas), validasi berkas referensi.
+3. Layar mobile-first: beranda, katalog dan pencarian dengan filter, detail, form minta penawaran, keranjang, checkout, status pesanan; keadaan memuat, kosong, galat, sukses, luring.
+Kriteria selesai:
+- [ ] Nilai yang belum diatur tampil "Belum diatur"; tidak ada rekening, QRIS, harga, atau testimoni karangan
+- [ ] Unggah bukti tidak pernah menghasilkan status lunas (tes)
+- [ ] KB-F, KB-L, KB-G
+
+### TASK-131: Persetujuan penawaran, akun member, poin, Bantuan (data contoh)
+Langkah: layar penawaran (rincian, DP, sisa, masa berlaku, revisi), setujui/tolak; akun (profil, persetujuan komunikasi terpisah, riwayat, poin, tier, voucher, aturan); Bantuan/FAQ dari teks pengaturan.
+Kriteria selesai: KB-F, KB-L, KB-G
+Bergantung pada: TASK-130
+
+### TASK-132: Panel staf toko (web)
+Langkah: daftar pesanan online dan permintaan penawaran; verifikasi dengan empat hasil (T10) dan konfirmasi; kasus kurang/lebih/ganda/batal/refund; catatan internal; riwayat status; nota; rekonsiliasi harian dan ekspor CSV; checklist konfigurasi sebelum produksi.
+Kriteria selesai: KB-F, KB-L, KB-G
+Bergantung pada: TASK-130
+
+### TASK-133: Panel member dan CRM (web)
+Langkah: wizard aturan program; profil pelanggan terpadu; segmen dengan dasar yang terlihat; pusat persetujuan; draf kampanye (AI hanya menyarankan, manusia menyetujui); funnel terukur vs estimasi.
+Kriteria selesai: KB-F, KB-L, KB-G
+
+### TASK-134: Katalog dan pengaturan toko (server)
+Langkah: kolom jenis jual, aturan bayar per produk, opsi wajib, foto; endpoint publik katalog (hanya `AKTIF`); pengaturan toko dengan riwayat.
+Kriteria selesai: KB-S, KB-D, KB-K, KB-G
+Bergantung pada: TASK-020, TASK-021, TASK-015, TASK-130
+
+### TASK-135: Checkout, bukti, verifikasi (server)
+Langkah: checkout idempotent membuat pesanan + invoice; unggah bukti ke penyimpanan berkas; verifikasi dua orang; kasus khusus lewat pembalik dan nota kredit; jejak audit.
+Kriteria selesai: KB-S, KB-D, KB-K, KB-G
+Bergantung pada: TASK-034 sampai TASK-038, TASK-050, TASK-132
+
+### TASK-136: Akun pelanggan dan persetujuan (server) [menunggu keputusan D5]
+### TASK-137: Buku poin dan tier (server) [menunggu keputusan T13]
+### TASK-138: CRM dan adapter kanal (server) [menunggu keputusan T7, T9]
+### TASK-139: Antrean kasir dan adapter POS eksternal (server) [menunggu keputusan T8]
+Rincian langkah keempat task ini dipecah setelah keputusannya keluar.
+
+### TASK-140: Testing toko online
+Langkah: Playwright dan tes integrasi untuk 10 kriteria penerimaan di `docs/toko-online.md` bagian 8.
+Bergantung pada: TASK-134 sampai TASK-139
+
+### TASK-141: Deploy toko [menunggu keputusan D2, T2, G1]
+Langkah: staging dengan data DEMO; produksi hanya dengan persetujuan Owner setelah Security Audit.
+Bergantung pada: TASK-140

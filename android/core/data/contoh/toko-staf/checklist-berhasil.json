@@ -1,0 +1,87 @@
+{
+  "checklist": {
+    "siapProduksi": false,
+    "butir": [
+      {
+        "kode": "METODE_BAYAR",
+        "judul": "Rekening atau QRIS resmi atas nama usaha",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Belum ada rekening maupun QRIS resmi.",
+        "keputusan": "G1"
+      },
+      {
+        "kode": "KONTAK_ALAMAT",
+        "judul": "WhatsApp resmi dan alamat pengambilan",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Tampil di toko, invoice, dan tautan status.",
+        "keputusan": "T2"
+      },
+      {
+        "kode": "BATAS_WAKTU_BAYAR",
+        "judul": "Batas waktu bayar setelah checkout",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Belum diatur.",
+        "keputusan": "T4"
+      },
+      {
+        "kode": "KEBIJAKAN",
+        "judul": "Teks kebijakan di Bantuan",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Belum diisi: Revisi desain, Produksi dan estimasi waktu, Pengambilan dan pengiriman, Refund, Poin dan member, Privasi data.",
+        "keputusan": "T6"
+      },
+      {
+        "kode": "TANPA_DATA_DEMO",
+        "judul": "Produk contoh DEMO dinonaktifkan",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "5 produk DEMO masih aktif.",
+        "keputusan": null
+      },
+      {
+        "kode": "PRODUK_SIAP_BELI",
+        "judul": "Produk siap beli dengan harga resmi",
+        "terpenuhi": false,
+        "wajib": false,
+        "keterangan": "Belum ada; toko tetap bisa menerima permintaan penawaran.",
+        "keputusan": "T3"
+      },
+      {
+        "kode": "HOSTING",
+        "judul": "Alamat publik toko dan server produksi",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Belum dikonfigurasi.",
+        "keputusan": "D2"
+      },
+      {
+        "kode": "KANAL_NOTIFIKASI",
+        "judul": "Kanal pemberitahuan WhatsApp atau email",
+        "terpenuhi": false,
+        "wajib": false,
+        "keterangan": "Belum dikonfigurasi; staf memberi tahu pelanggan secara manual.",
+        "keputusan": "T7"
+      },
+      {
+        "kode": "POS_EKSTERNAL",
+        "judul": "Integrasi POS eksternal",
+        "terpenuhi": false,
+        "wajib": false,
+        "keterangan": "Integrasi POS eksternal belum dikonfigurasi. Pesanan terverifikasi masuk antrean kasir DAD.",
+        "keputusan": "T8"
+      },
+      {
+        "kode": "PERSETUJUAN_OWNER",
+        "judul": "Owner menyetujui pembukaan toko",
+        "terpenuhi": false,
+        "wajib": true,
+        "keterangan": "Toko tidak dibuka ke publik dan transaksi sungguhan tidak diterima tanpa persetujuan Owner.",
+        "keputusan": null
+      }
+    ]
+  }
+}

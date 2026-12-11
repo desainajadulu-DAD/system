@@ -1,0 +1,177 @@
+/* Gaya khusus panel toko online (TASK-132). Hanya token desain, tanpa warna mentah. */
+
+.tautanTombol {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-5);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-primary);
+  text-decoration: none;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tautanTombol:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.baris2 {
+  display: block;
+  margin-top: var(--dad-jarak-1);
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+}
+
+.tataDetail {
+  display: grid;
+  gap: var(--dad-jarak-5);
+}
+
+@media (min-width: 960px) {
+  .tataDetail {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.kartuPembayaran {
+  margin-bottom: var(--dad-jarak-4);
+}
+
+.kepalaKartu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-3);
+}
+
+.formVerifikasi {
+  display: grid;
+  gap: var(--dad-jarak-4);
+  margin-top: var(--dad-jarak-4);
+  padding-top: var(--dad-jarak-4);
+  border-top: 1px solid var(--dad-warna-outline-variant);
+}
+
+.pilihanHasil {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opsiHasil {
+  display: flex;
+  gap: var(--dad-jarak-3);
+  align-items: flex-start;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+  cursor: pointer;
+}
+
+.opsiHasil:has(input:checked) {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+}
+
+.opsiHasil:has(input:checked) .baris2 {
+  color: var(--dad-warna-on-primary-container);
+}
+
+.opsiHasil input {
+  margin-top: 0.2rem;
+  accent-color: var(--dad-warna-primary);
+}
+
+.ringkasanAngka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--dad-jarak-4);
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.angkaBesar {
+  display: block;
+  font-size: var(--dad-huruf-angka-penting-ukuran);
+  line-height: var(--dad-huruf-angka-penting-tinggi-baris);
+  font-weight: var(--dad-huruf-angka-penting-tebal);
+  font-variant-numeric: tabular-nums;
+}
+
+.butirChecklist {
+  display: flex;
+  gap: var(--dad-jarak-3);
+  align-items: flex-start;
+}
+
+/* Nota: rapi saat dicetak, tanpa navigasi panel. */
+.nota {
+  max-width: 40rem;
+}
+
+@media print {
+  .nota {
+    max-width: none;
+  }
+
+  .tidakDicetak {
+    display: none;
+  }
+}
+
+.tabelNota {
+  width: 100%;
+  margin: var(--dad-jarak-4) 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabelNota caption {
+  text-align: left;
+}
+
+.tabelNota th,
+.tabelNota td {
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border-bottom: 1px solid var(--dad-warna-outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelNota td:last-child,
+.tabelNota th:last-child {
+  text-align: right;
+}
+
+.tabelNota tfoot th {
+  text-align: right;
+}
+
+.isianTanggal {
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+}
+
+button.tautanTombol {
+  background: none;
+  font: inherit;
+  font-weight: var(--dad-huruf-label-tebal);
+  cursor: pointer;
+}
+
+.tanpaPatah {
+  white-space: nowrap;
+}

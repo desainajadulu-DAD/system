@@ -1,0 +1,76 @@
+{
+  "pelanggan": {
+    "id": "DEMO-PLG-002",
+    "demo": true,
+    "nama": "Pelanggan DEMO B",
+    "whatsapp": "081200000102",
+    "email": "pelanggan.b@contoh.invalid",
+    "anggotaSejak": "2026-10-02T03:00:00Z",
+    "jumlahPesananSelesai": 3,
+    "totalBelanjaRp": 1250000,
+    "belanjaTerakhir": "2026-12-05T06:30:00Z",
+    "penawaranTerbuka": 0,
+    "penawaranDitolak": 0,
+    "persetujuan": {
+      "promosiWhatsapp": {
+        "aktif": true,
+        "diubahPada": "2026-10-02T03:00:00Z",
+        "sumber": "CHECKOUT"
+      },
+      "promosiEmail": {
+        "aktif": true,
+        "diubahPada": "2026-11-01T09:00:00Z",
+        "sumber": "AKUN"
+      }
+    },
+    "tier": null,
+    "saldoPoin": 0
+  },
+  "segmen": [
+    "BERULANG",
+    "SETUJU_PROMOSI"
+  ],
+  "riwayatPersetujuan": [
+    {
+      "idPelanggan": "DEMO-PLG-002",
+      "nama": "Pelanggan DEMO B",
+      "waktu": "2026-11-01T09:00:00Z",
+      "kanal": "EMAIL",
+      "aktif": true,
+      "sumber": "AKUN",
+      "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat email. Bisa dimatikan kapan saja di halaman akun."
+    },
+    {
+      "idPelanggan": "DEMO-PLG-002",
+      "nama": "Pelanggan DEMO B",
+      "waktu": "2026-10-02T03:00:00Z",
+      "kanal": "WHATSAPP",
+      "aktif": true,
+      "sumber": "CHECKOUT",
+      "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+    }
+  ],
+  "pesanan": [
+    {
+      "nomor": "DEMO-TK-0091",
+      "dibuatPada": "2026-12-04T02:00:00Z",
+      "status": "SELESAI",
+      "statusBayar": "LUNAS",
+      "totalRp": 450000
+    },
+    {
+      "nomor": "DEMO-TK-0072",
+      "dibuatPada": "2026-11-12T03:00:00Z",
+      "status": "SELESAI",
+      "statusBayar": "LUNAS",
+      "totalRp": 560000
+    },
+    {
+      "nomor": "DEMO-TK-0040",
+      "dibuatPada": "2026-10-02T03:00:00Z",
+      "status": "SELESAI",
+      "statusBayar": "LUNAS",
+      "totalRp": 240000
+    }
+  ]
+}

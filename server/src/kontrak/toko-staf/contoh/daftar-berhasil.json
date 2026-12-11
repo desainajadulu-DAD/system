@@ -1,0 +1,772 @@
+{
+  "pesanan": [
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0102",
+        "demo": true,
+        "dibuatPada": "2026-12-11T02:00:00.000Z",
+        "status": "MENUNGGU_DP",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO B",
+          "whatsappTersamar": "0812****0102"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-STK",
+            "nama": "[DEMO] Stiker Vinyl A3",
+            "opsi": [
+              {
+                "nama": "Potong",
+                "pilihan": "Tanpa potong"
+              }
+            ],
+            "jumlah": 1,
+            "hargaSatuanRp": 25000,
+            "subtotalRp": 25000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 25000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 25000,
+          "terverifikasiRp": 0,
+          "sisaRp": 25000
+        },
+        "pembayaran": {
+          "metode": "QRIS",
+          "statusBayar": "MENUNGGU_PEMBAYARAN",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": null,
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "QRIS",
+          "qris": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO B",
+        "whatsapp": "081200000102",
+        "email": "pelanggan.b@contoh.invalid"
+      },
+      "pembayaran": [],
+      "riwayat": [
+        {
+          "waktu": "2026-12-11T02:00:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "BELUM",
+        "pada": null,
+        "kunciKiriman": null,
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0101",
+        "demo": true,
+        "dibuatPada": "2026-12-11T01:10:00.000Z",
+        "status": "MENUNGGU_DP",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO A",
+          "whatsappTersamar": "0812****0101"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-KN",
+            "nama": "[DEMO] Kartu Nama",
+            "opsi": [
+              {
+                "nama": "Sisi cetak",
+                "pilihan": "2 sisi"
+              },
+              {
+                "nama": "Laminasi",
+                "pilihan": "Doff"
+              }
+            ],
+            "jumlah": 2,
+            "hargaSatuanRp": 75000,
+            "subtotalRp": 150000,
+            "catatan": null
+          },
+          {
+            "kodeProduk": "DEMO-STK",
+            "nama": "[DEMO] Stiker Vinyl A3",
+            "opsi": [
+              {
+                "nama": "Potong",
+                "pilihan": "Potong kontur"
+              }
+            ],
+            "jumlah": 3,
+            "hargaSatuanRp": 30000,
+            "subtotalRp": 90000,
+            "catatan": "Logo di tengah."
+          }
+        ],
+        "totalRp": 240000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 240000,
+          "terverifikasiRp": 0,
+          "sisaRp": 240000
+        },
+        "pembayaran": {
+          "metode": "TRANSFER",
+          "statusBayar": "MENUNGGU_VERIFIKASI",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": "2026-12-11T01:40:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "TRANSFER",
+          "rekening": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO A",
+        "whatsapp": "081200000101",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-0101-1",
+          "metode": "TRANSFER",
+          "nominalDiklaimRp": 240000,
+          "waktuBayarDiklaim": "2026-12-11T01:35:00.000Z",
+          "namaPengirim": "Pelanggan DEMO A",
+          "idBerkas": "DEMO-BERKAS-PB-0101-1",
+          "diunggahPada": "2026-12-11T01:40:00.000Z",
+          "dicatatOleh": null,
+          "status": "MENUNGGU_VERIFIKASI",
+          "perluPemeriksaan": false,
+          "riwayatVerifikasi": []
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-11T01:10:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-11T01:40:00.000Z",
+          "peristiwa": "Bukti bayar diunggah pelanggan",
+          "oleh": null
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "BELUM",
+        "pada": null,
+        "kunciKiriman": null,
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0105",
+        "demo": true,
+        "dibuatPada": "2026-12-11T00:30:00.000Z",
+        "status": "MENUNGGU_DP",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO E",
+          "whatsappTersamar": "0812****0105"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-KN",
+            "nama": "[DEMO] Kartu Nama",
+            "opsi": [
+              {
+                "nama": "Sisi cetak",
+                "pilihan": "1 sisi"
+              },
+              {
+                "nama": "Laminasi",
+                "pilihan": "Tanpa laminasi"
+              }
+            ],
+            "jumlah": 1,
+            "hargaSatuanRp": 50000,
+            "subtotalRp": 50000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 50000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 50000,
+          "terverifikasiRp": 0,
+          "sisaRp": 50000
+        },
+        "pembayaran": {
+          "metode": "TRANSFER",
+          "statusBayar": "MENUNGGU_VERIFIKASI",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": "2026-12-11T00:50:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "TRANSFER",
+          "rekening": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO E",
+        "whatsapp": "081200000105",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-0105-1",
+          "metode": "TRANSFER",
+          "nominalDiklaimRp": 50000,
+          "waktuBayarDiklaim": "2026-12-11T00:45:00.000Z",
+          "namaPengirim": "Pelanggan DEMO E",
+          "idBerkas": "DEMO-BERKAS-PB-0105-1",
+          "diunggahPada": "2026-12-11T00:50:00.000Z",
+          "dicatatOleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          },
+          "status": "MENUNGGU_VERIFIKASI",
+          "perluPemeriksaan": false,
+          "riwayatVerifikasi": []
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-11T00:30:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-11T00:50:00.000Z",
+          "peristiwa": "Bukti bayar dicatat staf dari WhatsApp pelanggan",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "BELUM",
+        "pada": null,
+        "kunciKiriman": null,
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0104",
+        "demo": true,
+        "dibuatPada": "2026-12-10T07:00:00.000Z",
+        "status": "MENUNGGU_DP",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO D",
+          "whatsappTersamar": "0812****0104"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-STK",
+            "nama": "[DEMO] Stiker Vinyl A3",
+            "opsi": [
+              {
+                "nama": "Potong",
+                "pilihan": "Potong kontur"
+              }
+            ],
+            "jumlah": 2,
+            "hargaSatuanRp": 30000,
+            "subtotalRp": 60000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 60000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 60000,
+          "terverifikasiRp": 0,
+          "sisaRp": 60000
+        },
+        "pembayaran": {
+          "metode": "QRIS",
+          "statusBayar": "MENUNGGU_VERIFIKASI",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": "2026-12-10T07:20:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "QRIS",
+          "qris": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO D",
+        "whatsapp": "081200000104",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-0104-1",
+          "metode": "QRIS",
+          "nominalDiklaimRp": 60000,
+          "waktuBayarDiklaim": "2026-12-10T07:15:00.000Z",
+          "namaPengirim": null,
+          "idBerkas": "DEMO-BERKAS-PB-0104-1",
+          "diunggahPada": "2026-12-10T07:20:00.000Z",
+          "dicatatOleh": null,
+          "status": "MENUNGGU_VERIFIKASI",
+          "perluPemeriksaan": true,
+          "riwayatVerifikasi": [
+            {
+              "hasil": "PERLU_PEMERIKSAAN",
+              "nominalMasukRp": null,
+              "referensi": null,
+              "catatan": "Nama di dasbor QRIS berbeda dengan pemesan; tanyakan pelanggan (DEMO).",
+              "oleh": {
+                "id": "usr-ananda",
+                "nama": "Ananda Syafira",
+                "peran": "MANAGER"
+              },
+              "pada": "2026-12-10T09:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-10T07:00:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T07:20:00.000Z",
+          "peristiwa": "Bukti bayar diunggah pelanggan",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T09:00:00.000Z",
+          "peristiwa": "Verifikasi PB-0104-1: Perlu Pemeriksaan",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "BELUM",
+        "pada": null,
+        "kunciKiriman": null,
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0106",
+        "demo": true,
+        "dibuatPada": "2026-12-10T05:00:00.000Z",
+        "status": "MENUNGGU_DP",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO F",
+          "whatsappTersamar": "0812****0106"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-STK",
+            "nama": "[DEMO] Stiker Vinyl A3",
+            "opsi": [
+              {
+                "nama": "Potong",
+                "pilihan": "Tanpa potong"
+              }
+            ],
+            "jumlah": 1,
+            "hargaSatuanRp": 25000,
+            "subtotalRp": 25000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 25000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 25000,
+          "terverifikasiRp": 0,
+          "sisaRp": 25000
+        },
+        "pembayaran": {
+          "metode": "TRANSFER",
+          "statusBayar": "DITOLAK",
+          "alasanDitolak": "BELUM_MASUK",
+          "buktiDiunggahPada": "2026-12-10T05:30:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "TRANSFER",
+          "rekening": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO F",
+        "whatsapp": "081200000106",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-0106-1",
+          "metode": "TRANSFER",
+          "nominalDiklaimRp": 25000,
+          "waktuBayarDiklaim": "2026-12-10T05:25:00.000Z",
+          "namaPengirim": null,
+          "idBerkas": "DEMO-BERKAS-PB-0106-1",
+          "diunggahPada": "2026-12-10T05:30:00.000Z",
+          "dicatatOleh": null,
+          "status": "DITOLAK",
+          "perluPemeriksaan": false,
+          "riwayatVerifikasi": [
+            {
+              "hasil": "BELUM_MASUK",
+              "nominalMasukRp": null,
+              "referensi": null,
+              "catatan": "Tidak ada di mutasi sampai 16.00 WIB (DEMO).",
+              "oleh": {
+                "id": "usr-ananda",
+                "nama": "Ananda Syafira",
+                "peran": "MANAGER"
+              },
+              "pada": "2026-12-10T09:05:00.000Z"
+            }
+          ]
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-10T05:00:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T05:30:00.000Z",
+          "peristiwa": "Bukti bayar diunggah pelanggan",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T09:05:00.000Z",
+          "peristiwa": "Verifikasi PB-0106-1: Belum Masuk",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "BELUM",
+        "pada": null,
+        "kunciKiriman": null,
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-TK-0103",
+        "demo": true,
+        "dibuatPada": "2026-12-10T02:00:00.000Z",
+        "status": "PROSES_DESAIN",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO C",
+          "whatsappTersamar": "0812****0103"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "DEMO-KN",
+            "nama": "[DEMO] Kartu Nama",
+            "opsi": [
+              {
+                "nama": "Sisi cetak",
+                "pilihan": "1 sisi"
+              },
+              {
+                "nama": "Laminasi",
+                "pilihan": "Tanpa laminasi"
+              }
+            ],
+            "jumlah": 1,
+            "hargaSatuanRp": 50000,
+            "subtotalRp": 50000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 50000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "PENUH"
+          },
+          "nominalDimintaRp": 50000,
+          "terverifikasiRp": 50000,
+          "sisaRp": 0
+        },
+        "pembayaran": {
+          "metode": "TRANSFER",
+          "statusBayar": "LUNAS",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": "2026-12-10T02:30:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "TRANSFER",
+          "rekening": null
+        }
+      },
+      "sumber": "TOKO_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO C",
+        "whatsapp": "081200000103",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-0103-1",
+          "metode": "TRANSFER",
+          "nominalDiklaimRp": 50000,
+          "waktuBayarDiklaim": "2026-12-10T02:25:00.000Z",
+          "namaPengirim": "Pelanggan DEMO C",
+          "idBerkas": "DEMO-BERKAS-PB-0103-1",
+          "diunggahPada": "2026-12-10T02:30:00.000Z",
+          "dicatatOleh": null,
+          "status": "TERVERIFIKASI",
+          "perluPemeriksaan": false,
+          "riwayatVerifikasi": [
+            {
+              "hasil": "TERVERIFIKASI",
+              "nominalMasukRp": 50000,
+              "referensi": "Mutasi rekening 10/12, baris 7 (DEMO)",
+              "catatan": null,
+              "oleh": {
+                "id": "usr-ananda",
+                "nama": "Ananda Syafira",
+                "peran": "MANAGER"
+              },
+              "pada": "2026-12-10T04:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-10T02:00:00.000Z",
+          "peristiwa": "Pesanan dibuat dari toko online",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T02:30:00.000Z",
+          "peristiwa": "Bukti bayar diunggah pelanggan",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T04:00:00.000Z",
+          "peristiwa": "Verifikasi PB-0103-1: Terverifikasi",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        },
+        {
+          "waktu": "2026-12-10T04:00:00.000Z",
+          "peristiwa": "Status pesanan: Menunggu DP → Proses desain",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        },
+        {
+          "waktu": "2026-12-10T04:00:00.000Z",
+          "peristiwa": "Masuk antrean kasir DAD",
+          "oleh": null
+        }
+      ],
+      "catatanInternal": [],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "MASUK",
+        "pada": "2026-12-10T04:00:00.000Z",
+        "kunciKiriman": "DEMO-TK-0103:PB-0103-1",
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    },
+    {
+      "pesanan": {
+        "nomor": "DEMO-PR-0001",
+        "demo": true,
+        "dibuatPada": "2026-12-08T02:00:00.000Z",
+        "status": "PROSES_DESAIN",
+        "pelanggan": {
+          "nama": "Pelanggan DEMO",
+          "whatsappTersamar": "0812****0099"
+        },
+        "caraAmbil": "AMBIL_DI_TEMPAT",
+        "baris": [
+          {
+            "kodeProduk": "W02",
+            "nama": "Gerobak Custom (penawaran DEMO)",
+            "opsi": [],
+            "jumlah": 1,
+            "hargaSatuanRp": 10000000,
+            "subtotalRp": 10000000,
+            "catatan": null
+          }
+        ],
+        "totalRp": 10000000,
+        "tagihan": {
+          "aturan": {
+            "jenis": "DP",
+            "dpBp": 5000
+          },
+          "nominalDimintaRp": 5000000,
+          "terverifikasiRp": 5000000,
+          "sisaRp": 5000000
+        },
+        "pembayaran": {
+          "metode": "QRIS",
+          "statusBayar": "DP_TERVERIFIKASI",
+          "alasanDitolak": null,
+          "buktiDiunggahPada": "2026-12-08T05:00:00.000Z",
+          "batasWaktuBayar": null
+        },
+        "instruksi": {
+          "metode": "QRIS",
+          "qris": null
+        }
+      },
+      "sumber": "PENAWARAN_ONLINE",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO",
+        "whatsapp": "081200000099",
+        "email": null
+      },
+      "pembayaran": [
+        {
+          "id": "PB-PR0001-1",
+          "metode": "QRIS",
+          "nominalDiklaimRp": 5000000,
+          "waktuBayarDiklaim": "2026-12-08T04:52:00.000Z",
+          "namaPengirim": null,
+          "idBerkas": "DEMO-BERKAS-PB-PR0001-1",
+          "diunggahPada": "2026-12-08T05:00:00.000Z",
+          "dicatatOleh": null,
+          "status": "TERVERIFIKASI",
+          "perluPemeriksaan": false,
+          "riwayatVerifikasi": [
+            {
+              "hasil": "TERVERIFIKASI",
+              "nominalMasukRp": 5000000,
+              "referensi": "Dasbor QRIS 08/12, transaksi 15.52 WIB (DEMO)",
+              "catatan": null,
+              "oleh": {
+                "id": "usr-ananda",
+                "nama": "Ananda Syafira",
+                "peran": "MANAGER"
+              },
+              "pada": "2026-12-10T02:30:00.000Z"
+            }
+          ]
+        }
+      ],
+      "riwayat": [
+        {
+          "waktu": "2026-12-08T02:00:00.000Z",
+          "peristiwa": "Pesanan dibuat dari penawaran DEMO-PNW-0001 yang disetujui pelanggan",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-08T05:00:00.000Z",
+          "peristiwa": "Bukti bayar diunggah pelanggan",
+          "oleh": null
+        },
+        {
+          "waktu": "2026-12-10T02:30:00.000Z",
+          "peristiwa": "Verifikasi PB-PR0001-1: Terverifikasi",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        },
+        {
+          "waktu": "2026-12-10T02:30:00.000Z",
+          "peristiwa": "Status pesanan: Menunggu DP → Proses desain",
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda Syafira",
+            "peran": "MANAGER"
+          }
+        },
+        {
+          "waktu": "2026-12-10T02:30:00.000Z",
+          "peristiwa": "Masuk antrean kasir DAD",
+          "oleh": null
+        }
+      ],
+      "catatanInternal": [
+        {
+          "id": "DEMO-PR-0001-C1",
+          "waktu": "2026-12-10T03:00:00.000Z",
+          "oleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura",
+            "peran": "ADMIN"
+          },
+          "isi": "Pelanggan minta warna gerobak hijau tua (DEMO)."
+        }
+      ],
+      "kasus": [],
+      "antreanKasir": {
+        "status": "MASUK",
+        "pada": "2026-12-10T02:30:00.000Z",
+        "kunciKiriman": "DEMO-PR-0001:PB-PR0001-1",
+        "posEksternal": "BELUM_DIKONFIGURASI"
+      }
+    }
+  ]
+}

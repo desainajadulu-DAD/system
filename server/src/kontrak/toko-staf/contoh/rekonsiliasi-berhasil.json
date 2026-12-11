@@ -1,0 +1,35 @@
+{
+  "rekonsiliasi": {
+    "tanggal": "2026-12-10",
+    "demo": true,
+    "baris": [
+      {
+        "waktu": "2026-12-10T02:30:00.000Z",
+        "nomorPesanan": "DEMO-PR-0001",
+        "idPembayaran": "PB-PR0001-1",
+        "metode": "QRIS",
+        "nominalRp": 5000000,
+        "referensi": "Dasbor QRIS 08/12, transaksi 15.52 WIB (DEMO)",
+        "oleh": "Ananda Syafira"
+      },
+      {
+        "waktu": "2026-12-10T04:00:00.000Z",
+        "nomorPesanan": "DEMO-TK-0103",
+        "idPembayaran": "PB-0103-1",
+        "metode": "TRANSFER",
+        "nominalRp": 50000,
+        "referensi": "Mutasi rekening 10/12, baris 7 (DEMO)",
+        "oleh": "Ananda Syafira"
+      }
+    ],
+    "totalPerMetode": {
+      "TRANSFER": 50000,
+      "QRIS": 5000000
+    },
+    "menungguVerifikasi": {
+      "jumlah": 3,
+      "nominalDiklaimRp": 350000
+    },
+    "kasusTerbuka": 0
+  }
+}

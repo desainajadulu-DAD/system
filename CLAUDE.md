@@ -97,6 +97,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/workflow-tim.md` | Alur kerja tim, status pesanan, hak akses per peran |
 | `docs/workflow-pelanggan.md` | Perjalanan pelanggan, WhatsApp, tautan status, privasi |
 | `docs/alur-pembayaran.md` | Aturan pembayaran, verifikasi, kasir, refund, kontrol anti-kecurangan |
+| `docs/toko-online.md` | Toko online, panel verifikasi, member, CRM: asumsi, blocker, pemetaan status, task G7 |
 | `docs/keputusan-terbuka.md` | Hal yang menunggu keputusan Owner |
 | `docs/data-situs-publik.md` | Data dari desainajadulu.com untuk pembanding |
 | `docs/skill-pengembangan.md` | Daftar skill, sumber, lisensi, dan cara pasang |

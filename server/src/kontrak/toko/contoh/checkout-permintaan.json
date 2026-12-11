@@ -1,0 +1,41 @@
+{
+  "kunciIdempotensi": "5b0c3a52-6f0e-4a8e-9a43-1c7d3a4e9b21",
+  "pelanggan": {
+    "nama": "Pelanggan DEMO",
+    "whatsapp": "081200000099",
+    "email": null
+  },
+  "caraAmbil": "AMBIL_DI_TEMPAT",
+  "alamat": null,
+  "metodeBayar": "TRANSFER",
+  "baris": [
+    {
+      "kodeProduk": "DEMO-KN",
+      "jumlah": 2,
+      "opsi": [
+        {
+          "kodeOpsi": "SISI",
+          "kodePilihan": "DUA"
+        },
+        {
+          "kodeOpsi": "LAMINASI",
+          "kodePilihan": "DOFF"
+        }
+      ],
+      "catatan": null
+    },
+    {
+      "kodeProduk": "DEMO-STK",
+      "jumlah": 3,
+      "opsi": [
+        {
+          "kodeOpsi": "POTONG",
+          "kodePilihan": "KONTUR"
+        }
+      ],
+      "catatan": "Logo di tengah."
+    }
+  ],
+  "setujuSyarat": true,
+  "setujuPromosi": false
+}

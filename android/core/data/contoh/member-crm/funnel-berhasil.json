@@ -1,0 +1,50 @@
+{
+  "funnel": {
+    "periode": "2026-12",
+    "demo": true,
+    "tahap": [
+      {
+        "kode": "KUNJUNGAN",
+        "label": "Kunjungan toko online",
+        "jenis": "BELUM_DIUKUR",
+        "nilai": null,
+        "sumber": "Analitik pengunjung belum dipasang; angka tidak ditebak."
+      },
+      {
+        "kode": "PESANAN_ATAU_PENAWARAN",
+        "label": "Checkout atau minta penawaran",
+        "jenis": "TERUKUR",
+        "nilai": 10,
+        "sumber": "Peristiwa server: pesanan toko dibuat dan permintaan penawaran terkirim (DEMO)."
+      },
+      {
+        "kode": "BUKTI_DIUNGGAH",
+        "label": "Bukti bayar diunggah",
+        "jenis": "TERUKUR",
+        "nilai": 6,
+        "sumber": "Peristiwa server: bukti pembayaran diunggah (DEMO)."
+      },
+      {
+        "kode": "TERVERIFIKASI",
+        "label": "Pembayaran terverifikasi",
+        "jenis": "TERUKUR",
+        "nilai": 3,
+        "sumber": "Peristiwa server: hasil verifikasi Terverifikasi (DEMO)."
+      },
+      {
+        "kode": "SELESAI",
+        "label": "Pesanan selesai",
+        "jenis": "TERUKUR",
+        "nilai": 2,
+        "sumber": "Peristiwa server: pesanan diserahkan (DEMO)."
+      },
+      {
+        "kode": "BELANJA_ULANG",
+        "label": "Belanja lagi",
+        "jenis": "TERUKUR",
+        "nilai": 1,
+        "sumber": "Peristiwa server: pelanggan dengan pesanan selesai kedua (DEMO)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "penawaran": {
+    "nomor": "DEMO-PNW-0001",
+    "demo": true,
+    "versi": 1,
+    "status": "DISETUJUI",
+    "nomorPermintaan": "DEMO-INQ-0001",
+    "kodeProduk": "W02",
+    "judul": "Gerobak kopi custom (penawaran DEMO)",
+    "dibuatPada": "2026-12-10T06:00:00.000Z",
+    "berlakuSampai": "2027-01-31T16:59:59.000Z",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099"
+    },
+    "caraAmbil": "AMBIL_DI_TEMPAT",
+    "baris": [
+      {
+        "deskripsi": "Rangka dan badan gerobak (DEMO)",
+        "jumlah": 1,
+        "satuan": "unit",
+        "hargaSatuanRp": 8500000,
+        "subtotalRp": 8500000
+      },
+      {
+        "deskripsi": "Desain dan stiker branding gerobak (DEMO)",
+        "jumlah": 1,
+        "satuan": "paket",
+        "hargaSatuanRp": 1500000,
+        "subtotalRp": 1500000
+      }
+    ],
+    "totalRp": 10000000,
+    "aturanBayar": {
+      "jenis": "DP",
+      "dpBp": 5000
+    },
+    "dpRp": 5000000,
+    "sisaSetelahDpRp": 5000000,
+    "ketentuanRevisi": null,
+    "estimasiPengerjaan": "Rata-rata 2–3 minggu setelah brief dan penawaran disepakati",
+    "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan. Barang diserahkan setelah sisa pembayaran lunas.",
+    "catatan": "Ukuran sekitar 120 × 60 cm, dengan laci dan tempat galon (DEMO).",
+    "keputusan": {
+      "jenis": "SETUJU",
+      "pada": "2026-12-10T07:00:00.000Z",
+      "alasan": null,
+      "nomorPesanan": "DEMO-PR-0002"
+    }
+  },
+  "pesanan": {
+    "nomor": "DEMO-PR-0002",
+    "demo": true,
+    "dibuatPada": "2026-12-10T07:00:00.000Z",
+    "status": "MENUNGGU_DP",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099"
+    },
+    "caraAmbil": "AMBIL_DI_TEMPAT",
+    "baris": [
+      {
+        "kodeProduk": "W02",
+        "nama": "Rangka dan badan gerobak (DEMO)",
+        "opsi": [],
+        "jumlah": 1,
+        "hargaSatuanRp": 8500000,
+        "subtotalRp": 8500000,
+        "catatan": null
+      },
+      {
+        "kodeProduk": "W02",
+        "nama": "Desain dan stiker branding gerobak (DEMO)",
+        "opsi": [],
+        "jumlah": 1,
+        "hargaSatuanRp": 1500000,
+        "subtotalRp": 1500000,
+        "catatan": null
+      }
+    ],
+    "totalRp": 10000000,
+    "tagihan": {
+      "aturan": {
+        "jenis": "DP",
+        "dpBp": 5000
+      },
+      "nominalDimintaRp": 5000000,
+      "terverifikasiRp": 0,
+      "sisaRp": 10000000
+    },
+    "pembayaran": {
+      "metode": "TRANSFER",
+      "statusBayar": "MENUNGGU_PEMBAYARAN",
+      "alasanDitolak": null,
+      "buktiDiunggahPada": null,
+      "batasWaktuBayar": null
+    },
+    "instruksi": {
+      "metode": "TRANSFER",
+      "rekening": null
+    }
+  }
+}

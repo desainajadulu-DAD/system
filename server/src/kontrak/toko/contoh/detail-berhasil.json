@@ -1,0 +1,58 @@
+{
+  "produk": {
+    "kode": "DEMO-KN",
+    "nama": "[DEMO] Kartu Nama",
+    "kategoriKode": "CETAK",
+    "jalur": "CETAK",
+    "jenisJual": "SIAP_BELI",
+    "ringkasan": "Contoh produk siap beli untuk uji alur.",
+    "deskripsi": "Produk DEMO untuk menguji alur keranjang dan checkout. Harga dan opsi bukan harga resmi DAD.",
+    "foto": [],
+    "hargaRp": 50000,
+    "satuan": "kotak",
+    "opsi": [
+      {
+        "kode": "SISI",
+        "nama": "Sisi cetak",
+        "wajib": true,
+        "pilihan": [
+          {
+            "kode": "SATU",
+            "nama": "1 sisi",
+            "tambahanRp": 0
+          },
+          {
+            "kode": "DUA",
+            "nama": "2 sisi",
+            "tambahanRp": 15000
+          }
+        ]
+      },
+      {
+        "kode": "LAMINASI",
+        "nama": "Laminasi",
+        "wajib": false,
+        "pilihan": [
+          {
+            "kode": "TANPA",
+            "nama": "Tanpa laminasi",
+            "tambahanRp": 0
+          },
+          {
+            "kode": "DOFF",
+            "nama": "Doff",
+            "tambahanRp": 10000
+          }
+        ]
+      }
+    ],
+    "estimasiPengerjaan": null,
+    "kebutuhanBerkas": "File desain siap cetak (PDF atau gambar) atau pesan desain terpisah.",
+    "aturanBayar": {
+      "jenis": "PENUH"
+    },
+    "bisaDibeli": true,
+    "alasanTidakBisaDibeli": [],
+    "demo": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "program": {
+    "aktif": false,
+    "demo": true,
+    "aturan": {
+      "setiapBelanjaRp": null,
+      "poinPerKelipatan": null,
+      "nilaiTukarPoinRp": null,
+      "minimumTransaksiRp": null,
+      "plafonPemakaianBp": null,
+      "masaBerlakuPoinBulan": null,
+      "syaratTerbit": null,
+      "kategoriDikecualikan": [],
+      "bolehGabungVoucher": null
+    },
+    "tier": [],
+    "berlakuMulai": null,
+    "diubah": null
+  }
+}

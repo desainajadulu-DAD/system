@@ -1,0 +1,17 @@
+{
+  "kunciIdempotensi": "6b3c4d5e-7f80-4912-8b3c-4d5e6f7a8b93",
+  "aturan": {
+    "setiapBelanjaRp": null,
+    "poinPerKelipatan": null,
+    "nilaiTukarPoinRp": null,
+    "minimumTransaksiRp": null,
+    "plafonPemakaianBp": null,
+    "masaBerlakuPoinBulan": null,
+    "syaratTerbit": "Poin terbit setelah pesanan lunas dan diserahkan (DEMO).",
+    "kategoriDikecualikan": [],
+    "bolehGabungVoucher": null
+  },
+  "tier": [],
+  "berlakuMulai": null,
+  "aktifkan": false
+}

@@ -1,0 +1,37 @@
+{
+  "profil": {
+    "mode": "PRODUKSI",
+    "nama": "Desain Aja Dulu",
+    "keterangan": "Workshop & Printshop · Tebing Tinggi",
+    "kontak": {
+      "whatsapp": null,
+      "email": null,
+      "alamat": null,
+      "jamOperasional": null,
+      "tautanPeta": null
+    },
+    "transfer": null,
+    "qris": null,
+    "pengambilan": {
+      "ambilDiTempat": true,
+      "kirim": false
+    },
+    "batasWaktuBayarJam": null,
+    "batasUnggah": {
+      "ukuranMaksimalByte": null,
+      "jumlahMaksimal": 5,
+      "tipeDiizinkan": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ]
+    },
+    "kebijakanTersedia": false,
+    "checkoutTerbuka": false,
+    "alasanCheckoutTertutup": [
+      "Rekening bank atau QRIS resmi belum diatur.",
+      "Teks syarat, pembatalan, dan refund belum diatur."
+    ]
+  }
+}

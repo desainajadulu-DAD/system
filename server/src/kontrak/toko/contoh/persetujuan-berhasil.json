@@ -1,0 +1,14 @@
+{
+  "persetujuan": {
+    "promosiWhatsapp": {
+      "aktif": true,
+      "diubahPada": "2026-12-10T07:00:00.000Z",
+      "sumber": "AKUN"
+    },
+    "promosiEmail": {
+      "aktif": false,
+      "diubahPada": null,
+      "sumber": null
+    }
+  }
+}

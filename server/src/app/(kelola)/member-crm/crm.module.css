@@ -1,0 +1,187 @@
+/* Gaya panel member dan CRM (TASK-133). Hanya token desain, tanpa warna mentah. */
+
+.tautanTombol {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-5);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-primary);
+  text-decoration: none;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tautanTombol:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.baris2 {
+  display: block;
+  margin-top: var(--dad-jarak-1);
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+}
+
+.navCrm {
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.kisi {
+  display: grid;
+  gap: var(--dad-jarak-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.kisiDua {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dad-jarak-5);
+}
+
+@media (min-width: 960px) {
+  .kisiDua {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.kepalaKartu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-3);
+}
+
+.angkaBesar {
+  display: block;
+  font-size: var(--dad-huruf-angka-penting-ukuran);
+  line-height: var(--dad-huruf-angka-penting-tinggi-baris);
+  font-weight: var(--dad-huruf-angka-penting-tebal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Funnel: batang hanya untuk angka terukur; estimasi bergaris putus, belum diukur tanpa batang. */
+.funnel {
+  display: grid;
+  gap: var(--dad-jarak-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tahapFunnel {
+  display: grid;
+  gap: var(--dad-jarak-1);
+}
+
+.lintasan {
+  height: var(--dad-jarak-3);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface-container-lowest);
+  border: 1px solid var(--dad-warna-outline-variant);
+  overflow: hidden;
+}
+
+.batang {
+  width: var(--lebar, 0%);
+  height: 100%;
+  background: var(--dad-warna-primary);
+  transition: width var(--dad-animasi-standar) var(--dad-animasi-kurva-emphasized-decelerate);
+}
+
+.batangEstimasi {
+  background: none;
+  border-right: 2px dashed var(--dad-warna-primary);
+}
+
+/* Wizard */
+.langkah {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin: 0 0 var(--dad-jarak-5);
+  padding: 0;
+  list-style: none;
+  counter-reset: langkah;
+}
+
+.langkah li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border-radius: var(--dad-sudut-sedang);
+  border: 1px solid var(--dad-warna-outline-variant);
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.langkah li[aria-current="step"] {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.isianKotak {
+  display: flex;
+  gap: var(--dad-jarak-3);
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+}
+
+.isianKotak input {
+  accent-color: var(--dad-warna-primary);
+}
+
+.kartuTier {
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+}
+
+.pratinjauPesan {
+  margin: 0;
+  padding: var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+  border: 1px solid var(--dad-warna-outline-variant);
+  white-space: pre-wrap;
+}
+
+.tanpaPatah {
+  white-space: nowrap;
+}
+
+.labelKolom {
+  display: block;
+  margin-bottom: var(--dad-jarak-1);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.areaTeks {
+  width: 100%;
+  min-height: 112px;
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.areaTeks:focus {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: -1px;
+}
+
+.kartuKampanye {
+  margin-bottom: var(--dad-jarak-4);
+}

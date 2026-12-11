@@ -1,0 +1,161 @@
+{
+  "pesanan": {
+    "pesanan": {
+      "nomor": "DEMO-PR-0001",
+      "demo": true,
+      "dibuatPada": "2026-12-08T02:00:00.000Z",
+      "status": "PROSES_DESAIN",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO",
+        "whatsappTersamar": "0812****0099"
+      },
+      "caraAmbil": "AMBIL_DI_TEMPAT",
+      "baris": [
+        {
+          "kodeProduk": "W02",
+          "nama": "Gerobak Custom (penawaran DEMO)",
+          "opsi": [],
+          "jumlah": 1,
+          "hargaSatuanRp": 10000000,
+          "subtotalRp": 10000000,
+          "catatan": null
+        }
+      ],
+      "totalRp": 10000000,
+      "tagihan": {
+        "aturan": {
+          "jenis": "DP",
+          "dpBp": 5000
+        },
+        "nominalDimintaRp": 5000000,
+        "terverifikasiRp": 5000000,
+        "sisaRp": 5000000
+      },
+      "pembayaran": {
+        "metode": "QRIS",
+        "statusBayar": "DP_TERVERIFIKASI",
+        "alasanDitolak": null,
+        "buktiDiunggahPada": "2026-12-08T05:00:00.000Z",
+        "batasWaktuBayar": null
+      },
+      "instruksi": {
+        "metode": "QRIS",
+        "qris": null
+      }
+    },
+    "sumber": "PENAWARAN_ONLINE",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsapp": "081200000099",
+      "email": null
+    },
+    "pembayaran": [
+      {
+        "id": "PB-PR0001-1",
+        "metode": "QRIS",
+        "nominalDiklaimRp": 5000000,
+        "waktuBayarDiklaim": "2026-12-08T04:52:00.000Z",
+        "namaPengirim": null,
+        "idBerkas": "DEMO-BERKAS-PB-PR0001-1",
+        "diunggahPada": "2026-12-08T05:00:00.000Z",
+        "dicatatOleh": null,
+        "status": "TERVERIFIKASI",
+        "perluPemeriksaan": false,
+        "riwayatVerifikasi": [
+          {
+            "hasil": "TERVERIFIKASI",
+            "nominalMasukRp": 5000000,
+            "referensi": "Dasbor QRIS 08/12, transaksi 15.52 WIB (DEMO)",
+            "catatan": null,
+            "oleh": {
+              "id": "usr-ananda",
+              "nama": "Ananda Syafira",
+              "peran": "MANAGER"
+            },
+            "pada": "2026-12-10T02:30:00.000Z"
+          }
+        ]
+      }
+    ],
+    "riwayat": [
+      {
+        "waktu": "2026-12-08T02:00:00.000Z",
+        "peristiwa": "Pesanan dibuat dari penawaran DEMO-PNW-0001 yang disetujui pelanggan",
+        "oleh": null
+      },
+      {
+        "waktu": "2026-12-08T05:00:00.000Z",
+        "peristiwa": "Bukti bayar diunggah pelanggan",
+        "oleh": null
+      },
+      {
+        "waktu": "2026-12-10T02:30:00.000Z",
+        "peristiwa": "Verifikasi PB-PR0001-1: Terverifikasi",
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda Syafira",
+          "peran": "MANAGER"
+        }
+      },
+      {
+        "waktu": "2026-12-10T02:30:00.000Z",
+        "peristiwa": "Status pesanan: Menunggu DP → Proses desain",
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda Syafira",
+          "peran": "MANAGER"
+        }
+      },
+      {
+        "waktu": "2026-12-10T02:30:00.000Z",
+        "peristiwa": "Masuk antrean kasir DAD",
+        "oleh": null
+      },
+      {
+        "waktu": "2026-12-11T03:00:00.000Z",
+        "peristiwa": "Kasus refund dibuka",
+        "oleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura",
+          "peran": "ADMIN"
+        }
+      }
+    ],
+    "catatanInternal": [
+      {
+        "id": "DEMO-PR-0001-C1",
+        "waktu": "2026-12-10T03:00:00.000Z",
+        "oleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura",
+          "peran": "ADMIN"
+        },
+        "isi": "Pelanggan minta warna gerobak hijau tua (DEMO)."
+      }
+    ],
+    "kasus": [
+      {
+        "id": "DEMO-PR-0001-K1",
+        "jenis": "REFUND",
+        "status": "MENUNGGU_PERSETUJUAN_OWNER",
+        "nominalRp": 5000000,
+        "keterangan": "Pelanggan meminta refund karena salah ukuran dari pihak DAD (DEMO).",
+        "dibuka": {
+          "oleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura",
+            "peran": "ADMIN"
+          },
+          "pada": "2026-12-11T03:00:00.000Z"
+        },
+        "selesai": null
+      }
+    ],
+    "antreanKasir": {
+      "status": "MASUK",
+      "pada": "2026-12-10T02:30:00.000Z",
+      "kunciKiriman": "DEMO-PR-0001:PB-PR0001-1",
+      "posEksternal": "BELUM_DIKONFIGURASI"
+    }
+  }
+}

@@ -524,6 +524,479 @@
           "berkas": "audit/cari-akses-ditolak.json"
         }
       ]
+    },
+    "toko": {
+      "profilToko": [
+        {
+          "nama": "demo",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/profil-demo.json"
+        },
+        {
+          "nama": "belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/profil-belum-diatur.json"
+        }
+      ],
+      "katalogToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/katalog-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/katalog-kosong.json"
+        }
+      ],
+      "detailProdukToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "toko/detail-tidak-ditemukan.json"
+        }
+      ],
+      "checkoutToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/checkout-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/checkout-berhasil.json"
+        },
+        {
+          "nama": "produk-tidak-bisa-dibeli",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/checkout-produk-tidak-bisa-dibeli.json"
+        },
+        {
+          "nama": "tertutup",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/checkout-tertutup.json"
+        }
+      ],
+      "pesananToko": [
+        {
+          "nama": "menunggu-pembayaran",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-menunggu-pembayaran.json"
+        },
+        {
+          "nama": "menunggu-verifikasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-menunggu-verifikasi.json"
+        },
+        {
+          "nama": "dp-terverifikasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/pesanan-dp-terverifikasi.json"
+        }
+      ],
+      "buktiBayarToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/bukti-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/bukti-berhasil.json"
+        },
+        {
+          "nama": "sudah-diverifikasi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/bukti-sudah-diverifikasi.json"
+        }
+      ],
+      "permintaanPenawaranToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/penawaran-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko/penawaran-berhasil.json"
+        }
+      ],
+      "penawaranToko": [
+        {
+          "nama": "menunggu-persetujuan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/penawaran-menunggu-persetujuan.json"
+        },
+        {
+          "nama": "kedaluwarsa",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/penawaran-kedaluwarsa.json"
+        }
+      ],
+      "keputusanPenawaranToko": [
+        {
+          "nama": "setuju-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/keputusan-setuju-permintaan.json"
+        },
+        {
+          "nama": "setuju-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/keputusan-setuju-berhasil.json"
+        },
+        {
+          "nama": "tolak-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/keputusan-tolak-permintaan.json"
+        },
+        {
+          "nama": "tolak-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/keputusan-tolak-berhasil.json"
+        },
+        {
+          "nama": "kedaluwarsa",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko/keputusan-kedaluwarsa.json"
+        }
+      ],
+      "akunToko": [
+        {
+          "nama": "demo",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/akun-demo.json"
+        },
+        {
+          "nama": "program-belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/akun-program-belum-diatur.json"
+        }
+      ],
+      "ubahPersetujuanToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko/persetujuan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/persetujuan-berhasil.json"
+        }
+      ],
+      "bantuanToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko/bantuan-berhasil.json"
+        }
+      ]
+    },
+    "toko-staf": {
+      "daftarPesananOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-staf/akses-ditolak.json"
+        }
+      ],
+      "detailPesananOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "toko-staf/detail-tidak-ditemukan.json"
+        }
+      ],
+      "verifikasiPembayaranOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/verifikasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/verifikasi-berhasil.json"
+        },
+        {
+          "nama": "tidak-cocok-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/verifikasi-tidak-cocok-permintaan.json"
+        },
+        {
+          "nama": "tidak-cocok-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/verifikasi-tidak-cocok-berhasil.json"
+        },
+        {
+          "nama": "sudah-diverifikasi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko-staf/verifikasi-sudah-diverifikasi.json"
+        },
+        {
+          "nama": "diri-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-staf/verifikasi-diri-sendiri.json"
+        }
+      ],
+      "catatanPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/catatan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko-staf/catatan-berhasil.json"
+        }
+      ],
+      "kasusPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/kasus-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko-staf/kasus-berhasil.json"
+        }
+      ],
+      "selesaiKasusPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/selesai-kasus-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/selesai-kasus-berhasil.json"
+        }
+      ],
+      "daftarPermintaanPenawaranOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/permintaan-penawaran-berhasil.json"
+        }
+      ],
+      "rekonsiliasiTokoOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/rekonsiliasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/rekonsiliasi-berhasil.json"
+        }
+      ],
+      "checklistProduksiToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/checklist-berhasil.json"
+        }
+      ]
+    },
+    "member-crm": {
+      "programMemberStaf": [
+        {
+          "nama": "belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/program-belum-diatur.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "member-crm/akses-ditolak.json"
+        }
+      ],
+      "simpanProgramMember": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/simpan-program-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/simpan-program-berhasil.json"
+        },
+        {
+          "nama": "belum-lengkap",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "member-crm/simpan-program-belum-lengkap.json"
+        }
+      ],
+      "daftarPelangganCrm": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/pelanggan-berhasil.json"
+        }
+      ],
+      "detailPelangganCrm": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/detail-pelanggan-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "member-crm/detail-pelanggan-tidak-ditemukan.json"
+        }
+      ],
+      "segmenPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/segmen-berhasil.json"
+        }
+      ],
+      "pusatPersetujuanKomunikasi": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/persetujuan-berhasil.json"
+        }
+      ],
+      "daftarKampanye": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/kampanye-berhasil.json"
+        }
+      ],
+      "buatDrafKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/buat-kampanye-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "member-crm/buat-kampanye-berhasil.json"
+        }
+      ],
+      "setujuiKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/setujui-kampanye-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/setujui-kampanye-berhasil.json"
+        },
+        {
+          "nama": "tanpa-penerima",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "member-crm/setujui-kampanye-tanpa-penerima.json"
+        }
+      ],
+      "saranKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/saran-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/saran-berhasil.json"
+        }
+      ],
+      "funnelTokoOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/funnel-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/funnel-berhasil.json"
+        }
+      ]
     }
   }
 }

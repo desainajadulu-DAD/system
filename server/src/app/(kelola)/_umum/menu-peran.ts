@@ -42,6 +42,8 @@ export type KodeModul =
   | "beranda"
   | "asisten"
   | "pesanan"
+  | "toko-online"
+  | "member-crm"
   | "pelanggan"
   | "penawaran"
   | "desain"
@@ -67,6 +69,9 @@ export const DAFTAR_MODUL: readonly Modul[] = [
   // Asisten AI (OpenUI, keputusan N22): hanya Owner sampai hak akses peran lain diputuskan Owner.
   { kode: "asisten", label: "Asisten AI", kodePrd: "AST", kelompok: "Utama", keterangan: "Tanya-jawab, dasbor kasir, dan demo dengan data contoh" },
   { kode: "pesanan", label: "Pesanan", kodePrd: "PSN", kelompok: "Operasional", keterangan: "Pesanan dua jalur" },
+  // Toko online (TASK-132): pesanan dari toko, verifikasi pembayaran, kasus, rekonsiliasi.
+  { kode: "toko-online", label: "Toko online", kodePrd: "TOK", kelompok: "Operasional", keterangan: "Pesanan online dan verifikasi pembayaran" },
+  { kode: "member-crm", label: "Member dan CRM", kodePrd: "MBR", kelompok: "Operasional", keterangan: "Program member, segmen, persetujuan promosi, kampanye" },
   { kode: "pelanggan", label: "Pelanggan", kodePrd: "PLG", kelompok: "Operasional", keterangan: "Data dan riwayat pelanggan" },
   { kode: "penawaran", label: "Penawaran", kodePrd: "PNW", kelompok: "Operasional", keterangan: "Penawaran dan versinya" },
   { kode: "desain", label: "Antrean desain", kodePrd: "DSN", kelompok: "Operasional", keterangan: "Desain, revisi, file final" },
@@ -102,11 +107,16 @@ const MENU_PERAN: Record<Exclude<PeranInternal, "OWNER">, readonly KodeModul[]> 
   // kehadirannya sendiri; Manager juga menyetujui izin di modul yang sama.
   // Verifikasi, tutup kasir, pengeluaran, penggajian (draf), tutup pesanan, laporan.
   // Antrean persetujuan: Manager memeriksa sebelum Owner menyetujui (keputusan N16, workflow-tim.md bagian 6).
-  MANAGER: ["beranda", "pesanan", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
+  // Toko online: Manager memverifikasi pembayaran online dan menutup kasus (alur-pembayaran bagian 1).
+  // Member dan CRM: Manager melihat pelanggan dan menyusun draf kampanye (keputusan T9); aturan program dan
+  // persetujuan kampanye tetap Owner.
+  MANAGER: ["beranda", "pesanan", "toko-online", "member-crm", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
   // Pelanggan, penawaran (butuh kalkulator di katalog), kasir, pencatatan pembayaran, SPK, QC dan serah terima printshop.
   ADMIN: [
     "beranda",
     "pesanan",
+    // Toko online: memantau pesanan, mencatat, membuka kasus; tidak memverifikasi (alur-pembayaran bagian 1).
+    "toko-online",
     "pelanggan",
     "penawaran",
     "katalog",

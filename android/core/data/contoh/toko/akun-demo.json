@@ -1,0 +1,111 @@
+{
+  "akun": {
+    "demo": true,
+    "pelanggan": {
+      "nama": "Pelanggan DEMO",
+      "whatsappTersamar": "0812****0099",
+      "email": null,
+      "anggotaSejak": "2026-11-01T03:00:00.000Z"
+    },
+    "persetujuan": {
+      "promosiWhatsapp": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      },
+      "promosiEmail": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      }
+    },
+    "riwayatPesanan": [
+      {
+        "nomor": "DEMO-TK-0001",
+        "demo": true,
+        "dibuatPada": "2026-12-10T03:15:00.000Z",
+        "status": "MENUNGGU_DP",
+        "statusBayar": "MENUNGGU_PEMBAYARAN",
+        "totalRp": 240000
+      },
+      {
+        "nomor": "DEMO-PR-0001",
+        "demo": true,
+        "dibuatPada": "2026-12-08T02:00:00.000Z",
+        "status": "PROSES_DESAIN",
+        "statusBayar": "DP_TERVERIFIKASI",
+        "totalRp": 10000000
+      }
+    ],
+    "program": {
+      "aktif": true,
+      "demo": true,
+      "aturan": {
+        "setiapBelanjaRp": 10000,
+        "poinPerKelipatan": 1,
+        "nilaiTukarPoinRp": 100,
+        "minimumTransaksiRp": null,
+        "plafonPemakaianBp": null,
+        "masaBerlakuPoinBulan": 12,
+        "syaratTerbit": "Poin terbit setelah pesanan lunas dan selesai (DEMO).",
+        "kategoriDikecualikan": [],
+        "bolehGabungVoucher": null
+      },
+      "tier": [
+        {
+          "kode": "T1",
+          "nama": "Tier 1 (DEMO)",
+          "minimalBelanjaRp": 0,
+          "benefit": [
+            "Contoh benefit tier 1 (DEMO)"
+          ]
+        },
+        {
+          "kode": "T2",
+          "nama": "Tier 2 (DEMO)",
+          "minimalBelanjaRp": 5000000,
+          "benefit": [
+            "Contoh benefit tier 2 (DEMO)"
+          ]
+        }
+      ],
+      "tierSaatIni": "T1",
+      "belanjaTerhitungRp": 240000,
+      "saldoPoin": 24,
+      "riwayatPoin": [
+        {
+          "id": "DEMO-POIN-0001",
+          "waktu": "2026-11-06T09:00:00.000Z",
+          "jenis": "DAPAT",
+          "poin": 24,
+          "keterangan": "Poin dari pesanan lunas dan selesai (DEMO)",
+          "nomorPesanan": "DEMO-TK-0000"
+        }
+      ],
+      "voucher": [
+        {
+          "kode": "DEMO-VCR-01",
+          "nama": "Voucher contoh (DEMO)",
+          "potonganRp": 10000,
+          "potonganBp": null,
+          "minimumBelanjaRp": 100000,
+          "berlakuSampai": "2027-01-31T16:59:59.000Z",
+          "memenuhiSyarat": true,
+          "alasanTidakMemenuhi": null,
+          "demo": true
+        },
+        {
+          "kode": "DEMO-VCR-02",
+          "nama": "Voucher tier 2 (DEMO)",
+          "potonganRp": null,
+          "potonganBp": 500,
+          "minimumBelanjaRp": null,
+          "berlakuSampai": null,
+          "memenuhiSyarat": false,
+          "alasanTidakMemenuhi": "Khusus member Tier 2 (DEMO).",
+          "demo": true
+        }
+      ]
+    }
+  }
+}

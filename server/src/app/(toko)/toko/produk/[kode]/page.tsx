@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
+import { Suspense, type ReactNode } from "react";
+import { Ikon } from "@/komponen/ikon";
+import { bacaKatalogToko, cariProdukToko } from "../../_data/repositori-toko";
+import { TombolFavorit } from "../../_komponen/TombolFavorit";
+import { HargaProduk, Ilustrasi, LencanaDemo, namaKategori } from "../../_komponen/Umum";
+import { PemilihProduk } from "./PemilihProduk";
+import gaya from "../../toko.module.css";
+
+type PropsHalaman = { params: Promise<{ kode: string }> };
+
+export async function generateMetadata({ params }: PropsHalaman): Promise<{ title: string }> {
+  const produk = await cariProdukToko(decodeURIComponent((await params).kode));
+  return { title: produk?.nama ?? "Produk tidak ditemukan" };
+}
+
+/** Detail produk atau layanan (TASK-130). Estimasi dan kebutuhan berkas hanya tampil bila diatur admin. */
+async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
+  const kode = decodeURIComponent((await params).kode);
+  const [produk, { kategori }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
+  if (produk === undefined) notFound();
+  return (
+    <>
+      <Link href="/toko/katalog" className={gaya.kembali}>
+        <Ikon nama="kiri" ukuran={20} />
+        Katalog
+      </Link>
+      <div className={gaya.tataDetail}>
+        <Ilustrasi produk={produk} besar />
+        <div>
+          <div className={gaya.kepalaDetail}>
+            <div>
+              <p className={gaya.keterangan}>
+                {namaKategori(kategori, produk.kategoriKode)} {produk.demo ? <LencanaDemo /> : null}
+              </p>
+              <h1 className={gaya.judulHalaman}>{produk.nama}</h1>
+            </div>
+            <TombolFavorit kode={produk.kode} nama={produk.nama} />
+          </div>
+          <HargaProduk produk={produk} />
+          <h2 className={gaya.judulBagian}>Deskripsi</h2>
+          <p>{produk.deskripsi}</p>
+          {produk.estimasiPengerjaan !== null || produk.kebutuhanBerkas !== null ? (
+            <dl className={gaya.daftarFakta}>
+              {produk.estimasiPengerjaan !== null ? (
+                <>
+                  <dt>Estimasi pengerjaan</dt>
+                  <dd>{produk.estimasiPengerjaan}</dd>
+                </>
+              ) : null}
+              {produk.kebutuhanBerkas !== null ? (
+                <>
+                  <dt>Yang perlu disiapkan</dt>
+                  <dd>{produk.kebutuhanBerkas}</dd>
+                </>
+              ) : null}
+            </dl>
+          ) : null}
+          <PemilihProduk produk={produk} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function DetailProduk(props: PropsHalaman): ReactNode {
+  return (
+    <Suspense fallback={<KerangkaMemuat baris={6} label="Memuat produk" />}>
+      <IsiDetailProduk {...props} />
+    </Suspense>
+  );
+}

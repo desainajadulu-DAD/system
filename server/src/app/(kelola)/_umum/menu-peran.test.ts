@@ -61,6 +61,19 @@ describe("menu bilah samping per peran", () => {
     }
   });
 
+  it("toko online untuk Owner, Manager, dan Admin saja (TASK-132)", () => {
+    const boleh = new Set(["OWNER", "MANAGER", "ADMIN"]);
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "toko-online"), peran).toBe(boleh.has(peran));
+    }
+  });
+
+  it("member dan CRM untuk Owner dan Manager saja (TASK-133, keputusan T9)", () => {
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "member-crm"), peran).toBe(peran === "OWNER" || peran === "MANAGER");
+    }
+  });
+
   it("antrean persetujuan untuk Owner, Manager, dan Admin saja", () => {
     const boleh = new Set(["OWNER", "MANAGER", "ADMIN"]);
     for (const peran of PERAN_INTERNAL) {

@@ -60,6 +60,29 @@ const KATALOG_GALAT = {
   KASIR_SUDAH_DIBUKA: { status: 409, pesan: "Kasir sudah dibuka. Tutup kasir yang sedang berjalan dulu." },
   SESI_KASIR_SUDAH_DITUTUP: { status: 409, pesan: "Sesi kasir ini sudah ditutup dan tidak bisa diubah." },
 
+  // Toko online (TASK-130, docs/toko-online.md).
+  PRODUK_TIDAK_BISA_DIBELI: {
+    status: 409,
+    pesan: "Produk ini belum bisa dibeli langsung. Silakan minta penawaran.",
+  },
+  CHECKOUT_TERTUTUP: {
+    status: 409,
+    pesan: "Pembayaran online belum dibuka. Hubungi DAD lewat WhatsApp untuk memesan.",
+  },
+  PEMBAYARAN_SUDAH_DIVERIFIKASI: {
+    status: 409,
+    pesan: "Pembayaran pesanan ini sudah diverifikasi staf. Bukti baru tidak diperlukan.",
+  },
+  PENAWARAN_KEDALUWARSA: {
+    status: 409,
+    pesan: "Masa berlaku penawaran ini sudah habis. Minta penawaran baru lewat DAD.",
+  },
+  PENAWARAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Penawaran ini sudah Anda putuskan sebelumnya." },
+  PENAWARAN_BERUBAH: {
+    status: 409,
+    pesan: "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru.",
+  },
+
   // Asisten AI web manajemen (OpenUI, keputusan N22).
   ASISTEN_TIDAK_AKTIF: {
     status: 503,

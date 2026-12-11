@@ -1,0 +1,22 @@
+{
+  "kampanye": {
+    "id": "DEMO-KMP-003",
+    "demo": true,
+    "judul": "Kabar untuk pelanggan yang setuju promosi",
+    "kanal": "WHATSAPP",
+    "segmen": "SETUJU_PROMOSI",
+    "isi": "Halo Kak, terima kasih sudah bergabung dengan Desain Aja Dulu. Kabar terbaru akan kami kirim lewat WhatsApp ini.",
+    "sumber": "MANUSIA",
+    "status": "DRAF",
+    "disusun": {
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "pada": "2026-12-11T03:00:00Z"
+    },
+    "disetujui": null,
+    "perkiraanPenerima": 3
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "pelanggan": [
+    {
+      "id": "DEMO-PLG-001",
+      "demo": true,
+      "nama": "Pelanggan DEMO A",
+      "whatsapp": "081200000101",
+      "email": null,
+      "anggotaSejak": "2026-11-20T02:00:00Z",
+      "jumlahPesananSelesai": 1,
+      "totalBelanjaRp": 240000,
+      "belanjaTerakhir": "2026-11-25T08:00:00Z",
+      "penawaranTerbuka": 0,
+      "penawaranDitolak": 0,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": true,
+          "diubahPada": "2026-11-20T02:00:00Z",
+          "sumber": "CHECKOUT"
+        },
+        "promosiEmail": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    },
+    {
+      "id": "DEMO-PLG-002",
+      "demo": true,
+      "nama": "Pelanggan DEMO B",
+      "whatsapp": "081200000102",
+      "email": "pelanggan.b@contoh.invalid",
+      "anggotaSejak": "2026-10-02T03:00:00Z",
+      "jumlahPesananSelesai": 3,
+      "totalBelanjaRp": 1250000,
+      "belanjaTerakhir": "2026-12-05T06:30:00Z",
+      "penawaranTerbuka": 0,
+      "penawaranDitolak": 0,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": true,
+          "diubahPada": "2026-10-02T03:00:00Z",
+          "sumber": "CHECKOUT"
+        },
+        "promosiEmail": {
+          "aktif": true,
+          "diubahPada": "2026-11-01T09:00:00Z",
+          "sumber": "AKUN"
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    },
+    {
+      "id": "DEMO-PLG-003",
+      "demo": true,
+      "nama": "Pelanggan DEMO C",
+      "whatsapp": "081200000103",
+      "email": null,
+      "anggotaSejak": "2026-12-03T04:00:00Z",
+      "jumlahPesananSelesai": 0,
+      "totalBelanjaRp": 0,
+      "belanjaTerakhir": null,
+      "penawaranTerbuka": 1,
+      "penawaranDitolak": 0,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        },
+        "promosiEmail": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    },
+    {
+      "id": "DEMO-PLG-004",
+      "demo": true,
+      "nama": "Pelanggan DEMO D",
+      "whatsapp": "081200000104",
+      "email": null,
+      "anggotaSejak": "2026-11-10T05:00:00Z",
+      "jumlahPesananSelesai": 0,
+      "totalBelanjaRp": 0,
+      "belanjaTerakhir": null,
+      "penawaranTerbuka": 0,
+      "penawaranDitolak": 1,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": false,
+          "diubahPada": "2026-11-28T10:00:00Z",
+          "sumber": "AKUN"
+        },
+        "promosiEmail": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    },
+    {
+      "id": "DEMO-PLG-005",
+      "demo": true,
+      "nama": "Pelanggan DEMO E",
+      "whatsapp": "081200000105",
+      "email": "pelanggan.e@contoh.invalid",
+      "anggotaSejak": "2026-09-15T07:00:00Z",
+      "jumlahPesananSelesai": 2,
+      "totalBelanjaRp": 610000,
+      "belanjaTerakhir": "2026-11-30T03:15:00Z",
+      "penawaranTerbuka": 0,
+      "penawaranDitolak": 0,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        },
+        "promosiEmail": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    },
+    {
+      "id": "DEMO-PLG-006",
+      "demo": true,
+      "nama": "Pelanggan DEMO",
+      "whatsapp": "081200000099",
+      "email": null,
+      "anggotaSejak": "2026-12-08T02:00:00Z",
+      "jumlahPesananSelesai": 0,
+      "totalBelanjaRp": 0,
+      "belanjaTerakhir": null,
+      "penawaranTerbuka": 0,
+      "penawaranDitolak": 0,
+      "persetujuan": {
+        "promosiWhatsapp": {
+          "aktif": true,
+          "diubahPada": "2026-12-08T02:00:00Z",
+          "sumber": "PERMINTAAN_PENAWARAN"
+        },
+        "promosiEmail": {
+          "aktif": false,
+          "diubahPada": null,
+          "sumber": null
+        }
+      },
+      "tier": null,
+      "saldoPoin": 0
+    }
+  ]
+}
