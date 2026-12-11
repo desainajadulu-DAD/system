@@ -1,0 +1,36 @@
+{
+  "permintaan": [
+    {
+      "nomor": "DEMO-INQ-0003",
+      "demo": true,
+      "dibuatPada": "2026-12-11T02:20:00.000Z",
+      "status": "INQUIRY",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO G",
+        "whatsapp": "081200000107"
+      },
+      "kodeProduk": null,
+      "jenisKebutuhan": "Neon box toko",
+      "ringkasan": "Neon box untuk depan toko kelontong, dua sisi, dipasang di dinding (DEMO).",
+      "tanggalDibutuhkan": null,
+      "jumlahBerkas": 2,
+      "nomorPenawaran": null
+    },
+    {
+      "nomor": "DEMO-INQ-0001",
+      "demo": true,
+      "dibuatPada": "2026-12-10T03:20:00.000Z",
+      "status": "PENAWARAN_TERKIRIM",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO",
+        "whatsapp": "081200000099"
+      },
+      "kodeProduk": "W02",
+      "jenisKebutuhan": "Gerobak kopi",
+      "ringkasan": "Gerobak kopi untuk jualan di depan sekolah, ada laci dan tempat galon.",
+      "tanggalDibutuhkan": "2027-01-15",
+      "jumlahBerkas": 1,
+      "nomorPenawaran": "DEMO-PNW-0001"
+    }
+  ]
+}

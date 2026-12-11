@@ -724,6 +724,140 @@
           "berkas": "toko/bantuan-berhasil.json"
         }
       ]
+    },
+    "toko-staf": {
+      "daftarPesananOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-staf/akses-ditolak.json"
+        }
+      ],
+      "detailPesananOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "toko-staf/detail-tidak-ditemukan.json"
+        }
+      ],
+      "verifikasiPembayaranOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/verifikasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/verifikasi-berhasil.json"
+        },
+        {
+          "nama": "tidak-cocok-permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/verifikasi-tidak-cocok-permintaan.json"
+        },
+        {
+          "nama": "tidak-cocok-berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/verifikasi-tidak-cocok-berhasil.json"
+        },
+        {
+          "nama": "sudah-diverifikasi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "toko-staf/verifikasi-sudah-diverifikasi.json"
+        },
+        {
+          "nama": "diri-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-staf/verifikasi-diri-sendiri.json"
+        }
+      ],
+      "catatanPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/catatan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko-staf/catatan-berhasil.json"
+        }
+      ],
+      "kasusPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/kasus-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko-staf/kasus-berhasil.json"
+        }
+      ],
+      "selesaiKasusPesananOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/selesai-kasus-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/selesai-kasus-berhasil.json"
+        }
+      ],
+      "daftarPermintaanPenawaranOnline": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/permintaan-penawaran-berhasil.json"
+        }
+      ],
+      "rekonsiliasiTokoOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/rekonsiliasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/rekonsiliasi-berhasil.json"
+        }
+      ],
+      "checklistProduksiToko": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-staf/checklist-berhasil.json"
+        }
+      ]
     }
   }
 }
