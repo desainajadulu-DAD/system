@@ -1,0 +1,50 @@
+{
+  "status": {
+    "kode": "demoProyekW7nB2sLq9xKd4Tf1",
+    "nomor": "DEMO-PR-0003",
+    "demo": true,
+    "jalur": "PROYEK",
+    "judul": "[DEMO] Neon box depan toko",
+    "dibuatPada": "2026-12-10T06:00:00.000Z",
+    "perkiraanSelesai": null,
+    "status": "MENUNGGU_DP",
+    "riwayat": [
+      {
+        "status": "PENAWARAN_TERKIRIM",
+        "pada": "2026-12-10T06:00:00.000Z"
+      },
+      {
+        "status": "MENUNGGU_DP",
+        "pada": "2026-12-10T09:15:00.000Z"
+      }
+    ],
+    "item": [
+      {
+        "nama": "[DEMO] Neon box dua sisi",
+        "jumlah": "1 unit",
+        "jalur": "PROYEK",
+        "status": "MENUNGGU_DP"
+      }
+    ],
+    "desain": {
+      "status": "BELUM_ADA",
+      "sisaRevisi": null
+    },
+    "fotoProgres": [],
+    "pembayaran": {
+      "totalRp": 3500000,
+      "terverifikasiRp": 0,
+      "sisaRp": 3500000,
+      "menungguVerifikasi": true
+    },
+    "serahTerima": {
+      "cara": "PASANG",
+      "jadwal": null,
+      "resi": null
+    },
+    "kontak": {
+      "whatsapp": "081234915936",
+      "tautanPeta": null
+    }
+  }
+}

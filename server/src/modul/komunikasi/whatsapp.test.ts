@@ -5,6 +5,7 @@ import { skemaPesananToko } from "@/kontrak/toko/kontrak";
 import {
   nominalYangDibayar,
   pesanBuktiBayar,
+  pesanBuktiPesanan,
   pesanTanyaPesanan,
 } from "./whatsapp";
 
@@ -55,5 +56,23 @@ describe("pesan tanya pesanan", () => {
     expect(teks).toContain("DAD-2612-0007");
     expect(teks).toContain("https://desainajadulu.com/s/abc");
     expect(teks.startsWith("Halo Desain Aja Dulu")).toBe(true);
+  });
+});
+
+describe("pesan bukti untuk semua pesanan dari tautan status", () => {
+  it("memuat nomor, judul, sisa tagihan, isian, dan tautan status", () => {
+    const teks = pesanBuktiPesanan({
+      nomor: "DAD-PR-0003",
+      judul: "Neon box",
+      sisaRp: 3500000,
+      demo: false,
+      tautanStatus: "https://desainajadulu.com/s/abc",
+    });
+    expect(teks).toContain("No. pesanan: DAD-PR-0003");
+    expect(teks).toContain("Pesanan: Neon box");
+    expect(teks).toContain("Sisa tagihan: Rp 3.500.000");
+    expect(teks).toContain("Waktu bayar: (isi tanggal dan jam)");
+    expect(teks).toContain("https://desainajadulu.com/s/abc");
+    expect(teks).not.toContain("UJI COBA");
   });
 });

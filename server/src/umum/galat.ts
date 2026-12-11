@@ -95,6 +95,12 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Pengaturan yang dibutuhkan belum diisi Owner. Isi dulu di menu Pengaturan.",
   },
+
+  // Tautan status pelanggan (TTS-06, TASK-058): batas laju agar kode dan nomor pesanan tidak bisa ditebak.
+  TERLALU_BANYAK_PERMINTAAN: {
+    status: 429,
+    pesan: "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

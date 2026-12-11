@@ -1547,3 +1547,37 @@ fieldset.pilihanRadio {
   border-radius: var(--dad-sudut-sedang);
   background: var(--dad-warna-surface-container-low);
 }
+
+/* ---------- Tautan status semua pesanan (TASK-058) ---------- */
+
+.daftarStatusItem {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--dad-jarak-2);
+}
+
+.daftarStatusItem li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--dad-jarak-2);
+  padding-block: var(--dad-jarak-2);
+  border-bottom: 1px solid var(--dad-warna-outline-variant);
+}
+
+.daftarStatusItem li:last-child {
+  border-bottom: 0;
+}
+
+.daftarStatusItem li > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.daftarStatusItem img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--dad-sudut-sedang);
+}

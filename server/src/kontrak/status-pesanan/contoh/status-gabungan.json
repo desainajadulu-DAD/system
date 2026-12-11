@@ -1,0 +1,60 @@
+{
+  "status": {
+    "kode": "demoGabunganH5cR8mZp3vYt6Ne2",
+    "nomor": "DEMO-GB-0002",
+    "demo": true,
+    "jalur": "GABUNGAN",
+    "judul": "[DEMO] Paket buka usaha: gerobak dan banner",
+    "dibuatPada": "2026-12-05T03:00:00.000Z",
+    "perkiraanSelesai": "2026-12-18",
+    "status": "PRODUKSI",
+    "riwayat": [
+      {
+        "status": "MENUNGGU_DP",
+        "pada": "2026-12-05T03:00:00.000Z"
+      },
+      {
+        "status": "PROSES_DESAIN",
+        "pada": "2026-12-06T02:00:00.000Z"
+      },
+      {
+        "status": "PRODUKSI",
+        "pada": "2026-12-08T07:00:00.000Z"
+      }
+    ],
+    "item": [
+      {
+        "nama": "[DEMO] Gerobak kayu 120 cm",
+        "jumlah": "1 unit",
+        "jalur": "PROYEK",
+        "status": "PRODUKSI"
+      },
+      {
+        "nama": "[DEMO] Banner 3×1 m",
+        "jumlah": "2 lembar",
+        "jalur": "CETAK",
+        "status": "QC"
+      }
+    ],
+    "desain": {
+      "status": "DISETUJUI",
+      "sisaRevisi": 2
+    },
+    "fotoProgres": [],
+    "pembayaran": {
+      "totalRp": 4800000,
+      "terverifikasiRp": 2400000,
+      "sisaRp": 2400000,
+      "menungguVerifikasi": false
+    },
+    "serahTerima": {
+      "cara": "KIRIM",
+      "jadwal": null,
+      "resi": null
+    },
+    "kontak": {
+      "whatsapp": "081234915936",
+      "tautanPeta": null
+    }
+  }
+}

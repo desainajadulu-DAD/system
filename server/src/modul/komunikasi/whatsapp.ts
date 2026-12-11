@@ -66,3 +66,31 @@ export function pesanTanyaPesanan(opsi: { nomor: string; demo: boolean; tautanSt
     `Status pesanan: ${opsi.tautanStatus}`,
   ].join("\n");
 }
+
+/** Pesan kirim bukti untuk pesanan apa pun dari tautan status (cetak, proyek, gabungan). */
+export function pesanBuktiPesanan(opsi: {
+  nomor: string;
+  judul: string;
+  sisaRp: number;
+  demo: boolean;
+  tautanStatus: string;
+}): string {
+  return [
+    ...(opsi.demo ? [TANDA_DEMO] : []),
+    "Halo Desain Aja Dulu, saya ingin mengirim bukti pembayaran.",
+    "",
+    `No. pesanan: ${opsi.nomor}`,
+    `Pesanan: ${opsi.judul}`,
+    `Sisa tagihan: ${teksRupiah(opsi.sisaRp)}`,
+    "",
+    "Yang saya bayar: Rp (isi nominal)",
+    "Metode: (transfer bank / QRIS)",
+    "Waktu bayar: (isi tanggal dan jam)",
+    "Nama pengirim: (isi bila berbeda dari nama pemesan)",
+    "",
+    "Saya lampirkan foto atau tangkapan layar bukti pembayaran di chat ini.",
+    `Status pesanan: ${opsi.tautanStatus}`,
+    "",
+    "Terima kasih.",
+  ].join("\n");
+}

@@ -35,6 +35,9 @@
     },
     {
       "name": "member-crm"
+    },
+    {
+      "name": "status-pesanan"
     }
   ],
   "paths": {
@@ -31061,6 +31064,851 @@
             }
           }
         ]
+      }
+    },
+    "/api/v1/status/{kode}": {
+      "get": {
+        "operationId": "statusPesanan",
+        "summary": "Status satu pesanan untuk pelanggan lewat tautan berkode acak (publik, dibatasi lajunya)",
+        "tags": [
+          "status-pesanan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Status pesanan tanpa data sensitif",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "kode": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{22,64}$"
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "demo": {
+                          "type": "boolean"
+                        },
+                        "jalur": {
+                          "type": "string",
+                          "enum": [
+                            "CETAK",
+                            "PROYEK",
+                            "GABUNGAN"
+                          ]
+                        },
+                        "judul": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "perkiraanSelesai": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "PENAWARAN_TERKIRIM",
+                            "MENUNGGU_DP",
+                            "PROSES_DESAIN",
+                            "MENUNGGU_PERSETUJUAN_DESAIN",
+                            "PRODUKSI",
+                            "QC",
+                            "PERBAIKAN",
+                            "MENUNGGU_PELUNASAN",
+                            "SIAP_DISERAHKAN",
+                            "SELESAI",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "riwayat": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "INQUIRY",
+                                  "PENAWARAN_TERKIRIM",
+                                  "MENUNGGU_DP",
+                                  "PROSES_DESAIN",
+                                  "MENUNGGU_PERSETUJUAN_DESAIN",
+                                  "PRODUKSI",
+                                  "QC",
+                                  "PERBAIKAN",
+                                  "MENUNGGU_PELUNASAN",
+                                  "SIAP_DISERAHKAN",
+                                  "SELESAI",
+                                  "DIBATALKAN"
+                                ]
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "status",
+                              "pada"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "item": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jumlah": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "INQUIRY",
+                                  "PENAWARAN_TERKIRIM",
+                                  "MENUNGGU_DP",
+                                  "PROSES_DESAIN",
+                                  "MENUNGGU_PERSETUJUAN_DESAIN",
+                                  "PRODUKSI",
+                                  "QC",
+                                  "PERBAIKAN",
+                                  "MENUNGGU_PELUNASAN",
+                                  "SIAP_DISERAHKAN",
+                                  "SELESAI",
+                                  "DIBATALKAN"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "nama",
+                              "jumlah",
+                              "jalur",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "desain": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "BELUM_ADA",
+                                    "MENUNGGU_PERSETUJUAN",
+                                    "DISETUJUI"
+                                  ]
+                                },
+                                "sisaRevisi": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "sisaRevisi"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "fotoProgres": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "keterangan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "keterangan",
+                              "pada"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pembayaran": {
+                          "type": "object",
+                          "properties": {
+                            "totalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "terverifikasiRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "sisaRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "menungguVerifikasi": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "totalRp",
+                            "terverifikasiRp",
+                            "sisaRp",
+                            "menungguVerifikasi"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "serahTerima": {
+                          "type": "object",
+                          "properties": {
+                            "cara": {
+                              "type": "string",
+                              "enum": [
+                                "AMBIL_DI_TEMPAT",
+                                "KIRIM",
+                                "PASANG"
+                              ]
+                            },
+                            "jadwal": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "resi": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cara",
+                            "jadwal",
+                            "resi"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "kontak": {
+                          "type": "object",
+                          "properties": {
+                            "whatsapp": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^(08|628)\\d{8,13}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "tautanPeta": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "whatsapp",
+                            "tautanPeta"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "kode",
+                        "nomor",
+                        "demo",
+                        "jalur",
+                        "judul",
+                        "dibuatPada",
+                        "perkiraanSelesai",
+                        "status",
+                        "riwayat",
+                        "item",
+                        "desain",
+                        "fotoProgres",
+                        "pembayaran",
+                        "serahTerima",
+                        "kontak"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "cetak-produksi": {
+                    "value": {
+                      "status": {
+                        "kode": "demoCetakQm3xT9vK2pLw8Rz4",
+                        "nomor": "DEMO-CT-0007",
+                        "demo": true,
+                        "jalur": "CETAK",
+                        "judul": "[DEMO] Cetak kartu nama dan stiker",
+                        "dibuatPada": "2026-12-09T02:10:00.000Z",
+                        "perkiraanSelesai": "2026-12-12",
+                        "status": "PRODUKSI",
+                        "riwayat": [
+                          {
+                            "status": "MENUNGGU_DP",
+                            "pada": "2026-12-09T02:10:00.000Z"
+                          },
+                          {
+                            "status": "PROSES_DESAIN",
+                            "pada": "2026-12-09T03:00:00.000Z"
+                          },
+                          {
+                            "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+                            "pada": "2026-12-10T04:00:00.000Z"
+                          },
+                          {
+                            "status": "PRODUKSI",
+                            "pada": "2026-12-10T08:30:00.000Z"
+                          }
+                        ],
+                        "item": [
+                          {
+                            "nama": "[DEMO] Kartu nama",
+                            "jumlah": "2 kotak",
+                            "jalur": "CETAK",
+                            "status": "PRODUKSI"
+                          },
+                          {
+                            "nama": "[DEMO] Stiker vinyl A3",
+                            "jumlah": "3 lembar",
+                            "jalur": "CETAK",
+                            "status": "PRODUKSI"
+                          }
+                        ],
+                        "desain": {
+                          "status": "DISETUJUI",
+                          "sisaRevisi": null
+                        },
+                        "fotoProgres": [],
+                        "pembayaran": {
+                          "totalRp": 240000,
+                          "terverifikasiRp": 240000,
+                          "sisaRp": 0,
+                          "menungguVerifikasi": false
+                        },
+                        "serahTerima": {
+                          "cara": "AMBIL_DI_TEMPAT",
+                          "jadwal": null,
+                          "resi": null
+                        },
+                        "kontak": {
+                          "whatsapp": "081234915936",
+                          "tautanPeta": null
+                        }
+                      }
+                    }
+                  },
+                  "proyek-menunggu-dp": {
+                    "value": {
+                      "status": {
+                        "kode": "demoProyekW7nB2sLq9xKd4Tf1",
+                        "nomor": "DEMO-PR-0003",
+                        "demo": true,
+                        "jalur": "PROYEK",
+                        "judul": "[DEMO] Neon box depan toko",
+                        "dibuatPada": "2026-12-10T06:00:00.000Z",
+                        "perkiraanSelesai": null,
+                        "status": "MENUNGGU_DP",
+                        "riwayat": [
+                          {
+                            "status": "PENAWARAN_TERKIRIM",
+                            "pada": "2026-12-10T06:00:00.000Z"
+                          },
+                          {
+                            "status": "MENUNGGU_DP",
+                            "pada": "2026-12-10T09:15:00.000Z"
+                          }
+                        ],
+                        "item": [
+                          {
+                            "nama": "[DEMO] Neon box dua sisi",
+                            "jumlah": "1 unit",
+                            "jalur": "PROYEK",
+                            "status": "MENUNGGU_DP"
+                          }
+                        ],
+                        "desain": {
+                          "status": "BELUM_ADA",
+                          "sisaRevisi": null
+                        },
+                        "fotoProgres": [],
+                        "pembayaran": {
+                          "totalRp": 3500000,
+                          "terverifikasiRp": 0,
+                          "sisaRp": 3500000,
+                          "menungguVerifikasi": true
+                        },
+                        "serahTerima": {
+                          "cara": "PASANG",
+                          "jadwal": null,
+                          "resi": null
+                        },
+                        "kontak": {
+                          "whatsapp": "081234915936",
+                          "tautanPeta": null
+                        }
+                      }
+                    }
+                  },
+                  "gabungan": {
+                    "value": {
+                      "status": {
+                        "kode": "demoGabunganH5cR8mZp3vYt6Ne2",
+                        "nomor": "DEMO-GB-0002",
+                        "demo": true,
+                        "jalur": "GABUNGAN",
+                        "judul": "[DEMO] Paket buka usaha: gerobak dan banner",
+                        "dibuatPada": "2026-12-05T03:00:00.000Z",
+                        "perkiraanSelesai": "2026-12-18",
+                        "status": "PRODUKSI",
+                        "riwayat": [
+                          {
+                            "status": "MENUNGGU_DP",
+                            "pada": "2026-12-05T03:00:00.000Z"
+                          },
+                          {
+                            "status": "PROSES_DESAIN",
+                            "pada": "2026-12-06T02:00:00.000Z"
+                          },
+                          {
+                            "status": "PRODUKSI",
+                            "pada": "2026-12-08T07:00:00.000Z"
+                          }
+                        ],
+                        "item": [
+                          {
+                            "nama": "[DEMO] Gerobak kayu 120 cm",
+                            "jumlah": "1 unit",
+                            "jalur": "PROYEK",
+                            "status": "PRODUKSI"
+                          },
+                          {
+                            "nama": "[DEMO] Banner 3×1 m",
+                            "jumlah": "2 lembar",
+                            "jalur": "CETAK",
+                            "status": "QC"
+                          }
+                        ],
+                        "desain": {
+                          "status": "DISETUJUI",
+                          "sisaRevisi": 2
+                        },
+                        "fotoProgres": [],
+                        "pembayaran": {
+                          "totalRp": 4800000,
+                          "terverifikasiRp": 2400000,
+                          "sisaRp": 2400000,
+                          "menungguVerifikasi": false
+                        },
+                        "serahTerima": {
+                          "cara": "KIRIM",
+                          "jadwal": null,
+                          "resi": null
+                        },
+                        "kontak": {
+                          "whatsapp": "081234915936",
+                          "tautanPeta": null
+                        }
+                      }
+                    }
+                  },
+                  "selesai": {
+                    "value": {
+                      "status": {
+                        "kode": "demoSelesaiP2kV9wX4nJr7Lb5Q",
+                        "nomor": "DEMO-CT-0004",
+                        "demo": true,
+                        "jalur": "CETAK",
+                        "judul": "[DEMO] Cetak nota rangkap",
+                        "dibuatPada": "2026-12-01T02:00:00.000Z",
+                        "perkiraanSelesai": "2026-12-03",
+                        "status": "SELESAI",
+                        "riwayat": [
+                          {
+                            "status": "MENUNGGU_DP",
+                            "pada": "2026-12-01T02:00:00.000Z"
+                          },
+                          {
+                            "status": "PRODUKSI",
+                            "pada": "2026-12-01T05:00:00.000Z"
+                          },
+                          {
+                            "status": "QC",
+                            "pada": "2026-12-02T08:00:00.000Z"
+                          },
+                          {
+                            "status": "SIAP_DISERAHKAN",
+                            "pada": "2026-12-02T09:00:00.000Z"
+                          },
+                          {
+                            "status": "SELESAI",
+                            "pada": "2026-12-03T04:00:00.000Z"
+                          }
+                        ],
+                        "item": [
+                          {
+                            "nama": "[DEMO] Nota rangkap 2",
+                            "jumlah": "5 buku",
+                            "jalur": "CETAK",
+                            "status": "SELESAI"
+                          }
+                        ],
+                        "desain": null,
+                        "fotoProgres": [],
+                        "pembayaran": {
+                          "totalRp": 175000,
+                          "terverifikasiRp": 175000,
+                          "sisaRp": 0,
+                          "menungguVerifikasi": false
+                        },
+                        "serahTerima": {
+                          "cara": "AMBIL_DI_TEMPAT",
+                          "jadwal": "2026-12-03T04:00:00.000Z",
+                          "resi": null
+                        },
+                        "kontak": {
+                          "whatsapp": "081234915936",
+                          "tautanPeta": null
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Tautan status tidak ditemukan atau sudah diganti. Minta tautan baru lewat WhatsApp DAD."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/status/lacak": {
+      "post": {
+        "operationId": "lacakPesanan",
+        "summary": "Cari tautan status dengan nomor pesanan dan 4 angka terakhir WhatsApp pemesan",
+        "tags": [
+          "status-pesanan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Kode tautan status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,64}$"
+                    }
+                  },
+                  "required": [
+                    "kode"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "kode": "demoCetakQm3xT9vK2pLw8Rz4"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Pesanan tidak ditemukan. Periksa nomor pesanan dan 4 angka terakhir WhatsApp Anda."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "terlalu-banyak": {
+                    "value": {
+                      "kode": "TERLALU_BANYAK_PERMINTAAN",
+                      "pesan": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nomor": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 40
+                  },
+                  "akhiranWhatsapp": {
+                    "type": "string",
+                    "pattern": "^\\d{4}$"
+                  }
+                },
+                "required": [
+                  "nomor",
+                  "akhiranWhatsapp"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "nomor": "DEMO-CT-0007",
+                    "akhiranWhatsapp": "0099"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

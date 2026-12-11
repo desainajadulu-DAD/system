@@ -1,0 +1,64 @@
+{
+  "status": {
+    "kode": "demoCetakQm3xT9vK2pLw8Rz4",
+    "nomor": "DEMO-CT-0007",
+    "demo": true,
+    "jalur": "CETAK",
+    "judul": "[DEMO] Cetak kartu nama dan stiker",
+    "dibuatPada": "2026-12-09T02:10:00.000Z",
+    "perkiraanSelesai": "2026-12-12",
+    "status": "PRODUKSI",
+    "riwayat": [
+      {
+        "status": "MENUNGGU_DP",
+        "pada": "2026-12-09T02:10:00.000Z"
+      },
+      {
+        "status": "PROSES_DESAIN",
+        "pada": "2026-12-09T03:00:00.000Z"
+      },
+      {
+        "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+        "pada": "2026-12-10T04:00:00.000Z"
+      },
+      {
+        "status": "PRODUKSI",
+        "pada": "2026-12-10T08:30:00.000Z"
+      }
+    ],
+    "item": [
+      {
+        "nama": "[DEMO] Kartu nama",
+        "jumlah": "2 kotak",
+        "jalur": "CETAK",
+        "status": "PRODUKSI"
+      },
+      {
+        "nama": "[DEMO] Stiker vinyl A3",
+        "jumlah": "3 lembar",
+        "jalur": "CETAK",
+        "status": "PRODUKSI"
+      }
+    ],
+    "desain": {
+      "status": "DISETUJUI",
+      "sisaRevisi": null
+    },
+    "fotoProgres": [],
+    "pembayaran": {
+      "totalRp": 240000,
+      "terverifikasiRp": 240000,
+      "sisaRp": 0,
+      "menungguVerifikasi": false
+    },
+    "serahTerima": {
+      "cara": "AMBIL_DI_TEMPAT",
+      "jadwal": null,
+      "resi": null
+    },
+    "kontak": {
+      "whatsapp": "081234915936",
+      "tautanPeta": null
+    }
+  }
+}

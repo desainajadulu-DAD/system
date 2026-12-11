@@ -1010,6 +1010,65 @@
           "berkas": "member-crm/funnel-berhasil.json"
         }
       ]
+    },
+    "status-pesanan": {
+      "statusPesanan": [
+        {
+          "nama": "cetak-produksi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/status-cetak-produksi.json"
+        },
+        {
+          "nama": "proyek-menunggu-dp",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/status-proyek-menunggu-dp.json"
+        },
+        {
+          "nama": "gabungan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/status-gabungan.json"
+        },
+        {
+          "nama": "selesai",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/status-selesai.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "status-pesanan/status-tidak-ditemukan.json"
+        }
+      ],
+      "lacakPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "status-pesanan/lacak-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/lacak-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "status-pesanan/lacak-tidak-ditemukan.json"
+        },
+        {
+          "nama": "terlalu-banyak",
+          "jenis": "galat",
+          "status": 429,
+          "berkas": "status-pesanan/lacak-terlalu-banyak.json"
+        }
+      ]
     }
   }
 }

@@ -127,7 +127,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 60 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
 | 61 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 62 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO selesai (menunggu tinjauan Owner); backend menyusul |
 | 64 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 65 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 66 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
@@ -176,6 +176,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
+| 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [ ] menunggu tinjauan Owner |
 | 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
@@ -1715,3 +1716,16 @@ Bergantung pada: TASK-134 sampai TASK-139
 ### TASK-141: Deploy toko [menunggu keputusan D2, T2, G1]
 Langkah: staging dengan data DEMO; produksi hanya dengan persetujuan Owner setelah Security Audit.
 Bergantung pada: TASK-140
+
+### TASK-142: Bukti bayar lewat WhatsApp dan pencatatan oleh staf
+Fitur: permintaan Owner 11 Desember 2026
+Tujuan: Pelanggan cukup menekan satu tombol untuk mengirim bukti ke WhatsApp resmi DAD (0812-3491-5936) dengan pesan yang sudah berisi rincian pesanan; staf mencatat bukti itu agar tetap lewat verifikasi.
+Berkas/area: `server/src/modul/komunikasi/whatsapp.ts`, halaman `/toko/pesanan/[nomor]`, panel `/toko-online/[nomor]`, kontrak `toko-staf` (`POST /api/v1/staf/toko/pesanan/{nomor}/bukti-whatsapp`, kolom `saluran`)
+Langkah:
+1. Pesan bukti dan pesan tanya terisi otomatis: nomor pesanan, nama, rincian barang, total, nominal yang ditagih, metode, isian jam bayar dan nama pengirim, tautan status. Nomor WhatsApp pelanggan tidak ditulis. Pesanan DEMO diberi tanda uji coba di baris pertama.
+2. Staf (Owner, Manager, Admin) mencatat bukti dari WhatsApp; hasilnya "Menunggu verifikasi" atas nama pencatat. Pencatat tidak bisa memverifikasinya sendiri; tidak pernah langsung lunas.
+Kriteria selesai:
+- [x] Tes unit pesan dan pencatatan; tes e2e pelanggan dan staf
+- [ ] Tinjauan Owner atas isi pesan (copywriting) dan layar
+- [ ] Backend: endpoint dipenuhi server (bersama TASK-135) dan foto bukti tersimpan (TASK-050)
+Bergantung pada: TASK-130, TASK-132
