@@ -1,0 +1,27 @@
+{
+  "program": {
+    "aktif": false,
+    "demo": true,
+    "aturan": {
+      "setiapBelanjaRp": null,
+      "poinPerKelipatan": null,
+      "nilaiTukarPoinRp": null,
+      "minimumTransaksiRp": null,
+      "plafonPemakaianBp": null,
+      "masaBerlakuPoinBulan": null,
+      "syaratTerbit": "Poin terbit setelah pesanan lunas dan diserahkan (DEMO).",
+      "kategoriDikecualikan": [],
+      "bolehGabungVoucher": null
+    },
+    "tier": [],
+    "berlakuMulai": null,
+    "diubah": {
+      "oleh": {
+        "id": "usr-surya",
+        "nama": "Surya",
+        "peran": "OWNER"
+      },
+      "pada": "2026-12-11T03:00:00Z"
+    }
+  }
+}

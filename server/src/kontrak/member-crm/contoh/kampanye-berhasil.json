@@ -1,0 +1,44 @@
+{
+  "kampanye": [
+    {
+      "id": "DEMO-KMP-002",
+      "demo": true,
+      "judul": "Ajak lanjut setelah penawaran ditolak",
+      "kanal": "WHATSAPP",
+      "segmen": "PENAWARAN_DITOLAK",
+      "isi": "Halo Kak, terima kasih sudah mempertimbangkan penawaran kami. Bila ada bagian yang ingin disesuaikan, balas pesan ini ya.",
+      "sumber": "MANUSIA",
+      "status": "DRAF",
+      "disusun": {
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda Syafira",
+          "peran": "MANAGER"
+        },
+        "pada": "2026-12-10T04:00:00Z"
+      },
+      "disetujui": null,
+      "perkiraanPenerima": 0
+    },
+    {
+      "id": "DEMO-KMP-001",
+      "demo": true,
+      "judul": "Terima kasih untuk pelanggan berulang",
+      "kanal": "WHATSAPP",
+      "segmen": "BERULANG",
+      "isi": "Halo Kak, terima kasih sudah berkali-kali mempercayakan kebutuhan cetak ke Desain Aja Dulu. Bila ada rencana cetak berikutnya, balas pesan ini dan tim kami bantu siapkan.",
+      "sumber": "SARAN_AI",
+      "status": "DRAF",
+      "disusun": {
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda Syafira",
+          "peran": "MANAGER"
+        },
+        "pada": "2026-12-09T03:00:00Z"
+      },
+      "disetujui": null,
+      "perkiraanPenerima": 1
+    }
+  ]
+}

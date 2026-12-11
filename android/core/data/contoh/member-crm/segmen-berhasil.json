@@ -1,0 +1,52 @@
+{
+  "segmen": [
+    {
+      "kode": "BELUM_BELANJA",
+      "nama": "Belum pernah belanja",
+      "dasar": "Punya akun tetapi belum ada pesanan selesai.",
+      "jumlahAnggota": 3,
+      "bolehWhatsapp": 1,
+      "bolehEmail": 0
+    },
+    {
+      "kode": "SEKALI_BELANJA",
+      "nama": "Belanja sekali",
+      "dasar": "Tepat satu pesanan selesai.",
+      "jumlahAnggota": 1,
+      "bolehWhatsapp": 1,
+      "bolehEmail": 0
+    },
+    {
+      "kode": "BERULANG",
+      "nama": "Pelanggan berulang",
+      "dasar": "Dua pesanan selesai atau lebih.",
+      "jumlahAnggota": 2,
+      "bolehWhatsapp": 1,
+      "bolehEmail": 1
+    },
+    {
+      "kode": "PENAWARAN_TERBUKA",
+      "nama": "Penawaran belum diputuskan",
+      "dasar": "Ada penawaran yang belum disetujui atau ditolak pelanggan.",
+      "jumlahAnggota": 1,
+      "bolehWhatsapp": 0,
+      "bolehEmail": 0
+    },
+    {
+      "kode": "PENAWARAN_DITOLAK",
+      "nama": "Pernah menolak penawaran",
+      "dasar": "Pernah menolak setidaknya satu penawaran.",
+      "jumlahAnggota": 1,
+      "bolehWhatsapp": 0,
+      "bolehEmail": 0
+    },
+    {
+      "kode": "SETUJU_PROMOSI",
+      "nama": "Setuju menerima promosi",
+      "dasar": "Mengaktifkan promosi WhatsApp atau email.",
+      "jumlahAnggota": 3,
+      "bolehWhatsapp": 3,
+      "bolehEmail": 1
+    }
+  ]
+}

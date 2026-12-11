@@ -1,0 +1,63 @@
+{
+  "persetujuan": {
+    "jumlahPelanggan": 6,
+    "promosiWhatsapp": 3,
+    "promosiEmail": 1,
+    "riwayat": [
+      {
+        "idPelanggan": "DEMO-PLG-006",
+        "nama": "Pelanggan DEMO",
+        "waktu": "2026-12-08T02:00:00Z",
+        "kanal": "WHATSAPP",
+        "aktif": true,
+        "sumber": "PERMINTAAN_PENAWARAN",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+      },
+      {
+        "idPelanggan": "DEMO-PLG-004",
+        "nama": "Pelanggan DEMO D",
+        "waktu": "2026-11-28T10:00:00Z",
+        "kanal": "WHATSAPP",
+        "aktif": false,
+        "sumber": "AKUN",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+      },
+      {
+        "idPelanggan": "DEMO-PLG-001",
+        "nama": "Pelanggan DEMO A",
+        "waktu": "2026-11-20T02:00:00Z",
+        "kanal": "WHATSAPP",
+        "aktif": true,
+        "sumber": "CHECKOUT",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+      },
+      {
+        "idPelanggan": "DEMO-PLG-004",
+        "nama": "Pelanggan DEMO D",
+        "waktu": "2026-11-10T05:00:00Z",
+        "kanal": "WHATSAPP",
+        "aktif": true,
+        "sumber": "CHECKOUT",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+      },
+      {
+        "idPelanggan": "DEMO-PLG-002",
+        "nama": "Pelanggan DEMO B",
+        "waktu": "2026-11-01T09:00:00Z",
+        "kanal": "EMAIL",
+        "aktif": true,
+        "sumber": "AKUN",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat email. Bisa dimatikan kapan saja di halaman akun."
+      },
+      {
+        "idPelanggan": "DEMO-PLG-002",
+        "nama": "Pelanggan DEMO B",
+        "waktu": "2026-10-02T03:00:00Z",
+        "kanal": "WHATSAPP",
+        "aktif": true,
+        "sumber": "CHECKOUT",
+        "teksDitampilkan": "Saya mau menerima info promo dan kabar terbaru dari Desain Aja Dulu lewat WhatsApp. Bisa dimatikan kapan saja di halaman akun."
+      }
+    ]
+  }
+}

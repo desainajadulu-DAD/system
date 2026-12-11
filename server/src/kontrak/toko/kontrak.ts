@@ -458,7 +458,7 @@ const skemaResponsKeputusanPenawaran = z
 // Akun member: profil, persetujuan komunikasi, riwayat, poin, tier, voucher (TASK-131)
 // ---------------------------------------------------------------------------------------------
 
-const skemaSumberPersetujuan = z.enum(["CHECKOUT", "PERMINTAAN_PENAWARAN", "AKUN", "STAF"]);
+export const skemaSumberPersetujuan = z.enum(["CHECKOUT", "PERMINTAAN_PENAWARAN", "AKUN", "STAF"]);
 
 const skemaSatuPersetujuan = z
   .object({ aktif: z.boolean(), diubahPada: skemaWaktu.nullable(), sumber: skemaSumberPersetujuan.nullable() })
@@ -497,7 +497,7 @@ const skemaMutasiPoin = z
     { error: "Tanda poin tidak sesuai jenis mutasi." },
   );
 
-const skemaTier = z
+export const skemaTier = z
   .object({
     kode: z.string().min(1),
     nama: z.string().min(1).max(60),
@@ -530,7 +530,7 @@ const skemaVoucher = z
  * Aturan program member diisi admin lewat wizard (TASK-133). Kolom yang belum diatur bernilai
  * `null` dan tampil "Belum diatur"; selama program tidak aktif, poin tidak bertambah.
  */
-const skemaAturanProgram = z
+export const skemaAturanProgram = z
   .object({
     setiapBelanjaRp: z.int().min(1).nullable(),
     poinPerKelipatan: z.int().min(1).nullable(),

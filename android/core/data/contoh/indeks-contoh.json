@@ -858,6 +858,145 @@
           "berkas": "toko-staf/checklist-berhasil.json"
         }
       ]
+    },
+    "member-crm": {
+      "programMemberStaf": [
+        {
+          "nama": "belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/program-belum-diatur.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "member-crm/akses-ditolak.json"
+        }
+      ],
+      "simpanProgramMember": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/simpan-program-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/simpan-program-berhasil.json"
+        },
+        {
+          "nama": "belum-lengkap",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "member-crm/simpan-program-belum-lengkap.json"
+        }
+      ],
+      "daftarPelangganCrm": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/pelanggan-berhasil.json"
+        }
+      ],
+      "detailPelangganCrm": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/detail-pelanggan-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "member-crm/detail-pelanggan-tidak-ditemukan.json"
+        }
+      ],
+      "segmenPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/segmen-berhasil.json"
+        }
+      ],
+      "pusatPersetujuanKomunikasi": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/persetujuan-berhasil.json"
+        }
+      ],
+      "daftarKampanye": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/kampanye-berhasil.json"
+        }
+      ],
+      "buatDrafKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/buat-kampanye-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "member-crm/buat-kampanye-berhasil.json"
+        }
+      ],
+      "setujuiKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/setujui-kampanye-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/setujui-kampanye-berhasil.json"
+        },
+        {
+          "nama": "tanpa-penerima",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "member-crm/setujui-kampanye-tanpa-penerima.json"
+        }
+      ],
+      "saranKampanye": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/saran-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/saran-berhasil.json"
+        }
+      ],
+      "funnelTokoOnline": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "member-crm/funnel-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "member-crm/funnel-berhasil.json"
+        }
+      ]
     }
   }
 }

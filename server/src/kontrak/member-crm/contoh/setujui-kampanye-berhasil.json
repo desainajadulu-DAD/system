@@ -1,0 +1,29 @@
+{
+  "kampanye": {
+    "id": "DEMO-KMP-001",
+    "demo": true,
+    "judul": "Terima kasih untuk pelanggan berulang",
+    "kanal": "WHATSAPP",
+    "segmen": "BERULANG",
+    "isi": "Halo Kak, terima kasih sudah berkali-kali mempercayakan kebutuhan cetak ke Desain Aja Dulu. Bila ada rencana cetak berikutnya, balas pesan ini dan tim kami bantu siapkan.",
+    "sumber": "SARAN_AI",
+    "status": "DISETUJUI",
+    "disusun": {
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "pada": "2026-12-09T03:00:00Z"
+    },
+    "disetujui": {
+      "oleh": {
+        "id": "usr-surya",
+        "nama": "Surya",
+        "peran": "OWNER"
+      },
+      "pada": "2026-12-11T03:00:00Z"
+    },
+    "perkiraanPenerima": 1
+  }
+}
