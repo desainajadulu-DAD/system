@@ -98,7 +98,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
+| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
 | 37 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
