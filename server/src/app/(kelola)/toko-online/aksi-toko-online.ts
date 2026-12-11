@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type {
+  PermintaanBuktiWhatsapp,
   PermintaanCatatan,
   PermintaanKasus,
   PermintaanSelesaiKasus,
@@ -45,4 +46,8 @@ export async function aksiSelesaikanKasus(
   isi: PermintaanSelesaiKasus,
 ): Promise<HasilApi<PesananStaf>> {
   return jalankan((p) => repositoriTokoOnline().selesaiKasus(p, nomor, idKasus, isi));
+}
+
+export async function aksiCatatBuktiWhatsapp(nomor: string, isi: PermintaanBuktiWhatsapp): Promise<HasilApi<PesananStaf>> {
+  return jalankan((p) => repositoriTokoOnline().buktiWhatsapp(p, nomor, isi));
 }

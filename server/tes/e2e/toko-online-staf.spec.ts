@@ -102,3 +102,32 @@ test("checklist produksi menahan mode DEMO dan nota tidak mengarang alamat toko"
   await expect(page.getByText("Belum diatur").first()).toBeVisible();
   await expect(page.getByTestId("nota-belum-lunas")).toBeVisible();
 });
+
+test("bukti dari WhatsApp dicatat Admin, tetap menunggu verifikasi, lalu diverifikasi Manager (TASK-142)", async ({ page, context }) => {
+  await pakaiPeran(context, "ADMIN");
+  await page.goto("/toko-online/DEMO-TK-0102");
+  await expect(page.getByText("Pelanggan belum mengunggah bukti pembayaran.")).toBeVisible();
+  await page.getByRole("button", { name: "Catat bukti dari WhatsApp" }).click();
+
+  await page.getByRole("button", { name: "Simpan bukti" }).click();
+  await expect(page.getByText("Isi nominal yang ditulis pelanggan.")).toBeVisible();
+  await expect(page.getByText("Simpan foto bukti dari chat WhatsApp, lalu pilih di sini.")).toBeVisible();
+
+  await page.getByLabel("Nominal menurut pelanggan").fill("150000");
+  await page.getByLabel("Tanggal dan jam bayar").fill("2026-12-10T09:30");
+  await page.getByLabel("Foto bukti dari WhatsApp").setInputFiles({
+    name: "bukti-wa.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("ffd8ffe000104a464946", "hex"),
+  });
+  await page.getByRole("button", { name: "Simpan bukti" }).click();
+
+  await expect(page.getByText("PB-0102-1", { exact: true })).toBeVisible();
+  await expect(page.getByText(/dikirim lewat WhatsApp · dicatat/)).toBeVisible();
+  await expect(page.getByText("Menunggu Verifikasi Manual").first()).toBeVisible();
+  await expect(page.getByText("Belum. Masuk otomatis setelah pembayaran terverifikasi.")).toBeVisible();
+
+  await pakaiPeran(context, "MANAGER");
+  await page.reload();
+  await expect(page.getByRole("radio", { name: /Terverifikasi/ })).toBeVisible();
+});

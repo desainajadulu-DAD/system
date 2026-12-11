@@ -1508,3 +1508,42 @@ fieldset.pilihanRadio {
 .ringkasan dd {
   white-space: nowrap;
 }
+
+/* ---------- Kirim bukti lewat WhatsApp (TASK-142) ---------- */
+
+.langkahWa {
+  margin: 0 0 var(--dad-jarak-3);
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--dad-jarak-1);
+}
+
+.barisTombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-3);
+  align-items: center;
+}
+
+.pratinjauPesan {
+  margin-top: var(--dad-jarak-3);
+}
+
+.pratinjauPesan summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  display: flex;
+  align-items: center;
+}
+
+.pratinjauPesan pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  margin: var(--dad-jarak-2) 0 0;
+  padding: var(--dad-jarak-3);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+}

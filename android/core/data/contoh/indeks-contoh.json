@@ -790,6 +790,19 @@
           "berkas": "toko-staf/verifikasi-diri-sendiri.json"
         }
       ],
+      "catatBuktiWhatsapp": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-staf/bukti-whatsapp-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "toko-staf/bukti-whatsapp-berhasil.json"
+        }
+      ],
       "catatanPesananOnline": [
         {
           "nama": "permintaan",

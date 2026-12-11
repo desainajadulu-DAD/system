@@ -3,6 +3,8 @@ import { skemaPeran, skemaWaktu } from "@/kontrak/akses/kontrak";
 import type { KontrakEndpoint, KontrakModul } from "@/kontrak/jenis";
 import { skemaMetodeBayarToko, skemaNomorWhatsApp, skemaPesananToko } from "@/kontrak/toko/kontrak";
 import contohAksesDitolak from "./contoh/akses-ditolak.json";
+import contohBuktiWhatsappBerhasil from "./contoh/bukti-whatsapp-berhasil.json";
+import contohBuktiWhatsappPermintaan from "./contoh/bukti-whatsapp-permintaan.json";
 import contohCatatanBerhasil from "./contoh/catatan-berhasil.json";
 import contohCatatanPermintaan from "./contoh/catatan-permintaan.json";
 import contohChecklistBerhasil from "./contoh/checklist-berhasil.json";
@@ -33,6 +35,8 @@ import contohVerifikasiTidakCocokPermintaan from "./contoh/verifikasi-tidak-coco
  * - Verifikasi wajib mencatat referensi mutasi atau dasbor QRIS. Referensi tidak boleh memuat PIN, OTP,
  *   atau kata sandi.
  * - Pencatat pembayaran tidak boleh memverifikasi pembayaran yang sama.
+ * - Bukti yang dikirim pelanggan lewat WhatsApp dicatat staf (saluran `WHATSAPP`) dan tetap menunggu
+ *   verifikasi oleh orang lain; bukti bukan bukti dana masuk (TASK-142).
  * - Pembayaran, riwayat, catatan, dan kasus tidak pernah dihapus; koreksi lewat kasus atau pembalik.
  * - Catatan internal tidak pernah tampil ke pelanggan.
  * - Integrasi POS eksternal belum dikonfigurasi (T8); antrean yang dipakai adalah kasir sistem ini.
@@ -96,6 +100,8 @@ export const skemaPembayaranOnline = z
     diunggahPada: skemaWaktu,
     /** Staf yang mencatat atas nama pelanggan; `null` bila pelanggan mengunggah sendiri. */
     dicatatOleh: skemaStafPelaku.nullable(),
+    /** Dari mana bukti datang: unggahan di halaman pesanan, atau kiriman WhatsApp yang dicatat staf. */
+    saluran: z.enum(["UNGGAHAN", "WHATSAPP"]),
     status: skemaStatusPembayaranOnline,
     perluPemeriksaan: z.boolean(),
     /** Semua hasil verifikasi berurutan; hasil terakhir menentukan status. */
@@ -112,6 +118,9 @@ export const skemaPembayaranOnline = z
   )
   .refine((p) => p.perluPemeriksaan === (p.riwayatVerifikasi.at(-1)?.hasil === "PERLU_PEMERIKSAAN"), {
     error: "Tanda perlu pemeriksaan hanya dari hasil verifikasi terakhir.",
+  })
+  .refine((p) => p.saluran !== "WHATSAPP" || p.dicatatOleh !== null, {
+    error: "Bukti dari WhatsApp wajib menyebut staf yang mencatatnya.",
   });
 
 // ---------------------------------------------------------------------------------------------
@@ -221,6 +230,19 @@ export const skemaPermintaanVerifikasi = z
     error: "Tulis apa yang perlu diperiksa.",
     path: ["catatan"],
   });
+
+/** Staf mencatat bukti yang dikirim pelanggan lewat WhatsApp (TASK-142). Nominal hanya klaim pelanggan. */
+export const skemaPermintaanBuktiWhatsapp = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    metode: skemaMetodeBayarToko,
+    nominalDiklaimRp: z.int("Isi nominal angka bulat rupiah.").min(1, "Isi nominal yang ditulis pelanggan."),
+    waktuBayarDiklaim: skemaWaktu,
+    namaPengirim: z.string().trim().min(1).max(100).nullable(),
+    /** Foto bukti dari chat WhatsApp yang disimpan staf ke berkas pesanan. */
+    idBerkas: z.string().min(1, "Simpan foto bukti dari WhatsApp lebih dulu."),
+  })
+  .strict();
 
 export const skemaPermintaanCatatan = z
   .object({ kunciIdempotensi: skemaKunciIdempotensi, isi: z.string().trim().min(1, "Catatan tidak boleh kosong.").max(1000) })
@@ -390,6 +412,20 @@ export const endpointVerifikasiPembayaranOnline = {
   ],
 } as const satisfies KontrakEndpoint;
 
+export const endpointBuktiWhatsapp = {
+  id: "catatBuktiWhatsapp",
+  metode: "POST",
+  jalur: "/api/v1/staf/toko/pesanan/{nomor}/bukti-whatsapp",
+  ringkasan: "Catat bukti pembayaran yang dikirim pelanggan lewat WhatsApp; status menjadi Menunggu Verifikasi",
+  permintaan: skemaPermintaanBuktiWhatsapp,
+  respons: { status: 201, deskripsi: "Pesanan dengan pembayaran baru menunggu verifikasi", skema: skemaResponsPesanan },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "PEMBAYARAN_SUDAH_DIVERIFIKASI"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "bukti-whatsapp-permintaan.json", data: contohBuktiWhatsappPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "bukti-whatsapp-berhasil.json", data: contohBuktiWhatsappBerhasil },
+  ],
+} as const satisfies KontrakEndpoint;
+
 export const endpointCatatanPesananOnline = {
   id: "catatanPesananOnline",
   metode: "POST",
@@ -488,6 +524,7 @@ export const kontrakTokoStaf: KontrakModul = {
     endpointDaftarPesananStaf,
     endpointDetailPesananStaf,
     endpointVerifikasiPembayaranOnline,
+    endpointBuktiWhatsapp,
     endpointCatatanPesananOnline,
     endpointKasusPesananOnline,
     endpointSelesaiKasus,
@@ -505,6 +542,7 @@ export type JenisKasus = z.infer<typeof skemaJenisKasus>;
 export type KasusPesanan = PesananStaf["kasus"][number];
 export type PermintaanVerifikasi = z.infer<typeof skemaPermintaanVerifikasi>;
 export type PermintaanCatatan = z.infer<typeof skemaPermintaanCatatan>;
+export type PermintaanBuktiWhatsapp = z.infer<typeof skemaPermintaanBuktiWhatsapp>;
 export type PermintaanKasus = z.infer<typeof skemaPermintaanKasus>;
 export type PermintaanSelesaiKasus = z.infer<typeof skemaPermintaanSelesaiKasus>;
 export type PermintaanPenawaranStaf = z.infer<typeof skemaPermintaanPenawaranStaf>;

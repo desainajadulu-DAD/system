@@ -11,12 +11,14 @@ import contohPermintaanPenawaran from "@/kontrak/toko/contoh/penawaran-permintaa
 import contohProfil from "@/kontrak/toko/contoh/profil-demo.json";
 import { skemaProdukToko, skemaProfilToko, skemaTopikBantuan } from "@/kontrak/toko/kontrak";
 import contohDaftar from "@/kontrak/toko-staf/contoh/daftar-berhasil.json";
+import contohBuktiWa from "@/kontrak/toko-staf/contoh/bukti-whatsapp-permintaan.json";
 import contohCatatan from "@/kontrak/toko-staf/contoh/catatan-permintaan.json";
 import contohKasus from "@/kontrak/toko-staf/contoh/kasus-permintaan.json";
 import contohSelesai from "@/kontrak/toko-staf/contoh/selesai-kasus-permintaan.json";
 import contohTidakCocok from "@/kontrak/toko-staf/contoh/verifikasi-tidak-cocok-permintaan.json";
 import contohVerifikasi from "@/kontrak/toko-staf/contoh/verifikasi-permintaan.json";
 import {
+  skemaPermintaanBuktiWhatsapp,
   skemaPermintaanKasus,
   skemaPermintaanVerifikasi,
   skemaPesananStaf,
@@ -27,6 +29,7 @@ import {
   bukaKasus,
   buatChecklist,
   buatRekonsiliasi,
+  catatBuktiWhatsapp,
   selesaikanKasus,
   tambahCatatan,
   verifikasiPembayaran,
@@ -55,6 +58,9 @@ tulis("verifikasi-berhasil", {
 });
 const tidakCocok = verifikasiPembayaran(tk0101, skemaPermintaanVerifikasi.parse(contohTidakCocok), ANANDA, WAKTU_CONTOH);
 tulis("verifikasi-tidak-cocok-berhasil", { pesanan: tidakCocok });
+tulis("bukti-whatsapp-berhasil", {
+  pesanan: catatBuktiWhatsapp(cari("DEMO-TK-0102"), skemaPermintaanBuktiWhatsapp.parse(contohBuktiWa), AYURA, WAKTU_CONTOH),
+});
 tulis("catatan-berhasil", { pesanan: tambahCatatan(tk0101, contohCatatan.isi, AYURA, WAKTU_CONTOH) });
 tulis("kasus-berhasil", {
   pesanan: bukaKasus(cari("DEMO-PR-0001"), skemaPermintaanKasus.parse(contohKasus), AYURA, WAKTU_CONTOH),

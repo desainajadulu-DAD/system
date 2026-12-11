@@ -3,6 +3,8 @@ import contohBantuan from "@/kontrak/toko/contoh/bantuan-berhasil.json";
 import contohKatalog from "@/kontrak/toko/contoh/katalog-berhasil.json";
 import contohProfil from "@/kontrak/toko/contoh/profil-demo.json";
 import { skemaProdukToko, skemaProfilToko, skemaTopikBantuan } from "@/kontrak/toko/kontrak";
+import contohBuktiWaBerhasil from "@/kontrak/toko-staf/contoh/bukti-whatsapp-berhasil.json";
+import contohBuktiWa from "@/kontrak/toko-staf/contoh/bukti-whatsapp-permintaan.json";
 import contohCatatanBerhasil from "@/kontrak/toko-staf/contoh/catatan-berhasil.json";
 import contohCatatan from "@/kontrak/toko-staf/contoh/catatan-permintaan.json";
 import contohChecklist from "@/kontrak/toko-staf/contoh/checklist-berhasil.json";
@@ -17,6 +19,7 @@ import contohTidakCocok from "@/kontrak/toko-staf/contoh/verifikasi-tidak-cocok-
 import contohVerifikasiBerhasil from "@/kontrak/toko-staf/contoh/verifikasi-berhasil.json";
 import contohVerifikasi from "@/kontrak/toko-staf/contoh/verifikasi-permintaan.json";
 import {
+  skemaPermintaanBuktiWhatsapp,
   skemaPermintaanKasus,
   skemaPermintaanVerifikasi,
   skemaPesananStaf,
@@ -28,6 +31,7 @@ import { GalatToko } from "./galat";
 import {
   bukaKasus,
   buatChecklist,
+  catatBuktiWhatsapp,
   buatRekonsiliasi,
   csvRekonsiliasi,
   selesaikanKasus,
@@ -164,6 +168,51 @@ describe("verifikasiPembayaran: empat hasil (T10)", () => {
     for (const referensi of ["Mutasi baris 3, PIN 123456", "kode OTP 1234", "kata sandi bank"]) {
       expect(skemaPermintaanVerifikasi.safeParse({ ...verifikasi, referensi }).success).toBe(false);
     }
+  });
+});
+
+describe("catatBuktiWhatsapp: bukti dari WhatsApp dicatat staf (TASK-142)", () => {
+  const bukti = skemaPermintaanBuktiWhatsapp.parse(contohBuktiWa);
+
+  it("membuat pembayaran baru Menunggu Verifikasi, saluran WhatsApp, dicatat oleh staf; tidak lunas", () => {
+    const hasil = catatBuktiWhatsapp(cari("DEMO-TK-0102"), bukti, AYURA, WAKTU);
+    const bayar = hasil.pembayaran.at(-1);
+    expect(bayar).toMatchObject({
+      id: "PB-0102-1",
+      saluran: "WHATSAPP",
+      dicatatOleh: AYURA,
+      status: "MENUNGGU_VERIFIKASI",
+      nominalDiklaimRp: 150000,
+      riwayatVerifikasi: [],
+    });
+    expect(hasil.pesanan.pembayaran.statusBayar).toBe("MENUNGGU_VERIFIKASI");
+    expect(hasil.pesanan.tagihan.terverifikasiRp).toBe(0);
+    expect(hasil.antreanKasir.status).toBe("BELUM");
+    expect(hasil.riwayat.at(-1)?.peristiwa).toBe("Bukti dari WhatsApp dicatat (PB-0102-1), menunggu verifikasi");
+    expect(skemaPesananStaf.parse(hasil)).toEqual(hasil);
+  });
+
+  it("contoh kontrak `bukti-whatsapp-berhasil` sama dengan hasil logika", () => {
+    expect(contohBuktiWaBerhasil).toEqual({ pesanan: catatBuktiWhatsapp(cari("DEMO-TK-0102"), bukti, AYURA, WAKTU) });
+  });
+
+  it("pencatat tidak bisa memverifikasi bukti yang ia catat sendiri", () => {
+    const hasil = catatBuktiWhatsapp(cari("DEMO-TK-0102"), bukti, ANANDA, WAKTU);
+    const minta: PermintaanVerifikasi = { ...verifikasi, idPembayaran: "PB-0102-1", nominalMasukRp: 150000 };
+    expect(kodeGalat(() => verifikasiPembayaran(hasil, minta, ANANDA, WAKTU))).toBe("TIDAK_BOLEH_MENYETUJUI_SENDIRI");
+  });
+
+  it("nomor pembayaran berurutan per pesanan", () => {
+    const hasil = catatBuktiWhatsapp(cari("DEMO-TK-0101"), bukti, AYURA, WAKTU);
+    expect(hasil.pembayaran.map((b) => b.id)).toEqual(["PB-0101-1", "PB-0101-2"]);
+  });
+
+  it("ditolak bila pesanan sudah lunas, waktu bayar di masa depan, atau peran tidak berhak", () => {
+    expect(kodeGalat(() => catatBuktiWhatsapp(cari("DEMO-TK-0103"), bukti, AYURA, WAKTU))).toBe("PEMBAYARAN_SUDAH_DIVERIFIKASI");
+    const masaDepan = { ...bukti, waktuBayarDiklaim: "2026-12-11T04:00:00.000Z" };
+    expect(kodeGalat(() => catatBuktiWhatsapp(cari("DEMO-TK-0102"), masaDepan, AYURA, WAKTU))).toBe("VALIDASI_GAGAL");
+    const produksi: StafPelaku = { id: "usr-produksi", nama: "Tim Produksi", peran: "PRODUKSI" };
+    expect(kodeGalat(() => catatBuktiWhatsapp(cari("DEMO-TK-0102"), bukti, produksi, WAKTU))).toBe("AKSES_DITOLAK");
   });
 });
 

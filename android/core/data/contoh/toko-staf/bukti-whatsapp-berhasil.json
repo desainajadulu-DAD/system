@@ -1,0 +1,101 @@
+{
+  "pesanan": {
+    "pesanan": {
+      "nomor": "DEMO-TK-0102",
+      "demo": true,
+      "dibuatPada": "2026-12-11T02:00:00.000Z",
+      "status": "MENUNGGU_DP",
+      "pelanggan": {
+        "nama": "Pelanggan DEMO B",
+        "whatsappTersamar": "0812****0102"
+      },
+      "caraAmbil": "AMBIL_DI_TEMPAT",
+      "baris": [
+        {
+          "kodeProduk": "DEMO-STK",
+          "nama": "[DEMO] Stiker Vinyl A3",
+          "opsi": [
+            {
+              "nama": "Potong",
+              "pilihan": "Tanpa potong"
+            }
+          ],
+          "jumlah": 1,
+          "hargaSatuanRp": 25000,
+          "subtotalRp": 25000,
+          "catatan": null
+        }
+      ],
+      "totalRp": 25000,
+      "tagihan": {
+        "aturan": {
+          "jenis": "PENUH"
+        },
+        "nominalDimintaRp": 25000,
+        "terverifikasiRp": 0,
+        "sisaRp": 25000
+      },
+      "pembayaran": {
+        "metode": "QRIS",
+        "statusBayar": "MENUNGGU_VERIFIKASI",
+        "alasanDitolak": null,
+        "buktiDiunggahPada": "2026-12-11T03:00:00.000Z",
+        "batasWaktuBayar": null
+      },
+      "instruksi": {
+        "metode": "QRIS",
+        "qris": null
+      }
+    },
+    "sumber": "TOKO_ONLINE",
+    "pelanggan": {
+      "nama": "Pelanggan DEMO B",
+      "whatsapp": "081200000102",
+      "email": "pelanggan.b@contoh.invalid"
+    },
+    "pembayaran": [
+      {
+        "id": "PB-0102-1",
+        "metode": "TRANSFER",
+        "nominalDiklaimRp": 150000,
+        "waktuBayarDiklaim": "2026-12-11T02:40:00.000Z",
+        "namaPengirim": null,
+        "idBerkas": "DEMO-BERKAS-WA-0102",
+        "diunggahPada": "2026-12-11T03:00:00.000Z",
+        "dicatatOleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura",
+          "peran": "ADMIN"
+        },
+        "saluran": "WHATSAPP",
+        "status": "MENUNGGU_VERIFIKASI",
+        "perluPemeriksaan": false,
+        "riwayatVerifikasi": []
+      }
+    ],
+    "riwayat": [
+      {
+        "waktu": "2026-12-11T02:00:00.000Z",
+        "peristiwa": "Pesanan dibuat dari toko online",
+        "oleh": null
+      },
+      {
+        "waktu": "2026-12-11T03:00:00.000Z",
+        "peristiwa": "Bukti dari WhatsApp dicatat (PB-0102-1), menunggu verifikasi",
+        "oleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura",
+          "peran": "ADMIN"
+        }
+      }
+    ],
+    "catatanInternal": [],
+    "kasus": [],
+    "antreanKasir": {
+      "status": "BELUM",
+      "pada": null,
+      "kunciKiriman": null,
+      "posEksternal": "BELUM_DIKONFIGURASI"
+    }
+  }
+}
