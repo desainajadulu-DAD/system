@@ -2952,7 +2952,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
 | 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
@@ -2960,7 +2960,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
-| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] menunggu D2, T2, G1 |
+| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
 
@@ -4573,7 +4573,7 @@ Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
 | No | Hal | Catatan | Status |
 |---|---|---|---|
 | D1 | Printer struk | Merek, model, dan sambungan (Bluetooth/USB) belum diketahui. | **Diputuskan: printer struk Bluetooth sudah ada (merek dan model menyusul)** |
-| D2 | Hosting PostgreSQL | Perlu dicek apakah paket Hostinger bisa menjalankan PostgreSQL atau perlu layanan terpisah. | Terbuka |
+| D2 | Hosting PostgreSQL | **VPS sendiri**: satu VPS menjalankan server Next.js dan PostgreSQL (staging dan produksi terpisah). Penyedia, ukuran, dan biaya bulanan menunggu persetujuan Owner sebelum dibeli; cadangan otomatis wajib (dad-postgres). | Diputuskan Owner 11 Desember 2026 (jenis); penyedia dan biaya menunggu |
 | D3 | WhatsApp | Tahap awal: tombol buka WhatsApp dengan pesan siap kirim. Pengiriman otomatis (WhatsApp Business Platform) butuh verifikasi dan biaya. | Terbuka |
 | D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
 | D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
@@ -4733,8 +4733,8 @@ Dari permintaan Owner membangun toko online, panel verifikasi, member, dan CRM. 
 
 | No | Hal | Catatan | Status |
 |---|---|---|---|
-| T1 | Prioritas toko online | Jalur cepat POS (N19) sedang berjalan dan backend toko bergantung pada katalog, pesanan, dan pembayaran yang belum dibangun. Claude menaruh toko di gelombang G7: tahap frontend (data contoh DEMO) dikerjakan sekarang, backend menyusul task inti. Owner memilih: tetap begini, atau toko didahulukan setelah kasir server (TASK-070). | Menunggu Owner |
-| T2 | Alamat publik toko | Subdomain (misalnya toko.desainajadulu.com) atau jalur di situs yang sudah ada. Di repositori, toko ada di jalur `/toko` server yang sama. | Terbuka |
+| T1 | Prioritas toko online | Owner meminta toko online dilanjutkan sampai siap operasional: backend toko dan task inti yang dibutuhkannya (pengaturan, katalog, pesanan, pembayaran, berkas) didahulukan. Urutan di `docs/toko-online.md` bagian 9. | Diputuskan Owner 11 Desember 2026 |
+| T2 | Alamat publik toko | **desainajadulu.com/toko**: jalur di situs yang sudah ada. Situs publik meneruskan (rewrite/proxy) jalur `/toko` ke server sistem di VPS; rinciannya di TASK-141. | Diputuskan Owner 11 Desember 2026 |
 | T3 | Produk siap beli | Belum ada produk dengan harga di dokumen (A8, katalog Workshop tanpa harga). Semua item tampil "Minta Penawaran" sampai Owner mengisi harga, opsi wajib, foto berizin, dan aturan bayar per produk. | Terbuka |
 | T4 | Batas waktu pembayaran, masa berlaku penawaran, ketentuan revisi online | Dibuat kolom pengaturan; kosong = tidak ditampilkan. | Terbuka |
 | T5 | Pengiriman | Area dan biaya kirim belum ada. Sementara checkout hanya menawarkan "Ambil di tempat"; pilihan kirim muncul setelah diatur. | Terbuka |

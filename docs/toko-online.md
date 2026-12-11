@@ -127,8 +127,6 @@ Lihat `docs/keputusan-terbuka.md` bagian T. Ringkasnya:
 
 | Kode | Yang dibutuhkan | Yang tertahan |
 |---|---|---|
-| T1 | Prioritas toko online terhadap Jalur cepat POS yang sedang berjalan | Urutan task G7 |
-| T2 | Alamat publik toko (subdomain atau jalur di desainajadulu.com) | Deploy |
 | G1 | Rekening bank dan QRIS merchant resmi | Checkout publik |
 | A8, T3 | Daftar produk siap beli: harga, opsi wajib, foto berizin, aturan bayar | Tombol "Beli" |
 | T4 | Batas waktu pembayaran, masa berlaku penawaran, ketentuan revisi | Teks checkout dan penawaran |
@@ -137,8 +135,7 @@ Lihat `docs/keputusan-terbuka.md` bagian T. Ringkasnya:
 | D5, F6 | Angka program member (poin, tier, voucher) dan cara masuk akun | Program member aktif |
 | T7 | Kanal WhatsApp/email resmi untuk notifikasi dan kampanye (WhatsApp Business API berbayar atau tidak) | Pengiriman otomatis |
 | T8 | Apakah ada POS lain selain kasir sistem DAD | Adapter POS eksternal |
-| T9 | Peran CRM marketer dan hak aksesnya | Panel CRM |
-| D2 | Hosting PostgreSQL | Staging dan produksi |
+| D2 | Penyedia, ukuran, dan biaya VPS (jenis sudah diputuskan: VPS sendiri) | Staging dan produksi |
 
 ## 8. Rencana kerja
 
@@ -156,3 +153,24 @@ Task G7 di `docs/TASKS.md` (TASK-130 sampai TASK-141), mengikuti alur Frontend �
 | 8 | Kampanye tidak terkirim tanpa persetujuan | TASK-138 |
 | 9 | Harga, opsi, DP, program member, izin staf diubah tanpa kode | TASK-132, TASK-133, TASK-134 |
 | 10 | Integrasi POS eksternal tidak aktif sebelum uji nyata | TASK-139 |
+
+## 9. Jalur menuju toko siap operasional (keputusan T1, 11 Desember 2026)
+
+Owner meminta toko online dilanjutkan sampai siap operasional. Tampilan (TASK-130 sampai TASK-133) sudah disetujui dan digabung (PR #32). Sisa pekerjaan, berurutan; setiap task satu pull request yang ditinjau Owner:
+
+| Urutan | Task | Isi | Butuh dari Owner |
+|---|---|---|---|
+| 1 | TASK-015 | Pengaturan sistem dengan riwayat (server): tempat semua angka dan teks toko | — |
+| 2 | TASK-019, TASK-020, TASK-021 | Satuan, master produk, daftar harga (server) | Harga dan opsi produk siap beli (T3) untuk diisi lewat layar |
+| 3 | TASK-134 | Katalog dan pengaturan toko (server); layar toko memakai API | Rekening dan QRIS resmi (G1) diisi lewat pengaturan |
+| 4 | TASK-034 sampai TASK-038 | Pesanan dan status, nomor dokumen dan invoice, pencatatan, verifikasi dua orang, pembalik dan refund | — |
+| 5 | TASK-050 | Penyimpanan berkas (bukti bayar, desain) | — |
+| 6 | TASK-135 | Checkout, unggah bukti, verifikasi, kasus khusus (server); panel staf memakai API | Batas waktu bayar dan ketentuan (T4), teks kebijakan (T6) |
+| 7 | TASK-139 | Kiriman ke antrean kasir DAD; adapter POS eksternal hanya bila T8 menyebut POS lain | T8 |
+| 8 | TASK-140 | Testing 10 kriteria penerimaan, uji HP asli | Uji coba oleh tim |
+| 9 | TASK-082, TASK-141 | VPS staging dan produksi, cadangan, rute desainajadulu.com/toko | Persetujuan biaya VPS, akses DNS/situs, izin rilis produksi |
+
+Akun member dan poin (TASK-136, TASK-137) serta kampanye (TASK-138) tidak menghalangi toko beroperasi: pelanggan memantau pesanan lewat tautan status. Ketiganya menyusul setelah D5, T13, dan T7 diputuskan.
+
+Toko tetap mode DEMO dan checkout publik tertutup sampai checklist produksi (TASK-132) terpenuhi: rekening/QRIS resmi, kontak dan alamat, batas waktu bayar, teks kebijakan, tanpa data DEMO, hosting, dan persetujuan Owner.
+
