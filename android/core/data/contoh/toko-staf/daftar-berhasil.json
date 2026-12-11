@@ -153,6 +153,7 @@
           "idBerkas": "DEMO-BERKAS-PB-0101-1",
           "diunggahPada": "2026-12-11T01:40:00.000Z",
           "dicatatOleh": null,
+          "saluran": "UNGGAHAN",
           "status": "MENUNGGU_VERIFIKASI",
           "perluPemeriksaan": false,
           "riwayatVerifikasi": []
@@ -251,6 +252,7 @@
             "nama": "Ananda Syafira",
             "peran": "MANAGER"
           },
+          "saluran": "WHATSAPP",
           "status": "MENUNGGU_VERIFIKASI",
           "perluPemeriksaan": false,
           "riwayatVerifikasi": []
@@ -345,6 +347,7 @@
           "idBerkas": "DEMO-BERKAS-PB-0104-1",
           "diunggahPada": "2026-12-10T07:20:00.000Z",
           "dicatatOleh": null,
+          "saluran": "UNGGAHAN",
           "status": "MENUNGGU_VERIFIKASI",
           "perluPemeriksaan": true,
           "riwayatVerifikasi": [
@@ -457,6 +460,7 @@
           "idBerkas": "DEMO-BERKAS-PB-0106-1",
           "diunggahPada": "2026-12-10T05:30:00.000Z",
           "dicatatOleh": null,
+          "saluran": "UNGGAHAN",
           "status": "DITOLAK",
           "perluPemeriksaan": false,
           "riwayatVerifikasi": [
@@ -573,6 +577,7 @@
           "idBerkas": "DEMO-BERKAS-PB-0103-1",
           "diunggahPada": "2026-12-10T02:30:00.000Z",
           "dicatatOleh": null,
+          "saluran": "UNGGAHAN",
           "status": "TERVERIFIKASI",
           "perluPemeriksaan": false,
           "riwayatVerifikasi": [
@@ -695,6 +700,7 @@
           "idBerkas": "DEMO-BERKAS-PB-PR0001-1",
           "diunggahPada": "2026-12-08T05:00:00.000Z",
           "dicatatOleh": null,
+          "saluran": "UNGGAHAN",
           "status": "TERVERIFIKASI",
           "perluPemeriksaan": false,
           "riwayatVerifikasi": [

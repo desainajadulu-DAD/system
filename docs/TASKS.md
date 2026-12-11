@@ -98,7 +98,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
+| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
 | 37 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
@@ -127,7 +127,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 60 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
 | 61 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 62 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
 | 64 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 65 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 66 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
@@ -168,7 +168,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
 | 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
@@ -176,7 +176,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
-| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] menunggu D2, T2, G1 |
+| 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
+| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
 
@@ -1715,3 +1716,16 @@ Bergantung pada: TASK-134 sampai TASK-139
 ### TASK-141: Deploy toko [menunggu keputusan D2, T2, G1]
 Langkah: staging dengan data DEMO; produksi hanya dengan persetujuan Owner setelah Security Audit.
 Bergantung pada: TASK-140
+
+### TASK-142: Bukti bayar lewat WhatsApp dan pencatatan oleh staf
+Fitur: permintaan Owner 11 Desember 2026
+Tujuan: Pelanggan cukup menekan satu tombol untuk mengirim bukti ke WhatsApp resmi DAD (0812-3491-5936) dengan pesan yang sudah berisi rincian pesanan; staf mencatat bukti itu agar tetap lewat verifikasi.
+Berkas/area: `server/src/modul/komunikasi/whatsapp.ts`, halaman `/toko/pesanan/[nomor]`, panel `/toko-online/[nomor]`, kontrak `toko-staf` (`POST /api/v1/staf/toko/pesanan/{nomor}/bukti-whatsapp`, kolom `saluran`)
+Langkah:
+1. Pesan bukti dan pesan tanya terisi otomatis: nomor pesanan, nama, rincian barang, total, nominal yang ditagih, metode, isian jam bayar dan nama pengirim, tautan status. Nomor WhatsApp pelanggan tidak ditulis. Pesanan DEMO diberi tanda uji coba di baris pertama.
+2. Staf (Owner, Manager, Admin) mencatat bukti dari WhatsApp; hasilnya "Menunggu verifikasi" atas nama pencatat. Pencatat tidak bisa memverifikasinya sendiri; tidak pernah langsung lunas.
+Kriteria selesai:
+- [x] Tes unit pesan dan pencatatan; tes e2e pelanggan dan staf
+- [x] Tinjauan Owner atas isi pesan (copywriting) dan layar (11 Desember 2026)
+- [ ] Backend: endpoint dipenuhi server (bersama TASK-135) dan foto bukti tersimpan (TASK-050)
+Bergantung pada: TASK-130, TASK-132

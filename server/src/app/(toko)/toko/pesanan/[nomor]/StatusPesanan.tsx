@@ -9,7 +9,8 @@ import { Ikon } from "@/komponen/ikon";
 import { KerangkaMemuat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { KolomTeks } from "@/komponen/Kolom";
 import { useSnackbar } from "@/komponen/Snackbar";
-import { TombolUtama } from "@/komponen/Tombol";
+import { TombolKedua, TombolUtama, TombolWhatsApp } from "@/komponen/Tombol";
+import { pesanBuktiBayar, pesanTanyaPesanan } from "@/modul/komunikasi/whatsapp";
 import { periksaBerkas, teksUkuran } from "@/modul/toko/berkas";
 import { GalatToko } from "@/modul/toko/galat";
 import {
@@ -105,6 +106,74 @@ function InstruksiBayar({ p }: { p: PesananToko }): ReactNode {
   );
 }
 
+/** Alamat halaman status ini untuk ditulis di pesan WhatsApp; komponen hanya tampil di browser. */
+function tautanStatusIni(nomor: string): string {
+  return `${window.location.origin}/toko/pesanan/${encodeURIComponent(nomor)}`;
+}
+
+/** Kirim bukti lewat WhatsApp resmi DAD dengan pesan yang sudah berisi rincian pesanan (TASK-142). */
+function BuktiLewatWhatsApp({ p, profil }: { p: PesananToko; profil: ProfilToko }): ReactNode {
+  const { tampilkan } = useSnackbar();
+  const nomorWa = profil.kontak.whatsapp;
+  const pesan = pesanBuktiBayar(p, { tautanStatus: tautanStatusIni(p.nomor) });
+  return (
+    <section className={gaya.kotak} aria-labelledby="judul-bukti-wa">
+      <h2 id="judul-bukti-wa">Kirim bukti lewat WhatsApp</h2>
+      {nomorWa === null ? (
+        <p className={gaya.keterangan}>
+          WhatsApp resmi DAD <BelumDiatur />. Unggah bukti di bawah.
+        </p>
+      ) : (
+        <>
+          <ol className={gaya.langkahWa}>
+            <li>Tekan tombol di bawah. WhatsApp terbuka dengan rincian pesanan sudah terisi.</li>
+            <li>Isi jam bayar dan nama pengirim bila berbeda.</li>
+            <li>Lampirkan foto atau tangkapan layar bukti, lalu kirim.</li>
+          </ol>
+          <div className={gaya.barisTombol}>
+            <TombolWhatsApp nomor={nomorWa} pesan={pesan} label="Kirim bukti lewat WhatsApp" />
+            <TombolKedua
+              onClick={() => {
+                void navigator.clipboard.writeText(pesan).then(
+                  () => { tampilkan({ pesan: "Isi pesan disalin." }); },
+                  () => { tampilkan({ pesan: "Gagal menyalin. Pilih teks pesan lalu salin manual." }); },
+                );
+              }}
+            >
+              Salin pesan
+            </TombolKedua>
+          </div>
+          <details className={gaya.pratinjauPesan}>
+            <summary>Lihat isi pesan</summary>
+            <pre>{pesan}</pre>
+          </details>
+          <p className={gaya.keterangan}>
+            Nomor WhatsApp resmi: {nomorWa}. Bukti lewat WhatsApp juga dicocokkan staf dengan mutasi rekening; status
+            berubah setelah dana ditemukan.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Pertanyaan apa pun tentang pesanan ini, lewat WhatsApp resmi DAD. */
+function TanyaLewatWhatsApp({ p, profil }: { p: PesananToko; profil: ProfilToko }): ReactNode {
+  const nomorWa = profil.kontak.whatsapp;
+  if (nomorWa === null) return null;
+  return (
+    <section className={gaya.kotak} aria-labelledby="judul-tanya">
+      <h2 id="judul-tanya">Ada pertanyaan?</h2>
+      <p className={gaya.keterangan}>Nomor pesanan dan tautan status ikut terkirim, jadi tim langsung tahu pesanan Anda.</p>
+      <TombolWhatsApp
+        nomor={nomorWa}
+        pesan={pesanTanyaPesanan({ nomor: p.nomor, demo: p.demo, tautanStatus: tautanStatusIni(p.nomor) })}
+        label="Tanya lewat WhatsApp"
+      />
+    </section>
+  );
+}
+
 function FormBukti({ p, profil }: { p: PesananToko; profil: ProfilToko }): ReactNode {
   const { tampilkan } = useSnackbar();
   const luring = useLuring();
@@ -162,7 +231,7 @@ function FormBukti({ p, profil }: { p: PesananToko; profil: ProfilToko }): React
 
   return (
     <section className={gaya.kotak} aria-labelledby="judul-bukti">
-      <h2 id="judul-bukti">{p.pembayaran.statusBayar === "MENUNGGU_VERIFIKASI" ? "Ganti bukti pembayaran" : "Unggah bukti pembayaran"}</h2>
+      <h2 id="judul-bukti">{p.pembayaran.statusBayar === "MENUNGGU_VERIFIKASI" ? "Ganti bukti pembayaran" : "Atau unggah bukti di sini"}</h2>
       <form className={gaya.form} onSubmit={kirim} noValidate>
         <div>
           <label className={gaya.zonaUnggah}>
@@ -289,7 +358,12 @@ export function StatusPesanan({ nomor, baru, profil }: { nomor: string; baru: bo
             ) : null}
             {s === "MENUNGGU_PEMBAYARAN" || s === "DITOLAK" ? <InstruksiBayar p={p} /> : null}
           </section>
-          {bolehUnggahBukti(p) ? <FormBukti p={p} profil={profil} /> : null}
+          {bolehUnggahBukti(p) ? (
+            <>
+              <BuktiLewatWhatsApp p={p} profil={profil} />
+              <FormBukti p={p} profil={profil} />
+            </>
+          ) : null}
           <section className={gaya.kotak} aria-labelledby="judul-proses">
             <h2 id="judul-proses">Proses pesanan</h2>
             <ol className={gaya.garisWaktu}>
@@ -306,6 +380,7 @@ export function StatusPesanan({ nomor, baru, profil }: { nomor: string; baru: bo
               ))}
             </ol>
           </section>
+          <TanyaLewatWhatsApp p={p} profil={profil} />
         </div>
         <aside className={gaya.kotak} aria-labelledby="judul-rincian">
           <h2 id="judul-rincian">Rincian</h2>

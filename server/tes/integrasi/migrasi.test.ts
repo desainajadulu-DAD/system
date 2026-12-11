@@ -44,7 +44,7 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
-const TABEL_AKSES = ["pengguna", "peran", "hak_akses", "peran_pengguna", "perangkat", "sesi"];
+const TABEL_AKSES = ["pengguna", "peran", "hak_akses", "peran_pengguna", "perangkat", "sesi", "pengaturan", "riwayat_pengaturan"];
 
 describe("migrasi maju dan mundur di basis data kosong", () => {
   it("mundur sampai kosong lalu maju lagi tanpa galat", async () => {
@@ -106,6 +106,8 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0009_tabel_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0008_jejak_audit"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0007_dua_langkah"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0006_penguncian_masuk_tantangan"]);
@@ -119,6 +121,21 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     const peran = await sql<{ n: number }>`SELECT count(*)::int AS n FROM peran`.execute(db);
     expect(peran.rows[0]?.n).toBe(8);
     await kosongkanDataAkses(db);
+  });
+});
+
+describe("0010 data awal pengaturan", () => {
+  it("mundur menghapus data awal lalu maju mengisinya lagi dengan nilai keputusan Owner", async () => {
+    await kosongkanDataAkses(db);
+    expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
+    const kosong = await sql<{ n: number }>`SELECT count(*)::int AS n FROM pengaturan`.execute(db);
+    expect(kosong.rows[0]?.n).toBe(0);
+
+    await jalankanMigrasiSampaiTerbaru(db);
+    const { rows } = await sql<{ kunci: string; nilai_awal_angka: string | null }>`
+      SELECT kunci, nilai_awal_angka FROM pengaturan ORDER BY urutan`.execute(db);
+    expect(rows).toHaveLength(9);
+    expect(rows.find((r) => r.kunci === "dp_persen")?.nilai_awal_angka).toBe("5000");
   });
 });
 

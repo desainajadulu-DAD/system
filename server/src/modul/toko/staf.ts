@@ -3,6 +3,7 @@ import type {
   ButirChecklist,
   Checklist,
   KasusPesanan,
+  PermintaanBuktiWhatsapp,
   PermintaanKasus,
   PermintaanVerifikasi,
   PembayaranOnline,
@@ -13,6 +14,7 @@ import type {
 import { teksRupiah } from "@/komponen/format-rupiah";
 import { tanggalWib } from "@/umum/waktu";
 import { GalatToko } from "./galat";
+import { bolehUnggahBukti, terapkanBukti } from "./pembayaran";
 
 /**
  * Aturan panel staf toko online (TASK-132; dipakai server di TASK-135).
@@ -54,6 +56,56 @@ function pastikanPeran(pelaku: StafPelaku, daftar: readonly Peran[]): void {
 
 function riwayat(s: PesananStaf, waktu: Date, peristiwa: string, oleh: StafPelaku | null): PesananStaf["riwayat"] {
   return [...s.riwayat, { waktu: waktu.toISOString(), peristiwa, oleh }];
+}
+
+/** `DEMO-TK-0102` → `PB-0102-<n>`, `DEMO-PR-0001` → `PB-PR0001-<n>` (sama dengan data contoh). */
+function idPembayaranBaru(s: PesananStaf): string {
+  const inti = s.pesanan.nomor.replace(/^DEMO-/, "").replace(/^TK-/, "").replaceAll("-", "");
+  return `PB-${inti}-${String(s.pembayaran.length + 1)}`;
+}
+
+/**
+ * Mencatat bukti yang dikirim pelanggan lewat WhatsApp (TASK-142). Hanya membuat pembayaran
+ * `MENUNGGU_VERIFIKASI` atas nama pencatat; dana terverifikasi, status pesanan, dan antrean kasir tidak
+ * berubah. Pencatat tidak bisa memverifikasinya sendiri (aturan di {@link verifikasiPembayaran}).
+ */
+export function catatBuktiWhatsapp(
+  s: PesananStaf,
+  permintaan: PermintaanBuktiWhatsapp,
+  pelaku: StafPelaku,
+  waktu: Date,
+): PesananStaf {
+  pastikanPeran(pelaku, PERAN_PANEL_TOKO);
+  if (!bolehUnggahBukti(s.pesanan)) throw new GalatToko("PEMBAYARAN_SUDAH_DIVERIFIKASI");
+  if (new Date(permintaan.waktuBayarDiklaim).getTime() > waktu.getTime() + 5 * 60_000) {
+    throw new GalatToko("VALIDASI_GAGAL", "Waktu bayar tidak boleh di masa depan.");
+  }
+  const id = idPembayaranBaru(s);
+  const pada = waktu.toISOString();
+  const bayar: PembayaranOnline = {
+    id,
+    metode: permintaan.metode,
+    nominalDiklaimRp: permintaan.nominalDiklaimRp,
+    waktuBayarDiklaim: permintaan.waktuBayarDiklaim,
+    namaPengirim: permintaan.namaPengirim,
+    idBerkas: permintaan.idBerkas,
+    diunggahPada: pada,
+    dicatatOleh: pelaku,
+    saluran: "WHATSAPP",
+    status: "MENUNGGU_VERIFIKASI",
+    perluPemeriksaan: false,
+    riwayatVerifikasi: [],
+  };
+  return {
+    ...s,
+    pesanan: terapkanBukti(s.pesanan, {
+      metode: permintaan.metode,
+      nominalDibayarRp: permintaan.nominalDiklaimRp,
+      waktu,
+    }),
+    pembayaran: [...s.pembayaran, bayar],
+    riwayat: riwayat(s, waktu, `Bukti dari WhatsApp dicatat (${id}), menunggu verifikasi`, pelaku),
+  };
 }
 
 /**

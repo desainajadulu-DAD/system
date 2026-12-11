@@ -2882,7 +2882,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
-| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] |
+| 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
 | 37 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
@@ -2911,7 +2911,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 60 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
 | 61 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 62 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
 | 64 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 65 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 66 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
@@ -2952,7 +2952,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan selesai 11 Des 2026, menunggu tinjauan Owner (PR #32) |
+| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
 | 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
@@ -2960,7 +2960,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
-| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] menunggu D2, T2, G1 |
+| 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
+| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
 
@@ -4500,6 +4501,19 @@ Bergantung pada: TASK-134 sampai TASK-139
 Langkah: staging dengan data DEMO; produksi hanya dengan persetujuan Owner setelah Security Audit.
 Bergantung pada: TASK-140
 
+#### TASK-142: Bukti bayar lewat WhatsApp dan pencatatan oleh staf
+Fitur: permintaan Owner 11 Desember 2026
+Tujuan: Pelanggan cukup menekan satu tombol untuk mengirim bukti ke WhatsApp resmi DAD (0812-3491-5936) dengan pesan yang sudah berisi rincian pesanan; staf mencatat bukti itu agar tetap lewat verifikasi.
+Berkas/area: `server/src/modul/komunikasi/whatsapp.ts`, halaman `/toko/pesanan/[nomor]`, panel `/toko-online/[nomor]`, kontrak `toko-staf` (`POST /api/v1/staf/toko/pesanan/{nomor}/bukti-whatsapp`, kolom `saluran`)
+Langkah:
+1. Pesan bukti dan pesan tanya terisi otomatis: nomor pesanan, nama, rincian barang, total, nominal yang ditagih, metode, isian jam bayar dan nama pengirim, tautan status. Nomor WhatsApp pelanggan tidak ditulis. Pesanan DEMO diberi tanda uji coba di baris pertama.
+2. Staf (Owner, Manager, Admin) mencatat bukti dari WhatsApp; hasilnya "Menunggu verifikasi" atas nama pencatat. Pencatat tidak bisa memverifikasinya sendiri; tidak pernah langsung lunas.
+Kriteria selesai:
+- [x] Tes unit pesan dan pencatatan; tes e2e pelanggan dan staf
+- [x] Tinjauan Owner atas isi pesan (copywriting) dan layar (11 Desember 2026)
+- [ ] Backend: endpoint dipenuhi server (bersama TASK-135) dan foto bukti tersimpan (TASK-050)
+Bergantung pada: TASK-130, TASK-132
+
 ---
 
 # 14. Keputusan terbuka
@@ -4573,7 +4587,7 @@ Data situs diambil 6 Desember 2026. Rincian ada di `docs/data-situs-publik.md`.
 | No | Hal | Catatan | Status |
 |---|---|---|---|
 | D1 | Printer struk | Merek, model, dan sambungan (Bluetooth/USB) belum diketahui. | **Diputuskan: printer struk Bluetooth sudah ada (merek dan model menyusul)** |
-| D2 | Hosting PostgreSQL | Perlu dicek apakah paket Hostinger bisa menjalankan PostgreSQL atau perlu layanan terpisah. | Terbuka |
+| D2 | Hosting PostgreSQL | **VPS sendiri**: satu VPS menjalankan server Next.js dan PostgreSQL (staging dan produksi terpisah). Penyedia, ukuran, dan biaya bulanan menunggu persetujuan Owner sebelum dibeli; cadangan otomatis wajib (dad-postgres). | Diputuskan Owner 11 Desember 2026 (jenis); penyedia dan biaya menunggu |
 | D3 | WhatsApp | Tahap awal: tombol buka WhatsApp dengan pesan siap kirim. Pengiriman otomatis (WhatsApp Business Platform) butuh verifikasi dan biaya. | Terbuka |
 | D4 | Indikator pintar kasir | Isi indikator belum dirinci. | Terbuka |
 | D5 | Aplikasi member pelanggan | Fitur yang diberikan ke pelanggan belum dirinci. | Terbuka |
@@ -4726,6 +4740,9 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N22 | Skill OpenUI tanpa lisensi MIT | Repositori `thesysdev/skills` tidak menyertakan lisensi, padahal aturan CLAUDE.md bagian 4 mewajibkan MIT. Owner memilih memasangnya ke proyek sebagai pengecualian, untuk asisten AI di web manajemen (tanya-jawab, dasbor kasir, demo obrolan). Isi skill hanya teks, sudah diperiksa. Penerapan (keputusan Claude): menu "Asisten AI" di web manajemen hanya untuk Owner; rute `/api/v1/asisten` mati sampai `ASISTEN_AI_AKTIF=1`, `THESYS_API_KEY`, dan `ASISTEN_AI_MODEL` diisi, dan **tidak boleh diaktifkan di server publik sebelum TASK-011** karena belum memeriksa pengguna; asisten hanya membaca data contoh dan tidak bisa mengubah data; riwayat obrolan hanya di browser. Perluasan "seluruh kemampuan" (permintaan Owner 10 Desember 2026): asisten mengambil data per pertanyaan lewat 4 alat baca-saja di server (`ringkasan_kasir`, `ringkasan_pesanan`, `cari_pesanan`, `cari_web`), menampilkan dasbor, grafik, tabel, tombol lanjutan, dan formulir; aturan bawaan OpenUI yang menyuruh model mengarang data realistis dibuang karena bertentangan dengan aturan "jangan mengarang angka bisnis"; pencarian web memakai Search API Gateway (kuota gratis 200 per bulan, lewat itu memakai kredit). Aplikasi Android: modul `fitur:asisten` (OpenUI Compose 1.3.0) dengan 15 komponen DAD sendiri (kartu, metrik, grafik batang dan garis, tabel, tombol lanjutan, formulir, tautan sumber); layar "Asisten AI" di menu Lainnya hanya untuk Owner; data contoh dulu (repositori palsu menyusun jawaban dari data contoh kasir), lalu server lewat `klien: "android"`. Server memakai spesifikasi pustaka Android (`openui-android.spec.json`, dibuat ulang dengan `./gradlew :fitur:asisten:openuiExportSpec`) dan prompt lengkap, bukan mode cloud, sesuai panduan OpenUI Android. Masih terbuka untuk Owner: model Gateway yang dipakai (biaya) dan apakah Manager atau peran lain boleh membuka asisten. | **Diputuskan Owner** 10 Desember 2026 |
 | N23 | Jalur terbit aplikasi tim di Play Store | Aplikasi pelanggan (`app-member`) dirancang untuk Play Store umum (MBR-05). Untuk aplikasi tim (Owner, kasir, karyawan) Claude menyarankan jalur pengujian tertutup atau privat di Play Console, bukan publik, karena isinya data internal toko. Menunggu keputusan Owner: privat/tertutup atau publik. | Menunggu Owner |
 | N24 | Rincian verifikasi dua langkah (TASK-012) | Pendaftaran aplikasi autentikator dilakukan sendiri oleh Owner/Manager saat pertama kali masuk (kata sandi benar → kode QR → kode pertama mengaktifkan). 10 kode cadangan sekali pakai. Kode salah ikut hitungan kunci 5 kali gagal (AKS-06). Rahasia TOTP disimpan terenkripsi dengan kunci server `KUNCI_RAHASIA_TOTP` yang dibuat Owner saat pemasangan server. Owner yang kehilangan HP autentikator dan semua kode cadangannya belum punya jalur pemulihan; Manager dipulihkan Owner lewat fitur reset yang belum dibuat. | Diputuskan Claude 10 Desember 2026; jalur pemulihan Owner terbuka |
+| N27 | Aturan jadwal dan nilai awal pengaturan (TASK-015) | PGT-02 tidak merinci beberapa hal; yang ditempuh: (a) nilai berlaku dihitung dari waktu transaksi, bukan hanya tanggalnya, sehingga perubahan pukul 14.00 yang berlaku hari itu tidak mengubah transaksi pukul 09.00 hari yang sama (`ambilPengaturan(db, kunci, waktu)` di `server/src/modul/pengaturan/baca.ts`); (b) tanggal berlaku lampau ditolak karena akan mengubah transaksi yang sudah terjadi; (c) bila ada jadwal yang belum berlaku, jadwal baru **menggantikannya** (jadwal lama tidak dihapus, hanya ditandai digantikan di `riwayat_pengaturan.membatalkan_id`), sedangkan perubahan yang langsung berlaku tidak menghapus jadwal, sama dengan perilaku layar contoh TASK-018; (d) nilai awal (DP 50% dari SOP, batas Rp30.000 A5, tindak lanjut 1 hari E5, revisi 3 dan 2 E4) berlaku sejak **6 Desember 2026** (tanggal keputusan) dan disimpan di tabel `pengaturan`, bukan di riwayat, karena saat migrasi belum ada akun Owner; jadi riwayat baru berisi perubahan sesudahnya (data contoh kontrak menampilkan nilai awal sebagai riwayat atas nama Surya). Rekening resmi (G1), lokasi dan radius absensi (N3), serta jam kerja (N6) tetap kosong sampai diisi Owner. | Menunggu konfirmasi Owner |
+| N28 | Layar pengaturan web belum memakai API dan pengaturan penggajian (TASK-015) | TASK-015 membuat API pengaturan sesuai kontrak (`GET /api/v1/pengaturan`, `PUT /api/v1/pengaturan/{kunci}`, `GET /api/v1/pengaturan/riwayat`), tetapi layar web `/pengaturan` masih memakai repositori contoh karena web manajemen belum punya login berbasis sesi (pelaku masih dari cookie peran contoh); menyambungkannya sekarang berarti melewati pemeriksaan sesi. Penyambungan dijadwalkan di KB-K TASK-016 ("layar TASK-017, TASK-018 tersambung ke API") setelah login web tersedia. Selain itu, PGT-01 menyebut pengaturan penggajian (GAJ-02), tetapi kontrak `pengaturan` belum memuat kuncinya; ditambahkan bersama task penggajian. | Menunggu konfirmasi Owner |
+| N29 | Bukti lewat WhatsApp dan lacak pesanan (TASK-142, TASK-058) | Permintaan Owner 11 Desember 2026: pelanggan bisa mengirim bukti ke WhatsApp 0812-3491-5936 dan mengecek status semua pesanan. Yang ditempuh Claude: (a) nomor itu dipakai sebagai kontak WhatsApp resmi di profil toko (sumber: Owner dan `docs/kanal-digital.md`); (b) bukti lewat WhatsApp dicatat staf di panel dan tetap "Menunggu verifikasi"; pencatat tidak boleh memverifikasi; (c) status semua pesanan (cetak, proyek, gabungan, toko online) dibuka lewat tautan berkode acak `/s/{kode}`, atau dengan **nomor pesanan + 4 angka terakhir WhatsApp pemesan**, maksimal 5 percobaan gagal per 15 menit per alamat IP; (d) halaman status tidak menampilkan nomor WhatsApp, alamat, atau data sensitif pelanggan, dan hanya menghitung dana yang sudah terverifikasi. Owner menyetujui isi pesan WhatsApp, cara lacak (c), dan tautan Google Maps toko `goo.gl/maps/xfe6G7URBT4vQNRB8` (11 Desember 2026). | **Diputuskan Owner** 11 Desember 2026 |
 
 ### T. Toko online (10 Desember 2026)
 
@@ -4733,8 +4750,8 @@ Dari permintaan Owner membangun toko online, panel verifikasi, member, dan CRM. 
 
 | No | Hal | Catatan | Status |
 |---|---|---|---|
-| T1 | Prioritas toko online | Jalur cepat POS (N19) sedang berjalan dan backend toko bergantung pada katalog, pesanan, dan pembayaran yang belum dibangun. Claude menaruh toko di gelombang G7: tahap frontend (data contoh DEMO) dikerjakan sekarang, backend menyusul task inti. Owner memilih: tetap begini, atau toko didahulukan setelah kasir server (TASK-070). | Menunggu Owner |
-| T2 | Alamat publik toko | Subdomain (misalnya toko.desainajadulu.com) atau jalur di situs yang sudah ada. Di repositori, toko ada di jalur `/toko` server yang sama. | Terbuka |
+| T1 | Prioritas toko online | Owner meminta toko online dilanjutkan sampai siap operasional: backend toko dan task inti yang dibutuhkannya (pengaturan, katalog, pesanan, pembayaran, berkas) didahulukan. Urutan di `docs/toko-online.md` bagian 9. | Diputuskan Owner 11 Desember 2026 |
+| T2 | Alamat publik toko | **desainajadulu.com/toko**: jalur di situs yang sudah ada. Situs publik meneruskan (rewrite/proxy) jalur `/toko` ke server sistem di VPS; rinciannya di TASK-141. | Diputuskan Owner 11 Desember 2026 |
 | T3 | Produk siap beli | Belum ada produk dengan harga di dokumen (A8, katalog Workshop tanpa harga). Semua item tampil "Minta Penawaran" sampai Owner mengisi harga, opsi wajib, foto berizin, dan aturan bayar per produk. | Terbuka |
 | T4 | Batas waktu pembayaran, masa berlaku penawaran, ketentuan revisi online | Dibuat kolom pengaturan; kosong = tidak ditampilkan. | Terbuka |
 | T5 | Pengiriman | Area dan biaya kirim belum ada. Sementara checkout hanya menawarkan "Ambil di tempat"; pilihan kirim muncul setelah diatur. | Terbuka |

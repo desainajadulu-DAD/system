@@ -7,12 +7,14 @@ import { skemaProdukToko, skemaProfilToko, skemaTopikBantuan } from "@/kontrak/t
 import contohDaftar from "@/kontrak/toko-staf/contoh/daftar-berhasil.json";
 import contohPermintaan from "@/kontrak/toko-staf/contoh/permintaan-penawaran-berhasil.json";
 import {
+  skemaPermintaanBuktiWhatsapp,
   skemaPermintaanCatatan,
   skemaPermintaanKasus,
   skemaPermintaanSelesaiKasus,
   skemaPermintaanVerifikasi,
   skemaPesananStaf,
   type Checklist,
+  type PermintaanBuktiWhatsapp,
   type PermintaanCatatan,
   type PermintaanKasus,
   type PermintaanPenawaranStaf,
@@ -26,6 +28,7 @@ import {
   bukaKasus,
   buatChecklist,
   buatRekonsiliasi,
+  catatBuktiWhatsapp,
   PERAN_PANEL_TOKO,
   PERAN_VERIFIKASI,
   selesaikanKasus,
@@ -43,6 +46,7 @@ export interface RepositoriTokoOnline {
   daftar(pelaku: Pelaku): Promise<HasilApi<PesananStaf[]>>;
   detail(pelaku: Pelaku, nomor: string): Promise<HasilApi<PesananStaf>>;
   verifikasi(pelaku: Pelaku, nomor: string, isi: PermintaanVerifikasi): Promise<HasilApi<PesananStaf>>;
+  buktiWhatsapp(pelaku: Pelaku, nomor: string, isi: PermintaanBuktiWhatsapp): Promise<HasilApi<PesananStaf>>;
   catatan(pelaku: Pelaku, nomor: string, isi: PermintaanCatatan): Promise<HasilApi<PesananStaf>>;
   kasus(pelaku: Pelaku, nomor: string, isi: PermintaanKasus): Promise<HasilApi<PesananStaf>>;
   selesaiKasus(pelaku: Pelaku, nomor: string, idKasus: string, isi: PermintaanSelesaiKasus): Promise<HasilApi<PesananStaf>>;
@@ -100,6 +104,12 @@ export function buatRepositoriTokoOnlineContoh(sekarang: () => Date = () => new 
       const cek = periksaIsi(skemaPermintaanVerifikasi, isi);
       if (!cek.ok) return cek;
       return ubah(pelaku, nomor, cek.data.kunciIdempotensi, (s, w) => verifikasiPembayaran(s, cek.data, pelaku, w));
+    },
+
+    buktiWhatsapp(pelaku, nomor, isi) {
+      const cek = periksaIsi(skemaPermintaanBuktiWhatsapp, isi);
+      if (!cek.ok) return cek;
+      return ubah(pelaku, nomor, cek.data.kunciIdempotensi, (s, w) => catatBuktiWhatsapp(s, cek.data, pelaku, w));
     },
 
     catatan(pelaku, nomor, isi) {

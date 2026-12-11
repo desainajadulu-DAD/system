@@ -6,7 +6,7 @@ import { KerangkaMemuat, LayarGalat } from "@/komponen/KeadaanLayar";
 import { teksRupiah } from "@/komponen/format-rupiah";
 import { waktuSingkat } from "@/komponen/format-waktu";
 import type { PembayaranOnline, PesananStaf } from "@/kontrak/toko-staf/kontrak";
-import { LABEL_ALASAN_DITOLAK, LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
+import { bolehUnggahBukti, LABEL_ALASAN_DITOLAK, LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
 import { LABEL_HASIL_VERIFIKASI, PERAN_VERIFIKASI } from "@/modul/toko/staf";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
@@ -20,6 +20,7 @@ import {
 } from "../_data/label-toko-online";
 import { repositoriTokoOnline } from "../_data/repositori-toko-online";
 import { BagianKasus } from "./BagianKasus";
+import { FormBuktiWhatsapp } from "./FormBuktiWhatsapp";
 import { FormCatatan } from "./FormCatatan";
 import { FormVerifikasi } from "./FormVerifikasi";
 import gayaKelola from "../../_umum/kelola.module.css";
@@ -68,7 +69,8 @@ function KartuPembayaran({ s, p, pelaku }: { s: PesananStaf; p: PembayaranOnline
         <dt>Diunggah</dt>
         <dd>
           {waktuSingkat(p.diunggahPada)}
-          {p.dicatatOleh !== null ? ` · dicatat ${p.dicatatOleh.nama} (${LABEL_PERAN[p.dicatatOleh.peran]})` : " · oleh pelanggan"}
+          {p.saluran === "WHATSAPP" ? " · dikirim lewat WhatsApp" : ""}
+          {p.dicatatOleh !== null ? ` · dicatat ${p.dicatatOleh.nama} (${LABEL_PERAN[p.dicatatOleh.peran]})` : " · diunggah pelanggan"}
         </dd>
       </dl>
       {p.riwayatVerifikasi.length > 0 ? (
@@ -175,6 +177,11 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
             ) : (
               s.pembayaran.map((b) => <KartuPembayaran key={b.id} s={s} p={b} pelaku={pelaku} />)
             )}
+            {bolehUnggahBukti(p) ? (
+              <Kartu>
+                <FormBuktiWhatsapp nomor={p.nomor} metodeAwal={p.pembayaran.metode} />
+              </Kartu>
+            ) : null}
           </section>
 
           <section className={gayaKelola.bagian} aria-labelledby="judul-kasus">

@@ -81,6 +81,7 @@
         "idBerkas": "DEMO-BERKAS-PB-0101-1",
         "diunggahPada": "2026-12-11T01:40:00.000Z",
         "dicatatOleh": null,
+        "saluran": "UNGGAHAN",
         "status": "TERVERIFIKASI",
         "perluPemeriksaan": false,
         "riwayatVerifikasi": [

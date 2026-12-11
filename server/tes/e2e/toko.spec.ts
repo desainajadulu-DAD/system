@@ -34,6 +34,19 @@ test("beli produk siap beli, checkout transfer, unggah bukti tetap menunggu veri
   await expect(page.locator("[data-status]").first()).toHaveText("Menunggu Pembayaran");
   await expect(page.getByText("jangan mentransfer uang")).toBeVisible();
 
+  // TASK-142: kirim bukti lewat WhatsApp resmi dengan rincian pesanan sudah terisi.
+  const tautanWa = await page.getByRole("link", { name: "Kirim bukti lewat WhatsApp" }).getAttribute("href");
+  expect(tautanWa).toMatch(/^https:\/\/wa\.me\/6281234915936\?text=/);
+  const isiWa = decodeURIComponent(new URL(tautanWa ?? "").searchParams.get("text") ?? "");
+  const nomorPesanan = decodeURIComponent(new URL(page.url()).pathname.split("/").at(-1) ?? "");
+  expect(isiWa.split("\n")[0]).toBe("[UJI COBA DEMO, mohon diabaikan]");
+  expect(isiWa).toContain(`No. pesanan: ${nomorPesanan}`);
+  expect(isiWa).toContain("Nama pemesan: Pelanggan Uji");
+  expect(isiWa).not.toContain("081200000099");
+  await page.getByText("Lihat isi pesan").click();
+  await expect(page.getByText(`No. pesanan: ${nomorPesanan}`)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Tanya lewat WhatsApp" })).toBeVisible();
+
   await page.locator("input[type=file]").setInputFiles({
     name: "bukti.png",
     mimeType: "image/png",
