@@ -25,7 +25,7 @@ import type { KodeGalat } from "@/umum/galat";
  * Aturan katalog dan harga (TASK-023; dipakai ulang server di TASK-019 sampai TASK-021). Fungsi murni: tanpa
  * basis data dan tanpa jam sistem; waktu dan tanggal WIB dikirim pemanggil.
  *
- * Hak per peran (keputusan N30, menunggu konfirmasi Owner):
+ * Hak per peran (keputusan N30, disetujui Owner 13 Desember 2026):
  * - Lihat: Owner, Manager, Admin, Periklanan (matriks hak akses MST di migrasi 0005).
  * - Ubah data produk dan varian, ajukan harga: Owner dan Manager (TASK-023). Produk AKTIF hanya diubah Owner.
  * - Status produk, konfirmasi checklist, dan keputusan harga: hanya Owner (MST-03, MST-05).
