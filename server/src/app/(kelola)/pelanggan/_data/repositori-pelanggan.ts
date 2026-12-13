@@ -1,5 +1,6 @@
 import { normalisasiNomorWhatsApp } from "@/komponen/tautan-whatsapp";
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohDaftar from "@/kontrak/pelanggan/contoh/daftar-berhasil.json";
 import contohDetail from "@/kontrak/pelanggan/contoh/detail-berhasil.json";
@@ -21,11 +22,12 @@ import {
 import { bacaTitikMaps } from "@/umum/titik-maps";
 import type { PeranInternal } from "../../_umum/menu-peran";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriPelangganServer } from "./repositori-pelanggan-server";
 
 /**
  * Repositori pelanggan untuk tahap frontend TASK-025a (F-021). Data awal dari contoh kontrak; setiap jawaban
- * diperiksa skema kontrak agar layar tidak pernah menerima bentuk yang tidak akan dikirim API. Di tahap
- * backend (TASK-024) antarmuka ini dipenuhi pemanggil API `/api/v1/pelanggan`.
+ * diperiksa skema kontrak agar layar tidak pernah menerima bentuk yang tidak akan dikirim API.
+ * Sumber `api` (TASK-024): layanan server `/api/v1/pelanggan`, lihat `repositori-pelanggan-server.ts`.
  */
 export interface RepositoriPelanggan {
   daftar(pelaku: Pelaku, kueri: KueriDaftarPelanggan): Promise<HasilApi<RingkasanPelanggan[]>>;
@@ -223,7 +225,8 @@ export function buatRepositoriPelangganContoh(sekarang: () => Date = () => new D
   return jadikanJanji(sinkron);
 }
 
-/** Repositori yang dipakai layar: satu per proses server, data contoh bertahan selama server hidup. */
+/** Repositori yang dipakai layar: basis data pada sumber `api`; selain itu data contoh satu per proses server. */
 export function repositoriPelanggan(): RepositoriPelanggan {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriPelangganServer();
   return simpanGlobal("dad:repositori-pelanggan", () => buatRepositoriPelangganContoh());
 }
