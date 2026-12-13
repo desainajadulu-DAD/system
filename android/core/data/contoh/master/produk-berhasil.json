@@ -1,0 +1,669 @@
+{
+  "produk": [
+    {
+      "produk": {
+        "kode": "P01",
+        "nama": "Paperbag Custom",
+        "kategori": "Kemasan",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ 100 PCS (keputusan B4).",
+        "varian": [
+          {
+            "id": "P01-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": 100,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P02",
+        "nama": "Tote Bag Custom",
+        "kategori": "Tas & Apparel",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: PCS; bahan kain dapat dihitung M atau M2. MOQ 100 PCS (keputusan B5).",
+        "varian": [
+          {
+            "id": "P02-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": 100,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P03",
+        "nama": "Paper Cup Custom",
+        "kategori": "Kemasan",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: PCS atau LOT produksi. MOQ menurut dokumen: 500–1.000 PCS (belum pasti). Kapasitas oz adalah varian.",
+        "varian": [
+          {
+            "id": "P03-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P04",
+        "nama": "Kaos & Hoodie",
+        "kategori": "Apparel",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
+        "varian": [
+          {
+            "id": "P04-V1",
+            "nama": "Sablon DTF",
+            "spesifikasi": null,
+            "moq": 2,
+            "kelipatan": null,
+            "aktif": true
+          },
+          {
+            "id": "P04-V2",
+            "nama": "Sablon standar",
+            "spesifikasi": null,
+            "moq": 12,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P05",
+        "nama": "ID Card & Lanyard",
+        "kategori": "Identitas",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": null,
+        "satuanProduksi": "PCS",
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan jual menurut dokumen: PCS atau SET (bila SET, komposisi wajib dijelaskan). MOQ menurut dokumen: ID card instan 1 PCS, bulk 50 PCS.",
+        "varian": [
+          {
+            "id": "P05-V1",
+            "nama": "ID card instan",
+            "spesifikasi": null,
+            "moq": 1,
+            "kelipatan": null,
+            "aktif": true
+          },
+          {
+            "id": "P05-V2",
+            "nama": "ID card bulk",
+            "spesifikasi": null,
+            "moq": 50,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P06",
+        "nama": "Stempel",
+        "kategori": "Identitas & Administrasi",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": "PCS",
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Menurut dokumen: dapat dipesan satuan.",
+        "varian": [
+          {
+            "id": "P06-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": 1,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P07",
+        "nama": "Nota / Invoice / NCR",
+        "kategori": "Administrasi",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "BLOK",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: blok dan LBR. MOQ 40 blok (keputusan A4 dan B7). Jumlah rangkap dicantumkan sebagai spesifikasi.",
+        "varian": [
+          {
+            "id": "P07-V1",
+            "nama": "Varian utama",
+            "spesifikasi": "1 blok = 50 lembar",
+            "moq": 40,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P08",
+        "nama": "Packaging Custom",
+        "kategori": "Kemasan",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ menurut dokumen: 100–500 PCS sesuai tipe (tipe belum dirinci).",
+        "varian": [
+          {
+            "id": "P08-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P09",
+        "nama": "Menu / Brosur / Flyer",
+        "kategori": "Media Promosi",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "LBR",
+        "satuanProduksi": "LBR",
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "MOQ menurut dokumen: sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait (belum pasti).",
+        "varian": [
+          {
+            "id": "P09-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P10",
+        "nama": "Sticker Custom",
+        "kategori": "Label & Sticker",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "LBR",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
+        "varian": [
+          {
+            "id": "P10-V1",
+            "nama": "Lembar A3",
+            "spesifikasi": "Ukuran A3",
+            "moq": 1,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P11",
+        "nama": "Undangan",
+        "kategori": "Media Cetak",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": "PCS",
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "MOQ 100 PCS (keputusan B8).",
+        "varian": [
+          {
+            "id": "P11-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": 100,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "P12",
+        "nama": "Banner / Spanduk",
+        "kategori": "Media Promosi",
+        "subkategori": null,
+        "jalur": "CETAK",
+        "satuanJual": "PCS",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan produksi menurut dokumen: M2 atau M1 sesuai metode produksi. Dijual per PCS berdasarkan ukuran pesanan.",
+        "varian": [
+          {
+            "id": "P12-V1",
+            "nama": "Varian utama",
+            "spesifikasi": "Ukuran custom",
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W01",
+        "nama": "Desain 3D Interior & Eksterior",
+        "kategori": "Desain",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": "PROYEK",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": {
+          "min": 3,
+          "maks": 7,
+          "satuan": "HARI_KERJA"
+        },
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Durasi 3–7 hari kerja (keputusan B1). Quotation wajib menyebut area, output, jumlah revisi, dan batas pekerjaan.",
+        "varian": [
+          {
+            "id": "W01-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W02",
+        "nama": "Gerobak Custom",
+        "kategori": "Produk Fabrikasi",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": "UNIT",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": {
+          "min": 2,
+          "maks": 3,
+          "satuan": "MINGGU"
+        },
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Estimasi rata-rata 2–3 minggu setelah brief dan quotation disepakati (01-katalog-workshop.md). Ukuran custom, mulai 80 × 60 cm.",
+        "varian": [
+          {
+            "id": "W02-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W03",
+        "nama": "Container Booth",
+        "kategori": "Produk Fabrikasi",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": "UNIT",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": {
+          "min": 2,
+          "maks": 3,
+          "satuan": "MINGGU"
+        },
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Durasi 2–3 minggu (keputusan B2). Ukuran 10/20/40 ft adalah varian; modifikasi dicatat terpisah.",
+        "varian": [
+          {
+            "id": "W03-V1",
+            "nama": "Container 10 ft",
+            "spesifikasi": "10 ft",
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          },
+          {
+            "id": "W03-V2",
+            "nama": "Container 20 ft",
+            "spesifikasi": "20 ft",
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          },
+          {
+            "id": "W03-V3",
+            "nama": "Container 40 ft",
+            "spesifikasi": "40 ft",
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 4,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W04",
+        "nama": "Furniture Cafe & Bar",
+        "kategori": "Furniture",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": null,
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": {
+          "min": 2,
+          "maks": 3,
+          "satuan": "MINGGU"
+        },
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan jual menurut dokumen: PCS untuk satu barang atau SET untuk paket. Estimasi rata-rata 2–3 minggu (01-katalog-workshop.md).",
+        "varian": [
+          {
+            "id": "W04-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 2,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W05",
+        "nama": "Signage & Neon Box",
+        "kategori": "Signage",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": null,
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": null,
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Satuan jual menurut dokumen: UNIT atau SET sesuai bentuk pesanan. Estimasi pengerjaan belum ada di dokumen.",
+        "varian": [
+          {
+            "id": "W05-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 1,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    },
+    {
+      "produk": {
+        "kode": "W06",
+        "nama": "Fit-out & Interior",
+        "kategori": "Jasa Konstruksi Interior",
+        "subkategori": null,
+        "jalur": "PROYEK",
+        "satuanJual": "PROYEK",
+        "satuanProduksi": null,
+        "satuanPembelian": null,
+        "estimasi": {
+          "min": 3,
+          "maks": 4,
+          "satuan": "MINGGU"
+        },
+        "bolehKasir": false,
+        "status": "DRAF",
+        "catatanSumber": "Durasi 3–4 minggu (keputusan B3). Rincian pekerjaan dihitung per M2, M1, PCS, TITIK, atau satuan lain.",
+        "varian": [
+          {
+            "id": "W06-V1",
+            "nama": "Varian utama",
+            "spesifikasi": null,
+            "moq": null,
+            "kelipatan": null,
+            "aktif": true
+          }
+        ],
+        "konfirmasi": [],
+        "terpakaiTransaksi": false,
+        "diubahPada": "2026-12-11T00:00:00.000+07:00"
+      },
+      "checklist": {
+        "terpenuhi": 3,
+        "total": 13
+      },
+      "harga": "PENAWARAN"
+    }
+  ],
+  "usulanMenunggu": []
+}

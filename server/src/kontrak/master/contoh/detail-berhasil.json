@@ -1,0 +1,132 @@
+{
+  "produk": {
+    "kode": "P04",
+    "nama": "Kaos & Hoodie",
+    "kategori": "Apparel",
+    "subkategori": null,
+    "jalur": "CETAK",
+    "satuanJual": "PCS",
+    "satuanProduksi": null,
+    "satuanPembelian": null,
+    "estimasi": null,
+    "bolehKasir": false,
+    "status": "DRAF",
+    "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
+    "varian": [
+      {
+        "id": "P04-V1",
+        "nama": "Sablon DTF",
+        "spesifikasi": null,
+        "moq": 2,
+        "kelipatan": null,
+        "aktif": true
+      },
+      {
+        "id": "P04-V2",
+        "nama": "Sablon standar",
+        "spesifikasi": null,
+        "moq": 12,
+        "kelipatan": null,
+        "aktif": true
+      }
+    ],
+    "konfirmasi": [],
+    "terpakaiTransaksi": false,
+    "diubahPada": "2026-12-11T00:00:00.000+07:00"
+  },
+  "checklist": [
+    {
+      "butir": "KODE_UNIK",
+      "label": "Kode produk unik",
+      "cara": "OTOMATIS",
+      "terpenuhi": true,
+      "keterangan": "Kode P04 dijaga unik oleh sistem."
+    },
+    {
+      "butir": "KATEGORI",
+      "label": "Kategori dan subkategori",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Subkategori belum diatur."
+    },
+    {
+      "butir": "SATUAN_JUAL",
+      "label": "Satuan jual",
+      "cara": "OTOMATIS",
+      "terpenuhi": true,
+      "keterangan": "Satuan jual PCS."
+    },
+    {
+      "butir": "SATUAN_PRODUKSI",
+      "label": "Satuan produksi",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Satuan produksi belum diatur."
+    },
+    {
+      "butir": "SATUAN_PEMBELIAN",
+      "label": "Satuan pembelian bahan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Satuan pembelian bahan belum diatur."
+    },
+    {
+      "butir": "KONVERSI",
+      "label": "Konversi satuan diverifikasi",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "VARIAN",
+      "label": "Ukuran dan varian lengkap",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Spesifikasi belum diatur: Sablon DTF, Sablon standar."
+    },
+    {
+      "butir": "MOQ_KELIPATAN",
+      "label": "MOQ dan kelipatan order dibedakan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "MOQ atau kelipatan belum diatur: Sablon DTF, Sablon standar."
+    },
+    {
+      "butir": "BOM",
+      "label": "BOM dan kebutuhan bahan tersedia",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "HPP",
+      "label": "HPP sudah dihitung",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "HARGA",
+      "label": "Harga jual disetujui Owner",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Belum ada harga disetujui (harga lewat penawaran)."
+    },
+    {
+      "butir": "ESTIMASI",
+      "label": "Estimasi pengerjaan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Estimasi pengerjaan belum diatur."
+    },
+    {
+      "butir": "UJI_DOKUMEN",
+      "label": "Contoh penawaran/invoice sudah diuji",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    }
+  ],
+  "hargaBerlaku": null,
+  "riwayatHarga": []
+}

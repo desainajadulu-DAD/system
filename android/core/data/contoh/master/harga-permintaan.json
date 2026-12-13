@@ -1,0 +1,13 @@
+{
+  "kunciIdempotensi": "6c1f0a52-3d7e-4b8a-9f21-0a1b2c3d4e54",
+  "tingkat": [
+    {
+      "idVarian": "P10-V1",
+      "jumlahMin": 1,
+      "jumlahMaks": null,
+      "hargaRp": 1000
+    }
+  ],
+  "berlakuMulai": "2026-12-11",
+  "alasan": "CONTOH BENTUK API, bukan harga asli DAD."
+}

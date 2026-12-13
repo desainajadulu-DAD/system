@@ -1,0 +1,124 @@
+{
+  "produk": {
+    "kode": "P10",
+    "nama": "Sticker Custom",
+    "kategori": "Label & Sticker",
+    "subkategori": null,
+    "jalur": "CETAK",
+    "satuanJual": "LBR",
+    "satuanProduksi": null,
+    "satuanPembelian": null,
+    "estimasi": null,
+    "bolehKasir": false,
+    "status": "DRAF",
+    "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
+    "varian": [
+      {
+        "id": "P10-V1",
+        "nama": "Lembar A3",
+        "spesifikasi": "Ukuran A3",
+        "moq": 1,
+        "kelipatan": null,
+        "aktif": true
+      }
+    ],
+    "konfirmasi": [],
+    "terpakaiTransaksi": false,
+    "diubahPada": "2026-12-11T09:00:00.000+07:00"
+  },
+  "checklist": [
+    {
+      "butir": "KODE_UNIK",
+      "label": "Kode produk unik",
+      "cara": "OTOMATIS",
+      "terpenuhi": true,
+      "keterangan": "Kode P10 dijaga unik oleh sistem."
+    },
+    {
+      "butir": "KATEGORI",
+      "label": "Kategori dan subkategori",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Subkategori belum diatur."
+    },
+    {
+      "butir": "SATUAN_JUAL",
+      "label": "Satuan jual",
+      "cara": "OTOMATIS",
+      "terpenuhi": true,
+      "keterangan": "Satuan jual LBR."
+    },
+    {
+      "butir": "SATUAN_PRODUKSI",
+      "label": "Satuan produksi",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Satuan produksi belum diatur."
+    },
+    {
+      "butir": "SATUAN_PEMBELIAN",
+      "label": "Satuan pembelian bahan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Satuan pembelian bahan belum diatur."
+    },
+    {
+      "butir": "KONVERSI",
+      "label": "Konversi satuan diverifikasi",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "VARIAN",
+      "label": "Ukuran dan varian lengkap",
+      "cara": "OTOMATIS",
+      "terpenuhi": true,
+      "keterangan": "1 varian aktif dengan spesifikasi."
+    },
+    {
+      "butir": "MOQ_KELIPATAN",
+      "label": "MOQ dan kelipatan order dibedakan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "MOQ atau kelipatan belum diatur: Lembar A3."
+    },
+    {
+      "butir": "BOM",
+      "label": "BOM dan kebutuhan bahan tersedia",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "HPP",
+      "label": "HPP sudah dihitung",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    },
+    {
+      "butir": "HARGA",
+      "label": "Harga jual disetujui Owner",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Belum ada harga disetujui (harga lewat penawaran)."
+    },
+    {
+      "butir": "ESTIMASI",
+      "label": "Estimasi pengerjaan",
+      "cara": "OTOMATIS",
+      "terpenuhi": false,
+      "keterangan": "Estimasi pengerjaan belum diatur."
+    },
+    {
+      "butir": "UJI_DOKUMEN",
+      "label": "Contoh penawaran/invoice sudah diuji",
+      "cara": "KONFIRMASI",
+      "terpenuhi": false,
+      "keterangan": "Belum dikonfirmasi Owner."
+    }
+  ],
+  "hargaBerlaku": null,
+  "riwayatHarga": []
+}

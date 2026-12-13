@@ -1,0 +1,137 @@
+{
+  "satuan": [
+    {
+      "kode": "PCS",
+      "simbol": "pcs",
+      "nama": "Pieces / buah",
+      "penggunaan": "Produk yang dihitung satu per satu",
+      "catatan": null
+    },
+    {
+      "kode": "LBR",
+      "simbol": "lembar",
+      "nama": "Lembar",
+      "penggunaan": "Media cetak atau bahan berbentuk lembar",
+      "catatan": null
+    },
+    {
+      "kode": "BUKU",
+      "simbol": "buku",
+      "nama": "Buku",
+      "penggunaan": "Nota, invoice, kwitansi, dan cetakan berjilid",
+      "catatan": null
+    },
+    {
+      "kode": "SET",
+      "simbol": "set",
+      "nama": "Paket lengkap",
+      "penggunaan": "Gabungan beberapa komponen",
+      "catatan": null
+    },
+    {
+      "kode": "UNIT",
+      "simbol": "unit",
+      "nama": "Unit barang",
+      "penggunaan": "Gerobak, container, furniture, signage",
+      "catatan": null
+    },
+    {
+      "kode": "PROYEK",
+      "simbol": "proyek",
+      "nama": "Pekerjaan/proyek",
+      "penggunaan": "Desain dan pekerjaan berdasarkan ruang lingkup",
+      "catatan": null
+    },
+    {
+      "kode": "M2",
+      "simbol": "m²",
+      "nama": "Meter persegi",
+      "penggunaan": "Luas bidang atau material",
+      "catatan": null
+    },
+    {
+      "kode": "M",
+      "simbol": "m",
+      "nama": "Meter",
+      "penggunaan": "Panjang material",
+      "catatan": null
+    },
+    {
+      "kode": "M1",
+      "simbol": "m'",
+      "nama": "Meter lari",
+      "penggunaan": "Pekerjaan atau material berdasarkan panjang",
+      "catatan": null
+    },
+    {
+      "kode": "ROLL",
+      "simbol": "roll",
+      "nama": "Gulungan",
+      "penggunaan": "Vinyl, sticker, banner, dan material gulungan",
+      "catatan": null
+    },
+    {
+      "kode": "BATANG",
+      "simbol": "batang",
+      "nama": "Batang material",
+      "penggunaan": "Besi hollow atau profil",
+      "catatan": null
+    },
+    {
+      "kode": "KG",
+      "simbol": "kg",
+      "nama": "Kilogram",
+      "penggunaan": "Material berdasarkan berat",
+      "catatan": null
+    },
+    {
+      "kode": "GR",
+      "simbol": "gram",
+      "nama": "Gram",
+      "penggunaan": "Material berdasarkan berat kecil",
+      "catatan": null
+    },
+    {
+      "kode": "L",
+      "simbol": "liter",
+      "nama": "Liter",
+      "penggunaan": "Cat, cairan, dan bahan finishing",
+      "catatan": null
+    },
+    {
+      "kode": "ML",
+      "simbol": "ml",
+      "nama": "Mililiter",
+      "penggunaan": "Cairan dalam volume kecil",
+      "catatan": null
+    },
+    {
+      "kode": "TITIK",
+      "simbol": "titik",
+      "nama": "Titik instalasi",
+      "penggunaan": "Lampu, listrik, atau titik pekerjaan",
+      "catatan": null
+    },
+    {
+      "kode": "JAM",
+      "simbol": "jam",
+      "nama": "Jam kerja",
+      "penggunaan": "Jasa berdasarkan durasi, jika diberlakukan",
+      "catatan": null
+    },
+    {
+      "kode": "HARI",
+      "simbol": "hari",
+      "nama": "Hari kerja",
+      "penggunaan": "Sewa atau jasa berdasarkan durasi, jika diberlakukan",
+      "catatan": null
+    },
+    {
+      "kode": "BLOK",
+      "simbol": "blok",
+      "nama": "Blok",
+      "penggunaan": "Nota / invoice / NCR",
+      "catatan": "Ditambahkan atas keputusan A4: 1 blok = 50 lembar. Satuan RIM, PACK, BOX, LOT menunggu keputusan A3."
+    }
+  ]
+}
