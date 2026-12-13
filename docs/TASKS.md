@@ -87,7 +87,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
-| 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -496,9 +496,11 @@ Langkah:
 3. Aktivasi lewat persetujuan Owner dan checklist validasi `02-master-satuan.md` bagian 9.
 4. Hapus hanya bila belum dipakai transaksi; selain itu nonaktifkan.
 Kriteria selesai:
-- [ ] Produk tanpa satuan jual atau MOQ tidak bisa diaktifkan (MST-03)
-- [ ] Data awal 18 produk terisi dengan nilai sesuai keputusan B1–B8
-- [ ] KB-S, KB-D, KB-G
+- [x] Produk tanpa satuan jual atau MOQ tidak bisa diaktifkan (MST-03)
+- [x] Data awal 18 produk terisi dengan nilai sesuai keputusan B1–B8
+- [x] KB-S, KB-D, KB-G
+
+Catatan pelaksanaan (13 Desember 2026): migrasi 0014 (kunci idempotensi, dipakai semua endpoint ubah berikutnya), 0015 (`produk`, `varian_produk`, `konfirmasi_produk`; konversi kini bisa terikat kemasan varian), 0016 (18 produk Draf tanpa harga + konversi 1 blok = 50 lembar, keputusan A4). Endpoint daftar, detail, ubah, konfirmasi checklist, dan status produk memakai aturan murni `src/modul/master/katalog.ts` yang sama dengan layar TASK-023. Kategori disimpan sebagai teks seperti kontrak dan layar; tabel `kategori` dibuat bila ada layar pengelolaan kategori. Langkah 4 (hapus): belum ada tabel transaksi, jadi belum ada endpoint hapus; produk dan varian hanya dinonaktifkan dan basis data menolak penghapusan yang masih dirujuk.
 Bergantung pada: TASK-019
 
 ### TASK-021: Daftar harga dan kalkulator harga
