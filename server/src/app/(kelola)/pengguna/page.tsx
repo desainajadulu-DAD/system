@@ -9,7 +9,7 @@ import type { StatusAkun } from "@/kontrak/pengguna/kontrak";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
 import { LABEL_PERAN } from "../_umum/menu-peran";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { adalahStatusAkun, DAFTAR_STATUS_AKUN, LABEL_STATUS_AKUN, WARNA_STATUS_AKUN } from "./_data/label-pengguna";
 import { repositoriPengguna } from "./_data/repositori-pengguna";
 import gayaKelola from "../_umum/kelola.module.css";
@@ -50,7 +50,7 @@ function SaringStatus({ aktif, jumlah }: { aktif: StatusAkun | null; jumlah: Rec
 }
 
 async function IsiPengguna({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   const status = adalahStatusAkun(parameter.status) ? parameter.status : null;
   const hasil = await repositoriPengguna().daftar(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Daftar pengguna gagal dimuat" penjelasan={hasil.galat.pesan} />;

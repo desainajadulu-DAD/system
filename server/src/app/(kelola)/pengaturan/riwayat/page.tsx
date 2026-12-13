@@ -6,7 +6,7 @@ import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { tanggalPanjang, waktuSingkat } from "@/komponen/format-waktu";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { tampilNilai } from "../_data/nilai-pengaturan";
 import { repositoriPengaturan } from "../_data/repositori-pengaturan";
 import gaya from "../../_umum/layar.module.css";
@@ -19,7 +19,7 @@ const KOLOM: KolomTabel[] = ["Waktu", "Pengaturan", "Perubahan", "Berlaku mulai"
 }));
 
 async function IsiRiwayat(): Promise<ReactNode> {
-  const hasil = await repositoriPengaturan().riwayat(await bacaPelakuContoh());
+  const hasil = await repositoriPengaturan().riwayat(await wajibPelaku());
   if (!hasil.ok) return <LayarGalat judul="Riwayat gagal dimuat" penjelasan={hasil.galat.pesan} />;
   return (
     <Tabel

@@ -3,7 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type { DetailPengguna, PermintaanBuatPengguna, PermintaanUbahPengguna } from "@/kontrak/pengguna/kontrak";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { repositoriPengguna } from "./_data/repositori-pengguna";
 
 /**
@@ -25,25 +25,25 @@ function segarkan<T>(hasil: HasilApi<T>): HasilApi<T> {
 export async function aksiBuatPengguna(
   isi: PermintaanBuatPengguna,
 ): Promise<HasilApi<{ pengguna: DetailPengguna; kataSandiSementara: string }>> {
-  return segarkan(await repositoriPengguna().buat(await bacaPelakuContoh(), isi));
+  return segarkan(await repositoriPengguna().buat(await wajibPelaku(), isi));
 }
 
 export async function aksiUbahPengguna(id: string, isi: PermintaanUbahPengguna): Promise<HasilApi<DetailPengguna>> {
-  return segarkan(await repositoriPengguna().ubah(await bacaPelakuContoh(), id, isi));
+  return segarkan(await repositoriPengguna().ubah(await wajibPelaku(), id, isi));
 }
 
 export async function aksiBlokirPengguna(id: string, alasan: string): Promise<HasilApi<DetailPengguna>> {
-  return segarkan(await repositoriPengguna().blokir(await bacaPelakuContoh(), id, alasan));
+  return segarkan(await repositoriPengguna().blokir(await wajibPelaku(), id, alasan));
 }
 
 export async function aksiBukaBlokirPengguna(id: string, alasan: string): Promise<HasilApi<DetailPengguna>> {
-  return segarkan(await repositoriPengguna().bukaBlokir(await bacaPelakuContoh(), id, alasan));
+  return segarkan(await repositoriPengguna().bukaBlokir(await wajibPelaku(), id, alasan));
 }
 
 export async function aksiNonaktifkanPengguna(id: string, alasan: string): Promise<HasilApi<DetailPengguna>> {
-  return segarkan(await repositoriPengguna().nonaktifkan(await bacaPelakuContoh(), id, alasan));
+  return segarkan(await repositoriPengguna().nonaktifkan(await wajibPelaku(), id, alasan));
 }
 
 export async function aksiCabutSesiPengguna(id: string): Promise<HasilApi<DetailPengguna>> {
-  return segarkan(await repositoriPengguna().cabutSesi(await bacaPelakuContoh(), id));
+  return segarkan(await repositoriPengguna().cabutSesi(await wajibPelaku(), id));
 }

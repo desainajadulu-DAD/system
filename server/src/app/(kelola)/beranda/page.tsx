@@ -5,13 +5,13 @@ import { Kartu } from "@/komponen/Kartu";
 import { KerangkaMemuat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
 import { menuUntukPeran } from "../_umum/menu-peran";
-import { bacaPeranContoh } from "../_umum/peran-contoh";
+import { bacaPeran } from "../_umum/pelaku";
 import gaya from "../_umum/kelola.module.css";
 
 export const metadata: Metadata = { title: "Beranda · Sistem DAD" };
 
 async function AksesCepat(): Promise<ReactNode> {
-  const modul = menuUntukPeran(await bacaPeranContoh()).filter((m) => m.kode !== "beranda");
+  const modul = menuUntukPeran(await bacaPeran()).filter((m) => m.kode !== "beranda");
   if (modul.length === 0) {
     return <LayarKosong judul="Belum ada modul untuk peran ini" penjelasan="Hubungi Owner untuk mengatur menu peran Anda." />;
   }

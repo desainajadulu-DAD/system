@@ -88,7 +88,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
-| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; pemakaian nyata menunggu TASK-143 (halaman masuk web) |
+| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; halaman masuk web selesai di TASK-143 |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -169,7 +169,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
-| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [ ] frontend menunggu persetujuan Owner |
+| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [ ] backend |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
 | 108 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
@@ -177,7 +177,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
 | 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
-| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [ ] frontend menunggu persetujuan Owner |
+| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [x] backend |
 | 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
@@ -1755,8 +1755,8 @@ Langkah:
 2. Backend: memakai `POST /api/v1/akses/masuk` dan cookie `httpOnly` yang sudah ada; tombol keluar; bilah samping dan `JagaAkses` membaca peran dari sesi saat sumber `api`, cookie peran contoh hanya untuk sumber `contoh`.
 3. Tanpa sesi sah, semua halaman `(kelola)` mengarah ke halaman masuk.
 Kriteria selesai:
-- [ ] Peran dan menu mengikuti sesi; tidak ada jalan membaca peran dari cookie contoh di sumber `api`
-- [ ] KB-F lalu KB-K, KB-S, KB-G
+- [x] Peran dan menu mengikuti sesi; tidak ada jalan membaca peran dari cookie contoh di sumber `api`
+- [x] KB-F lalu KB-K, KB-S, KB-G
 Bergantung pada: TASK-011, TASK-021
 Catatan: task ini ditambahkan 13 Desember 2026 saat TASK-021, karena daftar task belum memuat halaman masuk web, padahal syarat KB-K (layar beralih ke API) membutuhkannya.
 
@@ -1765,3 +1765,14 @@ Catatan pelaksanaan (13 Desember 2026, tahap frontend):
 - Token sesi tidak pernah dikirim ke browser; aksi server yang memasang cookie. Di tahap frontend yang dipasang hanya cookie peran contoh; tahap backend memakai cookie sesi `httpOnly`.
 - Parameter `lanjut` hanya menerima jalur di aplikasi ini (`tujuanSetelahMasuk`), agar halaman masuk tidak bisa dipakai mengalihkan ke situs lain. Nama perangkat untuk daftar sesi dibaca dari User-Agent (`namaPerangkatWeb`).
 - Keputusan mandiri: pendaftaran autentikator di web memakai kunci penyiapan yang diketik dan tautan `otpauth://`, tanpa kode QR, agar tidak menambah dependensi. Kode QR bisa ditambahkan di tahap backend bila Owner menginginkannya.
+
+Tampilan frontend disetujui Owner 13 Desember 2026 ("all task acc").
+
+Catatan pelaksanaan (13 Desember 2026, tahap backend):
+- Sumber `api`: halaman masuk memanggil layanan akses yang sama dengan `POST /api/v1/akses/*` (`repositori-masuk-server.ts`), jadi kunci 5 kali gagal, dua langkah Owner/Manager, dan jejak audit berlaku sama untuk web dan Android. Aksi server memasang cookie `dad_sesi` (`httpOnly`, `SameSite=Strict`, `Secure` di produksi, berlaku sampai sesi kedaluwarsa).
+- Peran hanya dari sesi: `wajibPelaku()` dan `bacaPeran()` di `(kelola)/_umum/pelaku.ts` dipakai bilah samping, `JagaAkses`, Beranda, dan semua layar/aksi. Cookie peran contoh hanya dibaca pada sumber `contoh`; di sumber `api` cookie itu diabaikan (diuji: cookie `dad-peran-contoh=OWNER` tanpa sesi sah tetap dialihkan ke halaman masuk).
+- Penjaga dua lapis: `src/proxy.ts` langsung mengalihkan halaman web manajemen tanpa cookie sesi ke `/masuk?lanjut=<asal>`; `wajibPelaku()` mengalihkan bila cookie ada tetapi sesi sudah kedaluwarsa, dicabut, atau palsu. Toko online, tautan status `/s/`, API, dan berkas statis tidak dijaga (`perluSesiWeb`).
+- Tombol Keluar di header (nama dan peran pengguna di sebelahnya): mengakhiri sesi di server (tercatat `KELUAR` di jejak audit) lalu menghapus cookie, walau server gagal. Pada data contoh, pemilih peran contoh tetap ada di header.
+- Diuji: tes integrasi `tes/integrasi/repositori-masuk-server.test.ts` (Admin langsung masuk, galat jadi pesan layar, Owner mendaftar dan memverifikasi TOTP), unit `perluSesiWeb`/`alamatMasuk`, e2e tombol keluar, dan uji manual sumber `api` dengan basis data tes (salah sandi, masuk, halaman tujuan, header, keluar, cookie palsu).
+- Keputusan mandiri: `SameSite=Strict` disamakan dengan cookie API (TASK-011). Akibatnya, tautan ke web manajemen yang dibuka dari aplikasi lain (misalnya WhatsApp) meminta masuk lagi pada buka pertama; dipilih karena lebih aman terhadap CSRF (pemalsuan permintaan lintas situs).
+- Catatan untuk rilis produksi: layar pengguna, pengaturan, persetujuan, member/CRM, panel toko, dan pengaturan toko masih memakai repositori contoh walau sumbernya `api`, sampai tahap backend masing-masing (mulai TASK-134). Rilis produksi baru diusulkan setelah layar-layar itu tersambung.

@@ -1,11 +1,10 @@
 import { cookies } from "next/headers";
-import { cache } from "react";
 import { adalahPeranInternal, type PeranInternal } from "./menu-peran";
 
 /**
  * Peran contoh untuk kerangka web manajemen (TASK-008), disimpan di cookie.
- * Hanya untuk meninjau isi bilah samping per peran sebelum ada login (TASK-010 dan TASK-011);
- * nanti diganti peran dari sesi pengguna dan cookie ini dihapus.
+ * Hanya berlaku pada sumber data `contoh` (pengembangan dan tinjauan Owner): untuk meninjau layar per peran
+ * tanpa akun sungguhan. Pada sumber data `api` peran selalu dari sesi login (TASK-143).
  */
 export const COOKIE_PERAN_CONTOH = "dad-peran-contoh";
 
@@ -20,21 +19,20 @@ export const PENGGUNA_CONTOH: Record<PeranInternal, { id: string; nama: string }
   PRODUKSI: { id: "usr-contoh-produksi", nama: "Anggota Workshop Contoh" },
 };
 
-/** Pelaku tindakan di layar web: orang contoh dari peran contoh. Nanti diganti pengguna dari sesi login. */
+/** Pelaku tindakan di layar web: pengguna dari sesi login, atau orang contoh pada sumber data `contoh`. */
 export interface Pelaku {
   id: string;
   nama: string;
   peran: PeranInternal;
 }
 
-/** Peran contoh saat ini; Owner bila cookie kosong atau tidak dikenal. Dibaca sekali per permintaan. */
-export const bacaPeranContoh = cache(async (): Promise<PeranInternal> => {
-  const nilai = (await cookies()).get(COOKIE_PERAN_CONTOH)?.value;
-  return adalahPeranInternal(nilai) ? nilai : "OWNER";
-});
-
-/** Pelaku contoh saat ini (peran dari cookie, orang dari {@link PENGGUNA_CONTOH}). */
+/**
+ * Pelaku dari cookie peran contoh (Owner bila kosong atau tidak dikenal). Hanya untuk sumber data `contoh`;
+ * layar memanggil `wajibPelaku()` atau `bacaPelaku()` dari `./pelaku`, yang tidak pernah membaca cookie ini
+ * pada sumber data `api`.
+ */
 export async function bacaPelakuContoh(): Promise<Pelaku> {
-  const peran = await bacaPeranContoh();
+  const nilai = (await cookies()).get(COOKIE_PERAN_CONTOH)?.value;
+  const peran = adalahPeranInternal(nilai) ? nilai : "OWNER";
   return { ...PENGGUNA_CONTOH[peran], peran };
 }

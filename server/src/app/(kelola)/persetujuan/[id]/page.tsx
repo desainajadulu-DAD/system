@@ -7,7 +7,7 @@ import { waktuSingkat } from "@/komponen/format-waktu";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
 import { LABEL_PERAN } from "../../_umum/menu-peran";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import {
   alasanTidakBisaMemutuskan,
   langkahAktif,
@@ -30,7 +30,7 @@ export function generateMetadata(): { title: string } {
 }
 
 async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ id }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ id }, pelaku] = await Promise.all([params, wajibPelaku()]);
   const hasil = await repositoriPersetujuan().detail(pelaku, decodeURIComponent(id));
   if (!hasil.ok) {
     if (hasil.galat.kode === "TIDAK_DITEMUKAN") notFound();

@@ -6,7 +6,7 @@ import { LayarGalat } from "@/komponen/KeadaanLayar";
 import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { waktuSingkat } from "@/komponen/format-waktu";
 import { LABEL_KANAL, LABEL_SUMBER_PERSETUJUAN } from "@/modul/member/crm";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriMemberCrm } from "../_data/repositori-member-crm";
 import { KerangkaCrm } from "../KerangkaCrm";
 import gaya from "../../_umum/layar.module.css";
@@ -20,7 +20,7 @@ const KOLOM: KolomTabel[] = ["Waktu", "Pelanggan", "Kanal", "Perubahan", "Sumber
 }));
 
 async function IsiPersetujuan(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const hasil = await repositoriMemberCrm().persetujuan(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Persetujuan gagal dimuat" penjelasan={hasil.galat.pesan} />;
   const d = hasil.data;

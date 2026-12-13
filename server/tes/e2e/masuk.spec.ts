@@ -93,3 +93,13 @@ test("lima kali kata sandi salah mengunci akun", async ({ page }) => {
   }
   await expect(page.getByRole("alert").filter({ hasText: "Akun terkunci 15 menit" })).toBeVisible();
 });
+
+test("tombol keluar di header mengakhiri sesi dan membuka halaman masuk", async ({ page, context }) => {
+  await context.clearCookies();
+  await context.addCookies([{ name: "dad-peran-contoh", value: "MANAGER", url: "http://localhost:3100" }]);
+  await page.goto("/beranda");
+  await page.getByRole("button", { name: "Keluar" }).click();
+  await expect(page).toHaveURL(/^http:\/\/[^/]+\/masuk$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Masuk ke web manajemen" })).toBeVisible();
+  expect((await context.cookies()).find((c) => c.name === "dad-peran-contoh")).toBeUndefined();
+});

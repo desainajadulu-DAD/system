@@ -4,7 +4,7 @@ import { ChipWarna, Kartu, Lencana } from "@/komponen/Kartu";
 import { LayarGalat } from "@/komponen/KeadaanLayar";
 import { waktuSingkat } from "@/komponen/format-waktu";
 import { DEFINISI_SEGMEN, LABEL_KANAL } from "@/modul/member/crm";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriMemberCrm } from "../_data/repositori-member-crm";
 import { KerangkaCrm } from "../KerangkaCrm";
 import { FormKampanye } from "./FormKampanye";
@@ -16,7 +16,7 @@ import gayaCrm from "../crm.module.css";
 export const metadata: Metadata = { title: "Kampanye · Sistem DAD" };
 
 async function IsiKampanye(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const repo = repositoriMemberCrm();
   const [kampanye, segmen] = await Promise.all([repo.kampanye(pelaku), repo.segmen(pelaku)]);
   if (!kampanye.ok) return <LayarGalat judul="Kampanye gagal dimuat" penjelasan={kampanye.galat.pesan} />;

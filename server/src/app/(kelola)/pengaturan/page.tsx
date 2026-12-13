@@ -10,7 +10,7 @@ import { tanggalPanjang, waktuSingkat } from "@/komponen/format-waktu";
 import { skemaKelompokPengaturan, type Pengaturan } from "@/kontrak/pengaturan/kontrak";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { tampilNilai } from "./_data/nilai-pengaturan";
 import { repositoriPengaturan } from "./_data/repositori-pengaturan";
 import { FormUbahPengaturan } from "./FormUbahPengaturan";
@@ -57,7 +57,7 @@ function BarisPengaturan({ p }: { p: Pengaturan }): ReactNode {
 }
 
 async function IsiPengaturan({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   await connection();
   const hariIni = tanggalWib(new Date());
   const hasil = await repositoriPengaturan().daftar(pelaku);

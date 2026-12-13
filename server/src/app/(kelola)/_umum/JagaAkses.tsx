@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LayarKosong } from "@/komponen/KeadaanLayar";
 import { cariModul, LABEL_PERAN, punyaAkses, type KodeModul } from "./menu-peran";
-import { bacaPeranContoh } from "./peran-contoh";
+import { bacaPeran } from "./pelaku";
 import gaya from "./kelola.module.css";
 
 /**
@@ -10,7 +10,7 @@ import gaya from "./kelola.module.css";
  * Ini pengaman tampilan untuk kerangka; pemeriksaan hak akses sungguhan ada di server API (TASK-011).
  */
 export async function JagaAkses({ kode, children }: { kode: KodeModul; children: ReactNode }): Promise<ReactNode> {
-  const peran = await bacaPeranContoh();
+  const peran = await bacaPeran();
   if (punyaAkses(peran, kode)) return children;
   return (
     <LayarKosong

@@ -3,21 +3,34 @@
 import { cookies, headers } from "next/headers";
 import type { HasilApi } from "@/contoh/jenis";
 import type { SesiBaru } from "@/kontrak/akses/kontrak";
-import { namaPerangkatWeb, tujuanSetelahMasuk } from "@/modul/akses/masuk-web";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
+import { NAMA_COOKIE_SESI, namaPerangkatWeb, tujuanSetelahMasuk } from "@/modul/akses/masuk-web";
 import { COOKIE_PERAN_CONTOH } from "../../(kelola)/_umum/peran-contoh";
 import { repositoriMasuk, type PendaftaranDuaLangkah } from "./_data/repositori-masuk";
 
 /**
- * Aksi halaman masuk (TASK-143, tahap frontend). Token sesi tidak pernah dikirim ke browser: aksi ini yang
- * memasang cookie. Pada data contoh, cookie yang dipasang hanya cookie peran contoh; di tahap backend diganti
- * cookie sesi `httpOnly` dari `POST /api/v1/akses/masuk`.
+ * Aksi halaman masuk (TASK-143). Token sesi tidak pernah dikirim ke browser: aksi ini yang memasang cookie.
+ * - Sumber data `api`: cookie sesi `httpOnly` yang sama dengan `POST /api/v1/akses/masuk`
+ *   (`SameSite=Strict`, `Secure` di produksi, berlaku sampai sesi kedaluwarsa).
+ * - Data contoh: hanya cookie peran contoh untuk meninjau layar per peran.
  */
 
 export type HasilMasuk =
   { langkah: "selesai"; tujuan: string } | { langkah: "verifikasi_dua_langkah"; tokenTantangan: string; kedaluwarsa: string };
 
 async function pasangSesi(sesi: SesiBaru, lanjut: string | undefined): Promise<{ langkah: "selesai"; tujuan: string }> {
-  (await cookies()).set(COOKIE_PERAN_CONTOH, sesi.pengguna.peran, { httpOnly: true, sameSite: "lax", path: "/" });
+  const toples = await cookies();
+  if (konfigurasiDariEnv().sumber === "api") {
+    toples.set(NAMA_COOKIE_SESI, sesi.token, {
+      httpOnly: true,
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      expires: new Date(sesi.kedaluwarsa),
+    });
+  } else {
+    toples.set(COOKIE_PERAN_CONTOH, sesi.pengguna.peran, { httpOnly: true, sameSite: "lax", path: "/" });
+  }
   return { langkah: "selesai", tujuan: tujuanSetelahMasuk(lanjut) };
 }
 

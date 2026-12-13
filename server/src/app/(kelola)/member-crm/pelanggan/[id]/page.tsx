@@ -6,7 +6,7 @@ import { teksRupiah } from "@/komponen/format-rupiah";
 import { waktuSingkat } from "@/komponen/format-waktu";
 import { DEFINISI_SEGMEN, LABEL_KANAL, LABEL_SUMBER_PERSETUJUAN } from "@/modul/member/crm";
 import { LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
-import { bacaPelakuContoh } from "../../../_umum/peran-contoh";
+import { wajibPelaku } from "../../../_umum/pelaku";
 import { repositoriMemberCrm } from "../../_data/repositori-member-crm";
 import { KerangkaCrm } from "../../KerangkaCrm";
 import gayaKelola from "../../../_umum/kelola.module.css";
@@ -20,7 +20,7 @@ export function generateMetadata(): { title: string } {
 }
 
 async function IsiProfil({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ id }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ id }, pelaku] = await Promise.all([params, wajibPelaku()]);
   const hasil = await repositoriMemberCrm().detailPelanggan(pelaku, decodeURIComponent(id));
   if (!hasil.ok) {
     if (hasil.galat.kode === "TIDAK_DITEMUKAN") notFound();

@@ -3,7 +3,7 @@ import { ChipWarna, Kartu } from "@/komponen/Kartu";
 import { KerangkaMemuat, LayarGalat } from "@/komponen/KeadaanLayar";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriTokoOnline } from "../_data/repositori-toko-online";
 import gaya from "../../_umum/layar.module.css";
 import gayaToko from "../toko-online.module.css";
@@ -13,7 +13,7 @@ export function generateMetadata(): { title: string } {
 }
 
 async function IsiChecklist(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const hasil = await repositoriTokoOnline().checklist(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Checklist tidak bisa dibuka" penjelasan={hasil.galat.pesan} />;
   const c = hasil.data;

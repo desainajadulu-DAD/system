@@ -9,7 +9,7 @@ import { khususOwner, LABEL_BAGIAN, samarkanRekening } from "@/modul/toko/pengat
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
 import { LABEL_PERAN } from "../../_umum/menu-peran";
-import { bacaPelakuContoh, type Pelaku } from "../../_umum/peran-contoh";
+import { wajibPelaku, type Pelaku } from "../../_umum/pelaku";
 import { BELUM_DIATUR, LABEL_TIPE_BERKAS, PENJELASAN_KHUSUS_OWNER } from "../_data/label-pengaturan-toko";
 import { repositoriPengaturanToko } from "../_data/repositori-pengaturan-toko";
 import { FormBagianPengaturan } from "./FormBagianPengaturan";
@@ -142,7 +142,7 @@ function KartuBagian({ p, bagian, pelaku }: { p: PengaturanToko; bagian: BagianP
 }
 
 async function IsiPengaturan(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const hasil = await repositoriPengaturanToko().pengaturan(pelaku);
   if (!hasil.ok) {
     return (

@@ -10,7 +10,7 @@ import type {
   PermintaanVerifikasi,
   PesananStaf,
 } from "@/kontrak/toko-staf/kontrak";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { repositoriTokoOnline } from "./_data/repositori-toko-online";
 
 /**
@@ -18,9 +18,9 @@ import { repositoriTokoOnline } from "./_data/repositori-toko-online";
  * sehingga aturan peran dan "pencatat bukan pemverifikasi" tidak bisa diakali dari browser.
  */
 async function jalankan(
-  kerja: (pelaku: Awaited<ReturnType<typeof bacaPelakuContoh>>) => Promise<HasilApi<PesananStaf>>,
+  kerja: (pelaku: Awaited<ReturnType<typeof wajibPelaku>>) => Promise<HasilApi<PesananStaf>>,
 ): Promise<HasilApi<PesananStaf>> {
-  const hasil = await kerja(await bacaPelakuContoh());
+  const hasil = await kerja(await wajibPelaku());
   if (hasil.ok) {
     revalidatePath("/toko-online", "layout");
     refresh();

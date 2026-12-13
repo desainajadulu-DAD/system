@@ -1,12 +1,15 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { ambilDb } from "@/db/koneksi";
 import { NAMA_COOKIE_SESI } from "@/modul/akses/http";
 import { periksaSesi } from "@/modul/akses/sesi";
 import { GalatAplikasi } from "@/umum/galat";
-import { adalahPeranInternal } from "./menu-peran";
+import { adalahPeranInternal, type PeranInternal } from "./menu-peran";
 import { bacaPelakuContoh, type Pelaku } from "./peran-contoh";
+
+export type { Pelaku } from "./peran-contoh";
 
 /**
  * Pelaku tindakan di layar web manajemen.
@@ -30,3 +33,19 @@ export const bacaPelaku = cache(async (): Promise<Pelaku | null> => {
 
 /** Pesan layar bila sesi web tidak ada atau sudah berakhir. */
 export const PESAN_PERLU_MASUK = "Sesi Anda sudah berakhir atau belum masuk. Silakan masuk lagi.";
+
+/**
+ * Pelaku untuk layar dan aksi yang wajib masuk. Tanpa sesi sah (belum masuk, kedaluwarsa, atau dicabut Owner),
+ * pengguna dialihkan ke halaman masuk. `src/proxy.ts` sudah menyaring permintaan tanpa cookie; fungsi ini
+ * menangani cookie yang ada tetapi tidak lagi sah.
+ */
+export const wajibPelaku = cache(async (): Promise<Pelaku> => {
+  const pelaku = await bacaPelaku();
+  if (pelaku === null) redirect("/masuk");
+  return pelaku;
+});
+
+/** Peran pengguna yang sedang masuk (untuk menu dan penjaga tampilan). */
+export async function bacaPeran(): Promise<PeranInternal> {
+  return (await wajibPelaku()).peran;
+}

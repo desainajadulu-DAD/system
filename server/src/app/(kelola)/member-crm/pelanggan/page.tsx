@@ -8,7 +8,7 @@ import { teksRupiah } from "@/komponen/format-rupiah";
 import { waktuSingkat } from "@/komponen/format-waktu";
 import { skemaKodeSegmen, type KodeSegmen, type PelangganCrm } from "@/kontrak/member-crm/kontrak";
 import { DEFINISI_SEGMEN, bolehDihubungi } from "@/modul/member/crm";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriMemberCrm } from "../_data/repositori-member-crm";
 import { KerangkaCrm } from "../KerangkaCrm";
 import gayaKelola from "../../_umum/kelola.module.css";
@@ -31,7 +31,7 @@ function teksPromosi(p: PelangganCrm): string {
 }
 
 async function IsiPelanggan({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   const cek = skemaKodeSegmen.safeParse(parameter.segmen);
   const aktif: KodeSegmen | null = cek.success ? cek.data : null;
   const repo = repositoriMemberCrm();
