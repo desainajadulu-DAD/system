@@ -4,6 +4,8 @@ import type { ContohEndpoint, KontrakEndpoint, KontrakModul } from "@/kontrak/je
 import { skemaNomorWhatsApp, skemaSumberPersetujuan } from "@/kontrak/toko/kontrak";
 import { tautanMapsBolehDisimpan } from "@/umum/titik-maps";
 import contohAksesDitolak from "./contoh/akses-ditolak.json";
+import contohAnonimkanBerhasil from "./contoh/anonimkan-berhasil.json";
+import contohAnonimkanPermintaan from "./contoh/anonimkan-permintaan.json";
 import contohBuatBerhasil from "./contoh/buat-berhasil.json";
 import contohBuatNomorTerdaftar from "./contoh/buat-nomor-terdaftar.json";
 import contohBuatPermintaan from "./contoh/buat-permintaan.json";
@@ -31,6 +33,8 @@ import contohUbahPermintaan from "./contoh/ubah-permintaan.json";
  *   Uang dalam bilangan bulat rupiah.
  * - Hak akses mengikuti matriks migrasi 0005: Owner dan Admin mengelola, Manager hanya melihat; peran lain
  *   ditolak karena nomor HP dan alamat pelanggan hanya untuk peran yang membutuhkan (PLG-06).
+ * - Permintaan hapus data dianonimkan, tidak dihapus (PLG-05): data pribadi hilang, transaksi tetap utuh, dan
+ *   pelanggan itu tidak muncul lagi di daftar maupun rincian. Hanya Owner (keputusan N34).
  */
 
 export const skemaJenisPelanggan = z.enum(["PERORANGAN", "UMKM", "KORPORAT"]);
@@ -154,6 +158,15 @@ const isianPelanggan = {
 export const skemaPermintaanBuatPelanggan = z.object({ kunciIdempotensi: z.uuid(), ...isianPelanggan }).strict();
 export const skemaPermintaanUbahPelanggan = z.object(isianPelanggan).strict();
 
+/** Anonimisasi tidak bisa dibatalkan, jadi alasannya wajib ditulis dan tercatat di jejak audit. */
+export const skemaPermintaanAnonimkanPelanggan = z
+  .object({
+    kunciIdempotensi: z.uuid(),
+    alasan: z.string().trim().min(10, "Tulis alasan minimal 10 huruf.").max(500, "Alasan paling panjang 500 huruf."),
+  })
+  .strict();
+export const skemaResponsAnonimkanPelanggan = z.object({ id: z.string().min(1), dianonimkanPada: skemaWaktu }).strict();
+
 export const skemaKueriDaftarPelanggan = z
   .object({ cari: z.string().trim().max(100).optional(), jenis: skemaJenisPelanggan.optional() })
   .strict();
@@ -180,6 +193,8 @@ export type DetailPelanggan = z.infer<typeof skemaDetailPelanggan>;
 export type PermintaanBuatPelanggan = z.infer<typeof skemaPermintaanBuatPelanggan>;
 export type PermintaanUbahPelanggan = z.infer<typeof skemaPermintaanUbahPelanggan>;
 export type KueriDaftarPelanggan = z.infer<typeof skemaKueriDaftarPelanggan>;
+export type PermintaanAnonimkanPelanggan = z.infer<typeof skemaPermintaanAnonimkanPelanggan>;
+export type ResponsAnonimkanPelanggan = z.infer<typeof skemaResponsAnonimkanPelanggan>;
 
 const contohAksesDitolakEndpoint: ContohEndpoint = {
   nama: "akses-ditolak",
@@ -280,6 +295,21 @@ export const endpointUbahPelanggan = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPelanggan>;
 
+/** POST /api/v1/pelanggan/{id}/anonimkan — permintaan hapus data pelanggan (PLG-05); hanya Owner. */
+export const endpointAnonimkanPelanggan = {
+  id: "anonimkanPelanggan",
+  metode: "POST",
+  jalur: "/api/v1/pelanggan/{id}/anonimkan",
+  ringkasan: "Anonimkan data pribadi pelanggan atas permintaannya",
+  permintaan: skemaPermintaanAnonimkanPelanggan,
+  respons: { status: 200, deskripsi: "Data pribadi pelanggan sudah dianonimkan", skema: skemaResponsAnonimkanPelanggan },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "anonimkan-permintaan.json", data: contohAnonimkanPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "anonimkan-berhasil.json", data: contohAnonimkanBerhasil },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsAnonimkanPelanggan>;
+
 export const kontrakPelanggan: KontrakModul = {
   modul: "pelanggan",
   endpoint: [
@@ -288,5 +318,6 @@ export const kontrakPelanggan: KontrakModul = {
     endpointDetailPelanggan,
     endpointBuatPelanggan,
     endpointUbahPelanggan,
+    endpointAnonimkanPelanggan,
   ],
 };
