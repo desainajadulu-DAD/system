@@ -240,14 +240,17 @@ describe("hak akses (matriks PLG migrasi 0005; PLG-06)", () => {
 describe("anonimisasi atas permintaan pelanggan (PLG-05)", () => {
   const permintaan = (alasan = "Pelanggan meminta datanya dihapus lewat WhatsApp.") => ({ kunciIdempotensi: randomUUID(), alasan });
 
-  it("hanya Owner; Admin dan Manager ditolak", async () => {
+  // Keputusan Owner N34: Owner dan Manager boleh menganonimkan; peran lain ditolak.
+  it("Owner dan Manager boleh; Admin dan Produksi ditolak", async () => {
     const p = await buatSah();
-    for (const peran of ["ADMIN", "MANAGER"]) {
+    for (const peran of ["ADMIN", "PRODUKSI"]) {
       expect(await kodeGalat(await postAnonimkan(minta(peran, `/${p.id}/anonimkan`, "POST", permintaan()), konteks(p.id)))).toEqual({
         status: 403,
         kode: "AKSES_DITOLAK",
       });
     }
+    const res = await postAnonimkan(minta("MANAGER", `/${p.id}/anonimkan`, "POST", permintaan()), konteks(p.id));
+    expect(res.status).toBe(200);
   });
 
   it("alasan wajib", async () => {

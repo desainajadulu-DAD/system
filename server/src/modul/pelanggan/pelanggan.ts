@@ -377,7 +377,7 @@ export async function ubahPelanggan(
 }
 
 /**
- * POST /api/v1/pelanggan/{id}/anonimkan (PLG-05; keputusan N34): hanya Owner, alasan wajib.
+ * POST /api/v1/pelanggan/{id}/anonimkan (PLG-05; keputusan Owner N34): Owner dan Manager, alasan wajib.
  * Nama diganti, nama usaha dan nomor dikosongkan, alamat dihapus, izin dicabut. Baris pelanggan, saldo, dan
  * transaksi yang merujuknya tetap ada. Tidak bisa dibatalkan.
  */

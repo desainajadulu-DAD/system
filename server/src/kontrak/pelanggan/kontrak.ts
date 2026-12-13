@@ -34,7 +34,7 @@ import contohUbahPermintaan from "./contoh/ubah-permintaan.json";
  * - Hak akses mengikuti matriks migrasi 0005: Owner dan Admin mengelola, Manager hanya melihat; peran lain
  *   ditolak karena nomor HP dan alamat pelanggan hanya untuk peran yang membutuhkan (PLG-06).
  * - Permintaan hapus data dianonimkan, tidak dihapus (PLG-05): data pribadi hilang, transaksi tetap utuh, dan
- *   pelanggan itu tidak muncul lagi di daftar maupun rincian. Hanya Owner (keputusan N34).
+ *   pelanggan itu tidak muncul lagi di daftar maupun rincian. Owner dan Manager (keputusan Owner N34).
  */
 
 export const skemaJenisPelanggan = z.enum(["PERORANGAN", "UMKM", "KORPORAT"]);
@@ -295,7 +295,7 @@ export const endpointUbahPelanggan = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPelanggan>;
 
-/** POST /api/v1/pelanggan/{id}/anonimkan — permintaan hapus data pelanggan (PLG-05); hanya Owner. */
+/** POST /api/v1/pelanggan/{id}/anonimkan — permintaan hapus data pelanggan (PLG-05); Owner dan Manager. */
 export const endpointAnonimkanPelanggan = {
   id: "anonimkanPelanggan",
   metode: "POST",
