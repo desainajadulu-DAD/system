@@ -18,6 +18,7 @@ import { denganIdempotensi } from "@/modul/idempotensi/layanan";
 import { GalatToko } from "@/modul/toko/galat";
 import { buatGalat } from "@/umum/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
+import { bacaRiwayatHarga } from "./baca-harga";
 import { detailProduk, konfirmasiButir, ringkasProduk, ubahProduk, ubahStatus } from "./katalog";
 
 /**
@@ -26,7 +27,7 @@ import { detailProduk, konfirmasiButir, ringkasProduk, ubahProduk, ubahStatus } 
  * Aturan bisnis tidak ditulis ulang di sini: produk dibaca dari basis data dalam bentuk kontrak, aturan murni
  * `./katalog.ts` (sama dengan layar TASK-023) menghasilkan produk baru, lalu selisihnya disimpan. Setiap perubahan
  * memakai kunci idempotensi dan tercatat di jejak audit, dalam satu transaksi dengan baris produk terkunci.
- * Harga dan riwayatnya ditambahkan di TASK-021; sampai saat itu semua produk "harga lewat penawaran".
+ * Harga dan riwayatnya dibaca dari `daftar_harga` (TASK-021); produk tanpa harga disetujui = "harga lewat penawaran".
  */
 
 export interface OpsiMaster {
@@ -39,7 +40,7 @@ export interface OpsiMaster {
 type Koneksi = Kysely<Basisdata> | Transaction<Basisdata>;
 
 /** Galat aturan murni (GalatToko) menjadi galat aplikasi agar dijawab dengan kode dan pesannya, bukan 500. */
-function jalankanAturan<T>(aturan: () => T): T {
+export function jalankanAturan<T>(aturan: () => T): T {
   try {
     return aturan();
   } catch (galat) {
@@ -48,14 +49,14 @@ function jalankanAturan<T>(aturan: () => T): T {
   }
 }
 
-interface BarisProduk {
+export interface BarisProduk {
   id: string;
   versi: number;
   produk: Produk;
 }
 
 /** Baca produk dalam bentuk kontrak. `kode` kosong berarti semua produk, urut kode. */
-async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Promise<BarisProduk[]> {
+export async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Promise<BarisProduk[]> {
   let kueri = db
     .selectFrom("produk as p")
     .leftJoin("satuan as sj", "sj.id", "p.satuan_jual_id")
@@ -148,9 +149,9 @@ async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Promise<Ba
   }));
 }
 
-/** Riwayat harga produk. Tabel harga dibuat di TASK-021; sampai saat itu belum ada usulan. */
-function riwayatHarga(): UsulanHarga[] {
-  return [];
+/** Riwayat harga satu produk (terkunci bersama baris produknya bila dibaca di dalam transaksi tindakan). */
+export async function riwayatHargaProduk(db: Koneksi, produkId: string): Promise<UsulanHarga[]> {
+  return (await bacaRiwayatHarga(db, { produkId: [produkId] })).get(produkId) ?? [];
 }
 
 export async function daftarProdukMaster(
@@ -159,13 +160,21 @@ export async function daftarProdukMaster(
 ): Promise<{ produk: RingkasanProduk[]; usulanMenunggu: UsulanHarga[] }> {
   const tanggal = tanggalWib(sekarang);
   const semua = await bacaProduk(db);
-  return { produk: semua.map((b) => ringkasProduk(b.produk, riwayatHarga(), tanggal)), usulanMenunggu: [] };
+  const riwayat = await bacaRiwayatHarga(db);
+  const usulanMenunggu = [...riwayat.values()]
+    .flat()
+    .filter((u) => u.status === "MENUNGGU_PERSETUJUAN")
+    .sort((a, b) => a.diajukan.pada.localeCompare(b.diajukan.pada));
+  return {
+    produk: semua.map((b) => ringkasProduk(b.produk, riwayat.get(b.id) ?? [], tanggal)),
+    usulanMenunggu,
+  };
 }
 
 export async function detailProdukMaster(db: Kysely<Basisdata>, kode: string, sekarang: Date): Promise<DetailProduk> {
   const baris = (await bacaProduk(db, kode)).at(0);
   if (baris === undefined) throw buatGalat("TIDAK_DITEMUKAN", "Produk tidak ditemukan.");
-  return detailProduk(baris.produk, riwayatHarga(), tanggalWib(sekarang));
+  return detailProduk(baris.produk, await riwayatHargaProduk(db, baris.id), tanggalWib(sekarang));
 }
 
 async function idSatuan(trx: Transaction<Basisdata>, kode: string | null): Promise<string | null> {
@@ -270,7 +279,7 @@ async function jalankanTindakan<Isi extends { kunciIdempotensi: string }>(
     denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: `${tindakan.endpoint} ${kode}`, isi }, async () => {
       const baris = (await bacaProduk(trx, kode, true)).at(0);
       if (baris === undefined) throw buatGalat("TIDAK_DITEMUKAN", "Produk tidak ditemukan.");
-      const riwayat = riwayatHarga();
+      const riwayat = await riwayatHargaProduk(trx, baris.id);
       const baru = jalankanAturan(() => tindakan.terapkan(baris.produk, isi, riwayat, waktu, tanggal));
       await simpanProduk(trx, baris, baru, pelaku.id, sekarang);
       await catatAudit(trx, {
