@@ -318,7 +318,7 @@ export const endpointDaftarSatuan = {
   id: "daftarSatuan",
   metode: "GET",
   jalur: `${DASAR}/satuan`,
-  ringkasan: "Satuan resmi DAD (MST-01)",
+  ringkasan: "Satuan resmi DAD (MST-01); semua peran internal yang masuk",
   respons: {
     status: 200,
     deskripsi: "Daftar satuan",

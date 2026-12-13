@@ -31917,7 +31917,7 @@
     "/api/v1/master/satuan": {
       "get": {
         "operationId": "daftarSatuan",
-        "summary": "Satuan resmi DAD (MST-01)",
+        "summary": "Satuan resmi DAD (MST-01); semua peran internal yang masuk",
         "tags": [
           "master"
         ],
