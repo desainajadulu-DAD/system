@@ -149,7 +149,7 @@ export const DATA_SATUAN: readonly Satuan[] = [
 ];
 
 /** Waktu data awal dibuat; dipakai sebagai `diubahPada` produk yang belum pernah diubah. */
-export const WAKTU_DATA_AWAL = "2026-12-11T00:00:00.000+07:00";
+export const WAKTU_DATA_AWAL = "2026-12-11T00:00:00+07:00";
 
 interface BentukAwal {
   kode: string;

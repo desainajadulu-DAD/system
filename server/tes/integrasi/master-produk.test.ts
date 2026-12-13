@@ -1,0 +1,257 @@
+import { randomUUID } from "node:crypto";
+import { sql } from "kysely";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { GET as getDaftar } from "@/app/api/v1/master/produk/route";
+import { GET as getDetail, PUT as putProduk } from "@/app/api/v1/master/produk/[kode]/route";
+import { POST as postKonfirmasi } from "@/app/api/v1/master/produk/[kode]/konfirmasi/route";
+import { POST as postStatus } from "@/app/api/v1/master/produk/[kode]/status/route";
+import { denganTransaksi } from "@/db/transaksi";
+import { endpointDaftarProduk, skemaDetailProduk, type PermintaanUbahProduk, type Produk } from "@/kontrak/master/kontrak";
+import { skemaGalatUntuk } from "@/kontrak/jenis";
+import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
+import { buatSesi } from "@/modul/akses/sesi";
+import { buatProdukAwal } from "@/modul/master/data-awal";
+import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, urutanAuditTerakhir } from "../bantuan";
+
+/**
+ * TASK-020: master produk dan data awal P01–W06 (F-018; MST-02, MST-03, MST-06; keputusan N30).
+ * Kriteria: produk tanpa satuan jual atau MOQ tidak bisa diaktifkan; data awal 18 produk sesuai keputusan B1–B8;
+ * perubahan memakai kunci idempotensi dan tercatat di jejak audit.
+ */
+
+const bersama = vi.hoisted((): { db: unknown } => ({ db: null }));
+vi.mock("next/server", () => ({ connection: () => Promise.resolve() }));
+vi.mock("@/db/koneksi", async (asli) => ({
+  ...(await asli<object>()),
+  ambilDb: () => bersama.db,
+}));
+vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+
+const dbMigrasi = buatDbMigrasiTes();
+const db = buatDbAplikasiTes();
+bersama.db = db;
+const token = new Map<string, string>();
+
+beforeAll(async () => {
+  await kosongkanDataAkses(dbMigrasi);
+  const owner = await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: "081200000001", kataSandi: "sandi-owner-uji-1" });
+  token.set("OWNER", (await denganTransaksi(db, (trx) => buatSesi(trx, owner.id, "HP Uji"))).token);
+  let nomor = 40;
+  for (const peran of ["MANAGER", "ADMIN", "PERIKLANAN", "DESAINER"]) {
+    nomor += 1;
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pengguna (nama, nomor_hp, kata_sandi_hash, dibuat_oleh)
+      VALUES (${`Uji ${peran}`}, ${`0812000000${String(nomor)}`}, '$argon2id$v=19$m=19456,t=2,p=1$YQ$YQ', ${owner.id})
+      RETURNING id`.execute(db);
+    await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id, dibuat_oleh)
+              SELECT ${rows[0].id}, id, ${owner.id} FROM peran WHERE kode = ${peran}`.execute(db);
+    token.set(peran, (await denganTransaksi(db, (trx) => buatSesi(trx, rows[0].id, "HP Uji"))).token);
+  }
+});
+
+afterAll(async () => {
+  await kosongkanDataAkses(dbMigrasi);
+  await db.destroy();
+  await dbMigrasi.destroy();
+});
+
+function minta(peran: string, jalur: string, metode = "GET", isi?: unknown): Request {
+  return new Request(`http://localhost/api/v1/master${jalur}`, {
+    method: metode,
+    headers: { Authorization: `Bearer ${token.get(peran) ?? ""}`, "Content-Type": "application/json" },
+    body: isi === undefined ? undefined : JSON.stringify(isi),
+  });
+}
+const konteks = (kode: string) => ({ params: Promise.resolve({ kode }) });
+
+async function detail(kode: string, peran = "OWNER") {
+  const res = await getDetail(minta(peran, `/produk/${kode}`), konteks(kode));
+  expect(res.status).toBe(200);
+  return skemaDetailProduk.parse(await res.json());
+}
+
+/** Permintaan ubah yang menyalin isi produk saat ini, untuk diubah sebagian di tiap tes. */
+function permintaanDari(p: Produk, ubah: Partial<PermintaanUbahProduk> = {}): PermintaanUbahProduk {
+  return {
+    kunciIdempotensi: randomUUID(),
+    nama: p.nama,
+    kategori: p.kategori,
+    subkategori: p.subkategori,
+    satuanJual: p.satuanJual,
+    satuanProduksi: p.satuanProduksi,
+    satuanPembelian: p.satuanPembelian,
+    estimasi: p.estimasi,
+    bolehKasir: p.bolehKasir,
+    varian: p.varian.map((v) => ({ ...v })),
+    ...ubah,
+  };
+}
+
+async function galat(res: Response): Promise<{ status: number; kode: string; pesan: string }> {
+  const isi = (await res.json()) as { kode: string; pesan: string };
+  return { status: res.status, kode: isi.kode, pesan: isi.pesan };
+}
+
+describe("data awal 18 produk (MST-06, keputusan A4 dan B1–B8)", () => {
+  it("sama persis dengan data contoh layar TASK-023: semua Draf, tanpa harga", async () => {
+    const res = await getDaftar(minta("ADMIN", "/produk"), { params: Promise.resolve({}) });
+    expect(res.status).toBe(200);
+    const isi = endpointDaftarProduk.respons.skema.parse(await res.json());
+    expect(isi.produk.map((r) => r.produk)).toEqual(buatProdukAwal());
+    expect(new Set(isi.produk.map((r) => r.harga))).toEqual(new Set(["PENAWARAN"]));
+    expect(isi.usulanMenunggu).toEqual([]);
+  });
+
+  it("konversi kemasan nota: 1 blok = 50 lembar (A4), terikat ke varian P07", async () => {
+    const { rows } = await sql<{ asal: string; tujuan: string; pembilang: string; penyebut: string }>`
+      SELECT sa.kode AS asal, st.kode AS tujuan, k.pembilang, k.penyebut
+      FROM konversi_satuan k JOIN varian_produk v ON v.id = k.varian_produk_id
+      JOIN satuan sa ON sa.id = k.satuan_asal_id JOIN satuan st ON st.id = k.satuan_tujuan_id
+      WHERE v.kode = 'P07-V1'`.execute(db);
+    expect(rows).toEqual([{ asal: "BLOK", tujuan: "LBR", pembilang: "50", penyebut: "1" }]);
+  });
+
+  it("produk tidak dikenal dijawab 404", async () => {
+    const res = await getDetail(minta("OWNER", "/produk/P99"), konteks("P99"));
+    expect(await galat(res)).toMatchObject({ status: 404, kode: "TIDAK_DITEMUKAN" });
+  });
+});
+
+describe("ubah produk (N30)", () => {
+  it("Manager mengubah produk Draf; varian baru mendapat kode berikutnya; tercatat di jejak audit", async () => {
+    const awal = (await detail("P01")).produk;
+    const penanda = await urutanAuditTerakhir(db);
+    const isi = permintaanDari(awal, {
+      subkategori: "Kertas",
+      varian: [
+        { ...awal.varian[0], kelipatan: 50, spesifikasi: "Kraft 20 × 30 cm" },
+        { id: null, nama: "Ukuran besar", spesifikasi: "Kraft 30 × 40 cm", moq: 100, kelipatan: 50, aktif: true },
+      ],
+    });
+    const res = await putProduk(minta("MANAGER", "/produk/P01", "PUT", isi), konteks("P01"));
+    expect(res.status).toBe(200);
+    const sesudah = skemaDetailProduk.parse(await res.json()).produk;
+    expect(sesudah.subkategori).toBe("Kertas");
+    expect(sesudah.varian.map((v) => [v.id, v.kelipatan])).toEqual([
+      ["P01-V1", 50],
+      ["P01-V2", 50],
+    ]);
+    expect((await detail("P01")).produk).toEqual(sesudah);
+
+    const audit = await bacaAuditSetelah(db, penanda);
+    expect(audit.map((a) => a.tindakan)).toEqual(["PRODUK_DIUBAH"]);
+    expect(audit[0].dataSesudah).toMatchObject({ kode: "P01", subkategori: "Kertas" });
+
+    // Kirim ulang dengan kunci yang sama: respons sama, tidak ada varian atau catatan audit ganda.
+    const ulang = await putProduk(minta("MANAGER", "/produk/P01", "PUT", isi), konteks("P01"));
+    expect(skemaDetailProduk.parse(await ulang.json()).produk).toEqual(sesudah);
+    expect((await detail("P01")).produk.varian).toHaveLength(2);
+    expect(await bacaAuditSetelah(db, penanda)).toHaveLength(1);
+
+    // Kunci yang sama dengan isi berbeda ditolak.
+    const beda = await putProduk(minta("MANAGER", "/produk/P01", "PUT", { ...isi, nama: "Paperbag lain" }), konteks("P01"));
+    expect(await galat(beda)).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
+  });
+
+  it("varian tidak bisa dihapus, hanya dinonaktifkan", async () => {
+    const awal = (await detail("P04")).produk;
+    const res = await putProduk(minta("MANAGER", "/produk/P04", "PUT", permintaanDari(awal, { varian: [awal.varian[0]] })), konteks("P04"));
+    const isi = await galat(res);
+    expect(isi).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
+    expect(isi.pesan).toMatch(/tidak bisa dihapus/);
+  });
+
+  it("Admin dan Periklanan hanya melihat; Desainer tidak membuka katalog", async () => {
+    const awal = (await detail("P02", "PERIKLANAN")).produk;
+    const res = await putProduk(minta("ADMIN", "/produk/P02", "PUT", permintaanDari(awal)), konteks("P02"));
+    expect(await galat(res)).toMatchObject({ status: 403, kode: "AKSES_DITOLAK" });
+    const lihat = await getDetail(minta("DESAINER", "/produk/P02"), konteks("P02"));
+    expect(lihat.status).toBe(403);
+  });
+
+  it("isi yang tidak sesuai kontrak ditolak dengan pesan bahasa Indonesia", async () => {
+    const res = await putProduk(minta("OWNER", "/produk/P02", "PUT", { nama: "" }), konteks("P02"));
+    const isi = await galat(res);
+    expect(skemaGalatUntuk(["VALIDASI_GAGAL"]).safeParse({ kode: isi.kode, pesan: isi.pesan }).success).toBe(true);
+    expect(isi.status).toBe(400);
+  });
+});
+
+describe("checklist dan status (MST-03)", () => {
+  it("konfirmasi butir hanya Owner; mengganti satuan mencabut konfirmasi konversi", async () => {
+    const manager = await postKonfirmasi(
+      minta("MANAGER", "/produk/P11/konfirmasi", "POST", { kunciIdempotensi: randomUUID(), butir: "KONVERSI", terpenuhi: true }),
+      konteks("P11"),
+    );
+    expect(await galat(manager)).toMatchObject({ status: 403, kode: "AKSES_DITOLAK" });
+
+    const res = await postKonfirmasi(
+      minta("OWNER", "/produk/P11/konfirmasi", "POST", { kunciIdempotensi: randomUUID(), butir: "KONVERSI", terpenuhi: true }),
+      konteks("P11"),
+    );
+    expect(res.status).toBe(200);
+    const sesudah = skemaDetailProduk.parse(await res.json()).produk;
+    expect(sesudah.konfirmasi.map((k) => [k.butir, k.oleh.nama, k.oleh.peran])).toEqual([["KONVERSI", "Pemilik", "OWNER"]]);
+
+    const ganti = await putProduk(
+      minta("MANAGER", "/produk/P11", "PUT", permintaanDari(sesudah, { satuanJual: "SET" })),
+      konteks("P11"),
+    );
+    expect(skemaDetailProduk.parse(await ganti.json()).produk.konfirmasi).toEqual([]);
+  });
+
+  it("produk tanpa satuan jual atau MOQ tidak bisa diaktifkan", async () => {
+    const tanpaSatuan = await postStatus(
+      minta("OWNER", "/produk/W05/status", "POST", { kunciIdempotensi: randomUUID(), status: "AKTIF", alasan: "Uji aktivasi" }),
+      konteks("W05"),
+    );
+    const g1 = await galat(tanpaSatuan);
+    expect(g1).toMatchObject({ status: 409, kode: "PRODUK_BELUM_LENGKAP" });
+    expect(g1.pesan).toMatch(/Satuan jual/);
+
+    const tanpaMoq = await postStatus(
+      minta("OWNER", "/produk/P03/status", "POST", { kunciIdempotensi: randomUUID(), status: "AKTIF", alasan: "Uji aktivasi" }),
+      konteks("P03"),
+    );
+    const g2 = await galat(tanpaMoq);
+    expect(g2).toMatchObject({ status: 409, kode: "PRODUK_BELUM_LENGKAP" });
+    expect(g2.pesan).toMatch(/MOQ/);
+    expect((await detail("P03")).produk.status).toBe("DRAF");
+  });
+
+  it("status hanya diubah Owner; alasannya tercatat di jejak audit", async () => {
+    const manager = await postStatus(
+      minta("MANAGER", "/produk/P06/status", "POST", { kunciIdempotensi: randomUUID(), status: "PERLU_VERIFIKASI", alasan: "Siap dicek" }),
+      konteks("P06"),
+    );
+    expect(await galat(manager)).toMatchObject({ status: 403, kode: "AKSES_DITOLAK" });
+
+    const penanda = await urutanAuditTerakhir(db);
+    const res = await postStatus(
+      minta("OWNER", "/produk/P06/status", "POST", { kunciIdempotensi: randomUUID(), status: "PERLU_VERIFIKASI", alasan: "Siap dicek" }),
+      konteks("P06"),
+    );
+    expect(res.status).toBe(200);
+    expect(skemaDetailProduk.parse(await res.json()).produk.status).toBe("PERLU_VERIFIKASI");
+    const audit = await bacaAuditSetelah(db, penanda);
+    expect(audit.map((a) => [a.tindakan, a.alasan])).toEqual([["PRODUK_STATUS_DIUBAH", "Siap dicek"]]);
+  });
+});
+
+describe("batasan basis data", () => {
+  it("produk aktif wajib bersatuan jual; kode produk tidak bisa diubah", async () => {
+    await expect(sql`UPDATE produk SET status = 'AKTIF' WHERE kode = 'W04'`.execute(db)).rejects.toMatchObject({
+      constraint: "produk_aktif_bersatuan_jual",
+    });
+    await expect(sql`UPDATE produk SET kode = 'P98' WHERE kode = 'P12'`.execute(db)).rejects.toMatchObject({ code: "23001" });
+  });
+
+  it("produk yang dirujuk varian tidak bisa dihapus", async () => {
+    // PostgreSQL versi CI menjawab 23001 (restrict_violation), versi lokal lama 23503; keduanya berarti ditolak.
+    const galatHapus = await sql`DELETE FROM produk WHERE kode = 'P12'`.execute(db).then(
+      () => null,
+      (g: unknown) => (g as { code?: string }).code ?? null,
+    );
+    expect(["23001", "23503"]).toContain(galatHapus);
+  });
+});

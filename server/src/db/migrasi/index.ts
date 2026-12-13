@@ -12,6 +12,9 @@ import * as m0010 from "./0010_data_awal_pengaturan";
 import * as m0011 from "./0011_tabel_satuan_konversi";
 import * as m0012 from "./0012_data_awal_satuan";
 import * as m0013 from "./0013_hak_kelola_katalog_manager";
+import * as m0014 from "./0014_kunci_idempotensi";
+import * as m0015 from "./0015_tabel_produk";
+import * as m0016 from "./0016_data_awal_produk";
 
 /**
  * Daftar migrasi berurutan. Nama kunci = nama berkas tanpa `.ts`.
@@ -32,4 +35,7 @@ export const daftarMigrasi: Record<string, Migration> = {
   "0011_tabel_satuan_konversi": m0011,
   "0012_data_awal_satuan": m0012,
   "0013_hak_kelola_katalog_manager": m0013,
+  "0014_kunci_idempotensi": m0014,
+  "0015_tabel_produk": m0015,
+  "0016_data_awal_produk": m0016,
 };

@@ -4,6 +4,7 @@ import { up as isiDataAwalAkses } from "@/db/migrasi/0005_data_awal_peran_hak_ak
 import { up as isiDataAwalPengaturan } from "@/db/migrasi/0010_data_awal_pengaturan";
 import { up as isiDataAwalSatuan } from "@/db/migrasi/0012_data_awal_satuan";
 import { up as isiHakKelolaKatalogManager } from "@/db/migrasi/0013_hak_kelola_katalog_manager";
+import { up as isiDataAwalProduk } from "@/db/migrasi/0016_data_awal_produk";
 import type { Basisdata } from "@/db/skema";
 
 /** Nama basis data dari URL koneksi PostgreSQL. */
@@ -45,15 +46,16 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
 export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
   await db.transaction().execute(async (trx) => {
     // `riwayat_pengaturan` append-only dan menolak TRUNCATE. Hanya di basis data tes, pemicunya dimatikan sebentar
-    // di dalam transaksi ini; `pengaturan` dan master satuan ikut dikosongkan karena merujuk akun, lalu data awalnya diisi lagi.
+    // di dalam transaksi ini; `pengaturan`, master satuan, dan produk ikut dikosongkan karena merujuk akun, lalu data awalnya diisi lagi.
     await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
-    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, konversi_satuan, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
   });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
   await isiDataAwalPengaturan(db as unknown as Kysely<unknown>);
   await isiDataAwalSatuan(db as unknown as Kysely<unknown>);
   await isiHakKelolaKatalogManager(db as unknown as Kysely<unknown>);
+  await isiDataAwalProduk(db as unknown as Kysely<unknown>);
 }
 
 /**
