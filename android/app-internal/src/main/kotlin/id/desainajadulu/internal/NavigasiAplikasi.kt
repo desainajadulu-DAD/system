@@ -22,6 +22,7 @@ import id.desainajadulu.internal.navigasi.KerangkaAplikasi
 import id.desainajadulu.internal.navigasi.PeranInternal
 import id.desainajadulu.internal.navigasi.Rute
 import id.desainajadulu.internal.navigasi.grafPesanan
+import id.desainajadulu.internal.navigasi.layarPelanggan
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
 import kotlinx.coroutines.launch
@@ -64,7 +65,13 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
             navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
                 composable(Rute.LAINNYA) {
-                    LayarLainnya(pengguna, peran, onKeluarAkun, onBukaAsisten = { pengendali.navigate(Rute.ASISTEN) })
+                    LayarLainnya(
+                        pengguna,
+                        peran,
+                        onKeluarAkun,
+                        onBukaAsisten = { pengendali.navigate(Rute.ASISTEN) },
+                        onBukaPelanggan = { pengendali.navigate(Rute.DAFTAR_PELANGGAN) }
+                    )
                 }
                 // Hanya Owner; peran lain tidak punya pintu masuk dan rute ini menolak mereka.
                 composable(Rute.ASISTEN) {
@@ -81,6 +88,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                         )
                     }
                 }
+                layarPelanggan(pengendali, peran, tampilkanPesan)
             }
         }
     }

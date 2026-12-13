@@ -37,10 +37,12 @@ import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.AvatarInisial
+import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
+import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
 import id.desainajadulu.internal.navigasi.PeranInternal
 import java.time.Instant
 import kotlinx.coroutines.delay
@@ -100,7 +102,13 @@ fun LayarSegera(judul: String, keterangan: String) {
  * di HP ini, jadi selalu dikonfirmasi dulu. [peran] `null` berarti kode peran belum dikenal aplikasi.
  */
 @Composable
-fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> Unit, onBukaAsisten: () -> Unit = {}) {
+fun LayarLainnya(
+    pengguna: Pengguna,
+    peran: PeranInternal?,
+    onKeluarAkun: () -> Unit,
+    onBukaAsisten: () -> Unit = {},
+    onBukaPelanggan: () -> Unit = {}
+) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
@@ -110,6 +118,11 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            // Pelanggan untuk Owner, Manager (hanya melihat, keputusan N33), dan Admin.
+            if (peran in PERAN_LIHAT_PELANGGAN) {
+                JudulBagian(stringResource(R.string.lainnya_data))
+                BarisMenu(R.drawable.ikon_pelanggan, stringResource(R.string.lainnya_pelanggan), onBukaPelanggan)
+            }
             // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
             if (peran == PeranInternal.OWNER) {
                 JudulBagian(stringResource(R.string.lainnya_alat_owner))
