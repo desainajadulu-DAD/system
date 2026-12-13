@@ -184,12 +184,64 @@ export interface TabelBahan extends KolomStandar {
  */
 export interface TabelKonversiSatuan extends KolomStandar {
   bahan_id: string | null;
+  /** Kemasan produk (migrasi 0015), misalnya 1 blok nota = 50 lembar. */
+  varian_produk_id: string | null;
   satuan_asal_id: string;
   satuan_tujuan_id: string;
   pembilang: AngkaBesar;
   penyebut: AngkaBesar;
   sumber: string;
   status: ColumnType<StatusMasterDb, StatusMasterDb | undefined, StatusMasterDb>;
+}
+
+/** Kunci idempotensi (migrasi 0014; dad-postgres bagian 7). */
+export interface TabelKunciIdempotensi {
+  kunci: string;
+  pengguna_id: string;
+  endpoint: string;
+  hash_permintaan: string;
+  /** JSONB; dibaca sebagai objek, ditulis sebagai teks JSON. */
+  respons: ColumnType<unknown, string | null | undefined, unknown>;
+  dibuat_pada: WaktuBawaan;
+}
+
+export type StatusProdukDb = "DRAF" | "PERLU_VERIFIKASI" | "AKTIF" | "NONAKTIF";
+
+/** Produk dua jalur (migrasi 0015; MST-02). Kode dan jalur tidak bisa diubah (pemicu). */
+export interface TabelProduk extends KolomStandar {
+  kode: string;
+  nama: string;
+  kategori: string;
+  subkategori: string | null;
+  jalur: "CETAK" | "PROYEK";
+  satuan_jual_id: string | null;
+  satuan_produksi_id: string | null;
+  satuan_pembelian_id: string | null;
+  estimasi_min: number | null;
+  estimasi_maks: number | null;
+  estimasi_satuan: "HARI_KERJA" | "MINGGU" | null;
+  boleh_kasir: ColumnType<boolean, boolean | undefined, boolean>;
+  status: ColumnType<StatusProdukDb, StatusProdukDb | undefined, StatusProdukDb>;
+  catatan_sumber: string | null;
+}
+
+/** Varian produk; MOQ dan kelipatan terpisah (migrasi 0015). Tidak dihapus, hanya dinonaktifkan. */
+export interface TabelVarianProduk extends KolomStandar {
+  produk_id: string;
+  kode: string;
+  urutan: number;
+  nama: string;
+  spesifikasi: string | null;
+  moq: number | null;
+  kelipatan: number | null;
+  aktif: ColumnType<boolean, boolean | undefined, boolean>;
+}
+
+/** Butir checklist aktivasi yang dikonfirmasi Owner (migrasi 0015; N30). `dibuat_oleh` = yang mengonfirmasi. */
+export interface TabelKonfirmasiProduk extends Omit<KolomStandar, "dibuat_oleh"> {
+  produk_id: string;
+  butir: "KONVERSI" | "BOM" | "HPP" | "UJI_DOKUMEN";
+  dibuat_oleh: string;
 }
 
 export interface Basisdata {
@@ -209,4 +261,8 @@ export interface Basisdata {
   satuan: TabelSatuan;
   bahan: TabelBahan;
   konversi_satuan: TabelKonversiSatuan;
+  kunci_idempotensi: TabelKunciIdempotensi;
+  produk: TabelProduk;
+  varian_produk: TabelVarianProduk;
+  konfirmasi_produk: TabelKonfirmasiProduk;
 }
