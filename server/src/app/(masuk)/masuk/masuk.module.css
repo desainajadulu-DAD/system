@@ -1,0 +1,156 @@
+/* Halaman masuk web manajemen (TASK-143). Hanya token desain, tanpa warna mentah. */
+
+.halaman {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--dad-jarak-6) var(--dad-jarak-4);
+  box-sizing: border-box;
+  background: var(--dad-warna-surface-container-low);
+}
+
+.panel {
+  display: grid;
+  gap: var(--dad-jarak-5);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--dad-jarak-6);
+  box-sizing: border-box;
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-besar);
+  background: var(--dad-warna-surface);
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: var(--dad-jarak-5) var(--dad-jarak-4);
+    border: 0;
+    background: transparent;
+  }
+
+  .halaman {
+    place-items: start center;
+    background: var(--dad-warna-surface);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-primary);
+  color: var(--dad-warna-on-primary);
+  font-size: var(--dad-huruf-label-ukuran);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.judul {
+  margin: 0;
+  font-size: var(--dad-huruf-judul-layar-ukuran);
+  line-height: var(--dad-huruf-judul-layar-tinggi-baris);
+  font-weight: var(--dad-huruf-judul-layar-tebal);
+}
+
+.keterangan {
+  margin: var(--dad-jarak-2) 0 0;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.formulir {
+  display: grid;
+  gap: var(--dad-jarak-4);
+}
+
+.centang {
+  display: flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+}
+
+.centang input {
+  width: var(--dad-jarak-5);
+  height: var(--dad-jarak-5);
+  accent-color: var(--dad-warna-primary);
+}
+
+.galat {
+  margin: 0;
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-error-container);
+  color: var(--dad-warna-on-error-container);
+}
+
+.info {
+  margin: 0;
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-tertiary-container);
+  color: var(--dad-warna-on-tertiary-container);
+}
+
+.tombolPenuh > span {
+  display: grid;
+  width: 100%;
+}
+
+.tombolPenuh button {
+  width: 100%;
+}
+
+.kunci {
+  margin: 0;
+  padding: var(--dad-jarak-3);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+  font-family: ui-monospace, monospace;
+  font-size: var(--dad-huruf-isi-ukuran);
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.daftarCadangan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dad-jarak-2);
+  margin: var(--dad-jarak-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, monospace;
+}
+
+.langkah {
+  margin: 0;
+  padding-left: var(--dad-jarak-5);
+  display: grid;
+  gap: var(--dad-jarak-2);
+}
+
+.kaki {
+  margin: 0;
+  text-align: center;
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.kaki strong {
+  display: block;
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tautan {
+  color: var(--dad-warna-primary);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.subjudul {
+  margin: 0 0 var(--dad-jarak-2);
+  font-size: var(--dad-huruf-label-ukuran);
+  line-height: var(--dad-huruf-label-tinggi-baris);
+  font-weight: var(--dad-huruf-label-tebal);
+}

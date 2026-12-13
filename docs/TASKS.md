@@ -177,7 +177,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
 | 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
-| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [ ] |
+| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [ ] frontend menunggu persetujuan Owner |
 | 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
@@ -1759,3 +1759,9 @@ Kriteria selesai:
 - [ ] KB-F lalu KB-K, KB-S, KB-G
 Bergantung pada: TASK-011, TASK-021
 Catatan: task ini ditambahkan 13 Desember 2026 saat TASK-021, karena daftar task belum memuat halaman masuk web, padahal syarat KB-K (layar beralih ke API) membutuhkannya.
+
+Catatan pelaksanaan (13 Desember 2026, tahap frontend):
+- Halaman `/masuk` di grup rute `(masuk)`: nomor HP dan kata sandi, verifikasi dua langkah, dan pendaftaran aplikasi autentikator. Data contoh dari kontrak `akses`: Admin DEMO langsung masuk, Owner DEMO memakai kode 246810, Manager DEMO memperlihatkan langkah pendaftaran.
+- Token sesi tidak pernah dikirim ke browser; aksi server yang memasang cookie. Di tahap frontend yang dipasang hanya cookie peran contoh; tahap backend memakai cookie sesi `httpOnly`.
+- Parameter `lanjut` hanya menerima jalur di aplikasi ini (`tujuanSetelahMasuk`), agar halaman masuk tidak bisa dipakai mengalihkan ke situs lain. Nama perangkat untuk daftar sesi dibaca dari User-Agent (`namaPerangkatWeb`).
+- Keputusan mandiri: pendaftaran autentikator di web memakai kunci penyiapan yang diketik dan tautan `otpauth://`, tanpa kode QR, agar tidak menambah dependensi. Kode QR bisa ditambahkan di tahap backend bila Owner menginginkannya.
