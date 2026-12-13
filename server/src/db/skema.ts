@@ -244,6 +244,37 @@ export interface TabelKonfirmasiProduk extends Omit<KolomStandar, "dibuat_oleh">
   dibuat_oleh: string;
 }
 
+export type StatusUsulanHargaDb = "MENUNGGU_PERSETUJUAN" | "DISETUJUI" | "DITOLAK";
+
+/** Usulan harga satu produk (migrasi 0017; MST-05). Tidak dihapus; setelah diputuskan tidak bisa diubah. */
+export interface TabelDaftarHarga extends KolomStandar {
+  kode: string;
+  produk_id: string;
+  nomor: number;
+  status: StatusUsulanHargaDb;
+  /** Tanggal kalender; baca dengan `to_char` agar tidak bergeser zona waktu. */
+  berlaku_mulai: ColumnType<Date, string, string>;
+  alasan: string;
+  diajukan_oleh: string;
+  diajukan_pada: Waktu;
+  langsung_owner: ColumnType<boolean, boolean | undefined, boolean>;
+  diputuskan_oleh: string | null;
+  diputuskan_pada: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  catatan_keputusan: string | null;
+}
+
+/** Rentang harga per varian (migrasi 0017), append-only. */
+export interface TabelItemDaftarHarga {
+  id: Generated<string>;
+  daftar_harga_id: SekaliTulis<string>;
+  varian_produk_id: SekaliTulis<string>;
+  jumlah_min: SekaliTulis<number>;
+  jumlah_maks: SekaliTulis<number | null>;
+  harga_rp: SekaliTulis<string, number>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -265,4 +296,6 @@ export interface Basisdata {
   produk: TabelProduk;
   varian_produk: TabelVarianProduk;
   konfirmasi_produk: TabelKonfirmasiProduk;
+  daftar_harga: TabelDaftarHarga;
+  item_daftar_harga: TabelItemDaftarHarga;
 }
