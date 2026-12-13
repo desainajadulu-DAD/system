@@ -175,3 +175,114 @@ button.tautanTombol {
 .tanpaPatah {
   white-space: nowrap;
 }
+
+/* Pengaturan dan produk toko (TASK-134). */
+
+.areaTeks {
+  width: 100%;
+  min-height: 112px;
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.areaTeks:focus {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: -1px;
+}
+
+.labelArea {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.centang {
+  display: flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+}
+
+.centang input {
+  width: var(--dad-jarak-5);
+  height: var(--dad-jarak-5);
+  accent-color: var(--dad-warna-primary);
+}
+
+.kisiDua {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--dad-jarak-4);
+}
+
+.grupIsian {
+  display: grid;
+  gap: var(--dad-jarak-3);
+  margin: 0;
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+}
+
+.grupIsian legend {
+  padding: 0 var(--dad-jarak-2);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.lipat > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  color: var(--dad-warna-primary);
+  font-weight: var(--dad-huruf-label-tebal);
+  cursor: pointer;
+}
+
+.lipat > summary:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.lipat[open] > summary {
+  margin-bottom: var(--dad-jarak-3);
+}
+
+.belum {
+  color: var(--dad-warna-on-surface-variant);
+  font-style: italic;
+}
+
+.kunciOwner {
+  margin: var(--dad-jarak-3) 0 0;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.daftarAlasan {
+  margin: var(--dad-jarak-2) 0 0;
+  padding-left: var(--dad-jarak-5);
+}
+
+.daftarKartu {
+  display: grid;
+  gap: var(--dad-jarak-5);
+}
+
+.judulKartu {
+  margin: 0;
+  font-size: var(--dad-huruf-isi-ukuran);
+  line-height: var(--dad-huruf-isi-tinggi-baris);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.judulBagian {
+  margin: 0 0 var(--dad-jarak-3);
+  font-size: var(--dad-huruf-isi-ukuran);
+  line-height: var(--dad-huruf-isi-tinggi-baris);
+  font-weight: var(--dad-huruf-label-tebal);
+}

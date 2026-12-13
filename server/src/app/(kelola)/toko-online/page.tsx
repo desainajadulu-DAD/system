@@ -177,6 +177,12 @@ async function AksiKepala(): Promise<ReactNode> {
   if (!PERAN_VERIFIKASI.includes(pelaku.peran)) return null;
   return (
     <div className={gaya.aksiBaris}>
+      <Link href="/toko-online/pengaturan" className={gayaToko.tautanTombol}>
+        Pengaturan toko
+      </Link>
+      <Link href="/toko-online/produk" className={gayaToko.tautanTombol}>
+        Produk toko
+      </Link>
       <Link href="/toko-online/rekonsiliasi" className={gayaToko.tautanTombol}>
         Rekonsiliasi harian
       </Link>

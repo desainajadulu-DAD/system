@@ -1,0 +1,25 @@
+{
+  "kunciIdempotensi": "3d9a1f42-8c6b-4e0a-b1d7-5e2c4f6a8b10",
+  "perubahan": {
+    "bagian": "ISI",
+    "tampilDiToko": false,
+    "ringkasan": null,
+    "deskripsi": null,
+    "foto": [],
+    "opsi": [
+      {
+        "kode": "FINISHING",
+        "nama": "Finishing",
+        "wajib": true,
+        "pilihan": [
+          { "kode": "NATURAL", "nama": "Natural" },
+          { "kode": "DUCO", "nama": "Duco" },
+          { "kode": "HPL", "nama": "HPL" },
+          { "kode": "MELAMIC", "nama": "Melamic" }
+        ]
+      }
+    ],
+    "kebutuhanBerkas": null
+  },
+  "alasan": "Pilihan finishing W04 dari dokumen katalog workshop; harga tambahan menunggu Owner."
+}

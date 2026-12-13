@@ -1,0 +1,63 @@
+{
+  "produk": {
+    "kode": "W04",
+    "nama": "Furniture Cafe & Bar",
+    "kategori": "Furniture",
+    "jalur": "PROYEK",
+    "statusKatalog": "DRAF",
+    "hargaKatalog": "PENAWARAN",
+    "tampilDiToko": false,
+    "ringkasan": null,
+    "deskripsi": null,
+    "foto": [],
+    "opsi": [
+      {
+        "kode": "FINISHING",
+        "nama": "Finishing",
+        "wajib": true,
+        "pilihan": [
+          {
+            "kode": "NATURAL",
+            "nama": "Natural",
+            "tambahanRp": null
+          },
+          {
+            "kode": "DUCO",
+            "nama": "Duco",
+            "tambahanRp": null
+          },
+          {
+            "kode": "HPL",
+            "nama": "HPL",
+            "tambahanRp": null
+          },
+          {
+            "kode": "MELAMIC",
+            "nama": "Melamic",
+            "tambahanRp": null
+          }
+        ]
+      }
+    ],
+    "kebutuhanBerkas": null,
+    "jenisJual": "PENAWARAN",
+    "aturanBayar": null,
+    "diubah": {
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "pada": "2026-12-13T10:00:00+07:00"
+    },
+    "alasanTidakBisaDibeli": [
+      "Belum ditampilkan di toko.",
+      "Produk belum aktif di katalog.",
+      "Dijual lewat penawaran.",
+      "Belum ada harga katalog yang disetujui Owner.",
+      "Aturan bayar belum diatur.",
+      "Ada pilihan opsi wajib tanpa harga.",
+      "Ringkasan atau deskripsi belum diisi."
+    ]
+  }
+}

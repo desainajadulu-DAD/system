@@ -1,0 +1,60 @@
+{
+  "pengaturan": {
+    "identitasKontak": {
+      "nama": "Desain Aja Dulu",
+      "keterangan": "Workshop & Printshop · Tebing Tinggi",
+      "whatsapp": null,
+      "email": null,
+      "alamat": null,
+      "jamOperasional": null,
+      "tautanPeta": null
+    },
+    "pengambilan": {
+      "ambilDiTempat": true,
+      "kirim": false
+    },
+    "unggahan": {
+      "ukuranMaksimalByte": null,
+      "jumlahMaksimal": 5,
+      "tipeDiizinkan": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ]
+    },
+    "pembayaran": {
+      "transfer": null,
+      "qris": null,
+      "batasWaktuBayarJam": null
+    },
+    "checkout": {
+      "mode": "DEMO",
+      "dibuka": true
+    },
+    "diubah": {
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "pada": "2026-12-13T10:00:00+07:00"
+    },
+    "checkoutTerbuka": true,
+    "alasanCheckoutTertutup": []
+  },
+  "riwayat": [
+    {
+      "id": "RPT-1",
+      "bagian": "PENGAMBILAN",
+      "ringkasan": "ambil di tempat",
+      "alasan": "Menegaskan pesanan online diambil di tempat sampai ongkos kirim ditetapkan Owner.",
+      "oleh": {
+        "id": "usr-ananda",
+        "nama": "Ananda Syafira",
+        "peran": "MANAGER"
+      },
+      "pada": "2026-12-13T10:00:00+07:00"
+    }
+  ]
+}
