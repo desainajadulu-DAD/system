@@ -44,6 +44,13 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
+/** Mundurkan migrasi master satuan (0011 sampai 0013) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
+async function mundurkanMigrasiMaster(): Promise<void> {
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0013_hak_kelola_katalog_manager"]);
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0012_data_awal_satuan"]);
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0011_tabel_satuan_konversi"]);
+}
+
 const TABEL_AKSES = ["pengguna", "peran", "hak_akses", "peran_pengguna", "perangkat", "sesi", "pengaturan", "riwayat_pengaturan"];
 
 describe("migrasi maju dan mundur di basis data kosong", () => {
@@ -106,6 +113,7 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
     await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id)
               SELECT ${rows[0].id}, id FROM peran WHERE kode = 'DESAINER'`.execute(db);
 
+    await mundurkanMigrasiMaster();
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0009_tabel_pengaturan"]);
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0008_jejak_audit"]);
@@ -127,6 +135,7 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
 describe("0010 data awal pengaturan", () => {
   it("mundur menghapus data awal lalu maju mengisinya lagi dengan nilai keputusan Owner", async () => {
     await kosongkanDataAkses(db);
+    await mundurkanMigrasiMaster();
     expect(await mundurkanSatuMigrasi(db)).toEqual(["0010_data_awal_pengaturan"]);
     const kosong = await sql<{ n: number }>`SELECT count(*)::int AS n FROM pengaturan`.execute(db);
     expect(kosong.rows[0]?.n).toBe(0);
