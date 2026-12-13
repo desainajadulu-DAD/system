@@ -101,6 +101,16 @@ const KATALOG_GALAT = {
     status: 429,
     pesan: "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
   },
+
+  // Katalog dan harga (MST-03, MST-05, TASK-023).
+  PRODUK_BELUM_LENGKAP: {
+    status: 409,
+    pesan: "Produk belum memenuhi checklist aktivasi. Lengkapi butir yang belum terpenuhi dulu.",
+  },
+  USULAN_HARGA_MASIH_MENUNGGU: {
+    status: 409,
+    pesan: "Masih ada usulan harga produk ini yang menunggu keputusan Owner.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

@@ -81,7 +81,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
-| 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
+| 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] frontend DEMO selesai 13 Desember 2026, menunggu tinjauan Owner (N30) |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
@@ -539,10 +539,12 @@ Langkah:
 1. Tabel produk, formulir produk dan varian, checklist aktivasi.
 2. Formulir harga yang mengirim permintaan persetujuan; riwayat harga.
 Kriteria selesai:
-- [ ] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05): tes `src/modul/master/katalog.test.ts` dan `tes/e2e/katalog.spec.ts`
+- [ ] KB-S, KB-L, KB-G: lint, tipe, tes unit, e2e, dan audit lulus di lokal; menunggu GitHub Actions di pull request
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner): kontrak `src/kontrak/master`, layar `/katalog`; menunggu tinjauan Owner dan keputusan N30
 Bergantung pada: TASK-022 (jalur cepat POS)
+
+Catatan pengerjaan (13 Desember 2026): layar web dibuat lebih dulu daripada TASK-022 Android karena jalur toko butuh katalog. Data awal 18 produk ada di `server/src/modul/master/data-awal.ts` (MOQ dan durasi dari B1–B8 dan A4); nilai yang belum diberikan Owner tetap kosong dan tampil "Belum diatur". Tidak ada harga di data awal.
 
 ### TASK-024: Data pelanggan (server)
 Fitur: F-021

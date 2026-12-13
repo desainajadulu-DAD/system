@@ -1,0 +1,21 @@
+{
+  "kunciIdempotensi": "6c1f0a52-3d7e-4b8a-9f21-0a1b2c3d4e51",
+  "nama": "Sticker Custom",
+  "kategori": "Label & Sticker",
+  "subkategori": null,
+  "satuanJual": "LBR",
+  "satuanProduksi": null,
+  "satuanPembelian": null,
+  "estimasi": null,
+  "bolehKasir": false,
+  "varian": [
+    {
+      "id": "P10-V1",
+      "nama": "Lembar A3",
+      "spesifikasi": "Ukuran A3",
+      "moq": 1,
+      "kelipatan": null,
+      "aktif": true
+    }
+  ]
+}

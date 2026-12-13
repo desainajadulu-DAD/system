@@ -1,0 +1,4 @@
+{
+  "kode": "PRODUK_BELUM_LENGKAP",
+  "pesan": "Produk belum bisa diaktifkan. Belum terpenuhi: Kategori dan subkategori; Satuan produksi; Satuan pembelian bahan; MOQ dan kelipatan order dibedakan; BOM dan kebutuhan bahan tersedia; HPP sudah dihitung; Harga jual disetujui Owner; Estimasi pengerjaan; Contoh penawaran/invoice sudah diuji."
+}
