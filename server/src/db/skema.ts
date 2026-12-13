@@ -157,6 +157,41 @@ export interface TabelRiwayatPengaturan {
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+export type StatusMasterDb = "AKTIF" | "NONAKTIF";
+
+/** Satuan resmi (migrasi 0011, data awal 0012; MST-01). Kode tidak bisa diubah (pemicu). */
+export interface TabelSatuan extends KolomStandar {
+  kode: string;
+  simbol: string;
+  nama: string;
+  penggunaan: string;
+  catatan: string | null;
+  urutan: number;
+  status: ColumnType<StatusMasterDb, StatusMasterDb | undefined, StatusMasterDb>;
+}
+
+/** Bahan baku (migrasi 0011). Induk minimal untuk konversi; kolom stok ditambahkan di modul STK. */
+export interface TabelBahan extends KolomStandar {
+  kode: string;
+  nama: string;
+  satuan_pakai_id: string;
+  status: ColumnType<StatusMasterDb, StatusMasterDb | undefined, StatusMasterDb>;
+}
+
+/**
+ * Konversi satuan (migrasi 0011; MST-04): 1 satuan asal = pembilang/penyebut satuan tujuan, terikat ke satu
+ * acuan. Nilai konversi tidak bisa diubah (pemicu); koreksi dengan menonaktifkan lalu membuat baris baru.
+ */
+export interface TabelKonversiSatuan extends KolomStandar {
+  bahan_id: string | null;
+  satuan_asal_id: string;
+  satuan_tujuan_id: string;
+  pembilang: AngkaBesar;
+  penyebut: AngkaBesar;
+  sumber: string;
+  status: ColumnType<StatusMasterDb, StatusMasterDb | undefined, StatusMasterDb>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -171,4 +206,7 @@ export interface Basisdata {
   jejak_audit: TabelJejakAudit;
   pengaturan: TabelPengaturan;
   riwayat_pengaturan: TabelRiwayatPengaturan;
+  satuan: TabelSatuan;
+  bahan: TabelBahan;
+  konversi_satuan: TabelKonversiSatuan;
 }
