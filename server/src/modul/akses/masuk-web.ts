@@ -2,6 +2,9 @@
  * Bantuan halaman masuk web manajemen (TASK-143). Fungsi murni: dipakai layar dan aksi server.
  */
 
+/** Nama cookie sesi web (`httpOnly`), sama dengan yang dipasang `POST /api/v1/akses/masuk`. */
+export const NAMA_COOKIE_SESI = "dad_sesi";
+
 /** Halaman tujuan bila tidak ada tujuan sah. */
 export const TUJUAN_BAWAAN = "/beranda";
 
@@ -15,6 +18,26 @@ export function tujuanSetelahMasuk(lanjut: string | string[] | undefined): strin
   if (!t.startsWith("/") || t.startsWith("//") || t.includes("\\") || /[\u0000-\u001f]/.test(t)) return TUJUAN_BAWAAN;
   if (t === "/masuk" || t.startsWith("/masuk?") || t.startsWith("/masuk/") || t.startsWith("/api/")) return TUJUAN_BAWAAN;
   return t.slice(0, 500);
+}
+
+/** Jalur yang tidak butuh sesi web manajemen: halaman masuk, toko online, tautan status pesanan, dan API. */
+const JALUR_PUBLIK = ["/masuk", "/toko", "/s", "/api", "/_next"];
+
+/**
+ * Apakah jalur ini bagian web manajemen yang wajib sesi login. API punya penjaganya sendiri (`endpoint`),
+ * dan berkas statis (nama berakhiran ekstensi, misalnya `/favicon.ico`) tidak dijaga.
+ */
+export function perluSesiWeb(jalur: string): boolean {
+  if (JALUR_PUBLIK.some((p) => jalur === p || jalur.startsWith(`${p}/`))) return false;
+  const bagianAkhir = jalur.slice(jalur.lastIndexOf("/") + 1);
+  return !bagianAkhir.includes(".");
+}
+
+/** Alamat halaman masuk yang membawa pengguna kembali ke halaman semula setelah masuk. */
+export function alamatMasuk(jalur: string, kueri = ""): string {
+  const asal = `${jalur}${kueri}`;
+  if (asal === "/" || asal === TUJUAN_BAWAAN) return "/masuk";
+  return `/masuk?lanjut=${encodeURIComponent(asal)}`;
 }
 
 /**

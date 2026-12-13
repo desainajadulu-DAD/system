@@ -8,7 +8,7 @@ import { LABEL_STATUS_PRODUK } from "@/modul/master/katalog";
 import { teksTambahan } from "@/modul/toko/pengaturan-toko";
 import { JagaAkses } from "../../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../../_umum/peran-contoh";
+import { wajibPelaku } from "../../../_umum/pelaku";
 import { LABEL_KEADAAN_HARGA, WARNA_STATUS_PRODUK } from "../../../katalog/_data/label-katalog";
 import { BELUM_DIATUR, LABEL_JENIS_JUAL, PENJELASAN_KHUSUS_OWNER, teksAturanBayar } from "../../_data/label-pengaturan-toko";
 import { repositoriPengaturanToko } from "../../_data/repositori-pengaturan-toko";
@@ -31,7 +31,7 @@ function Belum({ isi }: { isi: string | null }): ReactNode {
 }
 
 async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ kode }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ kode }, pelaku] = await Promise.all([params, wajibPelaku()]);
   const hasil = await repositoriPengaturanToko().detailProduk(pelaku, kode);
   if (!hasil.ok) {
     if (hasil.galat.kode === "TIDAK_DITEMUKAN") notFound();

@@ -11,7 +11,7 @@ import { LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
 import { PERAN_VERIFIKASI } from "@/modul/toko/staf";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import {
   bacaTampilan,
   DAFTAR_TAMPILAN,
@@ -140,7 +140,7 @@ function TabelPermintaan({ baris }: { baris: PermintaanPenawaranStaf[] }): React
 }
 
 async function IsiTokoOnline({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   const tampil = bacaTampilan(parameter.tampil);
   const repo = repositoriTokoOnline();
   const [hasil, permintaan] = await Promise.all([repo.daftar(pelaku), repo.permintaanPenawaran(pelaku)]);
@@ -173,7 +173,7 @@ async function IsiTokoOnline({ searchParams }: PropsHalaman): Promise<ReactNode>
 }
 
 async function AksiKepala(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   if (!PERAN_VERIFIKASI.includes(pelaku.peran)) return null;
   return (
     <div className={gaya.aksiBaris}>

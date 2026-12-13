@@ -3,12 +3,30 @@ import { PenyediaSnackbar } from "@/komponen/Snackbar";
 import { BilahSamping, BilahSampingMemuat } from "./_umum/BilahSamping";
 import { JejakLokasi } from "./_umum/JejakLokasi";
 import { PemilihPeran } from "./_umum/PemilihPeran";
-import { bacaPeranContoh } from "./_umum/peran-contoh";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
+import { LABEL_PERAN } from "./_umum/menu-peran";
+import { wajibPelaku } from "./_umum/pelaku";
+import { TombolKeluar } from "./_umum/TombolKeluar";
 import gaya from "./_umum/kelola.module.css";
 
-/** Pemilih peran perlu cookie, jadi dibaca di dalam Suspense agar kerangka halaman tetap statis. */
-async function PemilihPeranServer(): Promise<ReactNode> {
-  return <PemilihPeran peran={await bacaPeranContoh()} />;
+/**
+ * Pengguna yang sedang masuk dan tombol keluar. Pada data contoh, nama diganti pemilih peran contoh.
+ * Perlu cookie, jadi dibaca di dalam Suspense agar kerangka halaman tetap statis.
+ */
+async function PenggunaHeader(): Promise<ReactNode> {
+  const pelaku = await wajibPelaku();
+  return (
+    <div className={gaya.penggunaHeader}>
+      {konfigurasiDariEnv().sumber === "contoh" ? (
+        <PemilihPeran peran={pelaku.peran} />
+      ) : (
+        <span className={gaya.namaPengguna}>
+          {pelaku.nama} <span className={gaya.peranPengguna}>· {LABEL_PERAN[pelaku.peran]}</span>
+        </span>
+      )}
+      <TombolKeluar />
+    </div>
+  );
 }
 
 /**
@@ -32,7 +50,7 @@ export default function TataLetakKelola({ children }: { children: ReactNode }): 
               <JejakLokasi />
             </Suspense>
             <Suspense fallback={null}>
-              <PemilihPeranServer />
+              <PenggunaHeader />
             </Suspense>
           </header>
           <main id="isi" className={gaya.isi}>

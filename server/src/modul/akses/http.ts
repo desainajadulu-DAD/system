@@ -1,6 +1,7 @@
 import type { Kysely } from "kysely";
 import type { Basisdata } from "@/db/skema";
 import { buatGalat } from "@/umum/galat";
+import { NAMA_COOKIE_SESI } from "./masuk-web";
 import { periksaSesi, type SesiAktif } from "./sesi";
 
 /**
@@ -8,7 +9,7 @@ import { periksaSesi, type SesiAktif } from "./sesi";
  * Android mengirim token di header `Authorization: Bearer <token>`, web memakai cookie `httpOnly`.
  */
 
-export const NAMA_COOKIE_SESI = "dad_sesi";
+export { NAMA_COOKIE_SESI };
 
 /** Token dari header Bearer (Android) atau cookie sesi (web); `null` bila tidak ada. */
 export function ambilToken(permintaan: Request): string | null {

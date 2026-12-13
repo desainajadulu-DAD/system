@@ -353,3 +353,23 @@
   line-height: var(--dad-huruf-keterangan-tinggi-baris);
   color: var(--dad-warna-on-surface-variant);
 }
+
+/* Pengguna yang sedang masuk dan tombol keluar di header (TASK-143). */
+.penggunaHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dad-jarak-3);
+  min-width: 0;
+}
+
+.namaPengguna {
+  overflow: hidden;
+  color: var(--dad-warna-on-surface);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.peranPengguna {
+  color: var(--dad-warna-on-surface-variant);
+}

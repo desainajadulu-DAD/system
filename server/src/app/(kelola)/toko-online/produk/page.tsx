@@ -6,7 +6,7 @@ import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { LABEL_STATUS_PRODUK } from "@/modul/master/katalog";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { WARNA_STATUS_PRODUK } from "../../katalog/_data/label-katalog";
 import { LABEL_JENIS_JUAL, teksAturanBayar } from "../_data/label-pengaturan-toko";
 import { repositoriPengaturanToko } from "../_data/repositori-pengaturan-toko";
@@ -23,7 +23,7 @@ const KOLOM: KolomTabel[] = ["Produk", "Katalog", "Di toko", "Cara jual", "Atura
 }));
 
 async function IsiProduk(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const hasil = await repositoriPengaturanToko().daftarProduk(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Produk toko tidak bisa dibuka" penjelasan={hasil.galat.pesan} />;
   const tampil = hasil.data.filter((p) => p.tampilDiToko).length;

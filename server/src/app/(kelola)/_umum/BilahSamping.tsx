@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
 import { LABEL_PERAN, menuUntukPeran, type KelompokMenu, type Modul } from "./menu-peran";
-import { bacaPeranContoh } from "./peran-contoh";
+import { bacaPeran } from "./pelaku";
 import { TautanMenu } from "./TautanMenu";
 import gaya from "./kelola.module.css";
 
@@ -26,7 +26,7 @@ function KepalaBilah(): ReactNode {
 
 /** Bilah samping bergaya dock dengan menu sesuai peran (PRD bagian 2). */
 export async function BilahSamping(): Promise<ReactNode> {
-  const peran = await bacaPeranContoh();
+  const peran = await bacaPeran();
   return (
     <aside className={gaya.bilah}>
       <KepalaBilah />

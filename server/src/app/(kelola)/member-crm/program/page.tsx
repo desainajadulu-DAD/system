@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ChipWarna, Kartu } from "@/komponen/Kartu";
 import { LayarGalat } from "@/komponen/KeadaanLayar";
 import { waktuSingkat } from "@/komponen/format-waktu";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriMemberCrm } from "../_data/repositori-member-crm";
 import { KerangkaCrm } from "../KerangkaCrm";
 import { RingkasanProgram } from "./RingkasanProgram";
@@ -14,7 +14,7 @@ import gayaCrm from "../crm.module.css";
 export const metadata: Metadata = { title: "Program member · Sistem DAD" };
 
 async function IsiProgram(): Promise<ReactNode> {
-  const pelaku = await bacaPelakuContoh();
+  const pelaku = await wajibPelaku();
   const hasil = await repositoriMemberCrm().program(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Program gagal dimuat" penjelasan={hasil.galat.pesan} />;
   const p = hasil.data;

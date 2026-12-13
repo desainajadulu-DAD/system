@@ -3,7 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type { PermintaanKeputusan, PermintaanPersetujuan } from "@/kontrak/persetujuan/kontrak";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { repositoriPersetujuan } from "./_data/repositori-persetujuan";
 
 /**
@@ -14,7 +14,7 @@ export async function aksiPutuskanPersetujuan(
   id: string,
   isi: PermintaanKeputusan,
 ): Promise<HasilApi<PermintaanPersetujuan>> {
-  const hasil = await repositoriPersetujuan().putuskan(await bacaPelakuContoh(), id, isi);
+  const hasil = await repositoriPersetujuan().putuskan(await wajibPelaku(), id, isi);
   if (hasil.ok) {
     revalidatePath("/persetujuan", "layout");
     refresh();

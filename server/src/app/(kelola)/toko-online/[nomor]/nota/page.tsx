@@ -9,7 +9,7 @@ import { skemaProfilToko } from "@/kontrak/toko/kontrak";
 import { LABEL_STATUS_BAYAR } from "@/modul/toko/pembayaran";
 import { JagaAkses } from "../../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../../_umum/peran-contoh";
+import { wajibPelaku } from "../../../_umum/pelaku";
 import { repositoriTokoOnline } from "../../_data/repositori-toko-online";
 import { TombolCetak } from "./TombolCetak";
 import gaya from "../../../_umum/layar.module.css";
@@ -24,7 +24,7 @@ export function generateMetadata(): { title: string } {
 const BELUM_DIATUR = "Belum diatur";
 
 async function IsiNota({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ nomor }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ nomor }, pelaku] = await Promise.all([params, wajibPelaku()]);
   const hasil = await repositoriTokoOnline().detail(pelaku, decodeURIComponent(nomor));
   if (!hasil.ok) {
     if (hasil.galat.kode === "TIDAK_DITEMUKAN") notFound();

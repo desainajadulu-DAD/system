@@ -9,7 +9,7 @@ import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { tanggalWib } from "@/umum/waktu";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { wajibPelaku } from "../../_umum/pelaku";
 import { repositoriTokoOnline } from "../_data/repositori-toko-online";
 import gaya from "../../_umum/layar.module.css";
 import gayaToko from "../toko-online.module.css";
@@ -30,7 +30,7 @@ function bacaTanggal(nilai: string | string[] | undefined): string {
 }
 
 async function IsiRekonsiliasi({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   // Hari ini dihitung saat diminta, bukan saat dibangun.
   await connection();
   const tanggal = bacaTanggal(parameter.tanggal);

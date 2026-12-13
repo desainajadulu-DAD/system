@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { kelompokkanRahasia, namaPerangkatWeb, tujuanSetelahMasuk } from "./masuk-web";
+import { alamatMasuk, kelompokkanRahasia, namaPerangkatWeb, perluSesiWeb, tujuanSetelahMasuk } from "./masuk-web";
 
 describe("tujuan setelah masuk", () => {
   it("menerima jalur di aplikasi ini", () => {
@@ -42,4 +42,25 @@ describe("nama perangkat web", () => {
 
 it("mengelompokkan kunci penyiapan per 4 huruf", () => {
   expect(kelompokkanRahasia("GEZDGNBVGY")).toBe("GEZD GNBV GY");
+});
+
+describe("jalur yang wajib sesi web", () => {
+  it("menjaga halaman web manajemen", () => {
+    for (const jalur of ["/", "/beranda", "/katalog/P01", "/toko-online/pengaturan", "/galeri-komponen", "/tokoh"]) {
+      expect(perluSesiWeb(jalur), jalur).toBe(true);
+    }
+  });
+
+  it("membiarkan halaman masuk, toko, tautan status, API, dan berkas statis", () => {
+    for (const jalur of ["/masuk", "/toko", "/toko/produk/P01", "/s/ABC123", "/api/v1/sesi", "/_next/static/a.js", "/favicon.ico"]) {
+      expect(perluSesiWeb(jalur), jalur).toBe(false);
+    }
+  });
+
+  it("alamat masuk membawa halaman asal", () => {
+    expect(alamatMasuk("/katalog/P01", "?tab=harga")).toBe("/masuk?lanjut=%2Fkatalog%2FP01%3Ftab%3Dharga");
+    expect(alamatMasuk("/")).toBe("/masuk");
+    expect(alamatMasuk("/beranda")).toBe("/masuk");
+    expect(tujuanSetelahMasuk(decodeURIComponent(alamatMasuk("/katalog/P01").split("=")[1] ?? ""))).toBe("/katalog/P01");
+  });
 });

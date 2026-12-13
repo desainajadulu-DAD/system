@@ -6,7 +6,7 @@ import { ChipWarna, Kartu } from "@/komponen/Kartu";
 import { LayarGalat } from "@/komponen/KeadaanLayar";
 import { kelengkapanProgram } from "@/modul/member/crm";
 import { tanggalWib } from "@/umum/waktu";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import { repositoriMemberCrm } from "./_data/repositori-member-crm";
 import { TampilanFunnel } from "./Funnel";
 import { KerangkaCrm } from "./KerangkaCrm";
@@ -24,7 +24,7 @@ function bacaPeriode(nilai: string | string[] | undefined): string {
 }
 
 async function IsiRingkasan({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   await connection();
   const periode = bacaPeriode(parameter.periode);
   const repo = repositoriMemberCrm();

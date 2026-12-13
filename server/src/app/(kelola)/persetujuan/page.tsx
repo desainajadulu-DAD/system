@@ -10,7 +10,7 @@ import type { StatusPersetujuan } from "@/kontrak/persetujuan/kontrak";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
 import { LABEL_PERAN } from "../_umum/menu-peran";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { wajibPelaku } from "../_umum/pelaku";
 import {
   adalahStatusPersetujuan,
   alasanTidakBisaMemutuskan,
@@ -63,7 +63,7 @@ function SaringStatus({
 }
 
 async function IsiPersetujuan({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, wajibPelaku()]);
   const status = adalahStatusPersetujuan(parameter.status) ? parameter.status : null;
   const hasil = await repositoriPersetujuan().daftar(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Antrean persetujuan gagal dimuat" penjelasan={hasil.galat.pesan} />;

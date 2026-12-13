@@ -11,7 +11,7 @@ import { LABEL_HASIL_VERIFIKASI, PERAN_VERIFIKASI } from "@/modul/toko/staf";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
 import { LABEL_PERAN } from "../../_umum/menu-peran";
-import { bacaPelakuContoh, type Pelaku } from "../../_umum/peran-contoh";
+import { wajibPelaku, type Pelaku } from "../../_umum/pelaku";
 import {
   LABEL_STATUS_PEMBAYARAN_ONLINE,
   LABEL_SUMBER,
@@ -110,7 +110,7 @@ function KartuPembayaran({ s, p, pelaku }: { s: PesananStaf; p: PembayaranOnline
 }
 
 async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ nomor: mentah }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ nomor: mentah }, pelaku] = await Promise.all([params, wajibPelaku()]);
   const nomor = decodeURIComponent(mentah);
   const hasil = await repositoriTokoOnline().detail(pelaku, nomor);
   if (!hasil.ok) {

@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, type Sinkron } from "@/contoh/repositori";
 import contohSesiOwner from "@/kontrak/akses/contoh/dua-langkah-berhasil.json";
 import contohMasukOwner from "@/kontrak/akses/contoh/masuk-permintaan-owner.json";
@@ -15,13 +16,14 @@ import {
   type ResponsMasuk,
   type SesiBaru,
 } from "@/kontrak/akses/kontrak";
+import { buatRepositoriMasukServer } from "./repositori-masuk-server";
 
 export type PendaftaranDuaLangkah = z.infer<typeof skemaResponsPendaftaranDuaLangkah>;
 
 /**
- * Repositori halaman masuk untuk tahap frontend TASK-143. Akun DEMO berasal dari contoh kontrak `akses`
- * (ditambah satu Manager DEMO); di tahap backend antarmuka ini dipenuhi layanan `src/modul/akses/` dan cookie
- * sesi `httpOnly`, tanpa mengubah layar.
+ * Repositori halaman masuk (TASK-143). Pada data contoh, akun DEMO berasal dari contoh kontrak `akses`
+ * (ditambah satu Manager DEMO); pada sumber data `api` dipenuhi layanan `src/modul/akses/`
+ * (`repositori-masuk-server.ts`) tanpa mengubah layar.
  */
 export interface RepositoriMasuk {
   masuk(isi: unknown): Promise<HasilApi<ResponsMasuk>>;
@@ -121,6 +123,8 @@ export function buatRepositoriMasukContoh(): RepositoriMasuk {
   return jadikanJanji(sinkron);
 }
 
+/** Repositori sesuai sumber data: akun DEMO pada `contoh`, layanan akses dan basis data pada `api`. */
 export function repositoriMasuk(): RepositoriMasuk {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriMasukServer();
   return simpanGlobal("dad:repositori-masuk", () => buatRepositoriMasukContoh());
 }

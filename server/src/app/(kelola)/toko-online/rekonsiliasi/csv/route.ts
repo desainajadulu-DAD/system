@@ -1,6 +1,6 @@
 import { csvRekonsiliasi } from "@/modul/toko/staf";
 import { tanggalWib } from "@/umum/waktu";
-import { bacaPelakuContoh } from "../../../_umum/peran-contoh";
+import { wajibPelaku } from "../../../_umum/pelaku";
 import { repositoriTokoOnline } from "../../_data/repositori-toko-online";
 
 /**
@@ -8,7 +8,7 @@ import { repositoriTokoOnline } from "../../_data/repositori-toko-online";
  * disembunyikan di layar; isi sel sudah dijaga dari injeksi rumus spreadsheet.
  */
 export async function GET(permintaan: Request): Promise<Response> {
-  const [pelaku, url] = [await bacaPelakuContoh(), new URL(permintaan.url)];
+  const [pelaku, url] = [await wajibPelaku(), new URL(permintaan.url)];
   const diminta = url.searchParams.get("tanggal");
   const tanggal = diminta !== null && /^\d{4}-\d{2}-\d{2}$/.test(diminta) ? diminta : tanggalWib(new Date());
   const hasil = await repositoriTokoOnline().rekonsiliasi(pelaku, tanggal);
