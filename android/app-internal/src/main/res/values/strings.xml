@@ -64,6 +64,8 @@
     <string name="lainnya_asisten">Asisten AI</string>
     <string name="lainnya_data">Data</string>
     <string name="lainnya_pelanggan">Pelanggan</string>
+    <string name="lainnya_katalog">Katalog &amp; harga</string>
+    <string name="akses_katalog">Katalog hanya untuk Owner, Manager, Admin, dan Periklanan.</string>
     <string name="akses_pelanggan">Layar ini hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_kelola_pelanggan">Penambahan dan perubahan pelanggan dilakukan Admin atau Owner.</string>
     <string name="akses_khusus_owner">Layar ini hanya untuk Owner.</string>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Daftar -->
+    <string name="katalog_judul">Katalog &amp; harga</string>
+    <string name="katalog_cari">Cari produk</string>
+    <string name="katalog_cari_petunjuk">Nama atau kode, misalnya P04</string>
+    <string name="katalog_semua_jalur">Semua jalur</string>
+    <string name="katalog_semua_kategori">Semua kategori</string>
+    <string name="katalog_jalur_cetak">Jalur Cetak</string>
+    <string name="katalog_jalur_proyek">Jalur Proyek</string>
+    <string name="katalog_baris_bacaan">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="katalog_kosong_judul">Belum ada produk</string>
+    <string name="katalog_kosong_isi">Produk ditambahkan Owner atau Manager dari web manajemen.</string>
+    <string name="katalog_tidak_cocok_judul">Produk tidak ditemukan</string>
+    <string name="katalog_tidak_cocok_isi">Coba kata lain atau hapus saringan.</string>
+    <string name="katalog_hapus_saringan">Hapus saringan</string>
+    <string name="katalog_galat_daftar">Katalog gagal dimuat</string>
+
+    <!-- Keadaan harga dan status -->
+    <string name="katalog_harga_berlaku">Harga berlaku</string>
+    <string name="katalog_harga_menunggu">Menunggu Owner</string>
+    <string name="katalog_harga_penawaran">Lewat penawaran</string>
+    <string name="katalog_status_draf">Draf</string>
+    <string name="katalog_status_verifikasi">Perlu verifikasi</string>
+    <string name="katalog_status_aktif">Aktif</string>
+    <string name="katalog_status_nonaktif">Nonaktif</string>
+
+    <!-- Detail -->
+    <string name="katalog_detail_judul">Detail produk</string>
+    <string name="katalog_galat_detail">Produk gagal dimuat</string>
+    <string name="katalog_kode_kategori">%1$s · %2$s</string>
+    <string name="katalog_bagian_info">Informasi produk</string>
+    <string name="katalog_satuan_jual">Satuan jual</string>
+    <string name="katalog_estimasi">Estimasi pengerjaan</string>
+    <string name="katalog_estimasi_hari_kerja">%1$d–%2$d hari kerja</string>
+    <string name="katalog_estimasi_minggu">%1$d–%2$d minggu</string>
+    <string name="katalog_belum_diatur">Belum diatur</string>
+    <string name="katalog_catatan_sumber">Catatan sumber data</string>
+    <string name="katalog_bagian_varian">Varian</string>
+    <string name="katalog_moq">Minimal pesanan (MOQ)</string>
+    <string name="katalog_moq_isi">%1$d %2$s</string>
+    <string name="katalog_kelipatan">Kelipatan sesudah MOQ</string>
+    <string name="katalog_varian_nonaktif">Varian nonaktif</string>
+    <string name="katalog_bagian_harga">Daftar harga</string>
+    <string name="katalog_tanpa_harga_judul">Harga lewat penawaran</string>
+    <string name="katalog_tanpa_harga_isi">Produk ini belum punya harga yang disetujui Owner. Buat penawaran untuk pelanggan.</string>
+    <string name="katalog_rentang">%1$d–%2$d %3$s</string>
+    <string name="katalog_rentang_ke_atas">%1$d %2$s ke atas</string>
+    <string name="katalog_berlaku_mulai">Berlaku mulai %1$s · disetujui %2$s</string>
+    <string name="katalog_alasan_harga">Catatan harga: %1$s</string>
+
+    <!-- Kalkulator -->
+    <string name="katalog_bagian_kalkulator">Hitung harga</string>
+    <string name="katalog_pilih_varian">Varian</string>
+    <string name="katalog_lebar">Lebar (cm)</string>
+    <string name="katalog_tinggi">Tinggi (cm)</string>
+    <string name="katalog_jumlah">Jumlah (%1$s)</string>
+    <string name="katalog_jumlah_lembar">Jumlah lembar</string>
+    <string name="katalog_petunjuk_moq">Minimal %1$d %2$s</string>
+    <string name="katalog_isi_untuk_hitung">Isi ukuran dan jumlah untuk melihat harga.</string>
+    <string name="katalog_total">Perkiraan total</string>
+    <string name="katalog_rincian_jumlah">%1$s × %2$s</string>
+    <string name="katalog_rincian_luas">%1$s m² × %2$s per m²</string>
+    <string name="katalog_pembulatan">Pembulatan sementara ke rupiah terdekat, menunggu keputusan Owner (N4).</string>
+    <string name="katalog_kalkulator_penawaran">Kalkulator tidak menghitung produk tanpa harga resmi.</string>
+
+    <!-- Galat -->
+    <string name="katalog_galat_jaringan">Tidak tersambung ke server. Periksa internet lalu coba lagi.</string>
+    <string name="katalog_galat_umum">Terjadi kesalahan. Coba lagi.</string>
+</resources>

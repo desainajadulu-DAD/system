@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.TemaDad
 import id.desainajadulu.internal.navigasi.PeranInternal
@@ -43,7 +44,8 @@ class LayarLainnyaTest {
     fun `judul bagian Akun ditandai sebagai judul untuk pembaca layar`() {
         val pengguna = Pengguna(id = "u-1", nama = "Surya Contoh", peran = "OWNER")
         aturan.setContent { TemaDad { LayarLainnya(pengguna, PeranInternal.OWNER, onKeluarAkun = {}) } }
-        aturan.onNode(hasText("Akun") and isHeading()).assertIsDisplayed()
+        // Menu Lainnya Owner makin panjang (Data, Alat Owner), jadi judul Akun digulir dulu ke layar.
+        aturan.onNode(hasText("Akun") and isHeading()).performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -70,6 +72,32 @@ class LayarLainnyaTest {
         listOf(PeranInternal.DESAINER, PeranInternal.PRODUKSI, PeranInternal.KEPALA_PRODUKSI).forEach {
             peran = it
             aturan.onAllNodesWithText("Pelanggan").assertCountEquals(0)
+        }
+    }
+
+    @Test
+    fun `Periklanan melihat Katalog tetapi tidak melihat Pelanggan`() {
+        var dibuka = false
+        val pengguna = Pengguna(id = "u-4", nama = "Citra Contoh", peran = "PERIKLANAN")
+        aturan.setContent {
+            TemaDad {
+                LayarLainnya(pengguna, PeranInternal.PERIKLANAN, onKeluarAkun = {}, onBukaKatalog = { dibuka = true })
+            }
+        }
+        aturan.onAllNodesWithText("Pelanggan").assertCountEquals(0)
+        aturan.onNodeWithText("Katalog & harga").performClick()
+        assertTrue(dibuka)
+    }
+
+    @Test
+    fun `Desainer dan Produksi tidak melihat menu Katalog`() {
+        var peran by mutableStateOf(PeranInternal.DESAINER)
+        val pengguna = Pengguna(id = "u-5", nama = "Budi Contoh", peran = "DESAINER")
+        aturan.setContent { TemaDad { LayarLainnya(pengguna, peran, onKeluarAkun = {}) } }
+        listOf(PeranInternal.DESAINER, PeranInternal.PRODUKSI, PeranInternal.KEPALA_PRODUKSI).forEach {
+            peran = it
+            aturan.onAllNodesWithText("Katalog & harga").assertCountEquals(0)
+            aturan.onAllNodesWithText("Data").assertCountEquals(0)
         }
     }
 }

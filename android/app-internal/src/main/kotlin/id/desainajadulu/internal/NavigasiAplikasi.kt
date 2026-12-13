@@ -22,6 +22,7 @@ import id.desainajadulu.internal.navigasi.KerangkaAplikasi
 import id.desainajadulu.internal.navigasi.PeranInternal
 import id.desainajadulu.internal.navigasi.Rute
 import id.desainajadulu.internal.navigasi.grafPesanan
+import id.desainajadulu.internal.navigasi.layarKatalog
 import id.desainajadulu.internal.navigasi.layarPelanggan
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
@@ -70,7 +71,8 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                         peran,
                         onKeluarAkun,
                         onBukaAsisten = { pengendali.navigate(Rute.ASISTEN) },
-                        onBukaPelanggan = { pengendali.navigate(Rute.DAFTAR_PELANGGAN) }
+                        onBukaPelanggan = { pengendali.navigate(Rute.DAFTAR_PELANGGAN) },
+                        onBukaKatalog = { pengendali.navigate(Rute.DAFTAR_KATALOG) }
                     )
                 }
                 // Hanya Owner; peran lain tidak punya pintu masuk dan rute ini menolak mereka.
@@ -89,6 +91,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                     }
                 }
                 layarPelanggan(pengendali, peran, tampilkanPesan)
+                layarKatalog(pengendali, peran)
             }
         }
     }

@@ -30,6 +30,9 @@ object Rute {
     const val PELANGGAN_BARU = "lainnya/pelanggan-baru"
     const val DETAIL_PELANGGAN = "lainnya/pelanggan/{$ARG_ID}"
     const val UBAH_PELANGGAN = "lainnya/pelanggan/{$ARG_ID}/ubah"
+    const val ARG_KODE = "kode"
+    const val DAFTAR_KATALOG = "lainnya/katalog"
+    const val DETAIL_KATALOG = "lainnya/katalog/{$ARG_KODE}"
 
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 
@@ -38,6 +41,8 @@ object Rute {
     fun detailPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}"
 
     fun ubahPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}/ubah"
+
+    fun detailKatalog(kode: String): String = "lainnya/katalog/${Uri.encode(kode)}"
 }
 
 /**

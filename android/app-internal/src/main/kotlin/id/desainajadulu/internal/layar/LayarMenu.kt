@@ -42,6 +42,7 @@ import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
+import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
 import id.desainajadulu.internal.navigasi.PeranInternal
 import java.time.Instant
@@ -107,7 +108,8 @@ fun LayarLainnya(
     peran: PeranInternal?,
     onKeluarAkun: () -> Unit,
     onBukaAsisten: () -> Unit = {},
-    onBukaPelanggan: () -> Unit = {}
+    onBukaPelanggan: () -> Unit = {},
+    onBukaKatalog: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -118,9 +120,15 @@ fun LayarLainnya(
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            // Pelanggan untuk Owner, Manager (hanya melihat, keputusan N33), dan Admin.
-            if (peran in PERAN_LIHAT_PELANGGAN) {
+            // Katalog untuk peran yang boleh membaca master produk di server; pelanggan untuk Owner, Manager
+            // (hanya melihat, keputusan N33), dan Admin.
+            if (peran in PERAN_LIHAT_KATALOG || peran in PERAN_LIHAT_PELANGGAN) {
                 JudulBagian(stringResource(R.string.lainnya_data))
+            }
+            if (peran in PERAN_LIHAT_KATALOG) {
+                BarisMenu(R.drawable.ikon_katalog, stringResource(R.string.lainnya_katalog), onBukaKatalog)
+            }
+            if (peran in PERAN_LIHAT_PELANGGAN) {
                 BarisMenu(R.drawable.ikon_pelanggan, stringResource(R.string.lainnya_pelanggan), onBukaPelanggan)
             }
             // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
