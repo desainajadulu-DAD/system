@@ -1,0 +1,59 @@
+{
+  "pelanggan": [
+    {
+      "id": "plg-contoh-01",
+      "nama": "Sari Wulandari",
+      "namaUsaha": "Kedai Kopi Sari",
+      "whatsapp": "6281200001001",
+      "jenis": "UMKM",
+      "sumber": "IG",
+      "jumlahPesanan": 1,
+      "saldoRp": 25000,
+      "terakhirTransaksi": "2026-12-10T14:20:00+07:00"
+    },
+    {
+      "id": "plg-contoh-02",
+      "nama": "Budi Santoso",
+      "namaUsaha": null,
+      "whatsapp": "6281200001002",
+      "jenis": "PERORANGAN",
+      "sumber": "DATANG_LANGSUNG",
+      "jumlahPesanan": 0,
+      "saldoRp": 0,
+      "terakhirTransaksi": null
+    },
+    {
+      "id": "plg-contoh-03",
+      "nama": "Dewi Lestari",
+      "namaUsaha": "SD Contoh Tebing Tinggi",
+      "whatsapp": "6281200001003",
+      "jenis": "KORPORAT",
+      "sumber": "REKOMENDASI",
+      "jumlahPesanan": 0,
+      "saldoRp": 0,
+      "terakhirTransaksi": null
+    },
+    {
+      "id": "plg-contoh-04",
+      "nama": "Rahmat Hidayat",
+      "namaUsaha": "Bengkel Las Contoh",
+      "whatsapp": "6281200001004",
+      "jenis": "UMKM",
+      "sumber": "GMAPS",
+      "jumlahPesanan": 0,
+      "saldoRp": 0,
+      "terakhirTransaksi": null
+    },
+    {
+      "id": "plg-contoh-05",
+      "nama": "Putri Rahayu",
+      "namaUsaha": null,
+      "whatsapp": "6281200001005",
+      "jenis": "PERORANGAN",
+      "sumber": "TT",
+      "jumlahPesanan": 0,
+      "saldoRp": 0,
+      "terakhirTransaksi": null
+    }
+  ]
+}

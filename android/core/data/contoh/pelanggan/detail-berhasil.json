@@ -1,0 +1,80 @@
+{
+  "pelanggan": {
+    "id": "plg-contoh-01",
+    "nama": "Sari Wulandari",
+    "namaUsaha": "Kedai Kopi Sari",
+    "whatsapp": "6281200001001",
+    "jenis": "UMKM",
+    "sumber": "IG",
+    "jumlahPesanan": 1,
+    "saldoRp": 25000,
+    "terakhirTransaksi": "2026-12-10T14:20:00+07:00",
+    "dibuat": "2026-11-02T10:05:00+07:00",
+    "diubah": "2026-12-10T14:20:00+07:00",
+    "alamat": [
+      {
+        "id": "alm-contoh-01",
+        "label": "PASANG",
+        "alamat": "Jl. Contoh Raya No. 12, Tebing Tinggi",
+        "tautanMaps": "https://www.google.com/maps/place/Kedai+Kopi+Sari/@3.3270000,99.1600000,17z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d3.3285099!4d99.1625126",
+        "titik": {
+          "lintang": 3.32851,
+          "bujur": 99.162513
+        }
+      },
+      {
+        "id": "alm-contoh-02",
+        "label": "KIRIM",
+        "alamat": "Gg. Contoh No. 3, Tebing Tinggi",
+        "tautanMaps": "https://maps.app.goo.gl/ContohTautanPendek1",
+        "titik": null
+      }
+    ],
+    "izin": {
+      "promosiWhatsapp": {
+        "aktif": true,
+        "diubahPada": "2026-11-02T10:05:00+07:00",
+        "sumber": "STAF"
+      },
+      "portofolio": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      }
+    },
+    "riwayat": [
+      {
+        "jenis": "PEMBAYARAN",
+        "nomor": "DEMO-BYR-0044",
+        "waktu": "2026-12-10T14:20:00+07:00",
+        "ringkasan": "DP pesanan DEMO-PSN-0031 lewat transfer; kelebihan masuk saldo",
+        "nilaiRp": 775000,
+        "status": "Terverifikasi"
+      },
+      {
+        "jenis": "PESANAN",
+        "nomor": "DEMO-PSN-0031",
+        "waktu": "2026-12-09T16:00:00+07:00",
+        "ringkasan": "Neon box dan papan nama kedai",
+        "nilaiRp": 1500000,
+        "status": "Menunggu DP"
+      },
+      {
+        "jenis": "PENAWARAN",
+        "nomor": "DEMO-PNW-0012",
+        "waktu": "2026-12-05T11:30:00+07:00",
+        "ringkasan": "Neon box dan papan nama kedai, versi 2",
+        "nilaiRp": 1500000,
+        "status": "Disetujui"
+      },
+      {
+        "jenis": "KOMPLAIN",
+        "nomor": "DEMO-KMP-0003",
+        "waktu": "2026-11-20T09:00:00+07:00",
+        "ringkasan": "Warna stiker menu kurang terang; dicetak ulang",
+        "nilaiRp": null,
+        "status": "Selesai"
+      }
+    ]
+  }
+}

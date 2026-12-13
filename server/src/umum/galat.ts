@@ -51,6 +51,12 @@ const KATALOG_GALAT = {
     pesan: "Anda tidak bisa memblokir, menonaktifkan, atau mengubah peran akun Anda sendiri.",
   },
   STATUS_AKUN_TIDAK_SESUAI: { status: 409, pesan: "Status akun saat ini tidak memungkinkan tindakan ini." },
+
+  // Pelanggan (PLG-02, TASK-025a).
+  NOMOR_WA_SUDAH_TERDAFTAR: {
+    status: 409,
+    pesan: "Nomor WhatsApp ini sudah terdaftar atas pelanggan lain. Buka data pelanggan yang lama.",
+  },
   PERSETUJUAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Permintaan ini sudah diputuskan sebelumnya." },
   TIDAK_BOLEH_MENYETUJUI_SENDIRI: {
     status: 403,

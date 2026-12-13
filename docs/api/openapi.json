@@ -44,6 +44,9 @@
     },
     {
       "name": "master"
+    },
+    {
+      "name": "pelanggan"
     }
   ],
   "paths": {
@@ -42094,6 +42097,2200 @@
                     "kunciIdempotensi": "6c1f0a52-3d7e-4b8a-9f21-0a1b2c3d4e56",
                     "keputusan": "SETUJUI",
                     "catatan": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pelanggan": {
+      "get": {
+        "operationId": "daftarPelanggan",
+        "summary": "Daftar pelanggan dengan pencarian",
+        "tags": [
+          "pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar pelanggan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pelanggan": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nama": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "namaUsaha": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "whatsapp": {
+                            "type": "string",
+                            "pattern": "^(08|628)\\d{8,13}$"
+                          },
+                          "jenis": {
+                            "type": "string",
+                            "enum": [
+                              "PERORANGAN",
+                              "UMKM",
+                              "KORPORAT"
+                            ]
+                          },
+                          "sumber": {
+                            "type": "string",
+                            "enum": [
+                              "DATANG_LANGSUNG",
+                              "WA",
+                              "GMAPS",
+                              "IG",
+                              "TT",
+                              "FB",
+                              "YT",
+                              "SITUS",
+                              "TOKOPEDIA",
+                              "REKOMENDASI",
+                              "LAINNYA"
+                            ]
+                          },
+                          "jumlahPesanan": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "saldoRp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "terakhirTransaksi": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nama",
+                          "namaUsaha",
+                          "whatsapp",
+                          "jenis",
+                          "sumber",
+                          "jumlahPesanan",
+                          "saldoRp",
+                          "terakhirTransaksi"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "pelanggan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pelanggan": [
+                        {
+                          "id": "plg-contoh-01",
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari",
+                          "whatsapp": "6281200001001",
+                          "jenis": "UMKM",
+                          "sumber": "IG",
+                          "jumlahPesanan": 1,
+                          "saldoRp": 25000,
+                          "terakhirTransaksi": "2026-12-10T14:20:00+07:00"
+                        },
+                        {
+                          "id": "plg-contoh-02",
+                          "nama": "Budi Santoso",
+                          "namaUsaha": null,
+                          "whatsapp": "6281200001002",
+                          "jenis": "PERORANGAN",
+                          "sumber": "DATANG_LANGSUNG",
+                          "jumlahPesanan": 0,
+                          "saldoRp": 0,
+                          "terakhirTransaksi": null
+                        },
+                        {
+                          "id": "plg-contoh-03",
+                          "nama": "Dewi Lestari",
+                          "namaUsaha": "SD Contoh Tebing Tinggi",
+                          "whatsapp": "6281200001003",
+                          "jenis": "KORPORAT",
+                          "sumber": "REKOMENDASI",
+                          "jumlahPesanan": 0,
+                          "saldoRp": 0,
+                          "terakhirTransaksi": null
+                        },
+                        {
+                          "id": "plg-contoh-04",
+                          "nama": "Rahmat Hidayat",
+                          "namaUsaha": "Bengkel Las Contoh",
+                          "whatsapp": "6281200001004",
+                          "jenis": "UMKM",
+                          "sumber": "GMAPS",
+                          "jumlahPesanan": 0,
+                          "saldoRp": 0,
+                          "terakhirTransaksi": null
+                        },
+                        {
+                          "id": "plg-contoh-05",
+                          "nama": "Putri Rahayu",
+                          "namaUsaha": null,
+                          "whatsapp": "6281200001005",
+                          "jenis": "PERORANGAN",
+                          "sumber": "TT",
+                          "jumlahPesanan": 0,
+                          "saldoRp": 0,
+                          "terakhirTransaksi": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akses-ditolak": {
+                    "value": {
+                      "kode": "AKSES_DITOLAK",
+                      "pesan": "Peran Anda tidak boleh membuka atau mengubah data ini."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cari",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "jenis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PERORANGAN",
+                "UMKM",
+                "KORPORAT"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "buatPelanggan",
+        "summary": "Tambah pelanggan baru",
+        "tags": [
+          "pelanggan"
+        ],
+        "responses": {
+          "201": {
+            "description": "Pelanggan dibuat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pelanggan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "namaUsaha": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "whatsapp": {
+                          "type": "string",
+                          "pattern": "^(08|628)\\d{8,13}$"
+                        },
+                        "jenis": {
+                          "type": "string",
+                          "enum": [
+                            "PERORANGAN",
+                            "UMKM",
+                            "KORPORAT"
+                          ]
+                        },
+                        "sumber": {
+                          "type": "string",
+                          "enum": [
+                            "DATANG_LANGSUNG",
+                            "WA",
+                            "GMAPS",
+                            "IG",
+                            "TT",
+                            "FB",
+                            "YT",
+                            "SITUS",
+                            "TOKOPEDIA",
+                            "REKOMENDASI",
+                            "LAINNYA"
+                          ]
+                        },
+                        "jumlahPesanan": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "saldoRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "terakhirTransaksi": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuat": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "diubah": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "alamat": {
+                          "maxItems": 5,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "label": {
+                                "type": "string",
+                                "enum": [
+                                  "KIRIM",
+                                  "PASANG"
+                                ]
+                              },
+                              "alamat": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "tautanMaps": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "titik": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lintang": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "bujur": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      }
+                                    },
+                                    "required": [
+                                      "lintang",
+                                      "bujur"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "alamat",
+                              "tautanMaps",
+                              "titik"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "izin": {
+                          "type": "object",
+                          "properties": {
+                            "promosiWhatsapp": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "portofolio": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "promosiWhatsapp",
+                            "portofolio"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "riwayat": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "PENAWARAN",
+                                  "PESANAN",
+                                  "PEMBAYARAN",
+                                  "KOMPLAIN"
+                                ]
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "waktu": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "ringkasan": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "nilaiRp": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 60
+                              }
+                            },
+                            "required": [
+                              "jenis",
+                              "nomor",
+                              "waktu",
+                              "ringkasan",
+                              "nilaiRp",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nama",
+                        "namaUsaha",
+                        "whatsapp",
+                        "jenis",
+                        "sumber",
+                        "jumlahPesanan",
+                        "saldoRp",
+                        "terakhirTransaksi",
+                        "dibuat",
+                        "diubah",
+                        "alamat",
+                        "izin",
+                        "riwayat"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "pelanggan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pelanggan": {
+                        "id": "plg-contoh-06",
+                        "nama": "Andi Pratama",
+                        "namaUsaha": "Warung Contoh Andi",
+                        "whatsapp": "6281200001006",
+                        "jenis": "UMKM",
+                        "sumber": "FB",
+                        "jumlahPesanan": 0,
+                        "saldoRp": 0,
+                        "terakhirTransaksi": null,
+                        "dibuat": "2026-12-13T09:30:00+07:00",
+                        "diubah": "2026-12-13T09:30:00+07:00",
+                        "alamat": [
+                          {
+                            "id": "alm-contoh-06",
+                            "label": "PASANG",
+                            "alamat": "Jl. Contoh Baru No. 7, Tebing Tinggi",
+                            "tautanMaps": "https://www.google.com/maps/@3.3301500,99.1550200,18z",
+                            "titik": {
+                              "lintang": 3.33015,
+                              "bujur": 99.15502
+                            }
+                          }
+                        ],
+                        "izin": {
+                          "promosiWhatsapp": {
+                            "aktif": true,
+                            "diubahPada": "2026-12-13T09:30:00+07:00",
+                            "sumber": "STAF"
+                          },
+                          "portofolio": {
+                            "aktif": false,
+                            "diubahPada": null,
+                            "sumber": null
+                          }
+                        },
+                        "riwayat": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: NOMOR_WA_SUDAH_TERDAFTAR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "NOMOR_WA_SUDAH_TERDAFTAR"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "nomor-terdaftar": {
+                    "value": {
+                      "kode": "NOMOR_WA_SUDAH_TERDAFTAR",
+                      "pesan": "Nomor WhatsApp ini sudah terdaftar atas pelanggan lain. Buka data pelanggan yang lama."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "nama": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "namaUsaha": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "whatsapp": {
+                    "type": "string",
+                    "pattern": "^(08|628)\\d{8,13}$"
+                  },
+                  "jenis": {
+                    "type": "string",
+                    "enum": [
+                      "PERORANGAN",
+                      "UMKM",
+                      "KORPORAT"
+                    ]
+                  },
+                  "sumber": {
+                    "type": "string",
+                    "enum": [
+                      "DATANG_LANGSUNG",
+                      "WA",
+                      "GMAPS",
+                      "IG",
+                      "TT",
+                      "FB",
+                      "YT",
+                      "SITUS",
+                      "TOKOPEDIA",
+                      "REKOMENDASI",
+                      "LAINNYA"
+                    ]
+                  },
+                  "alamat": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "enum": [
+                            "KIRIM",
+                            "PASANG"
+                          ]
+                        },
+                        "alamat": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "tautanMaps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 2000
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "alamat",
+                        "tautanMaps"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "izin": {
+                    "type": "object",
+                    "properties": {
+                      "promosiWhatsapp": {
+                        "type": "boolean"
+                      },
+                      "portofolio": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "promosiWhatsapp",
+                      "portofolio"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "nama",
+                  "namaUsaha",
+                  "whatsapp",
+                  "jenis",
+                  "sumber",
+                  "alamat",
+                  "izin"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "3b9f2c4e-7d1a-4e5b-8c6f-2a1d0e9b7c55",
+                    "nama": "Andi Pratama",
+                    "namaUsaha": "Warung Contoh Andi",
+                    "whatsapp": "081200001006",
+                    "jenis": "UMKM",
+                    "sumber": "FB",
+                    "alamat": [
+                      {
+                        "label": "PASANG",
+                        "alamat": "Jl. Contoh Baru No. 7, Tebing Tinggi",
+                        "tautanMaps": "https://www.google.com/maps/@3.3301500,99.1550200,18z"
+                      }
+                    ],
+                    "izin": {
+                      "promosiWhatsapp": true,
+                      "portofolio": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pelanggan/cek-whatsapp": {
+      "get": {
+        "operationId": "cekWhatsappPelanggan",
+        "summary": "Periksa nomor WhatsApp sebelum menyimpan pelanggan",
+        "tags": [
+          "pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Pemilik nomor, atau null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "terdaftar": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "terdaftar"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "terdaftar": {
+                    "value": {
+                      "terdaftar": {
+                        "id": "plg-contoh-01",
+                        "nama": "Sari Wulandari"
+                      }
+                    }
+                  },
+                  "belum-terdaftar": {
+                    "value": {
+                      "terdaftar": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "nomor",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(08|628)\\d{8,13}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pelanggan/{id}": {
+      "get": {
+        "operationId": "detailPelanggan",
+        "summary": "Rincian pelanggan beserta riwayatnya",
+        "tags": [
+          "pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Rincian pelanggan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pelanggan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "namaUsaha": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "whatsapp": {
+                          "type": "string",
+                          "pattern": "^(08|628)\\d{8,13}$"
+                        },
+                        "jenis": {
+                          "type": "string",
+                          "enum": [
+                            "PERORANGAN",
+                            "UMKM",
+                            "KORPORAT"
+                          ]
+                        },
+                        "sumber": {
+                          "type": "string",
+                          "enum": [
+                            "DATANG_LANGSUNG",
+                            "WA",
+                            "GMAPS",
+                            "IG",
+                            "TT",
+                            "FB",
+                            "YT",
+                            "SITUS",
+                            "TOKOPEDIA",
+                            "REKOMENDASI",
+                            "LAINNYA"
+                          ]
+                        },
+                        "jumlahPesanan": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "saldoRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "terakhirTransaksi": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuat": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "diubah": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "alamat": {
+                          "maxItems": 5,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "label": {
+                                "type": "string",
+                                "enum": [
+                                  "KIRIM",
+                                  "PASANG"
+                                ]
+                              },
+                              "alamat": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "tautanMaps": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "titik": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lintang": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "bujur": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      }
+                                    },
+                                    "required": [
+                                      "lintang",
+                                      "bujur"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "alamat",
+                              "tautanMaps",
+                              "titik"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "izin": {
+                          "type": "object",
+                          "properties": {
+                            "promosiWhatsapp": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "portofolio": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "promosiWhatsapp",
+                            "portofolio"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "riwayat": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "PENAWARAN",
+                                  "PESANAN",
+                                  "PEMBAYARAN",
+                                  "KOMPLAIN"
+                                ]
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "waktu": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "ringkasan": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "nilaiRp": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 60
+                              }
+                            },
+                            "required": [
+                              "jenis",
+                              "nomor",
+                              "waktu",
+                              "ringkasan",
+                              "nilaiRp",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nama",
+                        "namaUsaha",
+                        "whatsapp",
+                        "jenis",
+                        "sumber",
+                        "jumlahPesanan",
+                        "saldoRp",
+                        "terakhirTransaksi",
+                        "dibuat",
+                        "diubah",
+                        "alamat",
+                        "izin",
+                        "riwayat"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "pelanggan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pelanggan": {
+                        "id": "plg-contoh-01",
+                        "nama": "Sari Wulandari",
+                        "namaUsaha": "Kedai Kopi Sari",
+                        "whatsapp": "6281200001001",
+                        "jenis": "UMKM",
+                        "sumber": "IG",
+                        "jumlahPesanan": 1,
+                        "saldoRp": 25000,
+                        "terakhirTransaksi": "2026-12-10T14:20:00+07:00",
+                        "dibuat": "2026-11-02T10:05:00+07:00",
+                        "diubah": "2026-12-10T14:20:00+07:00",
+                        "alamat": [
+                          {
+                            "id": "alm-contoh-01",
+                            "label": "PASANG",
+                            "alamat": "Jl. Contoh Raya No. 12, Tebing Tinggi",
+                            "tautanMaps": "https://www.google.com/maps/place/Kedai+Kopi+Sari/@3.3270000,99.1600000,17z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d3.3285099!4d99.1625126",
+                            "titik": {
+                              "lintang": 3.32851,
+                              "bujur": 99.162513
+                            }
+                          },
+                          {
+                            "id": "alm-contoh-02",
+                            "label": "KIRIM",
+                            "alamat": "Gg. Contoh No. 3, Tebing Tinggi",
+                            "tautanMaps": "https://maps.app.goo.gl/ContohTautanPendek1",
+                            "titik": null
+                          }
+                        ],
+                        "izin": {
+                          "promosiWhatsapp": {
+                            "aktif": true,
+                            "diubahPada": "2026-11-02T10:05:00+07:00",
+                            "sumber": "STAF"
+                          },
+                          "portofolio": {
+                            "aktif": false,
+                            "diubahPada": null,
+                            "sumber": null
+                          }
+                        },
+                        "riwayat": [
+                          {
+                            "jenis": "PEMBAYARAN",
+                            "nomor": "DEMO-BYR-0044",
+                            "waktu": "2026-12-10T14:20:00+07:00",
+                            "ringkasan": "DP pesanan DEMO-PSN-0031 lewat transfer; kelebihan masuk saldo",
+                            "nilaiRp": 775000,
+                            "status": "Terverifikasi"
+                          },
+                          {
+                            "jenis": "PESANAN",
+                            "nomor": "DEMO-PSN-0031",
+                            "waktu": "2026-12-09T16:00:00+07:00",
+                            "ringkasan": "Neon box dan papan nama kedai",
+                            "nilaiRp": 1500000,
+                            "status": "Menunggu DP"
+                          },
+                          {
+                            "jenis": "PENAWARAN",
+                            "nomor": "DEMO-PNW-0012",
+                            "waktu": "2026-12-05T11:30:00+07:00",
+                            "ringkasan": "Neon box dan papan nama kedai, versi 2",
+                            "nilaiRp": 1500000,
+                            "status": "Disetujui"
+                          },
+                          {
+                            "jenis": "KOMPLAIN",
+                            "nomor": "DEMO-KMP-0003",
+                            "waktu": "2026-11-20T09:00:00+07:00",
+                            "ringkasan": "Warna stiker menu kurang terang; dicetak ulang",
+                            "nilaiRp": null,
+                            "status": "Selesai"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Data yang dicari tidak ditemukan."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "ubahPelanggan",
+        "summary": "Ubah data pelanggan",
+        "tags": [
+          "pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Pelanggan diperbarui",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pelanggan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nama": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "namaUsaha": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "whatsapp": {
+                          "type": "string",
+                          "pattern": "^(08|628)\\d{8,13}$"
+                        },
+                        "jenis": {
+                          "type": "string",
+                          "enum": [
+                            "PERORANGAN",
+                            "UMKM",
+                            "KORPORAT"
+                          ]
+                        },
+                        "sumber": {
+                          "type": "string",
+                          "enum": [
+                            "DATANG_LANGSUNG",
+                            "WA",
+                            "GMAPS",
+                            "IG",
+                            "TT",
+                            "FB",
+                            "YT",
+                            "SITUS",
+                            "TOKOPEDIA",
+                            "REKOMENDASI",
+                            "LAINNYA"
+                          ]
+                        },
+                        "jumlahPesanan": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "saldoRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "terakhirTransaksi": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuat": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "diubah": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "alamat": {
+                          "maxItems": 5,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "label": {
+                                "type": "string",
+                                "enum": [
+                                  "KIRIM",
+                                  "PASANG"
+                                ]
+                              },
+                              "alamat": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "tautanMaps": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "titik": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lintang": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "bujur": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      }
+                                    },
+                                    "required": [
+                                      "lintang",
+                                      "bujur"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "alamat",
+                              "tautanMaps",
+                              "titik"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "izin": {
+                          "type": "object",
+                          "properties": {
+                            "promosiWhatsapp": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "portofolio": {
+                              "type": "object",
+                              "properties": {
+                                "aktif": {
+                                  "type": "boolean"
+                                },
+                                "diubahPada": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "sumber": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "CHECKOUT",
+                                        "PERMINTAAN_PENAWARAN",
+                                        "AKUN",
+                                        "STAF"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aktif",
+                                "diubahPada",
+                                "sumber"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "promosiWhatsapp",
+                            "portofolio"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "riwayat": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "PENAWARAN",
+                                  "PESANAN",
+                                  "PEMBAYARAN",
+                                  "KOMPLAIN"
+                                ]
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "waktu": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "ringkasan": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "nilaiRp": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 60
+                              }
+                            },
+                            "required": [
+                              "jenis",
+                              "nomor",
+                              "waktu",
+                              "ringkasan",
+                              "nilaiRp",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nama",
+                        "namaUsaha",
+                        "whatsapp",
+                        "jenis",
+                        "sumber",
+                        "jumlahPesanan",
+                        "saldoRp",
+                        "terakhirTransaksi",
+                        "dibuat",
+                        "diubah",
+                        "alamat",
+                        "izin",
+                        "riwayat"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "pelanggan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pelanggan": {
+                        "id": "plg-contoh-02",
+                        "nama": "Budi Santoso",
+                        "namaUsaha": "Fotokopi Contoh Budi",
+                        "whatsapp": "6281200001002",
+                        "jenis": "UMKM",
+                        "sumber": "DATANG_LANGSUNG",
+                        "jumlahPesanan": 0,
+                        "saldoRp": 0,
+                        "terakhirTransaksi": null,
+                        "dibuat": "2026-12-01T08:45:00+07:00",
+                        "diubah": "2026-12-13T10:00:00+07:00",
+                        "alamat": [
+                          {
+                            "id": "alm-contoh-07",
+                            "label": "KIRIM",
+                            "alamat": "Jl. Contoh Lama No. 21, Tebing Tinggi",
+                            "tautanMaps": null,
+                            "titik": null
+                          }
+                        ],
+                        "izin": {
+                          "promosiWhatsapp": {
+                            "aktif": false,
+                            "diubahPada": null,
+                            "sumber": null
+                          },
+                          "portofolio": {
+                            "aktif": true,
+                            "diubahPada": "2026-12-13T10:00:00+07:00",
+                            "sumber": "STAF"
+                          }
+                        },
+                        "riwayat": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: NOMOR_WA_SUDAH_TERDAFTAR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "NOMOR_WA_SUDAH_TERDAFTAR"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nama": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "namaUsaha": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "whatsapp": {
+                    "type": "string",
+                    "pattern": "^(08|628)\\d{8,13}$"
+                  },
+                  "jenis": {
+                    "type": "string",
+                    "enum": [
+                      "PERORANGAN",
+                      "UMKM",
+                      "KORPORAT"
+                    ]
+                  },
+                  "sumber": {
+                    "type": "string",
+                    "enum": [
+                      "DATANG_LANGSUNG",
+                      "WA",
+                      "GMAPS",
+                      "IG",
+                      "TT",
+                      "FB",
+                      "YT",
+                      "SITUS",
+                      "TOKOPEDIA",
+                      "REKOMENDASI",
+                      "LAINNYA"
+                    ]
+                  },
+                  "alamat": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "enum": [
+                            "KIRIM",
+                            "PASANG"
+                          ]
+                        },
+                        "alamat": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "tautanMaps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 2000
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "alamat",
+                        "tautanMaps"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "izin": {
+                    "type": "object",
+                    "properties": {
+                      "promosiWhatsapp": {
+                        "type": "boolean"
+                      },
+                      "portofolio": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "promosiWhatsapp",
+                      "portofolio"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "nama",
+                  "namaUsaha",
+                  "whatsapp",
+                  "jenis",
+                  "sumber",
+                  "alamat",
+                  "izin"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "nama": "Budi Santoso",
+                    "namaUsaha": "Fotokopi Contoh Budi",
+                    "whatsapp": "081200001002",
+                    "jenis": "UMKM",
+                    "sumber": "DATANG_LANGSUNG",
+                    "alamat": [
+                      {
+                        "label": "KIRIM",
+                        "alamat": "Jl. Contoh Lama No. 21, Tebing Tinggi",
+                        "tautanMaps": null
+                      }
+                    ],
+                    "izin": {
+                      "promosiWhatsapp": false,
+                      "portofolio": true
+                    }
                   }
                 }
               }
