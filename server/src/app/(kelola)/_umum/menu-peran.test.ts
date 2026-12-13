@@ -47,7 +47,15 @@ describe("menu bilah samping per peran", () => {
     }
   });
 
-  it("Admin memegang pelanggan, penawaran, kasir, dan pencatatan pembayaran", () => {
+  // TASK-023, keputusan N30: katalog dibuka Owner, Manager, Admin, dan Periklanan.
+  it("Katalog dan harga untuk Owner, Manager, Admin, Periklanan", () => {
+    const boleh = new Set(["OWNER", "MANAGER", "ADMIN", "PERIKLANAN"]);
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "katalog"), peran).toBe(boleh.has(peran));
+    }
+  });
+
+    it("Admin memegang pelanggan, penawaran, kasir, dan pencatatan pembayaran", () => {
     for (const kode of ["pelanggan", "penawaran", "kasir", "pembayaran"] as const) {
       expect(punyaAkses("ADMIN", kode)).toBe(true);
     }

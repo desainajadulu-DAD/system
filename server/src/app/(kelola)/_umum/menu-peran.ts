@@ -110,7 +110,9 @@ const MENU_PERAN: Record<Exclude<PeranInternal, "OWNER">, readonly KodeModul[]> 
   // Toko online: Manager memverifikasi pembayaran online dan menutup kasus (alur-pembayaran bagian 1).
   // Member dan CRM: Manager melihat pelanggan dan menyusun draf kampanye (keputusan T9); aturan program dan
   // persetujuan kampanye tetap Owner.
-  MANAGER: ["beranda", "pesanan", "toko-online", "member-crm", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
+  // Katalog dan harga (TASK-023, keputusan N30): Manager mengubah data produk dan mengajukan harga; aktivasi dan
+  // persetujuan harga tetap Owner.
+  MANAGER: ["beranda", "pesanan", "toko-online", "member-crm", "katalog", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
   // Pelanggan, penawaran (butuh kalkulator di katalog), kasir, pencatatan pembayaran, SPK, QC dan serah terima printshop.
   ADMIN: [
     "beranda",

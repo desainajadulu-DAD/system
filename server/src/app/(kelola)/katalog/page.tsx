@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense, type ReactNode } from "react";
+import { ChipWarna, Kartu } from "@/komponen/Kartu";
+import { KerangkaMemuat, LayarGalat } from "@/komponen/KeadaanLayar";
+import { Tabel, type KolomTabel } from "@/komponen/Tabel";
+import { waktuSingkat } from "@/komponen/format-waktu";
+import type { JalurProduk, RingkasanProduk, UsulanHarga } from "@/kontrak/master/kontrak";
+import { LABEL_STATUS_PRODUK, teksEstimasi } from "@/modul/master/katalog";
+import { JagaAkses } from "../_umum/JagaAkses";
+import { KepalaHalaman } from "../_umum/KepalaHalaman";
+import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import {
+  BELUM_DIATUR,
+  LABEL_KEADAAN_HARGA,
+  ringkasMoq,
+  WARNA_KEADAAN_HARGA,
+  WARNA_STATUS_PRODUK,
+} from "./_data/label-katalog";
+import { repositoriKatalog } from "./_data/repositori-katalog";
+import gaya from "../_umum/layar.module.css";
+import gayaKatalog from "./katalog.module.css";
+
+export const metadata: Metadata = { title: "Katalog dan harga · Sistem DAD" };
+
+type PropsHalaman = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+type Saringan = "semua" | JalurProduk;
+
+const SARINGAN: readonly { kode: Saringan; label: string }[] = [
+  { kode: "semua", label: "Semua" },
+  { kode: "CETAK", label: "Jalur Cetak" },
+  { kode: "PROYEK", label: "Jalur Proyek" },
+];
+
+const KOLOM: KolomTabel[] = ["Produk", "Satuan jual", "MOQ per varian", "Estimasi", "Harga", "Checklist", "Status"].map(
+  (judul) => ({ kunci: judul, judul }),
+);
+
+function bacaSaringan(nilai: string | string[] | undefined): Saringan {
+  return nilai === "CETAK" || nilai === "PROYEK" ? nilai : "semua";
+}
+
+function Belum({ teks }: { teks: string }): ReactNode {
+  return teks === BELUM_DIATUR ? <span className={gayaKatalog.belum}>{teks}</span> : teks;
+}
+
+function UsulanMenunggu({ usulan, owner }: { usulan: UsulanHarga[]; owner: boolean }): ReactNode {
+  if (usulan.length === 0) return null;
+  return (
+    <Kartu>
+      <div className={gayaKatalog.kepalaKartu}>
+        <h2 className={gayaKatalog.judulBagian}>Usulan harga menunggu Owner ({usulan.length})</h2>
+      </div>
+      <ul className={gaya.daftarBaris}>
+        {usulan.map((u) => (
+          <li key={u.id}>
+            <Link href={`/katalog/${u.kodeProduk}#harga`} className={gaya.tautanNama}>
+              {u.kodeProduk} · {u.id}
+            </Link>
+            <span className={gayaKatalog.baris2}>
+              Diajukan {u.diajukan.oleh.nama} {waktuSingkat(u.diajukan.pada)} · berlaku mulai {u.berlakuMulai}
+              {owner ? " · buka untuk memutuskan" : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Kartu>
+  );
+}
+
+function TabelProduk({ baris }: { baris: RingkasanProduk[] }): ReactNode {
+  return (
+    <Tabel
+      keterangan="Produk katalog DAD"
+      kolom={KOLOM}
+      keadaan={baris.length === 0 ? "kosong" : "normal"}
+      kosong={{
+        judul: "Tidak ada produk di jalur ini",
+        penjelasan: "Pilih saringan lain untuk melihat produk.",
+      }}
+    >
+      {baris.map(({ produk: p, checklist, harga }) => (
+        <tr key={p.kode}>
+          <td>
+            <Link href={`/katalog/${p.kode}`} className={gaya.tautanNama}>
+              {p.kode} · {p.nama}
+            </Link>
+            <span className={gayaKatalog.baris2}>{p.kategori}</span>
+          </td>
+          <td>
+            <Belum teks={p.satuanJual ?? BELUM_DIATUR} />
+          </td>
+          <td className={gayaKatalog.tanpaPatah}>
+            <Belum teks={ringkasMoq(p.varian)} />
+          </td>
+          <td className={gayaKatalog.tanpaPatah}>
+            <Belum teks={teksEstimasi(p.estimasi)} />
+          </td>
+          <td>
+            <ChipWarna warna={WARNA_KEADAAN_HARGA[harga]} label={LABEL_KEADAAN_HARGA[harga]} />
+          </td>
+          <td
+            className={gayaKatalog.kemajuan}
+            aria-label={`${String(checklist.terpenuhi)} dari ${String(checklist.total)} butir terpenuhi`}
+          >
+            {checklist.terpenuhi}/{checklist.total}
+          </td>
+          <td>
+            <ChipWarna warna={WARNA_STATUS_PRODUK[p.status]} label={LABEL_STATUS_PRODUK[p.status]} />
+          </td>
+        </tr>
+      ))}
+    </Tabel>
+  );
+}
+
+async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
+  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const saring = bacaSaringan(parameter.jalur);
+  await connection();
+  const hasil = await repositoriKatalog().daftar(pelaku);
+  if (!hasil.ok) return <LayarGalat judul="Katalog gagal dimuat" penjelasan={hasil.galat.pesan} />;
+  const { produk, usulanMenunggu } = hasil.data;
+  const baris = saring === "semua" ? produk : produk.filter((r) => r.produk.jalur === saring);
+  const aktif = produk.filter((r) => r.produk.status === "AKTIF").length;
+
+  return (
+    <>
+      <p className={gaya.pesanInfo} role="note">
+        Data DEMO dari dokumen bisnis: {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil
+        &ldquo;Belum diatur&rdquo;. Produk tanpa harga disetujui dijual lewat penawaran, tidak lewat kasir atau
+        checkout.
+      </p>
+      <UsulanMenunggu usulan={usulanMenunggu} owner={pelaku.peran === "OWNER"} />
+      <div className={gaya.bilahAlat}>
+        <nav aria-label="Saring jalur produk">
+          <ul className={gaya.saringan}>
+            {SARINGAN.map((s) => (
+              <li key={s.kode}>
+                <Link
+                  href={s.kode === "semua" ? "/katalog" : `/katalog?jalur=${s.kode}`}
+                  scroll={false}
+                  className={gaya.chipSaring}
+                  aria-current={s.kode === saring ? "page" : undefined}
+                >
+                  {s.label}{" "}
+                  <span className={gaya.jumlah}>
+                    ({s.kode === "semua" ? produk.length : produk.filter((r) => r.produk.jalur === s.kode).length})
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <TabelProduk baris={baris} />
+    </>
+  );
+}
+
+/** Katalog dan harga (TASK-023): produk dua jalur, checklist aktivasi, dan usulan harga. */
+export default function HalamanKatalog(props: PropsHalaman): ReactNode {
+  return (
+    <>
+      <KepalaHalaman
+        judul="Katalog dan harga"
+        keterangan="Produk Jalur Cetak dan Jalur Proyek, varian, MOQ, checklist aktivasi, dan harga yang disetujui Owner."
+        aksi={
+          <Link href="/katalog/satuan" className={gayaKatalog.tautanTombol}>
+            Satuan resmi
+          </Link>
+        }
+      />
+      <Suspense fallback={<KerangkaMemuat baris={8} label="Memuat katalog" />}>
+        <JagaAkses kode="katalog">
+          <IsiKatalog {...props} />
+        </JagaAkses>
+      </Suspense>
+    </>
+  );
+}
