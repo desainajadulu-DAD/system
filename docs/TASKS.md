@@ -101,7 +101,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N33); backend di TASK-024 |
-| 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] |
+| 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
@@ -567,7 +567,7 @@ Kriteria selesai:
 - [x] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
 - [x] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
 - [ ] KB-S, KB-D, KB-G — KB-S dan KB-D lulus di lokal; KB-G menunggu GitHub Actions di pull request
-- [ ] KB-K (tahap backend: layar TASK-025a dan TASK-025b tersambung ke API, tes kontrak lulus) — layar web TASK-025a tersambung; layar Android menyusul di TASK-025b
+- [ ] KB-K (tahap backend: layar TASK-025a dan TASK-025b tersambung ke API, tes kontrak lulus) — layar web TASK-025a dan layar Android TASK-025b tersambung, tes kontrak Android lulus; menunggu uji ujung ke ujung dengan server
 Bergantung pada: TASK-025a
 
 ### TASK-025a: Layar pelanggan web
@@ -594,9 +594,9 @@ Langkah:
 1. Layar daftar, detail, dan formulir yang sama dengan TASK-025a, memakai kontrak `pelanggan` yang sudah ada.
 2. Simpan titik lokasi dari tautan Google Maps yang ditempel.
 Kriteria selesai:
-- [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
+- [ ] KB-A, KB-L, KB-G — ktlint, detekt, 315 tes unit dan Compose, dan assembleDebug lulus di lokal; menunggu GitHub Actions dan uji di HP asli dan tablet
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — tangkapan layar siap ditinjau; repositori API (`ApiPelangganRepository`) sudah tersambung ke endpoint TASK-024
 Bergantung pada: TASK-025a
 
 ### TASK-029: Testing gelombang G1
