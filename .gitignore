@@ -4,3 +4,6 @@
 
 # Salinan hasil (tangkapan layar, APK) untuk dikirim ke Owner; bukan bagian kode
 hasil-kasir/
+
+# Unslop Anything: rekaman wiring sementara saat perbaikan; laporan kunjungan tetap disimpan
+.unslop-anything/wiring.json
