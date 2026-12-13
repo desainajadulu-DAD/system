@@ -4,7 +4,7 @@ import { KerangkaMemuat, LayarGalat } from "@/komponen/KeadaanLayar";
 import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../_umum/peran-contoh";
+import { bacaPelaku, PESAN_PERLU_MASUK } from "../../_umum/pelaku";
 import { repositoriKatalog } from "../_data/repositori-katalog";
 import gaya from "../../_umum/layar.module.css";
 import gayaKatalog from "../katalog.module.css";
@@ -14,7 +14,9 @@ export const metadata: Metadata = { title: "Satuan resmi · Sistem DAD" };
 const KOLOM: KolomTabel[] = ["Kode", "Simbol", "Nama", "Penggunaan"].map((judul) => ({ kunci: judul, judul }));
 
 async function IsiSatuan(): Promise<ReactNode> {
-  const hasil = await repositoriKatalog().satuan(await bacaPelakuContoh());
+  const pelaku = await bacaPelaku();
+  if (pelaku === null) return <LayarGalat judul="Perlu masuk" penjelasan={PESAN_PERLU_MASUK} />;
+  const hasil = await repositoriKatalog().satuan(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Satuan gagal dimuat" penjelasan={hasil.galat.pesan} />;
   return (
     <>

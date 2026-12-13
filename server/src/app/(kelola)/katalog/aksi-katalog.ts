@@ -11,13 +11,22 @@ import type {
   PermintaanUsulanHarga,
   UsulanHarga,
 } from "@/kontrak/master/kontrak";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { gagal } from "@/contoh/repositori";
+import { bacaPelaku } from "../_umum/pelaku";
+import type { Pelaku } from "../_umum/peran-contoh";
 import { repositoriKatalog } from "./_data/repositori-katalog";
 
 /**
- * Aksi katalog dan harga. Pelaku selalu dibaca dari sesi (sekarang peran contoh), bukan dari formulir, sehingga
- * aturan "hanya Owner" tidak bisa diakali dari browser.
+ * Aksi katalog dan harga. Pelaku selalu dibaca dari sesi (sumber `api`) atau peran contoh (sumber `contoh`),
+ * bukan dari formulir, sehingga aturan "hanya Owner" tidak bisa diakali dari browser.
  */
+
+/** Jalankan tindakan atas nama pelaku sesi; tanpa sesi sah dijawab `SESI_KEDALUWARSA`. */
+async function atasNamaPelaku<T>(kerja: (pelaku: Pelaku) => Promise<HasilApi<T>>): Promise<HasilApi<T>> {
+  const pelaku = await bacaPelaku();
+  if (pelaku === null) return gagal("SESI_KEDALUWARSA");
+  return segarkan(await kerja(pelaku));
+}
 function segarkan<T>(hasil: HasilApi<T>): HasilApi<T> {
   if (hasil.ok) {
     revalidatePath("/katalog", "layout");
@@ -27,21 +36,21 @@ function segarkan<T>(hasil: HasilApi<T>): HasilApi<T> {
 }
 
 export async function aksiUbahProduk(kode: string, isi: PermintaanUbahProduk): Promise<HasilApi<DetailProduk>> {
-  return segarkan(await repositoriKatalog().ubah(await bacaPelakuContoh(), kode, isi));
+  return atasNamaPelaku((pelaku) => repositoriKatalog().ubah(pelaku, kode, isi));
 }
 
 export async function aksiKonfirmasiButir(kode: string, isi: PermintaanKonfirmasi): Promise<HasilApi<DetailProduk>> {
-  return segarkan(await repositoriKatalog().konfirmasi(await bacaPelakuContoh(), kode, isi));
+  return atasNamaPelaku((pelaku) => repositoriKatalog().konfirmasi(pelaku, kode, isi));
 }
 
 export async function aksiUbahStatusProduk(kode: string, isi: PermintaanUbahStatus): Promise<HasilApi<DetailProduk>> {
-  return segarkan(await repositoriKatalog().ubahStatus(await bacaPelakuContoh(), kode, isi));
+  return atasNamaPelaku((pelaku) => repositoriKatalog().ubahStatus(pelaku, kode, isi));
 }
 
 export async function aksiAjukanHarga(kode: string, isi: PermintaanUsulanHarga): Promise<HasilApi<UsulanHarga>> {
-  return segarkan(await repositoriKatalog().ajukanHarga(await bacaPelakuContoh(), kode, isi));
+  return atasNamaPelaku((pelaku) => repositoriKatalog().ajukanHarga(pelaku, kode, isi));
 }
 
 export async function aksiPutuskanHarga(id: string, isi: PermintaanKeputusanHarga): Promise<HasilApi<UsulanHarga>> {
-  return segarkan(await repositoriKatalog().putuskanHarga(await bacaPelakuContoh(), id, isi));
+  return atasNamaPelaku((pelaku) => repositoriKatalog().putuskanHarga(pelaku, id, isi));
 }

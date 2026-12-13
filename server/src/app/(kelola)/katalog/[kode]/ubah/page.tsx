@@ -6,7 +6,7 @@ import { KerangkaMemuat, LayarGalat, LayarKosong } from "@/komponen/KeadaanLayar
 import { bolehKelolaKatalog } from "@/modul/master/katalog";
 import { JagaAkses } from "../../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../../../_umum/peran-contoh";
+import { bacaPelaku, PESAN_PERLU_MASUK } from "../../../_umum/pelaku";
 import { repositoriKatalog } from "../../_data/repositori-katalog";
 import { FormProduk } from "./FormProduk";
 
@@ -17,7 +17,8 @@ export function generateMetadata(): { title: string } {
 }
 
 async function IsiUbah({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ kode }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ kode }, pelaku] = await Promise.all([params, bacaPelaku()]);
+  if (pelaku === null) return <LayarGalat judul="Perlu masuk" penjelasan={PESAN_PERLU_MASUK} />;
   await connection();
   const hasil = await repositoriKatalog().detail(pelaku, decodeURIComponent(kode));
   if (!hasil.ok) {
