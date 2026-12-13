@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 11-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 13-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -2865,7 +2865,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
-| 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
+| 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] frontend DEMO selesai 13 Desember 2026, menunggu tinjauan Owner (N30) |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
@@ -3323,10 +3323,12 @@ Langkah:
 1. Tabel produk, formulir produk dan varian, checklist aktivasi.
 2. Formulir harga yang mengirim permintaan persetujuan; riwayat harga.
 Kriteria selesai:
-- [ ] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Perubahan harga tidak berlaku sebelum disetujui Owner (MST-05): tes `src/modul/master/katalog.test.ts` dan `tes/e2e/katalog.spec.ts`
+- [ ] KB-S, KB-L, KB-G: lint, tipe, tes unit, e2e, dan audit lulus di lokal; menunggu GitHub Actions di pull request
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner): kontrak `src/kontrak/master`, layar `/katalog`; menunggu tinjauan Owner dan keputusan N30
 Bergantung pada: TASK-022 (jalur cepat POS)
+
+Catatan pengerjaan (13 Desember 2026): layar web dibuat lebih dulu daripada TASK-022 Android karena jalur toko butuh katalog. Data awal 18 produk ada di `server/src/modul/master/data-awal.ts` (MOQ dan durasi dari B1–B8 dan A4); nilai yang belum diberikan Owner tetap kosong dan tampil "Belum diatur". Tidak ada harga di data awal.
 
 #### TASK-024: Data pelanggan (server)
 Fitur: F-021
@@ -4743,6 +4745,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N27 | Aturan jadwal dan nilai awal pengaturan (TASK-015) | PGT-02 tidak merinci beberapa hal; yang ditempuh: (a) nilai berlaku dihitung dari waktu transaksi, bukan hanya tanggalnya, sehingga perubahan pukul 14.00 yang berlaku hari itu tidak mengubah transaksi pukul 09.00 hari yang sama (`ambilPengaturan(db, kunci, waktu)` di `server/src/modul/pengaturan/baca.ts`); (b) tanggal berlaku lampau ditolak karena akan mengubah transaksi yang sudah terjadi; (c) bila ada jadwal yang belum berlaku, jadwal baru **menggantikannya** (jadwal lama tidak dihapus, hanya ditandai digantikan di `riwayat_pengaturan.membatalkan_id`), sedangkan perubahan yang langsung berlaku tidak menghapus jadwal, sama dengan perilaku layar contoh TASK-018; (d) nilai awal (DP 50% dari SOP, batas Rp30.000 A5, tindak lanjut 1 hari E5, revisi 3 dan 2 E4) berlaku sejak **6 Desember 2026** (tanggal keputusan) dan disimpan di tabel `pengaturan`, bukan di riwayat, karena saat migrasi belum ada akun Owner; jadi riwayat baru berisi perubahan sesudahnya (data contoh kontrak menampilkan nilai awal sebagai riwayat atas nama Surya). Rekening resmi (G1), lokasi dan radius absensi (N3), serta jam kerja (N6) tetap kosong sampai diisi Owner. | Menunggu konfirmasi Owner |
 | N28 | Layar pengaturan web belum memakai API dan pengaturan penggajian (TASK-015) | TASK-015 membuat API pengaturan sesuai kontrak (`GET /api/v1/pengaturan`, `PUT /api/v1/pengaturan/{kunci}`, `GET /api/v1/pengaturan/riwayat`), tetapi layar web `/pengaturan` masih memakai repositori contoh karena web manajemen belum punya login berbasis sesi (pelaku masih dari cookie peran contoh); menyambungkannya sekarang berarti melewati pemeriksaan sesi. Penyambungan dijadwalkan di KB-K TASK-016 ("layar TASK-017, TASK-018 tersambung ke API") setelah login web tersedia. Selain itu, PGT-01 menyebut pengaturan penggajian (GAJ-02), tetapi kontrak `pengaturan` belum memuat kuncinya; ditambahkan bersama task penggajian. | Menunggu konfirmasi Owner |
 | N29 | Bukti lewat WhatsApp dan lacak pesanan (TASK-142, TASK-058) | Permintaan Owner 11 Desember 2026: pelanggan bisa mengirim bukti ke WhatsApp 0812-3491-5936 dan mengecek status semua pesanan. Yang ditempuh Claude: (a) nomor itu dipakai sebagai kontak WhatsApp resmi di profil toko (sumber: Owner dan `docs/kanal-digital.md`); (b) bukti lewat WhatsApp dicatat staf di panel dan tetap "Menunggu verifikasi"; pencatat tidak boleh memverifikasi; (c) status semua pesanan (cetak, proyek, gabungan, toko online) dibuka lewat tautan berkode acak `/s/{kode}`, atau dengan **nomor pesanan + 4 angka terakhir WhatsApp pemesan**, maksimal 5 percobaan gagal per 15 menit per alamat IP; (d) halaman status tidak menampilkan nomor WhatsApp, alamat, atau data sensitif pelanggan, dan hanya menghitung dana yang sudah terverifikasi. Owner menyetujui isi pesan WhatsApp, cara lacak (c), dan tautan Google Maps toko `goo.gl/maps/xfe6G7URBT4vQNRB8` (11 Desember 2026). | **Diputuskan Owner** 11 Desember 2026 |
+| N30 | Hak akses katalog dan harga (TASK-023) | TASK-023 menulis "Owner dan Manager mengelola produk, varian, harga, dan aktivasi", sedangkan matriks hak akses migrasi 0005 memberi Manager hanya LIHAT untuk modul MST dengan catatan "tidak mengubah harga katalog tanpa persetujuan Owner". Selain itu MST-05 mewajibkan persetujuan Owner untuk harga, padahal APV-02 melarang pemohon memutuskan permintaannya sendiri. Yang ditempuh sementara di tahap frontend (DEMO): (a) Katalog dibuka Owner, Manager, Admin, dan Periklanan; Admin dan Periklanan hanya melihat. (b) Manager boleh mengubah data produk berstatus Draf atau Perlu verifikasi dan mengajukan harga; produk Aktif hanya diubah Owner. (c) Usulan harga dari Manager tidak berlaku sebelum Owner menyetujui. (d) Harga yang diisi Owner sendiri langsung tercatat "disetujui Owner", karena tidak ada orang lain yang berwenang menyetujuinya. (e) Status produk (aktivasi) dan konfirmasi butir checklist yang diperiksa tangan (konversi, BOM, HPP, uji dokumen) hanya Owner. (f) Produk Workshop yang dijual per penawaran tetap butuh harga disetujui untuk aktif, karena checklist bagian 9 mewajibkannya; produk tanpa harga tetap bisa ditawarkan lewat penawaran. Yang perlu Owner konfirmasi: butir (b), (d), dan (f). Bila disetujui, backend TASK-019 sampai TASK-021 mengubah hak MST Manager menjadi LIHAT dan KELOLA lewat migrasi baru. | Menunggu Owner |
 
 ### T. Toko online (10 Desember 2026)
 
