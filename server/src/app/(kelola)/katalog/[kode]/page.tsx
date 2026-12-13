@@ -21,6 +21,7 @@ import {
   statusTujuan,
   teksEstimasi,
 } from "@/modul/master/katalog";
+import { WAKTU_DATA_AWAL } from "@/modul/master/data-awal";
 import { tanggalWib } from "@/umum/waktu";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
@@ -115,24 +116,40 @@ function BagianHarga({ d, pelaku, hariIni }: { d: DetailProduk; pelaku: Pelaku; 
       {d.riwayatHarga.length === 0 ? (
         <p className={gaya.samar}>Belum ada usulan harga.</p>
       ) : (
-        <ul className={gaya.daftarBaris} aria-label="Riwayat harga">
+        <ul className={gayaKatalog.daftarUsulan} aria-label="Riwayat harga">
           {d.riwayatHarga.map((u) => (
             <li key={u.id} className={gayaKatalog.kotakUsulan}>
               <div className={gayaKatalog.kepalaKartu}>
                 <span className={gaya.judulBaris}>{u.id}</span>
                 <ChipWarna warna={WARNA_STATUS_USULAN[u.status]} label={LABEL_STATUS_USULAN[u.status]} />
+                {u.status === "DISETUJUI" ? (
+                  <span className={gaya.samar}>{keteranganUsulan(u, d.riwayatHarga, hariIni)}</span>
+                ) : null}
               </div>
-              <span className={gayaKatalog.baris2}>
-                {keteranganUsulan(u, d.riwayatHarga, hariIni)} · berlaku mulai {u.berlakuMulai} · diajukan{" "}
-                {u.diajukan.oleh.nama} {waktuSingkat(u.diajukan.pada)}
-              </span>
-              <span className={gayaKatalog.baris2}>Alasan: {u.alasan}</span>
-              {u.keputusan !== null ? (
-                <span className={gayaKatalog.baris2}>
-                  Diputuskan {u.keputusan.oleh.nama} {waktuSingkat(u.keputusan.pada)}
-                  {u.keputusan.catatan !== null ? ` · ${u.keputusan.catatan}` : ""}
-                </span>
-              ) : null}
+              <dl className={gaya.rincian}>
+                <dt>Berlaku mulai</dt>
+                <dd>{u.berlakuMulai}</dd>
+                <dt>Diajukan</dt>
+                <dd>
+                  {u.diajukan.oleh.nama}, {waktuSingkat(u.diajukan.pada)}
+                </dd>
+                <dt>Alasan</dt>
+                <dd>{u.alasan}</dd>
+                {u.keputusan !== null ? (
+                  <>
+                    <dt>Diputuskan</dt>
+                    <dd>
+                      {u.keputusan.oleh.nama}, {waktuSingkat(u.keputusan.pada)}
+                    </dd>
+                    {u.keputusan.catatan !== null ? (
+                      <>
+                        <dt>Catatan keputusan</dt>
+                        <dd>{u.keputusan.catatan}</dd>
+                      </>
+                    ) : null}
+                  </>
+                ) : null}
+              </dl>
               <TabelTingkat usulan={u} varian={p.varian} />
               {u.status === "MENUNGGU_PERSETUJUAN" && pelaku.peran === "OWNER" ? (
                 u.diajukan.oleh.id === pelaku.id ? (
@@ -168,7 +185,7 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
     <>
       <KepalaHalaman
         judul={`${p.kode} · ${p.nama}`}
-        keterangan={`${p.jalur === "CETAK" ? "Jalur Cetak" : "Jalur Proyek"} · ${p.kategori} · diubah ${waktuSingkat(p.diubahPada)}`}
+        keterangan={`${p.jalur === "CETAK" ? "Jalur Cetak" : "Jalur Proyek"} · ${p.kategori} · ${p.diubahPada === WAKTU_DATA_AWAL ? "data awal dari dokumen bisnis, belum pernah diubah" : `diubah ${waktuSingkat(p.diubahPada)}`}`}
         aksi={
           bolehUbah ? (
             <Link href={`/katalog/${p.kode}/ubah`} className={gayaKatalog.tautanTombol}>
@@ -291,6 +308,7 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
                   status: s,
                   label: LABEL_STATUS_PRODUK[s],
                 }))}
+                butirKurang={d.checklist.length - terpenuhi}
               />
             ) : (
               <p className={gaya.samar}>Status dan aktivasi produk diubah Owner setelah checklist lengkap.</p>

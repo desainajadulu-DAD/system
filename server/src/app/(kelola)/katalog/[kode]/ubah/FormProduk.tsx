@@ -114,7 +114,7 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
       setKunci(crypto.randomUUID());
       if (jawaban.ok) {
         tampilkan({ pesan: "Data produk disimpan." });
-        router.push(`/katalog/${p.kode}`);
+        router.replace(`/katalog/${p.kode}`);
       } else {
         setGalat(jawaban.galat.pesan);
       }
