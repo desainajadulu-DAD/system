@@ -275,6 +275,69 @@ export interface TabelItemDaftarHarga {
   dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
 }
 
+export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";
+
+/** Pengaturan toko online, satu baris per bagian; nilai JSONB diperiksa skema kontrak (migrasi 0018). */
+export interface TabelPengaturanToko extends KolomStandar {
+  bagian: BagianPengaturanTokoDb;
+  nilai: ColumnType<unknown, string, string>;
+}
+
+/** Riwayat pengaturan toko, append-only (migrasi 0018). */
+export interface TabelRiwayatPengaturanToko {
+  id: SekaliTulis<string, string | undefined>;
+  nomor: SekaliTulis<string, never>;
+  bagian: SekaliTulis<BagianPengaturanTokoDb>;
+  nilai_sebelum: SekaliTulis<unknown, string | null>;
+  nilai_sesudah: SekaliTulis<unknown, string>;
+  ringkasan: SekaliTulis<string>;
+  alasan: SekaliTulis<string>;
+  dibuat_oleh: SekaliTulis<string>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Isi produk di toko online per produk katalog (migrasi 0018). */
+export interface TabelProdukToko extends KolomStandar {
+  produk_id: string;
+  tampil_di_toko: ColumnType<boolean, boolean | undefined, boolean>;
+  ringkasan: string | null;
+  deskripsi: string | null;
+  kebutuhan_berkas: string | null;
+  jenis_jual: ColumnType<"SIAP_BELI" | "PENAWARAN", "SIAP_BELI" | "PENAWARAN" | undefined, "SIAP_BELI" | "PENAWARAN">;
+  aturan_bayar: "PENUH" | "DP" | null;
+  dp_bp: number | null;
+}
+
+/** Isi produk toko yang diganti utuh setiap kali disimpan (migrasi 0018). */
+interface KolomIsiDiganti {
+  id: Generated<string>;
+  urutan: number;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+export interface TabelFotoProdukToko extends KolomIsiDiganti {
+  produk_toko_id: string;
+  url: string;
+  alt: string;
+  izin: string;
+}
+
+export interface TabelOpsiProdukToko extends KolomIsiDiganti {
+  produk_toko_id: string;
+  kode: string;
+  nama: string;
+  wajib: boolean;
+}
+
+export interface TabelPilihanOpsiProdukToko extends KolomIsiDiganti {
+  opsi_id: string;
+  kode: string;
+  nama: string;
+  /** BIGINT dibaca `pg` sebagai teks; `null` = belum diatur Owner. */
+  tambahan_rp: ColumnType<string | null, number | null, number | null>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -298,4 +361,10 @@ export interface Basisdata {
   konfirmasi_produk: TabelKonfirmasiProduk;
   daftar_harga: TabelDaftarHarga;
   item_daftar_harga: TabelItemDaftarHarga;
+  pengaturan_toko: TabelPengaturanToko;
+  riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;
+  produk_toko: TabelProdukToko;
+  foto_produk_toko: TabelFotoProdukToko;
+  opsi_produk_toko: TabelOpsiProdukToko;
+  pilihan_opsi_produk_toko: TabelPilihanOpsiProdukToko;
 }

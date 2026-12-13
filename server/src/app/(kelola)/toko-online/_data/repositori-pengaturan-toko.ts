@@ -1,4 +1,5 @@
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohPengaturan from "@/kontrak/toko-pengaturan/contoh/pengaturan-berhasil.json";
 import contohProduk from "@/kontrak/toko-pengaturan/contoh/produk-berhasil.json";
@@ -22,6 +23,7 @@ import {
   type KonteksProdukToko,
 } from "@/modul/toko/pengaturan-toko";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriPengaturanTokoServer } from "./repositori-pengaturan-toko-server";
 
 export interface DataPengaturanToko {
   pengaturan: PengaturanToko;
@@ -29,9 +31,9 @@ export interface DataPengaturanToko {
 }
 
 /**
- * Repositori pengaturan dan produk toko untuk tahap frontend TASK-134. Data awal dari contoh kontrak
- * `toko-pengaturan`; aturan dari `src/modul/toko/pengaturan-toko.ts`. Di tahap backend antarmuka ini
- * dipenuhi pemanggil `/api/v1/staf/toko/*` tanpa mengubah layar.
+ * Repositori pengaturan dan produk toko (TASK-134). Pada data contoh, data awal dari contoh kontrak
+ * `toko-pengaturan` dan aturan dari `src/modul/toko/pengaturan-toko.ts`; pada sumber `api` dipenuhi layanan
+ * server (`repositori-pengaturan-toko-server.ts`) tanpa mengubah layar.
  */
 export interface RepositoriPengaturanToko {
   pengaturan(pelaku: Pelaku): Promise<HasilApi<DataPengaturanToko>>;
@@ -123,6 +125,8 @@ export function buatRepositoriPengaturanTokoContoh(sekarang: () => Date = () => 
   return jadikanJanji(sinkron);
 }
 
+/** Repositori sesuai sumber data: data contoh pada `contoh`, layanan server dan basis data pada `api`. */
 export function repositoriPengaturanToko(): RepositoriPengaturanToko {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriPengaturanTokoServer();
   return simpanGlobal("dad:repositori-pengaturan-toko", () => buatRepositoriPengaturanTokoContoh());
 }
