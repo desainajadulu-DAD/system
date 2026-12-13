@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
 // Layar pelanggan web (TASK-025a). Data contoh dari kontrak pelanggan; peran lewat cookie
-// peran contoh sampai login ada. Owner dan Admin mengelola pelanggan.
+// peran contoh sampai login ada. Owner dan Admin mengelola pelanggan; Manager hanya melihat (N33).
 
 async function pakaiPeran(context: BrowserContext, peran: string): Promise<void> {
   await context.addCookies([{ name: "dad-peran-contoh", value: peran, url: "http://localhost:3100" }]);
@@ -115,9 +115,23 @@ test("formulir kotor: Batal meminta konfirmasi sebelum keluar", async ({ page })
   await expect(page.getByRole("dialog", { name: "Buang perubahan?" })).toBeVisible();
 });
 
-// Menu web saat ini (menu-peran.ts) tidak membuka Pelanggan untuk Manager, padahal matriks
-// migrasi 0005 memberi Manager hak lihat; menunggu keputusan Owner (keputusan-terbuka.md).
-for (const peran of ["MANAGER", "DESAINER", "PRODUKSI"]) {
+// Keputusan N33: Manager hanya melihat pelanggan.
+test("Manager hanya melihat: tanpa tombol tambah dan ubah, formulir tertutup", async ({ page, context }) => {
+  await pakaiPeran(context, "MANAGER");
+  await page.goto("/pelanggan");
+  await expect(page.getByRole("link", { name: "Sari Wulandari" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Tambah pelanggan" })).toHaveCount(0);
+  await page.goto("/pelanggan/plg-contoh-01");
+  await expect(page.getByRole("heading", { level: 1, name: "Sari Wulandari" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ubah data pelanggan" })).toHaveCount(0);
+  for (const alamat of ["/pelanggan/baru", "/pelanggan/plg-contoh-01/ubah"]) {
+    await page.goto(alamat);
+    await expect(page.getByRole("textbox")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Simpan/ })).toHaveCount(0);
+  }
+});
+
+for (const peran of ["DESAINER", "PRODUKSI"]) {
   test(`peran ${peran} tidak punya akses pelanggan`, async ({ page, context }) => {
     await pakaiPeran(context, peran);
     await page.goto("/pelanggan");

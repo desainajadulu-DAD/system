@@ -82,6 +82,14 @@ describe("menu bilah samping per peran", () => {
     }
   });
 
+  // Keputusan N33 (TASK-025a): Manager membuka Pelanggan untuk melihat saja; mengubah tetap Owner dan Admin.
+  it("Pelanggan dibuka Owner, Manager, dan Admin saja", () => {
+    const boleh = new Set(["OWNER", "MANAGER", "ADMIN"]);
+    for (const peran of PERAN_INTERNAL) {
+      expect(punyaAkses(peran, "pelanggan"), peran).toBe(boleh.has(peran));
+    }
+  });
+
   it("antrean persetujuan untuk Owner, Manager, dan Admin saja", () => {
     const boleh = new Set(["OWNER", "MANAGER", "ADMIN"]);
     for (const peran of PERAN_INTERNAL) {
