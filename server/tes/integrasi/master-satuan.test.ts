@@ -39,6 +39,12 @@ async function galatPg(janji: Promise<unknown>): Promise<{ kode: string; batasan
   throw new Error("Perintah seharusnya ditolak basis data.");
 }
 
+/**
+ * Penghapusan yang ditolak foreign key `ON DELETE RESTRICT`: PostgreSQL versi CI menjawab `23001`
+ * (restrict_violation), versi lokal lama `23503` (foreign_key_violation). Keduanya berarti ditolak.
+ */
+const DITOLAK_RESTRICT = ["23001", "23503"];
+
 async function idSatuan(kode: string): Promise<string> {
   const { rows } = await sql<{ id: string }>`SELECT id FROM satuan WHERE kode = ${kode}`.execute(db);
   return rows[0].id;
@@ -108,7 +114,7 @@ describe("tabel satuan (MST-01)", () => {
   it("kode satuan tidak bisa diubah; satuan yang dipakai bahan tidak bisa dihapus", async () => {
     expect((await galatPg(sql`UPDATE satuan SET kode = 'PCS2' WHERE kode = 'PCS'`.execute(db))).kode).toBe("23001");
     await buatBahan("KERTAS-UJI-HAPUS", "GR");
-    expect((await galatPg(sql`DELETE FROM satuan WHERE kode = 'GR'`.execute(db))).kode).toBe("23503");
+    expect(DITOLAK_RESTRICT).toContain((await galatPg(sql`DELETE FROM satuan WHERE kode = 'GR'`.execute(db))).kode);
   });
 
   it("kode yang tidak sesuai format ditolak", async () => {
@@ -169,7 +175,7 @@ describe("tabel konversi_satuan (MST-04)", () => {
     const bahan = await buatBahan("CAT-UJI", "L");
     await sql`INSERT INTO konversi_satuan (bahan_id, satuan_asal_id, satuan_tujuan_id, pembilang, penyebut, sumber)
       VALUES (${bahan}, ${await idSatuan("L")}, ${await idSatuan("ML")}, 1000, 1, 'Satuan baku')`.execute(db);
-    expect((await galatPg(sql`DELETE FROM bahan WHERE id = ${bahan}`.execute(db))).kode).toBe("23503");
+    expect(DITOLAK_RESTRICT).toContain((await galatPg(sql`DELETE FROM bahan WHERE id = ${bahan}`.execute(db))).kode);
   });
 });
 
