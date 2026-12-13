@@ -2870,7 +2870,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 20 | TASK-013 | Pemeriksa hak akses per endpoint | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
@@ -3263,8 +3263,10 @@ Langkah:
 2. Tabel `konversi_satuan` terikat bahan atau kemasan, pembilang dan penyebut bilangan bulat.
 3. Endpoint baca untuk semua peran internal; ubah hanya Owner dan Manager.
 Kriteria selesai:
-- [ ] Kode satuan ganda ditolak; konversi tanpa bahan atau kemasan ditolak (MST-01, MST-04)
-- [ ] KB-S, KB-D, KB-G
+- [x] Kode satuan ganda ditolak; konversi tanpa bahan atau kemasan ditolak (MST-01, MST-04)
+- [x] KB-S, KB-D, KB-G
+
+Catatan pelaksanaan (13 Desember 2026): migrasi 0011 (tabel `satuan`, `bahan` minimal, `konversi_satuan`), 0012 (19 satuan awal), 0013 (Manager MST KELOLA, N30); `GET /api/v1/master/satuan` untuk semua peran internal yang masuk. Satuan baru ditambahkan lewat migrasi setelah keputusan Owner (A3), bukan lewat layar, sehingga belum ada endpoint ubah satuan. Konversi dijaga di basis data (terikat acuan, pecahan bulat, nilai tidak bisa diubah); endpoint dan layar konversi dibuat bersama layar bahan di modul stok. Kemasan produk (misalnya 1 blok = 50 lembar) ditambahkan ke batasan acuan di TASK-020.
 Bergantung pada: TASK-023
 
 #### TASK-020: Master produk dan data awal P01–W06
