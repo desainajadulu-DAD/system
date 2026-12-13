@@ -90,6 +90,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Layar HP: judul, nominal, keterangan, dan status disusun satu kolom agar tidak terjepit. */
+@media (max-width: 600px) {
+  .riwayat li {
+    grid-template-columns: 1fr;
+  }
+
+  .riwayat .nilai {
+    text-align: left;
+  }
+}
+
 .kisiKartu {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
