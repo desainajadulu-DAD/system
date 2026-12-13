@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { ChipWarna, Kartu } from "@/komponen/Kartu";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { KerangkaMemuat, LayarGalat } from "@/komponen/KeadaanLayar";
 import { Tabel, type KolomTabel } from "@/komponen/Tabel";
 import { waktuSingkat } from "@/komponen/format-waktu";
@@ -10,7 +11,7 @@ import type { JalurProduk, RingkasanProduk, UsulanHarga } from "@/kontrak/master
 import { LABEL_STATUS_PRODUK, teksEstimasi } from "@/modul/master/katalog";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
-import { bacaPelakuContoh } from "../_umum/peran-contoh";
+import { bacaPelaku, PESAN_PERLU_MASUK } from "../_umum/pelaku";
 import {
   BELUM_DIATUR,
   LABEL_KEADAAN_HARGA,
@@ -118,7 +119,8 @@ function TabelProduk({ baris }: { baris: RingkasanProduk[] }): ReactNode {
 }
 
 async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelakuContoh()]);
+  const [parameter, pelaku] = await Promise.all([searchParams, bacaPelaku()]);
+  if (pelaku === null) return <LayarGalat judul="Perlu masuk" penjelasan={PESAN_PERLU_MASUK} />;
   const saring = bacaSaringan(parameter.jalur);
   await connection();
   const hasil = await repositoriKatalog().daftar(pelaku);
@@ -130,7 +132,8 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
   return (
     <>
       <p className={gaya.pesanInfo} role="note">
-        Data DEMO dari dokumen bisnis: {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil
+        {konfigurasiDariEnv().sumber === "contoh" ? "Data DEMO dari dokumen bisnis" : "Katalog dari server"}:{" "}
+        {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil
         &ldquo;Belum diatur&rdquo;. Produk tanpa harga disetujui dijual lewat penawaran, tidak lewat kasir atau
         checkout.
       </p>

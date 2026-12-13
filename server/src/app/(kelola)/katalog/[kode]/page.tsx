@@ -25,7 +25,8 @@ import { WAKTU_DATA_AWAL } from "@/modul/master/data-awal";
 import { tanggalWib } from "@/umum/waktu";
 import { JagaAkses } from "../../_umum/JagaAkses";
 import { KepalaHalaman } from "../../_umum/KepalaHalaman";
-import { bacaPelakuContoh, type Pelaku } from "../../_umum/peran-contoh";
+import { bacaPelaku, PESAN_PERLU_MASUK } from "../../_umum/pelaku";
+import type { Pelaku } from "../../_umum/peran-contoh";
 import {
   BELUM_DIATUR,
   LABEL_STATUS_USULAN,
@@ -167,7 +168,8 @@ function BagianHarga({ d, pelaku, hariIni }: { d: DetailProduk; pelaku: Pelaku; 
 }
 
 async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
-  const [{ kode }, pelaku] = await Promise.all([params, bacaPelakuContoh()]);
+  const [{ kode }, pelaku] = await Promise.all([params, bacaPelaku()]);
+  if (pelaku === null) return <LayarGalat judul="Perlu masuk" penjelasan={PESAN_PERLU_MASUK} />;
   await connection();
   const hasil = await repositoriKatalog().detail(pelaku, decodeURIComponent(kode));
   if (!hasil.ok) {

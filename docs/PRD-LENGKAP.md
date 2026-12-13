@@ -2872,7 +2872,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 21 | TASK-014 | Jejak audit append-only | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
-| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [ ] |
+| 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; pemakaian nyata menunggu TASK-143 (halaman masuk web) |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -2961,6 +2961,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
 | 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
 | 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
+| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [ ] |
 | 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
@@ -3298,10 +3299,12 @@ Langkah:
 3. Pembulatan memakai pengaturan **[N4]**; sampai diputuskan, pakai nilai sementara "ke rupiah terdekat" yang ditandai jelas di pengaturan.
 4. Produk tanpa harga ditandai "harga lewat penawaran" (MST-08).
 Kriteria selesai:
-- [ ] Tes tabel contoh: banner 300 × 100 cm, stiker A3, kaos DTF 1 pcs (ditolak), nota 40 blok (diterima)
-- [ ] Tidak ada perhitungan uang dengan angka desimal
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-022, TASK-023 tersambung ke API, tes kontrak lulus)
+- [x] Tes tabel contoh: banner 300 × 100 cm, stiker A3, kaos DTF 1 pcs (ditolak), nota 40 blok (diterima)
+- [x] Tidak ada perhitungan uang dengan angka desimal
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K untuk layar web TASK-023 (sumber `api`); layar Android TASK-022 belum dibuat
+
+Catatan pelaksanaan (13 Desember 2026): migrasi 0017 (`daftar_harga` tidak bisa dihapus dan tidak bisa diubah setelah diputuskan; `item_daftar_harga` append-only; pemohon bukan penyetuju kecuali harga langsung dari Owner, N30). Endpoint ajukan harga dan keputusan Owner. Kalkulator murni `src/modul/master/kalkulator.ts`: luas dalam cm² bilangan bulat, pembulatan sekali di akhir. Pembulatan sementara "ke rupiah terdekat, setengah ke atas" ditandai `PEMBULATAN_HARGA_SEMENTARA` sampai N4 diputuskan; belum dimasukkan ke tabel pengaturan karena kelompok dan layar pengaturannya belum ada, dipindah ke pengaturan setelah N4. Belum ada produk banner (bersatuan M2) di data awal, jadi tes banner memakai produk uji. Layar `/katalog` memakai layanan server saat `NEXT_PUBLIC_SUMBER_DATA=api`, dengan pelaku dari sesi login; data contoh tetap untuk tes dan tinjauan. Web manajemen belum punya halaman masuk, jadi mode `api` baru bisa dipakai setelah TASK-143.
 Bergantung pada: TASK-020
 
 #### TASK-022: Layar katalog dan kalkulator Android
@@ -4520,6 +4523,21 @@ Kriteria selesai:
 - [ ] Backend: endpoint dipenuhi server (bersama TASK-135) dan foto bukti tersimpan (TASK-050)
 Bergantung pada: TASK-130, TASK-132
 
+#### TASK-143: Halaman masuk web manajemen
+Fitur: F-010, F-011
+Tujuan: Tim masuk ke web manajemen dengan akun sendiri, sehingga layar yang sudah tersambung ke server (mulai `/katalog`, TASK-021) bisa dipakai dengan data sungguhan.
+Skill: Kerja Bertahap, UI UX Pro Max (hasil di `docs/desain/`), Unslop Anything, Vercel React Best Practices, Security Audit
+Berkas/area: `server/src/app/(masuk)/`, `server/src/app/(kelola)/_umum/pelaku.ts`
+Langkah:
+1. Frontend: halaman masuk (nomor HP dan kata sandi), langkah verifikasi dua langkah, pesan galat dari kontrak akses; tangkapan layar untuk tinjauan Owner.
+2. Backend: memakai `POST /api/v1/akses/masuk` dan cookie `httpOnly` yang sudah ada; tombol keluar; bilah samping dan `JagaAkses` membaca peran dari sesi saat sumber `api`, cookie peran contoh hanya untuk sumber `contoh`.
+3. Tanpa sesi sah, semua halaman `(kelola)` mengarah ke halaman masuk.
+Kriteria selesai:
+- [ ] Peran dan menu mengikuti sesi; tidak ada jalan membaca peran dari cookie contoh di sumber `api`
+- [ ] KB-F lalu KB-K, KB-S, KB-G
+Bergantung pada: TASK-011, TASK-021
+Catatan: task ini ditambahkan 13 Desember 2026 saat TASK-021, karena daftar task belum memuat halaman masuk web, padahal syarat KB-K (layar beralih ke API) membutuhkannya.
+
 ---
 
 # 14. Keputusan terbuka
@@ -4725,7 +4743,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N1 | Termin proyek belum dibayar | Bila termin Jalur Proyek di tengah produksi belum dibayar: produksi dihentikan, atau hanya diberi peringatan. Sampai diputuskan, sistem hanya memperingatkan. | Terbuka |
 | N2 | Masa berlaku penawaran standar | SOP mewajibkan masa berlaku di penawaran, tetapi lamanya belum ditetapkan. Sampai diputuskan, diisi manual per penawaran. | Terbuka |
 | N3 | Titik lokasi dan radius absensi | Koordinat toko dan workshop (satu tempat atau terpisah) dan radius absen yang dianggap sah. | Terbuka |
-| N4 | Kebijakan pembulatan | Pembulatan harga (misalnya banner per m²), nominal DP, dan perhitungan gaji: ke rupiah terdekat, ke atas, atau ke ratusan rupiah. Master Satuan bagian 8 butir 7 meminta kebijakan tersendiri. Sampai diputuskan, sistem memakai nilai sementara "ke rupiah terdekat" yang ditandai jelas. | Terbuka |
+| N4 | Kebijakan pembulatan | Pembulatan harga (misalnya banner per m²), nominal DP, dan perhitungan gaji: ke rupiah terdekat, ke atas, atau ke ratusan rupiah. Master Satuan bagian 8 butir 7 meminta kebijakan tersendiri. Sampai diputuskan, sistem memakai nilai sementara "ke rupiah terdekat" yang ditandai jelas. Kalkulator harga (TASK-021) memakai nilai sementara ini lewat konstanta `PEMBULATAN_HARGA_SEMENTARA` (setengah rupiah dibulatkan ke atas), dipindah ke pengaturan sistem setelah N4 diputuskan. | Terbuka |
 | N5 | Lokasi cadangan data | Cadangan wajib di luar server (misalnya penyimpanan awan terpisah). Lokasi dan biayanya perlu dipilih dalam anggaran Rp500.000 per bulan. | Terbuka |
 | N6 | Jam kerja Sabtu | Senin–Sabtu masing-masing 7 jam efektif = 42 jam seminggu, di atas batas 40 jam untuk 6 hari kerja (PP 35/2021, tetap di UU 27/2026). Pilihan umum: Sabtu 5 jam efektif, atau 2 jam per minggu dibayar sebagai lembur dengan persetujuan. | Terbuka |
 | N7 | Menu web per peran (TASK-008) | Bilah samping mengikuti kolom "Hak utama" PRD bagian 2. Dua tafsiran yang belum tertulis tegas: (1) **semua karyawan** melihat menu Absensi karena tiap orang mencatat kehadirannya sendiri, padahal PRD hanya menyebutnya untuk Produksi dan Manager; (2) **Admin** melihat Katalog dan harga karena penawaran butuh kalkulator harga (hanya baca; mengubah harga tetap terlarang). Hanya mengatur menu yang tampil; hak akses di server dibuat di TASK-013. | Menunggu konfirmasi Owner |

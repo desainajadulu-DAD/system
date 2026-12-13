@@ -45,11 +45,15 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
  */
 export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
   await db.transaction().execute(async (trx) => {
-    // `riwayat_pengaturan` append-only dan menolak TRUNCATE. Hanya di basis data tes, pemicunya dimatikan sebentar
+    // `riwayat_pengaturan` dan daftar harga append-only dan menolak TRUNCATE. Hanya di basis data tes, pemicunya dimatikan sebentar
     // di dalam transaksi ini; `pengaturan`, master satuan, dan produk ikut dikosongkan karena merujuk akun, lalu data awalnya diisi lagi.
     await sql`ALTER TABLE riwayat_pengaturan DISABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
-    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await sql`ALTER TABLE daftar_harga DISABLE TRIGGER daftar_harga_tolak_kosongkan`.execute(trx);
+    await sql`ALTER TABLE item_daftar_harga DISABLE TRIGGER item_daftar_harga_tolak_kosongkan`.execute(trx);
+    await sql`TRUNCATE jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, item_daftar_harga, daftar_harga, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
+    await sql`ALTER TABLE daftar_harga ENABLE TRIGGER daftar_harga_tolak_kosongkan`.execute(trx);
+    await sql`ALTER TABLE item_daftar_harga ENABLE TRIGGER item_daftar_harga_tolak_kosongkan`.execute(trx);
   });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
   await isiDataAwalPengaturan(db as unknown as Kysely<unknown>);

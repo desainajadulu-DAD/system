@@ -1,4 +1,5 @@
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, type Sinkron } from "@/contoh/repositori";
 import {
   skemaPermintaanKeputusanHarga,
@@ -31,10 +32,12 @@ import {
 import { GalatToko } from "@/modul/toko/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriKatalogServer } from "./repositori-katalog-server";
 
 /**
- * Repositori katalog dan harga. Sekarang data awal di memori (tahap frontend TASK-023); nanti diganti pemanggil
- * `/api/v1/master/*` (TASK-019 sampai TASK-021) tanpa mengubah layar. Aturan ada di `src/modul/master/katalog.ts`.
+ * Repositori katalog dan harga. Sumber `contoh`: data awal di memori (tahap frontend TASK-023, juga untuk tes).
+ * Sumber `api`: layanan server `/api/v1/master/*` (TASK-019 sampai TASK-021), lihat `repositori-katalog-server.ts`.
+ * Aturan keduanya sama, dari `src/modul/master/katalog.ts`.
  */
 export interface RepositoriKatalog {
   satuan(pelaku: Pelaku): Promise<HasilApi<Satuan[]>>;
@@ -170,6 +173,8 @@ export function buatRepositoriKatalogContoh(sekarang: () => Date = () => new Dat
   return jadikanJanji<RepositoriKatalog>(sinkron);
 }
 
+/** Repositori yang dipakai layar, sesuai `NEXT_PUBLIC_SUMBER_DATA`. */
 export function repositoriKatalog(): RepositoriKatalog {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriKatalogServer();
   return simpanGlobal("dad:repositori-katalog", () => buatRepositoriKatalogContoh());
 }

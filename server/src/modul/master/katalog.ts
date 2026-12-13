@@ -81,15 +81,23 @@ function varianAktif(produk: Produk): Varian[] {
 }
 
 /** Usulan disetujui yang berlaku pada `tanggal` (YYYY-MM-DD, WIB): mulai berlaku paling akhir, lalu diputuskan paling akhir. */
+/** Nomor urut usulan dari kodenya (`HRG-P01-3` → 3). */
+function nomorUsulan(u: UsulanHarga): number {
+  return Number(u.id.slice(u.id.lastIndexOf("-") + 1));
+}
+
+/** Usulan diputuskan lebih akhir; waktu keputusan sama (detik yang sama) → nomor usulan lebih besar. */
+function lebihBaru(a: UsulanHarga, b: UsulanHarga): boolean {
+  const pa = a.keputusan?.pada ?? "";
+  const pb = b.keputusan?.pada ?? "";
+  return pa === pb ? nomorUsulan(a) > nomorUsulan(b) : pa > pb;
+}
+
 export function hargaBerlaku(riwayat: readonly UsulanHarga[], tanggal: string): UsulanHarga | null {
   let pilihan: UsulanHarga | null = null;
   for (const u of riwayat) {
     if (u.status !== "DISETUJUI" || u.berlakuMulai > tanggal) continue;
-    if (
-      pilihan === null ||
-      u.berlakuMulai > pilihan.berlakuMulai ||
-      (u.berlakuMulai === pilihan.berlakuMulai && (u.keputusan?.pada ?? "") > (pilihan.keputusan?.pada ?? ""))
-    ) {
+    if (pilihan === null || u.berlakuMulai > pilihan.berlakuMulai || (u.berlakuMulai === pilihan.berlakuMulai && lebihBaru(u, pilihan))) {
       pilihan = u;
     }
   }
@@ -219,7 +227,8 @@ export function detailProduk(produk: Produk, riwayat: readonly UsulanHarga[], ta
     produk,
     checklist: nilaiChecklist(produk, berlaku),
     hargaBerlaku: berlaku,
-    riwayatHarga: [...riwayat].sort((a, b) => b.diajukan.pada.localeCompare(a.diajukan.pada)),
+    // Terbaru dulu; diajukan pada detik yang sama → nomor usulan lebih besar dulu.
+    riwayatHarga: [...riwayat].sort((a, b) => b.diajukan.pada.localeCompare(a.diajukan.pada) || nomorUsulan(b) - nomorUsulan(a)),
   };
 }
 
