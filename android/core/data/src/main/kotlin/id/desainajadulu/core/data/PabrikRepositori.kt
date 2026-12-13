@@ -16,6 +16,10 @@ import id.desainajadulu.core.data.kesehatan.ApiKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.FakeKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.KesehatanRepository
 import id.desainajadulu.core.data.kesehatan.LayananKesehatanApi
+import id.desainajadulu.core.data.pelanggan.ApiPelangganRepository
+import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
+import id.desainajadulu.core.data.pelanggan.LayananPelangganApi
+import id.desainajadulu.core.data.pelanggan.PelangganRepository
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.core.jaringan.PencegatSesi
@@ -51,6 +55,14 @@ class PabrikRepositori(
     fun kasir(): KasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeKasirRepository(pembacaContoh)
         SumberData.API -> ApiKasirRepository(retrofit.create(LayananKasirApi::class.java))
+    }
+
+    // Repositori palsu pelanggan menyimpan perubahan di memori, jadi satu salinan dipakai semua layar.
+    private val pelangganContoh: PelangganRepository by lazy { FakePelangganRepository(pembacaContoh) }
+
+    fun pelanggan(): PelangganRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> pelangganContoh
+        SumberData.API -> ApiPelangganRepository(retrofit.create(LayananPelangganApi::class.java))
     }
 
     /**
