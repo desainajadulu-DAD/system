@@ -872,6 +872,62 @@
         }
       ]
     },
+    "toko-pengaturan": {
+      "pengaturanTokoStaf": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-pengaturan/pengaturan-berhasil.json"
+        }
+      ],
+      "ubahPengaturanToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-pengaturan/ubah-pengaturan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-pengaturan/ubah-pengaturan-berhasil.json"
+        },
+        {
+          "nama": "khusus-owner",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-pengaturan/ubah-pengaturan-khusus-owner.json"
+        }
+      ],
+      "produkTokoStaf": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-pengaturan/produk-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "toko-pengaturan/akses-ditolak.json"
+        }
+      ],
+      "ubahProdukToko": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "toko-pengaturan/ubah-produk-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "toko-pengaturan/ubah-produk-berhasil.json"
+        }
+      ]
+    },
     "member-crm": {
       "programMemberStaf": [
         {

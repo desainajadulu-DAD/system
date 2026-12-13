@@ -1,0 +1,8 @@
+{
+  "kunciIdempotensi": "7b0c6d0e-5a1f-4c39-9d64-3f1e2b8a9c01",
+  "perubahan": {
+    "bagian": "PENGAMBILAN",
+    "nilai": { "ambilDiTempat": true, "kirim": false }
+  },
+  "alasan": "Menegaskan pesanan online diambil di tempat sampai ongkos kirim ditetapkan Owner."
+}

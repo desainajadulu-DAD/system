@@ -169,7 +169,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
-| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Backend | [ ] |
+| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [ ] frontend menunggu persetujuan Owner |
 | 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
 | 108 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
@@ -1706,6 +1706,12 @@ Kriteria selesai: KB-F, KB-L, KB-G
 Langkah: kolom jenis jual, aturan bayar per produk, opsi wajib, foto; endpoint publik katalog (hanya `AKTIF`); pengaturan toko dengan riwayat.
 Kriteria selesai: KB-S, KB-D, KB-K, KB-G
 Bergantung pada: TASK-020, TASK-021, TASK-015, TASK-130
+
+Catatan pelaksanaan (13 Desember 2026, tahap frontend):
+- Belum ada layar admin untuk pengaturan toko, jadi sesuai alur Frontend → Backend task ini dimulai dengan layar data contoh: kontrak `toko-pengaturan` (`/api/v1/staf/toko/pengaturan`, `/api/v1/staf/toko/produk`), logika murni `src/modul/toko/pengaturan-toko.ts`, layar `/toko-online/pengaturan`, `/toko-online/produk`, dan `/toko-online/produk/{kode}`.
+- Hak mengikuti keputusan N31: pembayaran, checkout, cara jual, aturan bayar, dan harga tambahan opsi hanya Owner; identitas, kontak, pengambilan, unggahan, dan isi produk Owner dan Manager. Setiap perubahan wajib beralasan dan tercatat di riwayat.
+- Semua nilai yang belum diberikan Owner bernilai `null` dan tampil "Belum diatur". Checkout mode produksi ditolak sampai rekening atau QRIS, WhatsApp, alamat, batas bayar, dan teks kebijakan (T6) terisi. DP tidak boleh di bawah `dp_persen`.
+- Tahap backend (tabel, migrasi, endpoint, endpoint publik katalog hanya `AKTIF`, unggah foto dan QRIS) dikerjakan setelah Owner menyetujui tampilan.
 
 ### TASK-135: Checkout, bukti, verifikasi (server)
 Langkah: checkout idempotent membuat pesanan + invoice; unggah bukti ke penyimpanan berkas; verifikasi dua orang; kasus khusus lewat pembalik dan nota kredit; jejak audit.
