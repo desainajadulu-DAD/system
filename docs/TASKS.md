@@ -100,7 +100,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
-| 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [ ] |
+| 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [ ] menunggu tinjauan Owner (N33) |
 | 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] |
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
@@ -580,9 +580,9 @@ Langkah:
 2. Daftar dengan pencarian nama atau nomor, detail dengan riwayat, formulir dengan izin terpisah dan sumber pelanggan.
 3. Simpan titik lokasi dari tautan Google Maps yang ditempel.
 Kriteria selesai:
-- [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
+- [ ] KB-S, KB-L, KB-G — lint, tsc, 1442 tes unit, audit, dan 113 tes Playwright lulus di lokal; menunggu GitHub Actions, tangkapan layar, dan uji manual di Chrome
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — data contoh selesai, menunggu persetujuan Owner
 Bergantung pada: TASK-021
 
 ### TASK-025b: Layar pelanggan Android

@@ -1,0 +1,97 @@
+/* Modul pelanggan (TASK-025a). Hanya token dari sistem desain; warna dan huruf tidak ditulis mati. */
+
+.formCari {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) minmax(180px, 1fr) auto;
+  align-items: end;
+  gap: var(--dad-jarak-3);
+}
+
+@media (max-width: 720px) {
+  .formCari {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kisiDua {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--dad-jarak-4);
+}
+
+.kelompok {
+  display: grid;
+  gap: var(--dad-jarak-4);
+  margin: 0;
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+}
+
+.kelompok legend {
+  padding: 0 var(--dad-jarak-2);
+  font-weight: 600;
+}
+
+.centang {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dad-jarak-2);
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+}
+
+.centang input {
+  flex: none;
+  width: var(--dad-jarak-5);
+  height: var(--dad-jarak-5);
+  margin-top: 2px;
+  accent-color: var(--dad-warna-primary);
+}
+
+.centang small {
+  display: block;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+/* Peringatan nomor ganda (PLG-02): warna "menunggu" sistem desain, bukan merah galat, karena belum salah. */
+.peringatan {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-left: 4px solid var(--dad-warna-status-menunggu);
+  border-radius: var(--dad-sudut-kecil);
+  background: var(--dad-warna-surface-container-high);
+}
+
+.titik {
+  font-variant-numeric: tabular-nums;
+}
+
+.riwayat {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riwayat li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--dad-jarak-1) var(--dad-jarak-4);
+  padding: var(--dad-jarak-3) 0;
+  border-bottom: 1px solid var(--dad-warna-outline-variant);
+}
+
+.riwayat li:last-child {
+  border-bottom: none;
+}
+
+.nilai {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.kisiKartu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--dad-jarak-4);
+}
