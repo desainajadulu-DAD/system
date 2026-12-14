@@ -116,7 +116,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
 | 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N57) |
 | 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [x] (N56) |
-| 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
+| 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [x] invoice per termin, DP otomatis, void lewat persetujuan (N58) |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
@@ -717,9 +717,9 @@ Langkah:
 4. Void lewat persetujuan Owner; nomor lama tetap tercatat.
 5. PDF invoice memakai templat TASK-032, hanya menampilkan rekening resmi (G1; bila kosong, invoice tidak bisa diterbitkan).
 Kriteria selesai:
-- [ ] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
-- [ ] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
-- [ ] KB-S, KB-D, KB-G
+- [x] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
+- [x] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
+- [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-042b
 
 ### TASK-036: Pencatatan pembayaran dan alokasi
