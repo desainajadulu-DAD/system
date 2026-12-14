@@ -153,6 +153,19 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Masih ada usulan harga produk ini yang menunggu keputusan Owner.",
   },
+  // Pesanan dua jalur dan mesin status (TASK-040/TASK-034, PSN-02, PSN-04).
+  PESANAN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Pesanan ini sudah diubah orang lain. Muat ulang lalu coba lagi.",
+  },
+  TRANSISI_TIDAK_SAH: {
+    status: 409,
+    pesan: "Status pesanan saat ini tidak memungkinkan tindakan ini. Muat ulang lalu periksa statusnya.",
+  },
+  DP_BELUM_TERVERIFIKASI: {
+    status: 409,
+    pesan: "DP belum terverifikasi. Pesanan belum boleh masuk desain atau produksi.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

@@ -1,0 +1,274 @@
+{
+  "pesanan": [
+    {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "demo": true,
+      "jalur": "GABUNGAN",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "PRODUKSI",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "QC"
+        },
+        {
+          "jalur": "PROYEK",
+          "status": "PRODUKSI"
+        }
+      ],
+      "tenggat": "2026-12-18",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "pembayaran": {
+        "totalRp": 7050000,
+        "sisaRp": 3525000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-13T08:10:00.000Z"
+    },
+    {
+      "id": "psn-demo-0001",
+      "nomor": "PSN-DEMO-0001",
+      "demo": true,
+      "jalur": "PROYEK",
+      "judul": "[DEMO] Gerobak kayu 120 cm",
+      "pelanggan": {
+        "id": "plg-contoh-03",
+        "nama": "Dewi Lestari"
+      },
+      "status": "PRODUKSI",
+      "pekerjaan": [
+        {
+          "jalur": "PROYEK",
+          "status": "PRODUKSI"
+        }
+      ],
+      "tenggat": "2026-12-12",
+      "terlambat": true,
+      "penanggungJawab": {
+        "id": "pgn-demo-heru",
+        "nama": "Heru",
+        "peran": "KEPALA_PRODUKSI"
+      },
+      "pembayaran": {
+        "totalRp": 6500000,
+        "sisaRp": 3250000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-13T06:00:00.000Z"
+    },
+    {
+      "id": "psn-demo-0006",
+      "nomor": "PSN-DEMO-0006",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Spanduk flexi 5×1 m",
+      "pelanggan": {
+        "id": "plg-contoh-02",
+        "nama": "Budi Santoso"
+      },
+      "status": "PERBAIKAN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "PERBAIKAN"
+        }
+      ],
+      "tenggat": "2026-12-14",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "pembayaran": {
+        "totalRp": 400000,
+        "sisaRp": 200000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-13T04:30:00.000Z"
+    },
+    {
+      "id": "psn-demo-0002",
+      "nomor": "PSN-DEMO-0002",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Kartu nama 2 kotak",
+      "pelanggan": {
+        "id": "plg-contoh-05",
+        "nama": "Putri Rahayu"
+      },
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "MENUNGGU_PERSETUJUAN_DESAIN"
+        }
+      ],
+      "tenggat": "2026-12-13",
+      "terlambat": true,
+      "penanggungJawab": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima",
+        "peran": "DESAINER"
+      },
+      "pembayaran": {
+        "totalRp": 180000,
+        "sisaRp": 90000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-12T09:00:00.000Z"
+    },
+    {
+      "id": "psn-demo-0005",
+      "nomor": "PSN-DEMO-0005",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Banner promo 3×1 m",
+      "pelanggan": {
+        "id": "plg-contoh-02",
+        "nama": "Budi Santoso"
+      },
+      "status": "MENUNGGU_DP",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "MENUNGGU_DP"
+        }
+      ],
+      "tenggat": "2026-12-16",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "pembayaran": {
+        "totalRp": 450000,
+        "sisaRp": 450000,
+        "dpTerverifikasi": false
+      },
+      "diubahPada": "2026-12-13T02:15:00.000Z"
+    },
+    {
+      "id": "psn-demo-0004",
+      "nomor": "PSN-DEMO-0004",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Stiker label kemasan",
+      "pelanggan": {
+        "id": "plg-contoh-04",
+        "nama": "Rahmat Hidayat"
+      },
+      "status": "PROSES_DESAIN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "PROSES_DESAIN"
+        }
+      ],
+      "tenggat": "2026-12-15",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima",
+        "peran": "DESAINER"
+      },
+      "pembayaran": {
+        "totalRp": 300000,
+        "sisaRp": 150000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-12T07:20:00.000Z"
+    },
+    {
+      "id": "psn-demo-0007",
+      "nomor": "PSN-DEMO-0007",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Brosur A5 lipat dua",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "MENUNGGU_PELUNASAN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "MENUNGGU_PELUNASAN"
+        }
+      ],
+      "tenggat": null,
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "pembayaran": {
+        "totalRp": 750000,
+        "sisaRp": 375000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "psn-demo-0008",
+      "nomor": "PSN-DEMO-0008",
+      "demo": true,
+      "jalur": "PROYEK",
+      "judul": "[DEMO] Huruf timbul stainless",
+      "pelanggan": {
+        "id": "plg-contoh-04",
+        "nama": "Rahmat Hidayat"
+      },
+      "status": "SIAP_DISERAHKAN",
+      "pekerjaan": [
+        {
+          "jalur": "PROYEK",
+          "status": "SIAP_DISERAHKAN"
+        }
+      ],
+      "tenggat": "2026-12-20",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-heru",
+        "nama": "Heru",
+        "peran": "KEPALA_PRODUKSI"
+      },
+      "pembayaran": {
+        "totalRp": 1800000,
+        "sisaRp": 0,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-10T08:00:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null,
+  "pilihanPenanggungJawab": [
+    {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    {
+      "id": "pgn-demo-bima",
+      "nama": "Bima",
+      "peran": "DESAINER"
+    },
+    {
+      "id": "pgn-demo-heru",
+      "nama": "Heru",
+      "peran": "KEPALA_PRODUKSI"
+    }
+  ]
+}
