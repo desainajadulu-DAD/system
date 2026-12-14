@@ -1,0 +1,221 @@
+{
+  "laporan": {
+    "tanggal": "2026-12-10",
+    "dibuatPada": "2026-12-10T20:30:00+07:00",
+    "total": {
+      "jumlahSesi": 2,
+      "sesiBelumDitutup": 0,
+      "sesiBelumDiverifikasi": 1,
+      "jumlahTransaksi": 6,
+      "jumlahDibatalkan": 1,
+      "perMetode": [
+        {
+          "metode": "TUNAI",
+          "jumlahTransaksi": 2,
+          "totalRp": 135000
+        },
+        {
+          "metode": "QRIS",
+          "jumlahTransaksi": 2,
+          "totalRp": 111000
+        },
+        {
+          "metode": "TRANSFER",
+          "jumlahTransaksi": 1,
+          "totalRp": 150000
+        }
+      ],
+      "penjualanBersihRp": 396000,
+      "tunaiDikembalikanRp": 24000,
+      "selisihRp": -1000,
+      "nonTunaiMenungguRp": 225000
+    },
+    "sesi": [
+      {
+        "id": "ksr-contoh-0001",
+        "nomor": "KSR-CONTOH-20261210-01",
+        "kasir": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "status": "TERVERIFIKASI",
+        "dibukaPada": "2026-12-10T08:05:00+07:00",
+        "saldoAwalRp": 200000,
+        "jumlahTransaksi": 4,
+        "jumlahDibatalkan": 1,
+        "perMetode": [
+          {
+            "metode": "TUNAI",
+            "jumlahTransaksi": 1,
+            "totalRp": 75000
+          },
+          {
+            "metode": "QRIS",
+            "jumlahTransaksi": 1,
+            "totalRp": 36000
+          },
+          {
+            "metode": "TRANSFER",
+            "jumlahTransaksi": 1,
+            "totalRp": 150000
+          }
+        ],
+        "penjualanBersihRp": 261000,
+        "void": {
+          "disetujui": 1,
+          "ditolak": 0,
+          "menunggu": 0,
+          "kedaluwarsa": 0,
+          "tunaiDikembalikanRp": 24000
+        },
+        "nonTunaiMenungguRp": 150000,
+        "penutupan": {
+          "seharusnyaRp": 275000,
+          "uangFisikRp": 275000,
+          "selisihRp": 0,
+          "alasanSelisih": null,
+          "ditutupOleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura"
+          },
+          "ditutupPada": "2026-12-10T14:00:00+07:00"
+        },
+        "diverifikasiOleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda"
+        },
+        "produkTerlaris": [
+          {
+            "kodeVarian": "CTH-STP-01",
+            "namaProduk": "Stempel Flash",
+            "namaVarian": "Persegi 3×5 cm",
+            "satuan": "pcs",
+            "jumlah": 3,
+            "totalRp": 225000
+          },
+          {
+            "kodeVarian": "CTH-STK-02",
+            "namaProduk": "Stiker Chromo",
+            "namaVarian": "A3, tanpa potong",
+            "satuan": "lembar",
+            "jumlah": 3,
+            "totalRp": 36000
+          }
+        ]
+      },
+      {
+        "id": "ksr-contoh-0002",
+        "nomor": "KSR-CONTOH-20261210-02",
+        "kasir": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "status": "DITUTUP",
+        "dibukaPada": "2026-12-10T14:10:00+07:00",
+        "saldoAwalRp": 300000,
+        "jumlahTransaksi": 2,
+        "jumlahDibatalkan": 0,
+        "perMetode": [
+          {
+            "metode": "TUNAI",
+            "jumlahTransaksi": 1,
+            "totalRp": 60000
+          },
+          {
+            "metode": "QRIS",
+            "jumlahTransaksi": 1,
+            "totalRp": 75000
+          },
+          {
+            "metode": "TRANSFER",
+            "jumlahTransaksi": 0,
+            "totalRp": 0
+          }
+        ],
+        "penjualanBersihRp": 135000,
+        "void": {
+          "disetujui": 0,
+          "ditolak": 1,
+          "menunggu": 0,
+          "kedaluwarsa": 1,
+          "tunaiDikembalikanRp": 0
+        },
+        "nonTunaiMenungguRp": 75000,
+        "penutupan": {
+          "seharusnyaRp": 360000,
+          "uangFisikRp": 359000,
+          "selisihRp": -1000,
+          "alasanSelisih": "Kembalian pelanggan stiker terlebih Rp 1.000; sudah dicek ulang dengan struk.",
+          "ditutupOleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura"
+          },
+          "ditutupPada": "2026-12-10T20:02:00+07:00"
+        },
+        "diverifikasiOleh": null,
+        "produkTerlaris": [
+          {
+            "kodeVarian": "CTH-STP-01",
+            "namaProduk": "Stempel Flash",
+            "namaVarian": "Persegi 3×5 cm",
+            "satuan": "pcs",
+            "jumlah": 1,
+            "totalRp": 75000
+          },
+          {
+            "kodeVarian": "CTH-STK-02",
+            "namaProduk": "Stiker Chromo",
+            "namaVarian": "A3, tanpa potong",
+            "satuan": "lembar",
+            "jumlah": 5,
+            "totalRp": 60000
+          }
+        ]
+      }
+    ],
+    "produkTerlaris": [
+      {
+        "kodeVarian": "CTH-STP-01",
+        "namaProduk": "Stempel Flash",
+        "namaVarian": "Persegi 3×5 cm",
+        "satuan": "pcs",
+        "jumlah": 4,
+        "totalRp": 300000
+      },
+      {
+        "kodeVarian": "CTH-STK-02",
+        "namaProduk": "Stiker Chromo",
+        "namaVarian": "A3, tanpa potong",
+        "satuan": "lembar",
+        "jumlah": 8,
+        "totalRp": 96000
+      }
+    ],
+    "nonTunaiMenunggu": [
+      {
+        "pembayaranId": "byr-contoh-0014",
+        "nomorPesanan": "PSN-2026-00014",
+        "nomorSesi": "KSR-CONTOH-20261210-01",
+        "metode": "TRANSFER",
+        "nominalRp": 150000,
+        "dicatatOleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "dicatatPada": "2026-12-10T11:20:00+07:00"
+      },
+      {
+        "pembayaranId": "byr-contoh-0016",
+        "nomorPesanan": "PSN-2026-00016",
+        "nomorSesi": "KSR-CONTOH-20261210-02",
+        "metode": "QRIS",
+        "nominalRp": 75000,
+        "dicatatOleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "dicatatPada": "2026-12-10T16:45:00+07:00"
+      }
+    ]
+  }
+}
