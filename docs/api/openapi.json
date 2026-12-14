@@ -53033,7 +53033,7 @@
                             "CETAK"
                           ],
                           "totalRp": 420000,
-                          "berlakuSampai": null,
+                          "berlakuSampai": "2026-12-31",
                           "pesanan": null,
                           "diubahPada": "2026-12-11T14:00:00+07:00"
                         },
@@ -53081,6 +53081,28 @@
                           "berlakuSampai": "2026-12-05",
                           "pesanan": null,
                           "diubahPada": "2026-11-28T08:30:00+07:00"
+                        },
+                        {
+                          "id": "pnw-contoh-06",
+                          "nomor": "PNW-2026-0006",
+                          "versi": 1,
+                          "status": "DISETUJUI",
+                          "inquiry": {
+                            "id": "inq-contoh-25",
+                            "nomor": "INQ-2026-0025"
+                          },
+                          "pelanggan": {
+                            "id": "plg-contoh-25",
+                            "nama": "Maya Sari (DEMO)",
+                            "namaUsaha": "Butik Maya (DEMO)"
+                          },
+                          "jalur": [
+                            "CETAK"
+                          ],
+                          "totalRp": 1250000,
+                          "berlakuSampai": "2026-12-24",
+                          "pesanan": null,
+                          "diubahPada": "2026-11-27T10:00:00+07:00"
                         }
                       ],
                       "kursorBerikutnya": null

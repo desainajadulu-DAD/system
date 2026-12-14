@@ -14,6 +14,7 @@ import { endpointBuatInquiry, endpointBuatPenawaran, endpointDaftarPenawaran } f
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
 import { isiPengaturanKanal } from "@/db/migrasi/0029_pengaturan_kanal";
+import { bacaKonteksPenawaran } from "@/modul/penjualan/penawaran/daftar";
 import { prosesPenawaranTerjadwal } from "@/modul/penjualan/penawaran/terjadwal";
 import { putuskanPersetujuan } from "@/modul/persetujuan/putuskan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
@@ -345,6 +346,15 @@ describe("daftar penawaran (TASK-042a)", () => {
     expect(parse((await daftar("ADMIN", `?cari=${encodeURIComponent(b.penawaran.nomor)}`)).isi).penawaran.map((p) => p.id)).toEqual([b.penawaran.id]);
     expect(parse((await daftar("ADMIN", "?cari=kedai%20uji")).isi).penawaran).toHaveLength(2);
     expect(parse((await daftar("ADMIN", "?cari=100%25")).isi).penawaran).toHaveLength(0);
+
+    const konteksV2 = await bacaKonteksPenawaran(db, v2.id);
+    expect(konteksV2.versi.map((v) => [v.versi, v.status])).toEqual([
+      [2, "DRAF"],
+      [1, "TERKIRIM"],
+    ]);
+    expect(konteksV2.pesanan).toBeNull();
+    expect((await bacaKonteksPenawaran(db, a.penawaran.id)).penawaranId).toBe(konteksV2.penawaranId);
+    await expect(bacaKonteksPenawaran(db, randomUUID())).rejects.toThrow("Penawaran tidak ditemukan.");
 
     // Kedaluwarsa dibaca dari masa berlaku walau pekerjaan terjadwal belum berjalan.
     const lewat = await getDaftar(minta("ADMIN", "/penawaran?status=KEDALUWARSA"));

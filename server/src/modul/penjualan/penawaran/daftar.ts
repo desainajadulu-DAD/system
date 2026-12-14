@@ -42,15 +42,18 @@ const tulisKursor = (k: Kursor): string => Buffer.from(JSON.stringify(k), "utf8"
 /** `%` dan `_` di kata cari diperlakukan sebagai huruf biasa. */
 const polaCari = (kata: string): string => `%${kata.replace(/[\\%_]/g, (h) => `\\${h}`)}%`;
 
-export async function daftarPenawaran(db: Db, kueri: KueriDaftarPenawaran, sekarang = new Date()): Promise<ResponsDaftarPenawaran> {
-  const hariIni = tanggalWib(sekarang);
-  const kursor = bacaKursor(kueri.kursor);
-  const statusEfektif = sql<RingkasPenawaran["status"]>`CASE
+/** Status efektif versi `v` dalam SQL; sama dengan `statusEfektif` di `baca.ts`. */
+const sqlStatusEfektif = (hariIni: string) => sql<RingkasPenawaran["status"]>`CASE
       WHEN v.status = 'DRAF' AND EXISTS (
         SELECT 1 FROM persetujuan ps WHERE ps.id = v.persetujuan_diskon_id AND ps.status = 'MENUNGGU'
       ) THEN 'MENUNGGU_PERSETUJUAN_INTERNAL'
       WHEN v.status = 'TERKIRIM' AND v.berlaku_sampai < ${hariIni}::date THEN 'KEDALUWARSA'
       ELSE v.status END`;
+
+export async function daftarPenawaran(db: Db, kueri: KueriDaftarPenawaran, sekarang = new Date()): Promise<ResponsDaftarPenawaran> {
+  const hariIni = tanggalWib(sekarang);
+  const kursor = bacaKursor(kueri.kursor);
+  const statusEfektif = sqlStatusEfektif(hariIni);
 
   let q = db
     .selectFrom("versi_penawaran as v")
@@ -107,5 +110,36 @@ export async function daftarPenawaran(db: Db, kueri: KueriDaftarPenawaran, sekar
       }),
     ),
     kursorBerikutnya: baris.length > UKURAN_HALAMAN && terakhir !== undefined ? tulisKursor({ w: terakhir.kursor_waktu, i: terakhir.id }) : null,
+  };
+}
+
+export interface KonteksPenawaran {
+  /** Id penawaran (bukan id versi); dipakai `POST /penawaran/{id}/pesanan`. */
+  penawaranId: string;
+  /** Semua versi penawaran ini, terbaru lebih dulu, untuk pemilih versi di rincian. */
+  versi: { id: string; versi: number; status: RingkasPenawaran["status"] }[];
+  /** Pesanan yang sudah dibuat dari penawaran ini; `null` bila belum. */
+  pesanan: { id: string; nomor: string } | null;
+}
+
+/** Keterangan pendamping rincian penawaran untuk web manajemen: daftar versi dan pesanan yang sudah dibuat. */
+export async function bacaKonteksPenawaran(db: Db, versiId: string, sekarang = new Date()): Promise<KonteksPenawaran> {
+  if (!POLA_UUID.test(versiId)) throw buatGalat("TIDAK_DITEMUKAN", "Penawaran tidak ditemukan.");
+  const asal = await db.selectFrom("versi_penawaran").select("penawaran_id").where("id", "=", versiId).executeTakeFirst();
+  if (asal === undefined) throw buatGalat("TIDAK_DITEMUKAN", "Penawaran tidak ditemukan.");
+  const [versi, pesanan] = await Promise.all([
+    db
+      .selectFrom("versi_penawaran as v")
+      .select(["v.id", "v.nomor_versi"])
+      .select(sqlStatusEfektif(tanggalWib(sekarang)).as("status_efektif"))
+      .where("v.penawaran_id", "=", asal.penawaran_id)
+      .orderBy("v.nomor_versi", "desc")
+      .execute(),
+    db.selectFrom("pesanan").select(["id", "nomor"]).where("penawaran_id", "=", asal.penawaran_id).executeTakeFirst(),
+  ]);
+  return {
+    penawaranId: asal.penawaran_id,
+    versi: versi.map((v) => ({ id: v.id, versi: v.nomor_versi, status: v.status_efektif })),
+    pesanan: pesanan ?? null,
   };
 }
