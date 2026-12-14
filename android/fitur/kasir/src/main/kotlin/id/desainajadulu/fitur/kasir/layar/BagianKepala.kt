@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -152,7 +153,13 @@ private fun KolomCari(kataCari: TextFieldState, modifier: Modifier = Modifier) {
  * sesi ini), bukan promo karangan: promo dan diskon menunggu aturan dari Owner.
  */
 @Composable
-internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolean, onTutupKasir: () -> Unit) {
+internal fun SpandukKasir(
+    saldoAwalRp: Long,
+    jumlahTransaksi: Int,
+    lebar: Boolean,
+    onTutupKasir: () -> Unit,
+    onBukaAntrean: (() -> Unit)? = null
+) {
     val warna = warnaMerekKasir()
     Box(
         Modifier
@@ -190,7 +197,7 @@ internal fun SpandukKasir(saldoAwalRp: Long, jumlahTransaksi: Int, lebar: Boolea
                     fontWeight = FontWeight.Bold,
                     color = warna.teks
                 )
-                TombolTutupKasir(warna, onTutupKasir)
+                BarisTombolSpanduk(warna, onTutupKasir, onBukaAntrean)
             }
             Box(Modifier.size(TokenDad.Jarak.j4))
             TandaLogoDad(
@@ -221,13 +228,38 @@ internal fun PilStatus(teks: String, warna: WarnaMerekKasir) {
 private const val ALFA_PIL = 0.16f
 
 /** Tombol pil putih di spanduk untuk masuk ke tutup kasir (KSR-06). */
+/** Tutup kasir dan, bila peran boleh, buka antrean pesanan (TASK-116). Baris turun ke bawah bila layar sempit. */
 @Composable
-private fun TombolTutupKasir(warna: WarnaMerekKasir, onKlik: () -> Unit) {
+private fun BarisTombolSpanduk(warna: WarnaMerekKasir, onTutupKasir: () -> Unit, onBukaAntrean: (() -> Unit)?) {
+    FlowRow(
+        modifier = Modifier.padding(top = TokenDad.Jarak.j2),
+        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
+        verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+    ) {
+        TombolSpanduk(
+            warna,
+            R.drawable.kasir_ikon_kunci,
+            stringResource(R.string.kasir_tutup_tombol),
+            onTutupKasir
+        )
+        // Antrean pesanan kasir (TASK-116): nomor ambil yang sedang dikerjakan dan siap diambil.
+        onBukaAntrean?.let {
+            TombolSpanduk(
+                warna,
+                R.drawable.kasir_ikon_siap_ambil,
+                stringResource(R.string.kasir_buka_antrean),
+                it
+            )
+        }
+    }
+}
+
+@Composable
+private fun TombolSpanduk(warna: WarnaMerekKasir, @DrawableRes ikon: Int, teks: String, onKlik: () -> Unit) {
     val skema = MaterialTheme.colorScheme
     Row(
         modifier =
         Modifier
-            .padding(top = TokenDad.Jarak.j2)
             .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
             .clip(CircleShape)
             .background(warna.teks)
@@ -236,9 +268,9 @@ private fun TombolTutupKasir(warna: WarnaMerekKasir, onKlik: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
     ) {
-        Icon(painterResource(R.drawable.kasir_ikon_kunci), contentDescription = null, tint = skema.primary)
+        Icon(painterResource(ikon), contentDescription = null, tint = skema.primary)
         Text(
-            stringResource(R.string.kasir_tutup_tombol),
+            teks,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = skema.primary

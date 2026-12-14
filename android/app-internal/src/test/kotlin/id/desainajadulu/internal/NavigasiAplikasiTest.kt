@@ -61,6 +61,23 @@ class NavigasiAplikasiTest {
     }
 
     @Test
+    fun `menu Produksi membuka antrean pesanan kasir`() {
+        pasang("PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean kasir").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Kepala Produksi belum mendapat antrean kasir`() {
+        // Keputusan N42b hanya menyebut Owner, Manager, Admin, Desainer, dan Produksi.
+        pasang("KEPALA_PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean pesanan hanya untuk", substring = true).assertIsDisplayed()
+    }
+
+    @Test
     fun `peran yang belum dikenal hanya mendapat Beranda dan Lainnya`() {
         pasang("PERAN_BARU")
         aturanCompose.onAllNodes(itemMenu("Pesanan")).assertCountEquals(0)

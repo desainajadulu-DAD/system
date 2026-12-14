@@ -147,7 +147,9 @@ internal fun MutableStateFlow<KeadaanKasir>.tandaiSelesai(transaksi: TransaksiLo
             diterimaRp = transaksi.diterimaRp ?: transaksi.totalRp,
             kembalianRp = transaksi.kembalianRp ?: 0,
             dibuatPada = transaksi.dibuatPada,
-            pelanggan = transaksi.pelanggan
+            pelanggan = transaksi.pelanggan,
+            nomorAmbil = transaksi.nomorAmbil,
+            perluDikerjakan = transaksi.keranjang.perluDikerjakan
         )
     update {
         it.copy(

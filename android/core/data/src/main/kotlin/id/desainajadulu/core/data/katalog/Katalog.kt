@@ -80,6 +80,8 @@ data class Produk(
     val estimasi: EstimasiProduk?,
     val bolehKasir: Boolean,
     val wajibCatatanKasir: Boolean,
+    /** Pesanan kasir berisi produk ini masuk antrean dikerjakan (TASK-116, keputusan N42). */
+    val perluDikerjakanKasir: Boolean,
     val status: String,
     val catatanSumber: String?,
     val varian: List<VarianProduk>,

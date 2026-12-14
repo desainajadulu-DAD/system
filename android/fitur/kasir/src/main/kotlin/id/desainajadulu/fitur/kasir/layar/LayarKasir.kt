@@ -65,6 +65,7 @@ fun LayarKasir(
     namaKasir: String? = null,
     repositori: KasirRepository? = null,
     repositoriPelanggan: PelangganRepository? = null,
+    onBukaAntrean: (() -> Unit)? = null,
     model: KasirViewModel = modelKasir(repositori, repositoriPelanggan)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
@@ -76,7 +77,7 @@ fun LayarKasir(
     val onTutupKasir = { if (!model.tutup.mulai()) onPesan(alasanBelumBisaTutup) }
 
     CompositionLocalProvider(LocalKasirResmi provides keadaan.tersambungServer) {
-        IsiLayarKasir(IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir), modifier)
+        IsiLayarKasir(IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir, onBukaAntrean), modifier)
     }
 }
 
@@ -158,7 +159,8 @@ internal class IsiKasir(
     val kataCari: TextFieldState,
     val namaKasir: String?,
     val onPesan: (String) -> Unit,
-    val onTutupKasir: () -> Unit
+    val onTutupKasir: () -> Unit,
+    val onBukaAntrean: (() -> Unit)? = null
 )
 
 @Composable

@@ -45,7 +45,11 @@ data class TransaksiSelesai(
     /** Waktu transaksi dicatat (milidetik epoch), dicetak di struk. */
     val dibuatPada: Long = 0,
     /** `null` = "Pelanggan umum" (TASK-114). */
-    val pelanggan: PelangganKasir? = null
+    val pelanggan: PelangganKasir? = null,
+    /** Nomor ambil (TASK-116); `null` bila barang langsung diserahkan. */
+    val nomorAmbil: String? = null,
+    /** Pesanan masuk antrean dikerjakan → diperiksa sebelum diserahkan (TASK-116). */
+    val perluDikerjakan: Boolean = false
 )
 
 /** Galat dari server untuk ditampilkan sekali; [pesan] `null` berarti layar memakai teks bawaan. */
@@ -222,7 +226,9 @@ class KasirViewModel(
                 diterimaRp = if (tunai) sekarang.diterimaRp else null,
                 kembalianRp = if (tunai) sekarang.kembalianRp else null,
                 dibuatPada = jam(),
-                pelanggan = sekarang.pelanggan
+                pelanggan = sekarang.pelanggan,
+                // Data contoh: nomor ambil = urutan transaksi, sama aturannya dengan server (TASK-116).
+                nomorAmbil = urutan.toString().takeIf { sekarang.keranjang.perluDikerjakan || !tunai }
             )
         keadaanInternal.tandaiSelesai(transaksi)
         viewModelScope.launch { gudang.catatTransaksi(transaksi) }

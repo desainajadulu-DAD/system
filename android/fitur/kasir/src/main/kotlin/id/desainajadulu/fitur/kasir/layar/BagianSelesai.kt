@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +73,7 @@ fun BagianSelesai(
                     modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j1)
                 )
             }
+            transaksi.nomorAmbil?.let { NomorAmbil(it, transaksi.perluDikerjakan) }
             RingkasanStruk(transaksi)
             TombolUtama(
                 teks = stringResource(R.string.kasir_transaksi_baru),
@@ -92,6 +94,28 @@ private fun TandaBerhasil() {
                 contentDescription = null,
                 tint = WarnaStatusDad.selesai.teks,
                 modifier = Modifier.size(UKURAN_IKON)
+            )
+        }
+    }
+}
+
+/** Nomor pendek yang disebut pelanggan saat mengambil barang; sama dengan yang tercetak di struk. */
+@Composable
+private fun NomorAmbil(nomor: String, perluDikerjakan: Boolean) {
+    KartuDad(modifier = Modifier.fillMaxWidth().testTag("nomor-ambil")) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(R.string.kasir_selesai_nomor_ambil), style = MaterialTheme.typography.labelLarge)
+            Text(
+                nomor,
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                stringResource(
+                    if (perluDikerjakan) R.string.kasir_selesai_masuk_antrean else R.string.kasir_selesai_ambil_nanti
+                ),
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }

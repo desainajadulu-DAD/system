@@ -38,7 +38,9 @@ data class Struk(
     val status: String,
     val penutup: String,
     /** Nama pelanggan; `null` untuk pelanggan umum (TASK-114). */
-    val pelanggan: String? = null
+    val pelanggan: String? = null,
+    /** Nomor ambil (TASK-116), dicetak besar agar mudah disebut saat mengambil; `null` bila tidak ada. */
+    val nomorAmbil: String? = null
 )
 
 /** Satu baris di kertas; dipakai bersama untuk byte ESC/POS dan teks WhatsApp agar isinya selalu sama. */
@@ -67,6 +69,12 @@ object TataLetakStruk {
         bungkus(kepala.alamat, k).forEach { add(BarisCetak.Teks(it, Rata.TENGAH)) }
         add(BarisCetak.Teks("WA ${kepala.whatsapp}", Rata.TENGAH))
         add(BarisCetak.Garis)
+        struk.nomorAmbil?.let {
+            val teks = "NO. AMBIL $it"
+            // Huruf besar memakan dua kolom; nomor yang sangat panjang dicetak ukuran biasa agar tidak terpotong.
+            add(BarisCetak.Teks(teks, Rata.TENGAH, tebal = true, besar = teks.length <= k / 2))
+            add(BarisCetak.Garis)
+        }
         add(BarisCetak.Teks(kiriKanan("No", struk.nomor, k)))
         add(BarisCetak.Teks(kiriKanan("Waktu", struk.waktu, k)))
         struk.kasir?.let { add(BarisCetak.Teks(kiriKanan("Kasir", it, k))) }
