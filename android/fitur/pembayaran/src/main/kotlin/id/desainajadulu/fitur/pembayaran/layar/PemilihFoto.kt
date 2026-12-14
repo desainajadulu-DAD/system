@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.TombolIkon
 import id.desainajadulu.core.desain.komponen.TombolKedua
@@ -57,7 +58,6 @@ import java.time.ZoneOffset
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import id.desainajadulu.core.desain.R as RDesain
 
 private val UKURAN_MINI = 72.dp
 private const val SISI_MINI_PX = 192
@@ -74,6 +74,37 @@ internal fun PemilihFotoBukti(
     pesanGalat: String?,
     aktif: Boolean = true
 ) {
+    Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+        Text(
+            stringResource(R.string.bayar_foto_label, foto.size, AturanPembayaran.FOTO_MAKSIMAL),
+            style = MaterialTheme.typography.labelLarge
+        )
+        if (foto.isNotEmpty()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
+                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+            ) {
+                foto.forEachIndexed { i, f -> FotoMini(f, i + 1, aktif, onHapus) }
+            }
+        }
+        TombolAmbilFoto(aktif = aktif, penuh = foto.size >= AturanPembayaran.FOTO_MAKSIMAL, onTambah = onTambah)
+        Text(
+            pesanGalat ?: stringResource(R.string.bayar_foto_petunjuk),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (pesanGalat !=
+                null
+            ) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+        )
+    }
+}
+
+/** Tombol galeri dan kamera; nonaktif bila batas foto tercapai, dengan alasannya. */
+@Composable
+private fun TombolAmbilFoto(aktif: Boolean, penuh: Boolean, onTambah: (List<FotoBukti>) -> Unit) {
     val konteks = LocalContext.current
     var uriKamera by rememberSaveable { mutableStateOf<String?>(null) }
     val galeri = rememberLauncherForActivityResult(
@@ -84,46 +115,26 @@ internal fun PemilihFotoBukti(
         if (berhasil && uri != null) onTambah(listOf(FotoBukti(uri, TIPE_JPEG)))
         uriKamera = null
     }
-    val penuh = foto.size >= AturanPembayaran.FOTO_MAKSIMAL
-    val alasanPenuh = stringResource(R.string.bayar_foto_penuh, AturanPembayaran.FOTO_MAKSIMAL)
-    Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
-        Text(
-            stringResource(R.string.bayar_foto_label, foto.size, AturanPembayaran.FOTO_MAKSIMAL),
-            style = MaterialTheme.typography.labelLarge
+    val alasanPenuh = stringResource(R.string.bayar_foto_penuh, AturanPembayaran.FOTO_MAKSIMAL).takeIf { penuh }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+        TombolKedua(
+            teks = stringResource(R.string.bayar_foto_galeri),
+            onKlik = { galeri.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            modifier = Modifier.weight(1f),
+            aktif = aktif && !penuh,
+            alasanNonaktif = alasanPenuh
         )
-        if (foto.isNotEmpty()) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
-                foto.forEachIndexed { i, f -> FotoMini(f, i + 1, aktif, onHapus) }
-            }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
-            TombolKedua(
-                teks = stringResource(R.string.bayar_foto_galeri),
-                onKlik = {
-                    galeri.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
-                modifier = Modifier.weight(1f),
-                aktif = aktif && !penuh,
-                alasanNonaktif = alasanPenuh.takeIf { penuh }
-            )
-            TombolKedua(
-                teks = stringResource(R.string.bayar_foto_kamera),
-                onKlik = {
-                    val uri = buatBerkasKamera(konteks)
-                    if (uri != null) {
-                        uriKamera = uri.toString()
-                        kamera.launch(uri)
-                    }
-                },
-                modifier = Modifier.weight(1f),
-                aktif = aktif && !penuh,
-                alasanNonaktif = alasanPenuh.takeIf { penuh }
-            )
-        }
-        Text(
-            pesanGalat ?: stringResource(R.string.bayar_foto_petunjuk),
-            style = MaterialTheme.typography.bodySmall,
-            color = if (pesanGalat != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+        TombolKedua(
+            teks = stringResource(R.string.bayar_foto_kamera),
+            onKlik = {
+                buatBerkasKamera(konteks)?.let { uri ->
+                    uriKamera = uri.toString()
+                    kamera.launch(uri)
+                }
+            },
+            modifier = Modifier.weight(1f),
+            aktif = aktif && !penuh,
+            alasanNonaktif = alasanPenuh
         )
     }
 }
@@ -193,7 +204,14 @@ private const val TIPE_JPEG = "image/jpeg"
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun KolomTanggal(label: String, tanggal: LocalDate, hariIni: LocalDate, onPilih: (LocalDate) -> Unit, pesanGalat: String?, aktif: Boolean = true) {
+internal fun KolomTanggal(
+    label: String,
+    tanggal: LocalDate,
+    hariIni: LocalDate,
+    onPilih: (LocalDate) -> Unit,
+    pesanGalat: String?,
+    aktif: Boolean = true
+) {
     var terbuka by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
         Text(label, style = MaterialTheme.typography.labelLarge)

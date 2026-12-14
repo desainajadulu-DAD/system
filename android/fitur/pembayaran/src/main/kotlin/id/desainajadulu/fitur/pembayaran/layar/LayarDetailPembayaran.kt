@@ -10,23 +10,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,9 +33,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -57,6 +48,7 @@ import id.desainajadulu.core.data.pembayaran.MetodeBayar
 import id.desainajadulu.core.data.pembayaran.PembayaranRepository
 import id.desainajadulu.core.data.pembayaran.SumberCocok
 import id.desainajadulu.core.data.pembayaran.TindakanBayar
+import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.DialogBerbahaya
@@ -76,7 +68,6 @@ import id.desainajadulu.fitur.pembayaran.model.ukuranBerkas
 import id.desainajadulu.fitur.pembayaran.model.waktuBayar
 import id.desainajadulu.fitur.pembayaran.model.warnaStatusBayar
 import kotlinx.coroutines.delay
-import id.desainajadulu.core.desain.R as RDesain
 
 const val TAG_DETAIL_PEMBAYARAN = "detail_pembayaran"
 const val TAG_CENTANG_BERHASIL = "centang_berhasil"
@@ -129,7 +120,10 @@ fun LayarDetailPembayaran(
                     judul = stringResource(R.string.bayar_tidak_ditemukan),
                     keterangan = keadaan.pesanGalat.orEmpty()
                 )
-                else -> LayarGalat(keterangan = keadaan.pesanGalat ?: stringResource(R.string.bayar_galat_muat), onCobaLagi = model::muat)
+                else -> LayarGalat(
+                    keterangan = keadaan.pesanGalat ?: stringResource(R.string.bayar_galat_muat),
+                    onCobaLagi = model::muat
+                )
             }
         }
         CentangBerhasil(keadaan.baruDiverifikasi, Modifier.align(Alignment.Center))
@@ -143,7 +137,15 @@ fun LayarDetailPembayaran(
                 if (dipilih.kode == TindakanBayarKode.BALIK) R.string.bayar_balik_isi else R.string.bayar_tolak_isi
             ),
             teksKonfirmasi = dipilih.label,
-            onKonfirmasi = { alasan -> if (dipilih.kode == TindakanBayarKode.BALIK) model.balik(alasan) else model.tolak(alasan) },
+            onKonfirmasi = { alasan ->
+                if (dipilih.kode ==
+                    TindakanBayarKode.BALIK
+                ) {
+                    model.balik(alasan)
+                } else {
+                    model.tolak(alasan)
+                }
+            },
             onTutup = { if (!berjalan) dialog = null },
             memuat = berjalan
         )
@@ -195,63 +197,58 @@ private val UKURAN_CENTANG = 120.dp
 private val UKURAN_IKON_CENTANG = 64.dp
 
 @Composable
-private fun IsiDetail(p: DetailPembayaran, keadaan: KeadaanDetailBayar, model: DetailPembayaranViewModel, onPilih: (String) -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        if (p.demo) LabelDemo()
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).testTag(TAG_DETAIL_PEMBAYARAN),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Column(
-                Modifier.widthIn(max = LEBAR_ISI_MAKS).fillMaxWidth().padding(TokenDad.Jarak.j4),
-                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
-            ) {
-                KartuKepala(p)
-                KartuRincian(p)
-                KartuBukti(p)
-                KartuBuktiTertunda(keadaan.buktiTertunda, onBuang = model::buangTertunda)
-                p.verifikasi?.let { v ->
-                    KartuDad(Modifier.fillMaxWidth()) {
-                        JudulBagian(stringResource(R.string.bayar_keputusan))
-                        BarisNilai(stringResource(R.string.bayar_diputuskan_oleh), "${v.oleh.nama} · ${waktuBayar(v.pada)}")
-                        v.sumber?.let { BarisNilai(stringResource(R.string.bayar_sumber), stringResource(namaSumber(it))) }
-                        v.alasanTolak?.let { BarisNilai(stringResource(R.string.bayar_alasan_tolak), it) }
-                    }
-                }
-                p.pembalik?.let { b ->
-                    KartuDad(Modifier.fillMaxWidth()) {
-                        JudulBagian(stringResource(R.string.bayar_dibalik_judul))
-                        BarisNilai(stringResource(R.string.bayar_diputuskan_oleh), "${b.oleh.nama} · ${waktuBayar(b.pada)}")
-                        BarisNilai(stringResource(R.string.bayar_alasan), b.alasan)
-                    }
-                }
-                p.tindakan.firstOrNull { it.kode == TindakanBayarKode.VERIFIKASI }?.let { t ->
-                    BagianCocokkan(p, t, keadaan.tindakanBerjalan == t.kode, model::verifikasi)
-                }
+private fun IsiDetail(
+    p: DetailPembayaran,
+    keadaan: KeadaanDetailBayar,
+    model: DetailPembayaranViewModel,
+    onPilih: (String) -> Unit
+) {
+    // Tolak dan Balik di bilah bawah; keduanya meminta alasan lewat dialog sebelum dikirim.
+    val lain = p.tindakan.filter { it.kode != TindakanBayarKode.VERIFIKASI }
+    val bawah: (@Composable RowScope.() -> Unit)? = if (lain.isEmpty()) {
+        null
+    } else {
+        {
+            lain.forEach { t ->
+                TombolKedua(
+                    teks = t.label,
+                    onKlik = { onPilih(t.kode) },
+                    modifier = Modifier.weight(1f),
+                    aktif = t.boleh && keadaan.tindakanBerjalan == null,
+                    memuat = keadaan.tindakanBerjalan == t.kode,
+                    alasanNonaktif = t.alasanTidakBoleh
+                )
             }
         }
-        val lain = p.tindakan.filter { it.kode != TindakanBayarKode.VERIFIKASI }
-        if (lain.isNotEmpty()) {
-            HorizontalDivider()
-            Row(
-                Modifier
-                    .widthIn(max = LEBAR_ISI_MAKS)
-                    .fillMaxWidth()
-                    .padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2)
-                    .align(Alignment.CenterHorizontally),
-                horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
-            ) {
-                lain.forEach { t ->
-                    TombolKedua(
-                        teks = t.label,
-                        onKlik = { onPilih(t.kode) },
-                        modifier = Modifier.weight(1f),
-                        aktif = t.boleh && keadaan.tindakanBerjalan == null,
-                        memuat = keadaan.tindakanBerjalan == t.kode,
-                        alasanNonaktif = t.alasanTidakBoleh
-                    )
-                }
-            }
+    }
+    KerangkaIsi(p.demo, TAG_DETAIL_PEMBAYARAN, bawah = bawah) {
+        KartuKepala(p)
+        KartuRincian(p)
+        KartuBukti(p)
+        KartuBuktiTertunda(keadaan.buktiTertunda, onBuang = model::buangTertunda)
+        KartuKeputusan(p)
+        p.tindakan.firstOrNull { it.kode == TindakanBayarKode.VERIFIKASI }?.let { t ->
+            BagianCocokkan(p, t, keadaan.tindakanBerjalan == t.kode, model::verifikasi)
+        }
+    }
+}
+
+/** Keputusan verifikasi dan pembalik yang sudah tercatat. */
+@Composable
+private fun KartuKeputusan(p: DetailPembayaran) {
+    p.verifikasi?.let { v ->
+        KartuDad(Modifier.fillMaxWidth()) {
+            JudulBagian(stringResource(R.string.bayar_keputusan))
+            BarisNilai(stringResource(R.string.bayar_diputuskan_oleh), "${v.oleh.nama} · ${waktuBayar(v.pada)}")
+            v.sumber?.let { BarisNilai(stringResource(R.string.bayar_sumber), stringResource(namaSumber(it))) }
+            v.alasanTolak?.let { BarisNilai(stringResource(R.string.bayar_alasan_tolak), it) }
+        }
+    }
+    p.pembalik?.let { b ->
+        KartuDad(Modifier.fillMaxWidth()) {
+            JudulBagian(stringResource(R.string.bayar_dibalik_judul))
+            BarisNilai(stringResource(R.string.bayar_diputuskan_oleh), "${b.oleh.nama} · ${waktuBayar(b.pada)}")
+            BarisNilai(stringResource(R.string.bayar_alasan), b.alasan)
         }
     }
 }
@@ -263,11 +260,22 @@ private fun KartuKepala(p: DetailPembayaran) {
             stringResource(R.string.bayar_pesanan_pelanggan, p.pesanan.nomor, p.pesanan.pelanggan.nama),
             style = MaterialTheme.typography.labelLarge
         )
-        Text(FormatRupiah.teks(p.nominalRp), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+        Text(
+            FormatRupiah.teks(p.nominalRp),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+        ) {
             ChipBayar(namaStatusBayar(p.status, p.pembalik != null), warnaStatusBayar(p.status, p.pembalik != null))
             Text(
-                stringResource(R.string.bayar_jenis_metode, stringResource(namaJenis(p.jenis)), stringResource(namaMetode(p.metode))),
+                stringResource(
+                    R.string.bayar_jenis_metode,
+                    stringResource(namaJenis(p.jenis)),
+                    stringResource(namaMetode(p.metode))
+                ),
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -280,7 +288,10 @@ private fun KartuRincian(p: DetailPembayaran) {
         JudulBagian(stringResource(R.string.bayar_rincian))
         BarisNilai(stringResource(R.string.bayar_tanggal), tanggalBayar(p.tanggalBayar))
         p.rekeningTujuan?.let { BarisNilai(stringResource(R.string.bayar_rekening), it.label) }
-        BarisNilai(stringResource(R.string.bayar_nama_pengirim), p.namaPengirim ?: stringResource(R.string.bayar_tidak_diisi))
+        BarisNilai(
+            stringResource(R.string.bayar_nama_pengirim),
+            p.namaPengirim ?: stringResource(R.string.bayar_tidak_diisi)
+        )
         p.catatan?.let { BarisNilai(stringResource(R.string.bayar_catatan), it) }
         BarisNilai(stringResource(R.string.bayar_dicatat_oleh), "${p.dicatatOleh.nama} · ${waktuBayar(p.dicatatPada)}")
     }
@@ -292,12 +303,23 @@ private fun KartuBukti(p: DetailPembayaran) {
         JudulBagian(stringResource(R.string.bayar_bukti_judul, p.bukti.size))
         if (p.bukti.isEmpty()) {
             Text(
-                stringResource(if (p.metode == MetodeBayar.TUNAI) R.string.bayar_bukti_tunai else R.string.bayar_bukti_kosong),
+                stringResource(
+                    if (p.metode ==
+                        MetodeBayar.TUNAI
+                    ) {
+                        R.string.bayar_bukti_tunai
+                    } else {
+                        R.string.bayar_bukti_kosong
+                    }
+                ),
                 style = MaterialTheme.typography.bodyMedium
             )
         }
         p.bukti.forEachIndexed { i, b ->
-            BarisNilai(stringResource(R.string.bayar_foto_ke, i + 1), "${ukuranBerkas(b.ukuranByte)} · ${waktuBayar(b.diunggahPada)}")
+            BarisNilai(
+                stringResource(R.string.bayar_foto_ke, i + 1),
+                "${ukuranBerkas(b.ukuranByte)} · ${waktuBayar(b.diunggahPada)}"
+            )
         }
         Text(
             stringResource(R.string.bayar_bukti_bukan_dana),
@@ -317,6 +339,7 @@ private fun BagianCocokkan(p: DetailPembayaran, t: TindakanBayar, berjalan: Bool
     var sumber by rememberSaveable(p.id) {
         mutableStateOf(if (p.metode == MetodeBayar.TUNAI) SumberCocok.TUTUP_KASIR else SumberCocok.MUTASI_REKENING)
     }
+    val aktif = t.boleh && !berjalan
     val label = listOf(
         stringResource(R.string.bayar_cocok_nominal, FormatRupiah.teks(p.nominalRp)),
         stringResource(R.string.bayar_cocok_tanggal),
@@ -325,38 +348,19 @@ private fun BagianCocokkan(p: DetailPembayaran, t: TindakanBayar, berjalan: Bool
     KartuDad(Modifier.fillMaxWidth()) {
         JudulBagian(stringResource(R.string.bayar_cocok_judul))
         if (!t.boleh) {
-            Text(t.alasanTidakBoleh.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+            Text(
+                t.alasanTidakBoleh.orEmpty(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error
+            )
         }
         label.forEachIndexed { i, teks ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
-                    .toggleable(
-                        value = cocok[i],
-                        enabled = t.boleh && !berjalan,
-                        role = Role.Checkbox,
-                        onValueChange = { v -> cocok = cocok.toMutableList().also { it[i] = v } }
-                    ),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(checked = cocok[i], onCheckedChange = null, enabled = t.boleh && !berjalan)
-                Text(teks, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = TokenDad.Jarak.j2))
-            }
+            BarisCentang(teks, cocok[i], aktif) { v -> cocok = cocok.toMutableList().also { it[i] = v } }
         }
         Text(stringResource(R.string.bayar_sumber), style = MaterialTheme.typography.labelLarge)
         Column(Modifier.selectableGroup()) {
             listOf(SumberCocok.MUTASI_REKENING, SumberCocok.TUTUP_KASIR).forEach { s ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
-                        .selectable(selected = sumber == s, enabled = t.boleh && !berjalan, role = Role.RadioButton, onClick = { sumber = s }),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = sumber == s, onClick = null, enabled = t.boleh && !berjalan)
-                    Text(stringResource(namaSumber(s)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = TokenDad.Jarak.j2))
-                }
+                BarisRadio(stringResource(namaSumber(s)), sumber == s, aktif) { sumber = s }
             }
         }
         val lengkap = cocok.all { it }

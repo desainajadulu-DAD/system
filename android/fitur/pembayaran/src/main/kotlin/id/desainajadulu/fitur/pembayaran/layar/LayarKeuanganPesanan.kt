@@ -111,7 +111,9 @@ private fun IsiKeuangan(
     Column(Modifier.fillMaxSize()) {
         if (k.demo) LabelDemo()
         Column(
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).testTag(TAG_KEUANGAN_PESANAN),
+            modifier = Modifier.weight(
+                1f
+            ).fillMaxWidth().verticalScroll(rememberScrollState()).testTag(TAG_KEUANGAN_PESANAN),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Column(

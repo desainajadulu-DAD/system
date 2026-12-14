@@ -101,7 +101,7 @@ fun NavGraphBuilder.grafPesanan(
                     },
                     onPesan = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) },
                     onKelolaPembayaran = if (peran in PERAN_LIHAT_PEMBAYARAN) {
-                        { if (entri.masihAktif()) pengendali.navigate(Rute.keuanganPesanan(id)) }
+                        { if (entri.masihAktif()) pengendali.navigate(RutePembayaran.keuangan(id)) }
                     } else {
                         null
                     },

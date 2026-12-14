@@ -5,19 +5,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,11 +24,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -51,6 +45,7 @@ import id.desainajadulu.core.desain.komponen.LayarGalat
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.pembayaran.R
 import id.desainajadulu.fitur.pembayaran.model.AturanPembayaran
+import id.desainajadulu.fitur.pembayaran.model.FormulirCatat
 import id.desainajadulu.fitur.pembayaran.model.GalatCatat
 import id.desainajadulu.fitur.pembayaran.model.namaMetode
 
@@ -119,77 +114,77 @@ private fun IsiFormulir(keadaan: KeadaanCatat, k: KeuanganPesanan, model: CatatP
     val aktif = !keadaan.mengirim
     val namaPengirim = rememberTextFieldState(f.namaPengirim)
     val catatan = rememberTextFieldState(f.catatan)
-    LaunchedEffect(Unit) { snapshotFlow { namaPengirim.text.toString() }.collect(model::ubahNamaPengirim) }
-    LaunchedEffect(Unit) { snapshotFlow { catatan.text.toString() }.collect(model::ubahCatatan) }
-
-    Column(Modifier.fillMaxSize()) {
-        if (k.demo) LabelDemo()
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).testTag(TAG_CATAT_PEMBAYARAN),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Column(
-                Modifier.widthIn(max = LEBAR_ISI_MAKS).fillMaxWidth().padding(TokenDad.Jarak.j4),
-                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
-            ) {
-                Text(
-                    stringResource(R.string.bayar_catat_untuk, k.pesanan.nomor, FormatRupiah.teks(k.sisaRp)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                PilihMetode(k, f.metode, aktif, model::pilihMetode, galat.pesanUntuk(GalatCatat.METODE_KOSONG, GalatCatat.METODE_TIDAK_TERSEDIA))
-                KolomRupiah(
-                    nilai = f.nominalRp,
-                    onNilaiBerubah = model::ubahNominal,
-                    label = stringResource(R.string.bayar_nominal),
-                    pesanGalat = galat.pesanUntuk(GalatCatat.NOMINAL_KOSONG),
-                    aktif = aktif
-                )
-                NominalCepat(k, aktif, model::ubahNominal)
-                KolomTanggal(
-                    label = stringResource(R.string.bayar_tanggal),
-                    tanggal = f.tanggalBayar,
-                    hariIni = keadaan.hariIni,
-                    onPilih = model::ubahTanggal,
-                    pesanGalat = galat.pesanUntuk(GalatCatat.TANGGAL_MASA_DEPAN),
-                    aktif = aktif
-                )
-                if (f.metode != null && f.metode != MetodeBayar.TUNAI) {
-                    PilihRekening(k, f.rekeningTujuanId, aktif, model::pilihRekening, galat.pesanUntuk(GalatCatat.REKENING_KOSONG))
-                    KolomTeks(
-                        status = namaPengirim,
-                        label = stringResource(R.string.bayar_nama_pengirim),
-                        petunjuk = stringResource(R.string.bayar_nama_pengirim_petunjuk),
-                        aktif = aktif
-                    )
-                    PemilihFotoBukti(
-                        foto = f.foto,
-                        onTambah = model::tambahFoto,
-                        onHapus = model::hapusFoto,
-                        pesanGalat = galat.pesanUntuk(GalatCatat.FOTO_KOSONG, GalatCatat.FOTO_TERLALU_BANYAK),
-                        aktif = aktif
-                    )
-                }
-                KolomTeks(status = catatan, label = stringResource(R.string.bayar_catatan), aktif = aktif)
-                Text(
-                    stringResource(R.string.bayar_catat_keterangan),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+    LaunchedEffect(Unit) {
+        snapshotFlow {
+            namaPengirim.text.toString() to catatan.text.toString()
+        }.collect { (nama, isi) -> model.ubahTeks(nama, isi) }
+    }
+    val bawah: @Composable RowScope.() -> Unit = {
         TombolUtama(
             teks = stringResource(R.string.bayar_simpan),
             onKlik = model::kirim,
             memuat = keadaan.mengirim,
-            modifier =
-            Modifier
-                .widthIn(max = LEBAR_ISI_MAKS)
-                .fillMaxWidth()
-                .padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2)
-                .align(Alignment.CenterHorizontally)
+            modifier = Modifier.fillMaxWidth()
         )
     }
+    KerangkaIsi(k.demo, TAG_CATAT_PEMBAYARAN, bawah = bawah, jarak = TokenDad.Jarak.j4) {
+        Text(
+            stringResource(R.string.bayar_catat_untuk, k.pesanan.nomor, FormatRupiah.teks(k.sisaRp)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        val galatMetode = galat.pesanUntuk(GalatCatat.METODE_KOSONG, GalatCatat.METODE_TIDAK_TERSEDIA)
+        PilihMetode(k, f.metode, aktif, model::pilihMetode, galatMetode)
+        KolomRupiah(
+            nilai = f.nominalRp,
+            onNilaiBerubah = model::ubahNominal,
+            label = stringResource(R.string.bayar_nominal),
+            pesanGalat = galat.pesanUntuk(GalatCatat.NOMINAL_KOSONG),
+            aktif = aktif
+        )
+        NominalCepat(k, aktif, model::ubahNominal)
+        KolomTanggal(
+            label = stringResource(R.string.bayar_tanggal),
+            tanggal = f.tanggalBayar,
+            hariIni = keadaan.hariIni,
+            onPilih = model::ubahTanggal,
+            pesanGalat = galat.pesanUntuk(GalatCatat.TANGGAL_MASA_DEPAN),
+            aktif = aktif
+        )
+        if (f.metode != null && f.metode != MetodeBayar.TUNAI) BidangNonTunai(k, f, aktif, galat, namaPengirim, model)
+        KolomTeks(status = catatan, label = stringResource(R.string.bayar_catatan), aktif = aktif)
+        Text(
+            stringResource(R.string.bayar_catat_keterangan),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/** Isian khusus transfer dan QRIS: rekening tujuan, nama pengirim, dan foto bukti. */
+@Composable
+private fun BidangNonTunai(
+    k: KeuanganPesanan,
+    f: FormulirCatat,
+    aktif: Boolean,
+    galat: GalatCatat?,
+    namaPengirim: TextFieldState,
+    model: CatatPembayaranViewModel
+) {
+    PilihRekening(k, f.rekeningTujuanId, aktif, model::pilihRekening, galat.pesanUntuk(GalatCatat.REKENING_KOSONG))
+    KolomTeks(
+        status = namaPengirim,
+        label = stringResource(R.string.bayar_nama_pengirim),
+        petunjuk = stringResource(R.string.bayar_nama_pengirim_petunjuk),
+        aktif = aktif
+    )
+    PemilihFotoBukti(
+        foto = f.foto,
+        onTambah = model::tambahFoto,
+        onHapus = model::hapusFoto,
+        pesanGalat = galat.pesanUntuk(GalatCatat.FOTO_KOSONG, GalatCatat.FOTO_TERLALU_BANYAK),
+        aktif = aktif
+    )
 }
 
 @Composable
@@ -202,7 +197,13 @@ private fun GalatCatat?.pesanUntuk(vararg jenis: GalatCatat): String? = this?.ta
 }
 
 @Composable
-private fun PilihMetode(k: KeuanganPesanan, dipilih: String?, aktif: Boolean, onPilih: (String) -> Unit, pesanGalat: String?) {
+private fun PilihMetode(
+    k: KeuanganPesanan,
+    dipilih: String?,
+    aktif: Boolean,
+    onPilih: (String) -> Unit,
+    pesanGalat: String?
+) {
     Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
         Text(stringResource(R.string.bayar_metode), style = MaterialTheme.typography.labelLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
@@ -218,12 +219,20 @@ private fun PilihMetode(k: KeuanganPesanan, dipilih: String?, aktif: Boolean, on
         }
         k.metode.filter { !it.tersedia }.forEach { m ->
             Text(
-                stringResource(R.string.bayar_metode_alasan, stringResource(namaMetode(m.kode)), m.alasanTidakTersedia.orEmpty()),
+                stringResource(
+                    R.string.bayar_metode_alasan,
+                    stringResource(namaMetode(m.kode)),
+                    m.alasanTidakTersedia.orEmpty()
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        if (pesanGalat != null) Text(pesanGalat, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        if (pesanGalat !=
+            null
+        ) {
+            Text(pesanGalat, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        }
     }
 }
 
@@ -244,25 +253,28 @@ private fun NominalCepat(k: KeuanganPesanan, aktif: Boolean, onPilih: (Long) -> 
 }
 
 @Composable
-private fun PilihRekening(k: KeuanganPesanan, dipilih: String?, aktif: Boolean, onPilih: (String) -> Unit, pesanGalat: String?) {
+private fun PilihRekening(
+    k: KeuanganPesanan,
+    dipilih: String?,
+    aktif: Boolean,
+    onPilih: (String) -> Unit,
+    pesanGalat: String?
+) {
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
         Text(stringResource(R.string.bayar_rekening), style = MaterialTheme.typography.labelLarge)
         AturanPembayaran.rekeningUntuk(k, MetodeBayar.TRANSFER).forEach { r ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
-                    .selectable(selected = r.id == dipilih, enabled = aktif, role = Role.RadioButton, onClick = { onPilih(r.id) }),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(selected = r.id == dipilih, onClick = null, enabled = aktif)
-                Text(r.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = TokenDad.Jarak.j2))
-            }
+            BarisRadio(r.label, r.id == dipilih, aktif) { onPilih(r.id) }
         }
         Text(
             pesanGalat ?: stringResource(R.string.bayar_rekening_petunjuk),
             style = MaterialTheme.typography.bodySmall,
-            color = if (pesanGalat != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+            color = if (pesanGalat !=
+                null
+            ) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
         )
     }
 }

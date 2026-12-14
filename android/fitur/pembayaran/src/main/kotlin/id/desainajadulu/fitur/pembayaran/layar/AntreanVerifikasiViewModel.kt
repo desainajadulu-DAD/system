@@ -56,7 +56,9 @@ class AntreanVerifikasiViewModel(private val repositori: PembayaranRepository) :
                         memuat = false
                     )
                 }
-                is HasilData.Galat -> _keadaan.update { it.copy(memuat = false, galat = true, pesanGalat = hasil.pesan) }
+                is HasilData.Galat -> _keadaan.update {
+                    it.copy(memuat = false, galat = true, pesanGalat = hasil.pesan)
+                }
             }
         }
     }

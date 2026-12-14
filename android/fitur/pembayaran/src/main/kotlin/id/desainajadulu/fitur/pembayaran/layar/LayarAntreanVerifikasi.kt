@@ -96,7 +96,8 @@ fun LayarAntreanVerifikasi(
     }
 }
 
-private val PILIHAN_STATUS = listOf(StatusPembayaran.MENUNGGU, StatusPembayaran.TERVERIFIKASI, StatusPembayaran.DITOLAK, null)
+private val PILIHAN_STATUS =
+    listOf(StatusPembayaran.MENUNGGU, StatusPembayaran.TERVERIFIKASI, StatusPembayaran.DITOLAK, null)
 private val PILIHAN_METODE = listOf(MetodeBayar.TRANSFER, MetodeBayar.QRIS, MetodeBayar.TUNAI)
 
 @Composable
@@ -109,7 +110,17 @@ private fun Saringan(status: String?, metode: String?, onSaring: (String?, Strin
             FilterChip(
                 selected = status == s,
                 onClick = { onSaring(s, metode) },
-                label = { Text(if (s == null) stringResource(R.string.bayar_saring_semua) else stringResource(namaStatusBayar(s))) },
+                label = {
+                    Text(
+                        if (s ==
+                            null
+                        ) {
+                            stringResource(R.string.bayar_saring_semua)
+                        } else {
+                            stringResource(namaStatusBayar(s))
+                        }
+                    )
+                },
                 modifier = Modifier.heightIn(min = TokenDad.Jarak.areaSentuhMinimal)
             )
         }

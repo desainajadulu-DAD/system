@@ -57,59 +57,13 @@ fun NavGraphBuilder.layarPembayaranPesanan(
     tampilkanPesan: (VisualSnackbarDad) -> Unit
 ) {
     val boleh = peran in PERAN_LIHAT_PEMBAYARAN
-    val onPesan: (String, Boolean) -> Unit = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) }
-    composable(Rute.KEUANGAN_PESANAN) { entri ->
-        val id = entri.arg(Rute.ARG_ID_PESANAN)
-        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
-            LayarKeuanganPesanan(
-                idPesanan = id,
-                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onCatat = { if (entri.masihAktif()) pengendali.navigate(Rute.catatPembayaran(id)) },
-                onAjukanRefund = { if (entri.masihAktif()) pengendali.navigate(Rute.ajukanRefund(id)) },
-                onBukaPembayaran = { if (entri.masihAktif()) pengendali.navigate(Rute.detailPembayaran(it)) },
-                onBukaRefund = { if (entri.masihAktif()) pengendali.navigate(Rute.detailRefund(it)) },
-                repositori = repositoriPembayaran(peran),
-                unggah = unggahBukti()
-            )
-        }
-    }
-    composable(Rute.CATAT_PEMBAYARAN) { entri ->
-        val konteks = LocalContext.current
-        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
-            LayarCatatPembayaran(
-                idPesanan = entri.arg(Rute.ARG_ID_PESANAN),
-                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onSelesai = { hasil ->
-                    if (entri.masihAktif()) {
-                        tampilkanPesan(VisualSnackbarDad(teksTercatat(konteks, hasil), berhasil = hasil.fotoGagal == 0))
-                        pengendali.popBackStack()
-                    }
-                },
-                onPesan = onPesan,
-                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
-                repositori = repositoriPembayaran(peran),
-                unggah = unggahBukti()
-            )
-        }
-    }
-    composable(Rute.AJUKAN_REFUND) { entri ->
-        val konteks = LocalContext.current
-        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
-            LayarAjukanRefund(
-                idPesanan = entri.arg(Rute.ARG_ID_PESANAN),
-                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onSelesai = {
-                    if (entri.masihAktif()) {
-                        tampilkanPesan(VisualSnackbarDad(konteks.getString(RBayar.string.refund_terkirim), berhasil = true))
-                        pengendali.popBackStack()
-                    }
-                },
-                onPesan = onPesan,
-                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
-                repositori = repositoriPembayaran(peran)
-            )
-        }
-    }
+    val onPesan: (
+        String,
+        Boolean
+    ) -> Unit = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) }
+    layarKeuangan(pengendali, peran, boleh)
+    layarCatat(pengendali, peran, boleh, tampilkanPesan, onPesan)
+    layarAjukanRefund(pengendali, peran, boleh, tampilkanPesan, onPesan)
     composable(Rute.DETAIL_PEMBAYARAN) { entri ->
         DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
             LayarDetailPembayaran(
@@ -134,6 +88,82 @@ fun NavGraphBuilder.layarPembayaranPesanan(
     }
 }
 
+private fun NavGraphBuilder.layarKeuangan(pengendali: NavHostController, peran: PeranInternal?, boleh: Boolean) {
+    composable(Rute.KEUANGAN_PESANAN) { entri ->
+        val id = entri.arg(Rute.ARG_ID_PESANAN)
+        val buka: (String) -> Unit = { rute -> if (entri.masihAktif()) pengendali.navigate(rute) }
+        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
+            LayarKeuanganPesanan(
+                idPesanan = id,
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onCatat = { buka(RutePembayaran.catat(id)) },
+                onAjukanRefund = { buka(RutePembayaran.ajukanRefund(id)) },
+                onBukaPembayaran = { buka(RutePembayaran.rincian(it)) },
+                onBukaRefund = { buka(RutePembayaran.rincianRefund(it)) },
+                repositori = repositoriPembayaran(peran),
+                unggah = unggahBukti()
+            )
+        }
+    }
+}
+
+private fun NavGraphBuilder.layarCatat(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    boleh: Boolean,
+    tampilkanPesan: (VisualSnackbarDad) -> Unit,
+    onPesan: (String, Boolean) -> Unit
+) {
+    composable(Rute.CATAT_PEMBAYARAN) { entri ->
+        val konteks = LocalContext.current
+        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
+            LayarCatatPembayaran(
+                idPesanan = entri.arg(Rute.ARG_ID_PESANAN),
+                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onSelesai = { hasil ->
+                    if (entri.masihAktif()) {
+                        tampilkanPesan(VisualSnackbarDad(teksTercatat(konteks, hasil), berhasil = hasil.fotoGagal == 0))
+                        pengendali.popBackStack()
+                    }
+                },
+                onPesan = onPesan,
+                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
+                repositori = repositoriPembayaran(peran),
+                unggah = unggahBukti()
+            )
+        }
+    }
+}
+
+private fun NavGraphBuilder.layarAjukanRefund(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    boleh: Boolean,
+    tampilkanPesan: (VisualSnackbarDad) -> Unit,
+    onPesan: (String, Boolean) -> Unit
+) {
+    composable(Rute.AJUKAN_REFUND) { entri ->
+        val konteks = LocalContext.current
+        DijagaPeran(boleh, R.string.akses_pembayaran, judul = R.string.menu_pesanan) {
+            LayarAjukanRefund(
+                idPesanan = entri.arg(Rute.ARG_ID_PESANAN),
+                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onSelesai = {
+                    if (entri.masihAktif()) {
+                        tampilkanPesan(
+                            VisualSnackbarDad(konteks.getString(RBayar.string.refund_terkirim), berhasil = true)
+                        )
+                        pengendali.popBackStack()
+                    }
+                },
+                onPesan = onPesan,
+                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
+                repositori = repositoriPembayaran(peran)
+            )
+        }
+    }
+}
+
 private fun teksTercatat(konteks: Context, hasil: HasilCatat): String = if (hasil.fotoGagal == 0) {
     konteks.getString(RBayar.string.bayar_tercatat)
 } else {
@@ -150,7 +180,7 @@ fun NavGraphBuilder.layarVerifikasiPembayaran(
     composable(Rute.ANTREAN_VERIFIKASI) { entri ->
         DijagaPeran(boleh, R.string.akses_verifikasi_pembayaran, judul = R.string.lainnya_verifikasi_pembayaran) {
             LayarAntreanVerifikasi(
-                onBukaPembayaran = { if (entri.masihAktif()) pengendali.navigate(Rute.verifikasiPembayaran(it)) },
+                onBukaPembayaran = { if (entri.masihAktif()) pengendali.navigate(RutePembayaran.verifikasi(it)) },
                 onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
                 repositori = repositoriPembayaran(peran)
             )

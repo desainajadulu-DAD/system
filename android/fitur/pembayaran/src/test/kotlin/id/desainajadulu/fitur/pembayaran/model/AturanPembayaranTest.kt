@@ -35,26 +35,48 @@ class AturanPembayaranTest {
 
     @Test
     fun formulir_menolak_isian_kosong_dan_salah() {
-        assertEquals(GalatCatat.METODE_KOSONG, AturanPembayaran.periksaCatat(formulir(metode = null), keuangan, hariIni))
-        assertEquals(GalatCatat.NOMINAL_KOSONG, AturanPembayaran.periksaCatat(formulir(nominal = null), keuangan, hariIni))
+        assertEquals(
+            GalatCatat.METODE_KOSONG,
+            AturanPembayaran.periksaCatat(formulir(metode = null), keuangan, hariIni)
+        )
+        assertEquals(
+            GalatCatat.NOMINAL_KOSONG,
+            AturanPembayaran.periksaCatat(formulir(nominal = null), keuangan, hariIni)
+        )
         assertEquals(GalatCatat.NOMINAL_KOSONG, AturanPembayaran.periksaCatat(formulir(nominal = 0), keuangan, hariIni))
         assertEquals(
             GalatCatat.TANGGAL_MASA_DEPAN,
             AturanPembayaran.periksaCatat(formulir(tanggal = hariIni.plusDays(1)), keuangan, hariIni)
         )
-        assertEquals(GalatCatat.REKENING_KOSONG, AturanPembayaran.periksaCatat(formulir(rekening = null), keuangan, hariIni))
+        assertEquals(
+            GalatCatat.REKENING_KOSONG,
+            AturanPembayaran.periksaCatat(formulir(rekening = null), keuangan, hariIni)
+        )
         // Rekening yang tidak dikirim server (misalnya data lama) ditolak.
-        assertEquals(GalatCatat.REKENING_KOSONG, AturanPembayaran.periksaCatat(formulir(rekening = "rek-lain"), keuangan, hariIni))
-        assertEquals(GalatCatat.FOTO_KOSONG, AturanPembayaran.periksaCatat(formulir(daftarFoto = emptyList()), keuangan, hariIni))
+        assertEquals(
+            GalatCatat.REKENING_KOSONG,
+            AturanPembayaran.periksaCatat(formulir(rekening = "rek-lain"), keuangan, hariIni)
+        )
+        assertEquals(
+            GalatCatat.FOTO_KOSONG,
+            AturanPembayaran.periksaCatat(formulir(daftarFoto = emptyList()), keuangan, hariIni)
+        )
         val enam = List(6) { FotoBukti("content://foto/$it", "image/jpeg") }
-        assertEquals(GalatCatat.FOTO_TERLALU_BANYAK, AturanPembayaran.periksaCatat(formulir(daftarFoto = enam), keuangan, hariIni))
+        assertEquals(
+            GalatCatat.FOTO_TERLALU_BANYAK,
+            AturanPembayaran.periksaCatat(formulir(daftarFoto = enam), keuangan, hariIni)
+        )
     }
 
     @Test
     fun tunai_ditolak_bila_server_menandainya_tidak_tersedia() {
         val f = formulir(metode = MetodeBayar.TUNAI, rekening = null, daftarFoto = emptyList())
         assertEquals(GalatCatat.METODE_TIDAK_TERSEDIA, AturanPembayaran.periksaCatat(f, keuangan, hariIni))
-        val tersedia = keuangan.copy(metode = keuangan.metode.map { it.copy(tersedia = true, alasanTidakTersedia = null) })
+        val tersedia = keuangan.copy(
+            metode = keuangan.metode.map {
+                it.copy(tersedia = true, alasanTidakTersedia = null)
+            }
+        )
         // Tunai tidak butuh rekening dan foto: buktinya struk dan tutup kasir.
         assertNull(AturanPembayaran.periksaCatat(f, tersedia, hariIni))
         assertTrue(AturanPembayaran.rekeningUntuk(tersedia, MetodeBayar.TUNAI).isEmpty())
@@ -81,14 +103,22 @@ class AturanPembayaranTest {
     fun transfer_refund_butuh_foto_dan_tanggal_wajar() {
         assertNull(AturanPembayaran.periksaTransfer(hariIni, listOf(foto), hariIni))
         assertEquals(GalatCatat.FOTO_KOSONG, AturanPembayaran.periksaTransfer(hariIni, emptyList(), hariIni))
-        assertEquals(GalatCatat.TANGGAL_MASA_DEPAN, AturanPembayaran.periksaTransfer(hariIni.plusDays(1), listOf(foto), hariIni))
+        assertEquals(
+            GalatCatat.TANGGAL_MASA_DEPAN,
+            AturanPembayaran.periksaTransfer(hariIni.plusDays(1), listOf(foto), hariIni)
+        )
     }
 
     @Test
     fun nominal_cepat_hanya_dari_angka_server() {
         // DP contoh sudah terverifikasi: hanya sisa tagihan yang ditawarkan.
         assertEquals(listOf(R.string.bayar_cepat_sisa to keuangan.sisaRp), AturanPembayaran.nominalCepat(keuangan))
-        val belumDp = keuangan.copy(terverifikasiRp = 0, menungguVerifikasiRp = 0, dpTerverifikasi = false, sisaRp = keuangan.totalRp)
+        val belumDp = keuangan.copy(
+            terverifikasiRp = 0,
+            menungguVerifikasiRp = 0,
+            dpTerverifikasi = false,
+            sisaRp = keuangan.totalRp
+        )
         assertEquals(
             listOf(R.string.bayar_cepat_sisa to keuangan.totalRp, R.string.bayar_cepat_dp to keuangan.dpSyaratRp),
             AturanPembayaran.nominalCepat(belumDp)

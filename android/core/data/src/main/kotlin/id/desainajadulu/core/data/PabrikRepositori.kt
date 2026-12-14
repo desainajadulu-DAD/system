@@ -146,7 +146,7 @@ class PabrikRepositori(
      * Pengirim foto bukti untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua salinan repositori palsu
      * agar bukti terlihat dari peran mana pun.
      */
-    fun pengirimBukti(): PengirimBukti = when (konfigurasi.sumber) {
+    val pengirimBukti: PengirimBukti get() = when (konfigurasi.sumber) {
         SumberData.CONTOH -> PengirimBukti { jenis, targetId, isi, tipe ->
             val semua = synchronized(pembayaranContoh) {
                 pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }

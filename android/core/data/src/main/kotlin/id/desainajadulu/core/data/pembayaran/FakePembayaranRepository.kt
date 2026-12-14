@@ -128,29 +128,37 @@ class FakePembayaranRepository(
         return sekali(permintaan.kunciIdempotensi) {
             val lama = detail[id] ?: return@sekali galatTidakDitemukan()
             val ditolak = permintaan.hasil == StatusPembayaran.DITOLAK
-            when {
-                !bolehPutuskan -> galatAkses()
-                lama.status != StatusPembayaran.MENUNGGU ->
-                    pembaca.jawab(MODUL, VERIFIKASI, "sudah-diputuskan", ResponsPembayaran.serializer())
-                lama.dicatatOleh.id == pelaku.id ->
-                    pembaca.jawab(MODUL, VERIFIKASI, "pencatat-sendiri", ResponsPembayaran.serializer())
-                lama.versiData != permintaan.versiData -> sudahDiubah()
-                ditolak && (permintaan.alasan?.trim()?.length ?: 0) < PANJANG_ALASAN -> validasi(PESAN_ALASAN)
-                !ditolak && permintaan.sumber == null -> validasi("Sebut sumber pencocokan dana.")
-                else -> {
-                    val baru = lama.copy(
-                        versiData = lama.versiData + 1,
-                        status = permintaan.hasil,
-                        verifikasi = VerifikasiBayar(
-                            pelaku,
-                            sekarang(),
-                            if (ditolak) null else permintaan.sumber,
-                            if (ditolak) permintaan.alasan?.trim() else null
-                        )
+            tolakVerifikasi(lama, permintaan) ?: simpan(
+                lama.copy(
+                    versiData = lama.versiData + 1,
+                    status = permintaan.hasil,
+                    verifikasi = VerifikasiBayar(
+                        pelaku,
+                        sekarang(),
+                        if (ditolak) null else permintaan.sumber,
+                        if (ditolak) permintaan.alasan?.trim() else null
                     )
-                    simpan(baru)
-                }
-            }
+                )
+            )
+        }
+    }
+
+    /** Alasan server menolak verifikasi, sesuai urutan pemeriksaan kontrak; `null` bila boleh diputuskan. */
+    private fun tolakVerifikasi(
+        lama: DetailPembayaran,
+        permintaan: PermintaanVerifikasi
+    ): HasilData<ResponsPembayaran>? {
+        val ditolak = permintaan.hasil == StatusPembayaran.DITOLAK
+        return when {
+            !bolehPutuskan -> galatAkses()
+            lama.status != StatusPembayaran.MENUNGGU ->
+                pembaca.jawab(MODUL, VERIFIKASI, "sudah-diputuskan", ResponsPembayaran.serializer())
+            lama.dicatatOleh.id == pelaku.id ->
+                pembaca.jawab(MODUL, VERIFIKASI, "pencatat-sendiri", ResponsPembayaran.serializer())
+            lama.versiData != permintaan.versiData -> sudahDiubah()
+            ditolak && (permintaan.alasan?.trim()?.length ?: 0) < PANJANG_ALASAN -> validasi(PESAN_ALASAN)
+            !ditolak && permintaan.sumber == null -> validasi("Sebut sumber pencocokan dana.")
+            else -> null
         }
     }
 

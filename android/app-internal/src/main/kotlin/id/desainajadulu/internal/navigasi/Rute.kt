@@ -58,18 +58,6 @@ object Rute {
 
     fun ubahCatatanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/ubah-catatan"
 
-    fun keuanganPesanan(id: String): String = "pesanan/${Uri.encode(id)}/pembayaran"
-
-    fun catatPembayaran(id: String): String = "pesanan/${Uri.encode(id)}/pembayaran/catat"
-
-    fun ajukanRefund(id: String): String = "pesanan/${Uri.encode(id)}/refund-baru"
-
-    fun detailPembayaran(id: String): String = "pembayaran/${Uri.encode(id)}"
-
-    fun detailRefund(id: String): String = "refund/${Uri.encode(id)}"
-
-    fun verifikasiPembayaran(id: String): String = "lainnya/verifikasi-pembayaran/${Uri.encode(id)}"
-
     /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
     fun voidKasir(sesiId: String?): String = if (sesiId ==
         null
@@ -88,6 +76,21 @@ object Rute {
     fun penawaranDariInquiry(idInquiry: String): String = "lainnya/inquiry/${Uri.encode(idInquiry)}/penawaran-baru"
 
     fun detailPenawaran(id: String): String = "lainnya/penawaran/${Uri.encode(id)}"
+}
+
+/** Pembangun rute layar pembayaran (TASK-041); polanya ada di [Rute]. */
+object RutePembayaran {
+    fun keuangan(idPesanan: String): String = "pesanan/${Uri.encode(idPesanan)}/pembayaran"
+
+    fun catat(idPesanan: String): String = "pesanan/${Uri.encode(idPesanan)}/pembayaran/catat"
+
+    fun ajukanRefund(idPesanan: String): String = "pesanan/${Uri.encode(idPesanan)}/refund-baru"
+
+    fun rincian(id: String): String = "pembayaran/${Uri.encode(id)}"
+
+    fun rincianRefund(id: String): String = "refund/${Uri.encode(id)}"
+
+    fun verifikasi(id: String): String = "lainnya/verifikasi-pembayaran/${Uri.encode(id)}"
 }
 
 /**

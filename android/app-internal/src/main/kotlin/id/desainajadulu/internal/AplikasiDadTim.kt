@@ -29,7 +29,7 @@ open class AplikasiDadTim :
 
     /** Antrean foto bukti pembayaran dan refund yang belum terkirim; tersimpan di folder aplikasi (TASK-041). */
     override val antreanBukti: AntreanBukti by lazy {
-        AntreanBukti(PenyimpananAntreanBuktiBerkas(filesDir), pabrikRepositori.pengirimBukti())
+        AntreanBukti(PenyimpananAntreanBuktiBerkas(filesDir), pabrikRepositori.pengirimBukti)
     }
 
     /** Dapat diganti aplikasi uji agar tidak memakai Android Keystore yang tidak ada di Robolectric. */

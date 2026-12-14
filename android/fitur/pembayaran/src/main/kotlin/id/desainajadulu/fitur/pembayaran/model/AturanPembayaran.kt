@@ -24,7 +24,11 @@ data class FormulirCatat(
     val foto: List<FotoBukti> = emptyList()
 ) {
     val adaIsian: Boolean
-        get() = metode != null || nominalRp != null || namaPengirim.isNotBlank() || catatan.isNotBlank() || foto.isNotEmpty()
+        get() = metode != null ||
+            nominalRp != null ||
+            namaPengirim.isNotBlank() ||
+            catatan.isNotBlank() ||
+            foto.isNotEmpty()
 }
 
 enum class GalatCatat(@param:StringRes val pesan: Int) {

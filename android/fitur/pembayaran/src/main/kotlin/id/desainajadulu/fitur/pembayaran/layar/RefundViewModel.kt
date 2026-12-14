@@ -34,7 +34,9 @@ data class KeadaanAjukanRefund(
     val selesaiId: String? = null,
     val gagal: PesanBayar.Gagal? = null
 ) {
-    val galat: GalatRefund? get() = keuangan?.let { AturanPembayaran.periksaRefund(nominalRp, alasan, it.batasRefundRp) }
+    val galat: GalatRefund? get() = keuangan?.let {
+        AturanPembayaran.periksaRefund(nominalRp, alasan, it.batasRefundRp)
+    }
     val adaIsian: Boolean get() = nominalRp != null || alasan.isNotBlank()
 }
 
@@ -166,8 +168,8 @@ class DetailRefundViewModel(
 
     fun catatTransfer() {
         val k = _keadaan.value
-        val r = k.refund ?: return
-        if (k.mengirim) return
+        val r = k.refund
+        if (r == null || k.mengirim) return
         if (k.galat != null) {
             _keadaan.update { it.copy(tampilkanGalat = true) }
             return

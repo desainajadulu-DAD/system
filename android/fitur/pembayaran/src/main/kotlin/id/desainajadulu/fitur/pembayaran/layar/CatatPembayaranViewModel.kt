@@ -77,9 +77,8 @@ class CatatPembayaranViewModel(
 
     fun pilihRekening(id: String) = ubah { copy(rekeningTujuanId = id) }
 
-    fun ubahNamaPengirim(teks: String) = ubah { copy(namaPengirim = teks) }
-
-    fun ubahCatatan(teks: String) = ubah { copy(catatan = teks) }
+    /** Kolom teks bebas formulir (nama pengirim dan catatan) dikirim bersama dari layar. */
+    fun ubahTeks(namaPengirim: String, catatan: String) = ubah { copy(namaPengirim = namaPengirim, catatan = catatan) }
 
     /** Foto di atas batas [AturanPembayaran.FOTO_MAKSIMAL] diabaikan. */
     fun tambahFoto(foto: List<FotoBukti>) = ubah {
@@ -113,7 +112,12 @@ class CatatPembayaranViewModel(
                 is HasilData.Berhasil -> {
                     kunci.lepas(TANDA)
                     val id = hasil.data.pembayaran.id
-                    val gagal = if (f.foto.isEmpty()) 0 else unggah?.titipkan(JenisBukti.PEMBAYARAN, id, f.foto) ?: f.foto.size
+                    val gagal = if (f.foto.isEmpty()) {
+                        0
+                    } else {
+                        unggah?.titipkan(JenisBukti.PEMBAYARAN, id, f.foto)
+                            ?: f.foto.size
+                    }
                     _keadaan.update { it.copy(mengirim = false, selesai = HasilCatat(id, gagal)) }
                 }
                 is HasilData.Galat -> {

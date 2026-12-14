@@ -70,7 +70,8 @@ class DetailPembayaranViewModel(
         }
     }
 
-    fun verifikasi(sumber: String) = putuskan(TindakanBayarKode.VERIFIKASI, StatusPembayaran.TERVERIFIKASI, sumber, null)
+    fun verifikasi(sumber: String) =
+        putuskan(TindakanBayarKode.VERIFIKASI, StatusPembayaran.TERVERIFIKASI, sumber, null)
 
     fun tolak(alasan: String) = putuskan(TindakanBayarKode.TOLAK, StatusPembayaran.DITOLAK, null, alasan.trim())
 
@@ -100,11 +101,22 @@ class DetailPembayaranViewModel(
     private fun putuskan(kode: String, hasil: String, sumber: String?, alasan: String?) {
         val p = _keadaan.value.pembayaran ?: return
         val isi = PermintaanVerifikasi("", p.versiData, hasil, sumber, alasan)
-        val teks = if (hasil == StatusPembayaran.TERVERIFIKASI) R.string.bayar_terverifikasi_tersimpan else R.string.bayar_ditolak_tersimpan
+        val teks = if (hasil ==
+            StatusPembayaran.TERVERIFIKASI
+        ) {
+            R.string.bayar_terverifikasi_tersimpan
+        } else {
+            R.string.bayar_ditolak_tersimpan
+        }
         jalankan(kode, isi, teks) { k -> repositori.verifikasi(p.id, isi.copy(kunciIdempotensi = k)) }
     }
 
-    private fun jalankan(kode: String, isi: Any, teksBerhasil: Int, kirim: suspend (String) -> HasilData<ResponsPembayaran>) {
+    private fun jalankan(
+        kode: String,
+        isi: Any,
+        teksBerhasil: Int,
+        kirim: suspend (String) -> HasilData<ResponsPembayaran>
+    ) {
         val p = _keadaan.value.pembayaran ?: return
         val t = p.tindakan.firstOrNull { it.kode == kode }
         if (t?.boleh != true || _keadaan.value.tindakanBerjalan != null) return

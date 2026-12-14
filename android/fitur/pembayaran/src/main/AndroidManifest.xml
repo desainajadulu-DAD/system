@@ -3,7 +3,7 @@
     <application>
         <!-- Kamera menulis foto bukti ke folder cache aplikasi lewat penyedia ini (TASK-041). -->
         <provider
-            android:name="androidx.core.content.FileProvider"
+            android:name="id.desainajadulu.fitur.pembayaran.layar.PenyediaFotoBukti"
             android:authorities="${applicationId}.bukti"
             android:exported="false"
             android:grantUriPermissions="true">

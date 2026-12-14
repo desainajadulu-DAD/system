@@ -54,7 +54,10 @@ class PembayaranViewModelTest {
         val verifikasi = mutableListOf<PermintaanVerifikasi>()
         var jaringanPutus = false
 
-        override suspend fun catat(pesananId: String, permintaan: PermintaanCatatPembayaran): HasilData<ResponsPembayaran> {
+        override suspend fun catat(
+            pesananId: String,
+            permintaan: PermintaanCatatPembayaran
+        ): HasilData<ResponsPembayaran> {
             catat += permintaan
             return if (jaringanPutus) HasilData.Galat(0, "JARINGAN", null) else asli.catat(pesananId, permintaan)
         }
@@ -70,14 +73,22 @@ class PembayaranViewModelTest {
         val antrean = AntreanBukti(penyimpanan, { _, _, _, _ -> HasilData.Berhasil(Unit) })
         var dijadwalkan = 0
         var fotoRusak = emptySet<String>()
-        val unggah = UnggahBukti(antrean, { f -> if (f.uri in fotoRusak) null else byteArrayOf(1, 2, 3) }) { dijadwalkan++ }
+        val unggah = UnggahBukti(antrean, { f ->
+            if (f.uri in
+                fotoRusak
+            ) {
+                null
+            } else {
+                byteArrayOf(1, 2, 3)
+            }
+        }) { dijadwalkan++ }
     }
 
     private fun catatTransfer(model: CatatPembayaranViewModel, foto: List<FotoBukti>) {
         model.pilihMetode(MetodeBayar.TRANSFER)
         model.ubahNominal(500_000)
         model.pilihRekening("rek-demo-1")
-        model.ubahNamaPengirim("  Budi  ")
+        model.ubahTeks("  Budi  ", "")
         model.tambahFoto(foto)
     }
 
@@ -93,7 +104,13 @@ class PembayaranViewModelTest {
         assertEquals(0, hasil.fotoGagal)
         val antre = a.antrean.daftar()
         assertEquals(2, antre.size)
-        assertTrue(antre.all { it.jenis == JenisBukti.PEMBAYARAN && it.targetId == hasil.pembayaranId && it.tipe == "image/jpeg" })
+        assertTrue(
+            antre.all {
+                it.jenis == JenisBukti.PEMBAYARAN &&
+                    it.targetId == hasil.pembayaranId &&
+                    it.tipe == "image/jpeg"
+            }
+        )
         assertEquals(1, a.dijadwalkan)
     }
 
