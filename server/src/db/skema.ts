@@ -629,6 +629,92 @@ export interface TabelSurveiLokasi extends KolomStandar {
   selesai_pada: Waktu | null;
 }
 
+/** Uang `BIGINT`: dibaca driver pg sebagai teks, ditulis sebagai angka bulat. */
+type RupiahDb = ColumnType<string, number, number>;
+type TanggalDb = ColumnType<Date | null, string | null, string | null>;
+
+/** Kepala penawaran, satu per inquiry (migrasi 0028; F-031). Tidak dihapus. */
+export interface TabelPenawaran extends KolomStandar {
+  nomor: SekaliTulis<string>;
+  inquiry_id: SekaliTulis<string>;
+  pelanggan_id: SekaliTulis<string>;
+}
+
+export type StatusVersiPenawaranDb = "DRAF" | "TERKIRIM" | "DISETUJUI" | "DITOLAK" | "KEDALUWARSA";
+
+/** Satu versi penawaran (migrasi 0028). Selain `DRAF` isinya terkunci pemicu (PNW-04). `versi` = penguncian optimis. */
+export interface TabelVersiPenawaran extends KolomStandar {
+  penawaran_id: SekaliTulis<string>;
+  nomor_versi: SekaliTulis<number>;
+  status: ColumnType<StatusVersiPenawaranDb, StatusVersiPenawaranDb | undefined, StatusVersiPenawaranDb>;
+  subtotal_rp: RupiahDb;
+  diskon_jenis: "NOMINAL" | "PERSEN" | null;
+  diskon_bp: number | null;
+  diskon_rp: ColumnType<string | null, number | null, number | null>;
+  diskon_alasan: string | null;
+  total_rp: RupiahDb;
+  berlaku_sampai: TanggalDb;
+  estimasi_pengerjaan: string | null;
+  jatah_revisi: number | null;
+  pengecualian: string | null;
+  garansi: string | null;
+  ketentuan_pembatalan: string | null;
+  catatan: string | null;
+  persetujuan_diskon_id: string | null;
+  kode_tautan: string | null;
+  terkirim_pada: Waktu | null;
+  terkirim_oleh: string | null;
+  diingatkan_pada: Waktu | null;
+}
+
+/** Baris penawaran dengan salinan deskripsi, spesifikasi, dan harga (migrasi 0028). */
+export interface TabelItemPenawaran {
+  id: Generated<string>;
+  versi_penawaran_id: string;
+  urutan: number;
+  item_inquiry_id: string | null;
+  jalur: "CETAK" | "PROYEK";
+  varian_produk_id: string | null;
+  kode_produk: string | null;
+  kode_varian: string | null;
+  deskripsi: string;
+  spesifikasi: string | null;
+  lebar_cm: number | null;
+  tinggi_cm: number | null;
+  jumlah: number;
+  satuan: string;
+  harga_satuan_rp: RupiahDb;
+  subtotal_rp: RupiahDb;
+  sumber_harga: "KATALOG" | "MANUAL";
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+/** Biaya tambahan penawaran, misalnya pemasangan (migrasi 0028). */
+export interface TabelBiayaPenawaran {
+  id: Generated<string>;
+  versi_penawaran_id: string;
+  urutan: number;
+  deskripsi: string;
+  nominal_rp: RupiahDb;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+/** Termin pembayaran penawaran; total 10.000 bp dijaga pemicu tertunda (migrasi 0028; PNW-05). */
+export interface TabelTerminPenawaran {
+  id: Generated<string>;
+  versi_penawaran_id: string;
+  urutan: number;
+  nama: string;
+  persen_bp: number;
+  nominal_rp: RupiahDb;
+  syarat: string | null;
+  wajib_foto_bukti: boolean;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -675,4 +761,9 @@ export interface Basisdata {
   inquiry: TabelInquiry;
   item_inquiry: TabelItemInquiry;
   survei_lokasi: TabelSurveiLokasi;
+  penawaran: TabelPenawaran;
+  versi_penawaran: TabelVersiPenawaran;
+  item_penawaran: TabelItemPenawaran;
+  biaya_penawaran: TabelBiayaPenawaran;
+  termin_penawaran: TabelTerminPenawaran;
 }

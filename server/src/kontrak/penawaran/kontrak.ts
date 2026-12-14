@@ -280,7 +280,7 @@ export const skemaPermintaanUbahPenawaran = z
   .object({ versiData: z.int().min(1), isi: skemaIsiPenawaranMasukan })
   .strict();
 
-const skemaPermintaanTanpaIsi = z.object({ kunciIdempotensi: skemaKunciIdempotensi }).strict();
+export const skemaPermintaanTanpaIsi = z.object({ kunciIdempotensi: skemaKunciIdempotensi }).strict();
 
 const skemaBaris = z
   .object({
