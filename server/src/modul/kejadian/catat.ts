@@ -10,13 +10,13 @@ import type { Basisdata } from "@/db/skema";
  */
 
 /** Kejadian di `docs/workflow-tim.md` bagian 7 yang sudah dipicu. Task berikutnya menambah jenisnya di sini. */
-export type JenisKejadian = "PERSETUJUAN_DIBUTUHKAN";
+export type JenisKejadian = "PERSETUJUAN_DIBUTUHKAN" | "SURVEI_DITUGASKAN";
 
 export interface EntriKejadian {
   jenis: JenisKejadian;
   /** Peran penerima menurut workflow-tim bagian 7, misalnya Owner untuk "Persetujuan dibutuhkan". */
   peranTujuan: "OWNER" | "MANAGER" | "ADMIN" | "DESAINER" | "PERIKLANAN" | "KEPALA_PRODUKSI" | "PRODUKSI";
-  jenisObjek: "persetujuan";
+  jenisObjek: "persetujuan" | "inquiry";
   objekId: string;
   /** Isi siap tampil untuk notifikasi. Tidak boleh berisi kata sandi, token, atau rahasia. */
   data: Record<string, unknown>;

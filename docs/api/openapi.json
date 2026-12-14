@@ -48718,13 +48718,48 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "TERJADWAL",
+                                    "DITUGASKAN",
+                                    "SELESAI"
+                                  ]
+                                },
+                                "petugas": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
                                 "alamat",
                                 "tautanMaps",
                                 "jadwal",
-                                "catatan"
+                                "catatan",
+                                "status",
+                                "petugas"
                               ],
                               "additionalProperties": false
                             },
@@ -48865,6 +48900,11 @@
                           "type": "string",
                           "format": "date-time",
                           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
                         }
                       },
                       "required": [
@@ -48879,7 +48919,8 @@
                         "tenggat",
                         "item",
                         "penawaranId",
-                        "dibuatPada"
+                        "dibuatPada",
+                        "versi"
                       ],
                       "additionalProperties": false
                     }
@@ -48911,7 +48952,9 @@
                           "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
                           "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
                           "jadwal": "2026-12-16T10:00:00+07:00",
-                          "catatan": "Ukur fasad ruko lantai 2 (DEMO)."
+                          "catatan": "Ukur fasad ruko lantai 2 (DEMO).",
+                          "status": "TERJADWAL",
+                          "petugas": null
                         },
                         "tenggat": "2027-01-10",
                         "item": [
@@ -48956,7 +48999,8 @@
                           }
                         ],
                         "penawaranId": null,
-                        "dibuatPada": "2026-12-14T09:30:00+07:00"
+                        "dibuatPada": "2026-12-14T09:30:00+07:00",
+                        "versi": 1
                       }
                     }
                   }
@@ -49480,13 +49524,48 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "TERJADWAL",
+                                    "DITUGASKAN",
+                                    "SELESAI"
+                                  ]
+                                },
+                                "petugas": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
                                 "alamat",
                                 "tautanMaps",
                                 "jadwal",
-                                "catatan"
+                                "catatan",
+                                "status",
+                                "petugas"
                               ],
                               "additionalProperties": false
                             },
@@ -49627,6 +49706,11 @@
                           "type": "string",
                           "format": "date-time",
                           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
                         }
                       },
                       "required": [
@@ -49641,7 +49725,8 @@
                         "tenggat",
                         "item",
                         "penawaranId",
-                        "dibuatPada"
+                        "dibuatPada",
+                        "versi"
                       ],
                       "additionalProperties": false
                     }
@@ -49673,7 +49758,9 @@
                           "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
                           "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
                           "jadwal": "2026-12-16T10:00:00+07:00",
-                          "catatan": "Ukur fasad ruko lantai 2 (DEMO)."
+                          "catatan": "Ukur fasad ruko lantai 2 (DEMO).",
+                          "status": "TERJADWAL",
+                          "petugas": null
                         },
                         "tenggat": "2027-01-10",
                         "item": [
@@ -49718,7 +49805,8 @@
                           }
                         ],
                         "penawaranId": null,
-                        "dibuatPada": "2026-12-14T09:30:00+07:00"
+                        "dibuatPada": "2026-12-14T09:30:00+07:00",
+                        "versi": 1
                       }
                     }
                   }
@@ -49800,6 +49888,1430 @@
             }
           }
         ]
+      },
+      "put": {
+        "operationId": "ubahInquiry",
+        "summary": "Ubah inquiry yang belum ditawarkan",
+        "tags": [
+          "penawaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inquiry tersimpan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "inquiry": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "DITAWARKAN",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "namaUsaha": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama",
+                            "namaUsaha"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "kanal": {
+                          "type": "string",
+                          "enum": [
+                            "DATANG_LANGSUNG",
+                            "WA",
+                            "GMAPS",
+                            "IG",
+                            "TT",
+                            "FB",
+                            "YT",
+                            "SITUS",
+                            "TOKOPEDIA",
+                            "REKOMENDASI",
+                            "LAINNYA"
+                          ]
+                        },
+                        "jalur": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          }
+                        },
+                        "kebutuhan": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "survei": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "alamat": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "tautanMaps": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "jadwal": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "TERJADWAL",
+                                    "DITUGASKAN",
+                                    "SELESAI"
+                                  ]
+                                },
+                                "petugas": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "alamat",
+                                "tautanMaps",
+                                "jadwal",
+                                "catatan",
+                                "status",
+                                "petugas"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "tenggat": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "item": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "kodeProduk": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idVarian": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ukuran": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lebarCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      },
+                                      "tinggiCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "lebarCm",
+                                      "tinggiCm"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jumlah": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "catatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jalur",
+                              "kodeProduk",
+                              "idVarian",
+                              "deskripsi",
+                              "ukuran",
+                              "jumlah",
+                              "satuan",
+                              "catatan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "penawaranId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "status",
+                        "pelanggan",
+                        "kanal",
+                        "jalur",
+                        "kebutuhan",
+                        "survei",
+                        "tenggat",
+                        "item",
+                        "penawaranId",
+                        "dibuatPada",
+                        "versi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "inquiry"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "inquiry": {
+                        "id": "inq-contoh-01",
+                        "nomor": "INQ-2026-0031",
+                        "status": "INQUIRY",
+                        "pelanggan": {
+                          "id": "plg-contoh-01",
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "kanal": "WA",
+                        "jalur": [
+                          "CETAK",
+                          "PROYEK"
+                        ],
+                        "kebutuhan": "Pembuatan neon box dan huruf timbul untuk fasad ruko lantai 2, ditambah dua spanduk pembukaan (DEMO).",
+                        "survei": {
+                          "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
+                          "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
+                          "jadwal": "2026-12-16T10:00:00+07:00",
+                          "catatan": "Ukur fasad ruko lantai 2 (DEMO).",
+                          "status": "TERJADWAL",
+                          "petugas": null
+                        },
+                        "tenggat": "2027-01-15",
+                        "item": [
+                          {
+                            "id": "itm-contoh-04",
+                            "jalur": "PROYEK",
+                            "kodeProduk": "W05",
+                            "idVarian": "W05-V1",
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "catatan": "Logo kedai, lampu LED putih (DEMO)."
+                          },
+                          {
+                            "id": "itm-contoh-05",
+                            "jalur": "PROYEK",
+                            "kodeProduk": null,
+                            "idVarian": null,
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "catatan": null
+                          },
+                          {
+                            "id": "itm-contoh-06",
+                            "jalur": "CETAK",
+                            "kodeProduk": "P12",
+                            "idVarian": "P12-V1",
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 3,
+                            "satuan": "pcs",
+                            "catatan": "Finishing mata ayam (DEMO)."
+                          }
+                        ],
+                        "penawaranId": null,
+                        "dibuatPada": "2026-12-14T09:30:00+07:00",
+                        "versi": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: INQUIRY_TERKUNCI, INQUIRY_SUDAH_DIUBAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "INQUIRY_TERKUNCI",
+                        "INQUIRY_SUDAH_DIUBAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "terkunci": {
+                    "value": {
+                      "kode": "INQUIRY_TERKUNCI",
+                      "pesan": "Inquiry yang sudah ditawarkan atau dibatalkan tidak bisa diubah."
+                    }
+                  },
+                  "sudah-diubah": {
+                    "value": {
+                      "kode": "INQUIRY_SUDAH_DIUBAH",
+                      "pesan": "Inquiry ini sudah diubah orang lain. Muat ulang lalu coba lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versiData": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "kanal": {
+                    "type": "string",
+                    "enum": [
+                      "DATANG_LANGSUNG",
+                      "WA",
+                      "GMAPS",
+                      "IG",
+                      "TT",
+                      "FB",
+                      "YT",
+                      "SITUS",
+                      "TOKOPEDIA",
+                      "REKOMENDASI",
+                      "LAINNYA"
+                    ]
+                  },
+                  "jalur": {
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "CETAK",
+                        "PROYEK"
+                      ]
+                    }
+                  },
+                  "kebutuhan": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 2000
+                  },
+                  "survei": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "alamat": {
+                            "type": "string",
+                            "minLength": 5,
+                            "maxLength": 300
+                          },
+                          "tautanMaps": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 500,
+                                "format": "uri"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "jadwal": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "catatan": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 500
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "alamat",
+                          "tautanMaps",
+                          "jadwal",
+                          "catatan"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tenggat": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "item": {
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "jalur": {
+                          "type": "string",
+                          "enum": [
+                            "CETAK",
+                            "PROYEK"
+                          ]
+                        },
+                        "kodeProduk": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "idVarian": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "deskripsi": {
+                          "type": "string",
+                          "minLength": 2,
+                          "maxLength": 300
+                        },
+                        "ukuran": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "lebarCm": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100000
+                                },
+                                "tinggiCm": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100000
+                                }
+                              },
+                              "required": [
+                                "lebarCm",
+                                "tinggiCm"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "jumlah": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100000
+                        },
+                        "satuan": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 30
+                        },
+                        "catatan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "jalur",
+                        "kodeProduk",
+                        "idVarian",
+                        "deskripsi",
+                        "ukuran",
+                        "jumlah",
+                        "satuan",
+                        "catatan"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "versiData",
+                  "kanal",
+                  "jalur",
+                  "kebutuhan",
+                  "survei",
+                  "tenggat",
+                  "item"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "versiData": 1,
+                    "kanal": "WA",
+                    "jalur": [
+                      "CETAK",
+                      "PROYEK"
+                    ],
+                    "kebutuhan": "Pembuatan neon box dan huruf timbul untuk fasad ruko lantai 2, ditambah dua spanduk pembukaan (DEMO).",
+                    "survei": {
+                      "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
+                      "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
+                      "jadwal": "2026-12-16T10:00:00+07:00",
+                      "catatan": "Ukur fasad ruko lantai 2 (DEMO)."
+                    },
+                    "tenggat": "2027-01-15",
+                    "item": [
+                      {
+                        "jalur": "PROYEK",
+                        "kodeProduk": "W05",
+                        "idVarian": "W05-V1",
+                        "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                        "ukuran": {
+                          "lebarCm": 200,
+                          "tinggiCm": 80
+                        },
+                        "jumlah": 2,
+                        "satuan": "unit",
+                        "catatan": "Logo kedai, lampu LED putih (DEMO)."
+                      },
+                      {
+                        "jalur": "PROYEK",
+                        "kodeProduk": null,
+                        "idVarian": null,
+                        "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                        "ukuran": null,
+                        "jumlah": 12,
+                        "satuan": "huruf",
+                        "catatan": null
+                      },
+                      {
+                        "jalur": "CETAK",
+                        "kodeProduk": "P12",
+                        "idVarian": "P12-V1",
+                        "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                        "ukuran": {
+                          "lebarCm": 300,
+                          "tinggiCm": 100
+                        },
+                        "jumlah": 3,
+                        "satuan": "pcs",
+                        "catatan": "Finishing mata ayam (DEMO)."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inquiry/{id}/survei/petugas": {
+      "post": {
+        "operationId": "tugaskanSurvei",
+        "summary": "Tugaskan petugas survei lokasi",
+        "tags": [
+          "penawaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "Petugas survei tercatat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "inquiry": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "DITAWARKAN",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "namaUsaha": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama",
+                            "namaUsaha"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "kanal": {
+                          "type": "string",
+                          "enum": [
+                            "DATANG_LANGSUNG",
+                            "WA",
+                            "GMAPS",
+                            "IG",
+                            "TT",
+                            "FB",
+                            "YT",
+                            "SITUS",
+                            "TOKOPEDIA",
+                            "REKOMENDASI",
+                            "LAINNYA"
+                          ]
+                        },
+                        "jalur": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          }
+                        },
+                        "kebutuhan": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "survei": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "alamat": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "tautanMaps": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "jadwal": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "TERJADWAL",
+                                    "DITUGASKAN",
+                                    "SELESAI"
+                                  ]
+                                },
+                                "petugas": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "alamat",
+                                "tautanMaps",
+                                "jadwal",
+                                "catatan",
+                                "status",
+                                "petugas"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "tenggat": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "item": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "kodeProduk": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idVarian": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ukuran": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lebarCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      },
+                                      "tinggiCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "lebarCm",
+                                      "tinggiCm"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jumlah": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "catatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jalur",
+                              "kodeProduk",
+                              "idVarian",
+                              "deskripsi",
+                              "ukuran",
+                              "jumlah",
+                              "satuan",
+                              "catatan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "penawaranId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "status",
+                        "pelanggan",
+                        "kanal",
+                        "jalur",
+                        "kebutuhan",
+                        "survei",
+                        "tenggat",
+                        "item",
+                        "penawaranId",
+                        "dibuatPada",
+                        "versi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "inquiry"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "inquiry": {
+                        "id": "inq-contoh-01",
+                        "nomor": "INQ-2026-0031",
+                        "status": "INQUIRY",
+                        "pelanggan": {
+                          "id": "plg-contoh-01",
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "kanal": "WA",
+                        "jalur": [
+                          "CETAK",
+                          "PROYEK"
+                        ],
+                        "kebutuhan": "Pembuatan neon box dan huruf timbul untuk fasad ruko lantai 2, ditambah dua spanduk pembukaan (DEMO).",
+                        "survei": {
+                          "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
+                          "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
+                          "jadwal": "2026-12-16T10:00:00+07:00",
+                          "catatan": "Ukur fasad ruko lantai 2 (DEMO).",
+                          "status": "DITUGASKAN",
+                          "petugas": {
+                            "id": "pgn-contoh-heru",
+                            "nama": "Heru (DEMO)"
+                          }
+                        },
+                        "tenggat": "2027-01-15",
+                        "item": [
+                          {
+                            "id": "itm-contoh-04",
+                            "jalur": "PROYEK",
+                            "kodeProduk": "W05",
+                            "idVarian": "W05-V1",
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "catatan": "Logo kedai, lampu LED putih (DEMO)."
+                          },
+                          {
+                            "id": "itm-contoh-05",
+                            "jalur": "PROYEK",
+                            "kodeProduk": null,
+                            "idVarian": null,
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "catatan": null
+                          },
+                          {
+                            "id": "itm-contoh-06",
+                            "jalur": "CETAK",
+                            "kodeProduk": "P12",
+                            "idVarian": "P12-V1",
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 3,
+                            "satuan": "pcs",
+                            "catatan": "Finishing mata ayam (DEMO)."
+                          }
+                        ],
+                        "penawaranId": null,
+                        "dibuatPada": "2026-12-14T09:30:00+07:00",
+                        "versi": 3
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: INQUIRY_TERKUNCI, INQUIRY_SUDAH_DIUBAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "INQUIRY_TERKUNCI",
+                        "INQUIRY_SUDAH_DIUBAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versiData": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "petugasId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "versiData",
+                  "petugasId"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "versiData": 2,
+                    "petugasId": "pgn-contoh-heru"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/penawaran": {

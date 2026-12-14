@@ -111,6 +111,15 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Penawaran ini sudah diubah orang lain. Muat ulang lalu coba lagi.",
   },
+  // Inquiry staf (TASK-030).
+  INQUIRY_TERKUNCI: {
+    status: 409,
+    pesan: "Inquiry yang sudah ditawarkan atau dibatalkan tidak bisa diubah.",
+  },
+  INQUIRY_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Inquiry ini sudah diubah orang lain. Muat ulang lalu coba lagi.",
+  },
   PENAWARAN_BERUBAH: {
     status: 409,
     pesan: "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru.",

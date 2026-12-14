@@ -578,6 +578,57 @@ export interface TabelKejadian {
   diproses_pada: ColumnType<Date | null, Date | string | null | undefined, Date | string>;
 }
 
+/** Inquiry atau brief pelanggan (migrasi 0027; F-030). Tidak dihapus; yang tidak jadi dibatalkan. */
+export interface TabelInquiry extends KolomStandar {
+  nomor: SekaliTulis<string>;
+  pelanggan_id: SekaliTulis<string>;
+  kanal: string;
+  jalur_cetak: boolean;
+  jalur_proyek: boolean;
+  kebutuhan: string;
+  /** Tanggal kalender; baca dengan `to_char` agar tidak bergeser zona waktu. */
+  tenggat: ColumnType<Date | null, string | null, string | null>;
+  status: ColumnType<"INQUIRY" | "DITAWARKAN" | "DIBATALKAN", "INQUIRY" | undefined, "INQUIRY" | "DITAWARKAN" | "DIBATALKAN">;
+}
+
+/** Butir kebutuhan inquiry (migrasi 0027); diganti seluruhnya saat inquiry diubah. */
+export interface TabelItemInquiry {
+  id: Generated<string>;
+  inquiry_id: string;
+  urutan: number;
+  jalur: "CETAK" | "PROYEK";
+  varian_produk_id: string | null;
+  kode_produk: string | null;
+  kode_varian: string | null;
+  deskripsi: string;
+  lebar_cm: number | null;
+  tinggi_cm: number | null;
+  jumlah: number;
+  satuan: string;
+  catatan: string | null;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+export type StatusSurveiDb = "TERJADWAL" | "DITUGASKAN" | "SELESAI";
+
+/** Survei lokasi Jalur Proyek, satu per inquiry (migrasi 0027; PSN-10). `NUMERIC` dibaca sebagai teks. */
+export interface TabelSurveiLokasi extends KolomStandar {
+  inquiry_id: string;
+  alamat: string;
+  tautan_maps: string | null;
+  lintang: ColumnType<string | null, number | null, number | null>;
+  bujur: ColumnType<string | null, number | null, number | null>;
+  jadwal: Waktu;
+  catatan: string | null;
+  status: ColumnType<StatusSurveiDb, StatusSurveiDb | undefined, StatusSurveiDb>;
+  petugas_id: string | null;
+  ditugaskan_oleh: string | null;
+  ditugaskan_pada: Waktu | null;
+  hasil_ukur: string | null;
+  selesai_pada: Waktu | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -621,4 +672,7 @@ export interface Basisdata {
   persetujuan: TabelPersetujuan;
   langkah_persetujuan: TabelLangkahPersetujuan;
   kejadian: TabelKejadian;
+  inquiry: TabelInquiry;
+  item_inquiry: TabelItemInquiry;
+  survei_lokasi: TabelSurveiLokasi;
 }
