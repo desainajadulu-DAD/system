@@ -39,6 +39,7 @@
 }
 
 .nomor {
+  white-space: nowrap;
   color: var(--dad-warna-tautan);
   font-weight: var(--dad-huruf-label-tebal);
   text-decoration: none;
@@ -295,12 +296,6 @@
 
 .butirTindakan > button {
   inline-size: 100%;
-}
-
-.alasan {
-  margin: var(--dad-jarak-1) 0 0;
-  color: var(--dad-warna-on-surface-variant);
-  font-size: 0.875rem;
 }
 
 .pesanGalat {

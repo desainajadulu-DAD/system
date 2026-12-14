@@ -64,7 +64,6 @@ export function PanelTindakan({ pesanan }: { pesanan: DetailPesanan }): ReactNod
             >
               {t.label}
             </Tombol>
-            {t.boleh ? null : <p className={gaya.alasan}>{t.alasanTidakBoleh}</p>}
           </div>
         );
       })}

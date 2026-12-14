@@ -69,7 +69,7 @@ async function IsiPesanan({ searchParams }: PropsHalaman): Promise<ReactNode> {
               <Link href={`/pesanan/${encodeURIComponent(p.id)}`} className={gaya.nomor} data-testid="tautan-detail">
                 {p.nomor}
               </Link>
-              {p.demo ? <span className={gaya.samar}> (DEMO)</span> : null}
+              {p.demo ? <span className={gaya.baris2}>DEMO</span> : null}
             </td>
             <td>
               <span className={gaya.judulBaris}>{p.judul}</span>
@@ -87,8 +87,12 @@ async function IsiPesanan({ searchParams }: PropsHalaman): Promise<ReactNode> {
             <td className={p.penanggungJawab === null ? gaya.samar : undefined}>{p.penanggungJawab?.nama ?? "Belum ditentukan"}</td>
             {lihatUang ? (
               <td className={gaya.angka}>
-                {p.pembayaran === null ? "–" : teksRupiah(p.pembayaran.sisaRp)}{" "}
-                {p.pembayaran !== null && !p.pembayaran.dpTerverifikasi ? <Lencana warna="menunggu">DP belum</Lencana> : null}
+                {p.pembayaran === null ? "–" : teksRupiah(p.pembayaran.sisaRp)}
+                {p.pembayaran !== null && !p.pembayaran.dpTerverifikasi ? (
+                  <span className={gaya.baris2}>
+                    <Lencana warna="menunggu">DP belum</Lencana>
+                  </span>
+                ) : null}
               </td>
             ) : null}
             <td>
