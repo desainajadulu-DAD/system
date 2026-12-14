@@ -1,3 +1,7 @@
+import { connection } from "next/server";
+import { cache } from "react";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
+import { ambilDb } from "@/db/koneksi";
 import contohAkunBelum from "@/kontrak/toko/contoh/akun-program-belum-diatur.json";
 import contohAkun from "@/kontrak/toko/contoh/akun-demo.json";
 import contohBantuan from "@/kontrak/toko/contoh/bantuan-berhasil.json";
@@ -19,23 +23,35 @@ import {
   type ProfilToko,
   type TopikBantuan,
 } from "@/kontrak/toko/kontrak";
+import { katalogTokoPublik, profilTokoPublik } from "@/modul/toko/layanan-katalog-publik";
 
 /**
- * Repositori toko untuk tahap frontend (TASK-130): membaca data contoh kontrak `toko`
- * yang sudah lolos skema (TASK-130 dan TASK-131). Di TASK-134 isi fungsi
- * diganti panggilan ke `/api/v1/toko/*` tanpa mengubah bentuk data.
+ * Repositori toko pelanggan. Pada data contoh (TASK-130 dan TASK-131): data contoh kontrak `toko` yang sudah
+ * lolos skema. Pada sumber `api` (TASK-134 bagian 2): profil, katalog, dan detail produk dibaca dari basis data
+ * lewat layanan yang sama dengan `/api/v1/toko/*`, tanpa mengubah bentuk data. Penawaran, akun, dan bantuan
+ * masih data contoh sampai task server masing-masing.
+ * Pada sumber `api` halaman dibuat per permintaan (`connection()`), agar katalog selalu terbaru dan build
+ * tidak membutuhkan basis data. Dibaca sekali per permintaan (`cache`).
  */
 
-export async function bacaProfilToko(): Promise<ProfilToko> {
-  return Promise.resolve(skemaProfilToko.parse(contohProfil.profil));
-}
+const sumberApi = (): boolean => konfigurasiDariEnv().sumber === "api";
 
-export async function bacaKatalogToko(): Promise<{ kategori: KategoriToko[]; produk: ProdukToko[] }> {
-  return Promise.resolve({
-    kategori: contohKatalog.kategori.map((k) => skemaKategoriToko.parse(k)),
-    produk: contohKatalog.produk.map((p) => skemaProdukToko.parse(p)),
-  });
-}
+export const bacaProfilToko = cache(async (): Promise<ProfilToko> => {
+  if (!sumberApi()) return skemaProfilToko.parse(contohProfil.profil);
+  await connection();
+  return profilTokoPublik(ambilDb());
+});
+
+export const bacaKatalogToko = cache(async (): Promise<{ kategori: KategoriToko[]; produk: ProdukToko[] }> => {
+  if (!sumberApi()) {
+    return {
+      kategori: contohKatalog.kategori.map((k) => skemaKategoriToko.parse(k)),
+      produk: contohKatalog.produk.map((p) => skemaProdukToko.parse(p)),
+    };
+  }
+  await connection();
+  return katalogTokoPublik(ambilDb());
+});
 
 export async function cariProdukToko(kode: string): Promise<ProdukToko | undefined> {
   const { produk } = await bacaKatalogToko();
