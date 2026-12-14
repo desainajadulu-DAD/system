@@ -359,6 +359,9 @@ export interface TabelPesanan extends KolomStandar {
   sumber: "KASIR";
   status: string;
   pelanggan_id: string | null;
+  /** Salinan saat pesanan dibuat (migrasi 0021); `NULL` untuk "Pelanggan umum". */
+  nama_pelanggan: string | null;
+  whatsapp_pelanggan: string | null;
   sesi_kasir_id: string | null;
   total_rp: Rupiah;
 }

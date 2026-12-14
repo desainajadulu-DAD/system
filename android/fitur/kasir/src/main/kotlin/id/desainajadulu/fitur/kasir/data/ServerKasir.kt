@@ -11,7 +11,9 @@ import id.desainajadulu.core.data.kasir.SesiKasir
 import id.desainajadulu.core.data.kasir.TransaksiKasir
 import id.desainajadulu.fitur.kasir.model.BarisKeranjang
 import id.desainajadulu.fitur.kasir.model.Keranjang
+import id.desainajadulu.fitur.kasir.model.KirimanTransaksi
 import id.desainajadulu.fitur.kasir.model.MetodeBayar
+import id.desainajadulu.fitur.kasir.model.PelangganKasir
 import id.desainajadulu.fitur.kasir.model.PenutupanLokal
 import id.desainajadulu.fitur.kasir.model.ProdukKasir
 import id.desainajadulu.fitur.kasir.model.RingkasanSesi
@@ -50,22 +52,17 @@ class ServerKasir(private val repositori: KasirRepository) {
     suspend fun buka(saldoAwalRp: Long, kunci: String): HasilServer<SesiServer> =
         repositori.bukaKasir(PermintaanBukaKasir(kunci, saldoAwalRp)).peta { it.sesi.keSesiServer() }
 
-    suspend fun catatTransaksi(
-        sesiId: String,
-        keranjang: Keranjang,
-        metode: MetodeBayar,
-        diterimaRp: Long?,
-        kunci: String
-    ): HasilServer<TransaksiLokal> {
+    suspend fun catatTransaksi(sesiId: String, kiriman: KirimanTransaksi, kunci: String): HasilServer<TransaksiLokal> {
         val permintaan =
             PermintaanTransaksiKasir(
                 kunciIdempotensi = kunci,
                 sesiId = sesiId,
-                baris = keranjang.baris.map { BarisPermintaanKasir(it.produk.kode, it.jumlah) },
-                metode = metode.name,
-                diterimaRp = if (metode == MetodeBayar.TUNAI) diterimaRp else null
+                pelangganId = kiriman.pelanggan?.id,
+                baris = kiriman.keranjang.baris.map { BarisPermintaanKasir(it.produk.kode, it.jumlah) },
+                metode = kiriman.metode.name,
+                diterimaRp = if (kiriman.metode == MetodeBayar.TUNAI) kiriman.diterimaRp else null
             )
-        return repositori.buatTransaksi(permintaan).peta { it.transaksi.keLokal(keranjang, kunci) }
+        return repositori.buatTransaksi(permintaan).peta { it.transaksi.keLokal(kiriman.keranjang, kunci) }
     }
 
     suspend fun tutup(sesiId: String, penutupan: PenutupanLokal, kunci: String): HasilServer<PenutupanLokal> {
@@ -131,7 +128,8 @@ class ServerKasir(private val repositori: KasirRepository) {
             metode = MetodeBayar.valueOf(metode),
             diterimaRp = diterimaRp,
             kembalianRp = kembalianRp,
-            dibuatPada = waktu(dibuatPada)
+            dibuatPada = waktu(dibuatPada),
+            pelanggan = pelanggan?.let { PelangganKasir(it.id, it.nama, it.whatsapp) }
         )
     }
 

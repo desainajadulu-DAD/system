@@ -8,6 +8,9 @@ import { POST as postBuka } from "@/app/api/v1/kasir/sesi/route";
 import { POST as postTutup } from "@/app/api/v1/kasir/sesi/[id]/tutup/route";
 import { POST as postVerifikasi } from "@/app/api/v1/kasir/sesi/[id]/verifikasi/route";
 import { POST as postTransaksi } from "@/app/api/v1/kasir/transaksi/route";
+import { POST as postAnonimkan } from "@/app/api/v1/pelanggan/[id]/anonimkan/route";
+import { GET as getDetailPelanggan, PUT as putUbahPelanggan } from "@/app/api/v1/pelanggan/[id]/route";
+import { POST as postBuatPelanggan } from "@/app/api/v1/pelanggan/route";
 import { denganTransaksi } from "@/db/transaksi";
 import {
   skemaResponsIndikator,
@@ -127,11 +130,13 @@ const BELANJA: Baris = [
   { kodeProduk: "P10-V1", jumlah: 2 },
 ];
 
-const transaksi = (sesiId: string, opsi: { baris?: Baris; metode?: string; diterimaRp?: number | null; peran?: string; kunci?: string } = {}) =>
+type OpsiTransaksi = { baris?: Baris; metode?: string; diterimaRp?: number | null; peran?: string; kunci?: string; pelangganId?: string | null };
+const transaksi = (sesiId: string, opsi: OpsiTransaksi = {}) =>
   postTransaksi(
     minta(opsi.peran ?? "ADMIN", "/transaksi", "POST", {
       kunciIdempotensi: opsi.kunci ?? randomUUID(),
       sesiId,
+      ...(opsi.pelangganId === undefined ? {} : { pelangganId: opsi.pelangganId }),
       baris: opsi.baris ?? BELANJA,
       metode: opsi.metode ?? "TUNAI",
       diterimaRp: opsi.diterimaRp === undefined ? 100_000 : opsi.diterimaRp,
@@ -366,5 +371,101 @@ describe("indikator kasir (KSR-05)", () => {
     await transaksi(sesi.id);
     const res = await getIndikator(minta("ADMIN", "/indikator"));
     expect(skemaResponsIndikator.parse(await res.json()).indikator).toEqual({ siapDiambil: 0, jatuhTempoHariIni: 0, pesananSiap: [] });
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// TASK-114: pelanggan di kasir. Nama dan nomor di bawah data uji fiktif.
+
+function mintaPelanggan(peran: string, jalur: string, metode = "GET", isi?: unknown): Request {
+  return new Request(`http://localhost/api/v1/pelanggan${jalur}`, {
+    method: metode,
+    headers: { Authorization: `Bearer ${token.get(peran) ?? ""}`, "Content-Type": "application/json" },
+    body: isi === undefined ? undefined : JSON.stringify(isi),
+  });
+}
+
+let urutanNomor = 0;
+async function buatPelangganUji(nama = "Pelanggan Uji Kasir"): Promise<{ id: string; whatsapp: string }> {
+  urutanNomor += 1;
+  const nomor = `0812${String(Date.now() % 1_000_000).padStart(6, "0")}${String(urutanNomor).padStart(2, "0")}`;
+  const res = await postBuatPelanggan(
+    mintaPelanggan("ADMIN", "", "POST", {
+      kunciIdempotensi: randomUUID(),
+      nama,
+      namaUsaha: null,
+      whatsapp: nomor,
+      jenis: "PERORANGAN",
+      sumber: "DATANG_LANGSUNG",
+      alamat: [],
+      izin: { promosiWhatsapp: false, portofolio: false },
+    }),
+  );
+  expect(res.status).toBe(201);
+  const isi = (await res.json()) as { pelanggan: { id: string; whatsapp: string } };
+  return { id: isi.pelanggan.id, whatsapp: isi.pelanggan.whatsapp };
+}
+
+describe("pelanggan di kasir (TASK-114)", () => {
+  it("tanpa pelanggan tetap bisa sebagai \"Pelanggan umum\"", async () => {
+    const sesi = await bukaSah();
+    const t = skemaResponsTransaksi.parse(await (await transaksi(sesi.id)).json()).transaksi;
+    expect(t.pelanggan).toBeNull();
+    const n = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { pelangganId: null })).json()).transaksi;
+    expect(n.pelanggan).toBeNull();
+  });
+
+  it("menyimpan rujukan dan salinan nama serta nomor; riwayat pelanggan berisi transaksinya", async () => {
+    const p = await buatPelangganUji("Budi Uji");
+    const sesi = await bukaSah();
+    const res = await transaksi(sesi.id, { pelangganId: p.id });
+    expect(res.status).toBe(201);
+    const t = skemaResponsTransaksi.parse(await res.json()).transaksi;
+    expect(t.pelanggan).toEqual({ id: p.id, nama: "Budi Uji", whatsapp: p.whatsapp });
+
+    // Nama pelanggan diubah kemudian: salinan di pesanan tetap.
+    const ubah = await putUbahPelanggan(
+      mintaPelanggan("ADMIN", `/${p.id}`, "PUT", {
+        nama: "Budi Uji Baru",
+        namaUsaha: null,
+        whatsapp: p.whatsapp,
+        jenis: "PERORANGAN",
+        sumber: "DATANG_LANGSUNG",
+        alamat: [],
+        izin: { promosiWhatsapp: false, portofolio: false },
+      }),
+      konteks(p.id),
+    );
+    expect(ubah.status).toBe(200);
+    const { rows } = await sql<{ nama_pelanggan: string }>`SELECT nama_pelanggan FROM pesanan WHERE nomor = ${t.nomor}`.execute(db);
+    expect(rows).toEqual([{ nama_pelanggan: "Budi Uji" }]);
+
+    const baru = (await (await getDetailPelanggan(mintaPelanggan("ADMIN", `/${p.id}`), konteks(p.id))).json()) as {
+      pelanggan: { jumlahPesanan: number; terakhirTransaksi: string | null; riwayat: { jenis: string; nomor: string; waktu: string; nilaiRp: number; status: string; ringkasan: string }[] };
+    };
+    expect(baru.pelanggan.jumlahPesanan).toBe(1);
+    expect(baru.pelanggan.terakhirTransaksi).toBe(t.dibuatPada);
+    expect(baru.pelanggan.riwayat).toHaveLength(1);
+    expect(baru.pelanggan.riwayat[0]).toMatchObject({ jenis: "PESANAN", nomor: t.nomor, waktu: t.dibuatPada, nilaiRp: t.totalRp, status: "Selesai" });
+    expect(baru.pelanggan.riwayat[0]?.ringkasan).toMatch(/^Kasir: /);
+  });
+
+  it("pelanggan tidak dikenal atau sudah dianonimkan ditolak; anonimisasi menghapus salinan di pesanan", async () => {
+    const sesi = await bukaSah();
+    for (const id of ["bukan-uuid", randomUUID()]) {
+      const g = await galat(await transaksi(sesi.id, { pelangganId: id }));
+      expect(g).toEqual({ status: 404, kode: "TIDAK_DITEMUKAN", pesan: "Pelanggan tidak ditemukan atau sudah dihapus. Pilih ulang pelanggan." });
+    }
+    const p = await buatPelangganUji("Citra Uji");
+    const t = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { pelangganId: p.id, metode: "QRIS", diterimaRp: null })).json()).transaksi;
+    const anon = await postAnonimkan(
+      mintaPelanggan("OWNER", `/${p.id}/anonimkan`, "POST", { kunciIdempotensi: randomUUID(), alasan: "Permintaan pelanggan uji." }),
+      konteks(p.id),
+    );
+    expect(anon.status).toBe(200);
+    const { rows } = await sql<{ nama_pelanggan: string; whatsapp_pelanggan: string | null; total_rp: string }>`
+      SELECT nama_pelanggan, whatsapp_pelanggan, total_rp FROM pesanan WHERE nomor = ${t.nomor}`.execute(db);
+    expect(rows).toEqual([{ nama_pelanggan: "Pelanggan dihapus", whatsapp_pelanggan: null, total_rp: String(t.totalRp) }]);
+    expect((await galat(await transaksi(sesi.id, { pelangganId: p.id }))).kode).toBe("TIDAK_DITEMUKAN");
   });
 });

@@ -8621,6 +8621,44 @@
                           ],
                           "additionalProperties": false
                         },
+                        "pelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "whatsapp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^628\\d{8,13}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "nama",
+                                "whatsapp"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "dibuatPada": {
                           "type": "string",
                           "format": "date-time",
@@ -8726,6 +8764,7 @@
                         "nomor",
                         "sesiId",
                         "kasir",
+                        "pelanggan",
                         "dibuatPada",
                         "baris",
                         "totalRp",
@@ -8752,6 +8791,11 @@
                         "kasir": {
                           "id": "usr-ayura",
                           "nama": "Ayura"
+                        },
+                        "pelanggan": {
+                          "id": "plg-contoh-06",
+                          "nama": "Andi Pratama",
+                          "whatsapp": "6281200001006"
                         },
                         "dibuatPada": "2026-12-10T09:12:00+07:00",
                         "baris": [
@@ -8792,6 +8836,7 @@
                           "id": "usr-ayura",
                           "nama": "Ayura"
                         },
+                        "pelanggan": null,
                         "dibuatPada": "2026-12-10T10:40:00+07:00",
                         "baris": [
                           {
@@ -8958,6 +9003,17 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "pelangganId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "baris": {
                     "minItems": 1,
                     "type": "array",
@@ -9016,6 +9072,7 @@
                   "value": {
                     "kunciIdempotensi": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
                     "sesiId": "ksr-contoh-0001",
+                    "pelangganId": "plg-contoh-06",
                     "baris": [
                       {
                         "kodeProduk": "CTH-STP-01",
@@ -9034,6 +9091,7 @@
                   "value": {
                     "kunciIdempotensi": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
                     "sesiId": "ksr-contoh-0001",
+                    "pelangganId": null,
                     "baris": [
                       {
                         "kodeProduk": "CTH-STK-01",

@@ -54,6 +54,7 @@ fun TransaksiSelesai.keStruk(namaKasir: String?, label: LabelStruk): Struk {
         totalRp = keranjang.totalRp,
         bayar = bayar,
         status = label.status,
-        penutup = label.penutup
+        penutup = label.penutup,
+        pelanggan = pelanggan?.nama
     )
 }

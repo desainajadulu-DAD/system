@@ -73,11 +73,17 @@ data class BarisPermintaanKasir(val kodeProduk: String, val jumlah: Int)
 data class PermintaanTransaksiKasir(
     val kunciIdempotensi: String,
     val sesiId: String,
+    /** Pelanggan terdaftar; `null` = "Pelanggan umum" (TASK-114). */
+    val pelangganId: String?,
     val baris: List<BarisPermintaanKasir>,
     /** `TUNAI`, `QRIS`, atau `TRANSFER`. */
     val metode: String,
     val diterimaRp: Long?
 )
+
+/** Salinan pelanggan di transaksi kasir (TASK-114); [whatsapp] `null` setelah pelanggan dianonimkan. */
+@Serializable
+data class PelangganTransaksiKasir(val id: String, val nama: String, val whatsapp: String?)
 
 /** Salinan (snapshot) produk dan harga saat transaksi dibuat. */
 @Serializable
@@ -97,6 +103,8 @@ data class TransaksiKasir(
     val nomor: String,
     val sesiId: String,
     val kasir: OrangKasir,
+    /** Salinan pelanggan saat transaksi dibuat; `null` = "Pelanggan umum". */
+    val pelanggan: PelangganTransaksiKasir?,
     val dibuatPada: String,
     val baris: List<BarisTransaksiKasir>,
     val totalRp: Long,

@@ -183,3 +183,36 @@ describe("penghitung dokumen", () => {
     await expect(sql`DELETE FROM penghitung_dokumen`.execute(dbMigrasi)).rejects.toThrow(/tidak boleh dimundurkan/);
   });
 });
+
+describe("salinan pelanggan di pesanan (TASK-114, migrasi 0021)", () => {
+  async function pelangganUji(nama: string, nomor: string): Promise<string> {
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pelanggan (nama, whatsapp, jenis, sumber, dibuat_oleh) VALUES (${nama}, ${nomor}, 'PERORANGAN', 'DATANG_LANGSUNG', ${kasir})
+      RETURNING id`.execute(db);
+    return rows[0].id;
+  }
+
+  it("salinan wajib ada bila ada pelanggan, dan kosong untuk pelanggan umum", async () => {
+    const s = await bukaSesi();
+    const plg = await pelangganUji("Dewi Uji Skema", "6281299990001");
+    const isi = (nomor: string, pelangganId: string | null, nama: string | null) =>
+      sql`INSERT INTO pesanan (nomor, sumber, status, sesi_kasir_id, total_rp, dibuat_oleh, pelanggan_id, nama_pelanggan)
+          VALUES (${nomor}, 'KASIR', 'SELESAI', ${s}, 75000, ${kasir}, ${pelangganId}, ${nama})`.execute(db);
+    expect(await galat(isi("PSN-2026-00001", plg, null))).toBe("pesanan_salinan_pelanggan");
+    expect(await galat(isi("PSN-2026-00002", null, "Tanpa Rujukan"))).toBe("pesanan_salinan_pelanggan");
+    await isi("PSN-2026-00003", plg, "Dewi Uji Skema");
+  });
+
+  it("pelanggan tidak bisa dipindah; salinan hanya berubah lewat anonimisasi", async () => {
+    const s = await bukaSesi();
+    const a = await pelangganUji("Eko Uji Skema", "6281299990002");
+    const b = await pelangganUji("Fani Uji Skema", "6281299990003");
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pesanan (nomor, sumber, status, sesi_kasir_id, total_rp, dibuat_oleh, pelanggan_id, nama_pelanggan, whatsapp_pelanggan)
+      VALUES ('PSN-2026-00001', 'KASIR', 'SELESAI', ${s}, 75000, ${kasir}, ${a}, 'Eko Uji Skema', '6281299990002') RETURNING id`.execute(db);
+    const id = rows[0].id;
+    await expect(sql`UPDATE pesanan SET pelanggan_id = ${b} WHERE id = ${id}`.execute(db)).rejects.toThrow(/tidak boleh dipindah/);
+    await expect(sql`UPDATE pesanan SET nama_pelanggan = 'Nama Lain' WHERE id = ${id}`.execute(db)).rejects.toThrow(/hanya boleh diubah oleh anonimisasi/);
+    await sql`UPDATE pesanan SET nama_pelanggan = 'Pelanggan dihapus', whatsapp_pelanggan = NULL WHERE id = ${id}`.execute(db);
+  });
+});

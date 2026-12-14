@@ -43,6 +43,9 @@ import id.desainajadulu.fitur.kasir.model.keStruk
 
 private const val PAKET_WHATSAPP = "com.whatsapp"
 
+/** Ekstra WhatsApp untuk membuka percakapan nomor tertentu langsung. */
+private const val EKSTRA_JID_WHATSAPP = "jid"
+
 /** ViewModel cetak dengan printer Bluetooth dan penyimpan pilihan printer milik HP ini. */
 @Composable
 internal fun modelCetak(): CetakStrukViewModel {
@@ -99,7 +102,9 @@ internal fun KontrolCetakStruk(
         val pesanWaGagal = stringResource(R.string.kasir_whatsapp_gagal)
         TombolTeks(
             teks = stringResource(R.string.kasir_kirim_whatsapp),
-            onKlik = { if (!kirimWhatsapp(konteks, model.teks(struk))) onPesan(pesanWaGagal) }
+            onKlik = {
+                if (!kirimWhatsapp(konteks, model.teks(struk), transaksi.pelanggan?.whatsapp)) onPesan(pesanWaGagal)
+            }
         )
     }
     keadaan.atur?.let { atur ->
@@ -179,11 +184,16 @@ private fun bukaPengaturanBluetooth(konteks: Context) {
     runCatching { konteks.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
 }
 
-/** WhatsApp lebih dulu; bila tidak terpasang, pilihan aplikasi berbagi lain. `false` bila tidak ada sama sekali. */
-private fun kirimWhatsapp(konteks: Context, teks: String): Boolean {
+/**
+ * WhatsApp lebih dulu, langsung ke percakapan pelanggan bila [nomor] (`628…`) ada (TASK-114); bila WhatsApp tidak
+ * terpasang, pilihan aplikasi berbagi lain. `false` bila tidak ada sama sekali.
+ */
+private fun kirimWhatsapp(konteks: Context, teks: String, nomor: String?): Boolean {
     val kirim = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, teks)
     return try {
-        konteks.startActivity(Intent(kirim).setPackage(PAKET_WHATSAPP))
+        val keWhatsapp = Intent(kirim).setPackage(PAKET_WHATSAPP)
+        nomor?.let { keWhatsapp.putExtra(EKSTRA_JID_WHATSAPP, "$it@s.whatsapp.net") }
+        konteks.startActivity(keWhatsapp)
         true
     } catch (_: ActivityNotFoundException) {
         runCatching { konteks.startActivity(Intent.createChooser(kirim, null)) }.isSuccess

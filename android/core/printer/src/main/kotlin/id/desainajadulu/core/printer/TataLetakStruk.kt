@@ -34,7 +34,9 @@ data class Struk(
     val totalRp: Long,
     val bayar: List<BarisBayar>,
     val status: String,
-    val penutup: String
+    val penutup: String,
+    /** Nama pelanggan; `null` untuk pelanggan umum (TASK-114). */
+    val pelanggan: String? = null
 )
 
 /** Satu baris di kertas; dipakai bersama untuk byte ESC/POS dan teks WhatsApp agar isinya selalu sama. */
@@ -65,6 +67,7 @@ object TataLetakStruk {
         add(BarisCetak.Teks(kiriKanan("No", struk.nomor, k)))
         add(BarisCetak.Teks(kiriKanan("Waktu", struk.waktu, k)))
         struk.kasir?.let { add(BarisCetak.Teks(kiriKanan("Kasir", it, k))) }
+        struk.pelanggan?.let { add(BarisCetak.Teks(kiriKanan("Pelanggan", it, k))) }
         add(BarisCetak.Garis)
         struk.belanja.forEach { b ->
             val nama = listOfNotNull(b.nama, b.keterangan).joinToString(" - ")

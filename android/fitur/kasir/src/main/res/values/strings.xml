@@ -146,4 +146,25 @@
     <string name="kasir_hasil_dihitung">Uang dihitung</string>
     <string name="kasir_hasil_catatan">Serahkan uang laci sesuai SOP. Hasil hitung tersimpan dan tidak bisa diubah.</string>
     <string name="kasir_hasil_buka_baru">Buka kasir baru</string>
+    <!-- TASK-114: pelanggan di kasir -->
+    <string name="kasir_pelanggan_label">Pelanggan</string>
+    <string name="kasir_pelanggan_umum">Pelanggan umum</string>
+    <string name="kasir_pelanggan_umum_keterangan">Tanpa nama dan nomor; struk tidak bisa dikirim langsung ke pelanggan.</string>
+    <string name="kasir_pelanggan_pilih">Pilih</string>
+    <string name="kasir_pelanggan_ganti">Ganti</string>
+    <string name="kasir_pelanggan_judul">Pilih pelanggan</string>
+    <string name="kasir_pelanggan_cari">Cari nama atau nomor WhatsApp</string>
+    <string name="kasir_pelanggan_kosong_judul">Pelanggan tidak ditemukan</string>
+    <string name="kasir_pelanggan_kosong_keterangan">Periksa ejaan atau nomor, atau tambah pelanggan baru.</string>
+    <string name="kasir_pelanggan_galat_muat">Daftar pelanggan belum bisa dimuat. Periksa sambungan lalu coba lagi.</string>
+    <string name="kasir_pelanggan_tambah">Tambah pelanggan baru</string>
+    <string name="kasir_pelanggan_nama">Nama pelanggan</string>
+    <string name="kasir_pelanggan_whatsapp">Nomor WhatsApp</string>
+    <string name="kasir_pelanggan_whatsapp_petunjuk">Contoh 0812 3456 7890</string>
+    <string name="kasir_pelanggan_nama_wajib">Nama pelanggan wajib diisi.</string>
+    <string name="kasir_pelanggan_whatsapp_salah">Nomor WhatsApp harus diawali 08 dan berisi 10–15 angka.</string>
+    <string name="kasir_pelanggan_simpan">Simpan dan pilih</string>
+    <string name="kasir_pelanggan_galat_tambah">Pelanggan belum tersimpan. Coba lagi.</string>
+    <string name="kasir_pelanggan_terpilih">Terpilih</string>
+    <string name="kasir_kembali_ke_daftar_pelanggan">Kembali ke daftar pelanggan</string>
 </resources>

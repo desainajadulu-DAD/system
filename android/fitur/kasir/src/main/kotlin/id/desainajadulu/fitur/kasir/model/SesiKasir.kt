@@ -46,10 +46,23 @@ data class TransaksiLokal(
     val metode: MetodeBayar,
     val diterimaRp: Long?,
     val kembalianRp: Long?,
-    val dibuatPada: Long
+    val dibuatPada: Long,
+    /** Pelanggan transaksi; `null` = "Pelanggan umum". Tidak disimpan di basis data HP (keputusan N40). */
+    val pelanggan: PelangganKasir? = null
 ) {
     val totalRp: Long get() = keranjang.totalRp
 }
+
+/** Pelanggan yang dipilih di kasir (TASK-114); [whatsapp] `628…`, `null` bila tidak ada. */
+data class PelangganKasir(val id: String, val nama: String, val whatsapp: String?)
+
+/** Isi transaksi yang dikirim ke server; sama isinya = kirim ulang dengan kunci idempotensi yang sama. */
+data class KirimanTransaksi(
+    val keranjang: Keranjang,
+    val metode: MetodeBayar,
+    val diterimaRp: Long?,
+    val pelanggan: PelangganKasir?
+)
 
 /** Transaksi yang belum selesai, disimpan otomatis agar selamat bila aplikasi ditutup (KSR-03). */
 data class DrafKasir(

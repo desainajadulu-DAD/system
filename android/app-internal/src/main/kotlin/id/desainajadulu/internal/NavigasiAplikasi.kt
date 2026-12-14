@@ -50,14 +50,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
             grafPesanan(pengendali, tampilkanPesan)
             navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
-                composable(Rute.KASIR) {
-                    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
-                    LayarKasir(
-                        onPesan = { pesan -> tampilkanPesan(VisualSnackbarDad(pesan)) },
-                        namaKasir = pengguna.nama,
-                        repositori = aplikasi?.pabrikRepositori?.kasir()
-                    )
-                }
+                composable(Rute.KASIR) { RuteKasir(pengguna.nama) { tampilkanPesan(VisualSnackbarDad(it)) } }
             }
             navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
                 composable(Rute.PRODUKSI) {
@@ -95,4 +88,16 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
         }
     }
+}
+
+/** Layar kasir dengan repositori kasir dan pelanggan milik aplikasi (TASK-070, TASK-114). */
+@Composable
+private fun RuteKasir(namaKasir: String?, onPesan: (String) -> Unit) {
+    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+    LayarKasir(
+        onPesan = onPesan,
+        namaKasir = namaKasir,
+        repositori = aplikasi?.pabrikRepositori?.kasir(),
+        repositoriPelanggan = aplikasi?.pabrikRepositori?.pelanggan()
+    )
 }
