@@ -98,37 +98,6 @@
       "diubahPada": "2026-12-13T04:30:00.000Z"
     },
     {
-      "id": "psn-demo-0002",
-      "nomor": "PSN-DEMO-0002",
-      "demo": true,
-      "jalur": "CETAK",
-      "judul": "[DEMO] Kartu nama 2 kotak",
-      "pelanggan": {
-        "id": "plg-contoh-05",
-        "nama": "Putri Rahayu"
-      },
-      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
-      "pekerjaan": [
-        {
-          "jalur": "CETAK",
-          "status": "MENUNGGU_PERSETUJUAN_DESAIN"
-        }
-      ],
-      "tenggat": "2026-12-13",
-      "terlambat": true,
-      "penanggungJawab": {
-        "id": "pgn-demo-bima",
-        "nama": "Bima",
-        "peran": "DESAINER"
-      },
-      "pembayaran": {
-        "totalRp": 180000,
-        "sisaRp": 90000,
-        "dpTerverifikasi": true
-      },
-      "diubahPada": "2026-12-12T09:00:00.000Z"
-    },
-    {
       "id": "psn-demo-0005",
       "nomor": "PSN-DEMO-0005",
       "demo": true,
@@ -158,6 +127,37 @@
         "dpTerverifikasi": false
       },
       "diubahPada": "2026-12-13T02:15:00.000Z"
+    },
+    {
+      "id": "psn-demo-0002",
+      "nomor": "PSN-DEMO-0002",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Kartu nama 2 kotak",
+      "pelanggan": {
+        "id": "plg-contoh-05",
+        "nama": "Putri Rahayu"
+      },
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "MENUNGGU_PERSETUJUAN_DESAIN"
+        }
+      ],
+      "tenggat": "2026-12-13",
+      "terlambat": true,
+      "penanggungJawab": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima",
+        "peran": "DESAINER"
+      },
+      "pembayaran": {
+        "totalRp": 180000,
+        "sisaRp": 90000,
+        "dpTerverifikasi": true
+      },
+      "diubahPada": "2026-12-12T09:00:00.000Z"
     },
     {
       "id": "psn-demo-0004",
