@@ -1,0 +1,55 @@
+{
+  "void": [
+    {
+      "id": "void-contoh-0001",
+      "transaksi": {
+        "id": "trx-contoh-0001",
+        "nomor": "PSN-2026-00011",
+        "totalRp": 95000,
+        "metode": "TUNAI",
+        "dibuatPada": "2026-12-10T09:12:00+07:00"
+      },
+      "sesiId": "ksr-contoh-0001",
+      "alasan": "Salah pilih varian; pelanggan minta stempel bulat, uang dikembalikan utuh.",
+      "status": "MENUNGGU",
+      "diajukanOleh": {
+        "id": "usr-ayura",
+        "nama": "Ayura"
+      },
+      "diajukanPada": "2026-12-10T09:20:00+07:00",
+      "peranPenyetuju": "MANAGER",
+      "keputusan": null,
+      "uangDikembalikanRp": null,
+      "bolehDiputuskan": true
+    },
+    {
+      "id": "void-contoh-0002",
+      "transaksi": {
+        "id": "trx-contoh-0002",
+        "nomor": "PSN-2026-00012",
+        "totalRp": 25000,
+        "metode": "QRIS",
+        "dibuatPada": "2026-12-10T10:30:00+07:00"
+      },
+      "sesiId": "ksr-contoh-0001",
+      "alasan": "Salah pilih metode: pelanggan bayar tunai, bukan QRIS.",
+      "status": "DITOLAK",
+      "diajukanOleh": {
+        "id": "usr-ayura",
+        "nama": "Ayura"
+      },
+      "diajukanPada": "2026-12-10T10:35:00+07:00",
+      "peranPenyetuju": "MANAGER",
+      "keputusan": {
+        "oleh": {
+          "id": "usr-ananda",
+          "nama": "Ananda"
+        },
+        "pada": "2026-12-10T10:40:00+07:00",
+        "catatan": "Dana QRIS sudah masuk di mutasi; tidak perlu void."
+      },
+      "uangDikembalikanRp": null,
+      "bolehDiputuskan": false
+    }
+  ]
+}

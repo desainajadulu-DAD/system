@@ -1,0 +1,96 @@
+{
+  "transaksi": [
+    {
+      "id": "trx-contoh-0003",
+      "nomor": "PSN-2026-00013",
+      "dibuatPada": "2026-12-10T11:05:00+07:00",
+      "pelanggan": null,
+      "ringkasanBarang": "Stiker Vinyl A4 × 2",
+      "totalRp": 10000,
+      "metode": "TUNAI",
+      "dibatalkan": false,
+      "void": null,
+      "bolehDiajukanVoid": true
+    },
+    {
+      "id": "trx-contoh-0002",
+      "nomor": "PSN-2026-00012",
+      "dibuatPada": "2026-12-10T10:30:00+07:00",
+      "pelanggan": "Rina",
+      "ringkasanBarang": "ID Card Instan × 1",
+      "totalRp": 25000,
+      "metode": "QRIS",
+      "dibatalkan": false,
+      "void": {
+        "id": "void-contoh-0002",
+        "transaksi": {
+          "id": "trx-contoh-0002",
+          "nomor": "PSN-2026-00012",
+          "totalRp": 25000,
+          "metode": "QRIS",
+          "dibuatPada": "2026-12-10T10:30:00+07:00"
+        },
+        "sesiId": "ksr-contoh-0001",
+        "alasan": "Salah pilih metode: pelanggan bayar tunai, bukan QRIS.",
+        "status": "DITOLAK",
+        "diajukanOleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "diajukanPada": "2026-12-10T10:35:00+07:00",
+        "peranPenyetuju": "MANAGER",
+        "keputusan": {
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda"
+          },
+          "pada": "2026-12-10T10:40:00+07:00",
+          "catatan": "Dana QRIS sudah masuk di mutasi; tidak perlu void."
+        },
+        "uangDikembalikanRp": null,
+        "bolehDiputuskan": false
+      },
+      "bolehDiajukanVoid": true
+    },
+    {
+      "id": "trx-contoh-0001",
+      "nomor": "PSN-2026-00011",
+      "dibuatPada": "2026-12-10T09:12:00+07:00",
+      "pelanggan": "Andi Pratama",
+      "ringkasanBarang": "Stempel Flash × 1, ID Card Instan × 1",
+      "totalRp": 95000,
+      "metode": "TUNAI",
+      "dibatalkan": true,
+      "void": {
+        "id": "void-contoh-0001",
+        "transaksi": {
+          "id": "trx-contoh-0001",
+          "nomor": "PSN-2026-00011",
+          "totalRp": 95000,
+          "metode": "TUNAI",
+          "dibuatPada": "2026-12-10T09:12:00+07:00"
+        },
+        "sesiId": "ksr-contoh-0001",
+        "alasan": "Salah pilih varian; pelanggan minta stempel bulat, uang dikembalikan utuh.",
+        "status": "DISETUJUI",
+        "diajukanOleh": {
+          "id": "usr-ayura",
+          "nama": "Ayura"
+        },
+        "diajukanPada": "2026-12-10T09:20:00+07:00",
+        "peranPenyetuju": "MANAGER",
+        "keputusan": {
+          "oleh": {
+            "id": "usr-ananda",
+            "nama": "Ananda"
+          },
+          "pada": "2026-12-10T09:25:00+07:00",
+          "catatan": null
+        },
+        "uangDikembalikanRp": 95000,
+        "bolehDiputuskan": false
+      },
+      "bolehDiajukanVoid": false
+    }
+  ]
+}

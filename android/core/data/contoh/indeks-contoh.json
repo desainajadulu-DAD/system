@@ -574,6 +574,97 @@
         }
       ]
     },
+    "kasir-void": {
+      "transaksiSesiKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-void/transaksi-sesi-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir-void/akses-ditolak.json"
+        }
+      ],
+      "ajukanVoidKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir-void/ajukan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir-void/ajukan-berhasil.json"
+        },
+        {
+          "nama": "sudah-diajukan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir-void/ajukan-sudah-diajukan.json"
+        },
+        {
+          "nama": "sesi-ditutup",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir-void/ajukan-sesi-ditutup.json"
+        }
+      ],
+      "daftarVoidKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-void/daftar-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-void/daftar-kosong.json"
+        }
+      ],
+      "putuskanVoidKasir": [
+        {
+          "nama": "permintaan-setuju",
+          "jenis": "permintaan",
+          "berkas": "kasir-void/keputusan-permintaan-setuju.json"
+        },
+        {
+          "nama": "setuju",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-void/keputusan-setuju.json"
+        },
+        {
+          "nama": "permintaan-tolak",
+          "jenis": "permintaan",
+          "berkas": "kasir-void/keputusan-permintaan-tolak.json"
+        },
+        {
+          "nama": "tolak",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-void/keputusan-tolak.json"
+        },
+        {
+          "nama": "diri-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir-void/keputusan-diri-sendiri.json"
+        },
+        {
+          "nama": "sudah-diputuskan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir-void/keputusan-sudah-diputuskan.json"
+        }
+      ]
+    },
     "audit": {
       "cariAudit": [
         {

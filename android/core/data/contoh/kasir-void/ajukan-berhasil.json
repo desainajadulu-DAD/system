@@ -1,0 +1,24 @@
+{
+  "void": {
+    "id": "void-contoh-0001",
+    "transaksi": {
+      "id": "trx-contoh-0001",
+      "nomor": "PSN-2026-00011",
+      "totalRp": 95000,
+      "metode": "TUNAI",
+      "dibuatPada": "2026-12-10T09:12:00+07:00"
+    },
+    "sesiId": "ksr-contoh-0001",
+    "alasan": "Salah pilih varian; pelanggan minta stempel bulat, uang dikembalikan utuh.",
+    "status": "MENUNGGU",
+    "diajukanOleh": {
+      "id": "usr-ayura",
+      "nama": "Ayura"
+    },
+    "diajukanPada": "2026-12-10T09:20:00+07:00",
+    "peranPenyetuju": "MANAGER",
+    "keputusan": null,
+    "uangDikembalikanRp": null,
+    "bolehDiputuskan": false
+  }
+}

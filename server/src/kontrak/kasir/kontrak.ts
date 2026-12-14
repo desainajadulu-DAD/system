@@ -82,13 +82,23 @@ export const skemaRincianPecahan = z
   })
   .strict();
 
-/** Ringkasan uang satu sesi kasir. `seharusnyaDiLaciRp` = saldo awal + tunai masuk. */
+/**
+ * Ringkasan uang satu sesi kasir. `seharusnyaDiLaciRp` = saldo awal + tunai masuk. `tunaiMasukRp` sudah dikurangi
+ * tunai yang dikembalikan karena void disetujui (TASK-117); `jumlahTransaksi` tetap menghitung transaksi yang
+ * dibatalkan karena transaksi asal tidak pernah dihapus.
+ */
 export const skemaRingkasanSesi = z
   .object({
     jumlahTransaksi: z.int().min(0),
     tunaiMasukRp: skemaRupiah,
     nonTunaiMenungguRp: skemaRupiah,
     seharusnyaDiLaciRp: skemaRupiah,
+    /** Transaksi yang dibatalkan dengan void yang disetujui. */
+    jumlahVoid: z.int().min(0),
+    /** Tunai yang diambil dari laci untuk void yang disetujui. */
+    tunaiDikembalikanRp: skemaRupiah,
+    /** Pengajuan void yang belum diputuskan; menjadi kedaluwarsa saat kasir ditutup. */
+    voidMenunggu: z.int().min(0),
   })
   .strict();
 
