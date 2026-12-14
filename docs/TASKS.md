@@ -91,7 +91,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; halaman masuk web selesai di TASK-143 |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [x] langkah 4 menunggu G6, G7 |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [x] |
-| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [x] catatan teks dan wajib catatan; foto dan lampiran dipindah ke TASK-115b (N41) |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -1139,9 +1139,23 @@ Langkah:
 2. Backend: catatan dan lampiran tersimpan sebagai bagian salinan transaksi; berkas asli tanpa kompresi.
 3. Produk yang wajib catatan (misalnya stempel) tidak bisa dibayar sebelum catatan terisi.
 Kriteria selesai:
-- [ ] Catatan tampil di struk dan di antrean produksi (TASK-116)
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Catatan tampil di struk; di antrean produksi ditampilkan oleh TASK-116 dari `baris[].catatan`
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K (keputusan N41)
+Catatan N41: foto dari kamera dan lampiran file asli dipindah ke TASK-115b karena butuh penyimpanan berkas TASK-050.
 Bergantung pada: TASK-114
+
+### TASK-115b: Foto dan lampiran pesanan kasir
+Fitur: F-070
+Tujuan: Foto dari kamera dan file desain asli tersimpan bersama baris pesanan kasir, tanpa kompresi.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Material 3, DAD Postgres
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`, `server/src/modul/berkas`
+Langkah:
+1. Frontend: tombol foto (kamera) dan lampiran file pada lembar catatan baris keranjang.
+2. Backend: lampiran diunggah lewat penyimpanan berkas TASK-050 dan dirujuk dari baris pesanan; berkas asli tanpa kompresi.
+Kriteria selesai:
+- [ ] Lampiran terlihat di antrean produksi (TASK-116)
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-115, TASK-050
 
 ### TASK-116: Antrean pesanan kasir dan status siap diambil
 Fitur: F-070

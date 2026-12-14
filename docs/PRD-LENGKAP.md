@@ -2875,7 +2875,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; halaman masuk web selesai di TASK-143 |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [x] langkah 4 menunggu G6, G7 |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [x] |
-| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [x] catatan teks dan wajib catatan; foto dan lampiran dipindah ke TASK-115b (N41) |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -3923,9 +3923,23 @@ Langkah:
 2. Backend: catatan dan lampiran tersimpan sebagai bagian salinan transaksi; berkas asli tanpa kompresi.
 3. Produk yang wajib catatan (misalnya stempel) tidak bisa dibayar sebelum catatan terisi.
 Kriteria selesai:
-- [ ] Catatan tampil di struk dan di antrean produksi (TASK-116)
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Catatan tampil di struk; di antrean produksi ditampilkan oleh TASK-116 dari `baris[].catatan`
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K (keputusan N41)
+Catatan N41: foto dari kamera dan lampiran file asli dipindah ke TASK-115b karena butuh penyimpanan berkas TASK-050.
 Bergantung pada: TASK-114
+
+#### TASK-115b: Foto dan lampiran pesanan kasir
+Fitur: F-070
+Tujuan: Foto dari kamera dan file desain asli tersimpan bersama baris pesanan kasir, tanpa kompresi.
+Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), Material 3, DAD Postgres
+Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`, `server/src/modul/berkas`
+Langkah:
+1. Frontend: tombol foto (kamera) dan lampiran file pada lembar catatan baris keranjang.
+2. Backend: lampiran diunggah lewat penyimpanan berkas TASK-050 dan dirujuk dari baris pesanan; berkas asli tanpa kompresi.
+Kriteria selesai:
+- [ ] Lampiran terlihat di antrean produksi (TASK-116)
+- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Bergantung pada: TASK-115, TASK-050
 
 #### TASK-116: Antrean pesanan kasir dan status siap diambil
 Fitur: F-070
@@ -4845,6 +4859,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N38 | Kasir di server (TASK-070) | Diputuskan Claude: (a) Kode barang kasir = kode varian; hanya varian dengan satu tingkat harga berlaku tanpa batas (jumlah minimum 1, tanpa maksimum) dan satuan jual bukan m² yang dijual di kasir, sehingga harga di layar selalu sama dengan harga server; produk lain lewat pesanan biasa. Endpoint baru `GET /api/v1/kasir/produk`. (b) Satu laci, satu sesi: hanya satu sesi kasir boleh berstatus DIBUKA (indeks unik di basis data). (c) Penomoran `KSR-TTTT-NNNN` untuk sesi dan `PSN-TTTT-NNNNN` untuk pesanan, tahun menurut tanggal WIB, dari `penghitung_dokumen` tanpa SEQUENCE. (d) Pesanan cepat tunai langsung berstatus SELESAI, non-tunai MENUNGGU_PELUNASAN (N39); pembayaran tercatat MENUNGGU_VERIFIKASI dan pembayaran tunai menjadi TERVERIFIKASI saat tutup kasir diverifikasi orang lain (bukan kasir atau penutup). (e) Bila HP tersambung server, kasir wajib daring: transaksi baru dianggap berhasil setelah server mencatatnya; kirim ulang memakai kunci idempotensi yang sama sehingga tidak tercatat dua kali. Dengan data contoh, semua tetap di HP. (f) Kelipatan pembelian belum disimpan di draf Room; draf lama dipulihkan tanpa kelipatan dan server tetap memeriksanya. (g) `setoran_kas` (menunggu G7) dan pengeluaran dari laci (menunggu G6) belum dibuat; selama itu laci tidak bisa mengeluarkan uang. | **Diputuskan Claude** 14 Desember 2026 |
 | N39 | Penyerahan barang kasir yang dibayar QRIS atau transfer (TASK-070) | **Owner memilih: barang ditahan sampai Admin memverifikasi mutasi.** Pesanan kasir non-tunai dicatat `MENUNGGU_PELUNASAN`; verifikasi mutasi (TASK-037) memindahkannya ke `SIAP_DISERAHKAN`, dan serah terima (TASK-116) ke `SELESAI`. Pesanan tunai tetap langsung `SELESAI`. Layar kasir dan layar selesai menulis "barang ditahan". | **Diputuskan Owner** 14 Desember 2026 |
 | N40 | Pelanggan di kasir (TASK-114) | Diputuskan Claude: (a) Pesanan kasir menyimpan rujukan `pelanggan_id` dan salinan nama serta nomor WhatsApp saat transaksi; kosong berarti "Pelanggan umum". Rujukan tidak bisa dipindah, dan salinan hanya bisa diubah oleh anonimisasi (trigger `jaga_pesanan`). (b) Nomor WhatsApp dikirim utuh ke kasir karena semua peran yang membuka kasir (Owner, Manager, Admin) berhak melihat pelanggan (PLG LIHAT). (c) Pelanggan baru dari kasir dibuat sebagai Perorangan, sumber Datang langsung, tanpa alamat dan tanpa izin promosi atau portofolio; data lengkap diisi lewat layar Pelanggan. (d) Pilihan pelanggan tidak disimpan di draf Room; draf yang dipulihkan kembali ke Pelanggan umum. (e) Anonimisasi pelanggan (N34) ikut mengganti salinan di pesanan menjadi "Pelanggan dihapus" tanpa nomor. (f) Riwayat, jumlah pesanan, dan transaksi terakhir pelanggan kini dibaca dari pesanan (melengkapi N34 butir c). (g) Struk lewat WhatsApp langsung membuka chat nomor pelanggan bila ada. | **Diputuskan Claude** 14 Desember 2026 |
+| N41 | Catatan pesanan kasir (TASK-115) | Diputuskan Claude: (a) Catatan berupa satu teks bebas per baris keranjang, maksimal 500 huruf (teks stempel, ukuran huruf, warna tinta, nama di ID card), bukan kolom terpisah, agar cocok untuk semua produk kasir. (b) Produk yang wajib catatan ditandai di master produk (`wajibCatatanKasir`, centang di formulir produk web, diatur yang boleh mengubah produk sesuai N30); HP memblokir bayar dan server menolak transaksi tanpa catatan. (c) Catatan bagian dari salinan transaksi di `item_pesanan` yang append-only: tidak bisa diubah setelah tercatat; koreksi lewat batal transaksi (TASK-117). (d) Isi catatan tidak disalin ke jejak audit, hanya penanda `adaCatatan`, karena bisa berisi data pribadi. (e) Catatan disimpan di draf Room (versi 2, migrasi otomatis) agar tidak hilang saat aplikasi tertutup. (f) Foto dari kamera dan lampiran file asli dipindah ke TASK-115b karena penyimpanan berkas (TASK-050) belum ada. (g) Anonimisasi pelanggan (N34) tidak menghapus catatan baris; bila catatan berisi data pribadi pelanggan, ini perlu keputusan Owner. | **Diputuskan Claude** 14 Desember 2026; (g) menunggu Owner |
 
 ### T. Toko online (10 Desember 2026)
 
