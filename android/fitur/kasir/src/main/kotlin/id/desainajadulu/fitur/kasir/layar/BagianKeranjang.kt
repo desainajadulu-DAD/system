@@ -23,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,6 +63,15 @@ fun BagianKeranjang(
     tampilkanKembali: Boolean = true,
     saldoAwalRp: Long? = null
 ) {
+    // Kode produk yang catatannya sedang diisi; disimpan agar lembar tetap terbuka saat layar diputar.
+    var kodeCatatan by rememberSaveable { mutableStateOf<String?>(null) }
+    keranjang.baris.firstOrNull { it.produk.kode == kodeCatatan }?.let { baris ->
+        LembarCatatanBaris(
+            baris = baris,
+            onSimpan = { model.ubahCatatan(baris.produk.kode, it) },
+            onTutup = { kodeCatatan = null }
+        )
+    }
     Column(modifier) {
         JudulBagian(
             judul = stringResource(R.string.kasir_keranjang_judul),
@@ -87,7 +100,11 @@ fun BagianKeranjang(
                 contentPadding = PaddingValues(vertical = TokenDad.Jarak.j2)
             ) {
                 items(keranjang.baris, key = { it.produk.kode }) { baris ->
-                    BarisItemKeranjang(baris, onUbah = { jumlah -> model.ubahJumlah(baris.produk.kode, jumlah) })
+                    BarisItemKeranjang(
+                        baris,
+                        onUbah = { jumlah -> model.ubahJumlah(baris.produk.kode, jumlah) },
+                        onCatatan = { kodeCatatan = baris.produk.kode }
+                    )
                 }
             }
         }
@@ -96,7 +113,7 @@ fun BagianKeranjang(
 }
 
 @Composable
-private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
+private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit, onCatatan: () -> Unit) {
     val produk = baris.produk
     val labelHapus = stringResource(R.string.kasir_hapus, produk.nama)
     Row(
@@ -146,6 +163,7 @@ private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
                     color = MaterialTheme.colorScheme.error
                 )
             }
+            CatatanBarisKeranjang(baris, onBuka = onCatatan)
         }
     }
 }
@@ -218,7 +236,9 @@ private fun KakiTotal(keranjang: Keranjang, onBayar: () -> Unit) {
     val alasan =
         when {
             keranjang.kosong -> stringResource(R.string.kasir_bayar_alasan_kosong)
-            !keranjang.siapDibayar -> stringResource(R.string.kasir_bayar_alasan_moq)
+            keranjang.baris.any { it.tidakSah } -> stringResource(R.string.kasir_bayar_alasan_moq)
+            keranjang.belumBercatatan != null ->
+                stringResource(R.string.kasir_bayar_alasan_catatan, keranjang.belumBercatatan?.produk?.nama.orEmpty())
             else -> null
         }
     Surface(

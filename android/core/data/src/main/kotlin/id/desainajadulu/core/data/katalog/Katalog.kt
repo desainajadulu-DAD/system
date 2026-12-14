@@ -79,6 +79,7 @@ data class Produk(
     val satuanPembelian: String?,
     val estimasi: EstimasiProduk?,
     val bolehKasir: Boolean,
+    val wajibCatatanKasir: Boolean,
     val status: String,
     val catatanSumber: String?,
     val varian: List<VarianProduk>,

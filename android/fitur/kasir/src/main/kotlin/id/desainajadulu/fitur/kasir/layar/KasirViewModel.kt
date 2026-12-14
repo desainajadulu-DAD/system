@@ -184,6 +184,10 @@ class KasirViewModel(
         it.copy(keranjang = keranjang, langkah = langkah)
     }
 
+    /** Catatan baris keranjang (TASK-115); teks kosong menghapus catatan. */
+    fun ubahCatatan(kode: String, catatan: String?) =
+        keadaanInternal.update { it.copy(keranjang = it.keranjang.ubahCatatan(kode, catatan)) }
+
     fun lihatKeranjang() = keadaanInternal.update { it.copy(langkah = LangkahKasir.KERANJANG) }
 
     fun keBayar() = keadaanInternal.update {

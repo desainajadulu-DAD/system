@@ -61,7 +61,19 @@ class GudangKasirRoom(private val dao: DaoKasir) : GudangKasir {
         val baris =
             draf.keranjang.baris.mapIndexed { urutan, b ->
                 val p = b.produk
-                EntitasDrafBaris(p.kode, urutan, p.nama, p.varian, p.kategori, p.satuan, p.hargaRp, p.moq, b.jumlah)
+                EntitasDrafBaris(
+                    p.kode,
+                    urutan,
+                    p.nama,
+                    p.varian,
+                    p.kategori,
+                    p.satuan,
+                    p.hargaRp,
+                    p.moq,
+                    b.jumlah,
+                    b.catatan,
+                    p.wajibCatatan
+                )
             }
         dao.gantiDraf(
             EntitasDrafTransaksi(langkah = draf.langkah.name, metode = draf.metode.name, diterimaRp = draf.diterimaRp),
@@ -83,7 +95,8 @@ class GudangKasirRoom(private val dao: DaoKasir) : GudangKasir {
                     satuan = p.satuan,
                     hargaSatuanRp = p.hargaRp,
                     moq = p.moq,
-                    jumlah = b.jumlah
+                    jumlah = b.jumlah,
+                    catatan = b.catatan
                 )
             }
         val entitas =
@@ -149,11 +162,14 @@ private fun uraiRincian(teks: String): Map<Long, Int> = teks.split(",").filter {
     pecahan.toLong() to jumlah.toInt()
 }
 
-private fun EntitasDrafBaris.keBaris() =
-    BarisKeranjang(ProdukKasir(kodeProduk, nama, varian, kategori, satuan, hargaRp, moq), jumlah)
+private fun EntitasDrafBaris.keBaris() = BarisKeranjang(
+    ProdukKasir(kodeProduk, nama, varian, kategori, satuan, hargaRp, moq, wajibCatatan = wajibCatatan),
+    jumlah,
+    catatan
+)
 
 private fun EntitasBarisTransaksi.keBaris() =
-    BarisKeranjang(ProdukKasir(kodeProduk, nama, varian, kategori, satuan, hargaSatuanRp, moq), jumlah)
+    BarisKeranjang(ProdukKasir(kodeProduk, nama, varian, kategori, satuan, hargaSatuanRp, moq), jumlah, catatan)
 
 private inline fun <reified T : Enum<T>> enumAtau(nama: String, bawaan: T): T =
     enumValues<T>().firstOrNull { it.name == nama } ?: bawaan

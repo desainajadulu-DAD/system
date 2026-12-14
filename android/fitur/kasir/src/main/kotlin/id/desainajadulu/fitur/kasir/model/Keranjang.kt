@@ -7,6 +7,7 @@ package id.desainajadulu.fitur.kasir.model
  * @property moq jumlah minimal pembelian (MOQ) dalam [satuan]; keranjang menolak bayar bila kurang.
  * @property kelipatan kelipatan jumlah sesudah MOQ (`02-master-satuan.md` bagian 7); `null` berarti bebas. Tidak
  *   disimpan di draf HP, jadi draf yang dipulihkan diperiksa ulang oleh server saat dibayar.
+ * @property wajibCatatan baris produk ini tidak bisa dibayar sebelum catatannya terisi (TASK-115), misalnya stempel.
  */
 data class ProdukKasir(
     val kode: String,
@@ -16,7 +17,8 @@ data class ProdukKasir(
     val satuan: String,
     val hargaRp: Long,
     val moq: Int = 1,
-    val kelipatan: Int? = null
+    val kelipatan: Int? = null,
+    val wajibCatatan: Boolean = false
 ) {
     init {
         require(hargaRp >= 0) { "Harga tidak boleh negatif" }
@@ -28,8 +30,12 @@ data class ProdukKasir(
     val langkah: Int get() = kelipatan ?: 1
 }
 
-/** Satu baris keranjang. Menyimpan salinan produk saat ditambahkan (snapshot harga, CLAUDE.md bagian 6). */
-data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int) {
+/**
+ * Satu baris keranjang. Menyimpan salinan produk saat ditambahkan (snapshot harga, CLAUDE.md bagian 6).
+ *
+ * @property catatan catatan pesanan baris ini (TASK-115), misalnya teks stempel; `null` bila tidak ada.
+ */
+data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int, val catatan: String? = null) {
     val subtotalRp: Long get() = produk.hargaRp * jumlah
 
     /** `true` bila jumlah belum mencapai MOQ. */
@@ -39,6 +45,14 @@ data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int) {
     val bukanKelipatan: Boolean get() = !kurangDariMoq && (jumlah - produk.moq) % produk.langkah != 0
 
     val tidakSah: Boolean get() = kurangDariMoq || bukanKelipatan
+
+    /** `true` bila produk wajib catatan dan catatannya belum diisi. */
+    val butuhCatatan: Boolean get() = produk.wajibCatatan && catatan == null
+
+    companion object {
+        /** Panjang catatan maksimal, sama dengan kontrak server. */
+        const val PANJANG_CATATAN_MAKS = 500
+    }
 }
 
 /**
@@ -50,8 +64,11 @@ data class Keranjang(val baris: List<BarisKeranjang> = emptyList()) {
     val jumlahBarang: Int get() = baris.sumOf { it.jumlah }
     val kosong: Boolean get() = baris.isEmpty()
 
-    /** Bisa dibayar bila tidak kosong dan semua baris memenuhi MOQ dan kelipatannya. */
-    val siapDibayar: Boolean get() = !kosong && baris.none { it.tidakSah }
+    /** Bisa dibayar bila tidak kosong, semua baris memenuhi MOQ dan kelipatannya, dan catatan wajib terisi. */
+    val siapDibayar: Boolean get() = !kosong && baris.none { it.tidakSah || it.butuhCatatan }
+
+    /** Baris pertama yang masih butuh catatan, untuk alasan tombol bayar nonaktif. */
+    val belumBercatatan: BarisKeranjang? get() = baris.firstOrNull { it.butuhCatatan }
 
     fun jumlahDari(kode: String): Int = baris.firstOrNull { it.produk.kode == kode }?.jumlah ?: 0
 
@@ -70,6 +87,12 @@ data class Keranjang(val baris: List<BarisKeranjang> = emptyList()) {
         hapus(kode)
     } else {
         copy(baris = baris.map { if (it.produk.kode == kode) it.copy(jumlah = jumlah) else it })
+    }
+
+    /** Mengganti catatan baris; teks kosong menghapus catatan, spasi di awal dan akhir dibuang. */
+    fun ubahCatatan(kode: String, catatan: String?): Keranjang {
+        val bersih = catatan?.trim()?.take(BarisKeranjang.PANJANG_CATATAN_MAKS)?.ifEmpty { null }
+        return copy(baris = baris.map { if (it.produk.kode == kode) it.copy(catatan = bersih) else it })
     }
 
     fun hapus(kode: String): Keranjang = copy(baris = baris.filterNot { it.produk.kode == kode })

@@ -65,4 +65,26 @@ class KeranjangTest {
         assertEquals(listOf(120_000L, 150_000L, 200_000L), HitungBayar.saranNominal(120_000))
         assertEquals(emptyList<Long>(), HitungBayar.saranNominal(0))
     }
+
+    @Test
+    fun `produk wajib catatan belum siap dibayar sampai catatan terisi`() {
+        val wajib = stempel.copy(wajibCatatan = true)
+        val keranjang = Keranjang().tambah(wajib).tambah(stiker)
+        assertTrue(keranjang.baris.first().butuhCatatan)
+        assertEquals("A", keranjang.belumBercatatan?.produk?.kode)
+        assertFalse(keranjang.siapDibayar)
+        val berisi = keranjang.ubahCatatan("A", "  CV MAJU\nTinta biru  ")
+        assertEquals("CV MAJU\nTinta biru", berisi.baris.first().catatan)
+        assertNull(berisi.belumBercatatan)
+        assertTrue(berisi.siapDibayar)
+    }
+
+    @Test
+    fun `catatan kosong dihapus, catatan dipotong 500 huruf, dan catatan tetap saat jumlah diubah`() {
+        val keranjang = Keranjang().tambah(stempel).ubahCatatan("A", "Teks")
+        assertNull(keranjang.ubahCatatan("A", "   ").baris.single().catatan)
+        assertEquals(500, keranjang.ubahCatatan("A", "x".repeat(600)).baris.single().catatan?.length)
+        assertEquals("Teks", keranjang.ubahJumlah("A", 3).baris.single().catatan)
+        assertTrue(keranjang.siapDibayar) // Produk tanpa wajib catatan boleh bercatatan atau tidak.
+    }
 }
