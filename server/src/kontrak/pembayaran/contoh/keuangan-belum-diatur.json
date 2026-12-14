@@ -1,0 +1,77 @@
+{
+  "keuangan": {
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0005",
+      "nomor": "PSN-DEMO-0005",
+      "judul": "[DEMO] Banner promo 3×1 m",
+      "pelanggan": {
+        "id": "plg-contoh-02",
+        "nama": "Budi Santoso"
+      },
+      "status": "MENUNGGU_DP"
+    },
+    "totalRp": 450000,
+    "terverifikasiRp": 0,
+    "menungguVerifikasiRp": 225000,
+    "direfundRp": 0,
+    "sisaRp": 450000,
+    "kelebihanRp": 0,
+    "dpSyaratRp": 225000,
+    "dpTerverifikasi": false,
+    "pembayaran": [
+      {
+        "id": "byr-demo-0005-1",
+        "demo": true,
+        "pesanan": {
+          "id": "psn-demo-0005",
+          "nomor": "PSN-DEMO-0005",
+          "judul": "[DEMO] Banner promo 3×1 m",
+          "pelanggan": {
+            "id": "plg-contoh-02",
+            "nama": "Budi Santoso"
+          },
+          "status": "MENUNGGU_DP"
+        },
+        "jenis": "DP",
+        "metode": "QRIS",
+        "nominalRp": 225000,
+        "tanggalBayar": "2026-12-13",
+        "status": "MENUNGGU_VERIFIKASI",
+        "dibalik": false,
+        "jumlahBukti": 1,
+        "dicatatOleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "dicatatPada": "2026-12-13T02:15:00.000Z",
+        "bolehVerifikasi": true,
+        "alasanTidakBolehVerifikasi": null
+      }
+    ],
+    "refund": [],
+    "metode": [
+      {
+        "kode": "TRANSFER",
+        "tersedia": false,
+        "alasanTidakTersedia": "Belum diatur: rekening resmi belum diisi Owner di Pengaturan."
+      },
+      {
+        "kode": "QRIS",
+        "tersedia": false,
+        "alasanTidakTersedia": "Belum diatur: QRIS resmi belum diisi Owner di Pengaturan."
+      },
+      {
+        "kode": "TUNAI",
+        "tersedia": false,
+        "alasanTidakTersedia": "Terima pembayaran tunai di kasir agar tercatat di sesi kasir dan struk tercetak."
+      }
+    ],
+    "rekeningTujuan": [],
+    "bolehCatat": false,
+    "alasanTidakBolehCatat": "Belum ada metode yang bisa dipakai. Minta Owner mengisi rekening dan QRIS resmi di Pengaturan.",
+    "bolehAjukanRefund": false,
+    "alasanTidakBolehRefund": "Belum ada dana terverifikasi yang bisa dikembalikan.",
+    "batasRefundRp": 0
+  }
+}

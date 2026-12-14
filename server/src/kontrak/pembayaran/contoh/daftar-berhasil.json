@@ -1,0 +1,93 @@
+{
+  "pembayaran": [
+    {
+      "id": "byr-demo-0005-1",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0005",
+        "nomor": "PSN-DEMO-0005",
+        "judul": "[DEMO] Banner promo 3×1 m",
+        "pelanggan": {
+          "id": "plg-contoh-02",
+          "nama": "Budi Santoso"
+        },
+        "status": "MENUNGGU_DP"
+      },
+      "jenis": "DP",
+      "metode": "QRIS",
+      "nominalRp": 225000,
+      "tanggalBayar": "2026-12-13",
+      "status": "MENUNGGU_VERIFIKASI",
+      "dibalik": false,
+      "jumlahBukti": 1,
+      "dicatatOleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "dicatatPada": "2026-12-13T02:15:00.000Z",
+      "bolehVerifikasi": true,
+      "alasanTidakBolehVerifikasi": null
+    },
+    {
+      "id": "byr-demo-0003-2",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0003",
+        "nomor": "PSN-DEMO-0003",
+        "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+        "pelanggan": {
+          "id": "plg-contoh-01",
+          "nama": "Sari Wulandari"
+        },
+        "status": "PRODUKSI"
+      },
+      "jenis": "TERMIN",
+      "metode": "QRIS",
+      "nominalRp": 1000000,
+      "tanggalBayar": "2026-12-13",
+      "status": "MENUNGGU_VERIFIKASI",
+      "dibalik": false,
+      "jumlahBukti": 1,
+      "dicatatOleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "dicatatPada": "2026-12-13T09:00:00.000Z",
+      "bolehVerifikasi": true,
+      "alasanTidakBolehVerifikasi": null
+    },
+    {
+      "id": "byr-demo-0006-1",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0006",
+        "nomor": "PSN-DEMO-0006",
+        "judul": "[DEMO] Stiker label kemasan",
+        "pelanggan": {
+          "id": "plg-contoh-01",
+          "nama": "Sari Wulandari"
+        },
+        "status": "MENUNGGU_DP"
+      },
+      "jenis": "DP",
+      "metode": "TRANSFER",
+      "nominalRp": 500000,
+      "tanggalBayar": "2026-12-14",
+      "status": "MENUNGGU_VERIFIKASI",
+      "dibalik": false,
+      "jumlahBukti": 0,
+      "dicatatOleh": {
+        "id": "pgn-demo-ananda",
+        "nama": "Ananda Syafira"
+      },
+      "dicatatPada": "2026-12-14T03:30:00.000Z",
+      "bolehVerifikasi": false,
+      "alasanTidakBolehVerifikasi": "Anda yang mencatat pembayaran ini. Pembayaran yang dicatat Manager diverifikasi Owner."
+    }
+  ],
+  "kursorBerikutnya": null,
+  "ringkasan": {
+    "jumlah": 3,
+    "totalRp": 1725000
+  }
+}

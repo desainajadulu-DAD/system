@@ -1,0 +1,128 @@
+{
+  "keuangan": {
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "PRODUKSI"
+    },
+    "totalRp": 7050000,
+    "terverifikasiRp": 3525000,
+    "menungguVerifikasiRp": 1000000,
+    "direfundRp": 0,
+    "sisaRp": 3525000,
+    "kelebihanRp": 0,
+    "dpSyaratRp": 3525000,
+    "dpTerverifikasi": true,
+    "pembayaran": [
+      {
+        "id": "byr-demo-0003-1",
+        "demo": true,
+        "pesanan": {
+          "id": "psn-demo-0003",
+          "nomor": "PSN-DEMO-0003",
+          "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+          "pelanggan": {
+            "id": "plg-contoh-01",
+            "nama": "Sari Wulandari"
+          },
+          "status": "PRODUKSI"
+        },
+        "jenis": "DP",
+        "metode": "TRANSFER",
+        "nominalRp": 3525000,
+        "tanggalBayar": "2026-12-07",
+        "status": "TERVERIFIKASI",
+        "dibalik": false,
+        "jumlahBukti": 1,
+        "dicatatOleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "dicatatPada": "2026-12-07T05:00:00.000Z",
+        "bolehVerifikasi": false,
+        "alasanTidakBolehVerifikasi": null
+      },
+      {
+        "id": "byr-demo-0003-2",
+        "demo": true,
+        "pesanan": {
+          "id": "psn-demo-0003",
+          "nomor": "PSN-DEMO-0003",
+          "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+          "pelanggan": {
+            "id": "plg-contoh-01",
+            "nama": "Sari Wulandari"
+          },
+          "status": "PRODUKSI"
+        },
+        "jenis": "TERMIN",
+        "metode": "QRIS",
+        "nominalRp": 1000000,
+        "tanggalBayar": "2026-12-13",
+        "status": "MENUNGGU_VERIFIKASI",
+        "dibalik": false,
+        "jumlahBukti": 1,
+        "dicatatOleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "dicatatPada": "2026-12-13T09:00:00.000Z",
+        "bolehVerifikasi": true,
+        "alasanTidakBolehVerifikasi": null
+      }
+    ],
+    "refund": [
+      {
+        "id": "rfd-demo-0003-1",
+        "demo": true,
+        "nominalUsulanRp": 200000,
+        "nominalDisetujuiRp": null,
+        "alasan": "Huruf timbul tambahan dibatalkan pelanggan sebelum diproduksi.",
+        "status": "MENUNGGU_PERSETUJUAN",
+        "diajukanOleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "diajukanPada": "2026-12-14T02:00:00.000Z"
+      }
+    ],
+    "metode": [
+      {
+        "kode": "TRANSFER",
+        "tersedia": true,
+        "alasanTidakTersedia": null
+      },
+      {
+        "kode": "QRIS",
+        "tersedia": true,
+        "alasanTidakTersedia": null
+      },
+      {
+        "kode": "TUNAI",
+        "tersedia": false,
+        "alasanTidakTersedia": "Terima pembayaran tunai di kasir agar tercatat di sesi kasir dan struk tercetak."
+      }
+    ],
+    "rekeningTujuan": [
+      {
+        "id": "rek-demo-1",
+        "label": "Rekening DEMO (bukan rekening asli)"
+      },
+      {
+        "id": "qris-demo-1",
+        "label": "QRIS DEMO (bukan QRIS asli)"
+      }
+    ],
+    "bolehCatat": true,
+    "alasanTidakBolehCatat": null,
+    "bolehAjukanRefund": true,
+    "alasanTidakBolehRefund": null,
+    "batasRefundRp": 3325000
+  }
+}

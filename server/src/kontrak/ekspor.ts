@@ -109,6 +109,14 @@ function operasiOpenApi(modul: string, endpoint: KontrakEndpoint): ObjekJson {
       ),
     };
   }
+  if (endpoint.permintaanBerkas) {
+    const { tipe, keterangan } = endpoint.permintaanBerkas;
+    operasi.requestBody = {
+      required: true,
+      description: keterangan,
+      content: Object.fromEntries(tipe.map((t) => [t, { schema: { type: "string", format: "binary" } }])),
+    };
+  }
   return operasi;
 }
 
