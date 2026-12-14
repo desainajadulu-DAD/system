@@ -791,6 +791,50 @@ export interface TabelKeputusanPenawaran {
   dibuat_pada: WaktuBawaan;
 }
 
+export type JenisInvoiceDb = "DP" | "TERMIN" | "PELUNASAN";
+export type StatusInvoiceDb = "DRAF" | "TERBIT" | "SEBAGIAN_DIBAYAR" | "LUNAS" | "VOID";
+
+/** Invoice per termin penawaran (migrasi 0032); terkunci setelah terbit. */
+export interface TabelInvoice extends KolomStandar {
+  nomor: string | null;
+  jenis: SekaliTulis<JenisInvoiceDb>;
+  status: ColumnType<StatusInvoiceDb, StatusInvoiceDb | undefined, StatusInvoiceDb>;
+  penawaran_id: SekaliTulis<string>;
+  versi_penawaran_id: SekaliTulis<string>;
+  termin_penawaran_id: SekaliTulis<string>;
+  pelanggan_id: SekaliTulis<string>;
+  nama_pelanggan: SekaliTulis<string>;
+  whatsapp_pelanggan: SekaliTulis<string | null>;
+  termin_urutan: SekaliTulis<number>;
+  termin_nama: SekaliTulis<string>;
+  termin_persen_bp: SekaliTulis<number>;
+  nominal_rp: ColumnType<string, number, never>;
+  total_pekerjaan_rp: ColumnType<string, number, never>;
+  termin_sebelumnya_rp: ColumnType<string, number, never>;
+  ketentuan_pembatalan: SekaliTulis<string | null>;
+  jatuh_tempo: TanggalDb;
+  catatan: string | null;
+  rekening_resmi: string | null;
+  terbit_pada: Waktu | null;
+  terbit_oleh: string | null;
+  void_alasan: string | null;
+  void_persetujuan_id: string | null;
+  void_dasar: "DRAF" | "OWNER" | "PERSETUJUAN" | null;
+  void_pada: Waktu | null;
+  void_oleh: string | null;
+}
+
+/** Rincian tagihan invoice (salinan); hanya ditulis selama draf (migrasi 0032). */
+export interface TabelItemInvoice {
+  id: Generated<string>;
+  invoice_id: string;
+  urutan: number;
+  deskripsi: string;
+  nominal_rp: RupiahDb;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -847,4 +891,6 @@ export interface Basisdata {
   termin_penawaran: TabelTerminPenawaran;
   tautan_pelanggan: TabelTautanPelanggan;
   keputusan_penawaran: TabelKeputusanPenawaran;
+  invoice: TabelInvoice;
+  item_invoice: TabelItemInvoice;
 }

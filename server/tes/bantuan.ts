@@ -58,7 +58,7 @@ export async function kosongkanDataPersetujuan(db: Kysely<Basisdata>): Promise<v
   await db.transaction().execute(async (trx) => {
     await aturPemicuPersetujuan(trx, "DISABLE");
     // Pesanan dari penawaran (TASK-034) merujuk penawaran, jadi ikut dikosongkan.
-    await sql`TRUNCATE riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pekerjaan, pesanan, keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, kejadian, langkah_persetujuan, persetujuan, penghitung_dokumen`.execute(trx);
+    await sql`TRUNCATE item_invoice, invoice, riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pekerjaan, pesanan, keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, kejadian, langkah_persetujuan, persetujuan, penghitung_dokumen`.execute(trx);
     await aturPemicuPersetujuan(trx, "ENABLE");
   });
 }
@@ -77,7 +77,7 @@ export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
     await sql`ALTER TABLE riwayat_pengaturan_toko DISABLE TRIGGER riwayat_pengaturan_toko_tolak_kosongkan`.execute(trx);
     // Antrean persetujuan dan kejadian (TASK-016) juga merujuk akun dan menolak TRUNCATE.
     await aturPemicuPersetujuan(trx, "DISABLE");
-    await sql`TRUNCATE keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kejadian, langkah_persetujuan, persetujuan, pengajuan_void_kasir, riwayat_tahap_pesanan, riwayat_status_pesanan, pilihan_opsi_produk_toko, opsi_produk_toko, foto_produk_toko, produk_toko, riwayat_pengaturan_toko, pengaturan_toko, pembayaran, item_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan, jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, item_daftar_harga, daftar_harga, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    await sql`TRUNCATE item_invoice, invoice, keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kejadian, langkah_persetujuan, persetujuan, pengajuan_void_kasir, riwayat_tahap_pesanan, riwayat_status_pesanan, pilihan_opsi_produk_toko, opsi_produk_toko, foto_produk_toko, produk_toko, riwayat_pengaturan_toko, pengaturan_toko, pembayaran, item_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan, jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, item_daftar_harga, daftar_harga, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE daftar_harga ENABLE TRIGGER daftar_harga_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE item_daftar_harga ENABLE TRIGGER item_daftar_harga_tolak_kosongkan`.execute(trx);
