@@ -36,6 +36,7 @@ object Rute {
     const val ARG_KODE = "kode"
     const val DAFTAR_KATALOG = "lainnya/katalog"
     const val DETAIL_KATALOG = "lainnya/katalog/{$ARG_KODE}"
+    const val LAPORAN_KASIR = "lainnya/laporan-kasir"
 
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 

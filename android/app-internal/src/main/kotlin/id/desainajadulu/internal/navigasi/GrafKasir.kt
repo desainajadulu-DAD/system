@@ -13,6 +13,7 @@ import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.data.kasir.OrangKasir
 import id.desainajadulu.fitur.kasir.layar.LayarAntreanKasir
 import id.desainajadulu.fitur.kasir.layar.LayarKasir
+import id.desainajadulu.fitur.kasir.layar.LayarLaporanKasir
 import id.desainajadulu.fitur.kasir.layar.LayarVoidKasir
 import id.desainajadulu.fitur.kasir.layar.PenggunaVoid
 import id.desainajadulu.internal.AplikasiDadTim
@@ -107,6 +108,26 @@ fun NavGraphBuilder.grafKasir(
             RuteAntrean(pengguna, onPesan) {
                 if (entri.lifecycle.currentState == Lifecycle.State.RESUMED) pengendali.popBackStack()
             }
+        }
+    }
+}
+
+/**
+ * Peran yang boleh membuka laporan harian kasir (TASK-119, N44): Owner dan Manager, sama dengan hak KSR SETUJUI
+ * yang diperiksa server di `/api/v1/kasir/laporan-harian`.
+ */
+val PERAN_LAPORAN_KASIR = setOf(PeranInternal.OWNER, PeranInternal.MANAGER)
+
+/** Laporan harian kasir di menu Lainnya; peran lain melihat alasannya. */
+fun NavGraphBuilder.layarLaporanKasir(pengendali: NavHostController, peran: PeranInternal?, onPesan: (String) -> Unit) {
+    composable(Rute.LAPORAN_KASIR) { entri ->
+        DijagaPeran(peran in PERAN_LAPORAN_KASIR, R.string.akses_laporan_kasir, R.string.lainnya_laporan_kasir) {
+            val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+            LayarLaporanKasir(
+                onPesan = onPesan,
+                onKembali = { if (entri.lifecycle.currentState == Lifecycle.State.RESUMED) pengendali.popBackStack() },
+                repositori = aplikasi?.pabrikRepositori?.laporanKasir()
+            )
         }
     }
 }

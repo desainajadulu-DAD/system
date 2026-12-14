@@ -299,4 +299,45 @@
     <string name="void_kosong_transaksi_keterangan">Transaksi di sesi kasir ini akan muncul di sini.</string>
     <string name="void_kosong_persetujuan_judul">Tidak ada void yang menunggu</string>
     <string name="void_kosong_persetujuan_keterangan">Pengajuan void dari kasir akan muncul di sini untuk disetujui atau ditolak.</string>
+
+    <!-- Laporan harian kasir untuk Owner dan Manager (TASK-119, N44) -->
+    <string name="laporan_judul">Laporan harian kasir</string>
+    <string name="laporan_data_contoh">Data contoh, bukan penjualan sungguhan</string>
+    <string name="laporan_hari_sebelumnya">Hari sebelumnya</string>
+    <string name="laporan_hari_berikutnya">Hari berikutnya</string>
+    <string name="laporan_tanggal">Sesi yang dibuka %1$s (WIB)</string>
+    <string name="laporan_bagikan">Bagikan spreadsheet (CSV)</string>
+    <string name="laporan_bagikan_pilihan">Bagikan laporan kasir</string>
+    <string name="laporan_bagikan_gagal">Tidak ada aplikasi untuk membuka berkas CSV.</string>
+    <string name="laporan_galat_csv">Spreadsheet gagal disiapkan. Coba lagi.</string>
+    <string name="laporan_galat_muat">Laporan gagal dimuat. Periksa sambungan lalu coba lagi.</string>
+    <string name="laporan_kosong_judul">Tidak ada sesi kasir</string>
+    <string name="laporan_kosong_isi">Tidak ada kasir yang dibuka pada tanggal ini. Pilih hari lain.</string>
+    <string name="laporan_penjualan_bersih">Penjualan bersih</string>
+    <string name="laporan_transaksi_dari_sesi">%1$d transaksi dari %2$d sesi</string>
+    <string name="laporan_jumlah_transaksi">%1$d transaksi</string>
+    <string name="laporan_selisih">Selisih tutup kasir</string>
+    <string name="laporan_sesi_belum_ditutup">%1$d sesi belum ditutup</string>
+    <string name="laporan_semua_ditutup">Semua sesi sudah ditutup</string>
+    <string name="laporan_belum_diverifikasi">%1$d sesi belum diverifikasi</string>
+    <string name="laporan_void">Void disetujui</string>
+    <string name="laporan_void_rincian">%1$s dibatalkan</string>
+    <string name="laporan_void_menunggu">%1$d menunggu keputusan</string>
+    <string name="laporan_non_tunai">Non-tunai belum terverifikasi</string>
+    <string name="laporan_non_tunai_rincian">%1$d pembayaran menunggu mutasi</string>
+    <string name="laporan_judul_sesi">Per sesi kasir</string>
+    <string name="laporan_judul_produk">Produk terlaris</string>
+    <string name="laporan_judul_non_tunai">Non-tunai belum terverifikasi</string>
+    <string name="laporan_non_tunai_keterangan">Cocokkan dengan mutasi rekening dan laporan QRIS. Barang ditahan sampai terverifikasi.</string>
+    <string name="laporan_non_tunai_kosong">Semua pembayaran non-tunai sudah terverifikasi.</string>
+    <string name="laporan_produk_kosong">Belum ada produk terjual.</string>
+    <string name="laporan_status_dibuka">Masih dibuka</string>
+    <string name="laporan_status_ditutup">Belum diverifikasi</string>
+    <string name="laporan_status_terverifikasi">Terverifikasi oleh %1$s</string>
+    <string name="laporan_sesi_kasir">%1$s · dibuka %2$s</string>
+    <string name="laporan_seharusnya">Seharusnya di laci</string>
+    <string name="laporan_uang_fisik">Uang fisik</string>
+    <string name="laporan_belum_ditutup">Belum ditutup</string>
+    <string name="laporan_selisih_sesi">Selisih</string>
+    <string name="laporan_void_sesi">Void</string>
 </resources>

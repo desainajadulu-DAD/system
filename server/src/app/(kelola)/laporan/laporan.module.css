@@ -1,0 +1,85 @@
+/* Laporan harian kasir (TASK-119). Mengikuti pola rekonsiliasi toko online; token dari sistem desain. */
+.tautanTombol {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-5);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: none;
+  color: var(--dad-warna-primary);
+  font: inherit;
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tautanTombol:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.isianTanggal {
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+}
+
+.ringkasanAngka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--dad-jarak-4);
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.angkaBesar {
+  display: block;
+  font-size: var(--dad-huruf-angka-penting-ukuran);
+  line-height: var(--dad-huruf-angka-penting-tinggi-baris);
+  font-weight: var(--dad-huruf-angka-penting-tebal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.baris2 {
+  display: block;
+  margin-top: var(--dad-jarak-1);
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+}
+
+.kurang {
+  color: var(--dad-warna-error);
+}
+
+.bagian {
+  margin-top: var(--dad-jarak-6);
+}
+
+.bagian > h2 {
+  margin: 0 0 var(--dad-jarak-3);
+}
+
+/* Angka rupiah dan nomor dokumen tidak dipatah di tengah. */
+.utuh {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.saringTanggal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.alasan {
+  display: block;
+  max-width: 16rem;
+}

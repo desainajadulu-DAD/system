@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+            Berbagi berkas CSV laporan harian kasir (TASK-119) ke aplikasi lain tanpa izin penyimpanan.
+            Hanya folder cache "laporan" yang dibuka, dan izin baca diberikan per berkas saat dibagikan.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.berkas-laporan"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/jalur_berkas_laporan" />
+        </provider>
+    </application>
+
+</manifest>
