@@ -41,8 +41,12 @@
     <string name="akses_pesanan">Pesanan hanya untuk Owner, Manager, Admin, Desainer, dan Kepala Produksi.</string>
     <string name="akses_void">Void transaksi kasir hanya untuk Owner, Manager, dan Admin.</string>
     <string name="lainnya_laporan_kasir">Laporan harian kasir</string>
+    <string name="akses_pembayaran">Pembayaran hanya untuk Owner, Manager, dan Admin.</string>
+    <string name="akses_verifikasi_pembayaran">Verifikasi pembayaran hanya untuk Owner dan Manager.</string>
     <string name="akses_laporan_kasir">Laporan harian kasir hanya untuk Owner dan Manager.</string>
     <string name="lainnya_laporan">Laporan</string>
+    <string name="lainnya_keuangan">Keuangan</string>
+    <string name="lainnya_verifikasi_pembayaran">Verifikasi pembayaran</string>
     <string name="lainnya_penjualan">Penjualan</string>
     <string name="lainnya_inquiry_baru">Inquiry dan penawaran baru</string>
     <string name="lainnya_penawaran">Penawaran</string>

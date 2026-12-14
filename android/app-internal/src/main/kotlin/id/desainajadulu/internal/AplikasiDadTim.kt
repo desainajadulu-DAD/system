@@ -4,6 +4,9 @@ import android.app.Application
 import android.os.Build
 import dagger.hilt.android.HiltAndroidApp
 import id.desainajadulu.core.data.PabrikRepositori
+import id.desainajadulu.core.data.pembayaran.AntreanBukti
+import id.desainajadulu.core.data.pembayaran.PenyediaAntreanBukti
+import id.desainajadulu.core.data.pembayaran.PenyimpananAntreanBuktiBerkas
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.fitur.akses.PemeriksaBiometrikAndroid
 import id.desainajadulu.fitur.akses.PengelolaAkses
@@ -16,11 +19,18 @@ import kotlinx.coroutines.MainScope
  * sesi login, PIN, dan keadaan terkunci tidak hilang saat aktivitas dibuat ulang (misalnya layar diputar).
  */
 @HiltAndroidApp
-open class AplikasiDadTim : Application() {
+open class AplikasiDadTim :
+    Application(),
+    PenyediaAntreanBukti {
     /** Pabrik repositori tunggal; pencegat sesinya membaca token dari [pengelolaAkses] saat permintaan dikirim. */
     val pabrikRepositori: PabrikRepositori by lazy { ModulData.buatPabrik(PemegangSesiAplikasi()) }
 
     val pengelolaAkses: PengelolaAkses by lazy { buatPengelolaAkses() }
+
+    /** Antrean foto bukti pembayaran dan refund yang belum terkirim; tersimpan di folder aplikasi (TASK-041). */
+    override val antreanBukti: AntreanBukti by lazy {
+        AntreanBukti(PenyimpananAntreanBuktiBerkas(filesDir), pabrikRepositori.pengirimBukti())
+    }
 
     /** Dapat diganti aplikasi uji agar tidak memakai Android Keystore yang tidak ada di Robolectric. */
     protected open fun buatPengelolaAkses(): PengelolaAkses = PengelolaAkses(

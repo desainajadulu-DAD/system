@@ -105,4 +105,6 @@
     <string name="pesanan_bayar_menunggu">Menunggu verifikasi</string>
     <string name="pesanan_bayar_terverifikasi">Terverifikasi</string>
     <string name="pesanan_bayar_ditolak">Ditolak</string>
+    <!-- Pintu masuk layar pembayaran (TASK-041) -->
+    <string name="pesanan_kelola_pembayaran">Kelola pembayaran</string>
 </resources>

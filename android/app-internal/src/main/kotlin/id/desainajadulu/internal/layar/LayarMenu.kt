@@ -44,6 +44,7 @@ import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
 import id.desainajadulu.internal.navigasi.PERAN_KELOLA_PENAWARAN
 import id.desainajadulu.internal.navigasi.PERAN_LAPORAN_KASIR
+import id.desainajadulu.internal.navigasi.PERAN_VERIFIKASI_PEMBAYARAN
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
 import id.desainajadulu.internal.navigasi.PeranInternal
@@ -113,7 +114,8 @@ fun LayarLainnya(
     onBukaPelanggan: () -> Unit = {},
     onBukaKatalog: () -> Unit = {},
     onBukaLaporanKasir: () -> Unit = {},
-    onBukaInquiryBaru: () -> Unit = {}
+    onBukaInquiryBaru: () -> Unit = {},
+    onBukaVerifikasiPembayaran: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -139,6 +141,15 @@ fun LayarLainnya(
             if (peran in PERAN_KELOLA_PENAWARAN) {
                 JudulBagian(stringResource(R.string.lainnya_penjualan))
                 BarisMenu(R.drawable.ikon_pesanan, stringResource(R.string.lainnya_inquiry_baru), onBukaInquiryBaru)
+            }
+            // Verifikasi pembayaran untuk Owner dan Manager (TASK-041, hak BYR SETUJUI).
+            if (peran in PERAN_VERIFIKASI_PEMBAYARAN) {
+                JudulBagian(stringResource(R.string.lainnya_keuangan))
+                BarisMenu(
+                    R.drawable.ikon_kasir,
+                    stringResource(R.string.lainnya_verifikasi_pembayaran),
+                    onBukaVerifikasiPembayaran
+                )
             }
             // Laporan harian kasir untuk Owner dan Manager (TASK-119, N44).
             if (peran in PERAN_LAPORAN_KASIR) {

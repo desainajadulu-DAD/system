@@ -18,6 +18,15 @@ object Rute {
     const val DETAIL_PESANAN = "pesanan/{$ARG_ID_PESANAN}"
     const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/ubah-catatan"
 
+    // Pembayaran pesanan (TASK-041): ringkasan, catat, refund, dan rinciannya tetap di graf Pesanan.
+    const val KEUANGAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/pembayaran"
+    const val CATAT_PEMBAYARAN = "pesanan/{$ARG_ID_PESANAN}/pembayaran/catat"
+    const val AJUKAN_REFUND = "pesanan/{$ARG_ID_PESANAN}/refund-baru"
+    const val ARG_ID_PEMBAYARAN = "idPembayaran"
+    const val ARG_ID_REFUND = "idRefund"
+    const val DETAIL_PEMBAYARAN = "pembayaran/{$ARG_ID_PEMBAYARAN}"
+    const val DETAIL_REFUND = "refund/{$ARG_ID_REFUND}"
+
     const val GRAF_KASIR = "graf_kasir"
     const val KASIR = "kasir"
     const val ANTREAN_KASIR = "kasir/antrean"
@@ -42,10 +51,24 @@ object Rute {
     const val INQUIRY_BARU = "lainnya/inquiry-baru"
     const val PENAWARAN_DARI_INQUIRY = "lainnya/inquiry/{$ARG_ID}/penawaran-baru"
     const val DETAIL_PENAWARAN = "lainnya/penawaran/{$ARG_ID}"
+    const val ANTREAN_VERIFIKASI = "lainnya/verifikasi-pembayaran"
+    const val VERIFIKASI_PEMBAYARAN = "lainnya/verifikasi-pembayaran/{$ARG_ID_PEMBAYARAN}"
 
     fun detailPesanan(id: String): String = "pesanan/${Uri.encode(id)}"
 
     fun ubahCatatanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/ubah-catatan"
+
+    fun keuanganPesanan(id: String): String = "pesanan/${Uri.encode(id)}/pembayaran"
+
+    fun catatPembayaran(id: String): String = "pesanan/${Uri.encode(id)}/pembayaran/catat"
+
+    fun ajukanRefund(id: String): String = "pesanan/${Uri.encode(id)}/refund-baru"
+
+    fun detailPembayaran(id: String): String = "pembayaran/${Uri.encode(id)}"
+
+    fun detailRefund(id: String): String = "refund/${Uri.encode(id)}"
+
+    fun verifikasiPembayaran(id: String): String = "lainnya/verifikasi-pembayaran/${Uri.encode(id)}"
 
     /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
     fun voidKasir(sesiId: String?): String = if (sesiId ==
