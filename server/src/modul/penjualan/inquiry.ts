@@ -61,6 +61,16 @@ export async function detailInquiry(db: Db, id: string): Promise<{ inquiry: Inqu
     .select(["i.id", "i.nomor", "i.status", "i.kanal", "i.jalur_cetak", "i.jalur_proyek", "i.kebutuhan", "i.dibuat_pada", "i.versi"])
     .select(["p.id as pelanggan_id", "p.nama as pelanggan_nama", "p.nama_usaha as pelanggan_nama_usaha"])
     .select(sql<string | null>`to_char(i.tenggat, 'YYYY-MM-DD')`.as("tenggat"))
+    .select((eb) =>
+      eb
+        .selectFrom("penawaran as w")
+        .innerJoin("versi_penawaran as v", "v.penawaran_id", "w.id")
+        .select("v.id")
+        .whereRef("w.inquiry_id", "=", "i.id")
+        .orderBy("v.nomor_versi", "desc")
+        .limit(1)
+        .as("penawaran_id"),
+    )
     .where("i.id", "=", id)
     .executeTakeFirst();
   if (b === undefined) throw tidakDitemukan();
@@ -107,8 +117,8 @@ export async function detailInquiry(db: Db, id: string): Promise<{ inquiry: Inqu
         satuan: i.satuan,
         catatan: i.catatan,
       })),
-      // Penawaran dibuat di TASK-031; sampai saat itu inquiry belum pernah ditawarkan.
-      penawaranId: null,
+      // Versi penawaran terakhir dari inquiry ini (TASK-031), atau null bila belum ditawarkan.
+      penawaranId: b.penawaran_id,
       dibuatPada: waktuWib(b.dibuat_pada),
       versi: b.versi,
     },
@@ -130,8 +140,8 @@ async function pastikanPelangganAktif(trx: Transaction<Basisdata>, pelangganId: 
   if (ada === undefined) throw galat;
 }
 
-/** Id varian katalog per kode varian; menolak produk yang tidak ada, tidak aktif, atau jalurnya berbeda. */
-async function periksaKatalog(trx: Transaction<Basisdata>, item: IsiInquiry["item"]): Promise<Map<string, string>> {
+/** Id varian katalog per kode varian; menolak produk yang tidak ada, tidak aktif, atau jalurnya berbeda. Dipakai juga penawaran. */
+export async function periksaKatalog(trx: Transaction<Basisdata>, item: readonly Pick<IsiInquiry["item"][number], "jalur" | "kodeProduk" | "idVarian">[]): Promise<Map<string, string>> {
   const kode = [...new Set(item.flatMap((i) => (i.idVarian === null ? [] : [i.idVarian])))];
   if (kode.length === 0) return new Map();
   const baris = await trx

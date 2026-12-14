@@ -107,7 +107,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g1.md`) |
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [x] menunggu persetujuan desain Owner |
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [x] buat, ubah, tugaskan survei; hasil ukur dan foto ditunda (N48) |
-| 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
+| 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [x] server, versi, diskon, termin, terjadwal (N49) |
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
@@ -649,10 +649,10 @@ Langkah:
 4. Jatah revisi per item dari pengaturan; ketentuan pembatalan G2 tercantum.
 5. Pekerjaan terjadwal: pengingat tindak lanjut setelah batas waktu; ubah ke `KEDALUWARSA` setelah masa berlaku (isian per penawaran sampai N2).
 Kriteria selesai:
-- [ ] Versi terkirim tidak bisa diubah; perubahan membuat versi baru (PNW-04)
-- [ ] Penawaran gabungan cetak dan proyek bisa dibuat (PNW-02)
-- [ ] Termin yang totalnya bukan 100% ditolak (PNW-05)
-- [ ] KB-S, KB-D, KB-G
+- [x] Versi terkirim tidak bisa diubah; perubahan membuat versi baru (PNW-04)
+- [x] Penawaran gabungan cetak dan proyek bisa dibuat (PNW-02)
+- [x] Termin yang totalnya bukan 100% ditolak (PNW-05)
+- [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-030
 
 ### TASK-032: PDF dokumen berkop
