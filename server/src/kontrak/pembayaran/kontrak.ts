@@ -207,6 +207,8 @@ export const skemaKueriDaftarPembayaran = z
     /** Tanpa status: `MENUNGGU_VERIFIKASI` (antrean verifikasi). */
     status: skemaStatusPembayaran.optional(),
     metode: skemaMetode.optional(),
+    /** Cari nomor pesanan atau nama pelanggan (TASK-042b); tanpa beda huruf besar dan kecil. */
+    cari: z.string().trim().min(1).max(100).optional(),
     kursor: z.string().min(1).max(200).optional(),
   })
   .strict();
