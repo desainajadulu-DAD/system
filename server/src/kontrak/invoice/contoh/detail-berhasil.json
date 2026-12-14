@@ -1,0 +1,51 @@
+{
+  "invoice": {
+    "id": "9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a",
+    "nomor": "INV-2026-0007",
+    "jenis": "DP",
+    "status": "TERBIT",
+    "penawaran": {
+      "id": "3f0e1d2c-4b5a-4968-8776-655443322110",
+      "nomor": "PNW-2026-0012",
+      "versi": 2
+    },
+    "pesanan": null,
+    "pelanggan": {
+      "nama": "Contoh Pelanggan",
+      "whatsapp": "081200000000"
+    },
+    "termin": {
+      "urutan": 1,
+      "nama": "DP",
+      "persenBp": 5000
+    },
+    "rincian": [
+      {
+        "urutan": 1,
+        "deskripsi": "Termin 1 - DP 50% dari penawaran PNW-2026-0012 versi 2",
+        "nominalRp": 1500000
+      }
+    ],
+    "nominalRp": 1500000,
+    "ringkasan": {
+      "totalPekerjaanRp": 3000000,
+      "terminSebelumnyaRp": 0,
+      "sisaSetelahIniRp": 1500000
+    },
+    "jatuhTempo": null,
+    "catatan": null,
+    "ketentuanPembatalan": "CONTOH - ketentuan pembatalan disalin dari penawaran",
+    "rekeningResmi": "CONTOH - rekening resmi diambil dari pengaturan (G1 belum diputuskan)",
+    "terbit": {
+      "pada": "2026-12-14T10:15:00+07:00",
+      "oleh": null
+    },
+    "void": null,
+    "alasanTidakBisaTerbit": null,
+    "bolehTerbit": false,
+    "bolehVoid": true,
+    "dibuatPada": "2026-12-14T10:15:00+07:00",
+    "diubahPada": "2026-12-14T10:15:00+07:00",
+    "versiData": 2
+  }
+}

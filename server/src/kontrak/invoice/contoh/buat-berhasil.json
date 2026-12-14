@@ -1,0 +1,48 @@
+{
+  "invoice": {
+    "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+    "nomor": null,
+    "jenis": "PELUNASAN",
+    "status": "DRAF",
+    "penawaran": {
+      "id": "3f0e1d2c-4b5a-4968-8776-655443322110",
+      "nomor": "PNW-2026-0012",
+      "versi": 2
+    },
+    "pesanan": null,
+    "pelanggan": {
+      "nama": "Contoh Pelanggan",
+      "whatsapp": "081200000000"
+    },
+    "termin": {
+      "urutan": 2,
+      "nama": "Pelunasan",
+      "persenBp": 5000
+    },
+    "rincian": [
+      {
+        "urutan": 1,
+        "deskripsi": "Termin 2 - Pelunasan 50% dari penawaran PNW-2026-0012 versi 2",
+        "nominalRp": 1500000
+      }
+    ],
+    "nominalRp": 1500000,
+    "ringkasan": {
+      "totalPekerjaanRp": 3000000,
+      "terminSebelumnyaRp": 1500000,
+      "sisaSetelahIniRp": 0
+    },
+    "jatuhTempo": "2026-12-30",
+    "catatan": "Ditagih setelah lulus QC.",
+    "ketentuanPembatalan": null,
+    "rekeningResmi": null,
+    "terbit": null,
+    "void": null,
+    "alasanTidakBisaTerbit": null,
+    "bolehTerbit": true,
+    "bolehVoid": true,
+    "dibuatPada": "2026-12-20T09:00:00+07:00",
+    "diubahPada": "2026-12-20T09:00:00+07:00",
+    "versiData": 1
+  }
+}

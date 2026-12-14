@@ -10,6 +10,7 @@ import {
 import { catatAudit } from "@/modul/audit/layanan";
 import { denganIdempotensi } from "@/modul/idempotensi/layanan";
 import { catatKejadian } from "@/modul/kejadian/catat";
+import { buatInvoiceDpOtomatis } from "@/modul/keuangan/invoice/simpan";
 import { bacaPenawaran, POLA_UUID, tidakDitemukan, type Penawaran } from "@/modul/penjualan/penawaran/baca";
 import { PembatasLaju } from "@/modul/status-pesanan/status-publik";
 import { buatGalat, validasi } from "@/umum/galat";
@@ -198,6 +199,8 @@ export async function putuskanPenawaranPelanggan(
       .set((eb) => ({ status: statusBaru, diubah_pada: sekarang, diubah_oleh: null, versi: eb("versi", "+", 1) }))
       .where("id", "=", v.id)
       .execute();
+    // TASK-035: invoice DP dari termin pertama, langsung terbit bila rekening resmi sudah diatur (BYR-01, BYR-03).
+    const invoiceDp = permintaan.keputusan === "SETUJU" ? await buatInvoiceDpOtomatis(trx, penawaranId, sekarang) : null;
     const hasil = await susun(trx, { ...v, status: statusBaru }, false, sekarang);
     const ringkas = {
       nomor: hasil.penawaran.nomor,
@@ -206,6 +209,7 @@ export async function putuskanPenawaranPelanggan(
       alasan: permintaan.alasan,
       pelanggan: hasil.penawaran.pelanggan.namaUsaha ?? hasil.penawaran.pelanggan.nama,
       totalRp: hasil.penawaran.totalRp,
+      invoiceDp: invoiceDp === null ? null : (invoiceDp.nomor ?? "draf, rekening resmi belum diatur"),
     };
     await catatAudit(trx, {
       pelakuId: null,
