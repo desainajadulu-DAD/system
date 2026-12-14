@@ -106,6 +106,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/desain/komponen-dan-navigasi.md` | Katalog komponen wajib, keadaan komponen, aturan tombol kembali |
 | `docs/desain/` | Sistem desain hasil UI UX Pro Max (dibuat saat tahap desain) |
 | `docs/alur-pengembangan.md` | Alur per fitur Frontend → Backend → Testing → Deploy, label GitHub, staging dan produksi |
+| `docs/uji/` | Bukti uji per gelombang: tes otomatis dan daftar uji manual di HP asli, tablet, dan printer |
 | `.github/pull_request_template.md` | Templat pull request dengan daftar centang per tahap |
 | `docs/PRD.md` | Kebutuhan produk lengkap: modul berkode, status, data, arsitektur, pedoman Claude, UAT, roadmap |
 | `docs/PRD-LENGKAP.md` | Gabungan PRD dan seluruh workflow dalam satu berkas; dibuat ulang dengan `python scripts/gabung-prd.py`, jangan diedit langsung |

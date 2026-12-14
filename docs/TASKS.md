@@ -96,7 +96,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
-| 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
+| 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [x] tes otomatis lulus; uji manual HP asli, tablet, dan printer menunggu Owner (`docs/uji/uat-jalur-cepat-pos.md`) |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
@@ -1112,8 +1112,8 @@ Langkah:
 2. Jalur gagal: transaksi sebelum kasir dibuka, MOQ tidak terpenuhi, printer mati, internet putus saat bayar.
 3. Uji manual di HP Android asli dan tablet toko dengan printer struk.
 Kriteria selesai:
-- [ ] U04 dan U14 lulus ujung ke ujung
-- [ ] KB-G
+- [x] U04 dan U14 lulus ujung ke ujung (otomatis: `server/tes/integrasi/uat-jalur-cepat-pos.test.ts`; manual: `docs/uji/uat-jalur-cepat-pos.md`)
+- [x] KB-G
 Bergantung pada: TASK-070
 
 ### TASK-114: Pelanggan di kasir
