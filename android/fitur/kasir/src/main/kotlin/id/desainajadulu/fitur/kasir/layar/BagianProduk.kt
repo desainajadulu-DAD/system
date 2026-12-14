@@ -96,7 +96,8 @@ internal fun BagianProduk(
                 keadaan.ringkasan.jumlahTransaksi,
                 lebar,
                 isi.onTutupKasir,
-                isi.onBukaAntrean
+                isi.onBukaAntrean,
+                isi.onBukaVoid?.let { buka -> { buka(keadaan.sesi?.id) } }
             )
         }
         keadaan.indikator?.let { indikator -> selebar { BarisIndikator(indikator) } }

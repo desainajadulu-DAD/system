@@ -78,7 +78,16 @@ data class DrafKasir(
 data class MuatanKasir(val sesi: SesiLokal?, val draf: DrafKasir?, val transaksi: List<TransaksiLokal>)
 
 /** Ringkasan uang satu sesi, sama dengan `ringkasan` di kontrak `kasir`. */
-data class RingkasanSesi(val jumlahTransaksi: Int, val tunaiMasukRp: Long, val nonTunaiMenungguRp: Long) {
+data class RingkasanSesi(
+    val jumlahTransaksi: Int,
+    val tunaiMasukRp: Long,
+    val nonTunaiMenungguRp: Long,
+    /** Void yang disetujui dan tunai yang dikembalikan dari laci (TASK-117); hanya dari server. */
+    val jumlahVoid: Int = 0,
+    val tunaiDikembalikanRp: Long = 0,
+    /** Pengajuan void yang belum diputuskan; kedaluwarsa saat kasir ditutup. */
+    val voidMenunggu: Int = 0
+) {
     companion object {
         fun dari(transaksi: List<TransaksiLokal>): RingkasanSesi = RingkasanSesi(
             jumlahTransaksi = transaksi.size,

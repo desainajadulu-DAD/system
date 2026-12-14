@@ -92,6 +92,15 @@ class PengendaliServerKasir internal constructor(
     /** Galat sudah ditampilkan layar. */
     fun galatDitampilkan() = keadaan.update { it.copy(galat = null) }
 
+    /** Ambil ulang sesi dan ringkasannya dari server, misalnya setelah void disetujui (TASK-117). */
+    fun segarkanSesi() {
+        if (server == null) return
+        scope.launch {
+            keadaan.first { it.dimuat }
+            sinkronSesi()
+        }
+    }
+
     private suspend fun muatProduk() {
         val server = server ?: return
         keadaan.update { it.copy(memuatProduk = true) }

@@ -9,9 +9,13 @@ import id.desainajadulu.core.data.asisten.AsistenRepository
 import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
+import id.desainajadulu.core.data.kasir.ApiVoidKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
+import id.desainajadulu.core.data.kasir.FakeVoidKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.kasir.LayananKasirApi
+import id.desainajadulu.core.data.kasir.LayananVoidKasirApi
+import id.desainajadulu.core.data.kasir.VoidKasirRepository
 import id.desainajadulu.core.data.katalog.ApiKatalogRepository
 import id.desainajadulu.core.data.katalog.FakeKatalogRepository
 import id.desainajadulu.core.data.katalog.KatalogRepository
@@ -59,6 +63,12 @@ class PabrikRepositori(
     fun kasir(): KasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeKasirRepository(pembacaContoh)
         SumberData.API -> ApiKasirRepository(retrofit.create(LayananKasirApi::class.java))
+    }
+
+    /** Void transaksi kasir dan persetujuannya (TASK-117, N21). */
+    fun voidKasir(): VoidKasirRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> FakeVoidKasirRepository(pembacaContoh)
+        SumberData.API -> ApiVoidKasirRepository(retrofit.create(LayananVoidKasirApi::class.java))
     }
 
     fun katalog(): KatalogRepository = when (konfigurasi.sumber) {

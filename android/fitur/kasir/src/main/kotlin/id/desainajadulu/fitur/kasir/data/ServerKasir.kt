@@ -104,7 +104,14 @@ class ServerKasir(private val repositori: KasirRepository) {
 
     private fun SesiKasir.keSesiServer(): SesiServer = SesiServer(
         sesi = SesiLokal(id = id, saldoAwalRp = saldoAwalRp, dibukaPada = waktu(dibukaPada)),
-        ringkasan = RingkasanSesi(ringkasan.jumlahTransaksi, ringkasan.tunaiMasukRp, ringkasan.nonTunaiMenungguRp),
+        ringkasan = RingkasanSesi(
+            jumlahTransaksi = ringkasan.jumlahTransaksi,
+            tunaiMasukRp = ringkasan.tunaiMasukRp,
+            nonTunaiMenungguRp = ringkasan.nonTunaiMenungguRp,
+            jumlahVoid = ringkasan.jumlahVoid,
+            tunaiDikembalikanRp = ringkasan.tunaiDikembalikanRp,
+            voidMenunggu = ringkasan.voidMenunggu
+        ),
         seharusnyaDiLaciRp = ringkasan.seharusnyaDiLaciRp
     )
 

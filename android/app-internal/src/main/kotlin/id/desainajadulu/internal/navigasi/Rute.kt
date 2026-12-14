@@ -19,6 +19,8 @@ object Rute {
     const val GRAF_KASIR = "graf_kasir"
     const val KASIR = "kasir"
     const val ANTREAN_KASIR = "kasir/antrean"
+    const val ARG_SESI = "sesi"
+    const val VOID_KASIR = "kasir/void?$ARG_SESI={$ARG_SESI}"
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"
@@ -38,6 +40,15 @@ object Rute {
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 
     fun ubahCatatanPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}/ubah-catatan"
+
+    /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
+    fun voidKasir(sesiId: String?): String = if (sesiId ==
+        null
+    ) {
+        "kasir/void"
+    } else {
+        "kasir/void?$ARG_SESI=${Uri.encode(sesiId)}"
+    }
 
     fun detailPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}"
 

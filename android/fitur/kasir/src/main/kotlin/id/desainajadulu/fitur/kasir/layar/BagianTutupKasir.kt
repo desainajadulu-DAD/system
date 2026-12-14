@@ -54,6 +54,7 @@ import id.desainajadulu.core.desain.komponen.TombolIkon
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.HitungKas
+import id.desainajadulu.fitur.kasir.model.RingkasanSesi
 import kotlin.math.absoluteValue
 
 const val TAG_LAYAR_TUTUP_KASIR = "layar_tutup_kasir"
@@ -123,6 +124,32 @@ private fun KartuRingkasanTutup(keadaan: KeadaanKasir) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = TokenDad.Jarak.j2)
+        )
+        InfoVoidTutup(ringkasan)
+    }
+}
+
+/** Void ikut dihitung tutup kasir (TASK-117): tunai yang dikembalikan sudah dikurangkan dari tunai masuk. */
+@Composable
+private fun InfoVoidTutup(ringkasan: RingkasanSesi) {
+    if (ringkasan.jumlahVoid > 0) {
+        Text(
+            stringResource(
+                R.string.kasir_tutup_void,
+                ringkasan.jumlahVoid,
+                FormatRupiah.teks(ringkasan.tunaiDikembalikanRp)
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = TokenDad.Jarak.j1)
+        )
+    }
+    if (ringkasan.voidMenunggu > 0) {
+        Text(
+            stringResource(R.string.kasir_tutup_void_menunggu, ringkasan.voidMenunggu),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(top = TokenDad.Jarak.j1)
         )
     }
 }

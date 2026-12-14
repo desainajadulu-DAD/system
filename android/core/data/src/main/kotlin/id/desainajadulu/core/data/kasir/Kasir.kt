@@ -23,7 +23,13 @@ data class RingkasanSesiKasir(
     val jumlahTransaksi: Int,
     val tunaiMasukRp: Long,
     val nonTunaiMenungguRp: Long,
-    val seharusnyaDiLaciRp: Long
+    val seharusnyaDiLaciRp: Long,
+    /** Transaksi yang dibatalkan dengan void yang disetujui (TASK-117). */
+    val jumlahVoid: Int = 0,
+    /** Tunai yang diambil dari laci untuk void yang disetujui; sudah dikurangkan dari [tunaiMasukRp]. */
+    val tunaiDikembalikanRp: Long = 0,
+    /** Pengajuan void yang belum diputuskan; menjadi kedaluwarsa saat kasir ditutup. */
+    val voidMenunggu: Int = 0
 )
 
 @Serializable
