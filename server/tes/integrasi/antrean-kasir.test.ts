@@ -39,7 +39,7 @@ const dbMigrasi = buatDbMigrasiTes();
 const db = buatDbAplikasiTes();
 bersama.db = db;
 const token = new Map<string, string>();
-const PERAN_UJI = ["MANAGER", "ADMIN", "DESAINER", "PRODUKSI", "KEPALA_PRODUKSI"];
+const PERAN_UJI = ["MANAGER", "ADMIN", "DESAINER", "PRODUKSI", "KEPALA_PRODUKSI", "PERIKLANAN"];
 
 /** P06 (stempel) perlu dikerjakan; P10 tidak. Harga uji fiktif. */
 async function siapkanProdukUji(ownerId: string): Promise<void> {
@@ -254,14 +254,15 @@ describe("tahap antrean (N42b)", () => {
 });
 
 describe("akses, privasi, dan pencarian", () => {
-  it("Kepala Produksi belum mendapat antrean; peran N42b boleh", async () => {
+  it("staf toko termasuk Kepala Produksi boleh; Periklanan ditolak", async () => {
     await jual([STEMPEL]);
-    for (const peran of ["OWNER", "MANAGER", "ADMIN", "DESAINER", "PRODUKSI"]) {
+    for (const peran of ["OWNER", "MANAGER", "ADMIN", "DESAINER", "KEPALA_PRODUKSI", "PRODUKSI"]) {
       expect((await getAntrean(minta(peran, "/kasir/antrean"))).status).toBe(200);
     }
-    expect((await galat(await getAntrean(minta("KEPALA_PRODUKSI", "/kasir/antrean")))).kode).toBe("AKSES_DITOLAK");
-    const nomor = (await antrean())[0].nomor;
-    expect((await galat(await tahap("KEPALA_PRODUKSI", nomor, { versi: 1, aksi: "MULAI" }))).kode).toBe("AKSES_DITOLAK");
+    expect((await galat(await getAntrean(minta("PERIKLANAN", "/kasir/antrean")))).kode).toBe("AKSES_DITOLAK");
+    const p = (await antrean())[0];
+    expect((await galat(await tahap("PERIKLANAN", p.nomor, { versi: 1, aksi: "MULAI" }))).kode).toBe("AKSES_DITOLAK");
+    expect((await tahapSah("KEPALA_PRODUKSI", p, "MULAI")).tahap).toBe("DIKERJAKAN");
   });
 
   it("nomor WhatsApp pelanggan hanya untuk peran yang berhak melihat pelanggan", async () => {

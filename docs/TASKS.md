@@ -1172,7 +1172,7 @@ Kriteria selesai:
 - [x] KB-A, KB-F, KB-K: ktlint, detekt, tes unit, tes antarmuka Compose; kontrak `kasir.antreanKasir` dan `kasir.ubahTahapAntreanKasir`; tes integrasi server
 - [ ] KB-L: diuji di HP asli dan tablet; KB-G: GitHub Actions hijau dan tinjauan Owner
 Catatan N39: pesanan kasir non-tunai baru boleh diserahkan setelah `SIAP_DISERAHKAN` (mutasi terverifikasi); serah terima memindahkannya ke `SELESAI`.
-Catatan N42 (dikerjakan): produk ditandai "Perlu dikerjakan setelah dibayar di kasir" di master produk (bawaan tidak, Owner atau Manager mencentang per produk). Tunai berisi produk itu masuk antre (`PRODUKSI`); QRIS dan transfer `MENUNGGU_PELUNASAN` dengan tombol terkunci. Nomor ambil = bagian angka nomor pesanan (`PSN-2026-00012` → 12), tercetak besar di struk. Menu Produksi Android membuka antrean; layar kasir punya tombol Buka antrean. Kepala Produksi belum mendapat akses karena tidak disebut di N42b.
+Catatan N42 (dikerjakan): produk ditandai "Perlu dikerjakan setelah dibayar di kasir" di master produk (bawaan tidak, Owner atau Manager mencentang per produk). Tunai berisi produk itu masuk antre (`PRODUKSI`); QRIS dan transfer `MENUNGGU_PELUNASAN` dengan tombol terkunci. Nomor ambil = bagian angka nomor pesanan (`PSN-2026-00012` → 12), tercetak besar di struk. Menu Produksi Android membuka antrean; layar kasir punya tombol Buka antrean. Kepala Produksi ditambahkan Owner 14 Desember 2026 (TASK-116b); Periklanan tidak mendapat antrean.
 Bergantung pada: TASK-115
 
 ### TASK-117: Batal (void) transaksi kasir
@@ -1182,7 +1182,7 @@ Skill: Kerja Bertahap, UI UX Pro Max (membaca `docs/desain/`), DAD Postgres, Sec
 Berkas/area: `android/fitur/kasir/`, `server/src/modul/kasir`
 Langkah:
 1. Void membuat transaksi pembalik yang merujuk transaksi asal, dengan alasan wajib.
-2. Void perlu persetujuan peran yang berwenang dan pencatat tidak boleh menyetujui void-nya sendiri **[menunggu keputusan N21]**.
+2. Void perlu persetujuan: void oleh kasir disetujui Manager, void yang diajukan Manager disetujui Owner, Owner boleh menyetujui void siapa pun; pengaju tidak boleh menyetujui void-nya sendiri (N21, diputuskan 14 Desember 2026).
 3. Uang tunai dikembalikan hanya untuk void di sesi kasir yang sama; refund setelah tutup kasir mengikuti `docs/alur-pembayaran.md` bagian 7 (tidak dari laci).
 Kriteria selesai:
 - [ ] Transaksi asal tetap terlihat dengan tanda dibatalkan; tutup kasir menghitung void
