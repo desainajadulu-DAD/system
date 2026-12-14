@@ -113,8 +113,9 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [x] menunggu persetujuan desain Owner (N52) |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
-| 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [ ] |
+| 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
 | 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [ ] |
+| 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [ ] |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
@@ -823,11 +824,26 @@ Skill: Kerja Bertahap, Vercel React Best Practices
 Berkas/area: `server/src/app/(kelola)/penawaran`, `.../pesanan`
 Langkah:
 1. Tabel dengan saring, urut, cari, halaman; detail dan tindakan setara Android, memakai kontrak dan modul server yang sudah ada (TASK-031, TASK-034).
+   Catatan: urutan daftar tetap terbaru diubah lebih dulu dengan halaman kursor; menyusun inquiry dan penawaran dari web dipindah ke TASK-042c (N54).
 Kriteria selesai:
-- [ ] Alur U01 bagian penawaran dan pesanan bisa dijalankan dari web (tes Playwright)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Alur U01 bagian penawaran (kirim, tautan, versi baru) dan pesanan (buat dari penawaran disetujui, tindakan status, catatan) bisa dijalankan dari web (tes Playwright `penawaran.spec.ts`, `pesanan.spec.ts`)
+- [x] KB-S, KB-L, KB-G
+- [x] KB-F (tahap frontend: data contoh sesuai kontrak; persetujuan Owner di PR)
 Bergantung pada: TASK-040, TASK-034
+
+### TASK-042c: Formulir inquiry dan penawaran (web)
+Fitur: F-030, F-031
+Tujuan: Admin bisa mencatat inquiry dan menyusun atau mengubah draf penawaran dari web manajemen, setara layar Android TASK-039.
+Skill: Kerja Bertahap, Vercel React Best Practices, Stitch (N46)
+Berkas/area: `server/src/app/(kelola)/penawaran`
+Langkah:
+1. Rancang formulir inquiry dan penawaran (baris per jalur, biaya tambahan, diskon, termin, masa berlaku, ketentuan) di Stitch.
+2. Sambungkan ke kontrak `buatInquiry`, `ubahInquiry`, `buatPenawaran`, `ubahPenawaran` yang sudah dipenuhi server (TASK-030, TASK-031).
+Kriteria selesai:
+- [ ] Alur U01 dari inquiry sampai penawaran terkirim bisa dijalankan sepenuhnya dari web (tes Playwright)
+- [ ] Formulir lulus uji navigasi kembali dan dialog buang perubahan
+- [ ] KB-S, KB-L, KB-G, KB-F
+Bergantung pada: TASK-042a
 
 ### TASK-042b: Layar pembayaran dan verifikasi (web)
 Fitur: F-036
