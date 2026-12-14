@@ -12,6 +12,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ 100 PCS (keputusan B4).",
         "varian": [
@@ -46,6 +47,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: PCS; bahan kain dapat dihitung M atau M2. MOQ 100 PCS (keputusan B5).",
         "varian": [
@@ -80,6 +82,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: PCS atau LOT produksi. MOQ menurut dokumen: 500–1.000 PCS (belum pasti). Kapasitas oz adalah varian.",
         "varian": [
@@ -114,6 +117,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
         "varian": [
@@ -156,6 +160,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan jual menurut dokumen: PCS atau SET (bila SET, komposisi wajib dijelaskan). MOQ menurut dokumen: ID card instan 1 PCS, bulk 50 PCS.",
         "varian": [
@@ -198,6 +203,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Menurut dokumen: dapat dipesan satuan.",
         "varian": [
@@ -232,6 +238,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: blok dan LBR. MOQ 40 blok (keputusan A4 dan B7). Jumlah rangkap dicantumkan sebagai spesifikasi.",
         "varian": [
@@ -266,6 +273,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ menurut dokumen: 100–500 PCS sesuai tipe (tipe belum dirinci).",
         "varian": [
@@ -300,6 +308,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "MOQ menurut dokumen: sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait (belum pasti).",
         "varian": [
@@ -334,6 +343,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
         "varian": [
@@ -368,6 +378,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "MOQ 100 PCS (keputusan B8).",
         "varian": [
@@ -402,6 +413,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan produksi menurut dokumen: M2 atau M1 sesuai metode produksi. Dijual per PCS berdasarkan ukuran pesanan.",
         "varian": [
@@ -440,6 +452,7 @@
           "satuan": "HARI_KERJA"
         },
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Durasi 3–7 hari kerja (keputusan B1). Quotation wajib menyebut area, output, jumlah revisi, dan batas pekerjaan.",
         "varian": [
@@ -478,6 +491,7 @@
           "satuan": "MINGGU"
         },
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Estimasi rata-rata 2–3 minggu setelah brief dan quotation disepakati (01-katalog-workshop.md). Ukuran custom, mulai 80 × 60 cm.",
         "varian": [
@@ -516,6 +530,7 @@
           "satuan": "MINGGU"
         },
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Durasi 2–3 minggu (keputusan B2). Ukuran 10/20/40 ft adalah varian; modifikasi dicatat terpisah.",
         "varian": [
@@ -570,6 +585,7 @@
           "satuan": "MINGGU"
         },
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan jual menurut dokumen: PCS untuk satu barang atau SET untuk paket. Estimasi rata-rata 2–3 minggu (01-katalog-workshop.md).",
         "varian": [
@@ -604,6 +620,7 @@
         "satuanPembelian": null,
         "estimasi": null,
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Satuan jual menurut dokumen: UNIT atau SET sesuai bentuk pesanan. Estimasi pengerjaan belum ada di dokumen.",
         "varian": [
@@ -642,6 +659,7 @@
           "satuan": "MINGGU"
         },
         "bolehKasir": false,
+        "wajibCatatanKasir": false,
         "status": "DRAF",
         "catatanSumber": "Durasi 3–4 minggu (keputusan B3). Rincian pekerjaan dihitung per M2, M1, PCS, TITIK, atau satuan lain.",
         "varian": [

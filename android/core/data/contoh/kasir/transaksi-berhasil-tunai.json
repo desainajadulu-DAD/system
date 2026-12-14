@@ -21,7 +21,8 @@
         "satuan": "pcs",
         "hargaSatuanRp": 75000,
         "jumlah": 1,
-        "subtotalRp": 75000
+        "subtotalRp": 75000,
+        "catatan": "CV CONTOH JAYA\nJl. Contoh No. 1\nHuruf 14 pt, tinta biru"
       },
       {
         "kodeProduk": "CTH-IDC-01",
@@ -30,7 +31,8 @@
         "satuan": "pcs",
         "hargaSatuanRp": 15000,
         "jumlah": 2,
-        "subtotalRp": 30000
+        "subtotalRp": 30000,
+        "catatan": null
       }
     ],
     "totalRp": 105000,

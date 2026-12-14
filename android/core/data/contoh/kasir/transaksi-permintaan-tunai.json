@@ -5,11 +5,13 @@
   "baris": [
     {
       "kodeProduk": "CTH-STP-01",
-      "jumlah": 1
+      "jumlah": 1,
+      "catatan": "CV CONTOH JAYA\nJl. Contoh No. 1\nHuruf 14 pt, tinta biru"
     },
     {
       "kodeProduk": "CTH-IDC-01",
-      "jumlah": 2
+      "jumlah": 2,
+      "catatan": null
     }
   ],
   "metode": "TUNAI",

@@ -10,6 +10,7 @@
     "satuanPembelian": null,
     "estimasi": null,
     "bolehKasir": false,
+    "wajibCatatanKasir": false,
     "status": "DRAF",
     "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
     "varian": [

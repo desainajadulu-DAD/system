@@ -89,6 +89,7 @@ function permintaanDari(p: Produk, ubah: Partial<PermintaanUbahProduk> = {}): Pe
     satuanPembelian: p.satuanPembelian,
     estimasi: p.estimasi,
     bolehKasir: p.bolehKasir,
+    wajibCatatanKasir: p.wajibCatatanKasir,
     varian: p.varian.map((v) => ({ ...v })),
     ...ubah,
   };

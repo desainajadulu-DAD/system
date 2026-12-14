@@ -10,6 +10,7 @@
     "satuanPembelian": null,
     "estimasi": null,
     "bolehKasir": false,
+    "wajibCatatanKasir": false,
     "status": "DRAF",
     "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
     "varian": [

@@ -17,7 +17,8 @@
         "satuan": "lembar",
         "hargaSatuanRp": 25000,
         "jumlah": 1,
-        "subtotalRp": 25000
+        "subtotalRp": 25000,
+        "catatan": null
       }
     ],
     "totalRp": 25000,

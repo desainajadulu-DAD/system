@@ -8700,6 +8700,18 @@
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 9007199254740991
+                              },
+                              "catatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
                               }
                             },
                             "required": [
@@ -8709,7 +8721,8 @@
                               "satuan",
                               "hargaSatuanRp",
                               "jumlah",
-                              "subtotalRp"
+                              "subtotalRp",
+                              "catatan"
                             ],
                             "additionalProperties": false
                           }
@@ -8806,7 +8819,8 @@
                             "satuan": "pcs",
                             "hargaSatuanRp": 75000,
                             "jumlah": 1,
-                            "subtotalRp": 75000
+                            "subtotalRp": 75000,
+                            "catatan": "CV CONTOH JAYA\nJl. Contoh No. 1\nHuruf 14 pt, tinta biru"
                           },
                           {
                             "kodeProduk": "CTH-IDC-01",
@@ -8815,7 +8829,8 @@
                             "satuan": "pcs",
                             "hargaSatuanRp": 15000,
                             "jumlah": 2,
-                            "subtotalRp": 30000
+                            "subtotalRp": 30000,
+                            "catatan": null
                           }
                         ],
                         "totalRp": 105000,
@@ -8846,7 +8861,8 @@
                             "satuan": "lembar",
                             "hargaSatuanRp": 25000,
                             "jumlah": 1,
-                            "subtotalRp": 25000
+                            "subtotalRp": 25000,
+                            "catatan": null
                           }
                         ],
                         "totalRp": 25000,
@@ -9028,6 +9044,18 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 100000
+                        },
+                        "catatan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -9076,11 +9104,13 @@
                     "baris": [
                       {
                         "kodeProduk": "CTH-STP-01",
-                        "jumlah": 1
+                        "jumlah": 1,
+                        "catatan": "CV CONTOH JAYA\nJl. Contoh No. 1\nHuruf 14 pt, tinta biru"
                       },
                       {
                         "kodeProduk": "CTH-IDC-01",
-                        "jumlah": 2
+                        "jumlah": 2,
+                        "catatan": null
                       }
                     ],
                     "metode": "TUNAI",
@@ -9095,7 +9125,8 @@
                     "baris": [
                       {
                         "kodeProduk": "CTH-STK-01",
-                        "jumlah": 1
+                        "jumlah": 1,
+                        "catatan": null
                       }
                     ],
                     "metode": "QRIS",
@@ -10424,6 +10455,9 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "wajibCatatan": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -10434,7 +10468,8 @@
                           "satuan",
                           "hargaRp",
                           "moq",
-                          "kelipatan"
+                          "kelipatan",
+                          "wajibCatatan"
                         ],
                         "additionalProperties": false
                       }
@@ -10457,7 +10492,8 @@
                           "satuan": "pcs",
                           "hargaRp": 75000,
                           "moq": 1,
-                          "kelipatan": null
+                          "kelipatan": null,
+                          "wajibCatatan": true
                         },
                         {
                           "kode": "CTH-STK-02",
@@ -10467,7 +10503,8 @@
                           "satuan": "lembar",
                           "hargaRp": 12000,
                           "moq": 2,
-                          "kelipatan": 1
+                          "kelipatan": 1,
+                          "wajibCatatan": false
                         }
                       ]
                     }
@@ -35649,6 +35686,9 @@
                               "bolehKasir": {
                                 "type": "boolean"
                               },
+                              "wajibCatatanKasir": {
+                                "type": "boolean"
+                              },
                               "status": {
                                 "type": "string",
                                 "enum": [
@@ -35814,6 +35854,7 @@
                               "satuanPembelian",
                               "estimasi",
                               "bolehKasir",
+                              "wajibCatatanKasir",
                               "status",
                               "catatanSumber",
                               "varian",
@@ -36081,6 +36122,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ 100 PCS (keputusan B4).",
                             "varian": [
@@ -36115,6 +36157,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS; bahan kain dapat dihitung M atau M2. MOQ 100 PCS (keputusan B5).",
                             "varian": [
@@ -36149,6 +36192,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS atau LOT produksi. MOQ menurut dokumen: 500–1.000 PCS (belum pasti). Kapasitas oz adalah varian.",
                             "varian": [
@@ -36183,6 +36227,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
                             "varian": [
@@ -36225,6 +36270,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: PCS atau SET (bila SET, komposisi wajib dijelaskan). MOQ menurut dokumen: ID card instan 1 PCS, bulk 50 PCS.",
                             "varian": [
@@ -36267,6 +36313,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Menurut dokumen: dapat dipesan satuan.",
                             "varian": [
@@ -36301,6 +36348,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: blok dan LBR. MOQ 40 blok (keputusan A4 dan B7). Jumlah rangkap dicantumkan sebagai spesifikasi.",
                             "varian": [
@@ -36335,6 +36383,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ menurut dokumen: 100–500 PCS sesuai tipe (tipe belum dirinci).",
                             "varian": [
@@ -36369,6 +36418,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "MOQ menurut dokumen: sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait (belum pasti).",
                             "varian": [
@@ -36403,6 +36453,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                             "varian": [
@@ -36437,6 +36488,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "MOQ 100 PCS (keputusan B8).",
                             "varian": [
@@ -36471,6 +36523,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: M2 atau M1 sesuai metode produksi. Dijual per PCS berdasarkan ukuran pesanan.",
                             "varian": [
@@ -36509,6 +36562,7 @@
                               "satuan": "HARI_KERJA"
                             },
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 3–7 hari kerja (keputusan B1). Quotation wajib menyebut area, output, jumlah revisi, dan batas pekerjaan.",
                             "varian": [
@@ -36547,6 +36601,7 @@
                               "satuan": "MINGGU"
                             },
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Estimasi rata-rata 2–3 minggu setelah brief dan quotation disepakati (01-katalog-workshop.md). Ukuran custom, mulai 80 × 60 cm.",
                             "varian": [
@@ -36585,6 +36640,7 @@
                               "satuan": "MINGGU"
                             },
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 2–3 minggu (keputusan B2). Ukuran 10/20/40 ft adalah varian; modifikasi dicatat terpisah.",
                             "varian": [
@@ -36639,6 +36695,7 @@
                               "satuan": "MINGGU"
                             },
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: PCS untuk satu barang atau SET untuk paket. Estimasi rata-rata 2–3 minggu (01-katalog-workshop.md).",
                             "varian": [
@@ -36673,6 +36730,7 @@
                             "satuanPembelian": null,
                             "estimasi": null,
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: UNIT atau SET sesuai bentuk pesanan. Estimasi pengerjaan belum ada di dokumen.",
                             "varian": [
@@ -36711,6 +36769,7 @@
                               "satuan": "MINGGU"
                             },
                             "bolehKasir": false,
+                            "wajibCatatanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 3–4 minggu (keputusan B3). Rincian pekerjaan dihitung per M2, M1, PCS, TITIK, atau satuan lain.",
                             "varian": [
@@ -36961,6 +37020,9 @@
                         "bolehKasir": {
                           "type": "boolean"
                         },
+                        "wajibCatatanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -37126,6 +37188,7 @@
                         "satuanPembelian",
                         "estimasi",
                         "bolehKasir",
+                        "wajibCatatanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -37612,6 +37675,7 @@
                         "satuanPembelian": null,
                         "estimasi": null,
                         "bolehKasir": false,
+                        "wajibCatatanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
                         "varian": [
@@ -37993,6 +38057,9 @@
                         "bolehKasir": {
                           "type": "boolean"
                         },
+                        "wajibCatatanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -38158,6 +38225,7 @@
                         "satuanPembelian",
                         "estimasi",
                         "bolehKasir",
+                        "wajibCatatanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -38644,6 +38712,7 @@
                         "satuanPembelian": null,
                         "estimasi": null,
                         "bolehKasir": false,
+                        "wajibCatatanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [
@@ -39046,6 +39115,9 @@
                   "bolehKasir": {
                     "type": "boolean"
                   },
+                  "wajibCatatanKasir": {
+                    "type": "boolean"
+                  },
                   "varian": {
                     "minItems": 1,
                     "maxItems": 30,
@@ -39131,6 +39203,7 @@
                   "satuanPembelian",
                   "estimasi",
                   "bolehKasir",
+                  "wajibCatatanKasir",
                   "varian"
                 ],
                 "additionalProperties": false
@@ -39147,6 +39220,7 @@
                     "satuanPembelian": null,
                     "estimasi": null,
                     "bolehKasir": false,
+                    "wajibCatatanKasir": false,
                     "varian": [
                       {
                         "id": "P10-V1",
@@ -39347,6 +39421,9 @@
                         "bolehKasir": {
                           "type": "boolean"
                         },
+                        "wajibCatatanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -39512,6 +39589,7 @@
                         "satuanPembelian",
                         "estimasi",
                         "bolehKasir",
+                        "wajibCatatanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -39998,6 +40076,7 @@
                         "satuanPembelian": null,
                         "estimasi": null,
                         "bolehKasir": false,
+                        "wajibCatatanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [
@@ -40446,6 +40525,9 @@
                         "bolehKasir": {
                           "type": "boolean"
                         },
+                        "wajibCatatanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -40611,6 +40693,7 @@
                         "satuanPembelian",
                         "estimasi",
                         "bolehKasir",
+                        "wajibCatatanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -41097,6 +41180,7 @@
                         "satuanPembelian": null,
                         "estimasi": null,
                         "bolehKasir": false,
+                        "wajibCatatanKasir": false,
                         "status": "PERLU_VERIFIKASI",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [

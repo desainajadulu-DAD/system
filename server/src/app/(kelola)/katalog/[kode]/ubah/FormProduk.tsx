@@ -54,6 +54,7 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
   const [estMaks, setEstMaks] = useState(p.estimasi === null ? "" : String(p.estimasi.maks));
   const [estSatuan, setEstSatuan] = useState<"HARI_KERJA" | "MINGGU">(p.estimasi?.satuan ?? "HARI_KERJA");
   const [bolehKasir, setBolehKasir] = useState(p.bolehKasir);
+  const [wajibCatatanKasir, setWajibCatatanKasir] = useState(p.wajibCatatanKasir);
   const [varian, setVarian] = useState<IsianVarian[]>(() =>
     p.varian.map((v) => ({
       kunci: v.id,
@@ -103,6 +104,7 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
       satuanPembelian: satuanAtauNull(satuanPembelian),
       estimasi: min === null || maks === null ? null : { min, maks, satuan: estSatuan },
       bolehKasir,
+      wajibCatatanKasir,
       varian: isiVarian,
     });
     if (!periksa.success) {
@@ -211,6 +213,16 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
           }}
         />
         Boleh dijual langsung di kasir (berlaku hanya bila produk aktif dan berharga)
+      </label>
+      <label className={gayaKatalog.centang}>
+        <input
+          type="checkbox"
+          checked={wajibCatatanKasir}
+          onChange={(e) => {
+            setWajibCatatanKasir(e.target.checked);
+          }}
+        />
+        Wajib catatan di kasir sebelum dibayar (misalnya teks stempel, ukuran huruf, warna tinta)
       </label>
 
       <h2 className={gayaKatalog.judulBagian}>Varian</h2>

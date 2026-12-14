@@ -101,6 +101,7 @@ async function bacaBarangKasir(db: Db, sekarang: Date): Promise<Map<string, Bara
         hargaRp: tingkat[0].hargaRp,
         moq: v.moq ?? 1,
         kelipatan: v.kelipatan,
+        wajibCatatan: b.produk.wajibCatatanKasir,
         produkId: b.id,
         varianId,
         produk: b.produk,
@@ -124,6 +125,7 @@ export async function daftarProdukKasir(db: Kysely<Basisdata>, sekarang = new Da
       hargaRp: b.hargaRp,
       moq: b.moq,
       kelipatan: b.kelipatan,
+      wajibCatatan: b.wajibCatatan,
     })),
   };
 }
@@ -293,7 +295,7 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
     .executeTakeFirstOrThrow();
   const item = await db
     .selectFrom("item_pesanan")
-    .select(["kode_varian", "nama_produk", "nama_varian", "satuan", "harga_satuan_rp", "jumlah", "subtotal_rp"])
+    .select(["kode_varian", "nama_produk", "nama_varian", "satuan", "harga_satuan_rp", "jumlah", "subtotal_rp", "catatan"])
     .where("pesanan_id", "=", pesananId)
     .orderBy("urutan")
     .execute();
@@ -315,6 +317,7 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
       hargaSatuanRp: angka(i.harga_satuan_rp),
       jumlah: i.jumlah,
       subtotalRp: angka(i.subtotal_rp),
+      catatan: i.catatan,
     })),
     totalRp: angka(p.total_rp),
     metode: p.metode,
@@ -367,7 +370,11 @@ export async function buatTransaksiKasir(
         if (item === undefined) throw buatGalat("TIDAK_DITEMUKAN", `Produk ${b.kodeProduk} tidak dijual di kasir. Muat ulang daftar produk.`);
         const hasil = hitungHarga(item.produk, item.berlaku, { cara: "JUMLAH", idVarian: item.kode, jumlah: b.jumlah });
         if (!hasil.ok) throw buatGalat("VALIDASI_GAGAL", `${item.nama} (${item.varian}): ${hasil.pesan}`);
-        return { item, jumlah: b.jumlah, hargaSatuanRp: hasil.hargaSatuanRp, subtotalRp: hasil.totalRp };
+        const catatan = b.catatan ?? null;
+        if (item.wajibCatatan && catatan === null) {
+          throw buatGalat("VALIDASI_GAGAL", `Catatan wajib diisi untuk ${item.nama} (${item.varian}) sebelum dibayar.`);
+        }
+        return { item, jumlah: b.jumlah, hargaSatuanRp: hasil.hargaSatuanRp, subtotalRp: hasil.totalRp, catatan };
       });
       const totalRp = baris.reduce((jumlah, b) => jumlah + b.subtotalRp, 0);
       if (totalRp <= 0) throw buatGalat("VALIDASI_GAGAL", "Total transaksi Rp 0 tidak bisa dicatat sebagai pembayaran.");
@@ -410,6 +417,7 @@ export async function buatTransaksiKasir(
             harga_satuan_rp: b.hargaSatuanRp,
             jumlah: b.jumlah,
             subtotal_rp: b.subtotalRp,
+            catatan: b.catatan,
             dibuat_pada: sekarang,
             dibuat_oleh: pelaku.id,
           })),
@@ -442,7 +450,8 @@ export async function buatTransaksiKasir(
           pelangganId: pelanggan?.id ?? null,
           metode: isi.metode,
           totalRp,
-          baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp })),
+          // Isi catatan tidak disalin ke audit karena bisa berisi data pribadi (nama di ID card); cukup penandanya.
+          baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp, adaCatatan: b.catatan !== null })),
         },
         perangkat: opsi.perangkat ?? null,
       });

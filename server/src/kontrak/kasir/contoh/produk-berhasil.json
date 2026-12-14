@@ -8,7 +8,8 @@
       "satuan": "pcs",
       "hargaRp": 75000,
       "moq": 1,
-      "kelipatan": null
+      "kelipatan": null,
+      "wajibCatatan": true
     },
     {
       "kode": "CTH-STK-02",
@@ -18,7 +19,8 @@
       "satuan": "lembar",
       "hargaRp": 12000,
       "moq": 2,
-      "kelipatan": 1
+      "kelipatan": 1,
+      "wajibCatatan": false
     }
   ]
 }
