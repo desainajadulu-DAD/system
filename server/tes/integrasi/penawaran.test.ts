@@ -1,16 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "kysely";
+import { extractText, getDocumentProxy } from "unpdf";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as postInquiry } from "@/app/api/v1/inquiry/route";
 import { GET as getInquiry } from "@/app/api/v1/inquiry/[id]/route";
 import { POST as postBuat } from "@/app/api/v1/penawaran/route";
 import { GET as getDetail, PUT as putUbah } from "@/app/api/v1/penawaran/[id]/route";
 import { POST as postKirim } from "@/app/api/v1/penawaran/[id]/kirim/route";
+import { GET as getPdf } from "@/app/api/v1/penawaran/[id]/pdf/route";
 import { POST as postVersiBaru } from "@/app/api/v1/penawaran/[id]/versi-baru/route";
 import { denganTransaksi } from "@/db/transaksi";
 import { endpointBuatInquiry, endpointBuatPenawaran } from "@/kontrak/penawaran/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
+import { isiPengaturanKanal } from "@/db/migrasi/0029_pengaturan_kanal";
 import { prosesPenawaranTerjadwal } from "@/modul/penjualan/penawaran/terjadwal";
 import { putuskanPersetujuan } from "@/modul/persetujuan/putuskan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
@@ -376,5 +379,98 @@ describe("pekerjaan terjadwal", () => {
     expect(detail.status).toBe("KEDALUWARSA");
     const v2 = await postVersiBaru(minta("ADMIN", `/penawaran/${a.penawaran.id}/versi-baru`, "POST", { kunciIdempotensi: randomUUID() }), konteks(a.penawaran.id));
     expect(v2.status).toBe(201);
+  });
+});
+
+describe("PDF berkop (TASK-032)", () => {
+  async function teksPdf(id: string, peran = "ADMIN"): Promise<{ status: number; jenis: string | null; berkas: string | null; teks: string }> {
+    const res = await getPdf(minta(peran, `/penawaran/${id}/pdf`), konteks(id));
+    if (res.status !== 200) return { status: res.status, jenis: res.headers.get("Content-Type"), berkas: null, teks: "" };
+    const bita = new Uint8Array(await res.arrayBuffer());
+    expect(new TextDecoder().decode(bita.slice(0, 5))).toBe("%PDF-");
+    const { text } = await extractText(await getDocumentProxy(bita), { mergePages: true });
+    return { status: 200, jenis: res.headers.get("Content-Type"), berkas: res.headers.get("Content-Disposition"), teks: text.replace(/\s+/g, " ") };
+  }
+
+  it("memuat kop dan semua butir wajib PNW-01, termasuk ketentuan DP tidak dikembalikan", async () => {
+    const { penawaran } = await penawaranBaru({
+      ketentuan: {
+        estimasiPengerjaan: "7 hari kerja",
+        jatahRevisi: null,
+        pengecualian: "Tidak termasuk listrik ke titik pasang",
+        garansi: "Garansi lampu 6 bulan",
+        ketentuanPembatalan: null,
+      },
+      catatan: "Harga termasuk desain.",
+    });
+    await kirim(penawaran.id);
+    const hasil = await teksPdf(penawaran.id);
+    expect(hasil.status).toBe(200);
+    expect(hasil.jenis).toBe("application/pdf");
+    expect(hasil.berkas).toContain(`Penawaran-${penawaran.nomor}-v1.pdf`);
+    const t = hasil.teks;
+    // Kop dari pengaturan kanal.
+    for (const isi of ["Desain Aja Dulu", "Jl. P. Sumatera", "0812-3491-5936", "disainaja_dulu", "Lokasi di Google Maps"]) expect(t).toContain(isi);
+    // Butir wajib PNW-01.
+    for (const isi of [
+      "PENAWARAN HARGA",
+      penawaran.nomor,
+      "Tanggal",
+      "Sari Uji",
+      "Kedai Uji",
+      "Neon box akrilik 2 sisi",
+      "Lampu LED putih",
+      "Ukuran 200 x 80 cm",
+      "Spanduk flexi",
+      "Pemasangan",
+      "Estimasi pengerjaan",
+      "7 hari kerja",
+      "Berlaku sampai",
+      "31 Desember 2026",
+      "Pengecualian",
+      "Tidak termasuk listrik",
+      "Jatah revisi gratis",
+      "2 kali",
+      "Garansi lampu 6 bulan",
+      "DP tidak dikembalikan",
+      "TERMIN PEMBAYARAN",
+      "DP (50%)",
+      "Pelunasan (50%)",
+      "foto bukti",
+      "Harga termasuk desain.",
+    ]) expect(t, isi).toContain(isi);
+    // Angka uang (angka tabular ditulis per digit; ekstraksi bisa memberi spasi antar karakter).
+    const rapat = t.replace(/\s+/g, "");
+    for (const angka of ["Rp1.500.000", "Rp3.000.000", "Rp100.000", "Rp250.000", "Rp3.450.000", "Rp1.725.000"]) expect(rapat, angka).toContain(angka);
+    expect(t).not.toContain("DRAF");
+  });
+
+  it("menandai draf, menampilkan diskon, dan mengikuti hak akses", async () => {
+    const { penawaran } = await penawaranBaru({ diskon: { jenis: "PERSEN", nilaiBp: 1000, nominalRp: null, alasan: "Uji" } }, "OWNER");
+    const hasil = await teksPdf(penawaran.id, "MANAGER");
+    expect(hasil.status).toBe(200);
+    expect(hasil.teks).toContain("DRAF");
+    expect(hasil.teks).toContain("Diskon 10%");
+    expect(hasil.teks.replace(/\s+/g, "")).toContain("-Rp345.000");
+    expect((await teksPdf(penawaran.id, "DESAINER")).status).toBe(403);
+    expect((await teksPdf(randomUUID())).status).toBe(404);
+  });
+
+  it("kanal yang dikosongkan tidak dicetak", async () => {
+    // Kanal tanpa nilai: baris pengaturan dibuat ulang tanpa nilai awal (nilai teks tidak bisa dikosongkan lewat riwayat).
+    await sql`DELETE FROM pengaturan WHERE kunci IN ('kanal_google_maps', 'kanal_media_sosial')`.execute(dbMigrasi);
+    await sql`INSERT INTO pengaturan (kunci, jenis, label, kelompok, keterangan, sumber, urutan)
+              SELECT k, 'teks', k, 'Kanal dan kontak', 'Uji', 'Uji', (SELECT max(urutan) FROM pengaturan) + n
+              FROM (VALUES ('kanal_google_maps', 1), ('kanal_media_sosial', 2)) AS v(k, n)`.execute(dbMigrasi);
+    try {
+      const { penawaran } = await penawaranBaru();
+      const { teks } = await teksPdf(penawaran.id);
+      expect(teks).toContain("0812-3491-5936");
+      expect(teks).not.toContain("Lokasi di Google Maps");
+      expect(teks).not.toContain("disainaja_dulu");
+    } finally {
+      await sql`DELETE FROM pengaturan WHERE kunci IN ('kanal_google_maps', 'kanal_media_sosial')`.execute(dbMigrasi);
+      await isiPengaturanKanal(dbMigrasi as never);
+    }
   });
 });

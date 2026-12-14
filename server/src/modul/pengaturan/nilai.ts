@@ -15,6 +15,10 @@ export const JENIS_PER_KUNCI = {
   lokasi_absensi: "teks",
   radius_absensi: "meter",
   jam_kerja: "teks",
+  kanal_alamat: "teks",
+  kanal_whatsapp: "teks",
+  kanal_google_maps: "teks",
+  kanal_media_sosial: "teks",
 } as const satisfies Record<KunciPengaturan, JenisPengaturan>;
 
 /** Tipe nilai pengaturan menurut kuncinya. */

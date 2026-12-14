@@ -5,6 +5,7 @@ import { up as isiDataAwalPengaturan } from "@/db/migrasi/0010_data_awal_pengatu
 import { up as isiDataAwalSatuan } from "@/db/migrasi/0012_data_awal_satuan";
 import { up as isiHakKelolaKatalogManager } from "@/db/migrasi/0013_hak_kelola_katalog_manager";
 import { up as isiDataAwalProduk } from "@/db/migrasi/0016_data_awal_produk";
+import { isiPengaturanKanal } from "@/db/migrasi/0029_pengaturan_kanal";
 import type { Basisdata } from "@/db/skema";
 
 /** Nama basis data dari URL koneksi PostgreSQL. */
@@ -87,6 +88,7 @@ export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
   await isiDataAwalSatuan(db as unknown as Kysely<unknown>);
   await isiHakKelolaKatalogManager(db as unknown as Kysely<unknown>);
   await isiDataAwalProduk(db as unknown as Kysely<unknown>);
+  await isiPengaturanKanal(db as unknown as Kysely<unknown>);
 }
 
 /**

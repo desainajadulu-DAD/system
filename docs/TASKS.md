@@ -108,7 +108,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [x] menunggu persetujuan desain Owner |
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [x] buat, ubah, tugaskan survei; hasil ukur dan foto ditunda (N48) |
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [x] server, versi, diskon, termin, terjadwal (N49) |
-| 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
+| 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [x] PDF penawaran berkop, kanal di pengaturan (N50) |
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
@@ -665,8 +665,8 @@ Langkah:
 2. Templat penawaran dengan semua butir PNW-01; huruf Plus Jakarta Sans dengan angka tabular.
 3. Tes isi PDF (teks yang diekstrak) untuk butir wajib.
 Kriteria selesai:
-- [ ] PDF memuat semua butir wajib PNW-01 dan ketentuan DP tidak dikembalikan
-- [ ] KB-S, KB-G
+- [x] PDF memuat semua butir wajib PNW-01 dan ketentuan DP tidak dikembalikan
+- [x] KB-S, KB-G
 Bergantung pada: TASK-031
 
 ### TASK-033: Tautan pelanggan dan persetujuan penawaran
