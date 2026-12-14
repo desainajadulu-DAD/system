@@ -10,7 +10,9 @@ import { KepalaHalaman } from "../../_umum/KepalaHalaman";
 import { wajibPelaku } from "../../_umum/pelaku";
 import { tanggalIndonesia } from "../../pesanan/_data/label-pesanan";
 import { LABEL_JALUR, LABEL_STATUS_PENAWARAN, teksJalur, WARNA_STATUS_PENAWARAN } from "../_data/label-penawaran";
+import { bolehUbahDraf } from "../_data/formulir-penawaran";
 import { repositoriPenawaran, type DetailPenawaranWeb, type Penawaran } from "../_data/repositori-penawaran";
+import gayaFormulir from "../formulir.module.css";
 import { PanelTindakanPenawaran } from "../PanelTindakanPenawaran";
 import gaya from "../penawaran.module.css";
 
@@ -28,7 +30,22 @@ function Kepala({ d }: { d: DetailPenawaranWeb }): ReactNode {
   const pelanggan = p.pelanggan.namaUsaha === null ? p.pelanggan.nama : `${p.pelanggan.namaUsaha} · ${p.pelanggan.nama}`;
   return (
     <header className={gaya.kepalaDetail}>
-      <KepalaHalaman judul={`Penawaran ${p.nomor}${d.demo ? " (DEMO)" : ""}`} keterangan={`${pelanggan} · Inquiry ${p.inquiry.nomor}`} />
+      <KepalaHalaman
+        judul={`Penawaran ${p.nomor}${d.demo ? " (DEMO)" : ""}`}
+        keterangan={`${pelanggan} · Inquiry ${p.inquiry.nomor}`}
+        aksi={
+          <div className={gayaFormulir.tindakanKepala}>
+            <Link href={`/penawaran/inquiry/${encodeURIComponent(p.inquiry.id)}`} className={gayaFormulir.tautanBatal}>
+              Lihat inquiry
+            </Link>
+            {d.hak.kelola && bolehUbahDraf(p.status) && d.konteks.versi.at(0)?.id === p.id ? (
+              <Link href={`/penawaran/${encodeURIComponent(p.id)}/ubah`} className={gayaFormulir.tautanBatal} data-utama="ya">
+                Ubah draf
+              </Link>
+            ) : null}
+          </div>
+        }
+      />
       <div className={gaya.barisLencana}>
         <ChipWarna warna={WARNA_STATUS_PENAWARAN[p.status]} label={LABEL_STATUS_PENAWARAN[p.status]} />
         <span className={gaya.lencanaJalur}>{teksJalur([...new Set(p.baris.map((b) => b.jalur))].toSorted())}</span>
