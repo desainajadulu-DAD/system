@@ -42,6 +42,7 @@ import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
+import id.desainajadulu.internal.navigasi.PERAN_LAPORAN_KASIR
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
 import id.desainajadulu.internal.navigasi.PeranInternal
@@ -109,7 +110,8 @@ fun LayarLainnya(
     onKeluarAkun: () -> Unit,
     onBukaAsisten: () -> Unit = {},
     onBukaPelanggan: () -> Unit = {},
-    onBukaKatalog: () -> Unit = {}
+    onBukaKatalog: () -> Unit = {},
+    onBukaLaporanKasir: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -130,6 +132,11 @@ fun LayarLainnya(
             }
             if (peran in PERAN_LIHAT_PELANGGAN) {
                 BarisMenu(R.drawable.ikon_pelanggan, stringResource(R.string.lainnya_pelanggan), onBukaPelanggan)
+            }
+            // Laporan harian kasir untuk Owner dan Manager (TASK-119, N44).
+            if (peran in PERAN_LAPORAN_KASIR) {
+                JudulBagian(stringResource(R.string.lainnya_laporan))
+                BarisMenu(R.drawable.ikon_laporan, stringResource(R.string.lainnya_laporan_kasir), onBukaLaporanKasir)
             }
             // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
             if (peran == PeranInternal.OWNER) {

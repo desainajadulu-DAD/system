@@ -9,11 +9,15 @@ import id.desainajadulu.core.data.asisten.AsistenRepository
 import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
+import id.desainajadulu.core.data.kasir.ApiLaporanKasirRepository
 import id.desainajadulu.core.data.kasir.ApiVoidKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
+import id.desainajadulu.core.data.kasir.FakeLaporanKasirRepository
 import id.desainajadulu.core.data.kasir.FakeVoidKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
+import id.desainajadulu.core.data.kasir.LaporanKasirRepository
 import id.desainajadulu.core.data.kasir.LayananKasirApi
+import id.desainajadulu.core.data.kasir.LayananLaporanKasirApi
 import id.desainajadulu.core.data.kasir.LayananVoidKasirApi
 import id.desainajadulu.core.data.kasir.VoidKasirRepository
 import id.desainajadulu.core.data.katalog.ApiKatalogRepository
@@ -69,6 +73,12 @@ class PabrikRepositori(
     fun voidKasir(): VoidKasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeVoidKasirRepository(pembacaContoh)
         SumberData.API -> ApiVoidKasirRepository(retrofit.create(LayananVoidKasirApi::class.java))
+    }
+
+    /** Laporan harian kasir untuk Owner dan Manager (TASK-119, N44). */
+    fun laporanKasir(): LaporanKasirRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> FakeLaporanKasirRepository(pembacaContoh)
+        SumberData.API -> ApiLaporanKasirRepository(retrofit.create(LayananLaporanKasirApi::class.java))
     }
 
     fun katalog(): KatalogRepository = when (konfigurasi.sumber) {
