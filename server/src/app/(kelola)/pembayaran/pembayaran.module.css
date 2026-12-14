@@ -1,0 +1,282 @@
+/* Layar pembayaran web (TASK-042b; desain Stitch docs/desain/stitch/TASK-042b). Kelas umum dipinjam dari pesanan.module.css. */
+
+.formSaring {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(170px, 1fr)) auto;
+  align-items: end;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-3);
+}
+
+@media (max-width: 1000px) {
+  .formSaring {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pita {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dad-jarak-3);
+  margin: 0 0 var(--dad-jarak-3);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-radius: 12px;
+  background: var(--dad-warna-surface-container-low);
+}
+
+.pita strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.peringatan {
+  margin: 0 0 var(--dad-jarak-4);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-inline-start: 4px solid var(--dad-warna-tertiary);
+  border-radius: 8px;
+  background: var(--dad-warna-surface-container-low);
+}
+
+.lencanaDemo {
+  display: inline-block;
+  padding: 2px var(--dad-jarak-2);
+  border-radius: 6px;
+  background: var(--dad-warna-tertiary-container);
+  color: var(--dad-warna-on-tertiary-container);
+  font-size: 0.75rem;
+  font-weight: var(--dad-huruf-label-tebal);
+  letter-spacing: 0.02em;
+}
+
+.alasanSel {
+  display: block;
+  max-inline-size: 22ch;
+  color: var(--dad-warna-on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+/* Panel bukti di layar verifikasi */
+
+.bukti {
+  display: grid;
+  gap: var(--dad-jarak-3);
+}
+
+.kotakFoto {
+  display: grid;
+  place-items: center;
+  gap: var(--dad-jarak-2);
+  min-block-size: 320px;
+  padding: var(--dad-jarak-4);
+  border: 2px dashed var(--dad-warna-outline-variant);
+  border-radius: 16px;
+  background: var(--dad-warna-surface-container-low);
+  text-align: center;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.daftarFoto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daftarFoto > li {
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border-radius: 8px;
+  background: var(--dad-warna-surface-container-high);
+  font-size: 0.8125rem;
+}
+
+/* Daftar cocokkan dan pilihan */
+
+.kelompok {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kelompok > legend {
+  margin-bottom: var(--dad-jarak-2);
+  padding: 0;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.pilihan {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dad-jarak-3);
+  min-block-size: 48px;
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.pilihan:has(input:checked) {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-surface-container-low);
+}
+
+.pilihan:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pilihan input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-top: 2px;
+  accent-color: var(--dad-warna-primary);
+}
+
+.pilihan small {
+  display: block;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.barisTombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-3);
+}
+
+.barisTombol > * {
+  flex: 1 1 140px;
+}
+
+.formulir {
+  display: grid;
+  gap: var(--dad-jarak-4);
+}
+
+.duaKolom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--dad-jarak-3);
+}
+
+@media (max-width: 600px) {
+  .duaKolom {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pintasan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin-top: calc(-1 * var(--dad-jarak-2));
+}
+
+.chipPintas {
+  min-block-size: 36px;
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chipPintas:hover {
+  background: var(--dad-warna-surface-container-high);
+}
+
+.chipPintas:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.unggah {
+  display: grid;
+  gap: var(--dad-jarak-2);
+}
+
+.unggah input[type="file"] {
+  padding: var(--dad-jarak-3);
+  border: 2px dashed var(--dad-warna-outline-variant);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.pratinjauFoto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pratinjauFoto img {
+  display: block;
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.belumDiatur {
+  color: var(--dad-warna-on-surface-variant);
+  font-style: italic;
+}
+
+/* Tahapan refund (BYR-10) */
+
+.tahapan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--dad-jarak-2);
+  margin: 0 0 var(--dad-jarak-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: tahap;
+}
+
+.tahapan > li {
+  padding: var(--dad-jarak-3);
+  border-block-start: 4px solid var(--dad-warna-outline-variant);
+  color: var(--dad-warna-on-surface-variant);
+  counter-increment: tahap;
+}
+
+.tahapan > li::before {
+  content: counter(tahap) ". ";
+}
+
+.tahapan > li[data-selesai] {
+  border-color: var(--dad-warna-secondary);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tahapan > li[data-sekarang] {
+  border-color: var(--dad-warna-primary);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.nominal {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.subjudul {
+  margin: var(--dad-jarak-4) 0 var(--dad-jarak-2);
+  font-size: 1rem;
+}
+
+.pratinjauFoto > li {
+  display: grid;
+  justify-items: center;
+}

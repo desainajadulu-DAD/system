@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { ChipStatus, Kartu, Lencana } from "@/komponen/Kartu";
@@ -128,7 +129,7 @@ function KartuGarisWaktu({ p }: { p: DetailPesanan }): ReactNode {
   );
 }
 
-function KartuPembayaran({ b }: { b: NonNullable<DetailPesanan["pembayaran"]> }): ReactNode {
+function KartuPembayaran({ b, id }: { b: NonNullable<DetailPesanan["pembayaran"]>; id: string }): ReactNode {
   return (
     <section aria-labelledby="judul-pembayaran">
       <Kartu>
@@ -188,6 +189,11 @@ function KartuPembayaran({ b }: { b: NonNullable<DetailPesanan["pembayaran"]> })
             ))}
           </ul>
         )}
+        <p className={gaya.aksiLembar}>
+          <Link href={`/pesanan/${encodeURIComponent(id)}/pembayaran`} className={gaya.nomor}>
+            Kelola pembayaran
+          </Link>
+        </p>
       </Kartu>
     </section>
   );
@@ -219,7 +225,7 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
               <PanelTindakan key={p.versiData} pesanan={p} />
             </Kartu>
           </section>
-          {p.pembayaran === null ? null : <KartuPembayaran b={p.pembayaran} />}
+          {p.pembayaran === null ? null : <KartuPembayaran b={p.pembayaran} id={p.id} />}
           <section aria-labelledby="judul-catatan">
             <Kartu>
               <h2 id="judul-catatan" className={gaya.judulKartu}>
