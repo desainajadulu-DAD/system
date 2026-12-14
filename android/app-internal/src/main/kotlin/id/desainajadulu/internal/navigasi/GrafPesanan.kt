@@ -5,10 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -33,12 +31,6 @@ private const val HASIL_DRAF = "draf"
  * Dibaca [KerangkaAplikasi] agar menekan menu yang aktif tidak membuang isi formulir tanpa dialog.
  */
 const val KUNCI_ADA_PERUBAHAN = "ada_perubahan"
-
-/**
- * Aksi navigasi hanya dijalankan bila layar ini masih teratas dan aktif. Tanpa penjaga ini,
- * ketukan ganda selama animasi transisi bisa menutup dua layar sekaligus (aturan 3.1 butir 1).
- */
-private fun NavBackStackEntry.masihAktif(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
 
 /**
  * Graf menu Pesanan: daftar → detail → ubah catatan. Detail juga bisa dibuka dari notifikasi lewat

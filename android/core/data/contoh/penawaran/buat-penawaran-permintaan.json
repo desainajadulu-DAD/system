@@ -1,0 +1,94 @@
+{
+  "kunciIdempotensi": "7a1b2c3d-4e5f-4061-8273-94a5b6c7d8e9",
+  "inquiryId": "inq-contoh-01",
+  "isi": {
+    "baris": [
+      {
+        "itemInquiryId": "itm-contoh-01",
+        "jalur": "PROYEK",
+        "kodeProduk": "W05",
+        "idVarian": "W05-V1",
+        "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+        "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+        "ukuran": {
+          "lebarCm": 200,
+          "tinggiCm": 80
+        },
+        "jumlah": 2,
+        "satuan": "unit",
+        "hargaSatuanRp": 2500000,
+        "sumberHarga": "MANUAL"
+      },
+      {
+        "itemInquiryId": "itm-contoh-02",
+        "jalur": "PROYEK",
+        "kodeProduk": null,
+        "idVarian": null,
+        "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+        "spesifikasi": null,
+        "ukuran": null,
+        "jumlah": 12,
+        "satuan": "huruf",
+        "hargaSatuanRp": 150000,
+        "sumberHarga": "MANUAL"
+      },
+      {
+        "itemInquiryId": "itm-contoh-03",
+        "jalur": "CETAK",
+        "kodeProduk": "P12",
+        "idVarian": "P12-V1",
+        "deskripsi": "Spanduk flexi 280 g (DEMO)",
+        "spesifikasi": "Finishing mata ayam (DEMO).",
+        "ukuran": {
+          "lebarCm": 300,
+          "tinggiCm": 100
+        },
+        "jumlah": 2,
+        "satuan": "pcs",
+        "hargaSatuanRp": 125000,
+        "sumberHarga": "MANUAL"
+      }
+    ],
+    "biayaTambahan": [
+      {
+        "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+        "nominalRp": 1000000
+      }
+    ],
+    "diskon": {
+      "jenis": "NOMINAL",
+      "nilaiBp": null,
+      "nominalRp": 805000,
+      "alasan": "Pelanggan langganan (DEMO)"
+    },
+    "termin": [
+      {
+        "nama": "DP",
+        "persenBp": 5000,
+        "syarat": "Penawaran disetujui pelanggan",
+        "wajibFotoBukti": false
+      },
+      {
+        "nama": "Rangka selesai (DEMO)",
+        "persenBp": 3000,
+        "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)",
+        "wajibFotoBukti": true
+      },
+      {
+        "nama": "Pemasangan selesai (DEMO)",
+        "persenBp": 2000,
+        "syarat": "Terpasang dan menyala di lokasi (DEMO)",
+        "wajibFotoBukti": true
+      }
+    ],
+    "berlakuSampai": "2026-12-28",
+    "ketentuan": {
+      "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+      "jatahRevisi": 2,
+      "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+      "garansi": "Garansi lampu 6 bulan (DEMO)",
+      "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+    },
+    "catatan": null
+  }
+}

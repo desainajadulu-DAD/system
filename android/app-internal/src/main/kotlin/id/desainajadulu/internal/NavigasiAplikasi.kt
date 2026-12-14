@@ -25,6 +25,7 @@ import id.desainajadulu.internal.navigasi.grafPesanan
 import id.desainajadulu.internal.navigasi.layarKatalog
 import id.desainajadulu.internal.navigasi.layarLaporanKasir
 import id.desainajadulu.internal.navigasi.layarPelanggan
+import id.desainajadulu.internal.navigasi.layarPenawaran
 import id.desainajadulu.internal.navigasi.layarProduksi
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
@@ -64,7 +65,8 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                         onBukaAsisten = { pengendali.navigate(Rute.ASISTEN) },
                         onBukaPelanggan = { pengendali.navigate(Rute.DAFTAR_PELANGGAN) },
                         onBukaKatalog = { pengendali.navigate(Rute.DAFTAR_KATALOG) },
-                        onBukaLaporanKasir = { pengendali.navigate(Rute.LAPORAN_KASIR) }
+                        onBukaLaporanKasir = { pengendali.navigate(Rute.LAPORAN_KASIR) },
+                        onBukaInquiryBaru = { pengendali.navigate(Rute.INQUIRY_BARU) }
                     )
                 }
                 // Hanya Owner; peran lain tidak punya pintu masuk dan rute ini menolak mereka.
@@ -83,6 +85,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                     }
                 }
                 layarPelanggan(pengendali, peran, tampilkanPesan)
+                layarPenawaran(pengendali, peran, tampilkanPesan)
                 layarKatalog(pengendali, peran)
                 layarLaporanKasir(pengendali, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
             }

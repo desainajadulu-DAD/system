@@ -1,0 +1,68 @@
+{
+  "inquiry": {
+    "id": "inq-contoh-01",
+    "nomor": "INQ-2026-0031",
+    "status": "INQUIRY",
+    "pelanggan": {
+      "id": "plg-contoh-01",
+      "nama": "Sari Wulandari",
+      "namaUsaha": "Kedai Kopi Sari"
+    },
+    "kanal": "WA",
+    "jalur": [
+      "CETAK",
+      "PROYEK"
+    ],
+    "kebutuhan": "Pembuatan neon box dan huruf timbul untuk fasad ruko lantai 2, ditambah dua spanduk pembukaan (DEMO).",
+    "survei": {
+      "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
+      "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
+      "jadwal": "2026-12-16T10:00:00+07:00",
+      "catatan": "Ukur fasad ruko lantai 2 (DEMO)."
+    },
+    "tenggat": "2027-01-10",
+    "item": [
+      {
+        "id": "itm-contoh-01",
+        "jalur": "PROYEK",
+        "kodeProduk": "W05",
+        "idVarian": "W05-V1",
+        "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+        "ukuran": {
+          "lebarCm": 200,
+          "tinggiCm": 80
+        },
+        "jumlah": 2,
+        "satuan": "unit",
+        "catatan": "Logo kedai, lampu LED putih (DEMO)."
+      },
+      {
+        "id": "itm-contoh-02",
+        "jalur": "PROYEK",
+        "kodeProduk": null,
+        "idVarian": null,
+        "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+        "ukuran": null,
+        "jumlah": 12,
+        "satuan": "huruf",
+        "catatan": null
+      },
+      {
+        "id": "itm-contoh-03",
+        "jalur": "CETAK",
+        "kodeProduk": "P12",
+        "idVarian": "P12-V1",
+        "deskripsi": "Spanduk flexi 280 g (DEMO)",
+        "ukuran": {
+          "lebarCm": 300,
+          "tinggiCm": 100
+        },
+        "jumlah": 2,
+        "satuan": "pcs",
+        "catatan": "Finishing mata ayam (DEMO)."
+      }
+    ],
+    "penawaranId": null,
+    "dibuatPada": "2026-12-14T09:30:00+07:00"
+  }
+}

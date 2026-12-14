@@ -24,7 +24,11 @@ val PERAN_LIHAT_PELANGGAN = setOf(PeranInternal.OWNER, PeranInternal.MANAGER, Pe
 /** Peran yang boleh menambah dan mengubah pelanggan. */
 val PERAN_KELOLA_PELANGGAN = setOf(PeranInternal.OWNER, PeranInternal.ADMIN)
 
-private fun NavBackStackEntry.masihAktif(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
+/**
+ * Aksi navigasi hanya dijalankan bila layar ini masih teratas dan aktif. Tanpa penjaga ini,
+ * ketukan ganda selama animasi transisi bisa menutup dua layar sekaligus (aturan 3.1 butir 1).
+ */
+internal fun NavBackStackEntry.masihAktif(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
 
 @Composable
 private fun repositoriPelanggan(): PelangganRepository? =

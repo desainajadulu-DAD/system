@@ -105,7 +105,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g1.md`) |
-| 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
+| 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [x] menunggu persetujuan desain Owner |
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |

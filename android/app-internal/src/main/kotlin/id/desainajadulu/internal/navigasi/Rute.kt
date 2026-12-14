@@ -37,6 +37,9 @@ object Rute {
     const val DAFTAR_KATALOG = "lainnya/katalog"
     const val DETAIL_KATALOG = "lainnya/katalog/{$ARG_KODE}"
     const val LAPORAN_KASIR = "lainnya/laporan-kasir"
+    const val INQUIRY_BARU = "lainnya/inquiry-baru"
+    const val PENAWARAN_DARI_INQUIRY = "lainnya/inquiry/{$ARG_ID}/penawaran-baru"
+    const val DETAIL_PENAWARAN = "lainnya/penawaran/{$ARG_ID}"
 
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 
@@ -56,6 +59,10 @@ object Rute {
     fun ubahPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}/ubah"
 
     fun detailKatalog(kode: String): String = "lainnya/katalog/${Uri.encode(kode)}"
+
+    fun penawaranDariInquiry(idInquiry: String): String = "lainnya/inquiry/${Uri.encode(idInquiry)}/penawaran-baru"
+
+    fun detailPenawaran(id: String): String = "lainnya/penawaran/${Uri.encode(id)}"
 }
 
 /**
