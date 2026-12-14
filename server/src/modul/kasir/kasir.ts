@@ -30,8 +30,10 @@ import { ambilNomorDokumen } from "./nomor-dokumen";
  * kontrak `kasir`.
  *
  * - Satu laci, satu sesi dibuka sekaligus. Hanya kasir pemilik sesi yang mencatat transaksi dan menutupnya.
- * - Transaksi kasir = pesanan cepat bersumber `KASIR` (status `SELESAI`, barang diserahkan di tempat) ditambah satu
- *   pembayaran lunas. Harga dihitung server dengan kalkulator yang sama dengan katalog; HP hanya mengirim kode dan
+ * - Transaksi kasir = pesanan cepat bersumber `KASIR` ditambah satu pembayaran sebesar total. Tunai: pesanan
+ *   `SELESAI`, barang diserahkan di tempat. QRIS dan transfer: pesanan `MENUNGGU_PELUNASAN` dan barang ditahan sampai
+ *   Admin memverifikasi mutasi (keputusan Owner 14 Desember 2026, N39); verifikasi memindahkannya ke
+ *   `SIAP_DISERAHKAN` (TASK-037) dan serah terima ke `SELESAI` (TASK-116). Harga dihitung server dengan kalkulator yang sama dengan katalog; HP hanya mengirim kode dan
  *   jumlah. Kode produk kasir adalah kode varian master (`P06-V1`).
  * - Semua pembayaran tercatat `MENUNGGU_VERIFIKASI`. Tunai menjadi `TERVERIFIKASI` saat Manager memverifikasi tutup
  *   kasirnya; QRIS dan transfer menunggu pencocokan mutasi (TASK-037). Status transaksi di kontrak (`LUNAS` atau
@@ -354,7 +356,8 @@ export async function buatTransaksiKasir(
         .values({
           nomor,
           sumber: "KASIR",
-          status: "SELESAI",
+          // Barang non-tunai ditahan sampai mutasi terverifikasi (N39).
+          status: isi.metode === "TUNAI" ? "SELESAI" : "MENUNGGU_PELUNASAN",
           sesi_kasir_id: sesi.id,
           total_rp: totalRp,
           dibuat_pada: sekarang,

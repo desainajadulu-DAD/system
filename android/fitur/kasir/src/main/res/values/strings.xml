@@ -72,13 +72,13 @@
     <string name="kasir_uang_pas">Uang pas</string>
     <string name="kasir_kembalian">Kembalian</string>
     <string name="kasir_galat_kurang">Uang diterima kurang %1$s</string>
-    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\" sampai dicocokkan dengan mutasi rekening.</string>
+    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\". Barang ditahan sampai Admin mencocokkannya dengan mutasi rekening.</string>
     <string name="kasir_selesaikan">Selesaikan pembayaran</string>
     <string name="kasir_selesaikan_alasan">Isi uang diterima yang cukup</string>
 
     <!-- Selesai -->
     <string name="kasir_selesai_judul">Pembayaran tercatat</string>
-    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi</string>
+    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi · barang ditahan</string>
     <string name="kasir_selesai_lunas">Lunas tunai</string>
     <string name="kasir_cetak_struk">Cetak struk</string>
     <string name="kasir_cetak_ulang">Cetak ulang</string>

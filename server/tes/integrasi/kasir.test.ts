@@ -234,6 +234,14 @@ describe("transaksi kasir (KSR-02, U04)", () => {
     const sesi = await bukaSah();
     const t = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { metode: "QRIS", diterimaRp: null })).json()).transaksi;
     expect(t).toMatchObject({ status: "MENUNGGU_VERIFIKASI", diterimaRp: null, kembalianRp: null, totalRp: 99_000 });
+    // Barang ditahan sampai Admin memverifikasi mutasi (N39); pesanan tunai langsung selesai.
+    await transaksi(sesi.id, { metode: "TUNAI", diterimaRp: 100_000 });
+    const { rows } = await sql<{ metode: string; status: string }>`
+      SELECT b.metode, p.status FROM pesanan p JOIN pembayaran b ON b.pesanan_id = p.id ORDER BY b.metode`.execute(db);
+    expect(rows).toEqual([
+      { metode: "QRIS", status: "MENUNGGU_PELUNASAN" },
+      { metode: "TUNAI", status: "SELESAI" },
+    ]);
   });
 
   it("uang kurang, di bawah MOQ, dan produk bukan kasir ditolak", async () => {
