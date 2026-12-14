@@ -145,10 +145,16 @@ test("dibuka dari tautan langsung: jejak lokasi membawa ke layar induk", async (
   await expect(page.getByRole("heading", { level: 1, name: "Pesanan" })).toBeVisible();
 });
 
-test("halaman awal dialihkan ke Beranda dan alamat tak dikenal memberi layar tidak ditemukan", async ({ page }) => {
+test("halaman publik menyediakan akses toko dan Office", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/beranda$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Beranda" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Teknologi");
+  await expect(page.locator('header a[href="/masuk"]').first()).toBeVisible();
+  await expect(page.locator('header a[href="/toko"]').first()).toBeVisible();
+  await page.getByRole("button", { name: "Office", exact: true }).click();
+  await expect(page.getByRole("img", { name: "Daftar pesanan Office" })).toBeVisible();
+});
+
+test("alamat pesanan tak dikenal memberi layar tidak ditemukan", async ({ page }) => {
   await page.goto("/pesanan/BUKAN-NOMOR");
   await expect(page.getByRole("heading", { name: "Pesanan tidak ditemukan" })).toBeVisible();
 });

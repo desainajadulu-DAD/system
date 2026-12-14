@@ -46,13 +46,13 @@ it("mengelompokkan kunci penyiapan per 4 huruf", () => {
 
 describe("jalur yang wajib sesi web", () => {
   it("menjaga halaman web manajemen", () => {
-    for (const jalur of ["/", "/beranda", "/katalog/P01", "/toko-online/pengaturan", "/galeri-komponen", "/tokoh"]) {
+    for (const jalur of ["/beranda", "/katalog/P01", "/toko-online/pengaturan", "/galeri-komponen", "/tokoh"]) {
       expect(perluSesiWeb(jalur), jalur).toBe(true);
     }
   });
 
   it("membiarkan halaman masuk, toko, tautan status, API, dan berkas statis", () => {
-    for (const jalur of ["/masuk", "/toko", "/toko/produk/P01", "/s/ABC123", "/api/v1/sesi", "/_next/static/a.js", "/favicon.ico"]) {
+    for (const jalur of ["/", "/masuk", "/toko", "/toko/produk/P01", "/s/ABC123", "/api/v1/sesi", "/_next/static/a.js", "/favicon.ico"]) {
       expect(perluSesiWeb(jalur), jalur).toBe(false);
     }
   });
