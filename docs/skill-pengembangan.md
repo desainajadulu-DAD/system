@@ -33,6 +33,7 @@ Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 7 Desember 20
 | 16 | Unslop Anything | `erkamyaman/unslop-anything` (satu skill saja, commit `4282ec5`) | ±3,5 ribu | Meninjau dan memperbaiki tampilan yang terlihat generik/buatan AI di Jetpack Compose dan Next.js: tata letak terasa asli Android, hierarki jelas, keadaan kosong/gagal jujur, aksesibilitas. Perintah `review`, `treat`, `scan` | Desain UI/UX dan setiap tinjauan layar (Frontend) |
 | 16b | OpenUI | `thesysdev/skills` (satu skill: `openui`, commit `e900a62`) | — | Antarmuka generatif: jawaban model tampil sebagai kartu, tabel, dan grafik lewat OpenUI Lang dan OpenUI Gateway | Fitur asisten AI di web manajemen (`server/`) |
 | 16a | **Keputusan Mandiri** | `.claude/skills/keputusan-mandiri/` (di repo ini) | — | Claude memutuskan sendiri pilihan teknis dan desain, mencatatnya, dan hanya bertanya untuk angka bisnis, uang, hak akses, biaya, data pribadi, dan tindakan yang sulit dibatalkan. Dibuat sendiri karena skill "autopilot" di GitHub (mis. `donnfelker/loop-skills`, `buildproven/agent-kit`) memakai hook yang melewati izin atau lisensinya tidak jelas | Semua tahap |
+| 16c | **Stitch + Stitch Agent** (wajib untuk desain UI, N46) | Google Stitch, server MCP `https://stitch.googleapis.com/mcp` | — | Merancang layar Android dan web dari prompt, lalu menyempurnakannya dengan Stitch Agent; hasil disimpan di `docs/desain/stitch/` | Setiap desain layar baru atau rancang ulang |
 
 Catatan lisensi:
 
@@ -103,6 +104,16 @@ Setelah memperbarui, baca perubahan isi skill dan periksa lisensinya sebelum di-
 ```bash
 npx skills add <pemilik/repo> --skill <nama-skill> -a claude-code -y
 ```
+
+### Server MCP Stitch (wajib untuk desain UI)
+
+Pasang sekali per komputer atau lingkungan; kunci API diisi sendiri oleh Owner dan **tidak pernah ditulis di repositori**:
+
+```bash
+claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: <KUNCI_API_STITCH>"
+```
+
+Periksa dengan `claude mcp list` (status harus *Connected*). Alat Stitch baru terbaca di sesi Claude Code berikutnya. Bila kunci pernah terlihat di percakapan atau log, ganti (rotasi) kunci di konsol Google.
 
 ## Skill yang ditunda
 
