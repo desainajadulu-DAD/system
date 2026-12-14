@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,7 +41,6 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.Penawaran
 import id.desainajadulu.core.data.penawaran.PenawaranRepository
-import id.desainajadulu.core.data.penawaran.PersetujuanPenawaran
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.DialogBuangPerubahan
@@ -58,9 +58,6 @@ const val TAG_SIMPAN_PENAWARAN = "penawaran-simpan"
 const val TAG_KIRIM_PENAWARAN = "penawaran-kirim"
 const val TAG_VERSI_BARU = "penawaran-versi-baru"
 const val TAG_PRATINJAU = "penawaran-pratinjau"
-
-private const val STATUS_MENUNGGU = "MENUNGGU"
-private const val STATUS_DITOLAK = "DITOLAK"
 
 /**
  * Penyusun penawaran (F-031; PNW-01 sampai PNW-05; desain Stitch `docs/desain/stitch/TASK-039.md`).
@@ -98,18 +95,7 @@ fun LayarPenawaran(
                     ?: stringResource(R.string.penawaran_judul_baru),
                 onKembali = kembali
             )
-            when {
-                keadaan.memuat -> KerangkaMemuat(Modifier.padding(TokenDad.Jarak.j4), jumlahBaris = 6)
-                keadaan.galatMuat != null -> LayarGalat(
-                    judul = stringResource(R.string.penawaran_galat_muat),
-                    keterangan = pesanGalat(checkNotNull(keadaan.galatMuat)),
-                    onCobaLagi = model::muat
-                )
-                else -> {
-                    IsiPenawaran(keadaan, model, bolehKelola, Modifier.weight(1f))
-                    BilahAksiPenawaran(keadaan, model, bolehKelola, onPratinjau = { pratinjau = true })
-                }
-            }
+            BadanPenawaran(keadaan, model, bolehKelola, onPratinjau = { pratinjau = true })
         }
         HostSnackbarDad(snackbar, Modifier.align(Alignment.BottomCenter))
     }
@@ -127,6 +113,27 @@ fun LayarPenawaran(
             },
             onBatal = { dialogKeluar = false }
         )
+    }
+}
+
+@Composable
+private fun ColumnScope.BadanPenawaran(
+    keadaan: KeadaanPenawaran,
+    model: PenawaranViewModel,
+    bolehKelola: Boolean,
+    onPratinjau: () -> Unit
+) {
+    when {
+        keadaan.memuat -> KerangkaMemuat(Modifier.padding(TokenDad.Jarak.j4), jumlahBaris = 6)
+        keadaan.galatMuat != null -> LayarGalat(
+            judul = stringResource(R.string.penawaran_galat_muat),
+            keterangan = pesanGalat(checkNotNull(keadaan.galatMuat)),
+            onCobaLagi = model::muat
+        )
+        else -> {
+            IsiPenawaran(keadaan, model, bolehKelola, Modifier.weight(1f))
+            BilahAksiPenawaran(keadaan, model, bolehKelola, onPratinjau = onPratinjau)
+        }
     }
 }
 
@@ -229,26 +236,6 @@ private fun KepalaPenawaran(keadaan: KeadaanPenawaran) {
             p?.persetujuan?.forEach { ChipPersetujuan(it) }
         }
     }
-}
-
-@Composable
-private fun ChipPersetujuan(a: PersetujuanPenawaran) {
-    val teks = when (a.status) {
-        STATUS_MENUNGGU -> stringResource(
-            R.string.penawaran_persetujuan_menunggu,
-            labelPeran(a.menungguPeran)
-        )
-        STATUS_DITOLAK -> stringResource(R.string.penawaran_persetujuan_ditolak, a.alasanDitolak.orEmpty())
-        else -> stringResource(R.string.penawaran_persetujuan_disetujui)
-    }
-    AssistChip(onClick = {}, label = { Text("${a.nomor} · $teks") })
-}
-
-@Composable
-private fun labelPeran(peran: String?): String = when (peran) {
-    "OWNER" -> stringResource(R.string.penawaran_peran_owner)
-    "MANAGER" -> stringResource(R.string.penawaran_peran_manager)
-    else -> peran.orEmpty()
 }
 
 @Composable

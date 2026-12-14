@@ -19,6 +19,8 @@ import kotlinx.serialization.KSerializer
  *
  * [skenario] mengunci jawaban per endpoint untuk tes, misalnya `mapOf("detailPenawaran" to "disetujui-internal")`.
  */
+// Tujuh endpoint kontrak ditambah pembantu penyusun respons; dipecah hanya akan menyebar keadaan bersama.
+@Suppress("TooManyFunctions")
 class FakePenawaranRepository(
     private val pembaca: PembacaContoh = PembacaContoh(),
     private val skenario: Map<String, String> = emptyMap(),
@@ -86,7 +88,9 @@ class FakePenawaranRepository(
     override suspend fun buatPenawaran(permintaan: PermintaanBuatPenawaran): HasilData<ResponsPenawaran> {
         galatTerkunci(BUAT, ResponsPenawaran.serializer())?.let { return it }
         return synchronized(kunci) {
-            val asal = inquiry[permintaan.inquiryId] ?: return@synchronized tidakDitemukan(DETAIL, ResponsPenawaran.serializer())
+            val asal =
+                inquiry[permintaan.inquiryId]
+                    ?: return@synchronized tidakDitemukan(DETAIL, ResponsPenawaran.serializer())
             val urut = berikutnya()
             val waktu = sekarang()
             val baru = susun(
@@ -261,7 +265,14 @@ class FakePenawaranRepository(
             diskon == null -> emptyList()
             lamaDiskon != null && diskonLamaRp == diskon.nominalRp -> listOf(lamaDiskon)
             else -> listOf(
-                PersetujuanPenawaran("apv-$id-$versiData", "APV-DEMO-$versiData", JENIS_DISKON, "MENUNGGU", "MANAGER", null)
+                PersetujuanPenawaran(
+                    "apv-$id-$versiData",
+                    "APV-DEMO-$versiData",
+                    JENIS_DISKON,
+                    "MENUNGGU",
+                    "MANAGER",
+                    null
+                )
             )
         }
     }

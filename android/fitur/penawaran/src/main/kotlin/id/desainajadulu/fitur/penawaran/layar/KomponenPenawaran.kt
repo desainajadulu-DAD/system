@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,19 +31,13 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import id.desainajadulu.core.data.HasilData
-import id.desainajadulu.core.data.KodeGalatKlien
-import id.desainajadulu.core.data.penawaran.JalurPenawaran
-import id.desainajadulu.core.data.penawaran.StatusPenawaran
+import id.desainajadulu.core.data.penawaran.PersetujuanPenawaran
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.TombolTeks
-import id.desainajadulu.core.umum.LocaleIndonesia
 import id.desainajadulu.fitur.penawaran.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 
 /** Mengalirkan isi kolom teks ke ViewModel; isi awal tidak dihitung sebagai perubahan. */
 @Composable
@@ -145,4 +140,27 @@ internal fun KolomTanggal(
             dismissButton = { TombolTeks(teks = stringResource(R.string.batal), onKlik = { terbuka = false }) }
         ) { DatePicker(state = status) }
     }
+}
+
+private const val STATUS_MENUNGGU = "MENUNGGU"
+private const val STATUS_DITOLAK = "DITOLAK"
+
+@Composable
+internal fun ChipPersetujuan(a: PersetujuanPenawaran) {
+    val teks = when (a.status) {
+        STATUS_MENUNGGU -> stringResource(
+            R.string.penawaran_persetujuan_menunggu,
+            labelPeran(a.menungguPeran)
+        )
+        STATUS_DITOLAK -> stringResource(R.string.penawaran_persetujuan_ditolak, a.alasanDitolak.orEmpty())
+        else -> stringResource(R.string.penawaran_persetujuan_disetujui)
+    }
+    AssistChip(onClick = {}, label = { Text("${a.nomor} · $teks") })
+}
+
+@Composable
+private fun labelPeran(peran: String?): String = when (peran) {
+    "OWNER" -> stringResource(R.string.penawaran_peran_owner)
+    "MANAGER" -> stringResource(R.string.penawaran_peran_manager)
+    else -> peran.orEmpty()
 }

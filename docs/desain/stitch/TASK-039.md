@@ -34,3 +34,17 @@ Dibuat 14 Desember 2026 dengan **Stitch** dan **Stitch Agent** (keputusan N46) l
 | Angka contoh | Diambil dengan label DEMO | Harga belum disetujui Owner; tidak boleh tampak seperti harga resmi |
 
 Persetujuan Owner atas desain ini dicatat di pull request TASK-039.
+
+## Hasil Compose (data contoh DEMO)
+
+Tangkapan layar dari tes Robolectric `TampilanPenawaranTest` (411×891 dp), disimpan di `TASK-039/compose/`:
+
+| Layar | Berkas |
+|---|---|
+| Inquiry langkah 1, 2, 3 | `inquiry-1-pelanggan.webp`, `inquiry-2-kebutuhan.webp`, `inquiry-3-item.webp` |
+| Penawaran baru dari inquiry (harga dan termin belum diisi) | `penawaran-baru.webp` |
+| Penawaran menunggu persetujuan Owner, terang dan gelap | `penawaran-menunggu.webp`, `penawaran-menunggu-gelap.webp` |
+| Pratinjau dokumen | `penawaran-pratinjau.webp` |
+| Tampilan Manager (hanya baca) | `penawaran-manager.webp` |
+
+Keputusan penerapan dicatat di N47 (`docs/keputusan-terbuka.md`).

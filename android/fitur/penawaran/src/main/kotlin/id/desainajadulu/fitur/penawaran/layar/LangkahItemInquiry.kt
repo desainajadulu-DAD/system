@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.katalog.DetailProduk
 import id.desainajadulu.core.data.katalog.HasilKalkulator
 import id.desainajadulu.core.data.katalog.MasukanKalkulator
+import id.desainajadulu.core.data.katalog.VarianProduk
 import id.desainajadulu.core.data.katalog.dihitungDariLuas
 import id.desainajadulu.core.data.katalog.hitungHarga
 import id.desainajadulu.core.data.penawaran.DrafItemInquiry
@@ -195,12 +196,7 @@ private fun IsianItem(produk: DetailProduk?, jalurBoleh: List<String>, onTambah:
     val jumlah = rememberTextFieldState("1")
     val satuan = rememberTextFieldState(if (perLuas) SATUAN_BAWAAN else p?.satuanJual?.lowercase() ?: SATUAN_BAWAAN)
     val catatan = rememberTextFieldState()
-    val angka =
-        AngkaItem(
-            lebar.text.toString().toIntOrNull(),
-            tinggi.text.toString().toIntOrNull(),
-            jumlah.text.toString().toIntOrNull()
-        )
+    val angka = AngkaItem(angkaDari(lebar.text), angkaDari(tinggi.text), angkaDari(jumlah.text))
     val galat =
         periksaItem(deskripsi.text.toString(), angka.jumlah, satuan.text.toString(), perLuas, angka.lebar, angka.tinggi)
             ?: GalatIsian.WAJIB.takeIf { jalur == null || (p != null && idVarian == null) }
@@ -209,26 +205,14 @@ private fun IsianItem(produk: DetailProduk?, jalurBoleh: List<String>, onTambah:
         Modifier.heightIn(max = TINGGI_LEMBAR_MAKS).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
     ) {
-        if (p == null && jalurBoleh.size > 1) {
-            PilihanChip(
-                judul = stringResource(R.string.inquiry_jalur),
-                kode = jalurBoleh,
-                terpilih = setOfNotNull(jalur),
-                label = { labelJalur(it) },
-                galat = null,
-                onPilih = { jalur = it }
-            )
-        }
-        if (varianAktif.size > 1) {
-            PilihanChip(
-                judul = stringResource(R.string.inquiry_varian),
-                kode = varianAktif.map { it.id },
-                terpilih = setOfNotNull(idVarian),
-                label = { id -> varianAktif.first { it.id == id }.nama },
-                galat = null,
-                onPilih = { idVarian = it }
-            )
-        }
+        PilihanJalurVarian(
+            jalurBoleh = jalurBoleh.takeIf { p == null }.orEmpty(),
+            jalur = jalur,
+            onJalur = { jalur = it },
+            varian = varianAktif,
+            idVarian = idVarian,
+            onVarian = { idVarian = it }
+        )
         KolomTeks(status = deskripsi, label = stringResource(R.string.inquiry_deskripsi_item))
         KolomAngkaItem(lebar, tinggi, jumlah, satuan)
         KolomTeks(status = catatan, label = stringResource(R.string.inquiry_catatan_item), satuBaris = false)
@@ -240,17 +224,14 @@ private fun IsianItem(produk: DetailProduk?, jalurBoleh: List<String>, onTambah:
                 dicoba = true
                 if (galat == null) {
                     onTambah(
-                        DrafItemInquiry(
-                            kunci = 0,
-                            jalur = checkNotNull(jalur),
-                            kodeProduk = p?.kode,
-                            idVarian = idVarian.takeIf { p != null },
-                            deskripsi = deskripsi.text.toString().trim(),
-                            lebarCm = angka.lebar.takeIf { angka.adaUkuran },
-                            tinggiCm = angka.tinggi.takeIf { angka.adaUkuran },
-                            jumlah = checkNotNull(angka.jumlah),
-                            satuan = satuan.text.toString().trim(),
-                            catatan = catatan.text.toString().trim()
+                        itemDari(
+                            checkNotNull(jalur),
+                            p?.kode,
+                            idVarian,
+                            deskripsi.text,
+                            angka,
+                            satuan.text,
+                            catatan.text
                         )
                     )
                 }
@@ -259,6 +240,62 @@ private fun IsianItem(produk: DetailProduk?, jalurBoleh: List<String>, onTambah:
         )
     }
 }
+
+/** Pilihan jalur (hanya item custom di inquiry gabungan) dan varian produk; disembunyikan bila cuma satu. */
+@Composable
+private fun PilihanJalurVarian(
+    jalurBoleh: List<String>,
+    jalur: String?,
+    onJalur: (String) -> Unit,
+    varian: List<VarianProduk>,
+    idVarian: String?,
+    onVarian: (String) -> Unit
+) {
+    if (jalurBoleh.size > 1) {
+        PilihanChip(
+            judul = stringResource(R.string.inquiry_jalur),
+            kode = jalurBoleh,
+            terpilih = setOfNotNull(jalur),
+            label = { labelJalur(it) },
+            galat = null,
+            onPilih = onJalur
+        )
+    }
+    if (varian.size > 1) {
+        PilihanChip(
+            judul = stringResource(R.string.inquiry_varian),
+            kode = varian.map { it.id },
+            terpilih = setOfNotNull(idVarian),
+            label = { id -> varian.first { it.id == id }.nama },
+            galat = null,
+            onPilih = onVarian
+        )
+    }
+}
+
+@Suppress("LongParameterList")
+private fun itemDari(
+    jalur: String,
+    kodeProduk: String?,
+    idVarian: String?,
+    deskripsi: CharSequence,
+    angka: AngkaItem,
+    satuan: CharSequence,
+    catatan: CharSequence
+) = DrafItemInquiry(
+    kunci = 0,
+    jalur = jalur,
+    kodeProduk = kodeProduk,
+    idVarian = idVarian.takeIf { kodeProduk != null },
+    deskripsi = deskripsi.toString().trim(),
+    lebarCm = angka.lebar.takeIf { angka.adaUkuran },
+    tinggiCm = angka.tinggi.takeIf { angka.adaUkuran },
+    jumlah = checkNotNull(angka.jumlah),
+    satuan = satuan.toString().trim(),
+    catatan = catatan.toString().trim()
+)
+
+private fun angkaDari(teks: CharSequence): Int? = teks.toString().toIntOrNull()
 
 private data class AngkaItem(val lebar: Int?, val tinggi: Int?, val jumlah: Int?) {
     val adaUkuran: Boolean get() = (lebar ?: 0) >= 1 && (tinggi ?: 0) >= 1

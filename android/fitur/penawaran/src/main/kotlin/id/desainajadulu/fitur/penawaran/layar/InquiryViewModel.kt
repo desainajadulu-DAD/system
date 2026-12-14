@@ -279,10 +279,11 @@ internal fun jadwalSurvei(tanggal: String, jam: String): String = "${tanggal}T${
 internal fun permintaanDari(d: DrafInquiry): PermintaanBuatInquiry? {
     val p = d.pelanggan
     val kanal = d.kanal
-    val kunci = d.kunciIdempotensi
     val survei = d.perluSurvei && JalurPenawaran.PROYEK in d.jalur
     val tanggal = d.tanggalSurvei
-    if (p == null || kanal == null || kunci == null || (survei && tanggal == null)) return null
+    // Survei tanpa tanggal belum boleh dikirim; diperlakukan sama dengan kunci yang belum ada.
+    val kunci = d.kunciIdempotensi?.takeIf { !survei || tanggal != null }
+    if (p == null || kanal == null || kunci == null) return null
     return PermintaanBuatInquiry(
         kunciIdempotensi = kunci,
         pelangganId = p.id,
