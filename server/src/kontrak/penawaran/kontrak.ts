@@ -8,6 +8,9 @@ import contohBuatInquiryBerhasil from "./contoh/buat-inquiry-berhasil.json";
 import contohBuatInquiryPermintaan from "./contoh/buat-inquiry-permintaan.json";
 import contohBuatPenawaranBerhasil from "./contoh/buat-penawaran-berhasil.json";
 import contohBuatPenawaranPermintaan from "./contoh/buat-penawaran-permintaan.json";
+import contohDaftarBerhasil from "./contoh/daftar-berhasil.json";
+import contohDaftarKosong from "./contoh/daftar-kosong.json";
+import contohDaftarPermintaan from "./contoh/daftar-permintaan.json";
 import contohDetailBerhasil from "./contoh/detail-berhasil.json";
 import contohDetailDisetujuiInternal from "./contoh/detail-disetujui-internal.json";
 import contohDetailInquiryBerhasil from "./contoh/detail-inquiry-berhasil.json";
@@ -392,6 +395,54 @@ export const skemaPenawaran = z
 const skemaResponsPenawaran = z.object({ penawaran: skemaPenawaran }).strict();
 
 // ---------------------------------------------------------------------------------------------
+// Daftar penawaran (web manajemen, TASK-042a)
+// ---------------------------------------------------------------------------------------------
+
+/** Satu baris daftar: versi terbaru tiap penawaran. `id` adalah id versi, sama dengan yang dibuka `detailPenawaran`. */
+export const skemaRingkasPenawaran = z
+  .object({
+    id: z.string().min(1),
+    nomor: z.string().min(1),
+    versi: z.int().min(1),
+    status: skemaStatusPenawaran,
+    inquiry: z.object({ id: z.string().min(1), nomor: z.string().min(1) }).strict(),
+    pelanggan: skemaRingkasPelanggan,
+    /** Jalur yang dimuat baris penawaran; dua jalur berarti penawaran gabungan. */
+    jalur: z.array(skemaJalur).min(1).max(2),
+    totalRp: skemaRupiah,
+    berlakuSampai: skemaTanggal.nullable(),
+    /** Pesanan yang sudah dibuat dari penawaran ini; `null` bila belum. */
+    pesanan: z.object({ id: z.string().min(1), nomor: z.string().min(1) }).strict().nullable(),
+    diubahPada: skemaWaktu,
+  })
+  .strict()
+  .refine((p) => new Set(p.jalur).size === p.jalur.length, { error: "Jalur tidak boleh ganda." })
+  .refine((p) => p.pesanan === null || p.status === "DISETUJUI", { error: "Pesanan hanya ada untuk penawaran yang disetujui." });
+
+export const skemaKueriDaftarPenawaran = z
+  .object({
+    /** Tanpa status: semua penawaran. */
+    status: skemaStatusPenawaran.optional(),
+    /** Penawaran yang punya baris di jalur ini, termasuk penawaran gabungan. */
+    jalur: skemaJalur.optional(),
+    cari: z.string().trim().min(1).max(100).optional(),
+    kursor: z.string().min(1).max(200).optional(),
+  })
+  .strict();
+
+export const skemaResponsDaftarPenawaran = z
+  .object({
+    penawaran: z.array(skemaRingkasPenawaran),
+    /** Kursor halaman berikutnya; `null` bila sudah habis. */
+    kursorBerikutnya: z.string().min(1).nullable(),
+  })
+  .strict();
+
+export type RingkasPenawaran = z.infer<typeof skemaRingkasPenawaran>;
+export type KueriDaftarPenawaran = z.infer<typeof skemaKueriDaftarPenawaran>;
+export type ResponsDaftarPenawaran = z.infer<typeof skemaResponsDaftarPenawaran>;
+
+// ---------------------------------------------------------------------------------------------
 // Endpoint
 // ---------------------------------------------------------------------------------------------
 
@@ -478,6 +529,22 @@ export const endpointBuatPenawaran = {
     { nama: "berhasil", jenis: "berhasil", berkas: "buat-penawaran-berhasil.json", data: contohBuatPenawaranBerhasil },
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPenawaran>;
+
+/** GET /api/v1/penawaran — daftar penawaran (versi terbaru), terbaru diubah lebih dulu, dengan saringan dan kursor. */
+export const endpointDaftarPenawaran = {
+  id: "daftarPenawaran",
+  metode: "GET",
+  jalur: "/api/v1/penawaran",
+  ringkasan: "Daftar penawaran dengan saringan",
+  kueri: skemaKueriDaftarPenawaran,
+  respons: { status: 200, deskripsi: "Penawaran sesuai saringan, terbaru diubah lebih dulu", skema: skemaResponsDaftarPenawaran },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "daftar-permintaan.json", data: contohDaftarPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "daftar-berhasil.json", data: contohDaftarBerhasil },
+    { nama: "kosong", jenis: "berhasil", berkas: "daftar-kosong.json", data: contohDaftarKosong },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsDaftarPenawaran>;
 
 /** GET /api/v1/penawaran/{id} — rincian satu versi penawaran. */
 export const endpointDetailPenawaran = {
@@ -574,6 +641,7 @@ export const kontrakPenawaran: KontrakModul = {
     endpointUbahInquiry,
     endpointTugaskanSurvei,
     endpointBuatPenawaran,
+    endpointDaftarPenawaran,
     endpointDetailPenawaran,
     endpointUbahPenawaran,
     endpointKirimPenawaran,

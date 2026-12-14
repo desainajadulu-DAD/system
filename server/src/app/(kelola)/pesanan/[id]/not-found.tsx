@@ -8,7 +8,7 @@ export default function PesananTidakDitemukan(): ReactNode {
     <LayarKosong
       ikon="pesanan"
       judul="Pesanan tidak ditemukan"
-      penjelasan="Nomor pesanan ini tidak ada atau sudah tidak bisa dibuka. Periksa kembali tautannya."
+      penjelasan="Pesanan ini tidak ada atau sudah tidak bisa dibuka. Periksa kembali tautannya."
       aksi={
         <Link href="/pesanan" className={gaya.tautanAksi}>
           Ke daftar pesanan

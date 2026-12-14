@@ -1,44 +1,49 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { ChipStatus, Lencana } from "@/komponen/Kartu";
-import { LABEL_JALUR, terlambat, type PesananContoh } from "./_data/pesanan-contoh";
+import { teksRupiah } from "@/komponen/format-rupiah";
+import type { RingkasPesanan } from "@/kontrak/pesanan/kontrak";
+import { hariTerlambat, LABEL_JALUR_PESANAN, tanggalIndonesia } from "./_data/label-pesanan";
 import gaya from "./pesanan.module.css";
 
-const formatTanggal = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-
-/** `2026-12-08` menjadi `8 Des 2026`. */
-export function tanggalIndonesia(tanggal: string): string {
-  return formatTanggal.format(new Date(`${tanggal}T00:00:00Z`));
-}
-
-/** Tenggat dengan tanda Terlambat (PSN-05). */
-export function Tenggat({ pesanan, hariIni }: { pesanan: PesananContoh; hariIni: string }): ReactNode {
+/** Tenggat dengan tanda terlambat dari server (PSN-05) dan jumlah harinya. */
+export function Tenggat({ tenggat, terlambat, hariIni }: { tenggat: string | null; terlambat: boolean; hariIni: string }): ReactNode {
+  if (tenggat === null) return <span className={gaya.samar}>Belum dijadwalkan</span>;
+  const hari = hariTerlambat(tenggat, hariIni);
   return (
     <span className={gaya.tenggat}>
-      <time dateTime={pesanan.tenggat}>{tanggalIndonesia(pesanan.tenggat)}</time>
-      {terlambat(pesanan, hariIni) ? <Lencana>Terlambat</Lencana> : null}
+      <time dateTime={tenggat}>{tanggalIndonesia(tenggat)}</time>
+      {terlambat ? <Lencana>{hari > 0 ? `Terlambat ${String(hari)} hari` : "Terlambat"}</Lencana> : null}
     </span>
   );
 }
 
-/** Rincian ringkas pesanan contoh, dipakai di side sheet dan layar detail. */
-export function RincianPesanan({ pesanan, hariIni }: { pesanan: PesananContoh; hariIni: string }): ReactNode {
+/** Rincian ringkas satu pesanan, dipakai di lembar samping daftar. */
+export function RincianPesanan({ pesanan, hariIni }: { pesanan: RingkasPesanan; hariIni: string }): ReactNode {
   return (
     <dl className={gaya.rincian}>
+      <dt>Judul</dt>
+      <dd>{pesanan.judul}</dd>
       <dt>Pelanggan</dt>
-      <dd>{pesanan.pelanggan}</dd>
-      <dt>Produk</dt>
-      <dd>{pesanan.produk}</dd>
+      <dd>{pesanan.pelanggan.nama}</dd>
       <dt>Jalur</dt>
-      <dd>{LABEL_JALUR[pesanan.jalur]}</dd>
+      <dd>{LABEL_JALUR_PESANAN[pesanan.jalur]}</dd>
       <dt>Status</dt>
       <dd>
         <ChipStatus status={pesanan.status} />
       </dd>
       <dt>Tenggat</dt>
       <dd>
-        <Tenggat pesanan={pesanan} hariIni={hariIni} />
+        <Tenggat tenggat={pesanan.tenggat} terlambat={pesanan.terlambat} hariIni={hariIni} />
       </dd>
+      <dt>Penanggung jawab</dt>
+      <dd>{pesanan.penanggungJawab?.nama ?? "Belum ditentukan"}</dd>
+      {pesanan.pembayaran === null ? null : (
+        <>
+          <dt>Sisa tagihan</dt>
+          <dd className={gaya.angka}>{teksRupiah(pesanan.pembayaran.sisaRp)}</dd>
+        </>
+      )}
     </dl>
   );
 }

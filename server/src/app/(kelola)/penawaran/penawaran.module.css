@@ -1,0 +1,319 @@
+/* Gaya layar Penawaran (TASK-042a). Pola sama dengan layar Pesanan; hanya token var(--dad-…). */
+
+.formSaring {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) repeat(2, minmax(160px, 1fr)) auto;
+  align-items: end;
+  gap: var(--dad-jarak-3);
+  margin-bottom: var(--dad-jarak-3);
+}
+
+@media (max-width: 1100px) {
+  .formSaring {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.aksiSaring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dad-jarak-3);
+}
+
+.samar {
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.nomor {
+  white-space: nowrap;
+  color: var(--dad-warna-tautan);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+}
+
+.nomor:hover {
+  text-decoration: underline;
+}
+
+.judulBaris {
+  display: block;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.baris2 {
+  display: block;
+  color: var(--dad-warna-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.lencanaJalur {
+  display: inline-block;
+  padding: 2px var(--dad-jarak-2);
+  border-radius: 999px;
+  background: var(--dad-warna-surface-container-high);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.angka {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.halaman {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--dad-jarak-4);
+}
+
+
+.kepalaDetail {
+  margin-bottom: var(--dad-jarak-4);
+}
+
+.barisLencana {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin-block: var(--dad-jarak-2);
+}
+
+.faktaKepala {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-3) var(--dad-jarak-6);
+  margin: 0;
+}
+
+.faktaKepala dt {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.faktaKepala dd {
+  margin: 0;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tataDetail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: var(--dad-jarak-4);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .tataDetail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kolomUtama,
+.kolomSamping {
+  display: grid;
+  gap: var(--dad-jarak-4);
+}
+
+@media (min-width: 1001px) {
+  .kolomSamping {
+    position: sticky;
+    top: var(--dad-jarak-4);
+  }
+}
+
+.judulKartu {
+  margin: 0 0 var(--dad-jarak-3);
+  font-size: 1.125rem;
+}
+
+.tabelItem {
+  inline-size: 100%;
+  margin-top: var(--dad-jarak-2);
+  border-collapse: collapse;
+}
+
+.tabelItem th,
+.tabelItem td {
+  padding: var(--dad-jarak-2);
+  border-bottom: 1px solid var(--dad-warna-outline-variant);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tabelItem th {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tersembunyi {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.daftarTindakan {
+  display: grid;
+  gap: var(--dad-jarak-3);
+}
+
+.pesanGalat {
+  margin: 0;
+  color: var(--dad-warna-error);
+}
+
+.daftarTindakan > *,
+.daftarTindakan button {
+  inline-size: 100%;
+}
+
+.lewat {
+  color: var(--dad-warna-error);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.pemilihVersi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2);
+  margin-block: var(--dad-jarak-2) var(--dad-jarak-3);
+}
+
+.tabVersi {
+  padding: var(--dad-jarak-1) var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: 999px;
+  color: var(--dad-warna-on-surface-variant);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.tabVersi[aria-current="page"] {
+  border-color: var(--dad-warna-primary);
+  background: var(--dad-warna-secondary-container);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.daftarTermin {
+  display: grid;
+  gap: var(--dad-jarak-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: termin;
+}
+
+.daftarTermin li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--dad-jarak-4);
+  padding-bottom: var(--dad-jarak-3);
+  border-bottom: 1px solid var(--dad-warna-outline-variant);
+}
+
+.daftarTermin li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.kananTermin {
+  text-align: end;
+}
+
+.ketentuan {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--dad-jarak-2) var(--dad-jarak-4);
+  margin: 0;
+}
+
+.ketentuan > div {
+  display: contents;
+}
+
+.ketentuan dt {
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.ketentuan dd {
+  margin: 0;
+}
+
+.angkaRingkas {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--dad-jarak-2) var(--dad-jarak-3);
+  margin: 0 0 var(--dad-jarak-2);
+}
+
+.angkaRingkas dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.diskon {
+  color: var(--dad-warna-error);
+}
+
+.total {
+  padding-top: var(--dad-jarak-2);
+  border-top: 1px solid var(--dad-warna-outline-variant);
+  color: var(--dad-warna-primary);
+  font-size: 1.25rem;
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tombolTautan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  border: 1px solid var(--dad-warna-secondary);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+}
+
+.tombolTautan:focus-visible,
+.tabVersi:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.tautanPesanan {
+  color: var(--dad-warna-tautan);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.kotakTautan {
+  margin: 0;
+  padding: var(--dad-jarak-2);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.catatanVersi {
+  margin: 0;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.formDialog {
+  display: grid;
+  gap: var(--dad-jarak-3);
+  margin-block: var(--dad-jarak-3);
+}
+
+.waktu {
+  color: var(--dad-warna-on-surface-variant);
+  white-space: nowrap;
+}

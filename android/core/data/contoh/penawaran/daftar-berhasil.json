@@ -1,0 +1,164 @@
+{
+  "penawaran": [
+    {
+      "id": "pnw-contoh-12",
+      "nomor": "PNW-2026-0012",
+      "versi": 1,
+      "status": "MENUNGGU_PERSETUJUAN_INTERNAL",
+      "inquiry": {
+        "id": "inq-contoh-31",
+        "nomor": "INQ-2026-0031"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-31",
+        "nama": "Sari Wulandari",
+        "namaUsaha": "Kedai Kopi Sari"
+      },
+      "jalur": [
+        "CETAK",
+        "PROYEK"
+      ],
+      "totalRp": 7245000,
+      "berlakuSampai": "2026-12-28",
+      "pesanan": null,
+      "diubahPada": "2026-12-14T10:05:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-11",
+      "nomor": "PNW-2026-0011",
+      "versi": 2,
+      "status": "TERKIRIM",
+      "inquiry": {
+        "id": "inq-contoh-30",
+        "nomor": "INQ-2026-0030"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-30",
+        "nama": "Budi Santoso (DEMO)",
+        "namaUsaha": "Bengkel Budi (DEMO)"
+      },
+      "jalur": [
+        "PROYEK"
+      ],
+      "totalRp": 12500000,
+      "berlakuSampai": "2026-12-20",
+      "pesanan": null,
+      "diubahPada": "2026-12-13T16:40:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-10",
+      "nomor": "PNW-2026-0010",
+      "versi": 1,
+      "status": "DISETUJUI",
+      "inquiry": {
+        "id": "inq-contoh-29",
+        "nomor": "INQ-2026-0029"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-29",
+        "nama": "Dewi Lestari (DEMO)",
+        "namaUsaha": null
+      },
+      "jalur": [
+        "CETAK"
+      ],
+      "totalRp": 850000,
+      "berlakuSampai": "2026-12-18",
+      "pesanan": {
+        "id": "psn-demo-0004",
+        "nomor": "PSN-DEMO-0004"
+      },
+      "diubahPada": "2026-12-12T09:15:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-09",
+      "nomor": "PNW-2026-0009",
+      "versi": 1,
+      "status": "DRAF",
+      "inquiry": {
+        "id": "inq-contoh-28",
+        "nomor": "INQ-2026-0028"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-28",
+        "nama": "Rina Kartika (DEMO)",
+        "namaUsaha": "Toko Rina (DEMO)"
+      },
+      "jalur": [
+        "CETAK"
+      ],
+      "totalRp": 420000,
+      "berlakuSampai": "2026-12-31",
+      "pesanan": null,
+      "diubahPada": "2026-12-11T14:00:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-08",
+      "nomor": "PNW-2026-0008",
+      "versi": 3,
+      "status": "DITOLAK",
+      "inquiry": {
+        "id": "inq-contoh-27",
+        "nomor": "INQ-2026-0027"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-27",
+        "nama": "Hendra Wijaya (DEMO)",
+        "namaUsaha": "CV Maju (DEMO)"
+      },
+      "jalur": [
+        "PROYEK"
+      ],
+      "totalRp": 9800000,
+      "berlakuSampai": "2026-12-15",
+      "pesanan": null,
+      "diubahPada": "2026-12-10T11:20:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-07",
+      "nomor": "PNW-2026-0007",
+      "versi": 1,
+      "status": "KEDALUWARSA",
+      "inquiry": {
+        "id": "inq-contoh-26",
+        "nomor": "INQ-2026-0026"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-26",
+        "nama": "Agus Prasetyo (DEMO)",
+        "namaUsaha": null
+      },
+      "jalur": [
+        "CETAK",
+        "PROYEK"
+      ],
+      "totalRp": 3150000,
+      "berlakuSampai": "2026-12-05",
+      "pesanan": null,
+      "diubahPada": "2026-11-28T08:30:00+07:00"
+    },
+    {
+      "id": "pnw-contoh-06",
+      "nomor": "PNW-2026-0006",
+      "versi": 1,
+      "status": "DISETUJUI",
+      "inquiry": {
+        "id": "inq-contoh-25",
+        "nomor": "INQ-2026-0025"
+      },
+      "pelanggan": {
+        "id": "plg-contoh-25",
+        "nama": "Maya Sari (DEMO)",
+        "namaUsaha": "Butik Maya (DEMO)"
+      },
+      "jalur": [
+        "CETAK"
+      ],
+      "totalRp": 1250000,
+      "berlakuSampai": "2026-12-24",
+      "pesanan": null,
+      "diubahPada": "2026-11-27T10:00:00+07:00"
+    }
+  ],
+  "kursorBerikutnya": null
+}

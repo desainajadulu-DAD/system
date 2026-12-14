@@ -4,16 +4,17 @@ import { extractText, getDocumentProxy } from "unpdf";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as postInquiry } from "@/app/api/v1/inquiry/route";
 import { GET as getInquiry } from "@/app/api/v1/inquiry/[id]/route";
-import { POST as postBuat } from "@/app/api/v1/penawaran/route";
+import { GET as getDaftar, POST as postBuat } from "@/app/api/v1/penawaran/route";
 import { GET as getDetail, PUT as putUbah } from "@/app/api/v1/penawaran/[id]/route";
 import { POST as postKirim } from "@/app/api/v1/penawaran/[id]/kirim/route";
 import { GET as getPdf } from "@/app/api/v1/penawaran/[id]/pdf/route";
 import { POST as postVersiBaru } from "@/app/api/v1/penawaran/[id]/versi-baru/route";
 import { denganTransaksi } from "@/db/transaksi";
-import { endpointBuatInquiry, endpointBuatPenawaran } from "@/kontrak/penawaran/kontrak";
+import { endpointBuatInquiry, endpointBuatPenawaran, endpointDaftarPenawaran } from "@/kontrak/penawaran/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
 import { isiPengaturanKanal } from "@/db/migrasi/0029_pengaturan_kanal";
+import { bacaKonteksPenawaran } from "@/modul/penjualan/penawaran/daftar";
 import { prosesPenawaranTerjadwal } from "@/modul/penjualan/penawaran/terjadwal";
 import { putuskanPersetujuan } from "@/modul/persetujuan/putuskan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
@@ -314,6 +315,70 @@ describe("ubah, kirim, dan versi baru", () => {
     expect(penawaran.bolehDikirim).toBe(false);
     expect(penawaran.alasanTidakBisaDikirim).toBe("Isi masa berlaku penawaran dulu.");
     expect((await kirim(penawaran.id)).res.status).toBe(400);
+  });
+});
+
+describe("daftar penawaran (TASK-042a)", () => {
+  const daftar = async (peran: string, kueri = "") => {
+    const res = await getDaftar(minta(peran, `/penawaran${kueri}`));
+    return { res, isi: (await res.json()) as Record<string, unknown> };
+  };
+  const parse = (isi: unknown) => endpointDaftarPenawaran.respons.skema.parse(isi);
+
+  it("menampilkan versi terbaru tiap penawaran dengan status efektif, saringan, dan cari", async () => {
+    const a = await penawaranBaru();
+    await kirim(a.penawaran.id);
+    const resBaru = await postVersiBaru(minta("ADMIN", `/penawaran/${a.penawaran.id}/versi-baru`, "POST", { kunciIdempotensi: randomUUID() }), konteks(a.penawaran.id));
+    const v2 = skemaRespons.parse(await resBaru.json()).penawaran;
+    const b = await penawaranBaru({
+      baris: [(isiPenawaran([]).baris as Isi[])[1]],
+    });
+    await kirim(b.penawaran.id);
+
+    const semua = parse((await daftar("MANAGER")).isi);
+    expect(semua.penawaran.map((p) => p.id).sort()).toEqual([v2.id, b.penawaran.id].sort());
+    const barisA = semua.penawaran.find((p) => p.id === v2.id);
+    expect(barisA).toMatchObject({ nomor: a.penawaran.nomor, versi: 2, status: "DRAF", jalur: ["CETAK", "PROYEK"], totalRp: v2.totalRp, pesanan: null });
+    expect(barisA?.pelanggan).toEqual({ id: pelangganId, nama: "Sari Uji", namaUsaha: "Kedai Uji" });
+
+    expect(parse((await daftar("ADMIN", "?status=TERKIRIM")).isi).penawaran.map((p) => p.id)).toEqual([b.penawaran.id]);
+    expect(parse((await daftar("ADMIN", "?jalur=PROYEK")).isi).penawaran.map((p) => p.id)).toEqual([v2.id]);
+    expect(parse((await daftar("ADMIN", `?cari=${encodeURIComponent(b.penawaran.nomor)}`)).isi).penawaran.map((p) => p.id)).toEqual([b.penawaran.id]);
+    expect(parse((await daftar("ADMIN", "?cari=kedai%20uji")).isi).penawaran).toHaveLength(2);
+    expect(parse((await daftar("ADMIN", "?cari=100%25")).isi).penawaran).toHaveLength(0);
+
+    const konteksV2 = await bacaKonteksPenawaran(db, v2.id);
+    expect(konteksV2.versi.map((v) => [v.versi, v.status])).toEqual([
+      [2, "DRAF"],
+      [1, "TERKIRIM"],
+    ]);
+    expect(konteksV2.pesanan).toBeNull();
+    expect((await bacaKonteksPenawaran(db, a.penawaran.id)).penawaranId).toBe(konteksV2.penawaranId);
+    await expect(bacaKonteksPenawaran(db, randomUUID())).rejects.toThrow("Penawaran tidak ditemukan.");
+
+    // Kedaluwarsa dibaca dari masa berlaku walau pekerjaan terjadwal belum berjalan.
+    const lewat = await getDaftar(minta("ADMIN", "/penawaran?status=KEDALUWARSA"));
+    expect(parse(await lewat.json()).penawaran).toHaveLength(0);
+  });
+
+  it("halaman memakai kursor dan menolak kursor rusak", async () => {
+    for (let n = 0; n < 31; n += 1) await penawaranBaru();
+    const pertama = parse((await daftar("ADMIN")).isi);
+    expect(pertama.penawaran).toHaveLength(30);
+    expect(pertama.kursorBerikutnya).not.toBeNull();
+    const kedua = parse((await daftar("ADMIN", `?kursor=${pertama.kursorBerikutnya ?? ""}`)).isi);
+    expect(kedua.penawaran).toHaveLength(1);
+    expect(kedua.kursorBerikutnya).toBeNull();
+    expect(pertama.penawaran.map((p) => p.id)).not.toContain(kedua.penawaran[0].id);
+    const rusak = await daftar("ADMIN", "?kursor=bukan-kursor");
+    expect(rusak.res.status).toBe(400);
+    expect(kodeGalat(rusak.isi)).toBe("VALIDASI_GAGAL");
+    expect((await daftar("ADMIN", "?status=ASAL")).res.status).toBe(400);
+  });
+
+  it("hak akses: Owner, Manager, dan Admin melihat; Desainer dan Produksi ditolak", async () => {
+    for (const peran of ["OWNER", "MANAGER", "ADMIN"]) expect((await daftar(peran)).res.status).toBe(200);
+    for (const peran of ["DESAINER", "PRODUKSI"]) expect((await daftar(peran)).res.status).toBe(403);
   });
 });
 

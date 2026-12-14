@@ -1,103 +1,41 @@
 import { describe, expect, it } from "vitest";
-import type { PesananContoh } from "./pesanan-contoh";
-import {
-  bacaSaringan,
-  SARINGAN_BAWAAN,
-  terapkanSaringan,
-  tulisQuery,
-  ubahSaringan,
-} from "./saringan-pesanan";
+import { adaSaringan, bacaSaringan, keKueri, SARINGAN_BAWAAN, tulisQuery, ubahSaringan } from "./saringan-pesanan";
 
-// Saringan tabel disimpan di URL (WEB-02, WEB-03) agar tombol kembali dan muat ulang memulihkan layar.
-describe("membaca saringan dari URL", () => {
-  it("memakai nilai bawaan bila URL kosong", () => {
+describe("saringan pesanan di URL", () => {
+  it("membaca nilai sah dan mengganti nilai asing dengan bawaan", () => {
     expect(bacaSaringan({})).toEqual(SARINGAN_BAWAAN);
-  });
-
-  it("membaca semua saringan yang sah", () => {
     expect(
-      bacaSaringan({
-        status: "QC",
-        jalur: "PROYEK",
-        cari: "  toko  ",
-        urut: "pelanggan",
-        arah: "turun",
-        halaman: "3",
-      }),
-    ).toEqual({ status: "QC", jalur: "PROYEK", cari: "toko", urut: "pelanggan", arah: "turun", halaman: 3 });
+      bacaSaringan({ status: "PRODUKSI", jalur: "GABUNGAN", pj: "SAYA", tenggat: "TUJUH_HARI", terlambat: "ya", cari: "  kopi ", kursor: "abc_1" }),
+    ).toEqual({ status: "PRODUKSI", jalur: "GABUNGAN", penanggungJawab: "SAYA", tenggat: "TUJUH_HARI", terlambat: true, cari: "kopi", kursor: "abc_1" });
+    expect(bacaSaringan({ status: "NGAWUR", jalur: "LAIN", pj: "a b", tenggat: "BESOK", terlambat: "1", kursor: "<x>" })).toEqual(SARINGAN_BAWAAN);
   });
 
-  it("mengabaikan nilai yang tidak dikenal tanpa galat", () => {
-    expect(
-      bacaSaringan({ status: "HILANG", jalur: "lain", urut: "harga", arah: "acak", halaman: "-2" }),
-    ).toEqual(SARINGAN_BAWAAN);
-    expect(bacaSaringan({ halaman: "2.5" }).halaman).toBe(1);
-    expect(bacaSaringan({ halaman: "abc" }).halaman).toBe(1);
+  it("membatasi kata cari 100 huruf dan memakai nilai pertama bila parameter ganda", () => {
+    expect(bacaSaringan({ cari: "x".repeat(150) }).cari).toHaveLength(100);
+    expect(bacaSaringan({ jalur: ["PROYEK", "CETAK"] }).jalur).toBe("PROYEK");
   });
 
-  it("memakai nilai pertama bila parameter berulang dan memotong kata cari yang terlalu panjang", () => {
-    expect(bacaSaringan({ status: ["QC", "SELESAI"] }).status).toBe("QC");
-    expect(bacaSaringan({ cari: "a".repeat(500) }).cari).toHaveLength(100);
-  });
-});
-
-describe("menulis saringan ke URL", () => {
-  it("menghasilkan URL bersih bila semua bawaan", () => {
+  it("menulis query dengan urutan tetap dan bolak-balik tanpa kehilangan nilai", () => {
+    const s = bacaSaringan({ cari: "a&b", terlambat: "ya", jalur: "CETAK", status: "QC" });
+    expect(tulisQuery(s)).toBe("?status=QC&jalur=CETAK&terlambat=ya&cari=a%26b");
+    expect(bacaSaringan(Object.fromEntries(new URLSearchParams(tulisQuery(s))))).toEqual(s);
     expect(tulisQuery(SARINGAN_BAWAAN)).toBe("");
   });
 
-  it("hanya menulis nilai yang berbeda dari bawaan, dengan urutan tetap", () => {
-    expect(tulisQuery({ ...SARINGAN_BAWAAN, halaman: 2, status: "QC", cari: "toko jaya" })).toBe(
-      "?status=QC&cari=toko+jaya&halaman=2",
-    );
+  it("mengubah saringan mengembalikan ke halaman pertama, pindah halaman saja tidak", () => {
+    const halaman2 = ubahSaringan(SARINGAN_BAWAAN, { kursor: "k2" });
+    expect(halaman2.kursor).toBe("k2");
+    expect(ubahSaringan(halaman2, { jalur: "PROYEK" }).kursor).toBeNull();
+    expect(adaSaringan(halaman2)).toBe(false);
+    expect(adaSaringan(ubahSaringan(halaman2, { terlambat: true }))).toBe(true);
   });
 
-  it("bolak-balik baca dan tulis menghasilkan saringan yang sama", () => {
-    const saringan = { status: "SELESAI", jalur: "CETAK", cari: "a&b", urut: "nomor", arah: "turun", halaman: 4 } as const;
-    const query = new URLSearchParams(tulisQuery(saringan));
-    expect(bacaSaringan(Object.fromEntries(query))).toEqual(saringan);
-  });
-});
-
-describe("mengubah saringan", () => {
-  it("kembali ke halaman 1 saat saringan selain halaman berubah", () => {
-    const awal = { ...SARINGAN_BAWAAN, halaman: 3 };
-    expect(ubahSaringan(awal, { status: "QC" }).halaman).toBe(1);
-    expect(ubahSaringan(awal, { halaman: 4 }).halaman).toBe(4);
-  });
-});
-
-describe("menerapkan saringan ke data", () => {
-  const data: PesananContoh[] = [
-    { nomor: "CONTOH-0001", pelanggan: "Toko Sinar", produk: "Spanduk", jalur: "CETAK", status: "QC", tenggat: "2026-12-10" },
-    { nomor: "CONTOH-0002", pelanggan: "Kafe Senja", produk: "Neon box", jalur: "PROYEK", status: "PRODUKSI", tenggat: "2026-12-05" },
-    { nomor: "CONTOH-0003", pelanggan: "Toko Makmur", produk: "Stiker", jalur: "CETAK", status: "QC", tenggat: "2026-12-20" },
-  ];
-
-  it("menyaring status, jalur, dan kata cari di nomor atau pelanggan tanpa membedakan huruf besar", () => {
-    expect(terapkanSaringan(data, { ...SARINGAN_BAWAAN, status: "QC" }).baris.map((p) => p.nomor)).toEqual([
-      "CONTOH-0001",
-      "CONTOH-0003",
-    ]);
-    expect(terapkanSaringan(data, { ...SARINGAN_BAWAAN, jalur: "PROYEK" }).total).toBe(1);
-    expect(terapkanSaringan(data, { ...SARINGAN_BAWAAN, cari: "TOKO" }).total).toBe(2);
-    expect(terapkanSaringan(data, { ...SARINGAN_BAWAAN, cari: "0002" }).baris[0]?.nomor).toBe("CONTOH-0002");
-  });
-
-  it("mengurutkan naik dan turun tanpa mengubah data asal", () => {
-    const naik = terapkanSaringan(data, SARINGAN_BAWAAN).baris.map((p) => p.nomor);
-    expect(naik).toEqual(["CONTOH-0002", "CONTOH-0001", "CONTOH-0003"]);
-    const turun = terapkanSaringan(data, { ...SARINGAN_BAWAAN, urut: "pelanggan", arah: "turun" });
-    expect(turun.baris.map((p) => p.pelanggan)).toEqual(["Toko Sinar", "Toko Makmur", "Kafe Senja"]);
-    expect(data[0]?.nomor).toBe("CONTOH-0001");
-  });
-
-  it("membagi halaman dan menjepit halaman di luar jangkauan", () => {
-    const hasil = terapkanSaringan(data, { ...SARINGAN_BAWAAN, halaman: 2 }, 2);
-    expect(hasil).toMatchObject({ total: 3, halaman: 2, jumlahHalaman: 2 });
-    expect(hasil.baris).toHaveLength(1);
-    expect(terapkanSaringan(data, { ...SARINGAN_BAWAAN, halaman: 9 }, 2).halaman).toBe(2);
-    const kosong = terapkanSaringan(data, { ...SARINGAN_BAWAAN, cari: "tidak ada" }, 2);
-    expect(kosong).toMatchObject({ total: 0, halaman: 1, jumlahHalaman: 1, baris: [] });
+  it("menjadi kueri kontrak tanpa kunci kosong", () => {
+    expect(keKueri(SARINGAN_BAWAAN)).toEqual({});
+    expect(keKueri(bacaSaringan({ pj: "SAYA", terlambat: "ya", tenggat: "HARI_INI" }))).toEqual({
+      penanggungJawab: "SAYA",
+      terlambat: "ya",
+      tenggat: "HARI_INI",
+    });
   });
 });
