@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import type { KategoriToko, ProdukToko } from "@/kontrak/toko/kontrak";
 import { Ikon, type NamaIkon } from "@/komponen/ikon";
@@ -28,12 +29,30 @@ export function ikonKategori(kode: string): NamaIkon {
   return IKON_KATEGORI[kode] ?? "katalog";
 }
 
-/** Foto berizin belum ada (blocker T3), jadi kartu memakai ilustrasi kategori yang jujur. */
+const ILUSTRASI_DEMO: Partial<Record<string, { url: string; alt: string }>> = {
+  "DEMO-KN": { url: "/toko/ilustrasi-demo-kartu-nama.webp", alt: "Ilustrasi contoh kartu nama" },
+  "DEMO-STK": { url: "/toko/ilustrasi-demo-stiker.webp", alt: "Ilustrasi contoh lembar stiker" },
+};
+
+/** Foto produk diprioritaskan. Ilustrasi demo selalu diberi label. */
 export function Ilustrasi({ produk, besar = false }: { produk: ProdukToko; besar?: boolean }): ReactNode {
   const foto = produk.foto.at(0);
   if (foto !== undefined) {
-    // eslint-disable-next-line @next/next/no-img-element -- foto dari penyimpanan berkas, ukuran beragam
-    return <img src={foto.url} alt={foto.alt} className={besar ? gaya.ilustrasiBesar : gaya.ilustrasi} />;
+    return (
+      <div className={besar ? gaya.ilustrasiBesar : gaya.ilustrasi} data-jalur={produk.jalur}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- foto katalog bisa berasal dari penyimpanan eksternal */}
+        <img src={foto.url} alt={foto.alt} className={gaya.fotoKatalog} loading={besar ? "eager" : "lazy"} />
+      </div>
+    );
+  }
+  const ilustrasi = produk.demo ? ILUSTRASI_DEMO[produk.kode] : undefined;
+  if (ilustrasi) {
+    return (
+      <div className={besar ? gaya.ilustrasiBesar : gaya.ilustrasi} data-jalur={produk.jalur}>
+        <Image src={ilustrasi.url} alt={ilustrasi.alt} fill unoptimized />
+        <span className={gaya.catatanFoto}>Ilustrasi demo</span>
+      </div>
+    );
   }
   return (
     <div className={besar ? gaya.ilustrasiBesar : gaya.ilustrasi} data-jalur={produk.jalur}>
@@ -53,7 +72,7 @@ export function HargaProduk({ produk }: { produk: ProdukToko }): ReactNode {
       </span>
     );
   }
-  return <span className={gaya.labelPenawaran}>Minta Penawaran</span>;
+  return <span className={gaya.labelPenawaran}>Harga lewat penawaran</span>;
 }
 
 export function namaKategori(daftar: readonly KategoriToko[], kode: string): string {

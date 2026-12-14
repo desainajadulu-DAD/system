@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { situs } from "@/app/layanan/data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
@@ -11,9 +13,15 @@ import gaya from "../../toko.module.css";
 
 type PropsHalaman = { params: Promise<{ kode: string }> };
 
-export async function generateMetadata({ params }: PropsHalaman): Promise<{ title: string }> {
+export async function generateMetadata({ params }: PropsHalaman): Promise<Metadata> {
   const produk = await cariProdukToko(decodeURIComponent((await params).kode));
-  return { title: produk?.nama ?? "Produk tidak ditemukan" };
+  if (produk && !produk.demo)
+    return {
+      title: produk.nama,
+      description: produk.deskripsi,
+      alternates: { canonical: situs + "toko/produk/" + encodeURIComponent(produk.kode) },
+    };
+  return { robots: { index: false }, title: produk?.nama ?? "Produk tidak ditemukan" };
 }
 
 /** Detail produk atau layanan (TASK-130). Estimasi dan kebutuhan berkas hanya tampil bila diatur admin. */
@@ -23,6 +31,20 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
   if (produk === undefined) notFound();
   return (
     <>
+      {!produk.demo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": produk.jalur === "PROYEK" ? "Service" : "Product",
+              name: produk.nama,
+              description: produk.deskripsi,
+              image: produk.foto.map((f) => f.url),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <Link href="/toko/katalog" className={gaya.kembali}>
         <Ikon nama="kiri" ukuran={20} />
         Katalog

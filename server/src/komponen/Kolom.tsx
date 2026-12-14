@@ -9,6 +9,7 @@ import gaya from "./kolom.module.css";
  */
 export interface PropsKolom {
   label: string;
+  ikonLabel?: ReactNode;
   /** Teks samar di dalam kolom saat masih kosong. */
   petunjuk?: string;
   /** Teks bantuan di bawah kolom. */
@@ -52,7 +53,7 @@ function BingkaiKolom({ id, kosong, children, akhiran, ...p }: PropsBingkai): Re
       data-keadaan={keadaan}
     >
       <label htmlFor={id} className={gaya.label}>
-        {p.label}
+        {p.ikonLabel}{p.label}
       </label>
       <div className={kelas(gaya.bingkai, p.pratinjau === "fokus" && gaya.pratinjauFokus)}>
         {p.awalan !== undefined ? <span className={gaya.awalan}>{p.awalan}</span> : null}
@@ -79,10 +80,12 @@ function BingkaiKolom({ id, kosong, children, akhiran, ...p }: PropsBingkai): Re
   );
 }
 
-export type PropsKolomTeks = PropsKolom & Omit<ComponentPropsWithRef<"input">, "disabled" | "placeholder">;
+export type PropsKolomTeks = PropsKolom & { akhiran?: ReactNode } & Omit<ComponentPropsWithRef<"input">, "disabled" | "placeholder">;
 
 export function KolomTeks({
   label,
+  ikonLabel,
+  akhiran,
   petunjuk,
   keterangan,
   pesanGalat,
@@ -102,7 +105,7 @@ export function KolomTeks({
     <BingkaiKolom
       id={idKolom}
       kosong={String(isi) === ""}
-      {...{ label, petunjuk, keterangan, pesanGalat, nonaktif, alasanNonaktif, memuat, berhasil, awalan, pratinjau }}
+      {...{ label, ikonLabel, akhiran, petunjuk, keterangan, pesanGalat, nonaktif, alasanNonaktif, memuat, berhasil, awalan, pratinjau }}
     >
       {(idKeterangan) => (
         <input

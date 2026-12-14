@@ -1,6 +1,6 @@
 "use client";
-import { Menu, X } from "lucide-react";
-import Link from "next/link";
+
+
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import s from "./landing.module.css";
@@ -50,51 +50,6 @@ export function Pratinjau(): ReactNode {
         unoptimized
       />
       <p aria-live="polite">Demo · {aktif.isi}</p>
-    </div>
-  );
-}
-
-export function MenuPonsel(): ReactNode {
-  const [open, setOpen] = useState(false);
-  return (
-    <div
-      className={s.menu}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          setOpen(false);
-          event.currentTarget.querySelector("button")?.focus();
-        }
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <button
-        type="button"
-        aria-label="Menu"
-        aria-expanded={open}
-        aria-controls="menu-ponsel"
-        onClick={() => {
-          setOpen(!open);
-        }}
-      >
-        {open ? <X /> : <Menu />}
-      </button>
-      <nav
-        hidden={!open}
-        id="menu-ponsel"
-        aria-label="Menu ponsel"
-        onClick={() => {
-          setOpen(false);
-        }}
-      >
-        <a href="#layanan">Layanan</a>
-        <a href="#portofolio">Portofolio</a>
-        <a href="#aplikasi-custom">Aplikasi Custom</a>
-        <a href="#lokasi">Lokasi</a>
-        <Link href="/toko">Toko Online</Link>
-        <Link href="/masuk">Masuk Office</Link>
-      </nav>
     </div>
   );
 }

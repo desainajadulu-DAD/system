@@ -23,7 +23,7 @@
 }
 .root * {
   box-sizing: border-box;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 94px;
 }
 .root :is(h1, h2, h3) {
   font-family: Sora, sans-serif;
@@ -141,7 +141,7 @@
   margin-left: -0.05em;
   color: #0a090d;
 }
-.root span,
+.root main span,
 .root .row h2 + a,
 .about a {
   color: var(--purple);
@@ -324,10 +324,10 @@
 .steps p {
   margin: 8px 0;
 }
-.root details {
+.root main details {
   border-bottom: 1px solid #9389aa55;
 }
-.root summary {
+.root main summary {
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -336,17 +336,17 @@
   font-weight: 700;
   gap: 12px;
 }
-.root summary:after {
+.root main summary:after {
   content: "+";
   font-size: 22px;
 }
-.root details[open] summary:after {
+.root main details[open] summary:after {
   content: "−";
 }
-.root summary::-webkit-details-marker {
+.root main summary::-webkit-details-marker {
   display: none;
 }
-.root details p {
+.root main details p {
   margin: 0 0 14px;
   font-size: 16px;
 }
@@ -382,41 +382,6 @@
 @media (max-width: 1100px) {
   .root header nav {
     display: none;
-  }
-  .root .menu {
-    display: flex;
-    position: relative;
-  }
-  .menu button {
-    border: 0;
-    background: white;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    min-height: 44px;
-    width: 44px;
-    color: inherit;
-  }
-  .root header .menu nav:not([hidden]) {
-    display: grid;
-    position: absolute;
-    right: 0;
-    top: 100%;
-    z-index: 5;
-    background: white;
-    padding: 12px 20px;
-    gap: 0;
-    width: min(280px, 88vw);
-    box-shadow: 0 12px 36px #24104424;
-    border-radius: 12px;
-  }
-  .menu a {
-    min-height: 46px;
-    border-bottom: 1px solid #eee;
-  }
-  .menu a:last-child {
-    border: none;
-    color: var(--purple);
   }
   .root .shop {
     margin-left: auto;
@@ -609,7 +574,7 @@
   .demo img {
     animation: masuk 0.32s ease-out;
   }
-  .root details[open] p {
+  .root main details[open] p {
     animation: masuk 0.2s ease-out;
   }
   .grid svg,
@@ -620,10 +585,10 @@
   .gallery a:hover svg {
     transform: translate(3px, -3px);
   }
-  .root summary:after {
+  .root main summary:after {
     transition: transform 0.2s;
   }
-  .root details[open] summary:after {
+  .root main details[open] summary:after {
     transform: rotate(180deg);
   }
 }

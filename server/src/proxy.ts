@@ -10,7 +10,12 @@ import { alamatMasuk, NAMA_COOKIE_SESI, perluSesiWeb } from "@/modul/akses/masuk
  */
 export function proxy(permintaan: NextRequest): NextResponse {
   const { pathname, search } = permintaan.nextUrl;
-  if (sumberDataDariEnv() !== "api" || !perluSesiWeb(pathname)) return NextResponse.next();
+  if (sumberDataDariEnv() !== "api") return NextResponse.next();
+  const layanan = /^\/toko\/(akun|pesanan|penawaran|bantuan|checkout|status)(?:\/|$)/.exec(pathname)?.[1];
+  if (layanan) {
+    return NextResponse.redirect(new URL(layanan === "checkout" ? "/toko/keranjang" : "/#kontak", permintaan.url));
+  }
+  if (!perluSesiWeb(pathname)) return NextResponse.next();
   if ((permintaan.cookies.get(NAMA_COOKIE_SESI)?.value ?? "") !== "") return NextResponse.next();
   return NextResponse.redirect(new URL(alamatMasuk(pathname, search), permintaan.url));
 }

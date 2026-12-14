@@ -1,5 +1,6 @@
 "use client";
 
+import { penawaran, tokoPublik, whatsapp } from "@/modul/toko/publik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -22,8 +23,19 @@ function TombolHapus({ baris }: { baris: BarisTerhitung }): ReactNode {
     <TombolTeks
       onClick={() => {
         hapusBarisKeranjang(baris.baris.id);
-        const sisa = { kodeProduk: baris.baris.kodeProduk, jumlah: baris.baris.jumlah, opsi: baris.baris.opsi, catatan: baris.baris.catatan };
-        tampilkan({ pesan: `${nama} dihapus.`, labelAksi: "Batalkan", onAksi: () => { tambahKeKeranjang(sisa); } });
+        const sisa = {
+          kodeProduk: baris.baris.kodeProduk,
+          jumlah: baris.baris.jumlah,
+          opsi: baris.baris.opsi,
+          catatan: baris.baris.catatan,
+        };
+        tampilkan({
+          pesan: `${nama} dihapus.`,
+          labelAksi: "Batalkan",
+          onAksi: () => {
+            tambahKeKeranjang(sisa);
+          },
+        });
       }}
     >
       Hapus
@@ -54,7 +66,9 @@ function BarisSiapBeli({ b }: { b: BarisTerhitung }): ReactNode {
           <Penghitung
             nilai={b.baris.jumlah}
             label={`Jumlah ${b.produk.nama}`}
-            onUbah={(n) => { ubahBarisKeranjang(b.baris.id, { jumlah: n }); }}
+            onUbah={(n) => {
+              ubahBarisKeranjang(b.baris.id, { jumlah: n });
+            }}
           />
           <TombolHapus baris={b} />
         </div>
@@ -77,7 +91,7 @@ function BarisPenawaran({ b }: { b: BarisTerhitung }): ReactNode {
         </p>
         <div className={gaya.aksiBaris}>
           {b.produk !== null ? (
-            <Link href={`/toko/penawaran?produk=${encodeURIComponent(b.produk.kode)}`} className={gaya.chip}>
+            <Link href={penawaran(b.produk)} className={gaya.chip}>
               Minta Penawaran
             </Link>
           ) : null}
@@ -110,6 +124,18 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
   }
   const r = hitungKeranjang(baris, katalog);
   const alasan = syaratCheckout(profil, r);
+  const masalah = luring
+    ? "Sambungkan internet untuk membuka WhatsApp."
+    : r.hilang.length || r.siapBeli.some((b) => b.masalah.length)
+      ? "Periksa pilihan atau hapus produk yang tidak tersedia."
+      : null;
+  const daftar = [...r.siapBeli, ...r.penawaran]
+    .map((b) =>
+      [String(b.baris.jumlah) + " × " + (b.produk?.nama ?? ""), ...b.labelOpsi.map((o) => o.nama + " " + o.pilihan)].join(
+        " · ",
+      ),
+    )
+    .join("\n");
   const bisaLanjut = alasan.length === 0 && !luring;
   return (
     <div className={gaya.tataCheckout}>
@@ -127,7 +153,11 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
         {r.penawaran.length + r.hilang.length > 0 ? (
           <section className={gaya.kotak} aria-labelledby="judul-penawaran">
             <h2 id="judul-penawaran">Perlu penawaran ({r.penawaran.length + r.hilang.length})</h2>
-            <p className={gaya.keterangan}>Item ini tidak ikut checkout. Kirim permintaan penawaran untuk masing-masing.</p>
+            <p className={gaya.keterangan}>
+              {tokoPublik
+                ? "Harga item ini akan dikonfirmasi oleh tim DAD."
+                : "Item ini tidak ikut checkout. Kirim permintaan penawaran untuk masing-masing."}
+            </p>
             <ul className={gaya.daftarKeranjang}>
               {[...r.penawaran, ...r.hilang].map((b) => (
                 <BarisPenawaran key={b.baris.id} b={b} />
@@ -148,24 +178,41 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
             <dd>{teksRupiah(r.subtotalRp)}</dd>
           </div>
         </dl>
-        <p className={gaya.keterangan}>Total akhir dihitung ulang sistem saat checkout.</p>
-        {alasan.length > 0 ? (
-          <div className={gaya.peringatan} role="status">
-            <span aria-hidden="true">!</span>
-            <ul>
-              {alasan.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        <TombolUtama
-          nonaktif={!bisaLanjut}
-          alasanNonaktif={luring ? "Sambungkan internet untuk checkout." : alasan[0]}
-          onClick={() => { router.push("/toko/checkout"); }}
-        >
-          Lanjut ke checkout
-        </TombolUtama>
+        {tokoPublik ? (
+          <>
+            <p className={gaya.keterangan}>Harga akhir dan ongkir dikonfirmasi melalui WhatsApp. Pesanan belum dibuat.</p>
+            {masalah ? (
+              <p role="status">{masalah}</p>
+            ) : (
+              <a className={gaya.tautanUtama} href={whatsapp("mohon konfirmasi harga dan ketersediaan:\n" + daftar)}>
+                Lanjut via WhatsApp
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <p className={gaya.keterangan}>Total akhir dihitung ulang sistem saat checkout.</p>
+            {alasan.length > 0 ? (
+              <div className={gaya.peringatan} role="status">
+                <span aria-hidden="true">!</span>
+                <ul>
+                  {alasan.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <TombolUtama
+              nonaktif={!bisaLanjut}
+              alasanNonaktif={luring ? "Sambungkan internet untuk checkout." : alasan[0]}
+              onClick={() => {
+                router.push("/toko/checkout");
+              }}
+            >
+              Lanjut ke checkout
+            </TombolUtama>
+          </>
+        )}
       </aside>
     </div>
   );

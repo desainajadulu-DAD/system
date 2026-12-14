@@ -1,10 +1,10 @@
+import { Kepala, Kaki } from "./NavigasiPublik";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowUpRight,
-  ShoppingBag,
   MessageCircle,
   Truck,
   PenLine,
@@ -13,7 +13,7 @@ import {
   Clock,
   Monitor,
 } from "lucide-react";
-import { MenuPonsel, Pratinjau } from "./Pratinjau";
+import { Pratinjau } from "./Pratinjau";
 import s from "./landing.module.css";
 
 import { situs as url } from "./layanan/data";
@@ -35,14 +35,8 @@ export const metadata: Metadata = {
     images: [url + "landing/gerobak.webp"],
   },
 };
-const sosial = [
-  ["Instagram", "https://www.instagram.com/disainaja_dulu/"],
-  ["TikTok", "https://www.tiktok.com/@disainajadulu"],
-  ["Facebook", "https://www.facebook.com/desainajadulu/"],
-  ["YouTube", "https://www.youtube.com/@disainajadulu196"],
-];
-const peta = "https://goo.gl/maps/xfe6G7URBT4vQNRB8";
-const nomor = "6281234915936";
+import { sosial } from "./sosial";
+import { nomor, peta } from "@/modul/toko/publik";
 const profil = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -97,20 +91,6 @@ const tanya = [
     "Ceritakan pekerjaan yang ingin dipermudah, siapa penggunanya dan perangkat yang dipakai. Kami akan membahas kebutuhan, biaya dan waktu pengembangan bersama Anda.",
   ],
 ];
-function Merek() {
-  return (
-    <a href="#awal" className={s.merek}>
-      <Image
-        src="/landing/dad.webp"
-        width={50}
-        height={50}
-        unoptimized
-        alt=""
-      />
-      Desain Aja Dulu
-    </a>
-  );
-}
 function Konsultasi() {
   return (
     <a className={s.cta} href={wa("kebutuhan usaha saya")}>
@@ -125,24 +105,8 @@ export default function Akar(): ReactNode {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profil) }}
       />
-      <header>
-        <div className={s.row}>
-          <Merek />
-          <nav aria-label="Navigasi utama">
-            <a href="#layanan">Layanan</a>
-            <a href="#portofolio">Portofolio</a>
-            <a href="#aplikasi-custom">Aplikasi Custom</a>
-            <a href="#lokasi">Lokasi</a>
-          </nav>
-          <Link href="/toko" className={s.shop}>
-            <ShoppingBag size={19} /> Toko Online
-          </Link>
-          <Link href="/masuk" className={s.office}>
-            Masuk Office <ArrowUpRight size={17} />
-          </Link>
-          <MenuPonsel />
-        </div>
-      </header>
+      <div id="top" />
+      <Kepala />
       <main>
         <section className={s.hero} id="utama">
           <Image
@@ -150,7 +114,7 @@ export default function Akar(): ReactNode {
             alt="Konsep gerobak kopi dengan kemasan senada"
             width={1536}
             height={1024}
-            unoptimized
+            sizes="(max-width: 920px) 100vw, (max-width: 1740px) 68vw, 1183px"
             preload
           />
           <div className={s.wrap}>
@@ -191,7 +155,7 @@ export default function Akar(): ReactNode {
                     src={"/landing/" + foto + ".webp"}
                     width={768}
                     height={512}
-                    unoptimized
+                    sizes="(max-width: 600px) 90vw, 420px"
                     alt=""
                   />
                 </div>
@@ -207,7 +171,7 @@ export default function Akar(): ReactNode {
               src="/landing/studio-2.webp"
               width={768}
               height={512}
-              unoptimized
+              sizes="(max-width: 920px) 90vw, 620px"
               alt="Ilustrasi proses cetak format besar"
             />
             <div>
@@ -246,7 +210,7 @@ export default function Akar(): ReactNode {
                   <Image
                     src={"/landing/" + foto + ".webp"}
                     fill
-                    unoptimized
+                    sizes="(max-width: 600px) 90vw, (max-width: 920px) 43vw, 306px"
                     alt=""
                   />
                 </div>
@@ -312,7 +276,7 @@ export default function Akar(): ReactNode {
         <section id="lokasi" className={s.about}>
           <div className={s.split}>
             <div>
-              <h2>Pertanyaan umum</h2>
+              <h2 id="faq">Pertanyaan umum</h2>
               {tanya.map(([q, a]) => (
                 <details key={q}>
                   <summary>{q}</summary>
@@ -321,13 +285,17 @@ export default function Akar(): ReactNode {
               ))}
             </div>
             <div>
-              <h2>Kunjungi workshop</h2>
+              <h2 id="kontak">Kunjungi workshop</h2>
               <p>
                 <MapPin /> Tebing Tinggi, Sumatera Utara
               </p>
               <p>
                 <Clock /> Senin–Sabtu, 09.00–18.00 WIB
               </p>
+              <a href={wa("produk dan pesanan")}>
+                <MessageCircle /> Tanya via WhatsApp
+              </a>
+              <br />
               <a href={peta}>
                 Buka Google Maps <ArrowUpRight />
               </a>
@@ -341,24 +309,7 @@ export default function Akar(): ReactNode {
           </div>
         </section>
       </main>
-      <footer id="navigasi">
-        <div className={s.row}>
-          <Merek />
-          <a href={"https://wa.me/" + nomor}>0812-3491-5936</a>
-          <Link href="/toko">Toko Online</Link>
-          <Link href="/masuk">
-            Masuk Office <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className={s.row}>
-          {sosial.map(([nama, href]) => (
-            <a key={nama} href={href}>
-              {nama}
-            </a>
-          ))}
-          <small>© Desain Aja Dulu</small>
-        </div>
-      </footer>
+      <Kaki />
       <Pengukuran layanan="beranda" />
     </div>
   );

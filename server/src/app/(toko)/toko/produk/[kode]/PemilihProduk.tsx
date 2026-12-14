@@ -1,5 +1,6 @@
 "use client";
 
+import { penawaran } from "@/modul/toko/publik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -75,7 +76,7 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
           >
             Simpan di keranjang
           </TombolKedua>
-          <Link href={`/toko/penawaran?produk=${encodeURIComponent(produk.kode)}`} className={gaya.tautanUtama}>
+          <Link href={penawaran(produk)} className={gaya.tautanUtama}>
             Minta Penawaran
           </Link>
         </div>

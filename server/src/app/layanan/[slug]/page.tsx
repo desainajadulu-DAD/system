@@ -1,3 +1,4 @@
+import { Kepala, Kaki } from "../../NavigasiPublik";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -58,21 +59,7 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <header>
-        <div className={s.row}>
-          <Link href="/" className={s.merek}>
-            <Image
-              src="/landing/dad.webp"
-              width={48}
-              height={48}
-              alt=""
-              unoptimized
-            />
-            Desain Aja Dulu
-          </Link>
-          <Link href="/#layanan">Layanan</Link>
-        </div>
-      </header>
+      <Kepala aktif={j.slug} />
       <main className={s.detail}>
         <section className={s.split}>
           <div>
@@ -130,19 +117,7 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
           </div>
         </section>
       </main>
-      <footer>
-        <div className={s.row}>
-          <Link href="/">Desain Aja Dulu</Link>
-          {jasa
-            .filter((i) => i.slug !== j.slug)
-            .map((i) => (
-              <Link href={"/layanan/" + i.slug} key={i.slug}>
-                {i.nama}
-              </Link>
-            ))}
-          <Link href="/#lokasi">Lokasi</Link>
-        </div>
-      </footer>
+      <Kaki />
       <Pengukuran layanan={j.slug} />
     </div>
   );

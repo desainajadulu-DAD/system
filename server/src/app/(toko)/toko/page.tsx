@@ -1,8 +1,9 @@
+import { penawaran, tokoPublik } from "@/modul/toko/publik";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
 import { LayarKosong } from "@/komponen/KeadaanLayar";
-import { bacaKatalogToko, bacaProfilToko } from "./_data/repositori-toko";
+import { bacaKatalogToko, profilEtalase } from "./_data/repositori-toko";
 import { GridProduk } from "./_komponen/KartuProduk";
 import { BelumDiatur, ikonKategori } from "./_komponen/Umum";
 import gaya from "./toko.module.css";
@@ -15,7 +16,8 @@ function tautanWhatsApp(nomor: string): string {
 
 /** Beranda toko (TASK-130): identitas, pencarian, layanan, produk, cara order, kontak dari pengaturan. */
 export default async function BerandaToko(): Promise<ReactNode> {
-  const [profil, { kategori, produk }] = await Promise.all([bacaProfilToko(), bacaKatalogToko()]);
+  const [profil, { kategori, produk }] = await Promise.all([profilEtalase(), bacaKatalogToko()]);
+  if (!profil) return null;
   const siapBeli = produk.filter((p) => p.bisaDibeli).slice(0, 4);
   const proyek = produk.filter((p) => p.jalur === "PROYEK").slice(0, 4);
   const { kontak } = profil;
@@ -31,7 +33,7 @@ export default async function BerandaToko(): Promise<ReactNode> {
           <Link href="/toko/katalog" className={gaya.tombolTerang}>
             Lihat katalog
           </Link>
-          <Link href="/toko/penawaran" className={gaya.tombolGaris}>
+          <Link href={penawaran()} className={gaya.tombolGaris}>
             Minta penawaran
           </Link>
         </div>
@@ -50,7 +52,7 @@ export default async function BerandaToko(): Promise<ReactNode> {
 
       <h2 className={gaya.judulBagian}>Layanan</h2>
       {kategori.length === 0 ? (
-        <LayarKosong judul="Layanan belum diatur" penjelasan="Admin belum mengisi kategori katalog." />
+        <LayarKosong judul="Butuh produk khusus?" penjelasan="Kirim kebutuhan Anda lewat tombol Minta penawaran." />
       ) : (
         <nav aria-label="Kategori layanan" className={gaya.gridLayanan}>
           {kategori.map((k) => (
@@ -92,38 +94,40 @@ export default async function BerandaToko(): Promise<ReactNode> {
         <GridProduk produk={proyek} label="Layanan proyek custom" />
       )}
 
-      <h2 className={gaya.judulBagian}>Karya pilihan</h2>
-      <LayarKosong
-        tingkatJudul={3}
-        ikon="galeri"
-        judul="Karya pilihan belum diatur"
-        penjelasan="Foto karya akan tampil setelah admin mengunggah foto yang sudah punya izin tampil."
-      />
-
       <h2 className={gaya.judulBagian}>Cara order</h2>
       <ol className={gaya.langkah}>
         <li>
           <div>
             <strong>Pilih atau ceritakan</strong>
-            <span className={gaya.keterangan}>Beli produk siap beli, atau kirim brief dan referensi untuk pekerjaan custom.</span>
+            <span className={gaya.keterangan}>
+              Beli produk siap beli, atau kirim brief dan referensi untuk pekerjaan custom.
+            </span>
           </div>
         </li>
         <li>
           <div>
             <strong>Setujui harga</strong>
-            <span className={gaya.keterangan}>Pekerjaan custom mendapat penawaran rinci dari tim DAD untuk Anda setujui.</span>
+            <span className={gaya.keterangan}>
+              Pekerjaan custom mendapat penawaran rinci dari tim DAD untuk Anda setujui.
+            </span>
           </div>
         </li>
         <li>
           <div>
-            <strong>Bayar dan unggah bukti</strong>
-            <span className={gaya.keterangan}>Transfer ke rekening resmi atau QRIS resmi DAD, lalu unggah bukti.</span>
+            <strong>Konfirmasi pembayaran</strong>
+            <span className={gaya.keterangan}>
+              {tokoPublik
+                ? "Tim DAD akan mengonfirmasi total dan cara pembayaran melalui WhatsApp."
+                : "Transfer ke rekening resmi atau QRIS resmi DAD, lalu unggah bukti."}
+            </span>
           </div>
         </li>
         <li>
           <div>
             <strong>Diverifikasi, lalu dikerjakan</strong>
-            <span className={gaya.keterangan}>Staf mencocokkan dana masuk. Pesanan dikerjakan setelah pembayaran terverifikasi.</span>
+            <span className={gaya.keterangan}>
+              Staf mencocokkan dana masuk. Pesanan dikerjakan setelah pembayaran terverifikasi.
+            </span>
           </div>
         </li>
       </ol>
