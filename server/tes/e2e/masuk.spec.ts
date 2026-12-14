@@ -85,11 +85,14 @@ test("Manager mendaftarkan autentikator lalu masuk", async ({ page, context }) =
 
 test("lima kali kata sandi salah mengunci akun", async ({ page }) => {
   await page.goto("/masuk");
+  const sandi = page.getByLabel(kolomSandi, { exact: true });
   for (let i = 0; i < 5; i += 1) {
     await page.getByLabel(kolomNomor).fill("081200000003");
-    await page.getByLabel(kolomSandi, { exact: true }).fill("salah");
+    await sandi.fill("salah");
     await page.getByRole("button", { name: "Masuk" }).click();
     await expect(page.getByRole("alert").filter({ hasText: /salah|terkunci/ })).toBeVisible();
+    // Formulir mengosongkan kata sandi saat jawaban server tiba; tunggu itu agar isian berikutnya tidak ikut terhapus.
+    await expect(sandi).toHaveValue("");
   }
   await expect(page.getByRole("alert").filter({ hasText: "Akun terkunci 15 menit" })).toBeVisible();
 });

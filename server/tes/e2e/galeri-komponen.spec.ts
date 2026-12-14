@@ -38,10 +38,13 @@ test("chip status menampilkan 12 status dengan nama Indonesia", async ({ page })
 
 test("fokus keyboard memberi garis tepi yang terlihat", async ({ page }) => {
   const tombol = page.getByTestId("galeri-tombol-utama").getByRole("button", { name: "Simpan", exact: true }).first();
-  await tombol.focus();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  await expect(tombol).toBeFocused();
+  // Fokus bisa hilang bila halaman masih hidrasi; ulangi langkah keyboard sampai stabil.
+  await expect(async () => {
+    await tombol.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(tombol).toBeFocused({ timeout: 1_000 });
+  }).toPass();
   const garis = await tombol.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(garis).toBe("solid");
 });
