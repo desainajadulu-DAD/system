@@ -143,7 +143,8 @@ private fun TataLetakSatuPanel(isi: IsiKasir) {
         LangkahKasir.KERANJANG ->
             PermukaanLangkah { BagianKeranjang(keadaan.keranjang, model, Modifier.weight(1f)) }
         LangkahKasir.BAYAR -> PermukaanLangkah { BagianBayar(keadaan, model, Modifier.weight(1f)) }
-        LangkahKasir.SELESAI -> BagianSelesai(keadaan.transaksiTerakhir, model::transaksiBaru, isi.onPesan)
+        LangkahKasir.SELESAI ->
+            BagianSelesai(keadaan.transaksiTerakhir, model::transaksiBaru, isi.onPesan, isi.namaKasir)
     }
 }
 
@@ -163,7 +164,7 @@ private fun TataLetakDuaPanel(isi: IsiKasir) {
     val keadaan = isi.keadaan
     val model = isi.model
     if (keadaan.langkah == LangkahKasir.SELESAI) {
-        BagianSelesai(keadaan.transaksiTerakhir, model::transaksiBaru, isi.onPesan)
+        BagianSelesai(keadaan.transaksiTerakhir, model::transaksiBaru, isi.onPesan, isi.namaKasir)
         return
     }
     Row(Modifier.fillMaxSize()) {
