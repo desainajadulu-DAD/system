@@ -2877,7 +2877,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [x] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [x] catatan teks dan wajib catatan; foto dan lampiran dipindah ke TASK-115b (N41) |
 | 27b | TASK-115b | Foto dan lampiran pesanan kasir | Jalur cepat POS · G4 · Kasir | Campuran | [ ] menunggu TASK-050 |
-| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
@@ -3534,7 +3534,7 @@ Kriteria selesai:
 - [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
 - [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
 - [ ] KB-S, KB-D, KB-G
-Catatan N39: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke `SIAP_DISERAHKAN`.
+Catatan N39 dan N42: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke status dari `statusSetelahMutasiTerverifikasi()` di `server/src/modul/kasir/antrean.ts`: `PRODUKSI` (masuk antre) bila `pesanan.perlu_dikerjakan`, selain itu `SIAP_DISERAHKAN`.
 Bergantung pada: TASK-036
 
 #### TASK-038: Pembalik, nota kredit, refund
@@ -3938,7 +3938,7 @@ Langkah:
 1. Frontend: tombol foto (kamera) dan lampiran file pada lembar catatan baris keranjang.
 2. Backend: lampiran diunggah lewat penyimpanan berkas TASK-050 dan dirujuk dari baris pesanan; berkas asli tanpa kompresi.
 Kriteria selesai:
-- [ ] Lampiran terlihat di antrean produksi (TASK-116)
+- [ ] Lampiran terlihat di antrean pesanan kasir (layar TASK-116 sudah ada)
 - [ ] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-115, TASK-050
 
@@ -3952,9 +3952,11 @@ Langkah:
 2. Nomor ambil pada struk; pencarian dengan nomor ambil di kasir.
 3. Pesan WhatsApp "siap diambil" satu ketuk ke pelanggan yang punya nomor.
 Kriteria selesai:
-- [ ] Serah terima tercatat dengan waktu dan petugas
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Serah terima tercatat dengan waktu dan petugas (`riwayat_tahap_pesanan` append-only dan jejak audit `PESANAN_DISERAHKAN`)
+- [x] KB-A, KB-F, KB-K: ktlint, detekt, tes unit, tes antarmuka Compose; kontrak `kasir.antreanKasir` dan `kasir.ubahTahapAntreanKasir`; tes integrasi server
+- [ ] KB-L: diuji di HP asli dan tablet; KB-G: GitHub Actions hijau dan tinjauan Owner
 Catatan N39: pesanan kasir non-tunai baru boleh diserahkan setelah `SIAP_DISERAHKAN` (mutasi terverifikasi); serah terima memindahkannya ke `SELESAI`.
+Catatan N42 (dikerjakan): produk ditandai "Perlu dikerjakan setelah dibayar di kasir" di master produk (bawaan tidak, Owner atau Manager mencentang per produk). Tunai berisi produk itu masuk antre (`PRODUKSI`); QRIS dan transfer `MENUNGGU_PELUNASAN` dengan tombol terkunci. Nomor ambil = bagian angka nomor pesanan (`PSN-2026-00012` → 12), tercetak besar di struk. Menu Produksi Android membuka antrean; layar kasir punya tombol Buka antrean. Kepala Produksi belum mendapat akses karena tidak disebut di N42b.
 Bergantung pada: TASK-115
 
 #### TASK-117: Batal (void) transaksi kasir
@@ -4861,7 +4863,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N39 | Penyerahan barang kasir yang dibayar QRIS atau transfer (TASK-070) | **Owner memilih: barang ditahan sampai Admin memverifikasi mutasi.** Pesanan kasir non-tunai dicatat `MENUNGGU_PELUNASAN`; verifikasi mutasi (TASK-037) memindahkannya ke `SIAP_DISERAHKAN`, dan serah terima (TASK-116) ke `SELESAI`. Pesanan tunai tetap langsung `SELESAI`. Layar kasir dan layar selesai menulis "barang ditahan". | **Diputuskan Owner** 14 Desember 2026 |
 | N40 | Pelanggan di kasir (TASK-114) | Diputuskan Claude: (a) Pesanan kasir menyimpan rujukan `pelanggan_id` dan salinan nama serta nomor WhatsApp saat transaksi; kosong berarti "Pelanggan umum". Rujukan tidak bisa dipindah, dan salinan hanya bisa diubah oleh anonimisasi (trigger `jaga_pesanan`). (b) Nomor WhatsApp dikirim utuh ke kasir karena semua peran yang membuka kasir (Owner, Manager, Admin) berhak melihat pelanggan (PLG LIHAT). (c) Pelanggan baru dari kasir dibuat sebagai Perorangan, sumber Datang langsung, tanpa alamat dan tanpa izin promosi atau portofolio; data lengkap diisi lewat layar Pelanggan. (d) Pilihan pelanggan tidak disimpan di draf Room; draf yang dipulihkan kembali ke Pelanggan umum. (e) Anonimisasi pelanggan (N34) ikut mengganti salinan di pesanan menjadi "Pelanggan dihapus" tanpa nomor. (f) Riwayat, jumlah pesanan, dan transaksi terakhir pelanggan kini dibaca dari pesanan (melengkapi N34 butir c). (g) Struk lewat WhatsApp langsung membuka chat nomor pelanggan bila ada. | **Diputuskan Claude** 14 Desember 2026 |
 | N41 | Catatan pesanan kasir (TASK-115) | Diputuskan Claude: (a) Catatan berupa satu teks bebas per baris keranjang, maksimal 500 huruf (teks stempel, ukuran huruf, warna tinta, nama di ID card), bukan kolom terpisah, agar cocok untuk semua produk kasir. (b) Produk yang wajib catatan ditandai di master produk (`wajibCatatanKasir`, centang di formulir produk web, diatur yang boleh mengubah produk sesuai N30); HP memblokir bayar dan server menolak transaksi tanpa catatan. (c) Catatan bagian dari salinan transaksi di `item_pesanan` yang append-only: tidak bisa diubah setelah tercatat; koreksi lewat batal transaksi (TASK-117). (d) Isi catatan tidak disalin ke jejak audit, hanya penanda `adaCatatan`, karena bisa berisi data pribadi. (e) Catatan disimpan di draf Room (versi 2, migrasi otomatis) agar tidak hilang saat aplikasi tertutup. (f) Foto dari kamera dan lampiran file asli dipindah ke TASK-115b karena penyimpanan berkas (TASK-050) belum ada. (g) Anonimisasi pelanggan (N34) tidak menghapus catatan baris; bila catatan berisi data pribadi pelanggan, ini perlu keputusan Owner. | **Diputuskan Claude** 14 Desember 2026; (g) menunggu Owner |
-| N42 | Antrean pesanan kasir (TASK-116) | **Owner memutuskan 14 Desember 2026:** (a) Pesanan kasir masuk antrean (dikerjakan → diperiksa → siap diambil → diserahkan) hanya bila berisi produk yang ditandai "perlu dikerjakan" di master produk; barang siap jual tetap langsung diserahkan. (b) Semua staf toko (Owner, Manager, Admin, Desainer, Produksi) boleh menandai tahap mana pun, tanpa larangan orang yang sama mengerjakan dan memeriksa. (c) Pesanan QRIS atau transfer yang perlu dikerjakan baru boleh mulai dikerjakan setelah mutasinya terverifikasi; sebelum itu tampil "Menunggu verifikasi" dengan tombol Mulai terkunci. | **Diputuskan Owner** 14 Desember 2026 |
+| N42 | Antrean pesanan kasir (TASK-116) | **Owner memutuskan 14 Desember 2026:** (a) Pesanan kasir masuk antrean (dikerjakan → diperiksa → siap diambil → diserahkan) hanya bila berisi produk yang ditandai "perlu dikerjakan" di master produk; barang siap jual tetap langsung diserahkan. (b) Semua staf toko (Owner, Manager, Admin, Desainer, Produksi) boleh menandai tahap mana pun, tanpa larangan orang yang sama mengerjakan dan memeriksa. (c) Pesanan QRIS atau transfer yang perlu dikerjakan baru boleh mulai dikerjakan setelah mutasinya terverifikasi; sebelum itu tampil "Menunggu verifikasi" dengan tombol Mulai terkunci. **Dijalankan Claude (TASK-116, keputusan teknis):** nomor ambil = bagian angka nomor pesanan; tahap diturunkan dari status PRD 5.2 (`PRODUKSI` tanpa/dengan pengerja = antre/dikerjakan, `QC` = diperiksa, `SIAP_DISERAHKAN` = siap diambil, `SELESAI` = diserahkan), lulus periksa selalu ke siap diambil karena pesanan baru dikerjakan setelah lunas; penguncian optimis dan kunci idempotensi; nomor WhatsApp pelanggan di antrean hanya untuk peran yang boleh melihat pelanggan (Owner, Manager, Admin); cari berupa angka = nomor ambil persis. **Belum diputuskan:** apakah Kepala Produksi ikut mendapat antrean (sementara tidak, karena tidak disebut). | **Diputuskan Owner** 14 Desember 2026; akses Kepala Produksi menunggu Owner |
 
 ### T. Toko online (10 Desember 2026)
 

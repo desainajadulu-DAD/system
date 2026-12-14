@@ -106,10 +106,13 @@ class AntreanKasirTest {
     }
 
     @Test
-    fun `cari nomor ambil persis, nomor pesanan, atau nama pelanggan`() {
+    fun `cari angka sebagai nomor ambil persis, teks sebagai nomor pesanan atau nama`() {
         val p = pesanan(TahapAntrean.ANTRE, "12", pelanggan = PelangganAntrean("Andi Pratama", null))
         assertTrue(AturanAntrean.cocok(p, "12"))
-        assertFalse(AturanAntrean.cocok(p, "3"))
+        assertTrue(AturanAntrean.cocok(p, "0012"))
+        // Angka saja hanya nomor ambil: "2" tidak ikut cocok lewat tahun di nomor pesanan.
+        assertFalse(AturanAntrean.cocok(p, "2"))
+        assertFalse(AturanAntrean.cocok(p, "1"))
         assertTrue(AturanAntrean.cocok(p, "psn-2026-00012"))
         assertTrue(AturanAntrean.cocok(p, " andi "))
         assertTrue(AturanAntrean.cocok(p, ""))

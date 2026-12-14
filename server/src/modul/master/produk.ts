@@ -75,6 +75,7 @@ export async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Pro
       "p.estimasi_satuan",
       "p.boleh_kasir",
       "p.wajib_catatan_kasir",
+      "p.perlu_dikerjakan_kasir",
       "p.status",
       "p.catatan_sumber",
       "p.diubah_pada",
@@ -128,6 +129,7 @@ export async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Pro
           : { min: p.estimasi_min, maks: p.estimasi_maks, satuan: p.estimasi_satuan },
       bolehKasir: p.boleh_kasir,
       wajibCatatanKasir: p.wajib_catatan_kasir,
+      perluDikerjakanKasir: p.perlu_dikerjakan_kasir,
       status: p.status,
       catatanSumber: p.catatan_sumber,
       varian: varian
@@ -216,6 +218,7 @@ async function simpanProduk(
       estimasi_satuan: baru.estimasi?.satuan ?? null,
       boleh_kasir: baru.bolehKasir,
       wajib_catatan_kasir: baru.wajibCatatanKasir,
+      perlu_dikerjakan_kasir: baru.perluDikerjakanKasir,
       status: baru.status,
       versi: eb("versi", "+", 1),
       diubah_pada: sekarang,

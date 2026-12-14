@@ -55,6 +55,7 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
   const [estSatuan, setEstSatuan] = useState<"HARI_KERJA" | "MINGGU">(p.estimasi?.satuan ?? "HARI_KERJA");
   const [bolehKasir, setBolehKasir] = useState(p.bolehKasir);
   const [wajibCatatanKasir, setWajibCatatanKasir] = useState(p.wajibCatatanKasir);
+  const [perluDikerjakanKasir, setPerluDikerjakanKasir] = useState(p.perluDikerjakanKasir);
   const [varian, setVarian] = useState<IsianVarian[]>(() =>
     p.varian.map((v) => ({
       kunci: v.id,
@@ -105,6 +106,7 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
       estimasi: min === null || maks === null ? null : { min, maks, satuan: estSatuan },
       bolehKasir,
       wajibCatatanKasir,
+      perluDikerjakanKasir,
       varian: isiVarian,
     });
     if (!periksa.success) {
@@ -223,6 +225,16 @@ export function FormProduk({ produk: p }: { produk: Produk }): ReactNode {
           }}
         />
         Wajib catatan di kasir sebelum dibayar (misalnya teks stempel, ukuran huruf, warna tinta)
+      </label>
+      <label className={gayaKatalog.centang}>
+        <input
+          type="checkbox"
+          checked={perluDikerjakanKasir}
+          onChange={(e) => {
+            setPerluDikerjakanKasir(e.target.checked);
+          }}
+        />
+        Perlu dikerjakan setelah dibayar di kasir: pesanannya masuk antrean dan mendapat nomor ambil
       </label>
 
       <h2 className={gayaKatalog.judulBagian}>Varian</h2>

@@ -103,13 +103,18 @@ object AturanAntrean {
         compareBy<PesananAntrean> { TahapAntrean.dariKode(it.tahap)?.ordinal ?: Int.MAX_VALUE }.thenBy { it.dibuatPada }
     )
 
-    /** Pencarian contoh, sama dengan server: nomor ambil persis, atau nomor pesanan dan nama pelanggan mengandung. */
+    /**
+     * Pencarian contoh, sama dengan server: angka saja = nomor ambil persis (nol di depan diabaikan); selain itu nomor
+     * pesanan atau nama pelanggan yang mengandung kata itu.
+     */
     fun cocok(pesanan: PesananAntrean, kata: String): Boolean {
         val k = kata.trim()
-        if (k.isEmpty()) return true
-        return pesanan.nomorAmbil == k ||
-            pesanan.nomor.contains(k, ignoreCase = true) ||
-            pesanan.pelanggan?.nama?.contains(k, ignoreCase = true) == true
+        return when {
+            k.isEmpty() -> true
+            k.all { it.isDigit() } -> pesanan.nomorAmbil == k.trimStart('0')
+            else -> pesanan.nomor.contains(k, ignoreCase = true) ||
+                pesanan.pelanggan?.nama?.contains(k, ignoreCase = true) == true
+        }
     }
 }
 

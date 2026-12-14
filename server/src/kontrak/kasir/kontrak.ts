@@ -415,7 +415,10 @@ export const skemaPesananAntrean = z
 
 export const skemaKueriAntrean = z
   .object({
-    /** Nomor ambil, nomor pesanan, atau nama pelanggan. */
+    /**
+     * Angka saja = nomor ambil persis (nol di depan diabaikan); selain itu nomor pesanan atau nama pelanggan yang
+     * mengandung kata ini.
+     */
     cari: z.string().trim().min(1).max(100).optional(),
   })
   .strict();

@@ -3,6 +3,7 @@ import type { Basisdata } from "@/db/skema";
 import { denganTransaksi } from "@/db/transaksi";
 import { ribuan } from "@/komponen/format-rupiah";
 import {
+  nomorAmbilDari,
   skemaPermintaanBukaKasir,
   skemaPermintaanTransaksiKasir,
   skemaPermintaanTutupKasir,
@@ -31,9 +32,10 @@ import { ambilNomorDokumen } from "./nomor-dokumen";
  *
  * - Satu laci, satu sesi dibuka sekaligus. Hanya kasir pemilik sesi yang mencatat transaksi dan menutupnya.
  * - Transaksi kasir = pesanan cepat bersumber `KASIR` ditambah satu pembayaran sebesar total. Tunai: pesanan
- *   `SELESAI`, barang diserahkan di tempat. QRIS dan transfer: pesanan `MENUNGGU_PELUNASAN` dan barang ditahan sampai
+ *   `SELESAI`, barang diserahkan di tempat, kecuali berisi produk yang perlu dikerjakan: masuk antrean `PRODUKSI`
+ *   (TASK-116, N42; lihat `antrean.ts`). QRIS dan transfer: pesanan `MENUNGGU_PELUNASAN` dan barang ditahan sampai
  *   Admin memverifikasi mutasi (keputusan Owner 14 Desember 2026, N39); verifikasi memindahkannya ke
- *   `SIAP_DISERAHKAN` (TASK-037) dan serah terima ke `SELESAI` (TASK-116). Harga dihitung server dengan kalkulator yang sama dengan katalog; HP hanya mengirim kode dan
+ *   `SIAP_DISERAHKAN` atau ke antrean bila perlu dikerjakan (TASK-037, `statusSetelahMutasiTerverifikasi`) dan serah terima ke `SELESAI` (TASK-116). Harga dihitung server dengan kalkulator yang sama dengan katalog; HP hanya mengirim kode dan
  *   jumlah. Kode produk kasir adalah kode varian master (`P06-V1`).
  * - Semua pembayaran tercatat `MENUNGGU_VERIFIKASI`. Tunai menjadi `TERVERIFIKASI` saat Manager memverifikasi tutup
  *   kasirnya; QRIS dan transfer menunggu pencocokan mutasi (TASK-037). Status transaksi di kontrak (`LUNAS` atau
@@ -102,6 +104,7 @@ async function bacaBarangKasir(db: Db, sekarang: Date): Promise<Map<string, Bara
         moq: v.moq ?? 1,
         kelipatan: v.kelipatan,
         wajibCatatan: b.produk.wajibCatatanKasir,
+        perluDikerjakan: b.produk.perluDikerjakanKasir,
         produkId: b.id,
         varianId,
         produk: b.produk,
@@ -126,6 +129,7 @@ export async function daftarProdukKasir(db: Kysely<Basisdata>, sekarang = new Da
       moq: b.moq,
       kelipatan: b.kelipatan,
       wajibCatatan: b.wajibCatatan,
+      perluDikerjakan: b.perluDikerjakan,
     })),
   };
 }
@@ -290,7 +294,7 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
     .selectFrom("pesanan as p")
     .innerJoin("pembayaran as b", (j) => j.onRef("b.pesanan_id", "=", "p.id").on("b.jenis", "=", "PEMBAYARAN"))
     .innerJoin("pengguna as k", "k.id", "b.dicatat_oleh")
-    .select(["p.id", "p.nomor", "p.sesi_kasir_id", "p.total_rp", "p.dibuat_pada", "b.metode", "b.diterima_rp", "b.kembalian_rp", "b.dicatat_oleh", "k.nama", "p.pelanggan_id", "p.nama_pelanggan", "p.whatsapp_pelanggan"])
+    .select(["p.id", "p.nomor", "p.sesi_kasir_id", "p.total_rp", "p.dibuat_pada", "b.metode", "b.diterima_rp", "b.kembalian_rp", "b.dicatat_oleh", "k.nama", "p.pelanggan_id", "p.nama_pelanggan", "p.whatsapp_pelanggan", "p.perlu_dikerjakan"])
     .where("p.id", "=", pesananId)
     .executeTakeFirstOrThrow();
   const item = await db
@@ -324,6 +328,9 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
     diterimaRp: p.diterima_rp === null ? null : angka(p.diterima_rp),
     kembalianRp: p.kembalian_rp === null ? null : angka(p.kembalian_rp),
     status: p.metode === "TUNAI" ? "LUNAS" : "MENUNGGU_VERIFIKASI",
+    perluDikerjakan: p.perlu_dikerjakan,
+    // Tunai tanpa pengerjaan diserahkan di tempat, jadi tidak perlu nomor ambil.
+    nomorAmbil: p.metode === "TUNAI" && !p.perlu_dikerjakan ? null : nomorAmbilDari(p.nomor),
   });
 }
 
@@ -345,6 +352,15 @@ async function bacaPelangganTransaksi(trx: Transaction<Basisdata>, pelangganId: 
     .executeTakeFirst();
   if (p === undefined) throw tidakAda();
   return p;
+}
+
+/**
+ * Status awal pesanan kasir. Tunai: `PRODUKSI` (antre) bila ada yang perlu dikerjakan, selain itu `SELESAI` karena
+ * barang diserahkan di tempat. QRIS dan transfer: `MENUNGGU_PELUNASAN` sampai mutasi terverifikasi (N39, N42c).
+ */
+export function statusAwalPesananKasir(metode: TransaksiKasir["metode"], perluDikerjakan: boolean): string {
+  if (metode !== "TUNAI") return "MENUNGGU_PELUNASAN";
+  return perluDikerjakan ? "PRODUKSI" : "SELESAI";
 }
 
 /** POST /api/v1/kasir/transaksi: kasir pemilik sesi yang dibuka (KSR KELOLA). */
@@ -382,6 +398,9 @@ export async function buatTransaksiKasir(
         throw buatGalat("VALIDASI_GAGAL", `Uang diterima kurang ${rupiah(totalRp - isi.diterimaRp)}.`);
       }
 
+      // Pesanan berisi produk yang masih dikerjakan masuk antrean (N42a). Tunai langsung antre; QRIS dan transfer
+      // menunggu mutasi terverifikasi dulu (N42c), lalu verifikasi memindahkannya ke antre (TASK-037).
+      const perluDikerjakan = baris.some((b) => b.item.perluDikerjakan);
       const nomor = await ambilNomorDokumen(trx, "PSN", sekarang);
       const pesanan = await trx
         .insertInto("pesanan")
@@ -389,7 +408,8 @@ export async function buatTransaksiKasir(
           nomor,
           sumber: "KASIR",
           // Barang non-tunai ditahan sampai mutasi terverifikasi (N39).
-          status: isi.metode === "TUNAI" ? "SELESAI" : "MENUNGGU_PELUNASAN",
+          status: statusAwalPesananKasir(isi.metode, perluDikerjakan),
+          perlu_dikerjakan: perluDikerjakan,
           pelanggan_id: pelanggan?.id ?? null,
           nama_pelanggan: pelanggan?.nama ?? null,
           whatsapp_pelanggan: pelanggan?.whatsapp ?? null,
@@ -450,6 +470,7 @@ export async function buatTransaksiKasir(
           pelangganId: pelanggan?.id ?? null,
           metode: isi.metode,
           totalRp,
+          perluDikerjakan,
           // Isi catatan tidak disalin ke audit karena bisa berisi data pribadi (nama di ID card); cukup penandanya.
           baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp, adaCatatan: b.catatan !== null })),
         },
