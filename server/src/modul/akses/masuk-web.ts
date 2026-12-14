@@ -28,6 +28,7 @@ const JALUR_PUBLIK = ["/masuk", "/toko", "/s", "/api", "/_next"];
  * dan berkas statis (nama berakhiran ekstensi, misalnya `/favicon.ico`) tidak dijaga.
  */
 export function perluSesiWeb(jalur: string): boolean {
+  if (jalur === "/") return false;
   if (JALUR_PUBLIK.some((p) => jalur === p || jalur.startsWith(`${p}/`))) return false;
   const bagianAkhir = jalur.slice(jalur.lastIndexOf("/") + 1);
   return !bagianAkhir.includes(".");
