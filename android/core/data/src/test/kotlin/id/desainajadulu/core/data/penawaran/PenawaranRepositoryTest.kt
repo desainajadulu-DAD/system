@@ -33,7 +33,8 @@ class PenawaranRepositoryTest {
             "detailPenawaran" to ResponsPenawaran.serializer(),
             "ubahPenawaran" to ResponsPenawaran.serializer(),
             "kirimPenawaran" to ResponsPenawaran.serializer(),
-            "versiBaruPenawaran" to ResponsPenawaran.serializer()
+            "versiBaruPenawaran" to ResponsPenawaran.serializer(),
+            "tautanBaruPenawaran" to ResponsPenawaran.serializer()
         ).forEach { (endpoint, serializer) ->
             val semua = pembaca.daftar("penawaran", endpoint).filter { it.jenis != JenisContoh.PERMINTAAN }
             assertTrue(endpoint, semua.isNotEmpty())
@@ -103,6 +104,10 @@ class PenawaranRepositoryTest {
 
         val ubah = repo.ubah(pnw.id, PermintaanUbahPenawaran(terkirim.versiData, isi))
         assertEquals("PENAWARAN_TERKUNCI", (ubah as HasilData.Galat).kode)
+
+        val tautanBaru = berhasil(repo.tautanBaru(pnw.id, PermintaanTautanBaru(kunci, "Tautan bocor."))).penawaran
+        assertNotNull(tautanBaru.tautan)
+        assertTrue(tautanBaru.tautan?.url != terkirim.tautan?.url)
 
         val v2 = berhasil(repo.versiBaru(pnw.id, PermintaanTanpaIsi(kunci))).penawaran
         assertEquals(2, v2.versi)

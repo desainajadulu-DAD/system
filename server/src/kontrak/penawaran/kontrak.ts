@@ -19,6 +19,8 @@ import contohUbahBerhasil from "./contoh/ubah-berhasil.json";
 import contohUbahPermintaan from "./contoh/ubah-permintaan.json";
 import contohUbahSudahDiubah from "./contoh/ubah-sudah-diubah.json";
 import contohUbahTerkunci from "./contoh/ubah-terkunci.json";
+import contohTautanBaruBerhasil from "./contoh/tautan-baru-berhasil.json";
+import contohTautanBaruPermintaan from "./contoh/tautan-baru-permintaan.json";
 import contohVersiBaruBerhasil from "./contoh/versi-baru-berhasil.json";
 import contohInquiryTerkunci from "./contoh/inquiry-terkunci.json";
 import contohInquirySudahDiubah from "./contoh/inquiry-sudah-diubah.json";
@@ -376,7 +378,8 @@ export const skemaPenawaran = z
   .refine((p) => (p.status === "MENUNGGU_PERSETUJUAN_INTERNAL") === p.persetujuan.some((x) => x.status === "MENUNGGU"), {
     error: "Status menunggu persetujuan internal harus sesuai antrean persetujuan.",
   })
-  .refine((p) => (["DRAF", "MENUNGGU_PERSETUJUAN_INTERNAL"].includes(p.status) ? p.tautan === null : p.tautan !== null), {
+  // Setelah dikirim tautan bisa null: dicabut, atau salinan kodenya tidak bisa dibuka lagi (keputusan N51).
+  .refine((p) => !["DRAF", "MENUNGGU_PERSETUJUAN_INTERNAL"].includes(p.status) || p.tautan === null, {
     error: "Tautan hanya ada setelah penawaran dikirim.",
   })
   .refine((p) => p.bolehDikirim === (p.alasanTidakBisaDikirim === null), {
@@ -538,6 +541,31 @@ export const endpointVersiBaruPenawaran = {
   contoh: [{ nama: "berhasil", jenis: "berhasil", berkas: "versi-baru-berhasil.json", data: contohVersiBaruBerhasil }],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPenawaran>;
 
+export const skemaPermintaanTautanBaru = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    alasan: z.string().trim().min(5, "Tulis alasan minimal 5 huruf.").max(300, "Alasan paling banyak 300 huruf."),
+  })
+  .strict();
+
+/**
+ * POST /api/v1/penawaran/{id}/tautan-baru — cabut tautan pelanggan yang aktif dan buat tautan baru (TASK-033;
+ * TTS-01). Dipakai bila tautan bocor ke orang lain atau salinannya tidak bisa ditampilkan lagi (keputusan N51).
+ */
+export const endpointTautanBaruPenawaran = {
+  id: "tautanBaruPenawaran",
+  metode: "POST",
+  jalur: "/api/v1/penawaran/{id}/tautan-baru",
+  ringkasan: "Cabut tautan pelanggan lama dan buat tautan baru",
+  permintaan: skemaPermintaanTautanBaru,
+  respons: { status: 200, deskripsi: "Tautan baru dibuat", skema: skemaResponsPenawaran },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "tautan-baru-permintaan.json", data: contohTautanBaruPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "tautan-baru-berhasil.json", data: contohTautanBaruBerhasil },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsPenawaran>;
+
 export const kontrakPenawaran: KontrakModul = {
   modul: "penawaran",
   endpoint: [
@@ -550,5 +578,6 @@ export const kontrakPenawaran: KontrakModul = {
     endpointUbahPenawaran,
     endpointKirimPenawaran,
     endpointVersiBaruPenawaran,
+    endpointTautanBaruPenawaran,
   ],
 };

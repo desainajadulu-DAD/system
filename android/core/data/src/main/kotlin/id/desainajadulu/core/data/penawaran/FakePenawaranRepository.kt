@@ -19,7 +19,7 @@ import kotlinx.serialization.KSerializer
  *
  * [skenario] mengunci jawaban per endpoint untuk tes, misalnya `mapOf("detailPenawaran" to "disetujui-internal")`.
  */
-// Tujuh endpoint kontrak ditambah pembantu penyusun respons; dipecah hanya akan menyebar keadaan bersama.
+// Delapan endpoint kontrak ditambah pembantu penyusun respons; dipecah hanya akan menyebar keadaan bersama.
 @Suppress("TooManyFunctions")
 class FakePenawaranRepository(
     private val pembaca: PembacaContoh = PembacaContoh(),
@@ -188,6 +188,27 @@ class FakePenawaranRepository(
         }
     }
 
+    override suspend fun tautanBaru(id: String, permintaan: PermintaanTautanBaru): HasilData<ResponsPenawaran> {
+        galatTerkunci(TAUTAN_BARU, ResponsPenawaran.serializer())?.let { return it }
+        return synchronized(kunci) {
+            val lama = penawaran[id]
+            when {
+                lama == null -> tidakDitemukan(DETAIL, ResponsPenawaran.serializer())
+                lama.tautan == null -> HasilData.Galat(
+                    STATUS_VALIDASI,
+                    "VALIDASI_GAGAL",
+                    "Kirim penawaran dulu sebelum membuat tautan pelanggan."
+                )
+                else -> {
+                    val waktu = sekarang()
+                    val baru = lama.copy(tautan = TautanPenawaran("$ALAMAT_TAUTAN${lama.id}-${berikutnya()}", waktu))
+                    penawaran[id] = baru
+                    HasilData.Berhasil(ResponsPenawaran(baru))
+                }
+            }
+        }
+    }
+
     /** Dipanggil di dalam kunci [kunci]. */
     private fun berikutnya(): Int {
         nomorBaru += 1
@@ -305,9 +326,11 @@ class FakePenawaranRepository(
         const val UBAH = "ubahPenawaran"
         const val KIRIM = "kirimPenawaran"
         const val VERSI_BARU = "versiBaruPenawaran"
+        const val TAUTAN_BARU = "tautanBaruPenawaran"
         const val JENIS_DISKON = "DISKON"
         const val PANJANG_NOMOR = 4
         const val STATUS_KONFLIK = 409
+        const val STATUS_VALIDASI = 400
         const val ALAMAT_TAUTAN = "https://desainajadulu.com/p/DEMO-"
         const val ALASAN_TERKIRIM = "Penawaran sudah terkirim. Buat versi baru untuk mengubahnya."
         val FORMAT_WAKTU: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME

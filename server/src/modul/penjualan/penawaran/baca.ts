@@ -2,6 +2,7 @@ import { sql, type Kysely, type Transaction } from "kysely";
 import type { z } from "zod";
 import type { Basisdata, StatusVersiPenawaranDb } from "@/db/skema";
 import type { skemaPenawaran } from "@/kontrak/penawaran/kontrak";
+import { bacaTautanAktif } from "@/modul/tautan/kode";
 import { buatGalat } from "@/umum/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
 
@@ -18,12 +19,6 @@ type Db = Kysely<Basisdata> | Transaction<Basisdata>;
 type PersetujuanPenawaran = Penawaran["persetujuan"][number];
 
 export const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Alamat situs publik untuk tautan pelanggan (halamannya dibuat di TASK-033). */
-export function alamatTautan(kode: string): string {
-  const dasar = (process.env.ALAMAT_SITUS_PUBLIK ?? "https://desainajadulu.com").replace(/\/+$/, "");
-  return `${dasar}/p/${kode}`;
-}
 
 export const tidakDitemukan = (): Error => buatGalat("TIDAK_DITEMUKAN", "Penawaran tidak ditemukan.");
 
@@ -103,11 +98,12 @@ export async function bacaPenawaran(db: Db, id: string, sekarang: Date = new Dat
     .executeTakeFirst();
   if (v === undefined) throw tidakDitemukan();
 
-  const [baris, biaya, termin, persetujuan] = await Promise.all([
+  const [baris, biaya, termin, persetujuan, tautan] = await Promise.all([
     db.selectFrom("item_penawaran").selectAll().where("versi_penawaran_id", "=", id).orderBy("urutan").execute(),
     db.selectFrom("biaya_penawaran").selectAll().where("versi_penawaran_id", "=", id).orderBy("urutan").execute(),
     db.selectFrom("termin_penawaran").selectAll().where("versi_penawaran_id", "=", id).orderBy("urutan").execute(),
     bacaPersetujuan(db, v.persetujuan_diskon_id),
+    v.status === "DRAF" ? null : bacaTautanAktif(db, v.penawaran_id),
   ]);
   const hariIni = tanggalWib(sekarang);
   const status = statusEfektif(v.status, persetujuan, v.berlaku, hariIni);
@@ -163,7 +159,7 @@ export async function bacaPenawaran(db: Db, id: string, sekarang: Date = new Dat
       catatan: v.catatan,
       persetujuan,
       tautan:
-        v.kode_tautan === null || v.terkirim_pada === null ? null : { url: alamatTautan(v.kode_tautan), dibuatPada: waktuWib(v.terkirim_pada) },
+        tautan === null || tautan.url === null ? null : { url: tautan.url, dibuatPada: waktuWib(tautan.dibuatPada) },
       bolehDikirim: alasan === null,
       alasanTidakBisaDikirim: alasan,
       dibuatPada: waktuWib(v.dibuat_pada),

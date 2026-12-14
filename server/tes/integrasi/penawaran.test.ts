@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { sql } from "kysely";
 import { extractText, getDocumentProxy } from "unpdf";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -36,6 +36,7 @@ vi.spyOn(process.stdout, "write").mockImplementation(() => true);
 const dbMigrasi = buatDbMigrasiTes();
 const db = buatDbAplikasiTes();
 bersama.db = db;
+vi.stubEnv("KUNCI_TAUTAN_PELANGGAN", randomBytes(32).toString("base64"));
 const token = new Map<string, string>();
 const idAkun = new Map<string, string>();
 const skemaRespons = endpointBuatPenawaran.respons.skema;
@@ -68,7 +69,7 @@ beforeEach(async () => {
   await sql`ALTER TABLE pelanggan DISABLE TRIGGER pelanggan_tolak_hapus`.execute(dbMigrasi);
   await sql`ALTER TABLE saldo_pelanggan DISABLE TRIGGER saldo_pelanggan_tolak_hapus`.execute(dbMigrasi);
   await kosongkanDataPersetujuan(dbMigrasi);
-  await sql`TRUNCATE termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kunci_idempotensi,
+  await sql`TRUNCATE keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kunci_idempotensi,
             pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pesanan,
             saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan`.execute(dbMigrasi);
   await sql`ALTER TABLE pelanggan ENABLE TRIGGER pelanggan_tolak_hapus`.execute(dbMigrasi);

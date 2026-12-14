@@ -109,7 +109,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [x] buat, ubah, tugaskan survei; hasil ukur dan foto ditunda (N48) |
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [x] server, versi, diskon, termin, terjadwal (N49) |
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [x] PDF penawaran berkop, kanal di pengaturan (N50) |
-| 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
+| 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [x] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
@@ -673,17 +673,17 @@ Bergantung pada: TASK-031
 Fitur: F-033
 Tujuan: Pelanggan menyetujui atau menolak penawaran tanpa akun.
 Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices
-Berkas/area: `server/src/modul/tautan`, `server/src/app/s/[kode]/`
+Berkas/area: `server/src/modul/tautan`, `server/src/app/(tautan)/p/[kode]/` (halaman di `/p/`, keputusan N51)
 Langkah:
 1. Tabel `tautan_pelanggan`: kode acak 128 bit, disimpan sebagai hash, bisa dicabut dan dibuat ulang.
 2. Halaman penawaran ramah HP: rincian, termin, masa berlaku, tombol **Setuju** dan **Tolak** (dengan alasan).
 3. Simpan versi, waktu, IP, perangkat saat setuju; pembatasan laju permintaan.
 Kriteria selesai:
-- [ ] Kode salah atau dicabut menampilkan halaman tidak ditemukan tanpa membocorkan data
-- [ ] Persetujuan versi lama ditolak bila ada versi lebih baru
-- [ ] Rate limit teruji (TTS-06)
-- [ ] KB-S, KB-L, KB-G
-- [ ] KB-K (tahap backend: layar TASK-039 tersambung ke API, tes kontrak lulus)
+- [x] Kode salah atau dicabut menampilkan halaman tidak ditemukan tanpa membocorkan data
+- [x] Persetujuan versi lama ditolak bila ada versi lebih baru
+- [x] Rate limit teruji (TTS-06)
+- [x] KB-S, KB-L, KB-G
+- [x] KB-K (tahap backend: layar TASK-039 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-032
 
 ### TASK-034: Pesanan dua jalur dan mesin status
