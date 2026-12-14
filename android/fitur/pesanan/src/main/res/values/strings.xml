@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Daftar pesanan (PSN-09) -->
+    <string name="psn_judul">Pesanan</string>
+    <string name="psn_cari">Cari pesanan</string>
+    <string name="psn_cari_label">Nama pelanggan atau nomor pesanan</string>
+    <string name="psn_tutup_cari">Tutup pencarian</string>
+    <string name="psn_saringan_status">Saringan status</string>
+    <string name="psn_saringan_lain">Saringan jalur, penanggung jawab, tenggat, dan terlambat</string>
+    <string name="psn_semua">Semua</string>
+    <string name="psn_jalur_semua">Semua jalur</string>
+    <string name="psn_jalur_pilih">Jalur: %1$s</string>
+    <string name="psn_pj_semua">Penanggung jawab</string>
+    <string name="psn_pj_pilih">PJ: %1$s</string>
+    <string name="psn_tenggat_semua">Tenggat</string>
+    <string name="psn_tenggat_hari_ini">Tenggat hari ini</string>
+    <string name="psn_tenggat_minggu_ini">Tenggat 7 hari</string>
+    <string name="psn_terlambat_saja">Terlambat</string>
+    <string name="psn_jumlah">%1$d pesanan · tenggat terdekat dulu</string>
+    <string name="psn_kosong_judul">Tidak ada pesanan</string>
+    <string name="psn_kosong_saring">Tidak ada pesanan yang cocok dengan saringan atau pencarian ini.</string>
+    <string name="psn_kosong_semua">Belum ada pesanan. Pesanan dibuat dari penawaran yang disetujui atau dari kasir.</string>
+    <string name="psn_hapus_saringan">Hapus saringan</string>
+    <string name="psn_terlambat_hari">Terlambat %1$d hari</string>
+    <string name="psn_tenggat">Tenggat %1$s</string>
+    <string name="psn_tanpa_tenggat">Belum ada tenggat</string>
+    <string name="psn_tanpa_pj">Belum ada penanggung jawab</string>
+    <string name="psn_baris_bacaan">Pesanan %1$s, %2$s, status %3$s</string>
+
+    <!-- Jalur -->
+    <string name="psn_jalur_cetak">Cetak</string>
+    <string name="psn_jalur_proyek">Proyek</string>
+    <string name="psn_jalur_gabungan">Gabungan</string>
+    <string name="psn_jalur_cetak_judul">Jalur Cetak</string>
+    <string name="psn_jalur_proyek_judul">Jalur Proyek</string>
+
+    <!-- Detail pesanan -->
+    <string name="psn_detail_judul">Pesanan %1$s</string>
+    <string name="psn_detail_memuat">Pesanan</string>
+    <string name="psn_tenggat_label">Tenggat</string>
+    <string name="psn_pj_label">Penanggung jawab</string>
+    <string name="psn_garis_waktu">Garis waktu status</string>
+    <string name="psn_sekarang">Sekarang</string>
+    <string name="psn_langkah_bacaan_lewat">%1$s, %2$s</string>
+    <string name="psn_langkah_bacaan_sekarang">%1$s, status sekarang</string>
+    <string name="psn_langkah_bacaan_nanti">%1$s, belum</string>
+    <string name="psn_item">Item</string>
+    <string name="psn_pembayaran">Pembayaran</string>
+    <string name="psn_total">Total</string>
+    <string name="psn_terverifikasi">Terverifikasi</string>
+    <string name="psn_sisa">Sisa</string>
+    <string name="psn_menunggu_verifikasi">Menunggu verifikasi %1$d bukti</string>
+    <string name="psn_catatan">Catatan: %1$s</string>
+    <string name="psn_catatan_kosong">Belum ada catatan</string>
+    <string name="psn_draf">Draf: %1$s</string>
+    <string name="psn_aksi">Aksi pesanan</string>
+    <string name="psn_tanpa_tindakan">Tindakan lain tidak tersedia untuk peran Anda</string>
+    <string name="psn_konfirmasi_judul">%1$s?</string>
+    <string name="psn_konfirmasi_isi">Status pesanan %1$s dipindahkan dari %2$s ke %3$s. Perubahan ini tercatat di jejak audit.</string>
+    <string name="psn_konfirmasi_ya">Pindahkan</string>
+    <string name="psn_status_dipindah">Status dipindahkan ke %1$s</string>
+    <string name="psn_catatan_disimpan">Catatan disimpan</string>
+    <string name="psn_tidak_ditemukan">Pesanan tidak ditemukan</string>
+
+    <!-- Galat -->
+    <string name="psn_galat_jaringan">Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.</string>
+    <string name="psn_galat_umum">Data pesanan belum bisa dimuat. Coba lagi beberapa saat lagi.</string>
+</resources>

@@ -31,10 +31,10 @@ class TataLetakTabletTest {
     @Test
     fun `rel navigasi membuka menu dan menyimpan riwayatnya`() {
         aturan.onNode(hasText("Pesanan") and hasAnyAncestor(hasTestTag(TAG_REL_NAVIGASI))).performClick()
-        aturan.onNodeWithText("CONTOH-001").performClick()
+        aturan.onNodeWithText("PSN-2026-0001").performClick()
         aturan.onNode(hasText("Beranda") and hasAnyAncestor(hasTestTag(TAG_REL_NAVIGASI))).performClick()
         aturan.onNode(hasText("Pesanan") and hasAnyAncestor(hasTestTag(TAG_REL_NAVIGASI))).performClick()
 
-        aturan.onNodeWithText("Pesanan CONTOH-001").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-2026-0001").assertIsDisplayed()
     }
 }

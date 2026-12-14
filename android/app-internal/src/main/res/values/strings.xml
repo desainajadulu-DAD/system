@@ -28,30 +28,13 @@
     <string name="data_contoh">Data contoh. Data asli tersambung setelah server siap.</string>
 
     <!-- Pesanan -->
-    <string name="pesanan_judul">Pesanan</string>
-    <string name="pesanan_cari">Cari pesanan</string>
-    <string name="pesanan_cari_label">Nama pelanggan atau nomor pesanan</string>
-    <string name="pesanan_tutup_cari">Tutup pencarian</string>
-    <string name="pesanan_saringan">Saringan status</string>
-    <string name="pesanan_saringan_semua">Semua</string>
-    <string name="pesanan_kosong_judul">Tidak ada pesanan</string>
-    <string name="pesanan_kosong_keterangan">Tidak ada pesanan yang cocok dengan saringan atau pencarian ini.</string>
-    <string name="pesanan_kosong_aksi">Hapus saringan</string>
-    <string name="pesanan_tidak_ditemukan">Pesanan tidak ditemukan</string>
-    <string name="pesanan_tidak_ditemukan_keterangan">Pesanan %1$s tidak ada di data contoh.</string>
     <!-- %1$s = nomor pesanan -->
     <string name="pesanan_detail_judul">Pesanan %1$s</string>
-    <string name="pesanan_pelanggan">Pelanggan: %1$s</string>
-    <string name="pesanan_catatan">Catatan: %1$s</string>
-    <string name="pesanan_catatan_kosong">Belum ada catatan</string>
-    <string name="pesanan_aksi">Aksi pesanan</string>
     <string name="pesanan_ubah_catatan">Ubah catatan</string>
     <string name="pesanan_catatan_label">Catatan pesanan</string>
     <string name="pesanan_simpan">Simpan</string>
-    <string name="pesanan_tersimpan">Catatan disimpan</string>
     <string name="pesanan_draf_tersimpan">Draf catatan disimpan</string>
     <!-- %1$s = isi draf yang belum disimpan -->
-    <string name="pesanan_draf">Draf: %1$s</string>
 
     <!-- Dialog buang perubahan -->
 
@@ -72,6 +55,7 @@
     <string name="lainnya_penjualan">Penjualan</string>
     <string name="lainnya_inquiry_baru">Inquiry dan penawaran baru</string>
     <string name="lainnya_penawaran">Penawaran</string>
+    <string name="akses_pesanan">Pesanan hanya untuk Owner, Manager, Admin, Desainer, dan Kepala Produksi.</string>
     <string name="akses_penawaran">Penawaran hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_kelola_penawaran">Inquiry dan penawaran dibuat Admin atau Owner.</string>
     <string name="akses_katalog">Katalog hanya untuk Owner, Manager, Admin, dan Periklanan.</string>

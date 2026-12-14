@@ -10,11 +10,13 @@ object Rute {
     const val GRAF_BERANDA = "graf_beranda"
     const val BERANDA = "beranda"
 
+    /** Id objek dari server (pesanan, pelanggan, penawaran, inquiry). */
+    const val ARG_ID = "id"
+
     const val GRAF_PESANAN = "graf_pesanan"
     const val DAFTAR_PESANAN = "pesanan"
-    const val ARG_NOMOR = "nomor"
-    const val DETAIL_PESANAN = "pesanan/{$ARG_NOMOR}"
-    const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_NOMOR}/ubah-catatan"
+    const val DETAIL_PESANAN = "pesanan/{$ARG_ID}"
+    const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_ID}/ubah-catatan"
 
     const val GRAF_KASIR = "graf_kasir"
     const val KASIR = "kasir"
@@ -28,7 +30,6 @@ object Rute {
     const val GRAF_LAINNYA = "graf_lainnya"
     const val LAINNYA = "lainnya"
     const val ASISTEN = "lainnya/asisten"
-    const val ARG_ID = "id"
     const val DAFTAR_PELANGGAN = "lainnya/pelanggan"
     const val PELANGGAN_BARU = "lainnya/pelanggan-baru"
     const val DETAIL_PELANGGAN = "lainnya/pelanggan/{$ARG_ID}"
@@ -41,9 +42,9 @@ object Rute {
     const val PENAWARAN_DARI_INQUIRY = "lainnya/inquiry/{$ARG_ID}/penawaran-baru"
     const val DETAIL_PENAWARAN = "lainnya/penawaran/{$ARG_ID}"
 
-    fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
+    fun detailPesanan(id: String): String = "pesanan/${Uri.encode(id)}"
 
-    fun ubahCatatanPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}/ubah-catatan"
+    fun ubahCatatanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/ubah-catatan"
 
     /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
     fun voidKasir(sesiId: String?): String = if (sesiId ==
@@ -70,7 +71,8 @@ object Rute {
  */
 object TautanDalam {
     private const val AWALAN = "dad://tim"
-    const val POLA_DETAIL_PESANAN = "$AWALAN/pesanan/{${Rute.ARG_NOMOR}}"
+    const val POLA_DETAIL_PESANAN = "$AWALAN/pesanan/{${Rute.ARG_ID}}"
 
-    fun detailPesanan(nomor: String): Uri = Uri.parse("$AWALAN/pesanan/${Uri.encode(nomor)}")
+    /** Tautan detail pesanan dengan id pesanan dari server (bukan nomor dokumen). */
+    fun detailPesanan(id: String): Uri = Uri.parse("$AWALAN/pesanan/${Uri.encode(id)}")
 }

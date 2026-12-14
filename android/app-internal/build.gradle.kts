@@ -81,6 +81,7 @@ dependencies {
     implementation(project(":fitur:pelanggan"))
     implementation(project(":fitur:katalog"))
     implementation(project(":fitur:penawaran"))
+    implementation(project(":fitur:pesanan"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
