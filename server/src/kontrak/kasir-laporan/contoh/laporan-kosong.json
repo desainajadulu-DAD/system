@@ -1,0 +1,38 @@
+{
+  "laporan": {
+    "tanggal": "2026-12-11",
+    "dibuatPada": "2026-12-11T08:00:00+07:00",
+    "ringkasan": {
+      "jumlahSesi": 0,
+      "sesiBelumDitutup": 0,
+      "sesiBelumDiverifikasi": 0,
+      "jumlahTransaksi": 0,
+      "jumlahVoid": 0,
+      "voidRp": 0,
+      "voidMenunggu": 0,
+      "perMetode": [
+        {
+          "metode": "TUNAI",
+          "jumlahTransaksi": 0,
+          "totalRp": 0
+        },
+        {
+          "metode": "QRIS",
+          "jumlahTransaksi": 0,
+          "totalRp": 0
+        },
+        {
+          "metode": "TRANSFER",
+          "jumlahTransaksi": 0,
+          "totalRp": 0
+        }
+      ],
+      "penjualanBersihRp": 0,
+      "selisihRp": 0,
+      "nonTunaiMenungguRp": 0
+    },
+    "sesi": [],
+    "produkTerlaris": [],
+    "nonTunaiMenunggu": []
+  }
+}

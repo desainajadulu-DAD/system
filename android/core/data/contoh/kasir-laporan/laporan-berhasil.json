@@ -1,0 +1,162 @@
+{
+  "laporan": {
+    "tanggal": "2026-12-10",
+    "dibuatPada": "2026-12-10T17:30:00+07:00",
+    "ringkasan": {
+      "jumlahSesi": 2,
+      "sesiBelumDitutup": 1,
+      "sesiBelumDiverifikasi": 0,
+      "jumlahTransaksi": 7,
+      "jumlahVoid": 1,
+      "voidRp": 12000,
+      "voidMenunggu": 1,
+      "perMetode": [
+        {
+          "metode": "TUNAI",
+          "jumlahTransaksi": 3,
+          "totalRp": 111000
+        },
+        {
+          "metode": "QRIS",
+          "jumlahTransaksi": 2,
+          "totalRp": 60000
+        },
+        {
+          "metode": "TRANSFER",
+          "jumlahTransaksi": 1,
+          "totalRp": 75000
+        }
+      ],
+      "penjualanBersihRp": 246000,
+      "selisihRp": -2000,
+      "nonTunaiMenungguRp": 111000
+    },
+    "sesi": [
+      {
+        "id": "sesi-contoh-0007",
+        "nomor": "KSR-2026-0007",
+        "status": "TERVERIFIKASI",
+        "kasir": {
+          "id": "pengguna-contoh-bima",
+          "nama": "Bima"
+        },
+        "dibukaPada": "2026-12-10T08:00:00+07:00",
+        "ditutupPada": "2026-12-10T14:00:00+07:00",
+        "diverifikasiOleh": {
+          "id": "pengguna-contoh-manager",
+          "nama": "Dewi"
+        },
+        "saldoAwalRp": 200000,
+        "jumlahTransaksi": 5,
+        "jumlahVoid": 1,
+        "voidRp": 12000,
+        "voidMenunggu": 0,
+        "perMetode": [
+          {
+            "metode": "TUNAI",
+            "jumlahTransaksi": 2,
+            "totalRp": 99000
+          },
+          {
+            "metode": "QRIS",
+            "jumlahTransaksi": 1,
+            "totalRp": 24000
+          },
+          {
+            "metode": "TRANSFER",
+            "jumlahTransaksi": 1,
+            "totalRp": 75000
+          }
+        ],
+        "penjualanBersihRp": 198000,
+        "seharusnyaDiLaciRp": 299000,
+        "uangFisikRp": 297000,
+        "selisihRp": -2000,
+        "alasanSelisih": "Kembalian kurang Rp2.000 saat antrean ramai."
+      },
+      {
+        "id": "sesi-contoh-0008",
+        "nomor": "KSR-2026-0008",
+        "status": "DIBUKA",
+        "kasir": {
+          "id": "pengguna-contoh-ayura",
+          "nama": "Ayura"
+        },
+        "dibukaPada": "2026-12-10T14:05:00+07:00",
+        "ditutupPada": null,
+        "diverifikasiOleh": null,
+        "saldoAwalRp": 150000,
+        "jumlahTransaksi": 2,
+        "jumlahVoid": 0,
+        "voidRp": 0,
+        "voidMenunggu": 1,
+        "perMetode": [
+          {
+            "metode": "TUNAI",
+            "jumlahTransaksi": 1,
+            "totalRp": 12000
+          },
+          {
+            "metode": "QRIS",
+            "jumlahTransaksi": 1,
+            "totalRp": 36000
+          },
+          {
+            "metode": "TRANSFER",
+            "jumlahTransaksi": 0,
+            "totalRp": 0
+          }
+        ],
+        "penjualanBersihRp": 48000,
+        "seharusnyaDiLaciRp": 162000,
+        "uangFisikRp": null,
+        "selisihRp": null,
+        "alasanSelisih": null
+      }
+    ],
+    "produkTerlaris": [
+      {
+        "kodeVarian": "CTH-STP-01",
+        "namaProduk": "Stempel Flash",
+        "namaVarian": "Persegi 3×5 cm",
+        "satuan": "pcs",
+        "jumlah": 2,
+        "totalRp": 150000
+      },
+      {
+        "kodeVarian": "CTH-STK-02",
+        "namaProduk": "Stiker Chromo",
+        "namaVarian": "A3, tanpa potong",
+        "satuan": "lembar",
+        "jumlah": 8,
+        "totalRp": 96000
+      }
+    ],
+    "nonTunaiMenunggu": [
+      {
+        "pembayaranId": "bayar-contoh-0011",
+        "nomorPesanan": "PSN-2026-00011",
+        "nomorSesi": "KSR-2026-0007",
+        "metode": "TRANSFER",
+        "nominalRp": 75000,
+        "dicatatPada": "2026-12-10T11:20:00+07:00",
+        "dicatatOleh": {
+          "id": "pengguna-contoh-bima",
+          "nama": "Bima"
+        }
+      },
+      {
+        "pembayaranId": "bayar-contoh-0015",
+        "nomorPesanan": "PSN-2026-00015",
+        "nomorSesi": "KSR-2026-0008",
+        "metode": "QRIS",
+        "nominalRp": 36000,
+        "dicatatPada": "2026-12-10T15:10:00+07:00",
+        "dicatatOleh": {
+          "id": "pengguna-contoh-ayura",
+          "nama": "Ayura"
+        }
+      }
+    ]
+  }
+}

@@ -665,6 +665,34 @@
         }
       ]
     },
+    "kasir-laporan": {
+      "laporanHarianKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-laporan/laporan-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-laporan/laporan-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir-laporan/akses-ditolak.json"
+        },
+        {
+          "nama": "tanggal-salah",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "kasir-laporan/tanggal-salah.json"
+        }
+      ]
+    },
     "audit": {
       "cariAudit": [
         {

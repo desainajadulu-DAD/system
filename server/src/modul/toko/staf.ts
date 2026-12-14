@@ -1,3 +1,4 @@
+import { susunCsv } from "@/umum/csv";
 import type { ProdukToko, ProfilToko, TopikBantuan } from "@/kontrak/toko/kontrak";
 import type {
   ButirChecklist,
@@ -330,13 +331,6 @@ export function buatRekonsiliasi(daftar: readonly PesananStaf[], tanggal: string
   };
 }
 
-/** Sel CSV aman: dikutip, dan sel yang diawali = + - @ diberi tanda kutip agar tidak dijalankan sebagai rumus. */
-function selCsv(nilai: string | number): string {
-  let teks = String(nilai);
-  if (typeof nilai === "string" && /^[=+\-@\t\r]/.test(teks)) teks = `'${teks}`;
-  return `"${teks.replaceAll('"', '""')}"`;
-}
-
 export function csvRekonsiliasi(r: Rekonsiliasi): string {
   const kepala = ["Waktu verifikasi", "Nomor pesanan", "ID pembayaran", "Metode", "Nominal (Rp)", "Referensi", "Diverifikasi oleh"];
   const isi = r.baris.map((b) => [b.waktu, b.nomorPesanan, b.idPembayaran, b.metode, b.nominalRp, b.referensi, b.oleh]);
@@ -345,8 +339,7 @@ export function csvRekonsiliasi(r: Rekonsiliasi): string {
     ["Total TRANSFER", "", "", "", r.totalPerMetode.TRANSFER],
     ["Total QRIS", "", "", "", r.totalPerMetode.QRIS],
   ];
-  // BOM agar Excel membaca huruf Indonesia dengan benar; pemisah koma sesuai standar RFC 4180.
-  return `﻿${[kepala, ...isi, ...ringkas].map((b) => b.map(selCsv).join(",")).join("\r\n")}\r\n`;
+  return susunCsv([kepala, ...isi, ...ringkas]);
 }
 
 /** Keadaan di luar profil toko yang belum bisa dibaca sistem; semuanya `false` sampai dikonfigurasi. */
