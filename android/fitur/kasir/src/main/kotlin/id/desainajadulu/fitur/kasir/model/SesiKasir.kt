@@ -48,7 +48,9 @@ data class TransaksiLokal(
     val kembalianRp: Long?,
     val dibuatPada: Long,
     /** Pelanggan transaksi; `null` = "Pelanggan umum". Tidak disimpan di basis data HP (keputusan N40). */
-    val pelanggan: PelangganKasir? = null
+    val pelanggan: PelangganKasir? = null,
+    /** Nomor ambil di struk (TASK-116); `null` bila barang langsung diserahkan. */
+    val nomorAmbil: String? = null
 ) {
     val totalRp: Long get() = keranjang.totalRp
 }

@@ -25,6 +25,8 @@
     "metode": "QRIS",
     "diterimaRp": null,
     "kembalianRp": null,
-    "status": "MENUNGGU_VERIFIKASI"
+    "status": "MENUNGGU_VERIFIKASI",
+    "perluDikerjakan": true,
+    "nomorAmbil": "13"
   }
 }

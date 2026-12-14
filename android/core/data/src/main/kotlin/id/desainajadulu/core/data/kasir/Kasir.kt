@@ -10,6 +10,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 // Model mengikuti `server/src/kontrak/kasir/kontrak.ts`. Tes data contoh memastikan bentuknya sama persis.
 // Semua uang dalam bilangan bulat rupiah (Long), tidak pernah Double.
@@ -118,7 +119,11 @@ data class TransaksiKasir(
     val diterimaRp: Long?,
     val kembalianRp: Long?,
     /** `LUNAS` (tunai) atau `MENUNGGU_VERIFIKASI` (QRIS dan transfer). */
-    val status: String
+    val status: String,
+    /** Pesanan berisi produk "perlu dikerjakan" dan masuk antrean (TASK-116, keputusan N42). */
+    val perluDikerjakan: Boolean,
+    /** Nomor ambil di struk; `null` bila barang langsung diserahkan (tunai dan tidak perlu dikerjakan). */
+    val nomorAmbil: String?
 )
 
 @Serializable
@@ -158,11 +163,57 @@ data class ProdukKasirServer(
     /** Kelipatan jumlah sesudah MOQ; `null` berarti bebas. */
     val kelipatan: Int?,
     /** Tidak bisa dibayar sebelum catatan baris terisi (TASK-115, keputusan N41). */
-    val wajibCatatan: Boolean
+    val wajibCatatan: Boolean,
+    /** Pesanan berisi produk ini masuk antrean dikerjakan → diperiksa → siap diambil (TASK-116, N42). */
+    val perluDikerjakan: Boolean
 )
 
 @Serializable
 data class ResponsProdukKasir(val produk: List<ProdukKasirServer>)
+
+// Antrean pesanan kasir (TASK-116; keputusan N39, N42).
+
+/** Baris pesanan di antrean: cukup yang dibutuhkan pengerja, tanpa harga. */
+@Serializable
+data class BarisAntrean(val nama: String, val varian: String, val jumlah: Int, val satuan: String, val catatan: String?)
+
+/** [whatsapp] hanya untuk peran yang berhak melihat data pelanggan; peran lain menerima `null`. */
+@Serializable
+data class PelangganAntrean(val nama: String, val whatsapp: String?)
+
+@Serializable
+data class RiwayatAntrean(val aksi: String, val oleh: OrangKasir, val pada: String, val alasan: String?)
+
+/**
+ * Pesanan di antrean. [tahap]: `MENUNGGU_VERIFIKASI`, `ANTRE`, `DIKERJAKAN`, `DIPERIKSA`, `PERBAIKAN`,
+ * `SIAP_DIAMBIL`, atau `DISERAHKAN`. [aksi] adalah tombol yang boleh ditekan sekarang, ditentukan server.
+ */
+@Serializable
+data class PesananAntrean(
+    val id: String,
+    val nomor: String,
+    val nomorAmbil: String,
+    val versi: Int,
+    val tahap: String,
+    val perluDikerjakan: Boolean,
+    val metode: String,
+    val pelanggan: PelangganAntrean?,
+    val dibuatPada: String,
+    val baris: List<BarisAntrean>,
+    val alasanPerbaikan: String?,
+    val riwayat: List<RiwayatAntrean>,
+    val aksi: List<String>
+)
+
+@Serializable
+data class ResponsAntreanKasir(val pesanan: List<PesananAntrean>)
+
+/** [alasan] wajib untuk `PERLU_PERBAIKAN` dan `null` untuk aksi lain. */
+@Serializable
+data class PermintaanTahapAntrean(val kunciIdempotensi: String, val versi: Int, val aksi: String, val alasan: String?)
+
+@Serializable
+data class ResponsTahapAntrean(val pesanan: PesananAntrean)
 
 /** Repositori kasir. Layar hanya mengenal antarmuka ini; sumbernya dipilih `PabrikRepositori`. */
 interface KasirRepository {
@@ -183,6 +234,11 @@ interface KasirRepository {
     suspend fun tutupKasir(sesiId: String, permintaan: PermintaanTutupKasir): HasilData<ResponsSesiKasir>
 
     suspend fun indikator(): HasilData<ResponsIndikatorKasir>
+
+    /** Pesanan kasir yang belum diserahkan; [cari] berupa nomor ambil, nomor pesanan, atau nama pelanggan. */
+    suspend fun antrean(cari: String? = null): HasilData<ResponsAntreanKasir>
+
+    suspend fun ubahTahap(nomor: String, permintaan: PermintaanTahapAntrean): HasilData<ResponsTahapAntrean>
 }
 
 /** Repositori palsu dari data contoh kontrak. [skenario] mengunci jawaban per endpoint untuk tes dan tinjauan. */
@@ -207,6 +263,12 @@ class FakeKasirRepository(
 
     override suspend fun indikator(): HasilData<ResponsIndikatorKasir> =
         jawab("indikatorKasir", ResponsIndikatorKasir.serializer())
+
+    override suspend fun antrean(cari: String?): HasilData<ResponsAntreanKasir> =
+        jawab("antreanKasir", ResponsAntreanKasir.serializer())
+
+    override suspend fun ubahTahap(nomor: String, permintaan: PermintaanTahapAntrean): HasilData<ResponsTahapAntrean> =
+        jawab("ubahTahapAntreanKasir", ResponsTahapAntrean.serializer())
 
     private fun <T> jawab(endpoint: String, serializer: KSerializer<T>): HasilData<T> =
         pembaca.jawab(MODUL, endpoint, skenario[endpoint], serializer)
@@ -238,6 +300,15 @@ interface LayananKasirApi {
 
     @GET("api/v1/kasir/indikator")
     suspend fun indikator(): Response<ResponsIndikatorKasir>
+
+    @GET("api/v1/kasir/antrean")
+    suspend fun antrean(@Query("cari") cari: String?): Response<ResponsAntreanKasir>
+
+    @POST("api/v1/kasir/antrean/{nomor}/tahap")
+    suspend fun ubahTahap(
+        @Path("nomor") nomor: String,
+        @Body permintaan: PermintaanTahapAntrean
+    ): Response<ResponsTahapAntrean>
 }
 
 class ApiKasirRepository(private val api: LayananKasirApi) : KasirRepository {
@@ -257,4 +328,9 @@ class ApiKasirRepository(private val api: LayananKasirApi) : KasirRepository {
         panggilApi { api.tutupKasir(sesiId, permintaan) }
 
     override suspend fun indikator(): HasilData<ResponsIndikatorKasir> = panggilApi { api.indikator() }
+
+    override suspend fun antrean(cari: String?): HasilData<ResponsAntreanKasir> = panggilApi { api.antrean(cari) }
+
+    override suspend fun ubahTahap(nomor: String, permintaan: PermintaanTahapAntrean): HasilData<ResponsTahapAntrean> =
+        panggilApi { api.ubahTahap(nomor, permintaan) }
 }

@@ -8770,6 +8770,20 @@
                             "LUNAS",
                             "MENUNGGU_VERIFIKASI"
                           ]
+                        },
+                        "perluDikerjakan": {
+                          "type": "boolean"
+                        },
+                        "nomorAmbil": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]{0,8}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -8784,7 +8798,9 @@
                         "metode",
                         "diterimaRp",
                         "kembalianRp",
-                        "status"
+                        "status",
+                        "perluDikerjakan",
+                        "nomorAmbil"
                       ],
                       "additionalProperties": false
                     }
@@ -8837,7 +8853,9 @@
                         "metode": "TUNAI",
                         "diterimaRp": 150000,
                         "kembalianRp": 45000,
-                        "status": "LUNAS"
+                        "status": "LUNAS",
+                        "perluDikerjakan": true,
+                        "nomorAmbil": "12"
                       }
                     }
                   },
@@ -8869,7 +8887,9 @@
                         "metode": "QRIS",
                         "diterimaRp": null,
                         "kembalianRp": null,
-                        "status": "MENUNGGU_VERIFIKASI"
+                        "status": "MENUNGGU_VERIFIKASI",
+                        "perluDikerjakan": true,
+                        "nomorAmbil": "13"
                       }
                     }
                   }
@@ -10458,6 +10478,9 @@
                           },
                           "wajibCatatan": {
                             "type": "boolean"
+                          },
+                          "perluDikerjakan": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -10469,7 +10492,8 @@
                           "hargaRp",
                           "moq",
                           "kelipatan",
-                          "wajibCatatan"
+                          "wajibCatatan",
+                          "perluDikerjakan"
                         ],
                         "additionalProperties": false
                       }
@@ -10493,7 +10517,8 @@
                           "hargaRp": 75000,
                           "moq": 1,
                           "kelipatan": null,
-                          "wajibCatatan": true
+                          "wajibCatatan": true,
+                          "perluDikerjakan": true
                         },
                         {
                           "kode": "CTH-STK-02",
@@ -10504,7 +10529,8 @@
                           "hargaRp": 12000,
                           "moq": 2,
                           "kelipatan": 1,
-                          "wajibCatatan": false
+                          "wajibCatatan": false,
+                          "perluDikerjakan": false
                         }
                       ]
                     }
@@ -10541,6 +10567,1241 @@
                     "pesan"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kasir/antrean": {
+      "get": {
+        "operationId": "antreanKasir",
+        "summary": "Antrean pesanan kasir",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesanan kasir yang belum diserahkan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pesanan": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomor": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomorAmbil": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,8}$"
+                          },
+                          "versi": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "tahap": {
+                            "type": "string",
+                            "enum": [
+                              "MENUNGGU_VERIFIKASI",
+                              "ANTRE",
+                              "DIKERJAKAN",
+                              "DIPERIKSA",
+                              "PERBAIKAN",
+                              "SIAP_DIAMBIL",
+                              "DISERAHKAN"
+                            ]
+                          },
+                          "perluDikerjakan": {
+                            "type": "boolean"
+                          },
+                          "metode": {
+                            "type": "string",
+                            "enum": [
+                              "TUNAI",
+                              "QRIS",
+                              "TRANSFER"
+                            ]
+                          },
+                          "pelanggan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "whatsapp": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "pattern": "^628\\d{8,13}$"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "nama",
+                                  "whatsapp"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dibuatPada": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "baris": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "varian": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "jumlah": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                },
+                                "satuan": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "catatan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "nama",
+                                "varian",
+                                "jumlah",
+                                "satuan",
+                                "catatan"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "alasanPerbaikan": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 500
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "riwayat": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "aksi": {
+                                  "type": "string",
+                                  "enum": [
+                                    "MULAI",
+                                    "SELESAI_DIKERJAKAN",
+                                    "LULUS_PERIKSA",
+                                    "PERLU_PERBAIKAN",
+                                    "SELESAI_DIPERBAIKI",
+                                    "SERAHKAN"
+                                  ]
+                                },
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "alasan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aksi",
+                                "oleh",
+                                "pada",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "aksi": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "MULAI",
+                                "SELESAI_DIKERJAKAN",
+                                "LULUS_PERIKSA",
+                                "PERLU_PERBAIKAN",
+                                "SELESAI_DIPERBAIKI",
+                                "SERAHKAN"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nomor",
+                          "nomorAmbil",
+                          "versi",
+                          "tahap",
+                          "perluDikerjakan",
+                          "metode",
+                          "pelanggan",
+                          "dibuatPada",
+                          "baris",
+                          "alasanPerbaikan",
+                          "riwayat",
+                          "aksi"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "pesanan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pesanan": [
+                        {
+                          "id": "psn-contoh-7",
+                          "nomor": "PSN-CONTOH-00007",
+                          "nomorAmbil": "7",
+                          "versi": 4,
+                          "tahap": "SIAP_DIAMBIL",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": {
+                            "nama": "Andi Pratama",
+                            "whatsapp": "6281200001006"
+                          },
+                          "dibuatPada": "2026-12-10T08:40:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "Stempel Flash",
+                              "varian": "Persegi 3×5 cm",
+                              "jumlah": 1,
+                              "satuan": "pcs",
+                              "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [
+                            {
+                              "aksi": "MULAI",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T08:45:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "SELESAI_DIKERJAKAN",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:05:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "LULUS_PERIKSA",
+                              "oleh": {
+                                "id": "usr-ayura",
+                                "nama": "Ayura"
+                              },
+                              "pada": "2026-12-10T09:08:00+07:00",
+                              "alasan": null
+                            }
+                          ],
+                          "aksi": [
+                            "SERAHKAN"
+                          ]
+                        },
+                        {
+                          "id": "psn-contoh-8",
+                          "nomor": "PSN-CONTOH-00008",
+                          "nomorAmbil": "8",
+                          "versi": 4,
+                          "tahap": "PERBAIKAN",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": {
+                            "nama": "Pelanggan Contoh B",
+                            "whatsapp": null
+                          },
+                          "dibuatPada": "2026-12-10T08:55:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "ID Card Instan",
+                              "varian": "PVC 0,76 mm, 1 sisi",
+                              "jumlah": 10,
+                              "satuan": "pcs",
+                              "catatan": "Nama sesuai daftar di WhatsApp"
+                            }
+                          ],
+                          "alasanPerbaikan": "Nama di kartu ke-3 salah eja",
+                          "riwayat": [
+                            {
+                              "aksi": "MULAI",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:00:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "SELESAI_DIKERJAKAN",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:20:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "PERLU_PERBAIKAN",
+                              "oleh": {
+                                "id": "usr-ayura",
+                                "nama": "Ayura"
+                              },
+                              "pada": "2026-12-10T09:24:00+07:00",
+                              "alasan": "Nama di kartu ke-3 salah eja"
+                            }
+                          ],
+                          "aksi": [
+                            "SELESAI_DIPERBAIKI"
+                          ]
+                        },
+                        {
+                          "id": "psn-contoh-9",
+                          "nomor": "PSN-CONTOH-00009",
+                          "nomorAmbil": "9",
+                          "versi": 3,
+                          "tahap": "DIPERIKSA",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": null,
+                          "dibuatPada": "2026-12-10T09:02:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "Stempel Flash",
+                              "varian": "Bulat Ø 4 cm",
+                              "jumlah": 2,
+                              "satuan": "pcs",
+                              "catatan": "LOGO SEKOLAH CONTOH\nTinta ungu"
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [
+                            {
+                              "aksi": "MULAI",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:10:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "SELESAI_DIKERJAKAN",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:30:00+07:00",
+                              "alasan": null
+                            }
+                          ],
+                          "aksi": [
+                            "LULUS_PERIKSA",
+                            "PERLU_PERBAIKAN"
+                          ]
+                        },
+                        {
+                          "id": "psn-contoh-10",
+                          "nomor": "PSN-CONTOH-00010",
+                          "nomorAmbil": "10",
+                          "versi": 2,
+                          "tahap": "DIKERJAKAN",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": {
+                            "nama": "Pelanggan Contoh D",
+                            "whatsapp": "6281200001009"
+                          },
+                          "dibuatPada": "2026-12-10T09:15:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "Stempel Flash",
+                              "varian": "Persegi 3×5 cm",
+                              "jumlah": 1,
+                              "satuan": "pcs",
+                              "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [
+                            {
+                              "aksi": "MULAI",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:31:00+07:00",
+                              "alasan": null
+                            }
+                          ],
+                          "aksi": [
+                            "SELESAI_DIKERJAKAN"
+                          ]
+                        },
+                        {
+                          "id": "psn-contoh-11",
+                          "nomor": "PSN-CONTOH-00011",
+                          "nomorAmbil": "11",
+                          "versi": 1,
+                          "tahap": "ANTRE",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": null,
+                          "dibuatPada": "2026-12-10T09:20:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "Stempel Flash",
+                              "varian": "Persegi 3×5 cm",
+                              "jumlah": 1,
+                              "satuan": "pcs",
+                              "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                            },
+                            {
+                              "nama": "Stiker Chromo",
+                              "varian": "A3, tanpa potong",
+                              "jumlah": 5,
+                              "satuan": "lembar",
+                              "catatan": null
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [],
+                          "aksi": [
+                            "MULAI"
+                          ]
+                        },
+                        {
+                          "id": "psn-contoh-13",
+                          "nomor": "PSN-CONTOH-00013",
+                          "nomorAmbil": "13",
+                          "versi": 1,
+                          "tahap": "MENUNGGU_VERIFIKASI",
+                          "perluDikerjakan": true,
+                          "metode": "QRIS",
+                          "pelanggan": {
+                            "nama": "Pelanggan Contoh E",
+                            "whatsapp": null
+                          },
+                          "dibuatPada": "2026-12-10T09:25:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "ID Card Instan",
+                              "varian": "PVC 0,76 mm, 1 sisi",
+                              "jumlah": 2,
+                              "satuan": "pcs",
+                              "catatan": "Nama: Contoh Satu, Contoh Dua"
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [],
+                          "aksi": []
+                        }
+                      ]
+                    }
+                  },
+                  "cari": {
+                    "value": {
+                      "pesanan": [
+                        {
+                          "id": "psn-contoh-7",
+                          "nomor": "PSN-CONTOH-00007",
+                          "nomorAmbil": "7",
+                          "versi": 4,
+                          "tahap": "SIAP_DIAMBIL",
+                          "perluDikerjakan": true,
+                          "metode": "TUNAI",
+                          "pelanggan": {
+                            "nama": "Andi Pratama",
+                            "whatsapp": "6281200001006"
+                          },
+                          "dibuatPada": "2026-12-10T08:40:00+07:00",
+                          "baris": [
+                            {
+                              "nama": "Stempel Flash",
+                              "varian": "Persegi 3×5 cm",
+                              "jumlah": 1,
+                              "satuan": "pcs",
+                              "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                            }
+                          ],
+                          "alasanPerbaikan": null,
+                          "riwayat": [
+                            {
+                              "aksi": "MULAI",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T08:45:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "SELESAI_DIKERJAKAN",
+                              "oleh": {
+                                "id": "usr-bima",
+                                "nama": "Bima"
+                              },
+                              "pada": "2026-12-10T09:05:00+07:00",
+                              "alasan": null
+                            },
+                            {
+                              "aksi": "LULUS_PERIKSA",
+                              "oleh": {
+                                "id": "usr-ayura",
+                                "nama": "Ayura"
+                              },
+                              "pada": "2026-12-10T09:08:00+07:00",
+                              "alasan": null
+                            }
+                          ],
+                          "aksi": [
+                            "SERAHKAN"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "kosong": {
+                    "value": {
+                      "pesanan": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cari",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/kasir/antrean/{nomor}/tahap": {
+      "post": {
+        "operationId": "ubahTahapAntreanKasir",
+        "summary": "Ubah tahap pesanan kasir",
+        "tags": [
+          "kasir"
+        ],
+        "responses": {
+          "200": {
+            "description": "Tahap tercatat dengan waktu dan petugas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pesanan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomorAmbil": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]{0,8}$"
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "tahap": {
+                          "type": "string",
+                          "enum": [
+                            "MENUNGGU_VERIFIKASI",
+                            "ANTRE",
+                            "DIKERJAKAN",
+                            "DIPERIKSA",
+                            "PERBAIKAN",
+                            "SIAP_DIAMBIL",
+                            "DISERAHKAN"
+                          ]
+                        },
+                        "perluDikerjakan": {
+                          "type": "boolean"
+                        },
+                        "metode": {
+                          "type": "string",
+                          "enum": [
+                            "TUNAI",
+                            "QRIS",
+                            "TRANSFER"
+                          ]
+                        },
+                        "pelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "nama": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "whatsapp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^628\\d{8,13}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "nama",
+                                "whatsapp"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "baris": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "varian": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jumlah": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "catatan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "nama",
+                              "varian",
+                              "jumlah",
+                              "satuan",
+                              "catatan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "alasanPerbaikan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "riwayat": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "aksi": {
+                                "type": "string",
+                                "enum": [
+                                  "MULAI",
+                                  "SELESAI_DIKERJAKAN",
+                                  "LULUS_PERIKSA",
+                                  "PERLU_PERBAIKAN",
+                                  "SELESAI_DIPERBAIKI",
+                                  "SERAHKAN"
+                                ]
+                              },
+                              "oleh": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nama"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "alasan": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "aksi",
+                              "oleh",
+                              "pada",
+                              "alasan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "aksi": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "MULAI",
+                              "SELESAI_DIKERJAKAN",
+                              "LULUS_PERIKSA",
+                              "PERLU_PERBAIKAN",
+                              "SELESAI_DIPERBAIKI",
+                              "SERAHKAN"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "nomorAmbil",
+                        "versi",
+                        "tahap",
+                        "perluDikerjakan",
+                        "metode",
+                        "pelanggan",
+                        "dibuatPada",
+                        "baris",
+                        "alasanPerbaikan",
+                        "riwayat",
+                        "aksi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "pesanan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pesanan": {
+                        "id": "psn-contoh-11",
+                        "nomor": "PSN-CONTOH-00011",
+                        "nomorAmbil": "11",
+                        "versi": 2,
+                        "tahap": "DIKERJAKAN",
+                        "perluDikerjakan": true,
+                        "metode": "TUNAI",
+                        "pelanggan": null,
+                        "dibuatPada": "2026-12-10T09:20:00+07:00",
+                        "baris": [
+                          {
+                            "nama": "Stempel Flash",
+                            "varian": "Persegi 3×5 cm",
+                            "jumlah": 1,
+                            "satuan": "pcs",
+                            "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                          },
+                          {
+                            "nama": "Stiker Chromo",
+                            "varian": "A3, tanpa potong",
+                            "jumlah": 5,
+                            "satuan": "lembar",
+                            "catatan": null
+                          }
+                        ],
+                        "alasanPerbaikan": null,
+                        "riwayat": [
+                          {
+                            "aksi": "MULAI",
+                            "oleh": {
+                              "id": "usr-bima",
+                              "nama": "Bima"
+                            },
+                            "pada": "2026-12-10T09:40:00+07:00",
+                            "alasan": null
+                          }
+                        ],
+                        "aksi": [
+                          "SELESAI_DIKERJAKAN"
+                        ]
+                      }
+                    }
+                  },
+                  "serahkan": {
+                    "value": {
+                      "pesanan": {
+                        "id": "psn-contoh-7",
+                        "nomor": "PSN-CONTOH-00007",
+                        "nomorAmbil": "7",
+                        "versi": 5,
+                        "tahap": "DISERAHKAN",
+                        "perluDikerjakan": true,
+                        "metode": "TUNAI",
+                        "pelanggan": {
+                          "nama": "Andi Pratama",
+                          "whatsapp": "6281200001006"
+                        },
+                        "dibuatPada": "2026-12-10T08:40:00+07:00",
+                        "baris": [
+                          {
+                            "nama": "Stempel Flash",
+                            "varian": "Persegi 3×5 cm",
+                            "jumlah": 1,
+                            "satuan": "pcs",
+                            "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+                          }
+                        ],
+                        "alasanPerbaikan": null,
+                        "riwayat": [
+                          {
+                            "aksi": "MULAI",
+                            "oleh": {
+                              "id": "usr-bima",
+                              "nama": "Bima"
+                            },
+                            "pada": "2026-12-10T08:45:00+07:00",
+                            "alasan": null
+                          },
+                          {
+                            "aksi": "SELESAI_DIKERJAKAN",
+                            "oleh": {
+                              "id": "usr-bima",
+                              "nama": "Bima"
+                            },
+                            "pada": "2026-12-10T09:05:00+07:00",
+                            "alasan": null
+                          },
+                          {
+                            "aksi": "LULUS_PERIKSA",
+                            "oleh": {
+                              "id": "usr-ayura",
+                              "nama": "Ayura"
+                            },
+                            "pada": "2026-12-10T09:08:00+07:00",
+                            "alasan": null
+                          },
+                          {
+                            "aksi": "SERAHKAN",
+                            "oleh": {
+                              "id": "usr-ayura",
+                              "nama": "Ayura"
+                            },
+                            "pada": "2026-12-10T10:02:00+07:00",
+                            "alasan": null
+                          }
+                        ],
+                        "aksi": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "perbaikan-tanpa-alasan": {
+                    "value": {
+                      "kode": "VALIDASI_GAGAL",
+                      "pesan": "Tulis apa yang perlu diperbaiki."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: PESANAN_SUDAH_BERUBAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "PESANAN_SUDAH_BERUBAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berubah": {
+                    "value": {
+                      "kode": "PESANAN_SUDAH_BERUBAH",
+                      "pesan": "Pesanan ini sudah diubah orang lain. Muat ulang antrean lalu coba lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "nomor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "versi": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "aksi": {
+                    "type": "string",
+                    "enum": [
+                      "MULAI",
+                      "SELESAI_DIKERJAKAN",
+                      "LULUS_PERIKSA",
+                      "PERLU_PERBAIKAN",
+                      "SELESAI_DIPERBAIKI",
+                      "SERAHKAN"
+                    ]
+                  },
+                  "alasan": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "versi",
+                  "aksi",
+                  "alasan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "8b0c3c1e-6f42-4b7e-9a51-2d7f3e1c0a11",
+                    "versi": 1,
+                    "aksi": "MULAI",
+                    "alasan": null
+                  }
+                },
+                "permintaan-serahkan": {
+                  "value": {
+                    "kunciIdempotensi": "5d1f0e2a-3c4b-4a6d-8e7f-90a1b2c3d4e5",
+                    "versi": 4,
+                    "aksi": "SERAHKAN",
+                    "alasan": null
+                  }
                 }
               }
             }
@@ -35689,6 +36950,9 @@
                               "wajibCatatanKasir": {
                                 "type": "boolean"
                               },
+                              "perluDikerjakanKasir": {
+                                "type": "boolean"
+                              },
                               "status": {
                                 "type": "string",
                                 "enum": [
@@ -35855,6 +37119,7 @@
                               "estimasi",
                               "bolehKasir",
                               "wajibCatatanKasir",
+                              "perluDikerjakanKasir",
                               "status",
                               "catatanSumber",
                               "varian",
@@ -36123,6 +37388,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ 100 PCS (keputusan B4).",
                             "varian": [
@@ -36158,6 +37424,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS; bahan kain dapat dihitung M atau M2. MOQ 100 PCS (keputusan B5).",
                             "varian": [
@@ -36193,6 +37460,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS atau LOT produksi. MOQ menurut dokumen: 500–1.000 PCS (belum pasti). Kapasitas oz adalah varian.",
                             "varian": [
@@ -36228,6 +37496,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
                             "varian": [
@@ -36271,6 +37540,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: PCS atau SET (bila SET, komposisi wajib dijelaskan). MOQ menurut dokumen: ID card instan 1 PCS, bulk 50 PCS.",
                             "varian": [
@@ -36314,6 +37584,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Menurut dokumen: dapat dipesan satuan.",
                             "varian": [
@@ -36349,6 +37620,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: blok dan LBR. MOQ 40 blok (keputusan A4 dan B7). Jumlah rangkap dicantumkan sebagai spesifikasi.",
                             "varian": [
@@ -36384,6 +37656,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: PCS, LBR, M2 sesuai material. MOQ menurut dokumen: 100–500 PCS sesuai tipe (tipe belum dirinci).",
                             "varian": [
@@ -36419,6 +37692,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "MOQ menurut dokumen: sesuai jenis cetakan; katalog menyebut 100 LBR untuk layanan terkait (belum pasti).",
                             "varian": [
@@ -36454,6 +37728,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                             "varian": [
@@ -36489,6 +37764,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "MOQ 100 PCS (keputusan B8).",
                             "varian": [
@@ -36524,6 +37800,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan produksi menurut dokumen: M2 atau M1 sesuai metode produksi. Dijual per PCS berdasarkan ukuran pesanan.",
                             "varian": [
@@ -36563,6 +37840,7 @@
                             },
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 3–7 hari kerja (keputusan B1). Quotation wajib menyebut area, output, jumlah revisi, dan batas pekerjaan.",
                             "varian": [
@@ -36602,6 +37880,7 @@
                             },
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Estimasi rata-rata 2–3 minggu setelah brief dan quotation disepakati (01-katalog-workshop.md). Ukuran custom, mulai 80 × 60 cm.",
                             "varian": [
@@ -36641,6 +37920,7 @@
                             },
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 2–3 minggu (keputusan B2). Ukuran 10/20/40 ft adalah varian; modifikasi dicatat terpisah.",
                             "varian": [
@@ -36696,6 +37976,7 @@
                             },
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: PCS untuk satu barang atau SET untuk paket. Estimasi rata-rata 2–3 minggu (01-katalog-workshop.md).",
                             "varian": [
@@ -36731,6 +38012,7 @@
                             "estimasi": null,
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Satuan jual menurut dokumen: UNIT atau SET sesuai bentuk pesanan. Estimasi pengerjaan belum ada di dokumen.",
                             "varian": [
@@ -36770,6 +38052,7 @@
                             },
                             "bolehKasir": false,
                             "wajibCatatanKasir": false,
+                            "perluDikerjakanKasir": false,
                             "status": "DRAF",
                             "catatanSumber": "Durasi 3–4 minggu (keputusan B3). Rincian pekerjaan dihitung per M2, M1, PCS, TITIK, atau satuan lain.",
                             "varian": [
@@ -37023,6 +38306,9 @@
                         "wajibCatatanKasir": {
                           "type": "boolean"
                         },
+                        "perluDikerjakanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -37189,6 +38475,7 @@
                         "estimasi",
                         "bolehKasir",
                         "wajibCatatanKasir",
+                        "perluDikerjakanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -37676,6 +38963,7 @@
                         "estimasi": null,
                         "bolehKasir": false,
                         "wajibCatatanKasir": false,
+                        "perluDikerjakanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: PCS; kain dapat dihitung M atau KG. MOQ keputusan B6. Ukuran XS–XXXL adalah varian, bukan satuan.",
                         "varian": [
@@ -38060,6 +39348,9 @@
                         "wajibCatatanKasir": {
                           "type": "boolean"
                         },
+                        "perluDikerjakanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -38226,6 +39517,7 @@
                         "estimasi",
                         "bolehKasir",
                         "wajibCatatanKasir",
+                        "perluDikerjakanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -38713,6 +40005,7 @@
                         "estimasi": null,
                         "bolehKasir": false,
                         "wajibCatatanKasir": false,
+                        "perluDikerjakanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [
@@ -39118,6 +40411,9 @@
                   "wajibCatatanKasir": {
                     "type": "boolean"
                   },
+                  "perluDikerjakanKasir": {
+                    "type": "boolean"
+                  },
                   "varian": {
                     "minItems": 1,
                     "maxItems": 30,
@@ -39204,6 +40500,7 @@
                   "estimasi",
                   "bolehKasir",
                   "wajibCatatanKasir",
+                  "perluDikerjakanKasir",
                   "varian"
                 ],
                 "additionalProperties": false
@@ -39221,6 +40518,7 @@
                     "estimasi": null,
                     "bolehKasir": false,
                     "wajibCatatanKasir": false,
+                    "perluDikerjakanKasir": false,
                     "varian": [
                       {
                         "id": "P10-V1",
@@ -39424,6 +40722,9 @@
                         "wajibCatatanKasir": {
                           "type": "boolean"
                         },
+                        "perluDikerjakanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -39590,6 +40891,7 @@
                         "estimasi",
                         "bolehKasir",
                         "wajibCatatanKasir",
+                        "perluDikerjakanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -40077,6 +41379,7 @@
                         "estimasi": null,
                         "bolehKasir": false,
                         "wajibCatatanKasir": false,
+                        "perluDikerjakanKasir": false,
                         "status": "DRAF",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [
@@ -40528,6 +41831,9 @@
                         "wajibCatatanKasir": {
                           "type": "boolean"
                         },
+                        "perluDikerjakanKasir": {
+                          "type": "boolean"
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -40694,6 +42000,7 @@
                         "estimasi",
                         "bolehKasir",
                         "wajibCatatanKasir",
+                        "perluDikerjakanKasir",
                         "status",
                         "catatanSumber",
                         "varian",
@@ -41181,6 +42488,7 @@
                         "estimasi": null,
                         "bolehKasir": false,
                         "wajibCatatanKasir": false,
+                        "perluDikerjakanKasir": false,
                         "status": "PERLU_VERIFIKASI",
                         "catatanSumber": "Satuan produksi menurut dokumen: LBR, M2, atau ROLL sesuai bahan. Jangan mencampur lembar, meter, dan roll dalam satu varian.",
                         "varian": [

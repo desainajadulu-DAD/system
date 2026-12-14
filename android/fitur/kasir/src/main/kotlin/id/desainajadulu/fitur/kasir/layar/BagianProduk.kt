@@ -90,7 +90,15 @@ internal fun BagianProduk(
         modifier = modifier.testTag(TAG_GRID_PRODUK)
     ) {
         selebar { KepalaKasir(isi.namaKasir, kataCari, lebar) }
-        selebar { SpandukKasir(keadaan.saldoAwalRp ?: 0, keadaan.ringkasan.jumlahTransaksi, lebar, isi.onTutupKasir) }
+        selebar {
+            SpandukKasir(
+                keadaan.saldoAwalRp ?: 0,
+                keadaan.ringkasan.jumlahTransaksi,
+                lebar,
+                isi.onTutupKasir,
+                isi.onBukaAntrean
+            )
+        }
         keadaan.indikator?.let { indikator -> selebar { BarisIndikator(indikator) } }
         selebar { BarisKategori(keadaan.produk, kategori, onPilih = { kategori = it }) }
         selebar {

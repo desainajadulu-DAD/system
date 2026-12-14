@@ -60,6 +60,7 @@ function isiUbah(p: Produk, ubah: Partial<PermintaanUbahProduk> = {}): Permintaa
     estimasi: p.estimasi,
     bolehKasir: p.bolehKasir,
     wajibCatatanKasir: p.wajibCatatanKasir,
+    perluDikerjakanKasir: p.perluDikerjakanKasir,
     varian: p.varian.map((v) => ({ ...v })),
     ...ubah,
   };

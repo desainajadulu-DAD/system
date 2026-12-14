@@ -56,7 +56,6 @@
     <!-- Dialog buang perubahan -->
 
     <!-- Layar menu lain -->
-    <string name="produksi_keterangan">Antrean desain, SPK, dan QC dibuat di tahap alur kerja.</string>
 
     <!-- Akun di menu Lainnya (TASK-017) -->
     <string name="lainnya_akun">Akun</string>
@@ -65,6 +64,7 @@
     <string name="lainnya_data">Data</string>
     <string name="lainnya_pelanggan">Pelanggan</string>
     <string name="lainnya_katalog">Katalog &amp; harga</string>
+    <string name="akses_antrean">Antrean pesanan hanya untuk Owner, Manager, Admin, Desainer, dan Produksi.</string>
     <string name="akses_katalog">Katalog hanya untuk Owner, Manager, Admin, dan Periklanan.</string>
     <string name="akses_pelanggan">Layar ini hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_kelola_pelanggan">Penambahan dan perubahan pelanggan dilakukan Admin atau Owner.</string>

@@ -51,7 +51,8 @@ class ServerKasir(private val repositori: KasirRepository) {
                 it.hargaRp,
                 it.moq,
                 it.kelipatan,
-                it.wajibCatatan
+                it.wajibCatatan,
+                it.perluDikerjakan
             )
         }
     }
@@ -126,7 +127,9 @@ class ServerKasir(private val repositori: KasirRepository) {
                             hargaRp = b.hargaSatuanRp,
                             moq = produkAsal?.moq ?: 1,
                             kelipatan = produkAsal?.kelipatan,
-                            wajibCatatan = produkAsal?.wajibCatatan ?: false
+                            wajibCatatan = produkAsal?.wajibCatatan ?: false,
+                            // Server yang menentukan antrean; tanda di baris pertama cukup untuk layar selesai.
+                            perluDikerjakan = perluDikerjakan
                         )
                     BarisKeranjang(produk, b.jumlah, b.catatan)
                 }
@@ -140,7 +143,8 @@ class ServerKasir(private val repositori: KasirRepository) {
             diterimaRp = diterimaRp,
             kembalianRp = kembalianRp,
             dibuatPada = waktu(dibuatPada),
-            pelanggan = pelanggan?.let { PelangganKasir(it.id, it.nama, it.whatsapp) }
+            pelanggan = pelanggan?.let { PelangganKasir(it.id, it.nama, it.whatsapp) },
+            nomorAmbil = nomorAmbil
         )
     }
 

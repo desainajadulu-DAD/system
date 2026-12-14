@@ -65,6 +65,10 @@ const KATALOG_GALAT = {
   KASIR_BELUM_DIBUKA: { status: 409, pesan: "Kasir belum dibuka. Buka kasir dengan saldo awal dulu." },
   KASIR_SUDAH_DIBUKA: { status: 409, pesan: "Kasir sudah dibuka. Tutup kasir yang sedang berjalan dulu." },
   SESI_KASIR_SUDAH_DITUTUP: { status: 409, pesan: "Sesi kasir ini sudah ditutup dan tidak bisa diubah." },
+  PESANAN_SUDAH_BERUBAH: {
+    status: 409,
+    pesan: "Pesanan ini sudah diubah orang lain. Muat ulang antrean lalu coba lagi.",
+  },
 
   // Toko online (TASK-130, docs/toko-online.md).
   PRODUK_TIDAK_BISA_DIBELI: {

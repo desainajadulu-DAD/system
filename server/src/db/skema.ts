@@ -223,6 +223,8 @@ export interface TabelProduk extends KolomStandar {
   boleh_kasir: ColumnType<boolean, boolean | undefined, boolean>;
   /** Produk yang wajib bercatatan sebelum dibayar di kasir (migrasi 0022). */
   wajib_catatan_kasir: ColumnType<boolean, boolean | undefined, boolean>;
+  /** Produk yang masih dikerjakan setelah dibayar di kasir; pesanannya masuk antrean (migrasi 0023). */
+  perlu_dikerjakan_kasir: ColumnType<boolean, boolean | undefined, boolean>;
   status: ColumnType<StatusProdukDb, StatusProdukDb | undefined, StatusProdukDb>;
   catatan_sumber: string | null;
 }
@@ -366,6 +368,23 @@ export interface TabelPesanan extends KolomStandar {
   whatsapp_pelanggan: string | null;
   sesi_kasir_id: string | null;
   total_rp: Rupiah;
+  /** Salinan penanda antrean saat transaksi (migrasi 0023); tidak bisa diubah. */
+  perlu_dikerjakan: ColumnType<boolean, boolean | undefined, never>;
+  /** Penekan "Mulai kerjakan" (migrasi 0023); `NULL` saat masih antre. */
+  dikerjakan_oleh: string | null;
+  dikerjakan_pada: WaktuNull;
+}
+
+/** Riwayat tahap antrean pesanan (migrasi 0023), append-only. */
+export interface TabelRiwayatTahapPesanan {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  aksi: SekaliTulis<string>;
+  dari_status: SekaliTulis<string>;
+  ke_status: SekaliTulis<string>;
+  alasan: SekaliTulis<string | null, string | null | undefined>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
 /** Item pesanan (migrasi 0019), append-only, berisi salinan harga dan nama saat transaksi. */
@@ -503,6 +522,7 @@ export interface Basisdata {
   sesi_kasir: TabelSesiKasir;
   pesanan: TabelPesanan;
   item_pesanan: TabelItemPesanan;
+  riwayat_tahap_pesanan: TabelRiwayatTahapPesanan;
   pembayaran: TabelPembayaran;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;

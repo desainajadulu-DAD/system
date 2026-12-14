@@ -92,7 +92,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [x] langkah 4 menunggu G6, G7 |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [x] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [x] catatan teks dan wajib catatan; foto dan lampiran dipindah ke TASK-115b (N41) |
-| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 27b | TASK-115b | Foto dan lampiran pesanan kasir | Jalur cepat POS · G4 · Kasir | Campuran | [ ] menunggu TASK-050 |
+| 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
@@ -749,7 +750,7 @@ Kriteria selesai:
 - [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
 - [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
 - [ ] KB-S, KB-D, KB-G
-Catatan N39: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke `SIAP_DISERAHKAN`.
+Catatan N39 dan N42: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke status dari `statusSetelahMutasiTerverifikasi()` di `server/src/modul/kasir/antrean.ts`: `PRODUKSI` (masuk antre) bila `pesanan.perlu_dikerjakan`, selain itu `SIAP_DISERAHKAN`.
 Bergantung pada: TASK-036
 
 ### TASK-038: Pembalik, nota kredit, refund
@@ -1153,7 +1154,7 @@ Langkah:
 1. Frontend: tombol foto (kamera) dan lampiran file pada lembar catatan baris keranjang.
 2. Backend: lampiran diunggah lewat penyimpanan berkas TASK-050 dan dirujuk dari baris pesanan; berkas asli tanpa kompresi.
 Kriteria selesai:
-- [ ] Lampiran terlihat di antrean produksi (TASK-116)
+- [ ] Lampiran terlihat di antrean pesanan kasir (layar TASK-116 sudah ada)
 - [ ] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-115, TASK-050
 
@@ -1167,9 +1168,11 @@ Langkah:
 2. Nomor ambil pada struk; pencarian dengan nomor ambil di kasir.
 3. Pesan WhatsApp "siap diambil" satu ketuk ke pelanggan yang punya nomor.
 Kriteria selesai:
-- [ ] Serah terima tercatat dengan waktu dan petugas
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Serah terima tercatat dengan waktu dan petugas (`riwayat_tahap_pesanan` append-only dan jejak audit `PESANAN_DISERAHKAN`)
+- [x] KB-A, KB-F, KB-K: ktlint, detekt, tes unit, tes antarmuka Compose; kontrak `kasir.antreanKasir` dan `kasir.ubahTahapAntreanKasir`; tes integrasi server
+- [ ] KB-L: diuji di HP asli dan tablet; KB-G: GitHub Actions hijau dan tinjauan Owner
 Catatan N39: pesanan kasir non-tunai baru boleh diserahkan setelah `SIAP_DISERAHKAN` (mutasi terverifikasi); serah terima memindahkannya ke `SELESAI`.
+Catatan N42 (dikerjakan): produk ditandai "Perlu dikerjakan setelah dibayar di kasir" di master produk (bawaan tidak, Owner atau Manager mencentang per produk). Tunai berisi produk itu masuk antre (`PRODUKSI`); QRIS dan transfer `MENUNGGU_PELUNASAN` dengan tombol terkunci. Nomor ambil = bagian angka nomor pesanan (`PSN-2026-00012` → 12), tercetak besar di struk. Menu Produksi Android membuka antrean; layar kasir punya tombol Buka antrean. Kepala Produksi belum mendapat akses karena tidak disebut di N42b.
 Bergantung pada: TASK-115
 
 ### TASK-117: Batal (void) transaksi kasir

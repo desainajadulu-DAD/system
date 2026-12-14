@@ -359,6 +359,7 @@ export function buatProdukAwal(): Produk[] {
       estimasi: a.estimasi ?? null,
       bolehKasir: false,
       wajibCatatanKasir: false,
+      perluDikerjakanKasir: false,
       status: "DRAF",
       catatanSumber: a.catatanSumber ?? null,
       varian,

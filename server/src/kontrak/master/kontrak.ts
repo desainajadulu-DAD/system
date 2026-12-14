@@ -162,6 +162,8 @@ export const skemaProduk = z
     bolehKasir: z.boolean(),
     /** Wajib bercatatan sebelum dibayar di kasir, misalnya stempel (TASK-115, keputusan N41). */
     wajibCatatanKasir: z.boolean(),
+    /** Pesanan kasir berisi produk ini masuk antrean dikerjakan → diperiksa (TASK-116, keputusan N42). */
+    perluDikerjakanKasir: z.boolean(),
     status: skemaStatusProduk,
     /** Kutipan dokumen bisnis untuk data yang belum pasti, agar Owner tahu asal pilihannya. */
     catatanSumber: z.string().min(1).nullable(),
@@ -239,6 +241,7 @@ export const skemaPermintaanUbahProduk = z
     estimasi: skemaEstimasi.nullable(),
     bolehKasir: z.boolean(),
     wajibCatatanKasir: z.boolean(),
+    perluDikerjakanKasir: z.boolean(),
     /** Varian lama membawa `id`; varian baru tanpa `id`. Varian lama yang tidak dikirim ditolak (tidak dihapus). */
     varian: z
       .array(

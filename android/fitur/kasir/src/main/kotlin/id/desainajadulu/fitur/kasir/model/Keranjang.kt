@@ -8,6 +8,8 @@ package id.desainajadulu.fitur.kasir.model
  * @property kelipatan kelipatan jumlah sesudah MOQ (`02-master-satuan.md` bagian 7); `null` berarti bebas. Tidak
  *   disimpan di draf HP, jadi draf yang dipulihkan diperiksa ulang oleh server saat dibayar.
  * @property wajibCatatan baris produk ini tidak bisa dibayar sebelum catatannya terisi (TASK-115), misalnya stempel.
+ * @property perluDikerjakan pesanan berisi produk ini masuk antrean dikerjakan → diperiksa → siap diambil
+ *   (TASK-116, keputusan N42). Tidak disimpan di draf HP; server tetap menentukannya dari master produk.
  */
 data class ProdukKasir(
     val kode: String,
@@ -18,7 +20,8 @@ data class ProdukKasir(
     val hargaRp: Long,
     val moq: Int = 1,
     val kelipatan: Int? = null,
-    val wajibCatatan: Boolean = false
+    val wajibCatatan: Boolean = false,
+    val perluDikerjakan: Boolean = false
 ) {
     init {
         require(hargaRp >= 0) { "Harga tidak boleh negatif" }
@@ -60,6 +63,9 @@ data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int, val catatan:
  * sehingga aman disimpan di `StateFlow` dan mudah dites.
  */
 data class Keranjang(val baris: List<BarisKeranjang> = emptyList()) {
+    /** `true` bila ada barang yang harus dikerjakan dulu sebelum diserahkan (TASK-116). */
+    val perluDikerjakan: Boolean get() = baris.any { it.produk.perluDikerjakan }
+
     val totalRp: Long get() = baris.sumOf { it.subtotalRp }
     val jumlahBarang: Int get() = baris.sumOf { it.jumlah }
     val kosong: Boolean get() = baris.isEmpty()

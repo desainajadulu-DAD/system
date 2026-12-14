@@ -9,13 +9,16 @@ import id.desainajadulu.core.data.kasir.OrangKasir
 import id.desainajadulu.core.data.kasir.PelangganTransaksiKasir
 import id.desainajadulu.core.data.kasir.PenutupanSesiKasir
 import id.desainajadulu.core.data.kasir.PermintaanBukaKasir
+import id.desainajadulu.core.data.kasir.PermintaanTahapAntrean
 import id.desainajadulu.core.data.kasir.PermintaanTransaksiKasir
 import id.desainajadulu.core.data.kasir.PermintaanTutupKasir
 import id.desainajadulu.core.data.kasir.ProdukKasirServer
+import id.desainajadulu.core.data.kasir.ResponsAntreanKasir
 import id.desainajadulu.core.data.kasir.ResponsIndikatorKasir
 import id.desainajadulu.core.data.kasir.ResponsProdukKasir
 import id.desainajadulu.core.data.kasir.ResponsSesiAktif
 import id.desainajadulu.core.data.kasir.ResponsSesiKasir
+import id.desainajadulu.core.data.kasir.ResponsTahapAntrean
 import id.desainajadulu.core.data.kasir.ResponsTransaksiKasir
 import id.desainajadulu.core.data.kasir.RincianPecahan
 import id.desainajadulu.core.data.kasir.RingkasanSesiKasir
@@ -52,7 +55,11 @@ private class ServerPalsu : KasirRepository {
     private val kasir = OrangKasir("usr-1", "Ayura")
     override suspend fun daftarProduk() = HasilData.Berhasil(
         ResponsProdukKasir(
-            listOf(ProdukKasirServer("P06-V1", "Stempel", "Persegi", "Identitas", "pcs", 80_000, 1, null, wajibCatatan))
+            listOf(
+                ProdukKasirServer(
+                    "P06-V1", "Stempel", "Persegi", "Identitas", "pcs", 80_000, 1, null, wajibCatatan, true
+                )
+            )
         )
     )
 
@@ -113,7 +120,9 @@ private class ServerPalsu : KasirRepository {
             metode = permintaan.metode,
             diterimaRp = permintaan.diterimaRp,
             kembalianRp = permintaan.diterimaRp?.minus(total),
-            status = "LUNAS"
+            status = "LUNAS",
+            perluDikerjakan = true,
+            nomorAmbil = nomor.toString()
         )
         return HasilData.Berhasil(ResponsTransaksiKasir(transaksi))
     }
@@ -138,6 +147,11 @@ private class ServerPalsu : KasirRepository {
     }
 
     override suspend fun indikator() = HasilData.Berhasil(ResponsIndikatorKasir(IndikatorKasir(0, 0, emptyList())))
+
+    override suspend fun antrean(cari: String?) = HasilData.Berhasil(ResponsAntreanKasir(emptyList()))
+
+    override suspend fun ubahTahap(nomor: String, permintaan: PermintaanTahapAntrean): HasilData<ResponsTahapAntrean> =
+        HasilData.Galat(404, "TIDAK_DITEMUKAN", null)
 }
 
 /** TASK-070 (KB-K): layar kasir tersambung server, server adalah sumber nomor, harga, dan ringkasan uang. */

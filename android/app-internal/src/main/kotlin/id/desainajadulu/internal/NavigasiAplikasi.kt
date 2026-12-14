@@ -14,16 +14,17 @@ import androidx.navigation.compose.rememberNavController
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.fitur.asisten.layar.LayarAsisten
-import id.desainajadulu.fitur.kasir.layar.LayarKasir
 import id.desainajadulu.internal.layar.LayarBeranda
 import id.desainajadulu.internal.layar.LayarLainnya
 import id.desainajadulu.internal.layar.LayarSegera
 import id.desainajadulu.internal.navigasi.KerangkaAplikasi
 import id.desainajadulu.internal.navigasi.PeranInternal
 import id.desainajadulu.internal.navigasi.Rute
+import id.desainajadulu.internal.navigasi.grafKasir
 import id.desainajadulu.internal.navigasi.grafPesanan
 import id.desainajadulu.internal.navigasi.layarKatalog
 import id.desainajadulu.internal.navigasi.layarPelanggan
+import id.desainajadulu.internal.navigasi.layarProduksi
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
 import kotlinx.coroutines.launch
@@ -49,13 +50,9 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                 composable(Rute.BERANDA) { LayarBeranda(sekarang, statusSnackbar, onKeluar = keluar) }
             }
             grafPesanan(pengendali, tampilkanPesan)
-            navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
-                composable(Rute.KASIR) { RuteKasir(pengguna.nama) { tampilkanPesan(VisualSnackbarDad(it)) } }
-            }
+            grafKasir(pengendali, pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
             navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
-                composable(Rute.PRODUKSI) {
-                    LayarSegera(stringResource(R.string.menu_produksi), stringResource(R.string.produksi_keterangan))
-                }
+                layarProduksi(pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
             }
             navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
                 composable(Rute.LAINNYA) {
@@ -88,16 +85,4 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
         }
     }
-}
-
-/** Layar kasir dengan repositori kasir dan pelanggan milik aplikasi (TASK-070, TASK-114). */
-@Composable
-private fun RuteKasir(namaKasir: String?, onPesan: (String) -> Unit) {
-    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
-    LayarKasir(
-        onPesan = onPesan,
-        namaKasir = namaKasir,
-        repositori = aplikasi?.pabrikRepositori?.kasir(),
-        repositoriPelanggan = aplikasi?.pabrikRepositori?.pelanggan()
-    )
 }

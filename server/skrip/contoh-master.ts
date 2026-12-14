@@ -87,6 +87,7 @@ const ubah: PermintaanUbahProduk = {
   estimasi: p10.estimasi,
   bolehKasir: p10.bolehKasir,
   wajibCatatanKasir: p10.wajibCatatanKasir,
+  perluDikerjakanKasir: p10.perluDikerjakanKasir,
   varian: p10.varian.map((v) => ({ ...v })),
 };
 const p10Ubah = ubahProduk(p10, ubah, [], ANANDA, WAKTU("09:00"), TANGGAL);

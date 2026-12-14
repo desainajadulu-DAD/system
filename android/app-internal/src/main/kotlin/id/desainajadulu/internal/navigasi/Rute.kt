@@ -18,6 +18,7 @@ object Rute {
 
     const val GRAF_KASIR = "graf_kasir"
     const val KASIR = "kasir"
+    const val ANTREAN_KASIR = "kasir/antrean"
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"

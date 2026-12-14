@@ -286,6 +286,7 @@ export function ubahProduk(
     estimasi: permintaan.estimasi,
     bolehKasir: permintaan.bolehKasir,
     wajibCatatanKasir: permintaan.wajibCatatanKasir,
+    perluDikerjakanKasir: permintaan.perluDikerjakanKasir,
     varian,
     konfirmasi: satuanBerubah ? produk.konfirmasi.filter((k) => k.butir !== "KONVERSI") : produk.konfirmasi,
     diubahPada: waktu,

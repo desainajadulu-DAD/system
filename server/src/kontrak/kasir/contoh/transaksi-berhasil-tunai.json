@@ -39,6 +39,8 @@
     "metode": "TUNAI",
     "diterimaRp": 150000,
     "kembalianRp": 45000,
-    "status": "LUNAS"
+    "status": "LUNAS",
+    "perluDikerjakan": true,
+    "nomorAmbil": "12"
   }
 }

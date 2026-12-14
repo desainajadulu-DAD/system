@@ -87,6 +87,18 @@ class StrukTest {
     }
 
     @Test
+    fun `nomor ambil tercetak besar di atas nomor pesanan dan tidak ada bila kosong`() {
+        assertTrue(TataLetakStruk.susun(struk, LebarKertas.MM58).none { it is BarisCetak.Teks && "AMBIL" in it.isi })
+        val baris = TataLetakStruk.susun(struk.copy(nomorAmbil = "12"), LebarKertas.MM58)
+        val ambil = baris.indexOfFirst { it is BarisCetak.Teks && it.isi == "NO. AMBIL 12" }
+        val nomor = baris.indexOfFirst { it is BarisCetak.Teks && it.isi.startsWith("No ") }
+        assertTrue(ambil in 0 until nomor)
+        assertTrue((baris[ambil] as BarisCetak.Teks).besar)
+        val panjang = TataLetakStruk.susun(struk.copy(nomorAmbil = "123456789"), LebarKertas.MM58)
+        assertFalse(panjang.filterIsInstance<BarisCetak.Teks>().first { "AMBIL" in it.isi }.besar)
+    }
+
+    @Test
     fun `nama pelanggan tercetak bila ada dan tidak ada baris untuk pelanggan umum`() {
         val umum = TataLetakStruk.keTeks(TataLetakStruk.susun(struk, LebarKertas.MM58), LebarKertas.MM58)
         assertFalse(umum.contains("Pelanggan"))
