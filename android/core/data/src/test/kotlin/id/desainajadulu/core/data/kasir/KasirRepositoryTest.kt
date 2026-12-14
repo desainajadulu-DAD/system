@@ -34,6 +34,19 @@ class KasirRepositoryTest {
             FakeKasirRepository(skenario = mapOf("tutupKasir" to it)).tutupKasir("ksr-contoh-0001", tutup)
         }
         FakeKasirRepository().indikator()
+        skenario("daftarProdukKasir").forEach {
+            FakeKasirRepository(skenario = mapOf("daftarProdukKasir" to it)).daftarProduk()
+        }
+    }
+
+    @Test
+    fun `daftar produk kasir membawa kode varian, harga rupiah, MOQ, dan kelipatan`() = runTest {
+        val produk = (FakeKasirRepository().daftarProduk() as HasilData.Berhasil).data.produk
+        assertEquals(listOf("CTH-STP-01", "CTH-STK-02"), produk.map { it.kode })
+        assertEquals(12_000L, produk[1].hargaRp)
+        assertEquals(2, produk[1].moq)
+        assertEquals(1, produk[1].kelipatan)
+        assertTrue(!FakeKasirRepository().sumberResmi)
     }
 
     @Test

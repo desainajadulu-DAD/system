@@ -24,6 +24,7 @@ import id.desainajadulu.core.desain.WarnaStatus
 import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.DataContohKasir
+import id.desainajadulu.fitur.kasir.model.SaringProduk
 
 /** Sudut kartu besar kasir (spanduk, kartu saldo, kartu produk) agar terasa lembut seperti aplikasi kasir modern. */
 internal val SUDUT_KARTU_KASIR = 20.dp
@@ -51,7 +52,14 @@ internal fun warnaKategori(kategori: String): WarnaStatus {
     val skema = MaterialTheme.colorScheme
     val ungu = WarnaStatus(skema.primaryContainer, skema.onPrimaryContainer, skema.primary)
     val palet = listOf(ungu, WarnaStatusDad.dikerjakan, WarnaStatusDad.menunggu, WarnaStatusDad.selesai)
-    val indeks = (DataContohKasir.kategori.indexOf(kategori) - 1).coerceAtLeast(0) % palet.size
+    // Kategori data contoh memakai urutannya; kategori lain dari server memakai nilai tetap dari namanya.
+    val urutanContoh = DataContohKasir.kategori.indexOf(kategori)
+    val indeks =
+        when {
+            kategori == SaringProduk.SEMUA -> 0
+            urutanContoh > 0 -> (urutanContoh - 1) % palet.size
+            else -> Math.floorMod(kategori.hashCode(), palet.size)
+        }
     return palet[indeks]
 }
 

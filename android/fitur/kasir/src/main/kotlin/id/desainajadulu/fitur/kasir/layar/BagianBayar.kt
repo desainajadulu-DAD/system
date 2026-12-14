@@ -54,7 +54,8 @@ fun BagianBayar(keadaan: KeadaanKasir, model: KasirViewModel, modifier: Modifier
         TombolUtama(
             teks = stringResource(R.string.kasir_selesaikan),
             onKlik = model::selesaikan,
-            aktif = keadaan.bisaSelesaikan,
+            aktif = keadaan.bisaSelesaikan || keadaan.memproses,
+            memuat = keadaan.memproses,
             alasanNonaktif = stringResource(R.string.kasir_selesaikan_alasan),
             modifier = Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4)
         )

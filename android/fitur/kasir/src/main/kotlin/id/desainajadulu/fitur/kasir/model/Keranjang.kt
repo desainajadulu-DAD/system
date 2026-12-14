@@ -5,6 +5,8 @@ package id.desainajadulu.fitur.kasir.model
  * Uang selalu bilangan bulat rupiah (`Long`), tidak pernah pecahan (CLAUDE.md bagian 6).
  *
  * @property moq jumlah minimal pembelian (MOQ) dalam [satuan]; keranjang menolak bayar bila kurang.
+ * @property kelipatan kelipatan jumlah sesudah MOQ (`02-master-satuan.md` bagian 7); `null` berarti bebas. Tidak
+ *   disimpan di draf HP, jadi draf yang dipulihkan diperiksa ulang oleh server saat dibayar.
  */
 data class ProdukKasir(
     val kode: String,
@@ -13,12 +15,17 @@ data class ProdukKasir(
     val kategori: String,
     val satuan: String,
     val hargaRp: Long,
-    val moq: Int = 1
+    val moq: Int = 1,
+    val kelipatan: Int? = null
 ) {
     init {
         require(hargaRp >= 0) { "Harga tidak boleh negatif" }
         require(moq >= 1) { "MOQ minimal 1" }
+        require(kelipatan == null || kelipatan >= 1) { "Kelipatan minimal 1" }
     }
+
+    /** Langkah tombol tambah dan kurang. */
+    val langkah: Int get() = kelipatan ?: 1
 }
 
 /** Satu baris keranjang. Menyimpan salinan produk saat ditambahkan (snapshot harga, CLAUDE.md bagian 6). */
@@ -27,6 +34,11 @@ data class BarisKeranjang(val produk: ProdukKasir, val jumlah: Int) {
 
     /** `true` bila jumlah belum mencapai MOQ. */
     val kurangDariMoq: Boolean get() = jumlah < produk.moq
+
+    /** `true` bila jumlah sesudah MOQ bukan kelipatan yang diminta. */
+    val bukanKelipatan: Boolean get() = !kurangDariMoq && (jumlah - produk.moq) % produk.langkah != 0
+
+    val tidakSah: Boolean get() = kurangDariMoq || bukanKelipatan
 }
 
 /**
@@ -38,16 +50,16 @@ data class Keranjang(val baris: List<BarisKeranjang> = emptyList()) {
     val jumlahBarang: Int get() = baris.sumOf { it.jumlah }
     val kosong: Boolean get() = baris.isEmpty()
 
-    /** Bisa dibayar bila tidak kosong dan semua baris memenuhi MOQ. */
-    val siapDibayar: Boolean get() = !kosong && baris.none { it.kurangDariMoq }
+    /** Bisa dibayar bila tidak kosong dan semua baris memenuhi MOQ dan kelipatannya. */
+    val siapDibayar: Boolean get() = !kosong && baris.none { it.tidakSah }
 
     fun jumlahDari(kode: String): Int = baris.firstOrNull { it.produk.kode == kode }?.jumlah ?: 0
 
-    /** Menambah satu satuan. Produk baru langsung masuk sebanyak MOQ-nya agar tidak perlu diketuk berkali-kali. */
+    /** Menambah satu langkah. Produk baru langsung masuk sebanyak MOQ-nya agar tidak perlu diketuk berkali-kali. */
     fun tambah(produk: ProdukKasir): Keranjang {
         val ada = baris.any { it.produk.kode == produk.kode }
         return if (ada) {
-            ubahJumlah(produk.kode, jumlahDari(produk.kode) + 1)
+            ubahJumlah(produk.kode, jumlahDari(produk.kode) + produk.langkah)
         } else {
             copy(baris = baris + BarisKeranjang(produk, produk.moq))
         }

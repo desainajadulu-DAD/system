@@ -135,9 +135,13 @@ private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
                     onKlik = { onUbah(0) }
                 )
             }
-            if (baris.kurangDariMoq) {
+            if (baris.tidakSah) {
                 Text(
-                    stringResource(R.string.kasir_galat_moq, produk.moq, produk.satuan),
+                    if (baris.kurangDariMoq) {
+                        stringResource(R.string.kasir_galat_moq, produk.moq, produk.satuan)
+                    } else {
+                        stringResource(R.string.kasir_galat_kelipatan, produk.moq, produk.langkah)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -155,7 +159,7 @@ private fun PengaturJumlah(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
             TombolIkon(
                 ikon = painterResource(R.drawable.kasir_ikon_kurang),
                 label = stringResource(R.string.kasir_kurangi, produk.nama),
-                onKlik = { onUbah(baris.jumlah - 1) }
+                onKlik = { onUbah(baris.jumlah - baris.produk.langkah) }
             )
             Text(
                 stringResource(R.string.kasir_jumlah_satuan, baris.jumlah, produk.satuan),
@@ -167,7 +171,7 @@ private fun PengaturJumlah(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
             TombolIkon(
                 ikon = painterResource(RDesain.drawable.dad_ikon_tambah),
                 label = stringResource(R.string.kasir_tambahi, produk.nama),
-                onKlik = { onUbah(baris.jumlah + 1) }
+                onKlik = { onUbah(baris.jumlah + baris.produk.langkah) }
             )
         }
     }
