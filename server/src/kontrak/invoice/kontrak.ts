@@ -100,7 +100,9 @@ export const skemaInvoice = z
   })
   .strict()
   .superRefine((inv, ctx) => {
-    const masalah = (pesan: string, jalur: string) => ctx.addIssue({ code: "custom", message: pesan, path: [jalur] });
+    const masalah = (pesan: string, jalur: string) => {
+      ctx.addIssue({ code: "custom", message: pesan, path: [jalur] });
+    };
     const terbit = STATUS_TERBIT.has(inv.status);
     const voidTerbit = inv.status === "VOID" && inv.void?.dasar !== "DRAF";
     if ((inv.nomor !== null) !== (terbit || voidTerbit)) masalah("Nomor hanya ada setelah invoice terbit.", "nomor");

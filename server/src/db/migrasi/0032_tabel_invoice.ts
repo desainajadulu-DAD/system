@@ -214,7 +214,7 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 /** Mundur hanya untuk pengembangan dan CI. Invoice yang sudah terbit tidak boleh dibuang diam-diam. */
 export async function down(db: Kysely<unknown>): Promise<void> {
   const { rows } = await sql<{ ada: boolean }>`SELECT EXISTS (SELECT 1 FROM invoice WHERE nomor IS NOT NULL) AS ada`.execute(db);
-  if (rows[0]?.ada === true) {
+  if (rows[0]?.ada) {
     throw new Error("Migrasi 0032 tidak bisa dimundurkan: sudah ada invoice bernomor. Koreksi dengan migrasi maju baru.");
   }
   await sql`DROP TABLE item_invoice`.execute(db);
