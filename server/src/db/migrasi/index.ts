@@ -23,6 +23,8 @@ import * as m0021 from "./0021_salinan_pelanggan_pesanan";
 import * as m0022 from "./0022_catatan_item_pesanan";
 import * as m0023 from "./0023_antrean_pesanan_kasir";
 import * as m0024 from "./0024_pengajuan_void_kasir";
+import * as m0025 from "./0025_tabel_persetujuan";
+import * as m0026 from "./0026_tabel_kejadian";
 
 /**
  * Daftar migrasi berurutan. Nama kunci = nama berkas tanpa `.ts`.
@@ -54,4 +56,6 @@ export const daftarMigrasi: Record<string, Migration> = {
   "0022_catatan_item_pesanan": m0022,
   "0023_antrean_pesanan_kasir": m0023,
   "0024_pengajuan_void_kasir": m0024,
+  "0025_tabel_persetujuan": m0025,
+  "0026_tabel_kejadian": m0026,
 };

@@ -171,6 +171,13 @@ describe("matriks peran", () => {
       expect(await punyaHak(db, peran, "PGT", "KELOLA"), peran).toBe(peran === "OWNER");
     }
   });
+
+  it("antrean persetujuan dibuka Owner, Manager, dan Admin; diputuskan Owner dan Manager (N16, N17, TASK-016)", async () => {
+    for (const peran of skemaPeran.options) {
+      expect(await punyaHak(db, peran, "APV", "LIHAT"), peran).toBe(["OWNER", "MANAGER", "ADMIN"].includes(peran));
+      expect(await punyaHak(db, peran, "APV", "SETUJUI"), peran).toBe(["OWNER", "MANAGER"].includes(peran));
+    }
+  });
 });
 
 describe("data milik sendiri", () => {

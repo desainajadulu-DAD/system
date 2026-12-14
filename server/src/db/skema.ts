@@ -510,6 +510,74 @@ export interface TabelPilihanOpsiProdukToko extends KolomIsiDiganti {
   tambahan_rp: ColumnType<string | null, number | null, number | null>;
 }
 
+export type JenisPersetujuanDb =
+  | "DISKON"
+  | "PERUBAHAN_HARGA"
+  | "PERUBAHAN_ORDER"
+  | "QC_TOLAK"
+  | "PEMBATALAN_REFUND"
+  | "VOID"
+  | "PO"
+  | "PENYESUAIAN_STOK"
+  | "BOM"
+  | "PERUBAHAN_PEMBAYARAN"
+  | "DATA_PEMASOK"
+  | "WRITE_OFF";
+export type StatusPersetujuanDb = "MENUNGGU" | "DISETUJUI" | "DITOLAK";
+export type StatusLangkahPersetujuanDb = "MENUNGGU" | "SETUJU" | "TOLAK" | "DILEWATI";
+
+/** Isi siap tampil yang disalin saat diajukan (JSONB), ditulis sebagai teks JSON. */
+type SalinanJson<T> = ColumnType<T, string | undefined, never>;
+
+/**
+ * Permintaan persetujuan (migrasi 0025; APV-01, APV-02). Kolom salinan hanya ditulis sekali (pemicu menolak
+ * perubahan); status hanya berpindah sekali dari `MENUNGGU`.
+ */
+export interface TabelPersetujuan extends KolomStandar {
+  nomor: SekaliTulis<string>;
+  jenis: SekaliTulis<JenisPersetujuanDb>;
+  ringkasan: SekaliTulis<string>;
+  nominal_rp: SekaliTulis<AngkaBesar | null, number | null | undefined>;
+  rujukan_jenis: SekaliTulis<string | null, string | null | undefined>;
+  rujukan_id: SekaliTulis<string | null, string | null | undefined>;
+  rujukan_nomor: SekaliTulis<string | null, string | null | undefined>;
+  pemohon_id: SekaliTulis<string>;
+  pemohon_nama: SekaliTulis<string>;
+  pemohon_peran: SekaliTulis<string>;
+  status: ColumnType<StatusPersetujuanDb, StatusPersetujuanDb | undefined, StatusPersetujuanDb>;
+  diputuskan_pada: Waktu | null;
+  rincian: SalinanJson<{ label: string; nilai: string }[]>;
+  lampiran: SalinanJson<{ nama: string; url: string }[]>;
+}
+
+/** Langkah persetujuan berurutan (migrasi 0025); `CHECK` menolak pemutus = pemohon (R09). */
+export interface TabelLangkahPersetujuan extends KolomStandar {
+  persetujuan_id: SekaliTulis<string>;
+  pemohon_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  peran_penyetuju: SekaliTulis<"MANAGER" | "OWNER">;
+  tindakan: SekaliTulis<"PERIKSA" | "SETUJUI">;
+  status: ColumnType<StatusLangkahPersetujuanDb, StatusLangkahPersetujuanDb | undefined, StatusLangkahPersetujuanDb>;
+  diputuskan_oleh: string | null;
+  diputuskan_nama: string | null;
+  diputuskan_pada: Waktu | null;
+  alasan: string | null;
+}
+
+/** Kotak keluar kejadian untuk notifikasi internal (migrasi 0026); hanya `diproses_pada` yang boleh diisi kemudian. */
+export interface TabelKejadian {
+  id: SekaliTulis<string, string | undefined>;
+  urutan: SekaliTulis<string, never>;
+  jenis: SekaliTulis<string>;
+  peran_tujuan: SekaliTulis<string>;
+  jenis_objek: SekaliTulis<string>;
+  objek_id: SekaliTulis<string>;
+  data: SekaliTulis<Record<string, unknown>, string | undefined>;
+  pelaku_id: SekaliTulis<string | null, string | null | undefined>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  diproses_pada: ColumnType<Date | null, Date | string | null | undefined, Date | string>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -550,4 +618,7 @@ export interface Basisdata {
   foto_produk_toko: TabelFotoProdukToko;
   opsi_produk_toko: TabelOpsiProdukToko;
   pilihan_opsi_produk_toko: TabelPilihanOpsiProdukToko;
+  persetujuan: TabelPersetujuan;
+  langkah_persetujuan: TabelLangkahPersetujuan;
+  kejadian: TabelKejadian;
 }
