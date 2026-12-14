@@ -165,7 +165,8 @@ describe("buat pesanan dari penawaran (PSN-01)", () => {
     expect(pertama.status).toBe(201);
     const ulang = await postBuat(minta("ADMIN", "/", "POST", kunci), konteks(pw.penawaranId));
     expect(ulang.status).toBe(201);
-    expect((await ulang.json()).pesanan.id).toBe((await pertama.json()).pesanan.id);
+    const idUlang = skemaResponsPesanan.parse(await ulang.json()).pesanan.id;
+    expect(idUlang).toBe(skemaResponsPesanan.parse(await pertama.json()).pesanan.id);
     expect(await galat(await postBuat(minta("ADMIN", "/", "POST", isi()), konteks(pw.penawaranId)), 409, "PESANAN_SUDAH_ADA")).toMatch(/PSN-/);
 
     const lain = await buatPenawaranUji(db, id("ADMIN"), { baris: [CETAK] });
