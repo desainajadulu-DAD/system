@@ -35,4 +35,20 @@ Semua dibuat dengan `generate_screen_from_text`. Prompt melarang nama bank, nomo
 
 ## Hasil di Compose
 
-Tangkapan layar Robolectric disimpan di `TASK-041/compose/` (diisi saat layar selesai).
+Tangkapan layar Robolectric (411×891 dp) dari `TampilanPembayaranTest`, disimpan di `TASK-041/compose/`:
+
+| Berkas | Isi |
+|---|---|
+| `1-ringkasan-pembayaran.webp`, `2-ringkasan-pembayaran-riwayat.webp` | Ringkasan keuangan pesanan: total, DP syarat, sisa, bukti tertunda, riwayat pembayaran dan refund |
+| `3-ringkasan-pembayaran-gelap.webp` | Ringkasan yang sama dalam tema gelap |
+| `4-ringkasan-belum-diatur.webp` | Metode bayar belum diatur: tombol Catat nonaktif dengan alasan "Belum diatur" |
+| `5-catat-kosong.webp`, `6-catat-transfer.webp` | Formulir catat pembayaran: kosong, lalu transfer dengan galat rekening wajib; Tunai nonaktif dengan alasan (lewat kasir) |
+| `7-catat-buang-perubahan.webp` | Dialog "Buang perubahan?" saat kembali dengan isian |
+| `8-antrean-verifikasi.webp` | Antrean verifikasi Owner/Manager; kartu pencatat sendiri tanpa tombol Periksa |
+| `9-rincian-pembayaran.webp`, `10-rincian-cocok-lengkap.webp` | Rincian pembayaran: daftar "Cocokkan dulu" belum dan sudah dicentang |
+| `11-rincian-terverifikasi.webp` | Setelah verifikasi: centang berhasil dan status Terverifikasi |
+| `12-rincian-pencatat-sendiri.webp` | Pencatat membuka pembayarannya sendiri: Verifikasi tidak tersedia dengan alasan |
+| `13-ajukan-refund.webp` | Formulir ajukan refund dengan batas refund |
+| `14-rincian-refund.webp`, `15-rincian-refund-transfer.webp` | Rincian refund dan formulir catat transfer refund |
+
+Persetujuan Owner atas desain ini dicatat di pull request TASK-041.
