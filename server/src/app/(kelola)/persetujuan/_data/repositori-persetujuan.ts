@@ -1,4 +1,5 @@
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohDaftar from "@/kontrak/persetujuan/contoh/daftar-berhasil.json";
 import {
@@ -9,11 +10,12 @@ import {
   type PermintaanPersetujuan,
 } from "@/kontrak/persetujuan/kontrak";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriPersetujuanServer } from "./repositori-persetujuan-server";
 
 /**
  * Repositori antrean persetujuan untuk tahap frontend TASK-018 (F-016; APV-01, APV-02).
  * Data awal dari contoh kontrak; setiap jawaban diperiksa skema kontrak. Di tahap backend (TASK-016)
- * antarmuka ini dipenuhi pemanggil API `/api/v1/persetujuan`.
+ * antarmuka ini dipenuhi layanan server yang sama dengan API `/api/v1/persetujuan` (sumber `api`).
  */
 export interface RepositoriPersetujuan {
   daftar(pelaku: Pelaku): Promise<HasilApi<PermintaanPersetujuan[]>>;
@@ -115,5 +117,6 @@ export function buatRepositoriPersetujuanContoh(sekarang: () => Date = () => new
 
 /** Repositori yang dipakai layar: satu per proses server, data contoh bertahan selama server hidup. */
 export function repositoriPersetujuan(): RepositoriPersetujuan {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriPersetujuanServer();
   return simpanGlobal("dad:repositori-persetujuan", () => buatRepositoriPersetujuanContoh());
 }

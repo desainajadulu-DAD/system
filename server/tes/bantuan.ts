@@ -1,4 +1,4 @@
-import { sql, type Kysely } from "kysely";
+import { sql, type Kysely, type Transaction } from "kysely";
 import { buatDb } from "@/db/koneksi";
 import { up as isiDataAwalAkses } from "@/db/migrasi/0005_data_awal_peran_hak_akses";
 import { up as isiDataAwalPengaturan } from "@/db/migrasi/0010_data_awal_pengaturan";
@@ -39,6 +39,28 @@ export function buatDbAplikasiTes(): Kysely<Basisdata> {
   return buatDb(pastikanBasisDataTes(process.env.DATABASE_URL, "DATABASE_URL"), 2);
 }
 
+/** Tabel antrean persetujuan (TASK-016) yang menolak TRUNCATE. */
+const TABEL_PERSETUJUAN = ["kejadian", "langkah_persetujuan", "persetujuan"] as const;
+
+/** Matikan atau nyalakan pemicu penolak TRUNCATE tabel persetujuan; hanya di transaksi pengosongan basis data tes. */
+async function aturPemicuPersetujuan(trx: Transaction<Basisdata>, aksi: "DISABLE" | "ENABLE"): Promise<void> {
+  for (const nama of TABEL_PERSETUJUAN) {
+    await sql`ALTER TABLE ${sql.table(nama)} ${sql.raw(aksi)} TRIGGER ${sql.id(`${nama}_tolak_kosongkan`)}`.execute(trx);
+  }
+}
+
+/**
+ * Kosongkan antrean persetujuan, kejadian, dan penghitung nomor dokumen (TASK-016), agar setiap tes mulai dari
+ * antrean kosong dan nomor `0001`. Hanya untuk basis data tes.
+ */
+export async function kosongkanDataPersetujuan(db: Kysely<Basisdata>): Promise<void> {
+  await db.transaction().execute(async (trx) => {
+    await aturPemicuPersetujuan(trx, "DISABLE");
+    await sql`TRUNCATE kejadian, langkah_persetujuan, persetujuan, penghitung_dokumen`.execute(trx);
+    await aturPemicuPersetujuan(trx, "ENABLE");
+  });
+}
+
 /**
  * Kosongkan tabel akses (akun, peran, sesi) lalu isi lagi data awal peran dan hak akses.
  * Memakai role migrasi karena `TRUNCATE` bukan hak role aplikasi dan akun memang tidak bisa di-`DELETE`.
@@ -51,11 +73,14 @@ export async function kosongkanDataAkses(db: Kysely<Basisdata>): Promise<void> {
     await sql`ALTER TABLE daftar_harga DISABLE TRIGGER daftar_harga_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE item_daftar_harga DISABLE TRIGGER item_daftar_harga_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan_toko DISABLE TRIGGER riwayat_pengaturan_toko_tolak_kosongkan`.execute(trx);
-    await sql`TRUNCATE pengajuan_void_kasir, riwayat_tahap_pesanan, pilihan_opsi_produk_toko, opsi_produk_toko, foto_produk_toko, produk_toko, riwayat_pengaturan_toko, pengaturan_toko, pembayaran, item_pesanan, pesanan, sesi_kasir, penghitung_dokumen, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan, jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, item_daftar_harga, daftar_harga, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
+    // Antrean persetujuan dan kejadian (TASK-016) juga merujuk akun dan menolak TRUNCATE.
+    await aturPemicuPersetujuan(trx, "DISABLE");
+    await sql`TRUNCATE kejadian, langkah_persetujuan, persetujuan, pengajuan_void_kasir, riwayat_tahap_pesanan, pilihan_opsi_produk_toko, opsi_produk_toko, foto_produk_toko, produk_toko, riwayat_pengaturan_toko, pengaturan_toko, pembayaran, item_pesanan, pesanan, sesi_kasir, penghitung_dokumen, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan, jejak_audit, riwayat_pengaturan, pengaturan, kunci_idempotensi, item_daftar_harga, daftar_harga, konfirmasi_produk, konversi_satuan, varian_produk, produk, bahan, satuan, kode_cadangan, dua_langkah, tantangan_dua_langkah, penguncian_masuk, sesi, perangkat, peran_pengguna, hak_akses, peran, pengguna`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan ENABLE TRIGGER riwayat_pengaturan_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE daftar_harga ENABLE TRIGGER daftar_harga_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE item_daftar_harga ENABLE TRIGGER item_daftar_harga_tolak_kosongkan`.execute(trx);
     await sql`ALTER TABLE riwayat_pengaturan_toko ENABLE TRIGGER riwayat_pengaturan_toko_tolak_kosongkan`.execute(trx);
+    await aturPemicuPersetujuan(trx, "ENABLE");
   });
   await isiDataAwalAkses(db as unknown as Kysely<unknown>);
   await isiDataAwalPengaturan(db as unknown as Kysely<unknown>);

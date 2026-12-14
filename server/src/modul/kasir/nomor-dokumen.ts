@@ -8,11 +8,11 @@ import { tanggalWib } from "@/umum/waktu";
  * nomor yang terlompat. Baris penghitung terkunci sampai transaksi selesai, jadi dua dokumen bersamaan tidak
  * pernah mendapat nomor yang sama. Tahun mengikuti tanggal WIB.
  *
- * Format: `KSR-2026-0001` (sesi kasir), `PSN-2026-00001` (pesanan). TASK-035 menambah jenis invoice dan kuitansi.
+ * Format: `KSR-2026-0001` (sesi kasir), `PSN-2026-00001` (pesanan), `APV-2026-0001` (permintaan persetujuan, TASK-016). TASK-035 menambah jenis invoice dan kuitansi.
  */
-export type JenisDokumen = "KSR" | "PSN";
+export type JenisDokumen = "KSR" | "PSN" | "APV";
 
-const PANJANG_NOMOR: Record<JenisDokumen, number> = { KSR: 4, PSN: 5 };
+const PANJANG_NOMOR: Record<JenisDokumen, number> = { KSR: 4, PSN: 5, APV: 4 };
 
 export async function ambilNomorDokumen(trx: Transaction<Basisdata>, jenis: JenisDokumen, sekarang: Date): Promise<string> {
   const tahun = Number(tanggalWib(sekarang).slice(0, 4));

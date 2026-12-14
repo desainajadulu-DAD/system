@@ -57,6 +57,15 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Nomor WhatsApp ini sudah terdaftar atas pelanggan lain. Buka data pelanggan yang lama.",
   },
+  // Antrean persetujuan untuk modul pemanggil (APV-01, TASK-016): pesan spesifik menyebut nomor permintaannya.
+  PERSETUJUAN_BELUM_DISETUJUI: {
+    status: 409,
+    pesan: "Tindakan ini menunggu persetujuan. Lanjutkan setelah permintaannya disetujui.",
+  },
+  PERSETUJUAN_SUDAH_DIAJUKAN: {
+    status: 409,
+    pesan: "Permintaan persetujuan untuk data ini masih menunggu keputusan.",
+  },
   PERSETUJUAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Permintaan ini sudah diputuskan sebelumnya." },
   TIDAK_BOLEH_MENYETUJUI_SENDIRI: {
     status: 403,

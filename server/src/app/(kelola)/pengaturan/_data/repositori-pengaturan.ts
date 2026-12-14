@@ -1,4 +1,5 @@
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, tanggalWib, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohDaftar from "@/kontrak/pengaturan/contoh/daftar-berhasil.json";
 import contohRiwayat from "@/kontrak/pengaturan/contoh/riwayat-berhasil.json";
@@ -11,6 +12,7 @@ import {
   type RiwayatPengaturan,
 } from "@/kontrak/pengaturan/kontrak";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriPengaturanServer } from "./repositori-pengaturan-server";
 
 /**
  * Repositori pengaturan untuk tahap frontend TASK-018 (F-015; PGT-01 sampai PGT-03). Nilai awal dari
@@ -118,5 +120,6 @@ export function buatRepositoriPengaturanContoh(sekarang: () => Date = () => new 
 
 /** Repositori yang dipakai layar: satu per proses server. */
 export function repositoriPengaturan(): RepositoriPengaturan {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriPengaturanServer();
   return simpanGlobal("dad:repositori-pengaturan", () => buatRepositoriPengaturanContoh());
 }

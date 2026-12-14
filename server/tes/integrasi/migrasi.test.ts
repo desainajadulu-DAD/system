@@ -44,8 +44,10 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
-/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0024) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
+/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0026) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
 async function mundurkanMigrasiMaster(): Promise<void> {
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0026_tabel_kejadian"]);
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0025_tabel_persetujuan"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0024_pengajuan_void_kasir"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0023_antrean_pesanan_kasir"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0022_catatan_item_pesanan"]);
@@ -108,6 +110,14 @@ describe("migrasi maju dan mundur di basis data berisi data uji", () => {
       INSERT INTO perangkat (pengguna_id, nama) VALUES (${id}, 'HP uji') RETURNING id`.execute(db);
     await sql`INSERT INTO sesi (pengguna_id, perangkat_id, token_hash, kedaluwarsa_pada)
               VALUES (${id}, ${perangkat.rows[0].id}, ${Buffer.alloc(32, 1)}, now() + interval '1 day')`.execute(db);
+    // Antrean persetujuan dan kejadian (TASK-016, 0025 dan 0026) berisi data saat dimundurkan.
+    const persetujuan = await sql<{ id: string }>`
+      INSERT INTO persetujuan (nomor, jenis, ringkasan, nominal_rp, pemohon_id, pemohon_nama, pemohon_peran)
+      VALUES ('APV-2026-0001', 'DISKON', 'Uji migrasi', 50000, ${id}, 'Uji Migrasi', 'ADMIN') RETURNING id`.execute(db);
+    await sql`INSERT INTO langkah_persetujuan (persetujuan_id, pemohon_id, urutan, peran_penyetuju, tindakan)
+              VALUES (${persetujuan.rows[0].id}, ${id}, 1, 'OWNER', 'SETUJUI')`.execute(db);
+    await sql`INSERT INTO kejadian (jenis, peran_tujuan, jenis_objek, objek_id, pelaku_id)
+              VALUES ('PERSETUJUAN_DIBUTUHKAN', 'OWNER', 'persetujuan', ${persetujuan.rows[0].id}, ${id})`.execute(db);
 
     await mundurkanSemuaMigrasi(db);
     for (const tabel of TABEL_AKSES) expect(await tabelAda(tabel)).toBe(false);

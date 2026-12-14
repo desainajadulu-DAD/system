@@ -100,7 +100,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
-| 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
+| 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [x] menunggu tinjauan Owner (N45 a, c, e) |
 | 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N33); backend di TASK-024 |
 | 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
@@ -436,10 +436,10 @@ Langkah:
 2. Jenis persetujuan dari `docs/workflow-tim.md` bagian 6 dan blueprint bagian 9; batas nominal dari pengaturan.
 3. Pemanggil (misalnya penawaran) menunggu status `DISETUJUI` sebelum lanjut; notifikasi ke Owner disiapkan sebagai kejadian.
 Kriteria selesai:
-- [ ] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09)
-- [ ] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-017, TASK-018 tersambung ke API, tes kontrak lulus)
+- [x] Pemohon tidak bisa menyetujui permintaannya sendiri (APV-02, R09): server dan `CHECK` basis data
+- [x] Nilai di atas batas masuk antrean; di bawah batas tidak (APV-01)
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K: layar web persetujuan dan pengaturan tersambung ke API; layar pengguna web menunggu endpoint kelola pengguna (N45 j)
 Bergantung pada: TASK-015
 
 ### TASK-017: Login, PIN, dan sidik jari Android
