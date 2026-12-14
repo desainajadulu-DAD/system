@@ -100,85 +100,86 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
 | 34 | TASK-015 | Pengaturan sistem dengan riwayat | G1 · Akun dan keamanan | Backend | [ ] menunggu tinjauan Owner |
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
-| 36 | TASK-025 | Layar pelanggan Android dan web | G1 · Pelanggan | Frontend | [ ] |
-| 37 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
-| 38 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
-| 39 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
-| 40 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
-| 41 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
-| 42 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
-| 43 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
-| 44 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
-| 45 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
-| 46 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
-| 47 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
-| 48 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
-| 49 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
-| 50 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
-| 51 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
-| 52 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
-| 53 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
-| 54 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
-| 55 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
-| 56 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
-| 57 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
-| 58 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
-| 59 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
-| 60 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
-| 61 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 62 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 63 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
-| 64 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
-| 65 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
-| 66 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
-| 67 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
-| 68 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
-| 69 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
-| 70 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
-| 71 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
-| 72 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
-| 73 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
-| 74 | TASK-077 | Ringkasan Owner dan laporan | G4 · Laporan | Campuran | [ ] |
-| 75 | TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 · Laporan | Testing | [ ] |
-| 76 | TASK-079 | Animasi wajib | G4 · Animasi | Frontend | [ ] |
-| 77 | TASK-080 | Intro logo | G4 · Animasi | Frontend | [ ] menunggu H1 |
-| 78 | TASK-081 | Cadangan harian dan uji pemulihan | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu N5 |
-| 79 | TASK-084 | UAT dan go-live | G4 · UAT dan go-live | Testing | [ ] |
-| 80 | TASK-102 | Layar gaji dan stok Android dan web | G5 · Layar G5 | Frontend | [ ] |
-| 81 | TASK-090 | Data karyawan dan pengaturan gaji | G5 · Gaji | Backend | [ ] |
-| 82 | TASK-091 | Hitung gaji dan peringatan | G5 · Gaji | Backend | [ ] menunggu N4 |
-| 83 | TASK-092 | Periode gaji dan persetujuan | G5 · Gaji | Backend | [ ] |
-| 84 | TASK-093 | Slip gaji PDF | G5 · Gaji | Backend | [ ] |
-| 85 | TASK-094 | Master pendukung | G5 · Stok dan biaya | Backend | [ ] |
-| 86 | TASK-095 | Mutasi dan saldo stok | G5 · Stok dan biaya | Backend | [ ] |
-| 87 | TASK-096 | Pembelian dan penerimaan barang | G5 · Stok dan biaya | Backend | [ ] |
-| 88 | TASK-097 | Stok opname | G5 · Stok dan biaya | Backend | [ ] |
-| 89 | TASK-098 | BOM, HPP, laba per pesanan | G5 · Stok dan biaya | Backend | [ ] |
-| 90 | TASK-099 | Pengeluaran dan kas kecil | G5 · Stok dan biaya | Backend | [ ] |
-| 91 | TASK-100 | Impor data awal | G5 · Data dan pemasaran | Backend | [ ] menunggu M1 |
-| 92 | TASK-101 | Arsip desain dan laporan pemasaran | G5 · Data dan pemasaran | Campuran | [ ] |
-| 93 | TASK-109 | Testing gelombang G5 | G5 · Uji dan deploy G5 | Testing | [ ] |
-| 94 | TASK-110 | API katalog publik dan kalkulator situs | G6 · Situs, kanal, member, lanjutan | Backend | [ ] |
-| 95 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
-| 96 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
-| 97 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
-| 98 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
-| 99 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
-| 100 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
-| 101 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 102 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 103 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
-| 104 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
-| 105 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [ ] backend |
-| 106 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
-| 107 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
-| 108 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
-| 109 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
-| 110 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
-| 111 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
-| 113 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
-| 114 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [x] backend |
-| 112 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
+| 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [ ] |
+| 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] |
+| 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
+| 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
+| 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
+| 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
+| 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
+| 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
+| 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
+| 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
+| 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
+| 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
+| 48 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
+| 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
+| 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
+| 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
+| 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
+| 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
+| 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
+| 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
+| 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
+| 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
+| 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
+| 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
+| 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
+| 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
+| 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
+| 65 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 66 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
+| 67 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
+| 68 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
+| 69 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
+| 70 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
+| 71 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
+| 72 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
+| 73 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
+| 74 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
+| 75 | TASK-077 | Ringkasan Owner dan laporan | G4 · Laporan | Campuran | [ ] |
+| 76 | TASK-078 | Ekspor laporan dan uji rekonsiliasi | G4 · Laporan | Testing | [ ] |
+| 77 | TASK-079 | Animasi wajib | G4 · Animasi | Frontend | [ ] |
+| 78 | TASK-080 | Intro logo | G4 · Animasi | Frontend | [ ] menunggu H1 |
+| 79 | TASK-081 | Cadangan harian dan uji pemulihan | G4 · Server, cadangan, rilis | Deploy | [ ] menunggu N5 |
+| 80 | TASK-084 | UAT dan go-live | G4 · UAT dan go-live | Testing | [ ] |
+| 81 | TASK-102 | Layar gaji dan stok Android dan web | G5 · Layar G5 | Frontend | [ ] |
+| 82 | TASK-090 | Data karyawan dan pengaturan gaji | G5 · Gaji | Backend | [ ] |
+| 83 | TASK-091 | Hitung gaji dan peringatan | G5 · Gaji | Backend | [ ] menunggu N4 |
+| 84 | TASK-092 | Periode gaji dan persetujuan | G5 · Gaji | Backend | [ ] |
+| 85 | TASK-093 | Slip gaji PDF | G5 · Gaji | Backend | [ ] |
+| 86 | TASK-094 | Master pendukung | G5 · Stok dan biaya | Backend | [ ] |
+| 87 | TASK-095 | Mutasi dan saldo stok | G5 · Stok dan biaya | Backend | [ ] |
+| 88 | TASK-096 | Pembelian dan penerimaan barang | G5 · Stok dan biaya | Backend | [ ] |
+| 89 | TASK-097 | Stok opname | G5 · Stok dan biaya | Backend | [ ] |
+| 90 | TASK-098 | BOM, HPP, laba per pesanan | G5 · Stok dan biaya | Backend | [ ] |
+| 91 | TASK-099 | Pengeluaran dan kas kecil | G5 · Stok dan biaya | Backend | [ ] |
+| 92 | TASK-100 | Impor data awal | G5 · Data dan pemasaran | Backend | [ ] menunggu M1 |
+| 93 | TASK-101 | Arsip desain dan laporan pemasaran | G5 · Data dan pemasaran | Campuran | [ ] |
+| 94 | TASK-109 | Testing gelombang G5 | G5 · Uji dan deploy G5 | Testing | [ ] |
+| 95 | TASK-110 | API katalog publik dan kalkulator situs | G6 · Situs, kanal, member, lanjutan | Backend | [ ] |
+| 96 | TASK-111 | Kanal digital | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 97 | TASK-112 | Aplikasi member | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] menunggu D5 |
+| 98 | TASK-113 | Fitur lanjutan | G6 · Situs, kanal, member, lanjutan | Campuran | [ ] |
+| 99 | TASK-120 | Pindai QR nomor pesanan di kasir | G4 · Kasir | Campuran | [ ] |
+| 100 | TASK-121 | Widget layar depan: omzet hari ini untuk Owner | G4 · Laporan | Campuran | [ ] |
+| 101 | TASK-122 | Target bulanan dan perbandingan bulan lalu | G4 · Laporan | Campuran | [ ] |
+| 102 | TASK-130 | Toko online pelanggan: beranda, katalog, detail, minta penawaran, keranjang, checkout, status bayar (data contoh DEMO) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 103 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 104 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
+| 105 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
+| 106 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [ ] backend |
+| 107 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
+| 108 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
+| 109 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
+| 110 | TASK-138 | CRM: segmen, preferensi, draf kampanye, notifikasi akun, adapter kanal (server) | G7 · Toko online | Backend | [ ] menunggu T7, T9 |
+| 111 | TASK-139 | Kiriman ke antrean kasir dan adapter POS eksternal idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T8 |
+| 112 | TASK-140 | Testing toko online: 10 kriteria penerimaan | G7 · Toko online | Testing | [ ] |
+| 114 | TASK-142 | Bukti bayar lewat WhatsApp dan pencatatan oleh staf | G7 · Toko online | Frontend | [x] disetujui Owner 11 Desember 2026; backend bersama TASK-135 dan TASK-050 |
+| 115 | TASK-143 | Halaman masuk web manajemen | G1 · Akun dan keamanan | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [x] backend |
+| 113 | TASK-141 | Deploy toko: staging DEMO, produksi dengan izin Owner | G7 · Toko online | Deploy | [ ] D2 dan T2 diputuskan; menunggu G1 dan VPS |
 
 ---
 
@@ -566,22 +567,37 @@ Kriteria selesai:
 - [ ] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
 - [ ] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
 - [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-025 tersambung ke API, tes kontrak lulus)
-Bergantung pada: TASK-025
+- [ ] KB-K (tahap backend: layar TASK-025a dan TASK-025b tersambung ke API, tes kontrak lulus)
+Bergantung pada: TASK-025a
 
-### TASK-025: Layar pelanggan Android dan web
+### TASK-025a: Layar pelanggan web
 Fitur: F-021
-Tujuan: Ayura dan Ananda mengelola pelanggan dari HP dan komputer.
-Skill: Kerja Bertahap, Material 3, Android Skills, Vercel React Best Practices
-Berkas/area: `android/fitur/pelanggan/`, `server/src/app/(kelola)/pelanggan`
+Tujuan: Ayura dan Ananda mengelola pelanggan dari komputer.
+Skill: Kerja Bertahap, Superpowers, Vercel React Best Practices, UI UX Pro Max (membaca `docs/desain/`), Unslop Anything
+Berkas/area: `server/src/kontrak/pelanggan`, `server/src/app/(kelola)/pelanggan`
 Langkah:
-1. Daftar dengan pencarian nama atau nomor, detail dengan riwayat, formulir dengan izin terpisah dan sumber pelanggan.
+1. Kontrak API pelanggan dan data contoh (dipakai juga oleh TASK-025b dan dipenuhi TASK-024).
+2. Daftar dengan pencarian nama atau nomor, detail dengan riwayat, formulir dengan izin terpisah dan sumber pelanggan.
+3. Simpan titik lokasi dari tautan Google Maps yang ditempel.
+Kriteria selesai:
+- [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
+- [ ] KB-S, KB-L, KB-G
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+Bergantung pada: TASK-021
+
+### TASK-025b: Layar pelanggan Android
+Fitur: F-021
+Tujuan: Ayura dan Ananda mengelola pelanggan dari HP.
+Skill: Kerja Bertahap, Material 3, Android Skills
+Berkas/area: `android/fitur/pelanggan/`
+Langkah:
+1. Layar daftar, detail, dan formulir yang sama dengan TASK-025a, memakai kontrak `pelanggan` yang sudah ada.
 2. Simpan titik lokasi dari tautan Google Maps yang ditempel.
 Kriteria selesai:
 - [ ] Peringatan duplikat muncul saat nomor sudah ada (PLG-02)
-- [ ] KB-A, KB-S, KB-L, KB-G
+- [ ] KB-A, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
-Bergantung pada: TASK-021
+Bergantung pada: TASK-025a
 
 ### TASK-029: Testing gelombang G1
 Fitur: semua fitur G1
