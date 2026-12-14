@@ -39,8 +39,8 @@ class AktivitasUtama : FragmentActivity() {
          * Intent untuk notifikasi pesanan. Bendera tugas baru membuat Navigation menyusun riwayat induk
          * (Beranda → daftar pesanan → detail), jadi tombol kembali membuka daftar pesanan.
          */
-        fun intentDetailPesanan(konteks: Context, nomor: String): Intent =
-            Intent(Intent.ACTION_VIEW, TautanDalam.detailPesanan(nomor), konteks, AktivitasUtama::class.java)
+        fun intentDetailPesanan(konteks: Context, idPesanan: String): Intent =
+            Intent(Intent.ACTION_VIEW, TautanDalam.detailPesanan(idPesanan), konteks, AktivitasUtama::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
     }
 }

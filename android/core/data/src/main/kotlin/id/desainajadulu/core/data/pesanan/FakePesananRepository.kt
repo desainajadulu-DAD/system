@@ -58,35 +58,36 @@ class FakePesananRepository(
         galatTerkunci(DAFTAR, ResponsDaftarPesanan.serializer())?.let { return it }
         val isi = synchronized(kunci) { ringkas.values.toList() }
             .filter { cocok(it, kueri) }
-            .sortedByDescending { it.diubahPada }
+            .sortedByDescending { OffsetDateTime.parse(it.diubahPada).toInstant() }
             .map { if (tanpaUang) it.copy(pembayaran = null) else it }
         return HasilData.Berhasil(ResponsDaftarPesanan(isi, null, sumberDaftar.pilihanPenanggungJawab))
     }
 
-    private fun cocok(p: RingkasPesanan, k: KueriDaftarPesanan): Boolean {
-        val hari = hariIni()
-        val tenggat = p.tenggat?.let(LocalDate::parse)
-        val kata = k.cari?.trim().orEmpty()
-        return (if (k.status == null) p.status !in STATUS_TUTUP else p.status == k.status) &&
+    private fun cocok(p: RingkasPesanan, k: KueriDaftarPesanan): Boolean =
+        (if (k.status == null) p.status !in STATUS_TUTUP else p.status == k.status) &&
             (k.jalur == null || p.jalur == k.jalur || p.pekerjaan.any { it.jalur == k.jalur }) &&
             (k.penanggungJawab == null || p.penanggungJawab?.id == k.penanggungJawab) &&
-            when (k.tenggat) {
-                SaringanTenggat.HARI_INI -> tenggat == hari
-                SaringanTenggat.TUJUH_HARI -> tenggat != null && !tenggat.isBefore(hari) &&
-                    !tenggat.isAfter(hari.plusDays(JANGKA_TUJUH_HARI))
-                else -> true
-            } &&
+            cocokTenggat(p.tenggat?.let(LocalDate::parse), k.tenggat) &&
             (!k.terlambat || p.terlambat) &&
-            (
-                kata.isEmpty() || listOf(p.nomor, p.judul, p.pelanggan.nama)
-                    .any { it.contains(kata, ignoreCase = true) }
-                )
+            cocokKata(p, k.cari?.trim().orEmpty())
+
+    private fun cocokTenggat(tenggat: LocalDate?, saringan: String?): Boolean {
+        val hari = hariIni()
+        return when (saringan) {
+            SaringanTenggat.HARI_INI -> tenggat == hari
+            SaringanTenggat.TUJUH_HARI ->
+                tenggat != null && !tenggat.isBefore(hari) && !tenggat.isAfter(hari.plusDays(JANGKA_TUJUH_HARI))
+            else -> true
+        }
     }
+
+    private fun cocokKata(p: RingkasPesanan, kata: String): Boolean =
+        kata.isEmpty() || listOf(p.nomor, p.judul, p.pelanggan.nama).any { it.contains(kata, ignoreCase = true) }
 
     override suspend fun detail(id: String): HasilData<ResponsPesanan> {
         galatTerkunci(DETAIL, ResponsPesanan.serializer())?.let { return it }
-        val ada = synchronized(kunci) { cariDetail(id) } ?: return tidakDitemukan()
-        return HasilData.Berhasil(ResponsPesanan(sesuaikanPeran(ada)))
+        val ada = synchronized(kunci) { cariDetail(id) }
+        return if (ada == null) tidakDitemukan() else HasilData.Berhasil(ResponsPesanan(sesuaikanPeran(ada)))
     }
 
     override suspend fun tindakan(id: String, permintaan: PermintaanTindakanPesanan): HasilData<ResponsPesanan> {
@@ -151,8 +152,13 @@ class FakePesananRepository(
         }
         val terverifikasi = bayar.totalRp - bayar.sisaRp
         val rincian = RincianBayar(
-            bayar.totalRp, terverifikasi, 0, bayar.sisaRp,
-            if (bayar.dpTerverifikasi) terverifikasi else bayar.totalRp, bayar.dpTerverifikasi, emptyList()
+            bayar.totalRp,
+            terverifikasi,
+            0,
+            bayar.sisaRp,
+            if (bayar.dpTerverifikasi) terverifikasi else bayar.totalRp,
+            bayar.dpTerverifikasi,
+            emptyList()
         )
         val tindakan = TINDAKAN_SAH.getValue(BATAL).takeIf { r.status in it }?.let {
             listOf(TindakanPesanan(BATAL, LABEL_BATAL, null, butuhAlasan = true, boleh = true, alasanTidakBoleh = null))
@@ -188,7 +194,15 @@ class FakePesananRepository(
             )
         }
         val tujuan = statusTujuan(t.kode, lama.pembayaran?.sisaRp ?: 0)
-        val pekerjaan = lama.pekerjaan.map { if (t.pekerjaanId == null || it.id == t.pekerjaanId) it.copy(status = tujuan) else it }
+        val pekerjaan = lama.pekerjaan.map {
+            if (t.pekerjaanId == null ||
+                it.id == t.pekerjaanId
+            ) {
+                it.copy(status = tujuan)
+            } else {
+                it
+            }
+        }
         val status = pekerjaan.minBy { URUTAN_STATUS.indexOf(it.status) }.status
         val jalur = pekerjaan.firstOrNull { it.id == t.pekerjaanId }?.jalur
         val waktu = sekarang()
@@ -226,7 +240,18 @@ class FakePesananRepository(
         pembaca.jawab(MODUL, DETAIL, "tidak-ditemukan", ResponsPesanan.serializer())
 
     private fun galat(endpoint: String, nama: String, endpointContoh: String = endpoint): HasilData<ResponsPesanan> =
-        pembaca.jawab(MODUL, if (nama == "akses-ditolak") endpointContoh else endpoint, nama, ResponsPesanan.serializer())
+        pembaca.jawab(
+            MODUL,
+            if (nama ==
+                "akses-ditolak"
+            ) {
+                endpointContoh
+            } else {
+                endpoint
+            },
+            nama,
+            ResponsPesanan.serializer()
+        )
 
     private companion object {
         const val MODUL = "pesanan"

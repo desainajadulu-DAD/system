@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -12,18 +13,23 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.navDeepLink
+import id.desainajadulu.core.data.PabrikRepositori
+import id.desainajadulu.core.data.pesanan.PesananRepository
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
+import id.desainajadulu.fitur.pesanan.R as RPesanan
+import id.desainajadulu.fitur.pesanan.layar.LayarDaftarPesanan
+import id.desainajadulu.fitur.pesanan.layar.LayarDetailPesanan
+import id.desainajadulu.fitur.pesanan.layar.LayarUbahCatatan
+import id.desainajadulu.internal.AplikasiDadTim
 import id.desainajadulu.internal.R
-import id.desainajadulu.internal.layar.pesanan.LayarDaftarPesanan
-import id.desainajadulu.internal.layar.pesanan.LayarDetailPesanan
-import id.desainajadulu.internal.layar.pesanan.LayarUbahCatatan
 import kotlinx.coroutines.flow.filterNotNull
 
-/** Kunci `SavedStateHandle` detail pesanan untuk hasil formulir ubah catatan. */
+/** Kunci `SavedStateHandle` entri detail pesanan untuk pertukaran data dengan formulir ubah catatan. */
+private const val KUNCI_NOMOR = "nomor"
 private const val KUNCI_CATATAN = "catatan"
+private const val KUNCI_CATATAN_MASUK = "catatan_masuk"
 private const val KUNCI_DRAF = "draf"
 private const val KUNCI_HASIL = "hasil"
-private const val HASIL_TERSIMPAN = "tersimpan"
 private const val HASIL_DRAF = "draf"
 
 /**
@@ -32,78 +38,117 @@ private const val HASIL_DRAF = "draf"
  */
 const val KUNCI_ADA_PERUBAHAN = "ada_perubahan"
 
+/** Peran yang boleh membuka pesanan, sama dengan hak baca PSN di migrasi 0005. Menu bawah hanya 3 peran pertama. */
+val PERAN_LIHAT_PESANAN =
+    setOf(
+        PeranInternal.OWNER,
+        PeranInternal.MANAGER,
+        PeranInternal.ADMIN,
+        PeranInternal.DESAINER,
+        PeranInternal.KEPALA_PRODUKSI
+    )
+
+@Composable
+private fun repositoriPesanan(peran: PeranInternal?): PesananRepository? {
+    val pabrik: PabrikRepositori? = (LocalContext.current.applicationContext as? AplikasiDadTim)?.pabrikRepositori
+    return remember(pabrik, peran) { pabrik?.pesanan(peran?.name) }
+}
+
 /**
- * Graf menu Pesanan: daftar → detail → ubah catatan. Detail juga bisa dibuka dari notifikasi lewat
- * [TautanDalam.POLA_DETAIL_PESANAN]; Navigation menyusun riwayat induknya sehingga tombol kembali
- * membuka daftar pesanan, bukan menutup aplikasi.
+ * Graf menu Pesanan (TASK-040): daftar → detail → ubah catatan. Detail juga bisa dibuka dari notifikasi lewat
+ * [TautanDalam.POLA_DETAIL_PESANAN]; Navigation menyusun riwayat induknya sehingga tombol kembali membuka daftar
+ * pesanan, bukan menutup aplikasi. Rute menolak peran tanpa hak baca walau pintu masuknya disembunyikan; server
+ * tetap pemeriksa akhir.
  */
-fun NavGraphBuilder.grafPesanan(pengendali: NavHostController, tampilkanPesan: (VisualSnackbarDad) -> Unit) {
+fun NavGraphBuilder.grafPesanan(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    tampilkanPesan: (VisualSnackbarDad) -> Unit
+) {
+    val boleh = peran in PERAN_LIHAT_PESANAN
     navigation(startDestination = Rute.DAFTAR_PESANAN, route = Rute.GRAF_PESANAN) {
         composable(Rute.DAFTAR_PESANAN) { entri ->
-            LayarDaftarPesanan(
-                onBukaPesanan = { if (entri.masihAktif()) pengendali.navigate(Rute.detailPesanan(it)) }
-            )
+            DijagaPeran(boleh, R.string.akses_pesanan, judul = R.string.menu_pesanan) {
+                LayarDaftarPesanan(
+                    onBukaPesanan = { if (entri.masihAktif()) pengendali.navigate(Rute.detailPesanan(it)) },
+                    repositori = repositoriPesanan(peran)
+                )
+            }
         }
         composable(
             route = Rute.DETAIL_PESANAN,
             deepLinks = listOf(navDeepLink { uriPattern = TautanDalam.POLA_DETAIL_PESANAN })
         ) { entri ->
-            val nomor = entri.arguments?.getString(Rute.ARG_NOMOR).orEmpty()
+            val id = entri.arguments?.getString(Rute.ARG_ID_PESANAN).orEmpty()
             val penyimpan = entri.savedStateHandle
-            val catatan by penyimpan.getStateFlow(KUNCI_CATATAN, "").collectAsStateWithLifecycle()
             val draf by penyimpan.getStateFlow<String?>(KUNCI_DRAF, null).collectAsStateWithLifecycle()
+            val catatanMasuk by penyimpan.getStateFlow<String?>(KUNCI_CATATAN_MASUK, null).collectAsStateWithLifecycle()
             TampilkanHasilFormulir(penyimpan, tampilkanPesan)
-            LayarDetailPesanan(
-                nomor = nomor,
-                catatan = catatan,
-                draf = draf,
-                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onUbahCatatan = { if (entri.masihAktif()) pengendali.navigate(Rute.ubahCatatanPesanan(nomor)) }
-            )
+            DijagaPeran(boleh, R.string.akses_pesanan, judul = R.string.menu_pesanan) {
+                LayarDetailPesanan(
+                    idPesanan = id,
+                    draf = draf,
+                    catatanMasuk = catatanMasuk,
+                    onCatatanMasukDiproses = { penyimpan[KUNCI_CATATAN_MASUK] = null },
+                    onCatatanTersimpan = { penyimpan[KUNCI_DRAF] = null },
+                    onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                    onUbahCatatan = { nomor, catatan ->
+                        if (entri.masihAktif()) {
+                            penyimpan[KUNCI_NOMOR] = nomor
+                            penyimpan[KUNCI_CATATAN] = catatan
+                            pengendali.navigate(Rute.ubahCatatanPesanan(id))
+                        }
+                    },
+                    onPesan = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) },
+                    repositori = repositoriPesanan(peran)
+                )
+            }
         }
-        composable(Rute.UBAH_CATATAN_PESANAN) { entri ->
-            // Induk diingat per entri: selama transisi, previousBackStackEntry bisa sudah menunjuk layar lain.
-            val induk = remember(entri) { pengendali.previousBackStackEntry?.savedStateHandle }
-            LayarUbahCatatan(
-                nomor = entri.arguments?.getString(Rute.ARG_NOMOR).orEmpty(),
-                isiAwal = induk?.get<String>(KUNCI_DRAF) ?: induk?.get<String>(KUNCI_CATATAN).orEmpty(),
-                onSimpan = { teks ->
-                    if (entri.masihAktif()) {
-                        induk?.set(KUNCI_CATATAN, teks)
-                        induk?.set<String?>(KUNCI_DRAF, null)
-                        induk?.set(KUNCI_HASIL, HASIL_TERSIMPAN)
-                        pengendali.popBackStack()
-                    }
-                },
-                onSimpanDraf = { teks ->
-                    if (entri.masihAktif()) {
-                        induk?.set(KUNCI_DRAF, teks)
-                        induk?.set(KUNCI_HASIL, HASIL_DRAF)
-                        pengendali.popBackStack()
-                    }
-                },
-                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it }
-            )
-        }
+        layarUbahCatatan(pengendali)
+    }
+}
+
+/** Formulir ubah catatan; hasilnya dititipkan ke `SavedStateHandle` entri detail pesanan. */
+private fun NavGraphBuilder.layarUbahCatatan(pengendali: NavHostController) {
+    composable(Rute.UBAH_CATATAN_PESANAN) { entri ->
+        // Induk diingat per entri: selama transisi, previousBackStackEntry bisa sudah menunjuk layar lain.
+        val induk = remember(entri) { pengendali.previousBackStackEntry?.savedStateHandle }
+        LayarUbahCatatan(
+            nomor = induk?.get<String>(KUNCI_NOMOR).orEmpty(),
+            isiAwal = induk?.get<String>(KUNCI_DRAF) ?: induk?.get<String>(KUNCI_CATATAN).orEmpty(),
+            onSimpan = { teks ->
+                if (entri.masihAktif()) {
+                    // Teks dipegang sebagai draf sampai server menerimanya, agar tidak hilang bila gagal.
+                    induk?.set(KUNCI_DRAF, teks)
+                    induk?.set(KUNCI_CATATAN_MASUK, teks)
+                    pengendali.popBackStack()
+                }
+            },
+            onSimpanDraf = { teks ->
+                if (entri.masihAktif()) {
+                    induk?.set(KUNCI_DRAF, teks)
+                    induk?.set(KUNCI_HASIL, HASIL_DRAF)
+                    pengendali.popBackStack()
+                }
+            },
+            onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
+            onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it }
+        )
     }
 }
 
 /**
- * Aturan 3.1 butir 3: setelah formulir disimpan, layar pembuka menampilkan snackbar.
- * Hasil dihapus begitu dibaca agar snackbar tidak muncul lagi saat layar dipulihkan.
+ * Aturan 3.1 butir 3: setelah draf disimpan, layar pembuka menampilkan snackbar. Snackbar "Catatan disimpan"
+ * datang dari layar detail setelah server menerima catatannya. Hasil dihapus begitu dibaca agar snackbar tidak
+ * muncul lagi saat layar dipulihkan.
  */
 @Composable
 private fun TampilkanHasilFormulir(penyimpan: SavedStateHandle, tampilkanPesan: (VisualSnackbarDad) -> Unit) {
-    val pesanTersimpan = stringResource(R.string.pesanan_tersimpan)
-    val pesanDraf = stringResource(R.string.pesanan_draf_tersimpan)
+    val pesanDraf = stringResource(RPesanan.string.pesanan_draf_tersimpan)
     LaunchedEffect(penyimpan) {
         penyimpan.getStateFlow<String?>(KUNCI_HASIL, null).filterNotNull().collect { hasil ->
             penyimpan[KUNCI_HASIL] = null
-            when (hasil) {
-                HASIL_TERSIMPAN -> tampilkanPesan(VisualSnackbarDad(pesanTersimpan, berhasil = true))
-                HASIL_DRAF -> tampilkanPesan(VisualSnackbarDad(pesanDraf))
-            }
+            if (hasil == HASIL_DRAF) tampilkanPesan(VisualSnackbarDad(pesanDraf))
         }
     }
 }

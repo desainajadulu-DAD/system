@@ -21,12 +21,12 @@ class UjiTautanDalamTest {
 
     @Test
     fun `dibuka dari notifikasi - kembali ke daftar pesanan lalu Beranda`() {
-        val intent = AktivitasUtama.intentDetailPesanan(ApplicationProvider.getApplicationContext(), "CONTOH-005")
+        val intent = AktivitasUtama.intentDetailPesanan(ApplicationProvider.getApplicationContext(), "psn-demo-0005")
         ActivityScenario.launch<AktivitasUtama>(intent).use { skenario ->
-            aturan.onNodeWithText("Pesanan CONTOH-005").assertIsDisplayed()
+            aturan.onNodeWithText("Pesanan PSN-DEMO-0005").assertIsDisplayed()
 
             Espresso.pressBack()
-            aturan.onNodeWithText("CONTOH-001").assertIsDisplayed()
+            aturan.onNodeWithText("PSN-DEMO-0003").assertIsDisplayed()
 
             Espresso.pressBack()
             aturan.onNodeWithText("Selamat datang di DAD Tim").assertIsDisplayed()
@@ -35,8 +35,8 @@ class UjiTautanDalamTest {
     }
 
     @Test
-    fun `tautan pesanan memakai skema dad dan nomor yang aman untuk URL`() {
-        assertEquals("dad://tim/pesanan/CONTOH-005", TautanDalam.detailPesanan("CONTOH-005").toString())
+    fun `tautan pesanan memakai skema dad dan id yang aman untuk URL`() {
+        assertEquals("dad://tim/pesanan/psn-demo-0005", TautanDalam.detailPesanan("psn-demo-0005").toString())
         assertEquals("dad://tim/pesanan/A%2FB", TautanDalam.detailPesanan("A/B").toString())
     }
 }

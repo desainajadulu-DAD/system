@@ -17,7 +17,9 @@ class PesananRepositoryTest {
     private val hariIni = LocalDate.parse("2026-12-14")
 
     private fun repo(peran: String? = "ADMIN", skenario: Map<String, String> = emptyMap()) =
-        FakePesananRepository(pembaca, peran, skenario, hariIni = { hariIni }, sekarang = { "2026-12-14T12:00:00+07:00" })
+        FakePesananRepository(pembaca, peran, skenario, hariIni = {
+            hariIni
+        }, sekarang = { "2026-12-14T12:00:00+07:00" })
 
     private fun <T> berhasil(h: HasilData<T>): T = (h as HasilData.Berhasil).data
 
@@ -39,7 +41,11 @@ class PesananRepositoryTest {
             assertTrue(endpoint, semua.isNotEmpty())
             semua.forEach { entri ->
                 val hasil = pembaca.jawab("pesanan", endpoint, entri.nama, serializer)
-                assertEquals("$endpoint/${entri.nama}", entri.jenis == JenisContoh.BERHASIL, hasil is HasilData.Berhasil)
+                assertEquals(
+                    "$endpoint/${entri.nama}",
+                    entri.jenis == JenisContoh.BERHASIL,
+                    hasil is HasilData.Berhasil
+                )
             }
         }
         pembaca.bacaPermintaan("pesanan", "tindakanPesanan", "permintaan", PermintaanTindakanPesanan.serializer())
@@ -55,7 +61,12 @@ class PesananRepositoryTest {
         assertTrue(r.nomor(KueriDaftarPesanan(jalur = JalurPesanan.PROYEK)).contains("PSN-DEMO-0003"))
         assertEquals(listOf("PSN-DEMO-0005"), r.nomor(KueriDaftarPesanan(status = "MENUNGGU_DP")))
         assertEquals(listOf("PSN-DEMO-0006"), r.nomor(KueriDaftarPesanan(tenggat = SaringanTenggat.HARI_INI)))
-        assertTrue(r.nomor(KueriDaftarPesanan(penanggungJawab = "pgn-demo-bima")).all { it in setOf("PSN-DEMO-0002", "PSN-DEMO-0004") })
+        assertTrue(
+            r.nomor(KueriDaftarPesanan(penanggungJawab = "pgn-demo-bima")).all {
+                it in
+                    setOf("PSN-DEMO-0002", "PSN-DEMO-0004")
+            }
+        )
         assertEquals(listOf("PSN-DEMO-0002"), r.nomor(KueriDaftarPesanan(cari = "putri")))
     }
 
