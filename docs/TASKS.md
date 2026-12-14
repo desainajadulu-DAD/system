@@ -95,7 +95,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 27b | TASK-115b | Foto dan lampiran pesanan kasir | Jalur cepat POS · G4 · Kasir | Campuran | [ ] menunggu TASK-050 |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
-| 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
 | 33 | TASK-083 | Rilis APK internal | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] |
@@ -1214,8 +1214,8 @@ Langkah:
 2. Daftar non-tunai yang belum terverifikasi.
 3. Ekspor ke spreadsheet.
 Kriteria selesai:
-- [ ] Angka laporan sama dengan jumlah transaksi dan tutup kasir
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Angka laporan sama dengan jumlah transaksi dan tutup kasir
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-070, TASK-117
 
 ### TASK-120: Pindai QR nomor pesanan di kasir
