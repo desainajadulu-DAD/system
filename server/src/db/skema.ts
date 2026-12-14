@@ -387,6 +387,25 @@ export interface TabelRiwayatTahapPesanan {
   pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+/** Pengajuan void transaksi kasir (migrasi 0024; TASK-117, N21). Isi pengajuan tetap, keputusan sekali tulis. */
+export interface TabelPengajuanVoidKasir {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  sesi_kasir_id: SekaliTulis<string>;
+  alasan: SekaliTulis<string>;
+  status: ColumnType<"MENUNGGU" | "DISETUJUI" | "DITOLAK" | "KEDALUWARSA", "MENUNGGU" | undefined, "DISETUJUI" | "DITOLAK" | "KEDALUWARSA">;
+  peran_penyetuju: SekaliTulis<"MANAGER" | "OWNER">;
+  diajukan_oleh: SekaliTulis<string>;
+  diajukan_pada: SekaliTulis<Date, Date | string>;
+  diputuskan_oleh: string | null;
+  diputuskan_pada: WaktuNull;
+  catatan_keputusan: string | null;
+  pembayaran_pembalik_id: string | null;
+  dibuat_pada: Generated<Date>;
+  diubah_pada: Generated<Date>;
+  versi: Generated<number>;
+}
+
 /** Item pesanan (migrasi 0019), append-only, berisi salinan harga dan nama saat transaksi. */
 export interface TabelItemPesanan {
   id: Generated<string>;
@@ -523,6 +542,7 @@ export interface Basisdata {
   pesanan: TabelPesanan;
   item_pesanan: TabelItemPesanan;
   riwayat_tahap_pesanan: TabelRiwayatTahapPesanan;
+  pengajuan_void_kasir: TabelPengajuanVoidKasir;
   pembayaran: TabelPembayaran;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;

@@ -92,7 +92,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE riwayat_tahap_pesanan, pembayaran, item_pesanan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
+  await sql`TRUNCATE pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
 });
 
 afterAll(async () => {
@@ -179,7 +179,7 @@ describe("buka kasir (KSR-01)", () => {
     const sesi = await bukaSah();
     expect(sesi).toMatchObject({ status: "DIBUKA", saldoAwalRp: 200_000, penutupan: null, verifikasi: null });
     expect(sesi.nomor).toMatch(/^KSR-\d{4}-0001$/);
-    expect(sesi.ringkasan).toEqual({ jumlahTransaksi: 0, tunaiMasukRp: 0, nonTunaiMenungguRp: 0, seharusnyaDiLaciRp: 200_000 });
+    expect(sesi.ringkasan).toEqual({ jumlahTransaksi: 0, tunaiMasukRp: 0, nonTunaiMenungguRp: 0, seharusnyaDiLaciRp: 200_000, jumlahVoid: 0, tunaiDikembalikanRp: 0, voidMenunggu: 0 });
     expect(skemaResponsSesiAktif.parse(await (await getSesiAktif(minta("ADMIN", "/sesi-aktif"))).json()).sesi?.id).toBe(sesi.id);
     expect(skemaResponsSesiAktif.parse(await (await getSesiAktif(minta("OWNER", "/sesi-aktif"))).json()).sesi).toBeNull();
     expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DIBUKA"]);
@@ -317,7 +317,7 @@ describe("tutup dan verifikasi kasir (KSR-06, U14)", () => {
     expect(res.status).toBe(200);
     const ditutup = skemaResponsSesi.parse(await res.json()).sesi;
     expect(ditutup.status).toBe("DITUTUP");
-    expect(ditutup.ringkasan).toEqual({ jumlahTransaksi: 2, tunaiMasukRp: 99_000, nonTunaiMenungguRp: 99_000, seharusnyaDiLaciRp: 299_000 });
+    expect(ditutup.ringkasan).toEqual({ jumlahTransaksi: 2, tunaiMasukRp: 99_000, nonTunaiMenungguRp: 99_000, seharusnyaDiLaciRp: 299_000, jumlahVoid: 0, tunaiDikembalikanRp: 0, voidMenunggu: 0 });
     expect(ditutup.penutupan).toMatchObject({ uangFisikRp: 298_000, selisihRp: -1_000, alasanSelisih: "Kembalian terlebih Rp 1.000." });
     expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DITUTUP"]);
     expect((await galat(await tutup(sesi.id, KURANG_SERIBU, "Ulang"))).kode).toBe("SESI_KASIR_SUDAH_DITUTUP");
