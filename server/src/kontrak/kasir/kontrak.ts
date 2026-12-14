@@ -120,6 +120,8 @@ export const skemaPermintaanTransaksiKasir = z
   .object({
     kunciIdempotensi: skemaKunciIdempotensi,
     sesiId: z.string().min(1),
+    /** Pelanggan terdaftar; `null` atau tidak dikirim = "Pelanggan umum" (TASK-114). */
+    pelangganId: z.string().min(1).nullable().optional(),
     baris: z
       .array(z.object({ kodeProduk: z.string().min(1), jumlah: z.int().min(1).max(100_000) }).strict())
       .min(1, "Keranjang masih kosong."),
@@ -149,12 +151,23 @@ export const skemaBarisTransaksi = z
     path: ["subtotalRp"],
   });
 
+/**
+ * Salinan pelanggan saat transaksi dibuat (TASK-114). Semua peran kasir (Owner, Manager, Admin) berhak melihat data
+ * pelanggan (`docs/workflow-tim.md` bagian 2), jadi nomor dikirim utuh untuk struk WhatsApp. `whatsapp` `null`
+ * setelah pelanggan dianonimkan.
+ */
+export const skemaPelangganTransaksi = z
+  .object({ id: z.string().min(1), nama: z.string().min(1).max(100), whatsapp: z.string().regex(/^628\d{8,13}$/).nullable() })
+  .strict();
+
 export const skemaTransaksiKasir = z
   .object({
     id: z.string().min(1),
     nomor: z.string().min(1),
     sesiId: z.string().min(1),
     kasir: skemaOrang,
+    /** `null` = "Pelanggan umum". */
+    pelanggan: skemaPelangganTransaksi.nullable(),
     dibuatPada: skemaWaktu,
     baris: z.array(skemaBarisTransaksi).min(1),
     totalRp: skemaRupiah,

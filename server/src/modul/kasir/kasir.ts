@@ -288,7 +288,7 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
     .selectFrom("pesanan as p")
     .innerJoin("pembayaran as b", (j) => j.onRef("b.pesanan_id", "=", "p.id").on("b.jenis", "=", "PEMBAYARAN"))
     .innerJoin("pengguna as k", "k.id", "b.dicatat_oleh")
-    .select(["p.id", "p.nomor", "p.sesi_kasir_id", "p.total_rp", "p.dibuat_pada", "b.metode", "b.diterima_rp", "b.kembalian_rp", "b.dicatat_oleh", "k.nama"])
+    .select(["p.id", "p.nomor", "p.sesi_kasir_id", "p.total_rp", "p.dibuat_pada", "b.metode", "b.diterima_rp", "b.kembalian_rp", "b.dicatat_oleh", "k.nama", "p.pelanggan_id", "p.nama_pelanggan", "p.whatsapp_pelanggan"])
     .where("p.id", "=", pesananId)
     .executeTakeFirstOrThrow();
   const item = await db
@@ -302,6 +302,10 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
     nomor: p.nomor,
     sesiId: p.sesi_kasir_id,
     kasir: { id: p.dicatat_oleh, nama: p.nama },
+    pelanggan:
+      p.pelanggan_id === null || p.nama_pelanggan === null
+        ? null
+        : { id: p.pelanggan_id, nama: p.nama_pelanggan, whatsapp: p.whatsapp_pelanggan },
     dibuatPada: waktuWib(p.dibuat_pada),
     baris: item.map((i) => ({
       kodeProduk: i.kode_varian,
@@ -320,6 +324,26 @@ async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir>
   });
 }
 
+/**
+ * Pelanggan untuk transaksi kasir (TASK-114): `null` = "Pelanggan umum". Pelanggan yang sudah dianonimkan tidak
+ * bisa dipilih lagi. Baris dikunci bersama (`FOR SHARE`) agar anonimisasi bersamaan menunggu transaksi selesai, lalu
+ * ikut menghapus salinannya.
+ */
+async function bacaPelangganTransaksi(trx: Transaction<Basisdata>, pelangganId: string | null) {
+  if (pelangganId === null) return null;
+  const tidakAda = () => buatGalat("TIDAK_DITEMUKAN", "Pelanggan tidak ditemukan atau sudah dihapus. Pilih ulang pelanggan.");
+  if (!POLA_UUID.test(pelangganId)) throw tidakAda();
+  const p = await trx
+    .selectFrom("pelanggan")
+    .select(["id", "nama", "whatsapp"])
+    .where("id", "=", pelangganId)
+    .where("dianonimkan_pada", "is", null)
+    .forShare()
+    .executeTakeFirst();
+  if (p === undefined) throw tidakAda();
+  return p;
+}
+
 /** POST /api/v1/kasir/transaksi: kasir pemilik sesi yang dibuka (KSR KELOLA). */
 export async function buatTransaksiKasir(
   db: Kysely<Basisdata>,
@@ -335,6 +359,7 @@ export async function buatTransaksiKasir(
       if (sesi === null) throw buatGalat("KASIR_BELUM_DIBUKA");
       if (sesi.kasir_id !== pelaku.id) throw buatGalat("AKSES_DITOLAK", "Sesi kasir ini dibuka orang lain. Buka kasir dengan akun Anda sendiri.");
       if (sesi.status !== "DIBUKA") throw buatGalat("SESI_KASIR_SUDAH_DITUTUP");
+      const pelanggan = await bacaPelangganTransaksi(trx, isi.pelangganId ?? null);
 
       const barang = await bacaBarangKasir(trx, sekarang);
       const baris = isi.baris.map((b) => {
@@ -358,6 +383,9 @@ export async function buatTransaksiKasir(
           sumber: "KASIR",
           // Barang non-tunai ditahan sampai mutasi terverifikasi (N39).
           status: isi.metode === "TUNAI" ? "SELESAI" : "MENUNGGU_PELUNASAN",
+          pelanggan_id: pelanggan?.id ?? null,
+          nama_pelanggan: pelanggan?.nama ?? null,
+          whatsapp_pelanggan: pelanggan?.whatsapp ?? null,
           sesi_kasir_id: sesi.id,
           total_rp: totalRp,
           dibuat_pada: sekarang,
@@ -411,6 +439,7 @@ export async function buatTransaksiKasir(
         dataSesudah: {
           nomor,
           sesiId: sesi.id,
+          pelangganId: pelanggan?.id ?? null,
           metode: isi.metode,
           totalRp,
           baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp })),

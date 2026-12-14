@@ -7,6 +7,11 @@
       "id": "usr-ayura",
       "nama": "Ayura"
     },
+    "pelanggan": {
+      "id": "plg-contoh-06",
+      "nama": "Andi Pratama",
+      "whatsapp": "6281200001006"
+    },
     "dibuatPada": "2026-12-10T09:12:00+07:00",
     "baris": [
       {

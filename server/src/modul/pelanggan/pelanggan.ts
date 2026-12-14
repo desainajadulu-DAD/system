@@ -1,5 +1,5 @@
 import { sql, type Kysely, type Transaction } from "kysely";
-import type { Basisdata, TabelIzinPelanggan } from "@/db/skema";
+import type { Basisdata, TabelIzinPelanggan, TabelPesanan } from "@/db/skema";
 import { denganTransaksi } from "@/db/transaksi";
 import { normalisasiNomorWhatsApp } from "@/komponen/tautan-whatsapp";
 import {
@@ -79,6 +79,8 @@ function ringkasan(b: {
   jenis: RingkasanPelanggan["jenis"];
   sumber: string;
   saldo_rp: string | null;
+  jumlah_pesanan: string | number | bigint | null;
+  terakhir_transaksi: Date | null;
 }): RingkasanPelanggan {
   return {
     id: b.id,
@@ -87,10 +89,58 @@ function ringkasan(b: {
     whatsapp: b.whatsapp ?? "",
     jenis: b.jenis,
     sumber: b.sumber as SumberPelanggan,
-    jumlahPesanan: 0,
+    jumlahPesanan: Number(b.jumlah_pesanan ?? 0),
     saldoRp: Number(b.saldo_rp ?? 0),
-    terakhirTransaksi: null,
+    terakhirTransaksi: b.terakhir_transaksi === null ? null : waktuWib(b.terakhir_transaksi),
   };
+}
+
+/** Label status pesanan untuk riwayat (PRD 5.2), siap ditampilkan. */
+const LABEL_STATUS_PESANAN: Record<string, string> = {
+  INQUIRY: "Inquiry",
+  PENAWARAN_TERKIRIM: "Penawaran terkirim",
+  MENUNGGU_DP: "Menunggu DP",
+  PROSES_DESAIN: "Proses desain",
+  MENUNGGU_PERSETUJUAN_DESAIN: "Menunggu persetujuan desain",
+  PRODUKSI: "Produksi",
+  QC: "QC",
+  PERBAIKAN: "Perbaikan",
+  MENUNGGU_PELUNASAN: "Menunggu pelunasan",
+  SIAP_DISERAHKAN: "Siap diserahkan",
+  SELESAI: "Selesai",
+  DIBATALKAN: "Dibatalkan",
+};
+const LABEL_SUMBER_PESANAN: Record<TabelPesanan["sumber"], string> = { KASIR: "Kasir" };
+const MAKS_RIWAYAT = 50;
+
+/** Riwayat pesanan pelanggan, terbaru dulu (TASK-114). Penawaran, pembayaran, dan komplain menyusul modulnya. */
+async function bacaRiwayatPesanan(db: Db, pelangganId: string) {
+  const pesanan = await db
+    .selectFrom("pesanan as ps")
+    .select(["ps.nomor", "ps.status", "ps.total_rp", "ps.dibuat_pada", "ps.sumber"])
+    .select((eb) =>
+      eb
+        .selectFrom("item_pesanan as i")
+        .select(sql<string>`string_agg(i.nama_produk || ' ×' || i.jumlah, ', ' ORDER BY i.urutan)`.as("r"))
+        .whereRef("i.pesanan_id", "=", "ps.id")
+        .as("ringkasan"),
+    )
+    .where("ps.pelanggan_id", "=", pelangganId)
+    .orderBy("ps.dibuat_pada", "desc")
+    .limit(MAKS_RIWAYAT)
+    .execute();
+  return pesanan.map((p) => {
+    const isi = p.ringkasan ?? "Pesanan";
+    const ringkas = `${LABEL_SUMBER_PESANAN[p.sumber]}: ${isi}`;
+    return {
+      jenis: "PESANAN" as const,
+      nomor: p.nomor,
+      waktu: waktuWib(p.dibuat_pada),
+      ringkasan: ringkas.length > 200 ? `${ringkas.slice(0, 199)}…` : ringkas,
+      nilaiRp: Number(p.total_rp),
+      status: LABEL_STATUS_PESANAN[p.status] ?? p.status,
+    };
+  });
 }
 
 function kueriPelangganAktif(db: Db) {
@@ -98,6 +148,11 @@ function kueriPelangganAktif(db: Db) {
     .selectFrom("pelanggan as p")
     .leftJoin("saldo_pelanggan as s", "s.pelanggan_id", "p.id")
     .select(["p.id", "p.nama", "p.nama_usaha", "p.whatsapp", "p.jenis", "p.sumber", "p.dibuat_pada", "p.diubah_pada", "s.saldo_rp"])
+    // Pesanan pelanggan (TASK-114): jumlah dan waktu transaksi terakhir dari tabel pesanan.
+    .select((eb) => [
+      eb.selectFrom("pesanan as ps").select((e) => e.fn.countAll().as("n")).whereRef("ps.pelanggan_id", "=", "p.id").as("jumlah_pesanan"),
+      eb.selectFrom("pesanan as ps").select((e) => e.fn.max("ps.dibuat_pada").as("t")).whereRef("ps.pelanggan_id", "=", "p.id").as("terakhir_transaksi"),
+    ])
     .where("p.dianonimkan_pada", "is", null);
 }
 
@@ -169,7 +224,7 @@ async function bacaDetail(db: Db, id: string): Promise<DetailPelanggan | null> {
       titik: a.lintang === null || a.bujur === null ? null : { lintang: Number(a.lintang), bujur: Number(a.bujur) },
     })),
     izin: { promosiWhatsapp: izinDari(izin, JENIS_IZIN.promosiWhatsapp), portofolio: izinDari(izin, JENIS_IZIN.portofolio) },
-    riwayat: [],
+    riwayat: await bacaRiwayatPesanan(db, id),
   };
 }
 
@@ -356,6 +411,12 @@ export async function ubahPelanggan(
         throw adalahGalatNomorGanda(galat) ? buatGalat("NOMOR_WA_SUDAH_TERDAFTAR") : galat;
       });
     if (berubah.includes("alamat")) {
+      // Salinan nama dan nomor di pesanan ikut dihapus; nilai uang dan nomor dokumen tetap (migrasi 0021).
+      await trx
+        .updateTable("pesanan")
+        .set({ nama_pelanggan: NAMA_PELANGGAN_DIANONIMKAN, whatsapp_pelanggan: null })
+        .where("pelanggan_id", "=", id)
+        .execute();
       await trx.deleteFrom("alamat_pelanggan").where("pelanggan_id", "=", id).execute();
       await simpanAlamat(trx, id, isi.alamat, pelaku.id, sekarang);
     }
@@ -415,6 +476,12 @@ export async function anonimkanPelanggan(
           versi: eb("versi", "+", 1),
         }))
         .where("id", "=", id)
+        .execute();
+      // Salinan nama dan nomor di pesanan ikut dihapus; nilai uang dan nomor dokumen tetap (migrasi 0021).
+      await trx
+        .updateTable("pesanan")
+        .set({ nama_pelanggan: NAMA_PELANGGAN_DIANONIMKAN, whatsapp_pelanggan: null })
+        .where("pelanggan_id", "=", id)
         .execute();
       await trx.deleteFrom("alamat_pelanggan").where("pelanggan_id", "=", id).execute();
       await trx
