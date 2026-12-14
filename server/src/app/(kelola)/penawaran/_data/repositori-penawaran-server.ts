@@ -4,7 +4,8 @@ import { ambilDb } from "@/db/koneksi";
 import { punyaHak } from "@/modul/akses/izin";
 import { bacaPenawaran } from "@/modul/penjualan/penawaran/baca";
 import { bacaKonteksPenawaran, daftarPenawaran } from "@/modul/penjualan/penawaran/daftar";
-import { kirimPenawaran, versiBaruPenawaran } from "@/modul/penjualan/penawaran/simpan";
+import { buatInquiry, detailInquiry, ubahInquiry } from "@/modul/penjualan/inquiry";
+import { buatPenawaran, kirimPenawaran, ubahPenawaran, versiBaruPenawaran } from "@/modul/penjualan/penawaran/simpan";
 import { buatPesananDariPenawaran } from "@/modul/pesanan/simpan";
 import { tautanBaruPenawaran } from "@/modul/tautan/penawaran";
 import { GalatAplikasi } from "@/umum/galat";
@@ -15,6 +16,8 @@ import type { RepositoriPenawaran } from "./repositori-penawaran";
  * Repositori penawaran untuk sumber data `api` (TASK-042a): layar memanggil layanan server yang sama dengan
  * `/api/v1/penawaran/*` (TASK-031, TASK-033, TASK-034) dengan hak akses yang sama, tanpa lompatan HTTP.
  * Baca: PNW LIHAT. Kirim, versi baru, tautan baru: PNW KELOLA. Buat pesanan: PSN KELOLA.
+ * TASK-042c: inquiry (detail, buat, ubah) dan penawaran (buat, ubah) memakai hak yang sama dengan `/api/v1/inquiry/*`
+ * dan `/api/v1/penawaran/*`: detail PNW LIHAT, selebihnya PNW KELOLA.
  */
 
 async function jalankan<T>(kerja: () => Promise<T>): Promise<HasilApi<T>> {
@@ -59,6 +62,32 @@ export function buatRepositoriPenawaranServer(): RepositoriPenawaran {
     async tautanBaru(pelaku, id, isi) {
       if (!(await boleh(pelaku, "PNW", "KELOLA"))) return gagal("AKSES_DITOLAK");
       return jalankan(async () => (await tautanBaruPenawaran(ambilDb(), pelaku, id, isi, { perangkat: "Web manajemen" })).penawaran);
+    },
+
+    async detailInquiry(pelaku, id) {
+      if (!(await boleh(pelaku, "PNW", "LIHAT"))) return gagal("AKSES_DITOLAK");
+      const kelola = await boleh(pelaku, "PNW", "KELOLA");
+      return jalankan(async () => ({ inquiry: (await detailInquiry(ambilDb(), id)).inquiry, demo: false, hak: { kelola } }));
+    },
+
+    async buatInquiry(pelaku, isi) {
+      if (!(await boleh(pelaku, "PNW", "KELOLA"))) return gagal("AKSES_DITOLAK");
+      return jalankan(async () => (await buatInquiry(ambilDb(), pelaku, isi, { perangkat: "Web manajemen" })).inquiry);
+    },
+
+    async ubahInquiry(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "PNW", "KELOLA"))) return gagal("AKSES_DITOLAK");
+      return jalankan(async () => (await ubahInquiry(ambilDb(), pelaku, id, isi, { perangkat: "Web manajemen" })).inquiry);
+    },
+
+    async buat(pelaku, isi) {
+      if (!(await boleh(pelaku, "PNW", "KELOLA"))) return gagal("AKSES_DITOLAK");
+      return jalankan(async () => (await buatPenawaran(ambilDb(), pelaku, isi, { perangkat: "Web manajemen" })).penawaran);
+    },
+
+    async ubah(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "PNW", "KELOLA"))) return gagal("AKSES_DITOLAK");
+      return jalankan(async () => (await ubahPenawaran(ambilDb(), pelaku, id, isi, { perangkat: "Web manajemen" })).penawaran);
     },
 
     async buatPesanan(pelaku, penawaranId, isi) {
