@@ -2,6 +2,9 @@ import { z } from "zod";
 import { skemaWaktu } from "@/kontrak/akses/kontrak";
 import type { KontrakEndpoint, KontrakModul } from "@/kontrak/jenis";
 import contohAksesDitolak from "./contoh/akses-ditolak.json";
+import contohAntreanBerhasil from "./contoh/antrean-berhasil.json";
+import contohAntreanCari from "./contoh/antrean-cari.json";
+import contohAntreanKosong from "./contoh/antrean-kosong.json";
 import contohBukaBerhasil from "./contoh/buka-berhasil.json";
 import contohBukaPermintaan from "./contoh/buka-permintaan.json";
 import contohBukaSudahDibuka from "./contoh/buka-sudah-dibuka.json";
@@ -10,6 +13,12 @@ import contohProdukBerhasil from "./contoh/produk-berhasil.json";
 import contohProdukKosong from "./contoh/produk-kosong.json";
 import contohSesiAktifBuka from "./contoh/sesi-aktif-buka.json";
 import contohSesiAktifKosong from "./contoh/sesi-aktif-kosong.json";
+import contohTahapBerubah from "./contoh/tahap-berubah.json";
+import contohTahapBerhasil from "./contoh/tahap-berhasil.json";
+import contohTahapPerbaikanTanpaAlasan from "./contoh/tahap-perbaikan-tanpa-alasan.json";
+import contohTahapPermintaan from "./contoh/tahap-permintaan.json";
+import contohTahapSerahkanBerhasil from "./contoh/tahap-serahkan-berhasil.json";
+import contohTahapSerahkanPermintaan from "./contoh/tahap-serahkan-permintaan.json";
 import contohTransaksiBerhasilQris from "./contoh/transaksi-berhasil-qris.json";
 import contohTransaksiBerhasilTunai from "./contoh/transaksi-berhasil-tunai.json";
 import contohTransaksiKasirBelumDibuka from "./contoh/transaksi-kasir-belum-dibuka.json";
@@ -55,6 +64,16 @@ const skemaKunciIdempotensi = z.uuid();
 const skemaAlasan = z.string().trim().min(1, "Alasan selisih wajib diisi.").max(500);
 /** Catatan per baris (TASK-115), misalnya teks stempel, ukuran huruf, dan warna tinta. */
 const skemaCatatanBaris = z.string().trim().min(1, "Catatan tidak boleh kosong.").max(500, "Catatan maksimal 500 huruf.");
+
+/** Nomor ambil: angka urut pesanan tanpa nol di depan, misalnya `PSN-2026-00012` → `12` (TASK-116). */
+export const skemaNomorAmbil = z.string().regex(/^[1-9][0-9]{0,8}$/, "Nomor ambil berupa angka.");
+
+/** Nomor ambil dari nomor pesanan `PSN-TTTT-NNNNN`. */
+export function nomorAmbilDari(nomorPesanan: string): string {
+  const cocok = /^PSN-\d{4}-(\d+)$/.exec(nomorPesanan);
+  if (cocok === null) throw new Error(`Nomor pesanan tidak dikenal: ${nomorPesanan}`);
+  return String(Number(cocok[1]));
+}
 
 export const skemaRincianPecahan = z
   .object({
@@ -187,6 +206,15 @@ export const skemaTransaksiKasir = z
     diterimaRp: skemaRupiah.nullable(),
     kembalianRp: skemaRupiah.nullable(),
     status: skemaStatusTransaksiKasir,
+    /**
+     * Pesanan berisi produk "perlu dikerjakan" dan masuk antrean (TASK-116, keputusan N42).
+     */
+    perluDikerjakan: z.boolean(),
+    /**
+     * Nomor ambil yang dicetak di struk: angka urut dari nomor pesanan. `null` bila barang langsung diserahkan
+     * (tunai dan tidak perlu dikerjakan).
+     */
+    nomorAmbil: skemaNomorAmbil.nullable(),
   })
   .strict()
   .refine((t) => t.totalRp === t.baris.reduce((jumlah, b) => jumlah + b.subtotalRp, 0), {
@@ -203,7 +231,11 @@ export const skemaTransaksiKasir = z
         ? t.diterimaRp !== null && t.kembalianRp === t.diterimaRp - t.totalRp && t.kembalianRp >= 0
         : t.diterimaRp === null && t.kembalianRp === null,
     { error: "Kembalian harus uang diterima dikurangi total.", path: ["kembalianRp"] },
-  );
+  )
+  .refine((t) => (t.nomorAmbil === null) === (t.metode === "TUNAI" && !t.perluDikerjakan), {
+    error: "Nomor ambil ada untuk setiap pesanan yang tidak langsung diserahkan.",
+    path: ["nomorAmbil"],
+  });
 
 export const skemaPermintaanTutupKasir = z
   .object({
@@ -254,11 +286,158 @@ export const skemaProdukKasir = z
     kelipatan: z.int().min(1).nullable(),
     /** Tidak bisa dibayar sebelum catatan baris terisi (TASK-115, keputusan N41). */
     wajibCatatan: z.boolean(),
+    /** Pesanan berisi produk ini masuk antrean dikerjakan → diperiksa → siap diambil (TASK-116, N42). */
+    perluDikerjakan: z.boolean(),
   })
   .strict();
 
 export const skemaResponsProdukKasir = z.object({ produk: z.array(skemaProdukKasir) }).strict();
 export type ProdukKasir = z.infer<typeof skemaProdukKasir>;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Antrean pesanan kasir (TASK-116; keputusan N39, N42; `docs/workflow-tim.md` 4.1)
+
+/**
+ * Tahap antrean, diturunkan server dari status pesanan PRD 5.2:
+ * `MENUNGGU_PELUNASAN` → `MENUNGGU_VERIFIKASI`; `PRODUKSI` → `ANTRE` atau `DIKERJAKAN`; `QC` → `DIPERIKSA`;
+ * `PERBAIKAN`; `SIAP_DISERAHKAN` → `SIAP_DIAMBIL`; `SELESAI` → `DISERAHKAN`.
+ */
+export const skemaTahapAntrean = z.enum([
+  "MENUNGGU_VERIFIKASI",
+  "ANTRE",
+  "DIKERJAKAN",
+  "DIPERIKSA",
+  "PERBAIKAN",
+  "SIAP_DIAMBIL",
+  "DISERAHKAN",
+]);
+export const skemaAksiAntrean = z.enum([
+  "MULAI",
+  "SELESAI_DIKERJAKAN",
+  "LULUS_PERIKSA",
+  "PERLU_PERBAIKAN",
+  "SELESAI_DIPERBAIKI",
+  "SERAHKAN",
+]);
+export type TahapAntrean = z.infer<typeof skemaTahapAntrean>;
+export type AksiAntrean = z.infer<typeof skemaAksiAntrean>;
+
+/**
+ * Aksi yang sah per tahap. Pesanan QRIS atau transfer yang belum terverifikasi tidak punya aksi: tidak boleh
+ * dikerjakan (N42 c) dan tidak boleh diserahkan (N39).
+ */
+export const AKSI_PER_TAHAP: Readonly<Record<TahapAntrean, readonly AksiAntrean[]>> = {
+  MENUNGGU_VERIFIKASI: [],
+  ANTRE: ["MULAI"],
+  DIKERJAKAN: ["SELESAI_DIKERJAKAN"],
+  DIPERIKSA: ["LULUS_PERIKSA", "PERLU_PERBAIKAN"],
+  PERBAIKAN: ["SELESAI_DIPERBAIKI"],
+  SIAP_DIAMBIL: ["SERAHKAN"],
+  DISERAHKAN: [],
+};
+
+/** Tahap sesudah aksi. `LULUS_PERIKSA` selalu ke siap diambil karena pesanan baru dikerjakan setelah lunas. */
+export const TAHAP_SESUDAH: Readonly<Record<AksiAntrean, TahapAntrean>> = {
+  MULAI: "DIKERJAKAN",
+  SELESAI_DIKERJAKAN: "DIPERIKSA",
+  LULUS_PERIKSA: "SIAP_DIAMBIL",
+  PERLU_PERBAIKAN: "PERBAIKAN",
+  SELESAI_DIPERBAIKI: "DIPERIKSA",
+  SERAHKAN: "DISERAHKAN",
+};
+
+const skemaAlasanPerbaikan = z.string().trim().min(1, "Tulis apa yang perlu diperbaiki.").max(500);
+
+export const skemaRiwayatAntrean = z
+  .object({ aksi: skemaAksiAntrean, oleh: skemaOrang, pada: skemaWaktu, alasan: skemaAlasanPerbaikan.nullable() })
+  .strict()
+  .refine((r) => (r.aksi === "PERLU_PERBAIKAN") === (r.alasan !== null), {
+    error: "Alasan hanya dan wajib untuk perbaikan.",
+    path: ["alasan"],
+  });
+
+export const skemaPesananAntrean = z
+  .object({
+    id: z.string().min(1),
+    nomor: z.string().min(1),
+    nomorAmbil: skemaNomorAmbil,
+    /** Penguncian optimis: dikirim balik saat mengubah tahap. */
+    versi: z.int().min(1),
+    tahap: skemaTahapAntrean,
+    perluDikerjakan: z.boolean(),
+    metode: skemaMetodeBayar,
+    /**
+     * Salinan pelanggan; `null` = "Pelanggan umum". `whatsapp` hanya untuk peran yang berhak melihat data pelanggan
+     * (PLG LIHAT), untuk pesan "siap diambil" satu ketuk; peran lain mendapat `null`.
+     */
+    pelanggan: z
+      .object({ nama: z.string().min(1).max(100), whatsapp: z.string().regex(/^628\d{8,13}$/).nullable() })
+      .strict()
+      .nullable(),
+    dibuatPada: skemaWaktu,
+    baris: z
+      .array(
+        z
+          .object({
+            nama: z.string().min(1),
+            varian: z.string().min(1),
+            jumlah: z.int().min(1),
+            satuan: z.string().min(1),
+            catatan: skemaCatatanBaris.nullable(),
+          })
+          .strict(),
+      )
+      .min(1),
+    /** Alasan perbaikan terakhir; hanya saat tahap `PERBAIKAN`. */
+    alasanPerbaikan: skemaAlasanPerbaikan.nullable(),
+    /** Siapa dan kapan setiap tahap ditandai, urut waktu. Serah terima tercatat di sini. */
+    riwayat: z.array(skemaRiwayatAntrean),
+    /** Aksi yang boleh dilakukan sekarang, sama dengan `AKSI_PER_TAHAP[tahap]`. */
+    aksi: z.array(skemaAksiAntrean),
+  })
+  .strict()
+  .refine((p) => (p.tahap === "MENUNGGU_VERIFIKASI" ? p.metode !== "TUNAI" : true), {
+    error: "Hanya pesanan QRIS atau transfer yang menunggu verifikasi.",
+    path: ["tahap"],
+  })
+  .refine((p) => (["ANTRE", "DIKERJAKAN", "DIPERIKSA", "PERBAIKAN"].includes(p.tahap) ? p.perluDikerjakan : true), {
+    error: "Hanya pesanan yang perlu dikerjakan yang melewati tahap kerja.",
+    path: ["tahap"],
+  })
+  .refine((p) => (p.tahap === "PERBAIKAN") === (p.alasanPerbaikan !== null), {
+    error: "Alasan perbaikan hanya ada saat tahap perbaikan.",
+    path: ["alasanPerbaikan"],
+  })
+  .refine((p) => p.aksi.join() === AKSI_PER_TAHAP[p.tahap].join(), {
+    error: "Aksi harus sesuai tahap.",
+    path: ["aksi"],
+  });
+
+export const skemaKueriAntrean = z
+  .object({
+    /** Nomor ambil, nomor pesanan, atau nama pelanggan. */
+    cari: z.string().trim().min(1).max(100).optional(),
+  })
+  .strict();
+
+export const skemaPermintaanTahapAntrean = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    versi: z.int().min(1),
+    aksi: skemaAksiAntrean,
+    /** Wajib untuk `PERLU_PERBAIKAN`; `null` untuk aksi lain. */
+    alasan: skemaAlasanPerbaikan.nullable(),
+  })
+  .strict()
+  .refine((t) => (t.aksi === "PERLU_PERBAIKAN") === (t.alasan !== null), {
+    error: "Tulis apa yang perlu diperbaiki.",
+    path: ["alasan"],
+  });
+
+export const skemaResponsAntrean = z.object({ pesanan: z.array(skemaPesananAntrean) }).strict();
+export const skemaResponsTahapAntrean = z.object({ pesanan: skemaPesananAntrean }).strict();
+export type PesananAntrean = z.infer<typeof skemaPesananAntrean>;
+export type PermintaanTahapAntrean = z.infer<typeof skemaPermintaanTahapAntrean>;
 
 export const skemaResponsSesiAktif = z.object({ sesi: skemaSesiKasir.nullable() }).strict();
 export const skemaResponsSesi = z.object({ sesi: skemaSesiKasir }).strict();
@@ -401,6 +580,54 @@ export const endpointIndikatorKasir = {
   contoh: [{ nama: "berhasil", jenis: "berhasil", berkas: "indikator-berhasil.json", data: contohIndikatorBerhasil }],
 } as const satisfies KontrakEndpoint<typeof skemaResponsIndikator>;
 
+/**
+ * GET /api/v1/kasir/antrean — pesanan kasir yang belum diserahkan (TASK-116). Urut: siap diambil, perbaikan,
+ * diperiksa, dikerjakan, antre, lalu menunggu verifikasi; di dalamnya yang paling lama lebih dulu.
+ */
+export const endpointAntreanKasir = {
+  id: "antreanKasir",
+  metode: "GET",
+  jalur: "/api/v1/kasir/antrean",
+  ringkasan: "Antrean pesanan kasir",
+  kueri: skemaKueriAntrean,
+  respons: { status: 200, deskripsi: "Pesanan kasir yang belum diserahkan", skema: skemaResponsAntrean },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK"],
+  contoh: [
+    { nama: "berhasil", jenis: "berhasil", berkas: "antrean-berhasil.json", data: contohAntreanBerhasil },
+    { nama: "cari", jenis: "berhasil", berkas: "antrean-cari.json", data: contohAntreanCari },
+    { nama: "kosong", jenis: "berhasil", berkas: "antrean-kosong.json", data: contohAntreanKosong },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsAntrean>;
+
+/** POST /api/v1/kasir/antrean/{nomor}/tahap — tandai tahap berikutnya, termasuk serah terima (TASK-116). */
+export const endpointTahapAntreanKasir = {
+  id: "ubahTahapAntreanKasir",
+  metode: "POST",
+  jalur: "/api/v1/kasir/antrean/{nomor}/tahap",
+  ringkasan: "Ubah tahap pesanan kasir",
+  permintaan: skemaPermintaanTahapAntrean,
+  respons: { status: 200, deskripsi: "Tahap tercatat dengan waktu dan petugas", skema: skemaResponsTahapAntrean },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "PESANAN_SUDAH_BERUBAH"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "tahap-permintaan.json", data: contohTahapPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "tahap-berhasil.json", data: contohTahapBerhasil },
+    {
+      nama: "permintaan-serahkan",
+      jenis: "permintaan",
+      berkas: "tahap-serahkan-permintaan.json",
+      data: contohTahapSerahkanPermintaan,
+    },
+    { nama: "serahkan", jenis: "berhasil", berkas: "tahap-serahkan-berhasil.json", data: contohTahapSerahkanBerhasil },
+    { nama: "berubah", jenis: "galat", berkas: "tahap-berubah.json", data: contohTahapBerubah },
+    {
+      nama: "perbaikan-tanpa-alasan",
+      jenis: "galat",
+      berkas: "tahap-perbaikan-tanpa-alasan.json",
+      data: contohTahapPerbaikanTanpaAlasan,
+    },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsTahapAntrean>;
+
 export const kontrakKasir: KontrakModul = {
   modul: "kasir",
   endpoint: [
@@ -411,5 +638,7 @@ export const kontrakKasir: KontrakModul = {
     endpointVerifikasiTutupKasir,
     endpointIndikatorKasir,
     endpointProdukKasir,
+    endpointAntreanKasir,
+    endpointTahapAntreanKasir,
   ],
 };

@@ -516,6 +516,62 @@
           "status": 200,
           "berkas": "kasir/produk-kosong.json"
         }
+      ],
+      "antreanKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/antrean-berhasil.json"
+        },
+        {
+          "nama": "cari",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/antrean-cari.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/antrean-kosong.json"
+        }
+      ],
+      "ubahTahapAntreanKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir/tahap-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/tahap-berhasil.json"
+        },
+        {
+          "nama": "permintaan-serahkan",
+          "jenis": "permintaan",
+          "berkas": "kasir/tahap-serahkan-permintaan.json"
+        },
+        {
+          "nama": "serahkan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/tahap-serahkan-berhasil.json"
+        },
+        {
+          "nama": "berubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir/tahap-berubah.json"
+        },
+        {
+          "nama": "perbaikan-tanpa-alasan",
+          "jenis": "galat",
+          "status": 400,
+          "berkas": "kasir/tahap-perbaikan-tanpa-alasan.json"
+        }
       ]
     },
     "audit": {

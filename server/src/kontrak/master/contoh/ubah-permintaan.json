@@ -9,6 +9,7 @@
   "estimasi": null,
   "bolehKasir": false,
   "wajibCatatanKasir": false,
+  "perluDikerjakanKasir": false,
   "varian": [
     {
       "id": "P10-V1",

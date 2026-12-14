@@ -9,7 +9,8 @@
       "hargaRp": 75000,
       "moq": 1,
       "kelipatan": null,
-      "wajibCatatan": true
+      "wajibCatatan": true,
+      "perluDikerjakan": true
     },
     {
       "kode": "CTH-STK-02",
@@ -20,7 +21,8 @@
       "hargaRp": 12000,
       "moq": 2,
       "kelipatan": 1,
-      "wajibCatatan": false
+      "wajibCatatan": false,
+      "perluDikerjakan": false
     }
   ]
 }

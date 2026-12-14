@@ -1,0 +1,44 @@
+{
+  "pesanan": {
+    "id": "psn-contoh-11",
+    "nomor": "PSN-CONTOH-00011",
+    "nomorAmbil": "11",
+    "versi": 2,
+    "tahap": "DIKERJAKAN",
+    "perluDikerjakan": true,
+    "metode": "TUNAI",
+    "pelanggan": null,
+    "dibuatPada": "2026-12-10T09:20:00+07:00",
+    "baris": [
+      {
+        "nama": "Stempel Flash",
+        "varian": "Persegi 3×5 cm",
+        "jumlah": 1,
+        "satuan": "pcs",
+        "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+      },
+      {
+        "nama": "Stiker Chromo",
+        "varian": "A3, tanpa potong",
+        "jumlah": 5,
+        "satuan": "lembar",
+        "catatan": null
+      }
+    ],
+    "alasanPerbaikan": null,
+    "riwayat": [
+      {
+        "aksi": "MULAI",
+        "oleh": {
+          "id": "usr-bima",
+          "nama": "Bima"
+        },
+        "pada": "2026-12-10T09:40:00+07:00",
+        "alasan": null
+      }
+    ],
+    "aksi": [
+      "SELESAI_DIKERJAKAN"
+    ]
+  }
+}

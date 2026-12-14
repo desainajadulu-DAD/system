@@ -1,0 +1,60 @@
+{
+  "pesanan": [
+    {
+      "id": "psn-contoh-7",
+      "nomor": "PSN-CONTOH-00007",
+      "nomorAmbil": "7",
+      "versi": 4,
+      "tahap": "SIAP_DIAMBIL",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": {
+        "nama": "Andi Pratama",
+        "whatsapp": "6281200001006"
+      },
+      "dibuatPada": "2026-12-10T08:40:00+07:00",
+      "baris": [
+        {
+          "nama": "Stempel Flash",
+          "varian": "Persegi 3×5 cm",
+          "jumlah": 1,
+          "satuan": "pcs",
+          "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [
+        {
+          "aksi": "MULAI",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T08:45:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "SELESAI_DIKERJAKAN",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:05:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "LULUS_PERIKSA",
+          "oleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura"
+          },
+          "pada": "2026-12-10T09:08:00+07:00",
+          "alasan": null
+        }
+      ],
+      "aksi": [
+        "SERAHKAN"
+      ]
+    }
+  ]
+}

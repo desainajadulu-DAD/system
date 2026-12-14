@@ -1,0 +1,257 @@
+{
+  "pesanan": [
+    {
+      "id": "psn-contoh-7",
+      "nomor": "PSN-CONTOH-00007",
+      "nomorAmbil": "7",
+      "versi": 4,
+      "tahap": "SIAP_DIAMBIL",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": {
+        "nama": "Andi Pratama",
+        "whatsapp": "6281200001006"
+      },
+      "dibuatPada": "2026-12-10T08:40:00+07:00",
+      "baris": [
+        {
+          "nama": "Stempel Flash",
+          "varian": "Persegi 3×5 cm",
+          "jumlah": 1,
+          "satuan": "pcs",
+          "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [
+        {
+          "aksi": "MULAI",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T08:45:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "SELESAI_DIKERJAKAN",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:05:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "LULUS_PERIKSA",
+          "oleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura"
+          },
+          "pada": "2026-12-10T09:08:00+07:00",
+          "alasan": null
+        }
+      ],
+      "aksi": [
+        "SERAHKAN"
+      ]
+    },
+    {
+      "id": "psn-contoh-8",
+      "nomor": "PSN-CONTOH-00008",
+      "nomorAmbil": "8",
+      "versi": 4,
+      "tahap": "PERBAIKAN",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": {
+        "nama": "Pelanggan Contoh B",
+        "whatsapp": null
+      },
+      "dibuatPada": "2026-12-10T08:55:00+07:00",
+      "baris": [
+        {
+          "nama": "ID Card Instan",
+          "varian": "PVC 0,76 mm, 1 sisi",
+          "jumlah": 10,
+          "satuan": "pcs",
+          "catatan": "Nama sesuai daftar di WhatsApp"
+        }
+      ],
+      "alasanPerbaikan": "Nama di kartu ke-3 salah eja",
+      "riwayat": [
+        {
+          "aksi": "MULAI",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:00:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "SELESAI_DIKERJAKAN",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:20:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "PERLU_PERBAIKAN",
+          "oleh": {
+            "id": "usr-ayura",
+            "nama": "Ayura"
+          },
+          "pada": "2026-12-10T09:24:00+07:00",
+          "alasan": "Nama di kartu ke-3 salah eja"
+        }
+      ],
+      "aksi": [
+        "SELESAI_DIPERBAIKI"
+      ]
+    },
+    {
+      "id": "psn-contoh-9",
+      "nomor": "PSN-CONTOH-00009",
+      "nomorAmbil": "9",
+      "versi": 3,
+      "tahap": "DIPERIKSA",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": null,
+      "dibuatPada": "2026-12-10T09:02:00+07:00",
+      "baris": [
+        {
+          "nama": "Stempel Flash",
+          "varian": "Bulat Ø 4 cm",
+          "jumlah": 2,
+          "satuan": "pcs",
+          "catatan": "LOGO SEKOLAH CONTOH\nTinta ungu"
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [
+        {
+          "aksi": "MULAI",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:10:00+07:00",
+          "alasan": null
+        },
+        {
+          "aksi": "SELESAI_DIKERJAKAN",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:30:00+07:00",
+          "alasan": null
+        }
+      ],
+      "aksi": [
+        "LULUS_PERIKSA",
+        "PERLU_PERBAIKAN"
+      ]
+    },
+    {
+      "id": "psn-contoh-10",
+      "nomor": "PSN-CONTOH-00010",
+      "nomorAmbil": "10",
+      "versi": 2,
+      "tahap": "DIKERJAKAN",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": {
+        "nama": "Pelanggan Contoh D",
+        "whatsapp": "6281200001009"
+      },
+      "dibuatPada": "2026-12-10T09:15:00+07:00",
+      "baris": [
+        {
+          "nama": "Stempel Flash",
+          "varian": "Persegi 3×5 cm",
+          "jumlah": 1,
+          "satuan": "pcs",
+          "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [
+        {
+          "aksi": "MULAI",
+          "oleh": {
+            "id": "usr-bima",
+            "nama": "Bima"
+          },
+          "pada": "2026-12-10T09:31:00+07:00",
+          "alasan": null
+        }
+      ],
+      "aksi": [
+        "SELESAI_DIKERJAKAN"
+      ]
+    },
+    {
+      "id": "psn-contoh-11",
+      "nomor": "PSN-CONTOH-00011",
+      "nomorAmbil": "11",
+      "versi": 1,
+      "tahap": "ANTRE",
+      "perluDikerjakan": true,
+      "metode": "TUNAI",
+      "pelanggan": null,
+      "dibuatPada": "2026-12-10T09:20:00+07:00",
+      "baris": [
+        {
+          "nama": "Stempel Flash",
+          "varian": "Persegi 3×5 cm",
+          "jumlah": 1,
+          "satuan": "pcs",
+          "catatan": "CV CONTOH JAYA\nHuruf 14 pt, tinta biru"
+        },
+        {
+          "nama": "Stiker Chromo",
+          "varian": "A3, tanpa potong",
+          "jumlah": 5,
+          "satuan": "lembar",
+          "catatan": null
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [],
+      "aksi": [
+        "MULAI"
+      ]
+    },
+    {
+      "id": "psn-contoh-13",
+      "nomor": "PSN-CONTOH-00013",
+      "nomorAmbil": "13",
+      "versi": 1,
+      "tahap": "MENUNGGU_VERIFIKASI",
+      "perluDikerjakan": true,
+      "metode": "QRIS",
+      "pelanggan": {
+        "nama": "Pelanggan Contoh E",
+        "whatsapp": null
+      },
+      "dibuatPada": "2026-12-10T09:25:00+07:00",
+      "baris": [
+        {
+          "nama": "ID Card Instan",
+          "varian": "PVC 0,76 mm, 1 sisi",
+          "jumlah": 2,
+          "satuan": "pcs",
+          "catatan": "Nama: Contoh Satu, Contoh Dua"
+        }
+      ],
+      "alasanPerbaikan": null,
+      "riwayat": [],
+      "aksi": []
+    }
+  ]
+}
