@@ -46,6 +46,7 @@ import id.desainajadulu.internal.navigasi.PERAN_KELOLA_PENAWARAN
 import id.desainajadulu.internal.navigasi.PERAN_LAPORAN_KASIR
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
+import id.desainajadulu.internal.navigasi.PERAN_VERIFIKASI_PEMBAYARAN
 import id.desainajadulu.internal.navigasi.PeranInternal
 import java.time.Instant
 import kotlinx.coroutines.delay
@@ -113,7 +114,8 @@ fun LayarLainnya(
     onBukaPelanggan: () -> Unit = {},
     onBukaKatalog: () -> Unit = {},
     onBukaLaporanKasir: () -> Unit = {},
-    onBukaInquiryBaru: () -> Unit = {}
+    onBukaInquiryBaru: () -> Unit = {},
+    onBukaVerifikasiPembayaran: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -140,11 +142,7 @@ fun LayarLainnya(
                 JudulBagian(stringResource(R.string.lainnya_penjualan))
                 BarisMenu(R.drawable.ikon_pesanan, stringResource(R.string.lainnya_inquiry_baru), onBukaInquiryBaru)
             }
-            // Laporan harian kasir untuk Owner dan Manager (TASK-119, N44).
-            if (peran in PERAN_LAPORAN_KASIR) {
-                JudulBagian(stringResource(R.string.lainnya_laporan))
-                BarisMenu(R.drawable.ikon_laporan, stringResource(R.string.lainnya_laporan_kasir), onBukaLaporanKasir)
-            }
+            BagianKeuanganDanLaporan(peran, onBukaVerifikasiPembayaran, onBukaLaporanKasir)
             // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
             if (peran == PeranInternal.OWNER) {
                 JudulBagian(stringResource(R.string.lainnya_alat_owner))
@@ -171,6 +169,26 @@ fun LayarLainnya(
             },
             onTutup = { tanyaKeluar = false }
         )
+    }
+}
+
+/**
+ * Verifikasi pembayaran (TASK-041, hak BYR SETUJUI) dan laporan harian kasir (TASK-119, N44): keduanya hanya untuk
+ * Owner dan Manager.
+ */
+@Composable
+private fun BagianKeuanganDanLaporan(
+    peran: PeranInternal?,
+    onBukaVerifikasi: () -> Unit,
+    onBukaLaporanKasir: () -> Unit
+) {
+    if (peran in PERAN_VERIFIKASI_PEMBAYARAN) {
+        JudulBagian(stringResource(R.string.lainnya_keuangan))
+        BarisMenu(R.drawable.ikon_kasir, stringResource(R.string.lainnya_verifikasi_pembayaran), onBukaVerifikasi)
+    }
+    if (peran in PERAN_LAPORAN_KASIR) {
+        JudulBagian(stringResource(R.string.lainnya_laporan))
+        BarisMenu(R.drawable.ikon_laporan, stringResource(R.string.lainnya_laporan_kasir), onBukaLaporanKasir)
     }
 }
 

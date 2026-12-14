@@ -1911,6 +1911,203 @@
           "berkas": "pesanan/buat-sudah-ada.json"
         }
       ]
+    },
+    "pembayaran": {
+      "keuanganPesanan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/keuangan-berhasil.json"
+        },
+        {
+          "nama": "belum-diatur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/keuangan-belum-diatur.json"
+        }
+      ],
+      "catatPembayaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/catat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pembayaran/catat-berhasil.json"
+        },
+        {
+          "nama": "metode-tidak-tersedia",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembayaran/catat-metode-tidak-tersedia.json"
+        }
+      ],
+      "unggahBuktiPembayaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/unggah-berhasil.json"
+        },
+        {
+          "nama": "terlalu-besar",
+          "jenis": "galat",
+          "status": 413,
+          "berkas": "pembayaran/unggah-terlalu-besar.json"
+        }
+      ],
+      "daftarPembayaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/daftar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/daftar-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/daftar-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pembayaran/akses-ditolak.json"
+        }
+      ],
+      "detailPembayaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/detail-berhasil.json"
+        },
+        {
+          "nama": "pencatat-sendiri",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/detail-pencatat-sendiri.json"
+        },
+        {
+          "nama": "terverifikasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/detail-terverifikasi.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pembayaran/detail-tidak-ditemukan.json"
+        }
+      ],
+      "verifikasiPembayaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/verifikasi-permintaan.json"
+        },
+        {
+          "nama": "tolak",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/tolak-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/verifikasi-berhasil.json"
+        },
+        {
+          "nama": "pencatat-sendiri",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pembayaran/verifikasi-pencatat-sendiri.json"
+        },
+        {
+          "nama": "sudah-diputuskan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembayaran/verifikasi-sudah-diputuskan.json"
+        }
+      ],
+      "balikPembayaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/balik-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/balik-berhasil.json"
+        }
+      ],
+      "ajukanRefund": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/refund-ajukan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pembayaran/refund-ajukan-berhasil.json"
+        },
+        {
+          "nama": "melebihi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembayaran/refund-ajukan-melebihi.json"
+        }
+      ],
+      "detailRefund": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/refund-detail-berhasil.json"
+        }
+      ],
+      "catatTransferRefund": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembayaran/refund-transfer-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/refund-transfer-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembayaran/refund-belum-disetujui.json"
+        }
+      ],
+      "unggahBuktiRefund": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembayaran/refund-bukti-berhasil.json"
+        }
+      ]
     }
   }
 }

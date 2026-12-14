@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Umum pembayaran (TASK-041; BYR-01 sampai BYR-10) -->
+    <string name="bayar_demo">DEMO</string>
+    <string name="bayar_demo_keterangan">Data contoh, bukan rekening atau pembayaran sungguhan</string>
+    <string name="bayar_tidak_dikenal">Tidak dikenal</string>
+    <string name="bayar_tidak_diisi">Tidak diisi</string>
+    <string name="bayar_galat_muat">Data pembayaran gagal dimuat. Periksa sambungan internet, lalu coba lagi.</string>
+    <string name="bayar_galat_simpan">Belum tersimpan. Periksa sambungan internet, lalu coba lagi.</string>
+    <string name="bayar_pilih">Pilih</string>
+    <string name="bayar_batal">Batal</string>
+    <!-- %1$s = nomor pesanan atau judul, %2$s = nama pelanggan -->
+    <string name="bayar_pesanan_pelanggan">%1$s · %2$s</string>
+    <!-- %1$s = jenis (DP, Termin, Pelunasan), %2$s = metode -->
+    <string name="bayar_jenis_metode">%1$s · %2$s</string>
+    <!-- %1$s = nama status -->
+    <string name="bayar_status_pembacaan">Status: %1$s</string>
+
+    <string name="bayar_metode_transfer">Transfer</string>
+    <string name="bayar_metode_qris">QRIS</string>
+    <string name="bayar_metode_tunai">Tunai</string>
+    <string name="bayar_jenis_dp">DP</string>
+    <string name="bayar_jenis_termin">Termin</string>
+    <string name="bayar_jenis_pelunasan">Pelunasan</string>
+    <string name="bayar_status_menunggu">Menunggu verifikasi</string>
+    <string name="bayar_status_terverifikasi">Terverifikasi</string>
+    <string name="bayar_status_ditolak">Ditolak</string>
+    <string name="bayar_status_dibalik">Dibatalkan (pembalik)</string>
+    <string name="bayar_sumber_mutasi">Mutasi rekening</string>
+    <string name="bayar_sumber_kasir">Tutup kasir</string>
+
+    <!-- Ringkasan pembayaran pesanan (Stitch layar 1) -->
+    <!-- %1$s = nomor pesanan -->
+    <string name="bayar_keuangan_judul">Pembayaran %1$s</string>
+    <string name="bayar_keuangan_judul_memuat">Pembayaran</string>
+    <string name="bayar_pesanan_tidak_ditemukan">Pesanan tidak ditemukan</string>
+    <string name="bayar_sisa">Sisa tagihan</string>
+    <string name="bayar_total">Total pesanan</string>
+    <string name="bayar_terverifikasi">Sudah terverifikasi</string>
+    <string name="bayar_menunggu">Menunggu verifikasi</string>
+    <string name="bayar_menunggu_keterangan">Belum dihitung lunas. Bukti unggahan bukan bukti dana sudah diterima.</string>
+    <string name="bayar_direfund">Sudah direfund</string>
+    <string name="bayar_kelebihan">Kelebihan bayar</string>
+    <string name="bayar_dp_terverifikasi">DP terverifikasi. Pesanan boleh masuk produksi.</string>
+    <!-- %1$s = nominal syarat DP -->
+    <string name="bayar_dp_belum">DP %1$s belum terverifikasi. Pesanan belum boleh masuk produksi.</string>
+    <string name="bayar_riwayat">Riwayat pembayaran</string>
+    <string name="bayar_belum_ada">Belum ada pembayaran tercatat.</string>
+    <string name="bayar_catat">Catat pembayaran</string>
+    <!-- %1$s = tanggal bayar, %2$s = nama pencatat, %3$d = jumlah foto bukti -->
+    <string name="bayar_dicatat_ringkas">%1$s · dicatat %2$s · %3$d bukti</string>
+
+    <!-- Catat pembayaran (Stitch layar 2) -->
+    <string name="bayar_catat_judul">Catat pembayaran</string>
+    <!-- %1$s = nomor pesanan, %2$s = sisa tagihan -->
+    <string name="bayar_catat_untuk">Pesanan %1$s · sisa tagihan %2$s</string>
+    <string name="bayar_metode">Metode bayar</string>
+    <!-- %1$s = nama metode, %2$s = alasan dari server -->
+    <string name="bayar_metode_alasan">%1$s: %2$s</string>
+    <string name="bayar_nominal">Nominal diterima</string>
+    <!-- %1$s = nominal -->
+    <string name="bayar_cepat_sisa">Sisa tagihan %1$s</string>
+    <!-- %1$s = nominal -->
+    <string name="bayar_cepat_dp">Kekurangan DP %1$s</string>
+    <string name="bayar_tanggal">Tanggal bayar</string>
+    <string name="bayar_rekening">Rekening atau QRIS tujuan</string>
+    <string name="bayar_rekening_petunjuk">Pilih sesuai yang tertulis di bukti dari pelanggan.</string>
+    <string name="bayar_nama_pengirim">Nama pengirim</string>
+    <string name="bayar_nama_pengirim_petunjuk">Sesuai nama di bukti transfer, untuk dicocokkan dengan mutasi rekening.</string>
+    <string name="bayar_catatan">Catatan</string>
+    <string name="bayar_catat_keterangan">Pembayaran tercatat sebagai Menunggu verifikasi. Dana dianggap diterima setelah Owner atau Manager mencocokkannya dengan mutasi rekening atau tutup kasir.</string>
+    <string name="bayar_simpan">Simpan pembayaran</string>
+    <!-- %1$d = jumlah foto dipilih, %2$d = batas foto -->
+    <string name="bayar_foto_label">Foto bukti (%1$d dari %2$d)</string>
+    <string name="bayar_foto_galeri">Pilih dari galeri</string>
+    <string name="bayar_foto_kamera">Ambil foto</string>
+    <!-- %1$d = batas foto -->
+    <string name="bayar_foto_penuh">Sudah %1$d foto, batas maksimal.</string>
+    <string name="bayar_foto_petunjuk">Foto dikirim otomatis setelah pembayaran tersimpan, juga saat sinyal kembali.</string>
+    <!-- %1$d = nomor urut foto -->
+    <string name="bayar_foto_ke">Foto %1$d</string>
+    <!-- %1$d = nomor urut foto -->
+    <string name="bayar_foto_hapus">Hapus foto %1$d</string>
+    <string name="bayar_galat_metode">Pilih metode bayar.</string>
+    <string name="bayar_galat_metode_tidak_tersedia">Metode ini belum bisa dipakai.</string>
+    <string name="bayar_galat_nominal">Isi nominal lebih dari Rp 0.</string>
+    <string name="bayar_galat_tanggal">Tanggal tidak boleh setelah hari ini.</string>
+    <string name="bayar_galat_rekening">Pilih rekening atau QRIS tujuan.</string>
+    <string name="bayar_galat_foto_kosong">Tambahkan minimal 1 foto bukti.</string>
+    <!-- %1$d = batas foto -->
+    <string name="bayar_galat_foto_banyak">Maksimal %1$d foto.</string>
+    <!-- %1$d = panjang minimal -->
+    <string name="bayar_galat_alasan">Tulis alasan minimal %1$d huruf.</string>
+    <!-- %1$d = panjang minimal -->
+    <string name="bayar_alasan_petunjuk">Minimal %1$d huruf. Tercatat di jejak audit.</string>
+    <string name="bayar_tercatat">Pembayaran tercatat, menunggu verifikasi</string>
+    <!-- %1$d = jumlah foto gagal -->
+    <string name="bayar_tercatat_foto_gagal">Pembayaran tercatat, tetapi %1$d foto gagal dibaca dari HP. Tambahkan lagi dari rincian pembayaran.</string>
+    <string name="bayar_foto_gagal_dibaca">Tercatat, tetapi sebagian foto gagal dibaca dari HP.</string>
+
+    <!-- Foto bukti yang belum terkirim -->
+    <!-- %1$d = jumlah foto -->
+    <string name="bayar_bukti_tertunda_judul">%1$d foto bukti belum terkirim</string>
+    <string name="bayar_bukti_tertunda_keterangan">Dikirim otomatis saat ada sinyal.</string>
+    <string name="bayar_buang_foto">Buang</string>
+
+    <!-- Antrean verifikasi (Stitch layar 3) -->
+    <string name="bayar_antrean_judul">Verifikasi pembayaran</string>
+    <string name="bayar_saring_semua">Semua status</string>
+    <!-- %1$d = jumlah pembayaran, %2$s = total nominal -->
+    <string name="bayar_antrean_ringkasan">%1$d pembayaran · total %2$s</string>
+    <string name="bayar_antrean_kosong">Tidak ada pembayaran</string>
+    <string name="bayar_antrean_kosong_keterangan">Belum ada pembayaran dengan saringan ini.</string>
+
+    <!-- Rincian dan verifikasi (Stitch layar 4) -->
+    <string name="bayar_detail_judul">Rincian pembayaran</string>
+    <string name="bayar_tidak_ditemukan">Pembayaran tidak ditemukan</string>
+    <string name="bayar_rincian">Rincian</string>
+    <string name="bayar_dicatat_oleh">Dicatat oleh</string>
+    <!-- %1$d = jumlah foto -->
+    <string name="bayar_bukti_judul">Foto bukti (%1$d)</string>
+    <string name="bayar_bukti_kosong">Belum ada foto bukti.</string>
+    <string name="bayar_bukti_tunai">Pembayaran tunai dibuktikan dengan struk dan tutup kasir.</string>
+    <string name="bayar_bukti_bukan_dana">Foto bukti hanya pendukung. Dana dianggap diterima setelah cocok dengan mutasi rekening atau tutup kasir.</string>
+    <string name="bayar_cocok_judul">Cocokkan dulu</string>
+    <!-- %1$s = nominal -->
+    <string name="bayar_cocok_nominal">Dana %1$s ada di mutasi rekening atau tutup kasir</string>
+    <string name="bayar_cocok_tanggal">Tanggal dan rekening tujuan sama</string>
+    <string name="bayar_cocok_pengirim">Nama pengirim sesuai, atau perbedaannya sudah dicek</string>
+    <string name="bayar_cocok_belum">Centang ketiga pencocokan dulu.</string>
+    <string name="bayar_sumber">Sumber pencocokan</string>
+    <string name="bayar_keputusan">Keputusan verifikasi</string>
+    <string name="bayar_diputuskan_oleh">Oleh</string>
+    <string name="bayar_alasan">Alasan</string>
+    <string name="bayar_alasan_tolak">Alasan ditolak</string>
+    <string name="bayar_dibalik_judul">Dibatalkan dengan transaksi pembalik</string>
+    <!-- %1$s = nama tindakan -->
+    <string name="bayar_konfirmasi_judul">%1$s?</string>
+    <string name="bayar_tolak_isi">Pembayaran ditandai ditolak dan tidak dihitung. Tulis alasannya agar pencatat bisa memperbaiki.</string>
+    <string name="bayar_balik_isi">Pembayaran yang sudah terverifikasi dibatalkan dengan transaksi pembalik. Data asli tetap tersimpan. Tulis alasannya.</string>
+    <string name="bayar_terverifikasi_tersimpan">Pembayaran terverifikasi</string>
+    <string name="bayar_ditolak_tersimpan">Pembayaran ditolak</string>
+    <string name="bayar_dibalik_tersimpan">Pembayaran dibatalkan dengan pembalik</string>
+
+    <!-- Refund (Stitch layar 5) -->
+    <string name="refund_ajukan">Ajukan refund</string>
+    <string name="refund_riwayat">Refund</string>
+    <string name="refund_judul_kartu">Refund</string>
+    <!-- %1$s = waktu pengajuan, %2$s = nama pengaju -->
+    <string name="refund_diajukan_ringkas">%1$s · diajukan %2$s</string>
+    <string name="refund_status_menunggu">Menunggu persetujuan</string>
+    <string name="refund_status_disetujui">Disetujui, belum ditransfer</string>
+    <string name="refund_status_ditolak">Ditolak</string>
+    <string name="refund_status_ditransfer">Sudah ditransfer</string>
+    <string name="refund_batas">Batas refund</string>
+    <string name="refund_nominal">Nominal refund</string>
+    <!-- %1$s = batas refund -->
+    <string name="refund_nominal_petunjuk">Maksimal %1$s.</string>
+    <string name="refund_galat_melebihi">Nominal melebihi batas refund.</string>
+    <string name="refund_alasan">Alasan refund</string>
+    <string name="refund_keterangan">Refund masuk persetujuan Pembatalan dan refund. Dana belum berkurang sampai refund disetujui dan transfernya dicatat.</string>
+    <string name="refund_kirim">Kirim pengajuan</string>
+    <string name="refund_terkirim">Refund diajukan, menunggu persetujuan</string>
+    <string name="refund_detail_judul">Rincian refund</string>
+    <string name="refund_tidak_ditemukan">Refund tidak ditemukan</string>
+    <string name="refund_usulan">Nominal diajukan</string>
+    <string name="refund_disetujui">Nominal disetujui</string>
+    <string name="refund_diajukan_oleh">Diajukan oleh</string>
+    <string name="refund_transfer_judul">Transfer refund</string>
+    <string name="refund_tanggal_transfer">Tanggal transfer</string>
+    <string name="refund_transfer_tersimpan">Transfer refund tercatat</string>
+</resources>

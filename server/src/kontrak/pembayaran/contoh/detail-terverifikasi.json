@@ -1,0 +1,61 @@
+{
+  "pembayaran": {
+    "id": "byr-demo-0003-1",
+    "demo": true,
+    "versiData": 2,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "PRODUKSI"
+    },
+    "jenis": "DP",
+    "metode": "TRANSFER",
+    "nominalRp": 3525000,
+    "tanggalBayar": "2026-12-07",
+    "rekeningTujuan": {
+      "id": "rek-demo-1",
+      "label": "Rekening DEMO (bukan rekening asli)"
+    },
+    "namaPengirim": null,
+    "catatan": null,
+    "bukti": [
+      {
+        "id": "bkt-demo-2",
+        "tipe": "image/jpeg",
+        "ukuranByte": 284512,
+        "url": "/api/v1/pembayaran/byr-demo-0003-1/bukti/bkt-demo-2",
+        "diunggahPada": "2026-12-13T09:01:10.000Z"
+      }
+    ],
+    "status": "TERVERIFIKASI",
+    "dicatatOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "dicatatPada": "2026-12-07T05:00:00.000Z",
+    "verifikasi": {
+      "oleh": {
+        "id": "pgn-demo-ananda",
+        "nama": "Ananda Syafira"
+      },
+      "pada": "2026-12-07T08:00:00.000Z",
+      "sumber": "MUTASI_REKENING",
+      "alasanTolak": null
+    },
+    "pembalik": null,
+    "tindakan": [
+      {
+        "kode": "BALIK",
+        "label": "Balik pembayaran",
+        "butuhAlasan": true,
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}
