@@ -41,6 +41,17 @@ class KeranjangTest {
     }
 
     @Test
+    fun `kelipatan sesudah MOQ, tombol tambah melangkah sesuai kelipatan dan jumlah lain ditolak`() {
+        val brosur = ProdukKasir("B", "Brosur", "A5", "Cetak", "lembar", 1_000, moq = 100, kelipatan = 50)
+        val keranjang = Keranjang().tambah(brosur).tambah(brosur)
+        assertEquals(150, keranjang.jumlahDari("B"))
+        assertTrue(keranjang.siapDibayar)
+        val salah = keranjang.ubahJumlah("B", 160)
+        assertTrue(salah.baris.single().bukanKelipatan)
+        assertFalse(salah.siapDibayar)
+    }
+
+    @Test
     fun `kembalian hanya ada bila uang cukup`() {
         assertEquals(25_000L, HitungBayar.kembalian(75_000, 100_000))
         assertEquals(0L, HitungBayar.kembalian(75_000, 75_000))

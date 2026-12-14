@@ -104,6 +104,10 @@ export async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Pro
     .where("k.produk_id", "in", id)
     .execute();
   const urutanButir = ["KONVERSI", "BOM", "HPP", "UJI_DOKUMEN"];
+  // Produk yang pernah dipakai transaksi hanya dinonaktifkan, tidak dihapus (CLAUDE.md bagian 6).
+  const terpakai = new Set(
+    (await db.selectFrom("item_pesanan").select("produk_id").distinct().where("produk_id", "in", id).execute()).map((i) => i.produk_id),
+  );
 
   return produk.map((p) => ({
     id: p.id,
@@ -142,8 +146,7 @@ export async function bacaProduk(db: Koneksi, kode?: string, kunci = false): Pro
           oleh: { id: k.pengguna_id, nama: k.nama, peran: k.peran },
           pada: waktuWib(k.dibuat_pada),
         })),
-      // Belum ada tabel transaksi yang merujuk produk (pesanan dibuat di TASK-034 dan seterusnya).
-      terpakaiTransaksi: false,
+      terpakaiTransaksi: terpakai.has(p.id),
       diubahPada: waktuWib(p.diubah_pada),
     }),
   }));

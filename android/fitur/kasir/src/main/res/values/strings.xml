@@ -53,7 +53,13 @@
     <string name="kasir_total">Total</string>
     <string name="kasir_bayar_tombol">Bayar %1$s</string>
     <string name="kasir_bayar_alasan_kosong">Keranjang masih kosong</string>
-    <string name="kasir_bayar_alasan_moq">Ada produk yang belum memenuhi jumlah minimal</string>
+    <string name="kasir_bayar_alasan_moq">Ada produk yang belum memenuhi jumlah minimal atau kelipatannya</string>
+    <string name="kasir_galat_kelipatan">Sesudah %1$d, jumlah harus kelipatan %2$d</string>
+    <string name="kasir_galat_server">Server belum bisa dihubungi. Periksa internet lalu ulangi; keranjang tidak hilang.</string>
+    <string name="kasir_produk_resmi_kosong_judul">Belum ada produk kasir</string>
+    <string name="kasir_produk_resmi_kosong_keterangan">Produk muncul di sini setelah aktif, ditandai boleh kasir, dan punya harga resmi dari Owner.</string>
+    <string name="kasir_produk_muat_ulang">Muat ulang</string>
+    <string name="kasir_produk_memuat">Memuat…</string>
 
     <!-- Bayar -->
     <string name="kasir_bayar_judul">Pembayaran</string>
@@ -66,13 +72,13 @@
     <string name="kasir_uang_pas">Uang pas</string>
     <string name="kasir_kembalian">Kembalian</string>
     <string name="kasir_galat_kurang">Uang diterima kurang %1$s</string>
-    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\" sampai dicocokkan dengan mutasi rekening.</string>
+    <string name="kasir_info_non_tunai">Pembayaran non-tunai dicatat \"menunggu verifikasi\". Barang ditahan sampai Admin mencocokkannya dengan mutasi rekening.</string>
     <string name="kasir_selesaikan">Selesaikan pembayaran</string>
     <string name="kasir_selesaikan_alasan">Isi uang diterima yang cukup</string>
 
     <!-- Selesai -->
     <string name="kasir_selesai_judul">Pembayaran tercatat</string>
-    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi</string>
+    <string name="kasir_selesai_menunggu">Menunggu verifikasi mutasi · barang ditahan</string>
     <string name="kasir_selesai_lunas">Lunas tunai</string>
     <string name="kasir_cetak_struk">Cetak struk</string>
     <string name="kasir_cetak_ulang">Cetak ulang</string>

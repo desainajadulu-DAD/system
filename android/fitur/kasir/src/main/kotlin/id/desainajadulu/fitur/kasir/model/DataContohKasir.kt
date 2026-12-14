@@ -8,7 +8,7 @@ package id.desainajadulu.fitur.kasir.model
  * "Data contoh" selama data ini dipakai.
  */
 object DataContohKasir {
-    const val KATEGORI_SEMUA = "Semua"
+    const val KATEGORI_SEMUA = SaringProduk.SEMUA
 
     val produk: List<ProdukKasir> =
         listOf(
@@ -25,17 +25,7 @@ object DataContohKasir {
             ProdukKasir("CTH-CTK-02", "Kartu Nama", "Art carton 260 gsm", "Cetak", "kotak", 45_000)
         )
 
-    val kategori: List<String> = listOf(KATEGORI_SEMUA) + produk.map { it.kategori }.distinct()
+    val kategori: List<String> = SaringProduk.kategori(produk)
 
-    fun saring(kategori: String, kata: String): List<ProdukKasir> {
-        val kataRapi = kata.trim()
-        return produk.filter { item ->
-            (kategori == KATEGORI_SEMUA || item.kategori == kategori) &&
-                (
-                    kataRapi.isEmpty() ||
-                        item.nama.contains(kataRapi, ignoreCase = true) ||
-                        item.varian.contains(kataRapi, ignoreCase = true)
-                    )
-        }
-    }
+    fun saring(kategori: String, kata: String): List<ProdukKasir> = SaringProduk.saring(produk, kategori, kata)
 }

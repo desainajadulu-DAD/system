@@ -1,0 +1,32 @@
+import type { Transaction } from "kysely";
+import type { Basisdata } from "@/db/skema";
+import { tanggalWib } from "@/umum/waktu";
+
+/**
+ * Penomoran dokumen berurutan (skill dad-postgres bagian 5; PRD R13; keputusan N38). Nomor diambil di dalam
+ * transaksi yang sama dengan pembuatan dokumennya: bila transaksi batal, nomornya ikut batal sehingga tidak ada
+ * nomor yang terlompat. Baris penghitung terkunci sampai transaksi selesai, jadi dua dokumen bersamaan tidak
+ * pernah mendapat nomor yang sama. Tahun mengikuti tanggal WIB.
+ *
+ * Format: `KSR-2026-0001` (sesi kasir), `PSN-2026-00001` (pesanan). TASK-035 menambah jenis invoice dan kuitansi.
+ */
+export type JenisDokumen = "KSR" | "PSN";
+
+const PANJANG_NOMOR: Record<JenisDokumen, number> = { KSR: 4, PSN: 5 };
+
+export async function ambilNomorDokumen(trx: Transaction<Basisdata>, jenis: JenisDokumen, sekarang: Date): Promise<string> {
+  const tahun = Number(tanggalWib(sekarang).slice(0, 4));
+  await trx
+    .insertInto("penghitung_dokumen")
+    .values({ jenis, tahun })
+    .onConflict((oc) => oc.columns(["jenis", "tahun"]).doNothing())
+    .execute();
+  const { nomor_terakhir } = await trx
+    .updateTable("penghitung_dokumen")
+    .set((eb) => ({ nomor_terakhir: eb("nomor_terakhir", "+", 1) }))
+    .where("jenis", "=", jenis)
+    .where("tahun", "=", tahun)
+    .returning("nomor_terakhir")
+    .executeTakeFirstOrThrow();
+  return `${jenis}-${String(tahun)}-${String(nomor_terakhir).padStart(PANJANG_NOMOR[jenis], "0")}`;
+}

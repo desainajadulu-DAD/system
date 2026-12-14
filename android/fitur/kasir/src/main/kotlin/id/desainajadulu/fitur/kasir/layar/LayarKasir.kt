@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,9 +68,19 @@ fun LayarKasir(
     val kataCari = rememberTextFieldState()
     AturanKembaliKasir(keadaan, model)
     PemberitahuanDrafDipulihkan(keadaan.barangDipulihkan, onPesan)
+    PemberitahuanGalat(keadaan.galat, onPesan, onDitampilkan = model.sambungan::galatDitampilkan)
     val alasanBelumBisaTutup = stringResource(R.string.kasir_tutup_alasan_keranjang)
     val onTutupKasir = { if (!model.tutup.mulai()) onPesan(alasanBelumBisaTutup) }
 
+    CompositionLocalProvider(LocalKasirResmi provides keadaan.tersambungServer) {
+        IsiLayarKasir(IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir), modifier)
+    }
+}
+
+@Composable
+private fun IsiLayarKasir(isi: IsiKasir, modifier: Modifier) {
+    val keadaan = isi.keadaan
+    val model = isi.model
     Surface(
         modifier = modifier.fillMaxSize().testTag(TAG_LAYAR_KASIR),
         color = LocalWarnaTambahanDad.current.latarGradasiAwal
@@ -79,11 +90,15 @@ fun LayarKasir(
             // Penyimpanan HP dibaca sangat cepat; layar kosong sesaat lebih baik daripada formulir yang berkedip.
             !keadaan.dimuat -> Unit
             hasilTutup != null -> BagianHasilTutup(hasilTutup, onSelesai = model.tutup::selesai)
-            !keadaan.kasirBuka -> BagianBukaKasir(onBuka = model::bukaKasir, modifier = Modifier.fillMaxSize())
+            !keadaan.kasirBuka ->
+                BagianBukaKasir(
+                    onBuka = model::bukaKasir,
+                    modifier = Modifier.fillMaxSize(),
+                    memproses = keadaan.memproses
+                )
             keadaan.tutup != null -> BagianTutupKasir(keadaan, model.tutup)
             else ->
                 BoxWithConstraints(Modifier.fillMaxSize()) {
-                    val isi = IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir)
                     if (maxWidth >= LEBAR_DUA_PANEL) TataLetakDuaPanel(isi) else TataLetakSatuPanel(isi)
                 }
         }
@@ -105,6 +120,18 @@ private fun modelKasir(repositori: KasirRepository?): KasirViewModel {
             }
         }
     )
+}
+
+/** Galat server ditampilkan sekali lewat snackbar; isian dan keranjang tetap utuh agar kasir bisa mengulang. */
+@Composable
+private fun PemberitahuanGalat(galat: GalatKasir?, onPesan: (String) -> Unit, onDitampilkan: () -> Unit) {
+    val bawaan = stringResource(R.string.kasir_galat_server)
+    LaunchedEffect(galat) {
+        if (galat != null) {
+            onPesan(galat.pesan ?: bawaan)
+            onDitampilkan()
+        }
+    }
 }
 
 /** Snackbar sekali saat keranjang yang belum selesai dipulihkan (UI UX Pro Max: confirmation messages). */

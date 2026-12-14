@@ -318,6 +318,90 @@ export interface TabelSaldoPelanggan {
   diubah_pada: WaktuBawaan;
 }
 
+/** Rupiah `BIGINT` dibaca sebagai teks oleh driver pg; ditulis sebagai angka. */
+type Rupiah = ColumnType<string, number | string, number | string>;
+type RupiahNull = ColumnType<string | null, number | string | null | undefined, number | string | null>;
+type WaktuNull = ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+
+/** Penghitung nomor dokumen per jenis per tahun (migrasi 0019; R13). */
+export interface TabelPenghitungDokumen {
+  jenis: string;
+  tahun: number;
+  nomor_terakhir: ColumnType<number, number | undefined, number>;
+}
+
+export type StatusSesiKasirDb = "DIBUKA" | "DITUTUP" | "TERVERIFIKASI";
+export type MetodeBayarDb = "TUNAI" | "QRIS" | "TRANSFER";
+export type StatusPembayaranDb = "MENUNGGU_VERIFIKASI" | "TERVERIFIKASI" | "DITOLAK";
+
+/** Sesi kasir (migrasi 0019; KSR-01, KSR-06). */
+export interface TabelSesiKasir extends KolomStandar {
+  nomor: string;
+  kasir_id: string;
+  status: ColumnType<StatusSesiKasirDb, StatusSesiKasirDb | undefined, StatusSesiKasirDb>;
+  saldo_awal_rp: Rupiah;
+  dibuka_pada: Waktu;
+  rincian_pecahan: ColumnType<unknown, string | null | undefined, string | null>;
+  uang_fisik_rp: RupiahNull;
+  seharusnya_rp: RupiahNull;
+  selisih_rp: RupiahNull;
+  alasan_selisih: string | null;
+  ditutup_oleh: string | null;
+  ditutup_pada: WaktuNull;
+  diverifikasi_oleh: string | null;
+  diverifikasi_pada: WaktuNull;
+  catatan_verifikasi: string | null;
+}
+
+/** Pesanan (migrasi 0019): saat ini hanya pesanan cepat kasir; TASK-034 menambah sumber penawaran. */
+export interface TabelPesanan extends KolomStandar {
+  nomor: string;
+  sumber: "KASIR";
+  status: string;
+  pelanggan_id: string | null;
+  sesi_kasir_id: string | null;
+  total_rp: Rupiah;
+}
+
+/** Item pesanan (migrasi 0019), append-only, berisi salinan harga dan nama saat transaksi. */
+export interface TabelItemPesanan {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  produk_id: SekaliTulis<string>;
+  varian_produk_id: SekaliTulis<string>;
+  kode_varian: SekaliTulis<string>;
+  nama_produk: SekaliTulis<string>;
+  nama_varian: SekaliTulis<string>;
+  satuan: SekaliTulis<string>;
+  harga_satuan_rp: SekaliTulis<string, number>;
+  jumlah: SekaliTulis<number>;
+  subtotal_rp: SekaliTulis<string, number>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
+}
+
+/** Pembayaran (migrasi 0019): nilai terkunci, status berubah sekali; koreksi lewat baris `DIBALIK`. */
+export interface TabelPembayaran {
+  id: Generated<string>;
+  pesanan_id: string;
+  sesi_kasir_id: string | null;
+  jenis: ColumnType<"PEMBAYARAN" | "DIBALIK", "PEMBAYARAN" | "DIBALIK" | undefined, never>;
+  merujuk_id: string | null;
+  metode: MetodeBayarDb;
+  nominal_rp: Rupiah;
+  diterima_rp: RupiahNull;
+  kembalian_rp: RupiahNull;
+  status: StatusPembayaranDb;
+  dicatat_oleh: string;
+  dicatat_pada: Waktu;
+  diverifikasi_oleh: string | null;
+  diverifikasi_pada: WaktuNull;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  versi: Generated<number>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -345,4 +429,9 @@ export interface Basisdata {
   alamat_pelanggan: TabelAlamatPelanggan;
   izin_pelanggan: TabelIzinPelanggan;
   saldo_pelanggan: TabelSaldoPelanggan;
+  penghitung_dokumen: TabelPenghitungDokumen;
+  sesi_kasir: TabelSesiKasir;
+  pesanan: TabelPesanan;
+  item_pesanan: TabelItemPesanan;
+  pembayaran: TabelPembayaran;
 }

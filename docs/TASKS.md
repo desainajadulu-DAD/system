@@ -89,7 +89,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 22 | TASK-019 | Master satuan dan konversi | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; halaman masuk web selesai di TASK-143 |
-| 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [ ] |
+| 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [x] langkah 4 menunggu G6, G7 |
 | 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -749,6 +749,7 @@ Kriteria selesai:
 - [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
 - [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
 - [ ] KB-S, KB-D, KB-G
+Catatan N39: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke `SIAP_DISERAHKAN`.
 Bergantung pada: TASK-036
 
 ### TASK-038: Pembalik, nota kredit, refund
@@ -1093,9 +1094,10 @@ Langkah:
 3. Tutup kasir: jumlah seharusnya, hasil hitung, selisih dengan alasan, verifikasi Manager (bukan pencatat).
 4. `setoran_kas` dicocokkan dengan mutasi; pengeluaran dari laci ditolak (G6).
 Kriteria selesai:
-- [ ] U04 dan U14 lulus di tingkat server
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-071, TASK-072 tersambung ke API, tes kontrak lulus)
+- [x] U04 dan U14 lulus di tingkat server (`server/tes/integrasi/kasir.test.ts`); uji di HP asli di TASK-070a
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K (tahap backend: layar TASK-071, TASK-072 tersambung ke API, tes kontrak lulus)
+- [ ] Langkah 4 (`setoran_kas`, pengeluaran laci) menunggu keputusan G6 dan G7 (N38 g)
 Catatan jalur cepat POS: pesanan cepat dan pembayaran lunasnya dibuat di modul kasir dengan tabel yang nanti dipakai ulang oleh TASK-034 (pesanan), TASK-035 (penomoran), dan TASK-036 (pembayaran), bukan tabel terpisah yang harus dipindah.
 Bergantung pada: TASK-072, TASK-014, TASK-021 (jalur cepat POS)
 
@@ -1153,6 +1155,7 @@ Langkah:
 Kriteria selesai:
 - [ ] Serah terima tercatat dengan waktu dan petugas
 - [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+Catatan N39: pesanan kasir non-tunai baru boleh diserahkan setelah `SIAP_DISERAHKAN` (mutasi terverifikasi); serah terima memindahkannya ke `SELESAI`.
 Bergantung pada: TASK-115
 
 ### TASK-117: Batal (void) transaksi kasir
