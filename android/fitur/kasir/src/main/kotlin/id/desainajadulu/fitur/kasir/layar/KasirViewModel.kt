@@ -35,7 +35,9 @@ data class TransaksiSelesai(
     val keranjang: Keranjang,
     val metode: MetodeBayar,
     val diterimaRp: Long,
-    val kembalianRp: Long
+    val kembalianRp: Long,
+    /** Waktu transaksi dicatat (milidetik epoch), dicetak di struk. */
+    val dibuatPada: Long = 0
 )
 
 data class KeadaanKasir(
@@ -174,7 +176,8 @@ class KasirViewModel(
                 keranjang = transaksi.keranjang,
                 metode = transaksi.metode,
                 diterimaRp = transaksi.diterimaRp ?: transaksi.totalRp,
-                kembalianRp = transaksi.kembalianRp ?: 0
+                kembalianRp = transaksi.kembalianRp ?: 0,
+                dibuatPada = transaksi.dibuatPada
             )
         keadaanInternal.update {
             it.copy(

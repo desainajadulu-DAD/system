@@ -1,6 +1,6 @@
 # PRD Lengkap Sistem Desain Aja Dulu
 
-Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 13-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
+Gabungan PRD dan seluruh workflow dalam satu berkas. Dibuat otomatis pada 14-12-2026 oleh `scripts/gabung-prd.py`. **Jangan diedit langsung**; ubah dokumen sumbernya lalu jalankan ulang skrip.
 
 ## Daftar isi
 
@@ -2864,7 +2864,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
-| 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
+| 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] menunggu tinjauan Owner dan uji di printer toko |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N30); backend di TASK-019 sampai TASK-021 |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
@@ -4052,11 +4052,13 @@ Langkah:
 3. Lebar kertas 58 atau 80 mm dipilih di pengaturan perangkat; cetak ulang struk.
 4. Tautan struk lewat WhatsApp sebagai cadangan.
 Kriteria selesai:
-- [ ] Struk tercetak di printer toko (uji manual, foto di pull request)
-- [ ] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [ ] Struk tercetak di printer toko (uji manual, foto di pull request): menunggu merek printer (D1) dan uji di toko
+- [x] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan: tes `TampilanCetakStrukTest`
+- [x] KB-A, KB-L, KB-G: ktlint, detekt, tes unit (byte ESC/POS di `core/printer`) dan tes antarmuka Compose lulus di lokal; GitHub Actions menunggu PR
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner): menunggu tinjauan Owner
 Bergantung pada: TASK-071
+
+Catatan pengerjaan (14 Desember 2026): modul `android/core/printer/` (perintah ESC/POS, tata letak struk 58/80 mm, printer Bluetooth SPP, penyimpan pilihan printer) dan tombol cetak di layar "Pembayaran tercatat". Kasir memilih printer yang sudah dipasangkan dan lebar kertas dari dialog "Printer struk"; gagal cetak menampilkan alasan, tombol "Cetak ulang", dan "Kirim struk lewat WhatsApp". Keputusan N37. Belum diuji di printer dan HP asli.
 
 #### TASK-073: Absensi (server)
 Fitur: F-073
@@ -4815,6 +4817,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N34 | Anonimisasi dan data pelanggan di server (TASK-024) | (a) Anonimisasi atas permintaan pelanggan (PLG-05) boleh dilakukan Owner dan Manager (keputusan Owner 13 Desember 2026), dengan alasan wajib minimal 10 huruf, karena tindakan ini menghapus data pribadi dan tidak bisa dibatalkan. Nama diganti "Pelanggan dihapus", nama usaha dan nomor dikosongkan, alamat dihapus, izin dicabut; baris pelanggan, saldo, dan transaksi tetap. Tombolnya belum ada di layar (perlu tinjauan tampilan); saat ini lewat API `POST /api/v1/pelanggan/{id}/anonimkan`. (b) Diputuskan Claude: jejak audit dan kunci idempotensi pelanggan tidak menyimpan nama, nomor, atau alamat, hanya kolom yang berubah, jenis, sumber, dan izin, agar anonimisasi benar-benar menghapus data pribadi. (c) Diputuskan Claude: riwayat, jumlah pesanan, dan transaksi terakhir kosong sampai modul penawaran, pesanan, dan pembayaran dibuat; saldo dibaca dari `saldo_pelanggan`. (d) Diputuskan Claude: alamat disimpan ulang saat diubah, jadi pesanan nanti wajib menyalin (snapshot) alamatnya sendiri. | (a) **Diputuskan Owner** 13 Desember 2026; (b)–(d) **Diputuskan Claude** 13 Desember 2026 |
 | N35 | Layar pelanggan Android (TASK-025b) | Diputuskan Claude: (a) Pelanggan dibuka dari menu Lainnya, bagian "Data", untuk Owner, Manager, dan Admin; menu bawah tetap lima. Manager hanya melihat (N33): tombol tambah dan ubah tidak tampil, dan rute formulir menolak peran lain walau pintunya tersembunyi. (b) `BilahAtas` dan dialog "Buang perubahan?" dipindah dari aplikasi ke `core:desain` agar modul fitur memakainya; teks dan perilakunya sama. (c) Aturan titik Google Maps dan nomor WhatsApp disalin ke `core:umum` dengan kasus uji yang sama dengan server, untuk pratinjau di HP; titik yang disimpan tetap dihitung server. (d) Repositori palsu pelanggan menyimpan perubahan di memori selama aplikasi hidup agar alur tambah, detail, dan ubah bisa ditinjau tanpa server. (e) Formulir tidak punya draf (pilihan dialog hanya Buang dan Batal), sama dengan web. | **Diputuskan Claude** 13 Desember 2026 |
 | N36 | Layar katalog dan kalkulator Android (TASK-022) | Diputuskan Claude: (a) Cabang lama `task/TASK-022-katalog-kalkulator*` dibuat sebelum kontrak katalog TASK-023 masuk `main` dan memakai nomor keputusan yang bentrok, jadi layar dibuat ulang di atas kontrak `server/src/kontrak/master`; cabang lama tidak dipakai. (b) Katalog dibuka dari menu Lainnya, bagian "Data", untuk Owner, Manager, Admin, dan Periklanan, sama dengan peran yang boleh membaca master produk di server; layar hanya membaca, perubahan produk dan harga tetap di web manajemen. (c) Server tidak punya endpoint kalkulator, jadi rumus `kalkulator.ts` disalin ke Kotlin (`core:data`, bilangan bulat dan BigInteger) dengan tabel contoh TASK-021 yang sama; bila rumus server berubah, salinan ini ikut diubah. (d) Repositori palsu memakai usulan contoh yang sudah disetujui dari kontrak (`keputusan-berhasil.json`, Rp1.000 per lembar untuk P10, bertanda "CONTOH BENTUK API, bukan harga asli DAD") agar kalkulator bisa ditinjau; tidak ada harga baru yang dikarang. Catatan harga tampil di layar. (e) Saringan jalur, kategori, dan pencarian dikerjakan di HP karena katalog hanya puluhan produk. | **Diputuskan Claude** 13 Desember 2026 |
+| N37 | Cetak struk Bluetooth (TASK-072) | Diputuskan Claude: (a) Printer dipasangkan (pairing) dari pengaturan Bluetooth HP; aplikasi hanya memilih dari printer yang sudah dipasangkan, sehingga cukup izin "Perangkat di sekitar" (sambung) tanpa izin pemindaian atau lokasi. (b) Sambungan profil port serial (SPP) dibuka per cetak lalu ditutup, batas waktu 15 detik. (c) Teks struk diubah ke ASCII (misalnya × menjadi x) agar tidak muncul huruf acak di printer berkode halaman berbeda; kertas 58 mm = 32 kolom, 80 mm = 48 kolom; pilihan printer dan lebar disimpan per HP. (d) Server belum punya halaman struk, jadi cadangan WhatsApp mengirim isi struk sebagai teks (bukan tautan); tautan struk menyusul bersama tautan status (TASK-058). (e) Identitas toko di kepala struk (nama, alamat, WhatsApp, Google Maps) disalin dari `docs/kanal-digital.md` dan `docs/data-situs-publik.md` sampai pengaturan kanal ada di server. (f) Struk QRIS dan transfer berstatus "MENUNGGU VERIFIKASI", bukan lunas, sesuai alur verifikasi mutasi. Merek dan model printer (D1) masih ditunggu untuk uji cetak sungguhan. | **Diputuskan Claude** 14 Desember 2026 |
 
 ### T. Toko online (10 Desember 2026)
 
