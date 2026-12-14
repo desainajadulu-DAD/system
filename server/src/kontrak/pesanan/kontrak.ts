@@ -19,6 +19,8 @@ import contohTindakanDpBelum from "./contoh/tindakan-dp-belum.json";
 import contohTindakanPermintaan from "./contoh/tindakan-permintaan.json";
 import contohTindakanSudahDiubah from "./contoh/tindakan-sudah-diubah.json";
 import contohTindakanTidakSah from "./contoh/tindakan-tidak-sah.json";
+import contohUbahCatatanBerhasil from "./contoh/ubah-catatan-berhasil.json";
+import contohUbahCatatanPermintaan from "./contoh/ubah-catatan-permintaan.json";
 
 /**
  * Kontrak pesanan untuk staf (F-034; PSN-02 sampai PSN-05, PSN-09; TASK-040 frontend, dipenuhi server di TASK-034).
@@ -252,6 +254,8 @@ export const skemaDetailPesanan = z
     pembayaran: skemaRincianBayar.nullable(),
     tindakan: z.array(skemaTindakan),
     catatan: z.string().min(1).nullable(),
+    /** `true` bila peran pelaku boleh mengubah catatan internal pesanan (PSN KELOLA). */
+    bolehUbahCatatan: z.boolean(),
     dibuatPada: skemaWaktu,
     diubahPada: skemaWaktu,
   })
@@ -287,11 +291,21 @@ export const skemaPermintaanTindakanPesanan = z
   })
   .strict();
 
+export const skemaPermintaanUbahCatatan = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    versiData: z.int().min(1),
+    /** `null` atau kosong menghapus catatan. */
+    catatan: z.string().trim().max(500, "Catatan paling banyak 500 huruf.").nullable(),
+  })
+  .strict();
+
 export type RingkasPesanan = z.infer<typeof skemaRingkasPesanan>;
 export type KueriDaftarPesanan = z.infer<typeof skemaKueriDaftarPesanan>;
 export type ResponsDaftarPesanan = z.infer<typeof skemaResponsDaftarPesanan>;
 export type DetailPesanan = z.infer<typeof skemaDetailPesanan>;
 export type PermintaanTindakanPesanan = z.infer<typeof skemaPermintaanTindakanPesanan>;
+export type PermintaanUbahCatatan = z.infer<typeof skemaPermintaanUbahCatatan>;
 
 // ---------------------------------------------------------------------------------------------
 // Endpoint
@@ -363,7 +377,22 @@ export const endpointTindakanPesanan = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPesanan>;
 
+/** PUT /api/v1/pesanan/{id}/catatan — ubah catatan internal pesanan; tidak mengubah status. */
+export const endpointUbahCatatanPesanan = {
+  id: "ubahCatatanPesanan",
+  metode: "PUT",
+  jalur: "/api/v1/pesanan/{id}/catatan",
+  ringkasan: "Ubah catatan internal pesanan",
+  permintaan: skemaPermintaanUbahCatatan,
+  respons: { status: 200, deskripsi: "Pesanan dengan catatan baru", skema: skemaResponsPesanan },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "PESANAN_SUDAH_DIUBAH"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "ubah-catatan-permintaan.json", data: contohUbahCatatanPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "ubah-catatan-berhasil.json", data: contohUbahCatatanBerhasil },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsPesanan>;
+
 export const kontrakPesanan: KontrakModul = {
   modul: "pesanan",
-  endpoint: [endpointDaftarPesanan, endpointDetailPesanan, endpointTindakanPesanan],
+  endpoint: [endpointDaftarPesanan, endpointDetailPesanan, endpointTindakanPesanan, endpointUbahCatatanPesanan],
 };

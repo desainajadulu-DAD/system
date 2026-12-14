@@ -1853,6 +1853,19 @@
           "status": 409,
           "berkas": "pesanan/tindakan-sudah-diubah.json"
         }
+      ],
+      "ubahCatatanPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/ubah-catatan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/ubah-catatan-berhasil.json"
+        }
       ]
     }
   }

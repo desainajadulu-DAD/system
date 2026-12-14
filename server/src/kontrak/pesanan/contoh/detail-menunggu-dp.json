@@ -102,6 +102,7 @@
       }
     ],
     "catatan": null,
+    "bolehUbahCatatan": true,
     "dibuatPada": "2026-12-13T02:00:00.000Z",
     "diubahPada": "2026-12-13T02:15:00.000Z"
   }

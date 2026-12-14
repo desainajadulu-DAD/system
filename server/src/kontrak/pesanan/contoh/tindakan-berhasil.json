@@ -170,6 +170,7 @@
       }
     ],
     "catatan": "Pelanggan minta neon box dipasang sebelum pembukaan kedai.",
+    "bolehUbahCatatan": true,
     "dibuatPada": "2026-12-07T03:00:00.000Z",
     "diubahPada": "2026-12-14T05:00:00.000Z"
   }
