@@ -13,7 +13,10 @@
       "jumlahTransaksi": 2,
       "tunaiMasukRp": 105000,
       "nonTunaiMenungguRp": 25000,
-      "seharusnyaDiLaciRp": 305000
+      "seharusnyaDiLaciRp": 305000,
+      "jumlahVoid": 0,
+      "tunaiDikembalikanRp": 0,
+      "voidMenunggu": 0
     },
     "penutupan": {
       "rincianPecahan": [

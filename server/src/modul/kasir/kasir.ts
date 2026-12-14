@@ -25,6 +25,7 @@ import { bacaProduk } from "@/modul/master/produk";
 import { buatGalat, validasi } from "@/umum/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
 import { ambilNomorDokumen } from "./nomor-dokumen";
+import { kedaluwarsakanVoidSesi } from "./void";
 
 /**
  * Kasir di server (TASK-070; F-070; KSR-01, KSR-02, KSR-03, KSR-05, KSR-06; keputusan E3 dan N38), memenuhi
@@ -138,16 +139,36 @@ export async function daftarProdukKasir(db: Kysely<Basisdata>, sekarang = new Da
 // Sesi kasir: baca
 
 async function ringkasanSesi(db: Db, sesiId: string) {
-  const { rows } = await sql<{ jumlah_transaksi: string; tunai_rp: string; non_tunai_rp: string }>`
+  // Tunai bersih: pembayaran tunai dikurangi pembalik tunai (void disetujui, TASK-117). Non-tunai yang sudah dibalik
+  // tidak lagi ditunggu mutasinya.
+  const { rows } = await sql<{
+    jumlah_transaksi: string;
+    tunai_rp: string;
+    non_tunai_rp: string;
+    tunai_dikembalikan_rp: string;
+    jumlah_void: string;
+    void_menunggu: string;
+  }>`
     SELECT
       (SELECT count(*) FROM pesanan WHERE sesi_kasir_id = ${sesiId}) AS jumlah_transaksi,
-      COALESCE(sum(CASE WHEN metode = 'TUNAI' THEN (CASE WHEN jenis = 'DIBALIK' THEN -nominal_rp ELSE nominal_rp END) END), 0)
+      COALESCE(sum(CASE WHEN b.metode = 'TUNAI' THEN (CASE WHEN b.jenis = 'DIBALIK' THEN -b.nominal_rp ELSE b.nominal_rp END) END), 0)
         AS tunai_rp,
-      COALESCE(sum(CASE WHEN metode <> 'TUNAI' AND jenis = 'PEMBAYARAN' AND status = 'MENUNGGU_VERIFIKASI' THEN nominal_rp END), 0)
-        AS non_tunai_rp
-    FROM pembayaran WHERE sesi_kasir_id = ${sesiId}`.execute(db);
+      COALESCE(sum(CASE WHEN b.metode <> 'TUNAI' AND b.jenis = 'PEMBAYARAN' AND b.status = 'MENUNGGU_VERIFIKASI'
+        AND NOT EXISTS (SELECT 1 FROM pembayaran r WHERE r.merujuk_id = b.id AND r.jenis = 'DIBALIK') THEN b.nominal_rp END), 0)
+        AS non_tunai_rp,
+      COALESCE(sum(CASE WHEN b.metode = 'TUNAI' AND b.jenis = 'DIBALIK' THEN b.nominal_rp END), 0) AS tunai_dikembalikan_rp,
+      (SELECT count(*) FROM pengajuan_void_kasir WHERE sesi_kasir_id = ${sesiId} AND status = 'DISETUJUI') AS jumlah_void,
+      (SELECT count(*) FROM pengajuan_void_kasir WHERE sesi_kasir_id = ${sesiId} AND status = 'MENUNGGU') AS void_menunggu
+    FROM pembayaran b WHERE b.sesi_kasir_id = ${sesiId}`.execute(db);
   const r = rows[0];
-  return { jumlahTransaksi: angka(r.jumlah_transaksi), tunaiMasukRp: angka(r.tunai_rp), nonTunaiMenungguRp: angka(r.non_tunai_rp) };
+  return {
+    jumlahTransaksi: angka(r.jumlah_transaksi),
+    tunaiMasukRp: angka(r.tunai_rp),
+    nonTunaiMenungguRp: angka(r.non_tunai_rp),
+    jumlahVoid: angka(r.jumlah_void),
+    tunaiDikembalikanRp: angka(r.tunai_dikembalikan_rp),
+    voidMenunggu: angka(r.void_menunggu),
+  };
 }
 
 async function bacaSesi(db: Db, saring: { id?: string; kasirDibuka?: string }): Promise<SesiKasir | null> {
@@ -502,6 +523,8 @@ export async function tutupKasir(
       if (sesi.kasir_id !== pelaku.id) throw buatGalat("AKSES_DITOLAK", "Tutup kasir dilakukan oleh kasir yang membukanya.");
       if (sesi.status !== "DIBUKA") throw buatGalat("SESI_KASIR_SUDAH_DITUTUP");
 
+      // N21: void yang belum diputuskan tidak bisa lagi disetujui setelah tutup kasir.
+      const voidKedaluwarsa = await kedaluwarsakanVoidSesi(trx, sesi.id, sekarang);
       const { tunaiMasukRp } = await ringkasanSesi(trx, sesi.id);
       const seharusnyaRp = angka(sesi.saldo_awal_rp) + tunaiMasukRp;
       const selisihRp = isi.uangFisikRp - seharusnyaRp;
@@ -533,7 +556,7 @@ export async function tutupKasir(
         tindakan: "KASIR_DITUTUP",
         jenisObjek: "SESI_KASIR",
         objekId: sesi.id,
-        dataSesudah: { uangFisikRp: isi.uangFisikRp, seharusnyaRp, selisihRp },
+        dataSesudah: { uangFisikRp: isi.uangFisikRp, seharusnyaRp, selisihRp, voidKedaluwarsa },
         alasan: isi.alasanSelisih,
         perangkat: opsi.perangkat ?? null,
       });

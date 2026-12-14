@@ -5,12 +5,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
+import androidx.navigation.navArgument
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.data.kasir.OrangKasir
 import id.desainajadulu.fitur.kasir.layar.LayarAntreanKasir
 import id.desainajadulu.fitur.kasir.layar.LayarKasir
+import id.desainajadulu.fitur.kasir.layar.LayarVoidKasir
+import id.desainajadulu.fitur.kasir.layar.PenggunaVoid
 import id.desainajadulu.internal.AplikasiDadTim
 import id.desainajadulu.internal.R
 
@@ -27,6 +31,12 @@ val PERAN_ANTREAN_KASIR =
         PeranInternal.KEPALA_PRODUKSI,
         PeranInternal.PRODUKSI
     )
+
+/**
+ * Peran yang boleh membuka layar void kasir (TASK-117, N21): kasir mengajukan, Manager dan Owner memutuskan.
+ * Sama dengan hak KSR LIHAT di server; siapa yang boleh mengajukan atau memutuskan tetap diputuskan server.
+ */
+val PERAN_VOID_KASIR = setOf(PeranInternal.OWNER, PeranInternal.MANAGER, PeranInternal.ADMIN)
 
 @Composable
 private fun RuteAntrean(pengguna: Pengguna, onPesan: (String) -> Unit, onKembali: (() -> Unit)?) {
@@ -49,8 +59,8 @@ fun NavGraphBuilder.layarProduksi(pengguna: Pengguna, peran: PeranInternal?, onP
 }
 
 /**
- * Menu Kasir: layar kasir (TASK-070, TASK-114) dan antrean yang dibuka dari kasir dengan tombol kembali (TASK-116).
- * Tombol antrean di kasir hanya muncul untuk [PERAN_ANTREAN_KASIR].
+ * Menu Kasir: layar kasir (TASK-070, TASK-114), antrean yang dibuka dari kasir dengan tombol kembali (TASK-116), dan
+ * layar void (TASK-117). Tombol antrean hanya untuk [PERAN_ANTREAN_KASIR]; tombol void hanya untuk [PERAN_VOID_KASIR].
  */
 fun NavGraphBuilder.grafKasir(
     pengendali: NavHostController,
@@ -59,6 +69,7 @@ fun NavGraphBuilder.grafKasir(
     onPesan: (String) -> Unit
 ) = navigation(startDestination = Rute.KASIR, route = Rute.GRAF_KASIR) {
     val bolehAntrean = peran in PERAN_ANTREAN_KASIR
+    val bolehVoid = peran in PERAN_VOID_KASIR
     composable(Rute.KASIR) {
         val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
         LayarKasir(
@@ -66,8 +77,30 @@ fun NavGraphBuilder.grafKasir(
             namaKasir = pengguna.nama,
             repositori = aplikasi?.pabrikRepositori?.kasir(),
             repositoriPelanggan = aplikasi?.pabrikRepositori?.pelanggan(),
-            onBukaAntrean = if (bolehAntrean) ({ pengendali.navigate(Rute.ANTREAN_KASIR) }) else null
+            onBukaAntrean = if (bolehAntrean) ({ pengendali.navigate(Rute.ANTREAN_KASIR) }) else null,
+            onBukaVoid = if (bolehVoid) ({ sesiId -> pengendali.navigate(Rute.voidKasir(sesiId)) }) else null
         )
+    }
+    composable(
+        Rute.VOID_KASIR,
+        arguments = listOf(
+            navArgument(Rute.ARG_SESI) {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            }
+        )
+    ) { entri ->
+        DijagaPeran(bolehVoid, R.string.akses_void, R.string.menu_kasir) {
+            val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+            LayarVoidKasir(
+                sesiId = entri.arguments?.getString(Rute.ARG_SESI),
+                pengguna = PenggunaVoid(OrangKasir(pengguna.id, pengguna.nama), pengguna.peran),
+                onPesan = onPesan,
+                onKembali = { if (entri.lifecycle.currentState == Lifecycle.State.RESUMED) pengendali.popBackStack() },
+                repositori = aplikasi?.pabrikRepositori?.voidKasir()
+            )
+        }
     }
     composable(Rute.ANTREAN_KASIR) { entri ->
         DijagaPeran(bolehAntrean, R.string.akses_antrean, R.string.menu_produksi) {

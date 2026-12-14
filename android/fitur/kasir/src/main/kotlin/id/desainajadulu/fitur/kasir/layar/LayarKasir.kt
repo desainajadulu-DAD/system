@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -66,6 +67,7 @@ fun LayarKasir(
     repositori: KasirRepository? = null,
     repositoriPelanggan: PelangganRepository? = null,
     onBukaAntrean: (() -> Unit)? = null,
+    onBukaVoid: ((sesiId: String?) -> Unit)? = null,
     model: KasirViewModel = modelKasir(repositori, repositoriPelanggan)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
@@ -75,9 +77,17 @@ fun LayarKasir(
     PemberitahuanGalat(keadaan.galat, onPesan, onDitampilkan = model.sambungan::galatDitampilkan)
     val alasanBelumBisaTutup = stringResource(R.string.kasir_tutup_alasan_keranjang)
     val onTutupKasir = { if (!model.tutup.mulai()) onPesan(alasanBelumBisaTutup) }
+    // Kembali dari layar void: ringkasan sesi (void disetujui, tunai dikembalikan) diambil ulang dari server.
+    LifecycleResumeEffect(model) {
+        model.sambungan.segarkanSesi()
+        onPauseOrDispose { }
+    }
 
     CompositionLocalProvider(LocalKasirResmi provides keadaan.tersambungServer) {
-        IsiLayarKasir(IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir, onBukaAntrean), modifier)
+        IsiLayarKasir(
+            IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir, onBukaAntrean, onBukaVoid),
+            modifier
+        )
     }
 }
 
@@ -98,7 +108,8 @@ private fun IsiLayarKasir(isi: IsiKasir, modifier: Modifier) {
                 BagianBukaKasir(
                     onBuka = model::bukaKasir,
                     modifier = Modifier.fillMaxSize(),
-                    memproses = keadaan.memproses
+                    memproses = keadaan.memproses,
+                    onBukaVoid = isi.onBukaVoid?.let { buka -> { buka(null) } }
                 )
             keadaan.tutup != null -> BagianTutupKasir(keadaan, model.tutup)
             else ->
@@ -160,7 +171,9 @@ internal class IsiKasir(
     val namaKasir: String?,
     val onPesan: (String) -> Unit,
     val onTutupKasir: () -> Unit,
-    val onBukaAntrean: (() -> Unit)? = null
+    val onBukaAntrean: (() -> Unit)? = null,
+    /** Layar void (TASK-117) untuk sesi yang sedang dibuka, atau `null` (persetujuan saja) bila kasir belum dibuka. */
+    val onBukaVoid: ((String?) -> Unit)? = null
 )
 
 @Composable

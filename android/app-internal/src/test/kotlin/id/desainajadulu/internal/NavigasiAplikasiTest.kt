@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -24,6 +25,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+
+private const val WAKTU_TUNGGU_MS = 5_000L
 
 @RunWith(RobolectricTestRunner::class)
 class NavigasiAplikasiTest {
@@ -75,6 +78,22 @@ class NavigasiAplikasiTest {
         aturanCompose.onNode(itemMenu("Produksi")).performClick()
         aturanCompose.waitForIdle()
         aturanCompose.onNodeWithText("Antrean kasir").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Manager membuka persetujuan void dari kasir lalu kembali`() {
+        // TASK-117, N21: Manager memutuskan void tanpa membuka kasir.
+        pasang("MANAGER")
+        aturanCompose.onNode(itemMenu("Kasir")).performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Persetujuan void")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("Persetujuan void").performScrollTo().performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("PSN-2026-00011").assertIsDisplayed()
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Persetujuan void").assertIsDisplayed()
     }
 
     @Test

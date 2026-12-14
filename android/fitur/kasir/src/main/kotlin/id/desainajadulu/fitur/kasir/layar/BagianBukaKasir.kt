@@ -24,6 +24,7 @@ import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.KolomRupiah
 import id.desainajadulu.core.desain.komponen.MerekDad
+import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 
@@ -31,7 +32,12 @@ private val LEBAR_MAKSIMAL_FORMULIR = 480.dp
 
 /** Buka kasir dengan saldo awal hasil hitung (KSR-01). Tanpa kasir dibuka tidak ada transaksi tunai. */
 @Composable
-fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier, memproses: Boolean = false) {
+fun BagianBukaKasir(
+    onBuka: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+    memproses: Boolean = false,
+    onBukaVoid: (() -> Unit)? = null
+) {
     var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
     Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         KartuDad(modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_FORMULIR).padding(TokenDad.Jarak.j4)) {
@@ -65,6 +71,14 @@ fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier, mempr
                 alasanNonaktif = stringResource(R.string.kasir_buka_alasan),
                 modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j4)
             )
+            // Manager dan Owner memutuskan void tanpa harus membuka kasir (TASK-117, N21).
+            onBukaVoid?.let {
+                TombolKedua(
+                    teks = stringResource(R.string.kasir_persetujuan_void),
+                    onKlik = it,
+                    modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j2)
+                )
+            }
         }
     }
 }

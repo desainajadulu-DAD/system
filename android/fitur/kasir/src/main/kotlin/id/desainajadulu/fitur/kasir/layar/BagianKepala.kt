@@ -158,7 +158,8 @@ internal fun SpandukKasir(
     jumlahTransaksi: Int,
     lebar: Boolean,
     onTutupKasir: () -> Unit,
-    onBukaAntrean: (() -> Unit)? = null
+    onBukaAntrean: (() -> Unit)? = null,
+    onBukaVoid: (() -> Unit)? = null
 ) {
     val warna = warnaMerekKasir()
     Box(
@@ -197,7 +198,7 @@ internal fun SpandukKasir(
                     fontWeight = FontWeight.Bold,
                     color = warna.teks
                 )
-                BarisTombolSpanduk(warna, onTutupKasir, onBukaAntrean)
+                BarisTombolSpanduk(warna, onTutupKasir, onBukaAntrean, onBukaVoid)
             }
             Box(Modifier.size(TokenDad.Jarak.j4))
             TandaLogoDad(
@@ -230,7 +231,12 @@ private const val ALFA_PIL = 0.16f
 /** Tombol pil putih di spanduk untuk masuk ke tutup kasir (KSR-06). */
 /** Tutup kasir dan, bila peran boleh, buka antrean pesanan (TASK-116). Baris turun ke bawah bila layar sempit. */
 @Composable
-private fun BarisTombolSpanduk(warna: WarnaMerekKasir, onTutupKasir: () -> Unit, onBukaAntrean: (() -> Unit)?) {
+private fun BarisTombolSpanduk(
+    warna: WarnaMerekKasir,
+    onTutupKasir: () -> Unit,
+    onBukaAntrean: (() -> Unit)?,
+    onBukaVoid: (() -> Unit)?
+) {
     FlowRow(
         modifier = Modifier.padding(top = TokenDad.Jarak.j2),
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
@@ -250,6 +256,10 @@ private fun BarisTombolSpanduk(warna: WarnaMerekKasir, onTutupKasir: () -> Unit,
                 stringResource(R.string.kasir_buka_antrean),
                 it
             )
+        }
+        // Void transaksi sesi ini dan persetujuannya (TASK-117).
+        onBukaVoid?.let {
+            TombolSpanduk(warna, R.drawable.kasir_ikon_kunci, stringResource(R.string.kasir_buka_void), it)
         }
     }
 }
