@@ -2,21 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
-import { ChipStatus } from "@/komponen/Kartu";
+import { ChipStatus, Lencana } from "@/komponen/Kartu";
+import { LayarGalat } from "@/komponen/KeadaanLayar";
 import { LembarSamping, TautanLembar } from "@/komponen/LembarSamping";
-import { Paginasi, Tabel, type KolomTabel } from "@/komponen/Tabel";
+import { Tabel, type KolomTabel } from "@/komponen/Tabel";
+import { teksRupiah } from "@/komponen/format-rupiah";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
-import { cariPesananContoh, LABEL_JALUR, PESANAN_CONTOH } from "./_data/pesanan-contoh";
-import {
-  bacaSaringan,
-  terapkanSaringan,
-  tulisQuery,
-  ubahSaringan,
-  type KolomUrut,
-  type ParameterUrl,
-  type SaringanPesanan,
-} from "./_data/saringan-pesanan";
+import { wajibPelaku } from "../_umum/pelaku";
+import { LABEL_JALUR_PESANAN } from "./_data/label-pesanan";
+import { repositoriPesanan } from "./_data/repositori-pesanan";
+import { adaSaringan, bacaSaringan, keKueri, tulisQuery, ubahSaringan, type ParameterUrl, type SaringanPesanan } from "./_data/saringan-pesanan";
 import { FormSaringPesanan } from "./FormSaringPesanan";
 import { hariIniWib, RincianPesanan, Tenggat } from "./RincianPesanan";
 import gaya from "./pesanan.module.css";
@@ -25,106 +21,97 @@ export const metadata: Metadata = { title: "Pesanan · Sistem DAD" };
 
 type PropsHalaman = { searchParams: Promise<ParameterUrl> };
 
-const KOLOM_MEMUAT: KolomTabel[] = ["Nomor", "Pelanggan", "Produk", "Jalur", "Status", "Tenggat", "Aksi"].map((judul) => ({
-  kunci: judul,
-  judul,
-}));
+const JUDUL_KOLOM = ["Nomor", "Judul dan pelanggan", "Jalur", "Status", "Tenggat", "Penanggung jawab"];
+const KOLOM_MEMUAT: KolomTabel[] = [...JUDUL_KOLOM, "Aksi"].map((judul) => ({ kunci: judul, judul }));
 
 const alamat = (saringan: SaringanPesanan): string => `/pesanan${tulisQuery(saringan)}`;
 
-/** Kolom yang bisa diurutkan; mengetuk kolom aktif membalik arah. */
-function kolomUrut(saringan: SaringanPesanan, kunci: KolomUrut, judul: string): KolomTabel {
-  const aktif = saringan.urut === kunci;
-  const arahBaru = aktif && saringan.arah === "naik" ? "turun" : "naik";
-  return {
-    kunci,
-    judul,
-    urut: {
-      href: alamat(ubahSaringan(saringan, { urut: kunci, arah: arahBaru })),
-      arah: aktif ? (saringan.arah === "naik" ? "ascending" : "descending") : "none",
-    },
-  };
+function alamatLembar(saringan: SaringanPesanan, id: string): string {
+  const dasar = alamat(saringan);
+  return `${dasar}${dasar.includes("?") ? "&" : "?"}lembar=${encodeURIComponent(id)}`;
 }
 
 async function IsiPesanan({ searchParams }: PropsHalaman): Promise<ReactNode> {
-  const parameter = await searchParams;
+  const [parameter, pelaku, hariIni] = await Promise.all([searchParams, wajibPelaku(), hariIniWib()]);
   const saringan = bacaSaringan(parameter);
-  const hasil = terapkanSaringan(PESANAN_CONTOH, saringan);
-  const hariIni = await hariIniWib();
-  const nomorLembar = typeof parameter.lembar === "string" ? parameter.lembar : undefined;
-  const pesananLembar = nomorLembar === undefined ? undefined : cariPesananContoh(nomorLembar);
-  const adaSaringan = saringan.status !== null || saringan.jalur !== null || saringan.cari !== "";
-
-  const kolom: KolomTabel[] = [
-    kolomUrut(saringan, "nomor", "Nomor"),
-    kolomUrut(saringan, "pelanggan", "Pelanggan"),
-    { kunci: "produk", judul: "Produk" },
-    { kunci: "jalur", judul: "Jalur" },
-    { kunci: "status", judul: "Status" },
-    kolomUrut(saringan, "tenggat", "Tenggat"),
-    { kunci: "aksi", judul: "Aksi" },
-  ];
+  const hasil = await repositoriPesanan().daftar(pelaku, keKueri(saringan));
+  if (!hasil.ok) return <LayarGalat judul="Daftar pesanan gagal dimuat" penjelasan={hasil.galat.pesan} />;
+  const { pesanan, kursorBerikutnya, pilihanPenanggungJawab } = hasil.data;
+  const lihatUang = pesanan.some((p) => p.pembayaran !== null);
+  const idLembar = typeof parameter.lembar === "string" ? parameter.lembar : undefined;
+  const pesananLembar = idLembar === undefined ? undefined : pesanan.find((p) => p.id === idLembar);
+  const tersaring = adaSaringan(saringan);
+  const kolom: KolomTabel[] = [...JUDUL_KOLOM, ...(lihatUang ? ["Sisa tagihan"] : []), "Aksi"].map((judul) => ({ kunci: judul, judul }));
 
   return (
     <>
       {/* Kunci dari alamat: formulir dibuat ulang saat tombol kembali mengubah saringan, jadi isinya ikut pulih. */}
-      <FormSaringPesanan key={tulisQuery(saringan)} saringan={saringan} />
+      <FormSaringPesanan key={tulisQuery(saringan)} saringan={saringan} pilihanPenanggungJawab={pilihanPenanggungJawab} />
+      <p className={gaya.samar} role="status">
+        {pesanan.length} pesanan{tersaring ? " cocok" : ""}
+        {saringan.kursor === null ? "" : " di halaman ini"}
+      </p>
       <Tabel
         keterangan="Daftar pesanan"
         kolom={kolom}
-        keadaan={hasil.total === 0 ? "kosong" : "normal"}
+        keadaan={pesanan.length === 0 ? "kosong" : "normal"}
         kosong={{
-          judul: adaSaringan ? "Tidak ada pesanan yang cocok" : "Belum ada pesanan",
-          penjelasan: adaSaringan
+          judul: tersaring ? "Tidak ada pesanan yang cocok" : "Belum ada pesanan berjalan",
+          penjelasan: tersaring
             ? "Ubah atau hapus saringan untuk melihat pesanan lain."
-            : "Pesanan dibuat dari penawaran yang disetujui atau dari kasir.",
-          aksi: adaSaringan ? <Link href="/pesanan">Hapus semua saringan</Link> : undefined,
+            : "Pesanan dibuat dari penawaran yang sudah disetujui pelanggan.",
+          aksi: tersaring ? <Link href="/pesanan">Hapus semua saringan</Link> : undefined,
         }}
       >
-        {hasil.baris.map((p) => (
-          <tr key={p.nomor}>
+        {pesanan.map((p) => (
+          <tr key={p.id} className={p.terlambat ? gaya.barisTerlambat : undefined}>
             <td>
-              <Link href={`/pesanan/${p.nomor}`} className={gaya.nomor} data-testid="tautan-detail">
+              <Link href={`/pesanan/${encodeURIComponent(p.id)}`} className={gaya.nomor} data-testid="tautan-detail">
                 {p.nomor}
               </Link>
+              {p.demo ? <span className={gaya.samar}> (DEMO)</span> : null}
             </td>
-            <td>{p.pelanggan}</td>
-            <td>{p.produk}</td>
-            <td data-testid="sel-jalur">{LABEL_JALUR[p.jalur]}</td>
+            <td>
+              <span className={gaya.judulBaris}>{p.judul}</span>
+              <span className={gaya.baris2}>{p.pelanggan.nama}</span>
+            </td>
+            <td data-testid="sel-jalur">
+              <span className={gaya.lencanaJalur}>{LABEL_JALUR_PESANAN[p.jalur]}</span>
+            </td>
             <td>
               <ChipStatus status={p.status} />
             </td>
             <td>
-              <Tenggat pesanan={p} hariIni={hariIni} />
+              <Tenggat tenggat={p.tenggat} terlambat={p.terlambat} hariIni={hariIni} />
             </td>
+            <td className={p.penanggungJawab === null ? gaya.samar : undefined}>{p.penanggungJawab?.nama ?? "Belum ditentukan"}</td>
+            {lihatUang ? (
+              <td className={gaya.angka}>
+                {p.pembayaran === null ? "–" : teksRupiah(p.pembayaran.sisaRp)}{" "}
+                {p.pembayaran !== null && !p.pembayaran.dpTerverifikasi ? <Lencana warna="menunggu">DP belum</Lencana> : null}
+              </td>
+            ) : null}
             <td>
-              <TautanLembar
-                href={`${alamat(saringan)}${tulisQuery(saringan) === "" ? "?" : "&"}lembar=${encodeURIComponent(p.nomor)}`}
-                className={gaya.lihatCepat}
-                aria-label={`Lihat cepat ${p.nomor}`}
-                title="Lihat cepat"
-              >
+              <TautanLembar href={alamatLembar(saringan, p.id)} className={gaya.lihatCepat} aria-label={`Lihat cepat ${p.nomor}`} title="Lihat cepat">
                 <Ikon nama="titikTiga" ukuran={20} />
               </TautanLembar>
             </td>
           </tr>
         ))}
       </Tabel>
-      <Paginasi
-        halaman={hasil.halaman}
-        jumlahHalaman={hasil.jumlahHalaman}
-        total={hasil.total}
-        satuan="pesanan"
-        hrefSebelumnya={hasil.halaman > 1 ? alamat(ubahSaringan(saringan, { halaman: hasil.halaman - 1 })) : null}
-        hrefBerikutnya={
-          hasil.halaman < hasil.jumlahHalaman ? alamat(ubahSaringan(saringan, { halaman: hasil.halaman + 1 })) : null
-        }
-      />
+      {saringan.kursor !== null || kursorBerikutnya !== null ? (
+        <nav aria-label="Halaman pesanan" className={gaya.halaman}>
+          {saringan.kursor !== null ? <Link href={alamat(ubahSaringan(saringan, { kursor: null }))}>Ke halaman pertama</Link> : <span />}
+          {kursorBerikutnya !== null ? (
+            <Link href={alamat(ubahSaringan(saringan, { kursor: kursorBerikutnya }))}>Halaman berikutnya</Link>
+          ) : null}
+        </nav>
+      ) : null}
       {pesananLembar !== undefined ? (
-        <LembarSamping key={pesananLembar.nomor} judul={`Ringkasan pesanan ${pesananLembar.nomor}`} hrefTutup={alamat(saringan)}>
+        <LembarSamping key={pesananLembar.id} judul={`Ringkasan pesanan ${pesananLembar.nomor}`} hrefTutup={alamat(saringan)}>
           <RincianPesanan pesanan={pesananLembar} hariIni={hariIni} />
           <p className={gaya.aksiLembar}>
-            <Link href={`/pesanan/${pesananLembar.nomor}`} className={gaya.nomor}>
+            <Link href={`/pesanan/${encodeURIComponent(pesananLembar.id)}`} className={gaya.nomor}>
               Buka detail pesanan
             </Link>
           </p>
@@ -135,13 +122,13 @@ async function IsiPesanan({ searchParams }: PropsHalaman): Promise<ReactNode> {
 }
 
 /**
- * Daftar pesanan (kerangka TASK-008) dengan data contoh. Saringan, kata cari, urutan, halaman,
- * dan lembar samping yang terbuka semuanya ada di URL (WEB-02, WEB-03).
+ * Daftar pesanan (F-034; PSN-05, PSN-09; TASK-042a). Saringan, kata cari, halaman, dan lembar samping yang
+ * terbuka semuanya ada di URL (WEB-02, WEB-03). Urutan dari server: terbaru diubah lebih dulu.
  */
 export default function HalamanPesanan({ searchParams }: PropsHalaman): ReactNode {
   return (
     <>
-      <KepalaHalaman judul="Pesanan" keterangan="Data contoh. Pesanan asli tersambung setelah modul Pesanan dibuat." />
+      <KepalaHalaman judul="Pesanan" keterangan="Pesanan dua jalur: Cetak, Proyek, dan gabungan." />
       <Suspense fallback={<Tabel keterangan="Daftar pesanan" kolom={KOLOM_MEMUAT} keadaan="memuat" />}>
         <JagaAkses kode="pesanan">
           <IsiPesanan searchParams={searchParams} />

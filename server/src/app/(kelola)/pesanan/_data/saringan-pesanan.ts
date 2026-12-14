@@ -1,21 +1,24 @@
 import { adalahStatusPesanan, type StatusPesanan } from "@/komponen/status-pesanan";
-import type { JalurPesanan, PesananContoh } from "./pesanan-contoh";
+import type { KueriDaftarPesanan } from "@/kontrak/pesanan/kontrak";
 
 /**
- * Saringan tabel pesanan yang disimpan di URL (WEB-02, WEB-03).
+ * Saringan tabel pesanan yang disimpan di URL (WEB-02, WEB-03; saringan PSN-09).
  * URL adalah satu-satunya sumber keadaan, sehingga tombol kembali dan muat ulang browser
- * memulihkan saringan, kata cari, urutan, dan halaman tanpa penyimpanan tambahan.
+ * memulihkan saringan, kata cari, dan halaman (kursor) tanpa penyimpanan tambahan.
  */
-export type KolomUrut = "tenggat" | "nomor" | "pelanggan";
-export type ArahUrut = "naik" | "turun";
+export type JalurSaring = "CETAK" | "PROYEK" | "GABUNGAN";
+export type TenggatSaring = "HARI_INI" | "TUJUH_HARI";
 
 export interface SaringanPesanan {
   status: StatusPesanan | null;
-  jalur: JalurPesanan | null;
+  jalur: JalurSaring | null;
+  /** Id staf, atau `SAYA`. */
+  penanggungJawab: string | null;
+  tenggat: TenggatSaring | null;
+  terlambat: boolean;
   cari: string;
-  urut: KolomUrut;
-  arah: ArahUrut;
-  halaman: number;
+  /** Kursor halaman dari server; `null` untuk halaman pertama. */
+  kursor: string | null;
 }
 
 export type ParameterUrl = Record<string, string | string[] | undefined>;
@@ -23,16 +26,16 @@ export type ParameterUrl = Record<string, string | string[] | undefined>;
 export const SARINGAN_BAWAAN: SaringanPesanan = {
   status: null,
   jalur: null,
+  penanggungJawab: null,
+  tenggat: null,
+  terlambat: false,
   cari: "",
-  urut: "tenggat",
-  arah: "naik",
-  halaman: 1,
+  kursor: null,
 };
 
-export const UKURAN_HALAMAN = 10;
 const PANJANG_CARI_MAKSIMAL = 100;
-const KOLOM_URUT: readonly KolomUrut[] = ["tenggat", "nomor", "pelanggan"];
-const POLA_HALAMAN = /^[1-9]\d{0,5}$/;
+const POLA_PENANGGUNG_JAWAB = /^[\w-]{1,64}$/;
+const POLA_KURSOR = /^[\w-]{1,200}$/;
 
 function ambil(parameter: ParameterUrl, kunci: string): string | undefined {
   const nilai = parameter[kunci];
@@ -43,15 +46,17 @@ function ambil(parameter: ParameterUrl, kunci: string): string | undefined {
 export function bacaSaringan(parameter: ParameterUrl): SaringanPesanan {
   const status = ambil(parameter, "status") ?? "";
   const jalur = ambil(parameter, "jalur");
-  const urut = ambil(parameter, "urut") ?? "";
-  const halaman = ambil(parameter, "halaman") ?? "";
+  const pj = ambil(parameter, "pj") ?? "";
+  const tenggat = ambil(parameter, "tenggat");
+  const kursor = ambil(parameter, "kursor") ?? "";
   return {
     status: adalahStatusPesanan(status) ? status : null,
-    jalur: jalur === "CETAK" || jalur === "PROYEK" ? jalur : null,
+    jalur: jalur === "CETAK" || jalur === "PROYEK" || jalur === "GABUNGAN" ? jalur : null,
+    penanggungJawab: POLA_PENANGGUNG_JAWAB.test(pj) ? pj : null,
+    tenggat: tenggat === "HARI_INI" || tenggat === "TUJUH_HARI" ? tenggat : null,
+    terlambat: ambil(parameter, "terlambat") === "ya",
     cari: (ambil(parameter, "cari") ?? "").trim().slice(0, PANJANG_CARI_MAKSIMAL),
-    urut: (KOLOM_URUT as readonly string[]).includes(urut) ? (urut as KolomUrut) : SARINGAN_BAWAAN.urut,
-    arah: ambil(parameter, "arah") === "turun" ? "turun" : "naik",
-    halaman: POLA_HALAMAN.test(halaman) ? Number(halaman) : 1,
+    kursor: POLA_KURSOR.test(kursor) ? kursor : null,
   };
 }
 
@@ -60,53 +65,35 @@ export function tulisQuery(saringan: SaringanPesanan): string {
   const query = new URLSearchParams();
   if (saringan.status !== null) query.set("status", saringan.status);
   if (saringan.jalur !== null) query.set("jalur", saringan.jalur);
+  if (saringan.penanggungJawab !== null) query.set("pj", saringan.penanggungJawab);
+  if (saringan.tenggat !== null) query.set("tenggat", saringan.tenggat);
+  if (saringan.terlambat) query.set("terlambat", "ya");
   if (saringan.cari !== "") query.set("cari", saringan.cari);
-  if (saringan.urut !== SARINGAN_BAWAAN.urut) query.set("urut", saringan.urut);
-  if (saringan.arah !== SARINGAN_BAWAAN.arah) query.set("arah", saringan.arah);
-  if (saringan.halaman !== 1) query.set("halaman", String(saringan.halaman));
+  if (saringan.kursor !== null) query.set("kursor", saringan.kursor);
   const teks = query.toString();
   return teks === "" ? "" : `?${teks}`;
 }
 
-/** Mengubah sebagian saringan. Selain pindah halaman, perubahan apa pun kembali ke halaman 1. */
+/** Mengubah sebagian saringan. Selain pindah halaman, perubahan apa pun kembali ke halaman pertama. */
 export function ubahSaringan(saringan: SaringanPesanan, perubahan: Partial<SaringanPesanan>): SaringanPesanan {
-  const pindahHalamanSaja = Object.keys(perubahan).every((kunci) => kunci === "halaman");
-  return { ...saringan, ...perubahan, halaman: pindahHalamanSaja ? (perubahan.halaman ?? saringan.halaman) : 1 };
+  const pindahHalamanSaja = Object.keys(perubahan).every((kunci) => kunci === "kursor");
+  return { ...saringan, ...perubahan, kursor: pindahHalamanSaja ? (perubahan.kursor ?? null) : null };
 }
 
-export interface HasilSaringan {
-  baris: PesananContoh[];
-  total: number;
-  /** Halaman setelah dijepit ke jangkauan yang ada. */
-  halaman: number;
-  jumlahHalaman: number;
+/** `true` bila ada saringan selain halaman. */
+export function adaSaringan(saringan: SaringanPesanan): boolean {
+  return tulisQuery({ ...saringan, kursor: null }) !== "";
 }
 
-const pembanding = new Intl.Collator("id", { sensitivity: "base", numeric: true });
-
-/** Menyaring, mengurutkan, dan membagi halaman tanpa mengubah data asal. */
-export function terapkanSaringan(
-  data: readonly PesananContoh[],
-  saringan: SaringanPesanan,
-  ukuranHalaman: number = UKURAN_HALAMAN,
-): HasilSaringan {
-  const cari = saringan.cari.toLocaleLowerCase("id");
-  const tersaring = data.filter(
-    (p) =>
-      (saringan.status === null || p.status === saringan.status) &&
-      (saringan.jalur === null || p.jalur === saringan.jalur) &&
-      (cari === "" ||
-        p.nomor.toLocaleLowerCase("id").includes(cari) ||
-        p.pelanggan.toLocaleLowerCase("id").includes(cari)),
-  );
-  const arah = saringan.arah === "naik" ? 1 : -1;
-  const kolom = saringan.urut;
-  // Urutan kedua memakai nomor agar baris dengan nilai sama tetap stabil di setiap muat ulang.
-  const terurut = tersaring.toSorted(
-    (a, b) => arah * (pembanding.compare(a[kolom], b[kolom]) || pembanding.compare(a.nomor, b.nomor)),
-  );
-  const jumlahHalaman = Math.max(1, Math.ceil(terurut.length / ukuranHalaman));
-  const halaman = Math.min(saringan.halaman, jumlahHalaman);
-  const mulai = (halaman - 1) * ukuranHalaman;
-  return { baris: terurut.slice(mulai, mulai + ukuranHalaman), total: terurut.length, halaman, jumlahHalaman };
+/** Kueri kontrak `daftarPesanan` dari saringan layar. */
+export function keKueri(saringan: SaringanPesanan): KueriDaftarPesanan {
+  return {
+    ...(saringan.status === null ? {} : { status: saringan.status }),
+    ...(saringan.jalur === null ? {} : { jalur: saringan.jalur }),
+    ...(saringan.penanggungJawab === null ? {} : { penanggungJawab: saringan.penanggungJawab }),
+    ...(saringan.tenggat === null ? {} : { tenggat: saringan.tenggat }),
+    ...(saringan.terlambat ? { terlambat: "ya" as const } : {}),
+    ...(saringan.cari === "" ? {} : { cari: saringan.cari }),
+    ...(saringan.kursor === null ? {} : { kursor: saringan.kursor }),
+  };
 }
