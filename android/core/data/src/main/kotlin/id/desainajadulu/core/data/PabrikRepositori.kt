@@ -36,6 +36,10 @@ import id.desainajadulu.core.data.penawaran.ApiPenawaranRepository
 import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.LayananPenawaranApi
 import id.desainajadulu.core.data.penawaran.PenawaranRepository
+import id.desainajadulu.core.data.pesanan.ApiPesananRepository
+import id.desainajadulu.core.data.pesanan.FakePesananRepository
+import id.desainajadulu.core.data.pesanan.LayananPesananApi
+import id.desainajadulu.core.data.pesanan.PesananRepository
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.core.jaringan.PencegatSesi
@@ -105,6 +109,15 @@ class PabrikRepositori(
     fun penawaran(): PenawaranRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> penawaranContoh
         SumberData.API -> ApiPenawaranRepository(retrofit.create(LayananPenawaranApi::class.java))
+    }
+
+    // Repositori palsu pesanan menyimpan perubahan status dan catatan di memori; satu salinan untuk semua layar.
+    private val pesananContoh: PesananRepository by lazy { FakePesananRepository(pembacaContoh) }
+
+    /** Pesanan staf: daftar PSN-09, detail, ubah status, dan catatan (TASK-040; dipenuhi server di TASK-034). */
+    fun pesanan(): PesananRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> pesananContoh
+        SumberData.API -> ApiPesananRepository(retrofit.create(LayananPesananApi::class.java))
     }
 
     /**
