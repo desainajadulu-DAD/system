@@ -13,7 +13,6 @@ import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
 import type { DataKop } from "@/modul/dokumen/pdf";
 import { bacaKop } from "@/modul/dokumen/penawaran-pdf";
 import { bacaPenawaranPelanggan, klienDariHeader } from "@/modul/tautan/penawaran";
-import logo from "@/modul/dokumen/aset/logo-dad.png";
 import { GalatAplikasi } from "@/umum/galat";
 import gaya from "../penawaran.module.css";
 import { PanelKeputusan } from "./PanelKeputusan";
@@ -72,7 +71,7 @@ function Kepala({ alamatPdf }: { alamatPdf: string }): ReactNode {
   return (
     <header className={gaya.kepala}>
       <div className={gaya.merek}>
-        <Image src={logo} alt="" width={40} height={40} preload />
+        <Image src="/logo-dad.png" alt="" width={40} height={40} preload />
         <div>
           <strong>Desain Aja Dulu</strong>
           <span>Print &amp; Signage</span>
