@@ -7,7 +7,7 @@ import { KepalaHalaman } from "../_umum/KepalaHalaman";
 import { cariModul, DAFTAR_MODUL } from "../_umum/menu-peran";
 
 /** Modul yang sudah punya layar sendiri tidak dibuat dari kerangka umum ini. */
-const PUNYA_LAYAR_SENDIRI = new Set(["beranda", "asisten", "pesanan", "pelanggan", "pengguna", "pengaturan", "persetujuan"]);
+const PUNYA_LAYAR_SENDIRI = new Set(["beranda", "asisten", "kasir", "pesanan", "pelanggan", "pengguna", "pengaturan", "persetujuan"]);
 
 export function generateStaticParams(): { modul: string }[] {
   return DAFTAR_MODUL.filter((m) => !PUNYA_LAYAR_SENDIRI.has(m.kode)).map((m) => ({ modul: m.kode }));

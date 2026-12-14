@@ -1,0 +1,127 @@
+/* Laporan harian kasir (TASK-119). Token warna, huruf, dan jarak dari src/gaya/token.css. */
+
+.tautanTombol {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-5);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: none;
+  color: var(--dad-warna-primary);
+  font: inherit;
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tautanTombol:focus-visible,
+.isianTanggal:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.isianTanggal {
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-lowest);
+  color: var(--dad-warna-on-surface);
+  font: inherit;
+}
+
+.ringkasanAngka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--dad-jarak-4);
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.angkaBesar {
+  display: block;
+  font-size: var(--dad-huruf-angka-penting-ukuran);
+  line-height: var(--dad-huruf-angka-penting-tinggi-baris);
+  font-weight: var(--dad-huruf-angka-penting-tebal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.keterangan {
+  display: block;
+  margin-top: var(--dad-jarak-1);
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  line-height: var(--dad-huruf-keterangan-tinggi-baris);
+}
+
+/* Selisih kurang memakai warna galat; teksnya tetap menyebut "Kurang" agar tidak bergantung pada warna. */
+.kurang {
+  color: var(--dad-warna-error);
+}
+
+.bilahKomposisi {
+  display: flex;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-high);
+}
+
+.bilahKomposisi > span {
+  display: block;
+  height: 100%;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dad-jarak-2) var(--dad-jarak-5);
+  margin: var(--dad-jarak-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+}
+
+.titik {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.warnaTUNAI {
+  background: var(--dad-warna-primary);
+}
+
+.warnaQRIS {
+  background: var(--dad-warna-secondary);
+}
+
+.warnaTRANSFER {
+  background: var(--dad-warna-tertiary);
+}
+
+.bagian {
+  margin-top: var(--dad-jarak-6);
+}
+
+.tanpaPatah {
+  white-space: nowrap;
+}
+
+.formTanggal {
+  align-items: center;
+  margin-bottom: var(--dad-jarak-5);
+}
+
+.labelTanggal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dad-jarak-2);
+}
