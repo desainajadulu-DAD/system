@@ -44,8 +44,9 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
-/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0028) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
+/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0029) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
 async function mundurkanMigrasiMaster(): Promise<void> {
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0029_pengaturan_kanal"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0028_tabel_penawaran"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0027_tabel_inquiry_survei"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0026_tabel_kejadian"]);
@@ -166,7 +167,7 @@ describe("0010 data awal pengaturan", () => {
     await jalankanMigrasiSampaiTerbaru(db);
     const { rows } = await sql<{ kunci: string; nilai_awal_angka: string | null }>`
       SELECT kunci, nilai_awal_angka FROM pengaturan ORDER BY urutan`.execute(db);
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(13);
     expect(rows.find((r) => r.kunci === "dp_persen")?.nilai_awal_angka).toBe("5000");
   });
 });

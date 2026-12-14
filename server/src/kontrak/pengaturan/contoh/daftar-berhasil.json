@@ -131,6 +131,58 @@
       "diubahOleh": null,
       "diubahPada": null,
       "terjadwal": null
+    },
+    {
+      "kunci": "kanal_alamat",
+      "label": "Alamat usaha",
+      "kelompok": "Kanal dan kontak",
+      "keterangan": "Alamat yang dicantumkan di kop penawaran, invoice, kuitansi, dan struk.",
+      "jenis": "teks",
+      "nilai": "Jl. P. Sumatera Lk 02, Kel. Tualang, Kec. Padang Hulu, Kota Tebing Tinggi 20624",
+      "sumber": "Situs desainajadulu.com (J1 terbuka)",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "kanal_whatsapp",
+      "label": "WhatsApp usaha",
+      "kelompok": "Kanal dan kontak",
+      "keterangan": "Nomor WhatsApp resmi di kop dokumen.",
+      "jenis": "teks",
+      "nilai": "0812-3491-5936",
+      "sumber": "Situs desainajadulu.com (J1 terbuka)",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "kanal_google_maps",
+      "label": "Tautan Google Maps",
+      "kelompok": "Kanal dan kontak",
+      "keterangan": "Tautan lokasi usaha; dicetak sebagai kode QR di kop dokumen.",
+      "jenis": "teks",
+      "nilai": "https://goo.gl/maps/xfe6G7URBT4vQNRB8",
+      "sumber": "Situs desainajadulu.com (J1 terbuka)",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
+    },
+    {
+      "kunci": "kanal_media_sosial",
+      "label": "Akun media sosial",
+      "kelompok": "Kanal dan kontak",
+      "keterangan": "Nama akun media sosial yang dicantumkan di kop dokumen.",
+      "jenis": "teks",
+      "nilai": "Instagram @disainaja_dulu · TikTok @disainajadulu · Facebook desainajadulu · YouTube @disainajadulu196",
+      "sumber": "Situs desainajadulu.com (J1 terbuka)",
+      "berlakuSejak": "2026-12-06",
+      "diubahOleh": null,
+      "diubahPada": null,
+      "terjadwal": null
     }
   ]
 }

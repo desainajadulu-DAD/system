@@ -379,7 +379,7 @@ describe("endpoint /api/v1/pengaturan (kontrak pengaturan; hanya Owner, N16)", (
   const tanpaParam = { params: Promise.resolve({}) };
   const hariIni = () => tanggalWib(new Date());
 
-  it("GET daftar sesuai kontrak dan memuat 9 pengaturan", async () => {
+  it("GET daftar sesuai kontrak dan memuat 13 pengaturan", async () => {
     const respons = await getDaftar(permintaan("GET", tokenOwner), tanpaParam);
     expect(respons.status).toBe(200);
     const isi = skemaResponsDaftarPengaturan.parse(await respons.json());

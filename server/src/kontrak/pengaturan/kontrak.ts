@@ -31,9 +31,13 @@ export const skemaKunciPengaturan = z.enum([
   "lokasi_absensi",
   "radius_absensi",
   "jam_kerja",
+  "kanal_alamat",
+  "kanal_whatsapp",
+  "kanal_google_maps",
+  "kanal_media_sosial",
 ]);
 
-export const skemaKelompokPengaturan = z.enum(["Pembayaran", "Persetujuan", "Penawaran dan desain", "Absensi"]);
+export const skemaKelompokPengaturan = z.enum(["Pembayaran", "Persetujuan", "Penawaran dan desain", "Absensi", "Kanal dan kontak"]);
 
 /** Tanggal kalender `YYYY-MM-DD` (zona WIB). */
 export const skemaTanggal = z.iso.date();
