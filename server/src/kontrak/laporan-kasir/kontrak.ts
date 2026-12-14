@@ -18,7 +18,7 @@ import contohTanggalSalah from "./contoh/harian-tanggal-salah.json";
  *   `saldo awal + tunai bersih = seharusnya di laci` (LAP-05).
  * - Total hari adalah jumlah semua sesi; skema menolak total yang tidak cocok.
  * - Produk terlaris diurutkan menurut nilai penjualan karena satuan tiap produk berbeda (lembar, pcs, meter).
- * - Hanya Owner dan Manager (hak LAP LIHAT dan KSR LIHAT). Nilai uang bilangan bulat rupiah.
+ * - Hanya Owner dan Manager (hak LAP LIHAT dan KSR SETUJUI, yaitu pemverifikasi tutup kasir). Nilai uang bilangan bulat rupiah.
  */
 
 const skemaOrang = z.object({ id: z.string().min(1), nama: z.string().min(1) }).strict();

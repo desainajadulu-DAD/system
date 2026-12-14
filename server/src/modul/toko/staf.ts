@@ -12,6 +12,7 @@ import type {
   StafPelaku,
 } from "@/kontrak/toko-staf/kontrak";
 import { teksRupiah } from "@/komponen/format-rupiah";
+import { selCsv } from "@/umum/csv";
 import { tanggalWib } from "@/umum/waktu";
 import { GalatToko } from "./galat";
 import { bolehUnggahBukti, terapkanBukti } from "./pembayaran";
@@ -328,13 +329,6 @@ export function buatRekonsiliasi(daftar: readonly PesananStaf[], tanggal: string
     menungguVerifikasi: { jumlah: menunggu.length, nominalDiklaimRp: menunggu.reduce((t, p) => t + p.nominalDiklaimRp, 0) },
     kasusTerbuka: daftar.reduce((t, s) => t + s.kasus.filter((k) => k.status !== "SELESAI").length, 0),
   };
-}
-
-/** Sel CSV aman: dikutip, dan sel yang diawali = + - @ diberi tanda kutip agar tidak dijalankan sebagai rumus. */
-function selCsv(nilai: string | number): string {
-  let teks = String(nilai);
-  if (typeof nilai === "string" && /^[=+\-@\t\r]/.test(teks)) teks = `'${teks}`;
-  return `"${teks.replaceAll('"', '""')}"`;
 }
 
 export function csvRekonsiliasi(r: Rekonsiliasi): string {
