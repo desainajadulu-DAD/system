@@ -80,15 +80,15 @@ class UjiNavigasiPembayaranTest {
     }
 }
 
-private typealias AturanAktivitas = AndroidComposeTestRule<ActivityScenarioRule<AktivitasUtama>, AktivitasUtama>
+private typealias AturanAktivitasBayar = AndroidComposeTestRule<ActivityScenarioRule<AktivitasUtama>, AktivitasUtama>
 
-private fun AturanAktivitas.tekanKembali() {
+private fun AturanAktivitasBayar.tekanKembali() {
     waitForIdle()
     Espresso.pressBack()
     waitForIdle()
 }
 
-private fun AturanAktivitas.bukaKeuangan(nomor: String) {
+private fun AturanAktivitasBayar.bukaKeuangan(nomor: String) {
     onNode(itemMenu("Pesanan")).performClick()
     onNode(hasScrollToKeyAction()).performScrollToKey(nomor)
     onNodeWithText(nomor).performClick()
