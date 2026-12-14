@@ -51,7 +51,7 @@
 
 .alasanSel {
   display: block;
-  max-inline-size: 22ch;
+  max-inline-size: 30ch;
   color: var(--dad-warna-on-surface-variant);
   font-size: 0.8125rem;
 }
@@ -96,6 +96,8 @@
 
 .kelompok {
   display: grid;
+  /* Fieldset bawaan browser selebar isinya (min-content); tanpa ini kolom samping meluber. */
+  min-inline-size: 0;
   gap: var(--dad-jarak-2);
   margin: 0;
   padding: 0;
@@ -110,7 +112,7 @@
 
 .pilihan {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--dad-jarak-3);
   min-block-size: 48px;
   padding: var(--dad-jarak-2) var(--dad-jarak-3);
@@ -133,7 +135,7 @@
   flex: none;
   inline-size: 20px;
   block-size: 20px;
-  margin-top: 2px;
+  margin: 0;
   accent-color: var(--dad-warna-primary);
 }
 
@@ -148,8 +150,8 @@
   gap: var(--dad-jarak-3);
 }
 
-.barisTombol > * {
-  flex: 1 1 140px;
+.barisTombol {
+  justify-content: flex-end;
 }
 
 .formulir {
@@ -202,11 +204,59 @@
   gap: var(--dad-jarak-2);
 }
 
-.unggah input[type="file"] {
+/* Pemilih berkas bawaan browser berteks Inggris, jadi disembunyikan dan diganti tombol berlabel Indonesia. */
+.masukanBerkas {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tombolBerkas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dad-jarak-2);
+  min-block-size: 56px;
   padding: var(--dad-jarak-3);
   border: 2px dashed var(--dad-warna-outline-variant);
   border-radius: 12px;
+  color: var(--dad-warna-primary);
+  font-weight: var(--dad-huruf-label-tebal);
+  cursor: pointer;
+}
+
+.tombolBerkas:hover {
+  background: var(--dad-warna-surface-container-low);
+}
+
+.masukanBerkas:focus-visible + .tombolBerkas {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
+.masukanBerkas:disabled + .tombolBerkas {
+  color: var(--dad-warna-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.areaTeks {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
   font: inherit;
+  resize: vertical;
+}
+
+.areaTeks:focus {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 1px;
 }
 
 .pratinjauFoto {
@@ -279,4 +329,16 @@
 .pratinjauFoto > li {
   display: grid;
   justify-items: center;
+}
+
+/* Tautan teks panjang (alasan refund) yang boleh terlipat, beda dengan nomor yang tidak terlipat. */
+.tautan {
+  color: var(--dad-warna-tautan);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tautan:hover {
+  text-decoration: underline;
 }

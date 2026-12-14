@@ -70,7 +70,7 @@ export function FormAjukanRefund({ k }: { k: KeuanganPesanan }): ReactNode {
         </label>
         <textarea
           id={idAlasan}
-          className={gp.areaTeks}
+          className={gaya.areaTeks}
           rows={2}
           maxLength={300}
           value={alasan}

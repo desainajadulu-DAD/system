@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
+import { Ikon } from "@/komponen/ikon";
 import { TombolTeks } from "@/komponen/Tombol";
 import { TERIMA_FOTO } from "./_data/label-pembayaran";
 import { FOTO_MAKSIMAL } from "./_data/aturan-formulir";
@@ -58,12 +59,17 @@ export function PilihFoto({
         disabled={penuh}
         aria-invalid={pesanGalat !== undefined || undefined}
         aria-describedby={idBawah}
+        className={gaya.masukanBerkas}
         onChange={(e) => {
           const baru = Array.from(e.currentTarget.files ?? []);
           onUbah([...foto, ...baru]);
           e.currentTarget.value = "";
         }}
       />
+      <label htmlFor={id} className={gaya.tombolBerkas}>
+        <Ikon nama="unggah" ukuran={20} />
+        Pilih foto
+      </label>
       <span id={idBawah} className={pesanGalat === undefined ? gp.samar : gp.pesanGalat}>
         {pesanGalat ?? (penuh ? `Sudah ${String(FOTO_MAKSIMAL)} foto, batas maksimal.` : keterangan)}
       </span>

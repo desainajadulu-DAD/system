@@ -131,7 +131,7 @@ function KartuRefund({ k }: { k: KeuanganPesanan }): ReactNode {
             {k.refund.map((r) => (
               <li key={r.id}>
                 <span>
-                  <Link href={`/pembayaran/refund/${encodeURIComponent(r.id)}`} className={gp.nomor}>
+                  <Link href={`/pembayaran/refund/${encodeURIComponent(r.id)}`} className={gaya.tautan}>
                     {r.alasan}
                   </Link>
                   <span className={gp.baris2}>

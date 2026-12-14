@@ -78,7 +78,7 @@ export function FormCatatTransferRefund({ r, hariIni }: { r: DetailRefund; hariI
         <label htmlFor={idCatatan} className={gp.labelArea}>
           Catatan
         </label>
-        <textarea id={idCatatan} className={gp.areaTeks} rows={2} maxLength={300} value={catatan} onChange={(e) => { setCatatan(e.currentTarget.value); }} />
+        <textarea id={idCatatan} className={gaya.areaTeks} rows={2} maxLength={300} value={catatan} onChange={(e) => { setCatatan(e.currentTarget.value); }} />
       </div>
       <p className={gp.samar}>Refund selalu lewat transfer, tidak ada refund tunai dari laci kasir.</p>
       <TombolUtama type="submit" memuat={memproses}>

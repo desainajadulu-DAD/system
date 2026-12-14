@@ -173,7 +173,7 @@ export function FormCatatPembayaran({ k, hariIni }: { k: KeuanganPesanan; hariIn
         <label htmlFor={idCatatan} className={gp.labelArea}>
           Catatan
         </label>
-        <textarea id={idCatatan} className={gp.areaTeks} rows={2} maxLength={300} value={catatan} onChange={(e) => { setCatatan(e.currentTarget.value); }} />
+        <textarea id={idCatatan} className={gaya.areaTeks} rows={2} maxLength={300} value={catatan} onChange={(e) => { setCatatan(e.currentTarget.value); }} />
       </div>
       <PilihFoto
         label="Foto bukti"
