@@ -104,7 +104,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N33); backend di TASK-024 |
 | 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
-| 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
+| 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g1.md`) |
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
@@ -614,10 +614,10 @@ Langkah:
 4. Jalankan skenario UAT U18, U19 dan seluruh tes gelombang sebelumnya (regresi).
 5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v0.1.0`.
 Kriteria selesai:
-- [ ] Semua tes ujung ke ujung dan regresi lulus
-- [ ] Hasil uji manual HP dan tablet tercatat
-- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
-- [ ] KB-G
+- [x] Semua tes ujung ke ujung dan regresi lulus (`docs/uji/uat-g1.md`)
+- [ ] Hasil uji manual HP dan tablet tercatat (daftar centang di `docs/uji/uat-g1.md`, menunggu Owner)
+- [x] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy"): ditandai siap deploy
+- [x] KB-G
 Bergantung pada: TASK-024
 
 ---
