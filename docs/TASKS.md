@@ -80,7 +80,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
-| 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
+| 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] menunggu tinjauan Owner dan uji di printer toko |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N30); backend di TASK-019 sampai TASK-021 |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
 | 19 | TASK-012 | Verifikasi dua langkah | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
@@ -1268,11 +1268,13 @@ Langkah:
 3. Lebar kertas 58 atau 80 mm dipilih di pengaturan perangkat; cetak ulang struk.
 4. Tautan struk lewat WhatsApp sebagai cadangan.
 Kriteria selesai:
-- [ ] Struk tercetak di printer toko (uji manual, foto di pull request)
-- [ ] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [ ] Struk tercetak di printer toko (uji manual, foto di pull request): menunggu merek printer (D1) dan uji di toko
+- [x] Gagal cetak menampilkan pesan dan pilihan cetak ulang, transaksi tetap tersimpan: tes `TampilanCetakStrukTest`
+- [x] KB-A, KB-L, KB-G: ktlint, detekt, tes unit (byte ESC/POS di `core/printer`) dan tes antarmuka Compose lulus di lokal; GitHub Actions menunggu PR
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner): menunggu tinjauan Owner
 Bergantung pada: TASK-071
+
+Catatan pengerjaan (14 Desember 2026): modul `android/core/printer/` (perintah ESC/POS, tata letak struk 58/80 mm, printer Bluetooth SPP, penyimpan pilihan printer) dan tombol cetak di layar "Pembayaran tercatat". Kasir memilih printer yang sudah dipasangkan dan lebar kertas dari dialog "Printer struk"; gagal cetak menampilkan alasan, tombol "Cetak ulang", dan "Kirim struk lewat WhatsApp". Keputusan N37. Belum diuji di printer dan HP asli.
 
 ### TASK-073: Absensi (server)
 Fitur: F-073
