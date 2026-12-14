@@ -162,6 +162,14 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Status pesanan saat ini tidak memungkinkan tindakan ini. Muat ulang lalu periksa statusnya.",
   },
+  PENAWARAN_BELUM_DISETUJUI: {
+    status: 409,
+    pesan: "Pesanan hanya bisa dibuat dari penawaran yang sudah disetujui pelanggan.",
+  },
+  PESANAN_SUDAH_ADA: {
+    status: 409,
+    pesan: "Penawaran ini sudah dibuat menjadi pesanan. Buka pesanannya dari daftar pesanan.",
+  },
   DP_BELUM_TERVERIFIKASI: {
     status: 409,
     pesan: "DP belum terverifikasi. Pesanan belum boleh masuk desain atau produksi.",

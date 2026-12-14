@@ -59,6 +59,8 @@
     ],
     "pembayaran": {
       "totalRp": 450000,
+      "biayaTambahanRp": 0,
+      "diskonRp": 0,
       "terverifikasiRp": 0,
       "menungguVerifikasiRp": 225000,
       "sisaRp": 450000,

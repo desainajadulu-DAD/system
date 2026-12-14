@@ -153,12 +153,14 @@ class FakePesananRepository(
         val terverifikasi = bayar.totalRp - bayar.sisaRp
         val rincian = RincianBayar(
             bayar.totalRp,
-            terverifikasi,
-            0,
-            bayar.sisaRp,
-            if (bayar.dpTerverifikasi) terverifikasi else bayar.totalRp,
-            bayar.dpTerverifikasi,
-            emptyList()
+            biayaTambahanRp = 0,
+            diskonRp = 0,
+            terverifikasiRp = terverifikasi,
+            menungguVerifikasiRp = 0,
+            sisaRp = bayar.sisaRp,
+            dpSyaratRp = if (bayar.dpTerverifikasi) terverifikasi else bayar.totalRp,
+            dpTerverifikasi = bayar.dpTerverifikasi,
+            riwayat = emptyList()
         )
         val tindakan = TINDAKAN_SAH.getValue(BATAL).takeIf { r.status in it }?.let {
             listOf(TindakanPesanan(BATAL, LABEL_BATAL, null, butuhAlasan = true, boleh = true, alasanTidakBoleh = null))
