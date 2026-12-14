@@ -275,6 +275,49 @@ export interface TabelItemDaftarHarga {
   dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
 }
 
+/** Pelanggan (migrasi 0018; PLG-01, PLG-05). Tidak dihapus; permintaan hapus data dianonimkan. */
+export interface TabelPelanggan extends KolomStandar {
+  nama: string;
+  nama_usaha: string | null;
+  /** Bentuk `628…`; `null` hanya setelah dianonimkan. */
+  whatsapp: string | null;
+  jenis: "PERORANGAN" | "UMKM" | "KORPORAT";
+  sumber: string;
+  dianonimkan_pada: Date | null;
+  dianonimkan_oleh: string | null;
+}
+
+/** Alamat pelanggan, paling banyak 5 (migrasi 0018). `NUMERIC` dibaca sebagai teks oleh driver pg. */
+export interface TabelAlamatPelanggan {
+  id: Generated<string>;
+  pelanggan_id: string;
+  urutan: number;
+  label: "KIRIM" | "PASANG";
+  alamat: string;
+  tautan_maps: string | null;
+  lintang: ColumnType<string | null, number | string | null, number | string | null>;
+  bujur: ColumnType<string | null, number | string | null, number | string | null>;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+/** Izin promosi WhatsApp dan portofolio (migrasi 0018; PLG-03). Tanpa baris = belum ditanyakan. */
+export interface TabelIzinPelanggan {
+  pelanggan_id: string;
+  jenis: "PROMOSI_WHATSAPP" | "PORTOFOLIO";
+  aktif: boolean;
+  sumber: "CHECKOUT" | "PERMINTAAN_PENAWARAN" | "AKUN" | "STAF";
+  diubah_pada: WaktuBawaan;
+  diubah_oleh: string | null;
+}
+
+/** Ringkasan saldo pelanggan (migrasi 0018; PLG-04). `BIGINT` dibaca sebagai teks oleh driver pg. */
+export interface TabelSaldoPelanggan {
+  pelanggan_id: string;
+  saldo_rp: ColumnType<string, number | string | undefined, number | string>;
+  diubah_pada: WaktuBawaan;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -298,4 +341,8 @@ export interface Basisdata {
   konfirmasi_produk: TabelKonfirmasiProduk;
   daftar_harga: TabelDaftarHarga;
   item_daftar_harga: TabelItemDaftarHarga;
+  pelanggan: TabelPelanggan;
+  alamat_pelanggan: TabelAlamatPelanggan;
+  izin_pelanggan: TabelIzinPelanggan;
+  saldo_pelanggan: TabelSaldoPelanggan;
 }

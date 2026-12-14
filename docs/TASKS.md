@@ -102,7 +102,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 35 | TASK-016 | Antrean persetujuan | G1 · Akun dan keamanan | Backend | [ ] |
 | 36 | TASK-025a | Layar pelanggan web | G1 · Pelanggan | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N33); backend di TASK-024 |
 | 37 | TASK-025b | Layar pelanggan Android | G1 · Pelanggan | Frontend | [ ] |
-| 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] |
+| 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [ ] |
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [ ] |
 | 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
@@ -564,10 +564,10 @@ Langkah:
 2. Peringatan nomor WhatsApp ganda; normalisasi nomor ke format `62…`.
 3. Anonimisasi atas permintaan (PLG-05); pembatasan kolom per peran (PLG-06).
 Kriteria selesai:
-- [ ] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
-- [ ] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-025a dan TASK-025b tersambung ke API, tes kontrak lulus)
+- [x] Anonimisasi menghapus data pribadi tetapi transaksi tetap utuh
+- [x] Peran `PRODUKSI` tidak menerima nomor HP pelanggan
+- [ ] KB-S, KB-D, KB-G — KB-S dan KB-D lulus di lokal; KB-G menunggu GitHub Actions di pull request
+- [ ] KB-K (tahap backend: layar TASK-025a dan TASK-025b tersambung ke API, tes kontrak lulus) — layar web TASK-025a tersambung; layar Android menyusul di TASK-025b
 Bergantung pada: TASK-025a
 
 ### TASK-025a: Layar pelanggan web

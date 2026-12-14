@@ -1331,6 +1331,19 @@
           "status": 200,
           "berkas": "pelanggan/ubah-berhasil.json"
         }
+      ],
+      "anonimkanPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/anonimkan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/anonimkan-berhasil.json"
+        }
       ]
     }
   }
