@@ -4,7 +4,7 @@ import id.desainajadulu.fitur.kasir.data.GudangKasir
 import id.desainajadulu.fitur.kasir.data.HasilServer
 import id.desainajadulu.fitur.kasir.data.ServerKasir
 import id.desainajadulu.fitur.kasir.data.SesiServer
-import id.desainajadulu.fitur.kasir.model.DrafKasir
+import id.desainajadulu.fitur.kasir.model.KirimanTransaksi
 import id.desainajadulu.fitur.kasir.model.LangkahKasir
 import id.desainajadulu.fitur.kasir.model.TransaksiLokal
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +25,7 @@ class PengendaliServerKasir internal constructor(
     private val buatId: () -> String
 ) {
     /** Isi transaksi yang terakhir dikirim beserta kuncinya, agar kirim ulang isi yang sama memakai kunci yang sama. */
-    private var kirimanTertunda: Pair<DrafKasir, String>? = null
+    private var kirimanTertunda: Pair<KirimanTransaksi, String>? = null
 
     internal val aktif: Boolean get() = server != null
 
@@ -61,12 +61,12 @@ class PengendaliServerKasir internal constructor(
     /** Catat transaksi di server dulu; nomor dan harga resmi dari server yang dipakai di struk. */
     internal fun catat(sesiId: String, sekarang: KeadaanKasir) {
         val server = server ?: return
-        val isi = DrafKasir(LangkahKasir.BAYAR, sekarang.keranjang, sekarang.metode, sekarang.diterimaRp)
+        val isi = KirimanTransaksi(sekarang.keranjang, sekarang.metode, sekarang.diterimaRp, sekarang.pelanggan)
         val kunci = kirimanTertunda?.takeIf { it.first == isi }?.second ?: buatId()
         kirimanTertunda = isi to kunci
         keadaan.update { it.copy(memproses = true) }
         scope.launch {
-            when (val hasil = server.catatTransaksi(sesiId, isi.keranjang, isi.metode, isi.diterimaRp, kunci)) {
+            when (val hasil = server.catatTransaksi(sesiId, isi, kunci)) {
                 is HasilServer.Berhasil -> {
                     kirimanTertunda = null
                     keadaan.tandaiSelesai(hasil.data)
@@ -146,7 +146,8 @@ internal fun MutableStateFlow<KeadaanKasir>.tandaiSelesai(transaksi: TransaksiLo
             metode = transaksi.metode,
             diterimaRp = transaksi.diterimaRp ?: transaksi.totalRp,
             kembalianRp = transaksi.kembalianRp ?: 0,
-            dibuatPada = transaksi.dibuatPada
+            dibuatPada = transaksi.dibuatPada,
+            pelanggan = transaksi.pelanggan
         )
     update {
         it.copy(
@@ -154,7 +155,8 @@ internal fun MutableStateFlow<KeadaanKasir>.tandaiSelesai(transaksi: TransaksiLo
             transaksiTerakhir = selesai,
             transaksiSesi = it.transaksiSesi + transaksi,
             barangDipulihkan = 0,
-            memproses = false
+            memproses = false,
+            pelanggan = null
         )
     }
 }

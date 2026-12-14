@@ -14,6 +14,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -33,6 +37,10 @@ import id.desainajadulu.fitur.kasir.model.MetodeBayar
 @Composable
 fun BagianBayar(keadaan: KeadaanKasir, model: KasirViewModel, modifier: Modifier = Modifier) {
     val total = keadaan.keranjang.totalRp
+    var pilihPelanggan by rememberSaveable { mutableStateOf(false) }
+    if (pilihPelanggan) {
+        LembarPilihPelanggan(keadaan.pelanggan, model.pelanggan, onTutup = { pilihPelanggan = false })
+    }
     Column(modifier) {
         JudulBagian(judul = stringResource(R.string.kasir_bayar_judul), onKembali = { model.mundur() })
         Column(
@@ -44,6 +52,7 @@ fun BagianBayar(keadaan: KeadaanKasir, model: KasirViewModel, modifier: Modifier
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
         ) {
             KotakTotal(total)
+            KartuPelangganKasir(keadaan.pelanggan, aktif = !keadaan.memproses, onPilih = { pilihPelanggan = true })
             PilihanMetode(keadaan.metode, model::pilihMetode)
             if (keadaan.metode == MetodeBayar.TUNAI) {
                 IsianTunai(keadaan, model)

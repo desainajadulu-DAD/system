@@ -25,6 +25,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import id.desainajadulu.core.desain.TemaDad
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,6 +100,49 @@ class TampilanKasirTest {
         aturan.onNodeWithText("Selesaikan pembayaran").performClick()
         aturan.onNodeWithText("Pembayaran tercatat").assertIsDisplayed()
         simpan("05-hp-selesai")
+    }
+
+    @Test
+    fun `pembayaran memilih pelanggan dari daftar atau pelanggan umum`() {
+        pasang()
+        isiKeranjangContoh()
+        aturan.onNodeWithText("Lihat keranjang").performClick()
+        aturan.onNodeWithText("Bayar Rp 105.000").performClick()
+        aturan.onNodeWithText("Pelanggan umum").assertIsDisplayed()
+        aturan.onNodeWithText("Pilih").performClick()
+        aturan.waitForIdle()
+        aturan.onNodeWithText("Pilih pelanggan").assertIsDisplayed()
+        aturan.onNodeWithText("Budi Santoso").assertIsDisplayed()
+        simpan("04b-hp-pilih-pelanggan")
+        aturan.onNodeWithText("Budi Santoso").performClick()
+        aturan.waitForIdle()
+        aturan.onNodeWithText("Ganti").assertIsDisplayed()
+        aturan.onNodeWithText("081200001002").assertIsDisplayed()
+        simpan("04c-hp-pelanggan-terpilih")
+        aturan.onNodeWithText("Rp 150.000").performClick()
+        aturan.onNodeWithText("Selesaikan pembayaran").performClick()
+        aturan.onNodeWithText("Pembayaran tercatat").assertIsDisplayed()
+        assertEquals("Budi Santoso", model.keadaan.value.transaksiTerakhir?.pelanggan?.nama)
+    }
+
+    @Test
+    fun `tambah pelanggan baru dari kasir memeriksa nama dan nomor`() {
+        pasang()
+        isiKeranjangContoh()
+        aturan.onNodeWithText("Lihat keranjang").performClick()
+        aturan.onNodeWithText("Bayar Rp 105.000").performClick()
+        aturan.onNodeWithText("Pilih").performClick()
+        aturan.onNodeWithText("Tambah pelanggan baru").performClick()
+        aturan.onNodeWithText("Simpan dan pilih").performClick()
+        aturan.onNodeWithText("Nama pelanggan wajib diisi.").assertIsDisplayed()
+        aturan.onNodeWithText("Nomor WhatsApp harus diawali 08 dan berisi 10–15 angka.").assertIsDisplayed()
+        simpan("04d-hp-tambah-pelanggan-galat")
+        aturan.onNodeWithContentDescription("Nama pelanggan").performTextInput("Rina Contoh")
+        aturan.onNodeWithContentDescription("Nomor WhatsApp").performTextInput("081299998888")
+        aturan.onNodeWithText("Simpan dan pilih").performClick()
+        aturan.waitForIdle()
+        aturan.onNodeWithText("Rina Contoh").assertIsDisplayed()
+        aturan.onNodeWithText("081299998888").assertIsDisplayed()
     }
 
     @Test

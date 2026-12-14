@@ -6,6 +6,8 @@ import id.desainajadulu.core.data.HasilData
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.IndikatorKasir
 import id.desainajadulu.core.data.kasir.KasirRepository
+import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
+import id.desainajadulu.core.data.pelanggan.PelangganRepository
 import id.desainajadulu.fitur.kasir.data.GudangKasir
 import id.desainajadulu.fitur.kasir.data.GudangKasirMemori
 import id.desainajadulu.fitur.kasir.data.ServerKasir
@@ -18,6 +20,7 @@ import id.desainajadulu.fitur.kasir.model.Keranjang
 import id.desainajadulu.fitur.kasir.model.LangkahKasir
 import id.desainajadulu.fitur.kasir.model.MetodeBayar
 import id.desainajadulu.fitur.kasir.model.MuatanKasir
+import id.desainajadulu.fitur.kasir.model.PelangganKasir
 import id.desainajadulu.fitur.kasir.model.ProdukKasir
 import id.desainajadulu.fitur.kasir.model.RingkasanSesi
 import id.desainajadulu.fitur.kasir.model.SesiLokal
@@ -40,7 +43,9 @@ data class TransaksiSelesai(
     val diterimaRp: Long,
     val kembalianRp: Long,
     /** Waktu transaksi dicatat (milidetik epoch), dicetak di struk. */
-    val dibuatPada: Long = 0
+    val dibuatPada: Long = 0,
+    /** `null` = "Pelanggan umum" (TASK-114). */
+    val pelanggan: PelangganKasir? = null
 )
 
 /** Galat dari server untuk ditampilkan sekali; [pesan] `null` berarti layar memakai teks bawaan. */
@@ -58,6 +63,8 @@ data class KeadaanKasir(
     /** Permintaan ke server sedang berjalan: tombol buka, selesaikan, dan tutup tidak bisa ditekan ulang. */
     val memproses: Boolean = false,
     val galat: GalatKasir? = null,
+    /** Pelanggan transaksi yang sedang dibuat; `null` = "Pelanggan umum" (TASK-114). */
+    val pelanggan: PelangganKasir? = null,
     /** Sesi yang sedang dibuka; `null` berarti kasir belum dibuka (KSR-01). */
     val sesi: SesiLokal? = null,
     val transaksiSesi: List<TransaksiLokal> = emptyList(),
@@ -122,7 +129,8 @@ class KasirViewModel(
     private val gudang: GudangKasir = GudangKasirMemori(),
     private val repositori: KasirRepository = FakeKasirRepository(),
     private val jam: () -> Long = System::currentTimeMillis,
-    private val buatId: () -> String = { UUID.randomUUID().toString() }
+    private val buatId: () -> String = { UUID.randomUUID().toString() },
+    repositoriPelanggan: PelangganRepository = FakePelangganRepository()
 ) : ViewModel() {
     private val keadaanInternal = MutableStateFlow(KeadaanKasir())
     val keadaan: StateFlow<KeadaanKasir> = keadaanInternal.asStateFlow()
@@ -131,6 +139,9 @@ class KasirViewModel(
 
     /** Sambungan ke server (produk, sesi, transaksi resmi), dipisah agar setiap kelas tetap kecil. */
     val sambungan = PengendaliServerKasir(viewModelScope, keadaanInternal, gudang, server, buatId)
+
+    /** Pilih pelanggan transaksi (TASK-114), dipisah agar setiap kelas tetap kecil. */
+    val pelanggan = PengendaliPelangganKasir(viewModelScope, keadaanInternal, repositoriPelanggan, buatId)
 
     /** Alur tutup kasir (KSR-06), dipisah agar setiap kelas tetap kecil. */
     val tutup = PengendaliTutupKasir(viewModelScope, keadaanInternal, gudang, jam, server, buatId)
@@ -206,7 +217,8 @@ class KasirViewModel(
                 metode = sekarang.metode,
                 diterimaRp = if (tunai) sekarang.diterimaRp else null,
                 kembalianRp = if (tunai) sekarang.kembalianRp else null,
-                dibuatPada = jam()
+                dibuatPada = jam(),
+                pelanggan = sekarang.pelanggan
             )
         keadaanInternal.tandaiSelesai(transaksi)
         viewModelScope.launch { gudang.catatTransaksi(transaksi) }
@@ -219,7 +231,8 @@ class KasirViewModel(
             keranjang = Keranjang(),
             metode = MetodeBayar.TUNAI,
             diterimaRp = null,
-            barangDipulihkan = 0
+            barangDipulihkan = 0,
+            pelanggan = null
         )
     }
 

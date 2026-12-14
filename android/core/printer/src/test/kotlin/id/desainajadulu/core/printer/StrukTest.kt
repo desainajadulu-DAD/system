@@ -2,6 +2,7 @@ package id.desainajadulu.core.printer
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -83,6 +84,15 @@ class StrukTest {
         assertTrue(teks.contains("Rp45.000"))
         assertTrue(teks.contains("LUNAS"))
         assertTrue(teks.contains("Lokasi kami di Google Maps: https://goo.gl/maps/xfe6G7URBT4vQNRB8"))
+    }
+
+    @Test
+    fun `nama pelanggan tercetak bila ada dan tidak ada baris untuk pelanggan umum`() {
+        val umum = TataLetakStruk.keTeks(TataLetakStruk.susun(struk, LebarKertas.MM58), LebarKertas.MM58)
+        assertFalse(umum.contains("Pelanggan"))
+        val berpelanggan = struk.copy(pelanggan = "Andi Pratama")
+        val teks = TataLetakStruk.keTeks(TataLetakStruk.susun(berpelanggan, LebarKertas.MM58), LebarKertas.MM58)
+        assertTrue(teks.contains("Pelanggan") && teks.contains("Andi Pratama"))
     }
 
     @Test

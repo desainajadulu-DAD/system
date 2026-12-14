@@ -6,6 +6,7 @@ import id.desainajadulu.core.data.kasir.BarisTransaksiKasir
 import id.desainajadulu.core.data.kasir.IndikatorKasir
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.kasir.OrangKasir
+import id.desainajadulu.core.data.kasir.PelangganTransaksiKasir
 import id.desainajadulu.core.data.kasir.PenutupanSesiKasir
 import id.desainajadulu.core.data.kasir.PermintaanBukaKasir
 import id.desainajadulu.core.data.kasir.PermintaanTransaksiKasir
@@ -22,6 +23,7 @@ import id.desainajadulu.core.data.kasir.SesiKasir
 import id.desainajadulu.core.data.kasir.TransaksiKasir
 import id.desainajadulu.fitur.kasir.data.GudangKasirMemori
 import id.desainajadulu.fitur.kasir.model.LangkahKasir
+import id.desainajadulu.fitur.kasir.model.PelangganKasir
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -41,6 +43,7 @@ private class ServerPalsu : KasirRepository {
     var sesi: SesiKasir? = null
     var gagalTransaksi: HasilData.Galat? = null
     val kunciTransaksi = mutableListOf<String>()
+    val pelangganTransaksi = mutableListOf<String?>()
     val permintaanTutup = mutableListOf<PermintaanTutupKasir>()
     private var nomor = 0
 
@@ -69,6 +72,7 @@ private class ServerPalsu : KasirRepository {
 
     override suspend fun buatTransaksi(permintaan: PermintaanTransaksiKasir): HasilData<ResponsTransaksiKasir> {
         kunciTransaksi += permintaan.kunciIdempotensi
+        pelangganTransaksi += permintaan.pelangganId
         gagalTransaksi?.let { return it }
         nomor += 1
         val baris = permintaan.baris.map {
@@ -88,6 +92,7 @@ private class ServerPalsu : KasirRepository {
             nomor = "PSN-2026-" + nomor.toString().padStart(5, '0'),
             sesiId = s.id,
             kasir = kasir,
+            pelanggan = permintaan.pelangganId?.let { PelangganTransaksiKasir(it, "Andi Uji", "6281200000001") },
             dibuatPada = "2026-12-14T09:00:00+07:00",
             baris = baris,
             totalRp = total,
@@ -205,6 +210,36 @@ class KasirServerTest {
         assertNull(model.keadaan.value.galat)
         assertEquals(2, server.kunciTransaksi.size)
         assertEquals(server.kunciTransaksi[0], server.kunciTransaksi[1])
+    }
+
+    @Test
+    fun `pelanggan terpilih terkirim, tercetak di struk, lalu kembali ke pelanggan umum`() {
+        val model = model()
+        model.bukaKasir(200_000)
+        model.siapBayar()
+        model.pelanggan.pilih(PelangganKasir("plg-1", "Andi Uji", "6281200000001"))
+        model.selesaikan()
+        assertEquals(listOf<String?>("plg-1"), server.pelangganTransaksi)
+        val keadaan = model.keadaan.value
+        assertEquals(PelangganKasir("plg-1", "Andi Uji", "6281200000001"), keadaan.transaksiTerakhir?.pelanggan)
+        assertNull(keadaan.pelanggan)
+        model.transaksiBaru()
+        model.siapBayar()
+        model.selesaikan()
+        assertEquals(listOf<String?>("plg-1", null), server.pelangganTransaksi)
+        assertNull(model.keadaan.value.transaksiTerakhir?.pelanggan)
+    }
+
+    @Test
+    fun `ganti pelanggan setelah gagal memakai kunci baru`() {
+        val model = model()
+        model.bukaKasir(200_000)
+        model.siapBayar()
+        server.gagalTransaksi = HasilData.Galat(0, KodeGalatKlien.JARINGAN_GAGAL, null)
+        model.selesaikan()
+        model.pelanggan.pilih(PelangganKasir("plg-2", "Budi Uji", null))
+        model.selesaikan()
+        assertEquals(2, server.kunciTransaksi.toSet().size)
     }
 
     @Test

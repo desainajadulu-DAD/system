@@ -33,6 +33,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
+import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
+import id.desainajadulu.core.data.pelanggan.PelangganRepository
 import id.desainajadulu.core.desain.LocalWarnaTambahanDad
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
@@ -62,7 +64,8 @@ fun LayarKasir(
     modifier: Modifier = Modifier,
     namaKasir: String? = null,
     repositori: KasirRepository? = null,
-    model: KasirViewModel = modelKasir(repositori)
+    repositoriPelanggan: PelangganRepository? = null,
+    model: KasirViewModel = modelKasir(repositori, repositoriPelanggan)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
     val kataCari = rememberTextFieldState()
@@ -107,7 +110,7 @@ private fun IsiLayarKasir(isi: IsiKasir, modifier: Modifier) {
 
 /** ViewModel kasir dengan penyimpanan Room milik aplikasi. */
 @Composable
-private fun modelKasir(repositori: KasirRepository?): KasirViewModel {
+private fun modelKasir(repositori: KasirRepository?, repositoriPelanggan: PelangganRepository?): KasirViewModel {
     val aplikasi = LocalContext.current.applicationContext
     return viewModel(
         factory =
@@ -115,7 +118,8 @@ private fun modelKasir(repositori: KasirRepository?): KasirViewModel {
             initializer {
                 KasirViewModel(
                     gudang = GudangKasirRoom(BasisDataKasir.dari(aplikasi).dao()),
-                    repositori = repositori ?: FakeKasirRepository()
+                    repositori = repositori ?: FakeKasirRepository(),
+                    repositoriPelanggan = repositoriPelanggan ?: FakePelangganRepository()
                 )
             }
         }
