@@ -94,7 +94,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [x] catatan teks dan wajib catatan; foto dan lampiran dipindah ke TASK-115b (N41) |
 | 27b | TASK-115b | Foto dan lampiran pesanan kasir | Jalur cepat POS · G4 · Kasir | Campuran | [ ] menunggu TASK-050 |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
-| 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [x] menunggu tinjauan Owner dan uji HP asli |
 | 30 | TASK-119 | Laporan harian kasir untuk Owner | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 31 | TASK-070a | Testing jalur cepat POS | Jalur cepat POS | Testing | [ ] |
 | 32 | TASK-082 | Server staging, produksi, dan deploy otomatis | Jalur cepat POS · G4 · Server, cadangan, rilis | Deploy | [ ] menunggu D2 |
@@ -1185,9 +1185,9 @@ Langkah:
 2. Void perlu persetujuan: void oleh kasir disetujui Manager, void yang diajukan Manager disetujui Owner, Owner boleh menyetujui void siapa pun; pengaju tidak boleh menyetujui void-nya sendiri (N21, diputuskan 14 Desember 2026).
 3. Uang tunai dikembalikan hanya untuk void di sesi kasir yang sama; refund setelah tutup kasir mengikuti `docs/alur-pembayaran.md` bagian 7 (tidak dari laci).
 Kriteria selesai:
-- [ ] Transaksi asal tetap terlihat dengan tanda dibatalkan; tutup kasir menghitung void
-- [ ] Jejak audit mencatat siapa, kapan, alasan, dan penyetuju
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Transaksi asal tetap terlihat dengan tanda dibatalkan; tutup kasir menghitung void
+- [x] Jejak audit mencatat siapa, kapan, alasan, dan penyetuju
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K
 Bergantung pada: TASK-070, TASK-014
 
 ### TASK-118: Terima pelunasan pesanan proyek di kasir
