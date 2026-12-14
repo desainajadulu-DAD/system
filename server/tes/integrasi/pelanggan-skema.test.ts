@@ -20,7 +20,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pesanan, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan`.execute(dbMigrasi);
+  await sql`TRUNCATE survei_lokasi, item_inquiry, inquiry, pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pesanan, saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan`.execute(dbMigrasi);
 });
 
 afterAll(async () => {

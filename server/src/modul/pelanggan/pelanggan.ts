@@ -44,6 +44,8 @@ type Db = Kysely<Basisdata> | Transaction<Basisdata>;
 
 /** Nama pengganti setelah anonimisasi (PLG-05). */
 export const NAMA_PELANGGAN_DIANONIMKAN = "Pelanggan dihapus";
+/** Pengganti alamat survei lokasi setelah anonimisasi. */
+export const ALAMAT_SURVEI_DIHAPUS = "Alamat dihapus";
 
 const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const JENIS_IZIN = { promosiWhatsapp: "PROMOSI_WHATSAPP", portofolio: "PORTOFOLIO" } as const;
@@ -484,6 +486,12 @@ export async function anonimkanPelanggan(
         .where("pelanggan_id", "=", id)
         .execute();
       await trx.deleteFrom("alamat_pelanggan").where("pelanggan_id", "=", id).execute();
+      // Alamat dan titik survei lokasi di inquiry pelanggan ini juga data pribadi (TASK-030).
+      await trx
+        .updateTable("survei_lokasi")
+        .set({ alamat: ALAMAT_SURVEI_DIHAPUS, tautan_maps: null, lintang: null, bujur: null, catatan: null })
+        .where("inquiry_id", "in", trx.selectFrom("inquiry").select("id").where("pelanggan_id", "=", id))
+        .execute();
       await trx
         .updateTable("izin_pelanggan")
         .set({ aktif: false, sumber: "STAF", diubah_pada: sekarang, diubah_oleh: pelaku.id })

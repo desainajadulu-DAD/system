@@ -59,6 +59,20 @@ data class RingkasPelangganPenawaran(val id: String, val nama: String, val namaU
 data class SurveiLokasi(val alamat: String, val tautanMaps: String?, val jadwal: String, val catatan: String?)
 
 @Serializable
+data class PetugasSurvei(val id: String, val nama: String)
+
+/** Survei lokasi pada rincian inquiry: isian staf ditambah status dan petugas (TASK-030). */
+@Serializable
+data class SurveiInquiry(
+    val alamat: String,
+    val tautanMaps: String?,
+    val jadwal: String,
+    val catatan: String?,
+    val status: String,
+    val petugas: PetugasSurvei?
+)
+
+@Serializable
 data class IsianItemInquiry(
     val jalur: String,
     val kodeProduk: String?,
@@ -106,11 +120,12 @@ data class Inquiry(
     val kanal: String,
     val jalur: List<String>,
     val kebutuhan: String,
-    val survei: SurveiLokasi?,
+    val survei: SurveiInquiry?,
     val tenggat: String?,
     val item: List<ItemInquiry>,
     val penawaranId: String?,
-    val dibuatPada: String
+    val dibuatPada: String,
+    val versi: Int
 )
 
 @Serializable

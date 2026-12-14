@@ -63,7 +63,9 @@ class FakePenawaranRepository(
             kanal = permintaan.kanal,
             jalur = permintaan.jalur,
             kebutuhan = permintaan.kebutuhan.trim(),
-            survei = permintaan.survei,
+            survei = permintaan.survei?.let {
+                SurveiInquiry(it.alamat, it.tautanMaps, it.jadwal, it.catatan, status = "TERJADWAL", petugas = null)
+            },
             tenggat = permintaan.tenggat,
             item = permintaan.item.mapIndexed { i, x ->
                 ItemInquiry(
@@ -72,7 +74,8 @@ class FakePenawaranRepository(
                 )
             },
             penawaranId = null,
-            dibuatPada = sekarang()
+            dibuatPada = sekarang(),
+            versi = 1
         ).also { inquiry[id] = it }
     }
 
@@ -318,7 +321,7 @@ class FakePenawaranRepository(
 
         fun inquiryDari(p: Penawaran) = Inquiry(
             p.inquiry.id, p.inquiry.nomor, "DITAWARKAN", p.pelanggan, "LAINNYA",
-            p.baris.map { it.jalur }.distinct(), "-", null, null, emptyList(), p.id, p.dibuatPada
+            p.baris.map { it.jalur }.distinct(), "-", null, null, emptyList(), p.id, p.dibuatPada, 1
         )
     }
 }

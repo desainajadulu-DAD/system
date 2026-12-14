@@ -1569,6 +1569,44 @@
           "berkas": "penawaran/inquiry-tidak-ditemukan.json"
         }
       ],
+      "ubahInquiry": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/ubah-inquiry-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/ubah-inquiry-berhasil.json"
+        },
+        {
+          "nama": "terkunci",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "penawaran/inquiry-terkunci.json"
+        },
+        {
+          "nama": "sudah-diubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "penawaran/inquiry-sudah-diubah.json"
+        }
+      ],
+      "tugaskanSurvei": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/tugaskan-survei-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/tugaskan-survei-berhasil.json"
+        }
+      ],
       "buatPenawaran": [
         {
           "nama": "permintaan",

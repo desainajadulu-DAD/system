@@ -18,7 +18,9 @@
       "alamat": "Jl. Sudirman No. 12, Tebing Tinggi (DEMO)",
       "tautanMaps": "https://www.google.com/maps/@3.3285,99.1625,17z",
       "jadwal": "2026-12-16T10:00:00+07:00",
-      "catatan": "Ukur fasad ruko lantai 2 (DEMO)."
+      "catatan": "Ukur fasad ruko lantai 2 (DEMO).",
+      "status": "TERJADWAL",
+      "petugas": null
     },
     "tenggat": "2027-01-10",
     "item": [
@@ -63,6 +65,7 @@
       }
     ],
     "penawaranId": null,
-    "dibuatPada": "2026-12-14T09:30:00+07:00"
+    "dibuatPada": "2026-12-14T09:30:00+07:00",
+    "versi": 1
   }
 }

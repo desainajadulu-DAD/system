@@ -106,7 +106,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 38 | TASK-024 | Data pelanggan (server) | G1 · Pelanggan | Backend | [ ] menunggu tinjauan Owner (N34 sudah diputuskan) |
 | 39 | TASK-029 | Testing gelombang G1 | G1 · Uji dan deploy G1 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g1.md`) |
 | 40 | TASK-039 | Layar inquiry dan penawaran Android | G2 · Penawaran | Frontend | [x] menunggu persetujuan desain Owner |
-| 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [ ] |
+| 41 | TASK-030 | Inquiry dan survei lokasi | G2 · Penawaran | Backend | [x] buat, ubah, tugaskan survei; hasil ukur dan foto ditunda (N48) |
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [ ] |
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [ ] |
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [ ] |
@@ -633,8 +633,8 @@ Langkah:
 1. Tabel `inquiry` (butir brief SOP bagian 3, sumber pelanggan, daftar pertanyaan terbuka) dan `survei` (jadwal, petugas, hasil ukur, foto, titik Google Maps).
 2. Endpoint buat, ubah, tugaskan survei ke Heru.
 Kriteria selesai:
-- [ ] Inquiry tanpa pelanggan atau produk ditolak; survei hanya untuk item Jalur Proyek (PSN-10)
-- [ ] KB-S, KB-D, KB-G
+- [x] Inquiry tanpa pelanggan atau produk ditolak; survei hanya untuk item Jalur Proyek (PSN-10)
+- [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-039
 
 ### TASK-031: Penawaran berversi, diskon, termin

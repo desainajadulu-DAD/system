@@ -20,6 +20,12 @@ import contohUbahPermintaan from "./contoh/ubah-permintaan.json";
 import contohUbahSudahDiubah from "./contoh/ubah-sudah-diubah.json";
 import contohUbahTerkunci from "./contoh/ubah-terkunci.json";
 import contohVersiBaruBerhasil from "./contoh/versi-baru-berhasil.json";
+import contohInquiryTerkunci from "./contoh/inquiry-terkunci.json";
+import contohInquirySudahDiubah from "./contoh/inquiry-sudah-diubah.json";
+import contohTugaskanSurveiBerhasil from "./contoh/tugaskan-survei-berhasil.json";
+import contohTugaskanSurveiPermintaan from "./contoh/tugaskan-survei-permintaan.json";
+import contohUbahInquiryBerhasil from "./contoh/ubah-inquiry-berhasil.json";
+import contohUbahInquiryPermintaan from "./contoh/ubah-inquiry-permintaan.json";
 
 /**
  * Kontrak inquiry dan penawaran untuk staf (F-030, F-031; PSN-10, PNW-01 sampai PNW-05, PNW-07; TASK-039 frontend).
@@ -102,27 +108,42 @@ const skemaItemInquiryMasukan = z
     path: ["idVarian"],
   });
 
-export const skemaPermintaanBuatInquiry = z
-  .object({
-    kunciIdempotensi: skemaKunciIdempotensi,
-    pelangganId: z.string().min(1),
-    kanal: skemaSumberPelanggan,
-    jalur: z.array(skemaJalur).min(1).max(2),
-    kebutuhan: z.string().trim().min(10, "Tulis kebutuhan pelanggan minimal 10 huruf.").max(2000),
-    survei: skemaSurveiMasukan.nullable(),
-    tenggat: skemaTanggal.nullable(),
-    item: z.array(skemaItemInquiryMasukan).min(1, "Tambahkan minimal satu item.").max(50),
-  })
-  .strict()
-  .refine((p) => new Set(p.jalur).size === p.jalur.length, { error: "Jalur tidak boleh ganda.", path: ["jalur"] })
-  .refine((p) => p.survei === null || p.jalur.includes("PROYEK"), {
-    error: "Survei lokasi hanya untuk Jalur Proyek.",
-    path: ["survei"],
-  })
-  .refine((p) => p.item.every((i) => p.jalur.includes(i.jalur)), {
-    error: "Jalur item harus termasuk jalur inquiry.",
-    path: ["item"],
-  });
+/** Isi brief yang sama untuk buat dan ubah; pelanggan tidak bisa diganti setelah inquiry tercatat. */
+const isiInquiryMasukan = {
+  kanal: skemaSumberPelanggan,
+  jalur: z.array(skemaJalur).min(1).max(2),
+  kebutuhan: z.string().trim().min(10, "Tulis kebutuhan pelanggan minimal 10 huruf.").max(2000),
+  survei: skemaSurveiMasukan.nullable(),
+  tenggat: skemaTanggal.nullable(),
+  item: z.array(skemaItemInquiryMasukan).min(1, "Tambahkan minimal satu item.").max(50),
+};
+
+type IsiInquiryMasukan = z.infer<z.ZodObject<typeof isiInquiryMasukan>>;
+
+const aturanJalurInquiry: [(p: IsiInquiryMasukan) => boolean, { error: string; path: string[] }][] = [
+  [(p) => new Set(p.jalur).size === p.jalur.length, { error: "Jalur tidak boleh ganda.", path: ["jalur"] }],
+  [(p) => p.survei === null || p.jalur.includes("PROYEK"), { error: "Survei lokasi hanya untuk Jalur Proyek.", path: ["survei"] }],
+  [(p) => p.item.every((i) => p.jalur.includes(i.jalur)), { error: "Jalur item harus termasuk jalur inquiry.", path: ["item"] }],
+];
+
+export const skemaPermintaanBuatInquiry = aturanJalurInquiry.reduce<z.ZodType<IsiInquiryMasukan & { kunciIdempotensi: string; pelangganId: string }>>(
+  (skema, [cek, pesan]) => skema.refine(cek, pesan),
+  z.object({ kunciIdempotensi: skemaKunciIdempotensi, pelangganId: z.string().min(1), ...isiInquiryMasukan }).strict(),
+);
+
+/** Ubah inquiry yang belum ditawarkan; `versiData` dari rincian terakhir (penguncian optimis). */
+export const skemaPermintaanUbahInquiry = aturanJalurInquiry.reduce<z.ZodType<IsiInquiryMasukan & { versiData: number }>>(
+  (skema, [cek, pesan]) => skema.refine(cek, pesan),
+  z.object({ versiData: z.int().min(1), ...isiInquiryMasukan }).strict(),
+);
+
+/** Tugaskan (atau ganti) petugas survei lokasi; petugas harus akun aktif berperan Kepala Produksi. */
+export const skemaPermintaanTugaskanSurvei = z
+  .object({ versiData: z.int().min(1), petugasId: z.string().min(1) })
+  .strict();
+
+export type PermintaanBuatInquiry = z.infer<typeof skemaPermintaanBuatInquiry>;
+export type PermintaanUbahInquiry = z.infer<typeof skemaPermintaanUbahInquiry>;
 
 const skemaItemInquiry = z
   .object({
@@ -153,14 +174,22 @@ export const skemaInquiry = z
         tautanMaps: z.string().min(1).nullable(),
         jadwal: skemaWaktu,
         catatan: z.string().min(1).nullable(),
+        /** `TERJADWAL` belum ada petugas; `DITUGASKAN` sudah; `SELESAI` hasil ukur tercatat. */
+        status: z.enum(["TERJADWAL", "DITUGASKAN", "SELESAI"]),
+        petugas: z.object({ id: z.string().min(1), nama: z.string().min(1) }).strict().nullable(),
       })
       .strict()
+      .refine((s) => (s.status === "TERJADWAL") === (s.petugas === null), {
+        error: "Survei berpetugas bila dan hanya bila statusnya bukan TERJADWAL.",
+      })
       .nullable(),
     tenggat: skemaTanggal.nullable(),
     item: z.array(skemaItemInquiry).min(1),
     /** Penawaran terakhir yang dibuat dari inquiry ini. */
     penawaranId: z.string().min(1).nullable(),
     dibuatPada: skemaWaktu,
+    /** Versi data untuk penguncian optimis saat mengubah atau menugaskan survei. */
+    versi: z.int().min(1),
   })
   .strict()
   .refine((i) => (i.status === "DITAWARKAN") === (i.penawaranId !== null), {
@@ -400,6 +429,38 @@ export const endpointDetailInquiry = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsInquiry>;
 
+/** PUT /api/v1/inquiry/{id} — ubah brief yang belum ditawarkan; item diganti seluruhnya. */
+export const endpointUbahInquiry = {
+  id: "ubahInquiry",
+  metode: "PUT",
+  jalur: "/api/v1/inquiry/{id}",
+  ringkasan: "Ubah inquiry yang belum ditawarkan",
+  permintaan: skemaPermintaanUbahInquiry,
+  respons: { status: 200, deskripsi: "Inquiry tersimpan", skema: skemaResponsInquiry },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "INQUIRY_TERKUNCI", "INQUIRY_SUDAH_DIUBAH"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "ubah-inquiry-permintaan.json", data: contohUbahInquiryPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "ubah-inquiry-berhasil.json", data: contohUbahInquiryBerhasil },
+    { nama: "terkunci", jenis: "galat", berkas: "inquiry-terkunci.json", data: contohInquiryTerkunci },
+    { nama: "sudah-diubah", jenis: "galat", berkas: "inquiry-sudah-diubah.json", data: contohInquirySudahDiubah },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsInquiry>;
+
+/** POST /api/v1/inquiry/{id}/survei/petugas — tugaskan survei lokasi ke Kepala Produksi (PSN-10). */
+export const endpointTugaskanSurvei = {
+  id: "tugaskanSurvei",
+  metode: "POST",
+  jalur: "/api/v1/inquiry/{id}/survei/petugas",
+  ringkasan: "Tugaskan petugas survei lokasi",
+  permintaan: skemaPermintaanTugaskanSurvei,
+  respons: { status: 200, deskripsi: "Petugas survei tercatat", skema: skemaResponsInquiry },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "INQUIRY_TERKUNCI", "INQUIRY_SUDAH_DIUBAH"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "tugaskan-survei-permintaan.json", data: contohTugaskanSurveiPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "tugaskan-survei-berhasil.json", data: contohTugaskanSurveiBerhasil },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsInquiry>;
+
 /** POST /api/v1/penawaran — susun penawaran dari inquiry; diskon atau harga manual di atas batas diajukan. */
 export const endpointBuatPenawaran = {
   id: "buatPenawaran",
@@ -482,6 +543,8 @@ export const kontrakPenawaran: KontrakModul = {
   endpoint: [
     endpointBuatInquiry,
     endpointDetailInquiry,
+    endpointUbahInquiry,
+    endpointTugaskanSurvei,
     endpointBuatPenawaran,
     endpointDetailPenawaran,
     endpointUbahPenawaran,
