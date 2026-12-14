@@ -69,12 +69,12 @@ class NavigasiAplikasiTest {
     }
 
     @Test
-    fun `Kepala Produksi belum mendapat antrean kasir`() {
-        // Keputusan N42b hanya menyebut Owner, Manager, Admin, Desainer, dan Produksi.
+    fun `Kepala Produksi juga membuka antrean kasir`() {
+        // Owner menambahkan Kepala Produksi ke peran antrean (N42, 14 Desember 2026).
         pasang("KEPALA_PRODUKSI")
         aturanCompose.onNode(itemMenu("Produksi")).performClick()
         aturanCompose.waitForIdle()
-        aturanCompose.onNodeWithText("Antrean pesanan hanya untuk", substring = true).assertIsDisplayed()
+        aturanCompose.onNodeWithText("Antrean kasir").assertIsDisplayed()
     }
 
     @Test

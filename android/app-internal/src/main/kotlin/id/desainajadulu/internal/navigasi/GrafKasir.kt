@@ -24,6 +24,7 @@ val PERAN_ANTREAN_KASIR =
         PeranInternal.MANAGER,
         PeranInternal.ADMIN,
         PeranInternal.DESAINER,
+        PeranInternal.KEPALA_PRODUKSI,
         PeranInternal.PRODUKSI
     )
 

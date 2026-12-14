@@ -46,10 +46,10 @@ export interface OpsiAntrean {
 type Db = Kysely<Basisdata> | Transaction<Basisdata>;
 
 /**
- * Peran yang boleh membuka dan memajukan antrean (N42b: "semua staf toko"). Kepala Produksi dan Periklanan tidak
- * disebut Owner, jadi belum diberi akses (prinsip akses seminimal mungkin).
+ * Peran yang boleh membuka dan memajukan antrean (N42b: "semua staf toko"; Kepala Produksi ditambahkan Owner
+ * 14 Desember 2026). Periklanan tidak mengurus pesanan, jadi tidak diberi akses (prinsip akses seminimal mungkin).
  */
-export const PERAN_ANTREAN: readonly Peran[] = ["OWNER", "MANAGER", "ADMIN", "DESAINER", "PRODUKSI"];
+export const PERAN_ANTREAN: readonly Peran[] = ["OWNER", "MANAGER", "ADMIN", "DESAINER", "KEPALA_PRODUKSI", "PRODUKSI"];
 
 /** Status pesanan kasir yang masih tampil di antrean (belum diserahkan dan tidak dibatalkan). */
 export const STATUS_ANTREAN = ["MENUNGGU_PELUNASAN", "PRODUKSI", "QC", "PERBAIKAN", "SIAP_DISERAHKAN"] as const;
