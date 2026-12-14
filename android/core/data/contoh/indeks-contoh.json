@@ -2109,6 +2109,74 @@
         }
       ]
     },
+    "dana-belum-teridentifikasi": {
+      "daftarDanaBelumTeridentifikasi": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "dana-belum-teridentifikasi/daftar-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "dana-belum-teridentifikasi/daftar-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "dana-belum-teridentifikasi/akses-ditolak.json"
+        }
+      ],
+      "detailDanaBelumTeridentifikasi": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "dana-belum-teridentifikasi/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "dana-belum-teridentifikasi/tidak-ditemukan.json"
+        }
+      ],
+      "catatDanaBelumTeridentifikasi": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "dana-belum-teridentifikasi/catat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "dana-belum-teridentifikasi/catat-berhasil.json"
+        }
+      ],
+      "cocokkanDanaBelumTeridentifikasi": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "dana-belum-teridentifikasi/cocokkan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "dana-belum-teridentifikasi/cocokkan-berhasil.json"
+        },
+        {
+          "nama": "melebihi",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "dana-belum-teridentifikasi/cocokkan-melebihi.json"
+        }
+      ]
+    },
     "invoice": {
       "daftarInvoicePenawaran": [
         {

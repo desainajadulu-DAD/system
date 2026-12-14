@@ -1,0 +1,58 @@
+{
+  "dana": {
+    "id": "dana-demo-1",
+    "versiData": 2,
+    "metode": "TRANSFER",
+    "nominalRp": 2000000,
+    "tanggalDana": "2026-12-12",
+    "rekeningTujuan": {
+      "id": "TRANSFER",
+      "label": "Rekening DEMO ••0000 (bukan rekening asli)"
+    },
+    "namaPengirim": "PT CONTOH SEJAHTERA",
+    "catatan": "Masuk tanpa berita transfer.",
+    "status": "DICOCOKKAN",
+    "dicocokkanRp": 2000000,
+    "sisaRp": 0,
+    "umurHari": 2,
+    "pembayaran": [
+      {
+        "id": "byr-demo-21",
+        "pesanan": {
+          "id": "ps-demo-1",
+          "nomor": "PSN-2026-0041"
+        },
+        "nominalRp": 1500000,
+        "status": "MENUNGGU_VERIFIKASI",
+        "dibalik": false,
+        "dicatatOleh": {
+          "id": "pgn-demo-ananda",
+          "nama": "Ananda Syafira (DEMO)"
+        },
+        "dicatatPada": "2026-12-14T09:20:00+07:00"
+      },
+      {
+        "id": "byr-demo-22",
+        "pesanan": {
+          "id": "ps-demo-2",
+          "nomor": "PSN-2026-0043"
+        },
+        "nominalRp": 500000,
+        "status": "MENUNGGU_VERIFIKASI",
+        "dibalik": false,
+        "dicatatOleh": {
+          "id": "pgn-demo-ananda",
+          "nama": "Ananda Syafira (DEMO)"
+        },
+        "dicatatPada": "2026-12-14T09:20:00+07:00"
+      }
+    ],
+    "dicatatOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura (DEMO)"
+    },
+    "dicatatPada": "2026-12-12T15:10:00+07:00",
+    "bolehCocokkan": false,
+    "alasanTidakBolehCocokkan": "Seluruh dana sudah dicocokkan."
+  }
+}

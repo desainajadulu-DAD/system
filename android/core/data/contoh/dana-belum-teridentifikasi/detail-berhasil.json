@@ -1,0 +1,43 @@
+{
+  "dana": {
+    "id": "dana-demo-2",
+    "versiData": 2,
+    "metode": "QRIS",
+    "nominalRp": 750000,
+    "tanggalDana": "2026-12-09",
+    "rekeningTujuan": {
+      "id": "QRIS",
+      "label": "QRIS DEMO (bukan QRIS asli)"
+    },
+    "namaPengirim": null,
+    "catatan": null,
+    "status": "SEBAGIAN_DICOCOKKAN",
+    "dicocokkanRp": 500000,
+    "sisaRp": 250000,
+    "umurHari": 5,
+    "pembayaran": [
+      {
+        "id": "byr-demo-23",
+        "pesanan": {
+          "id": "ps-demo-3",
+          "nomor": "PSN-2026-0038"
+        },
+        "nominalRp": 500000,
+        "status": "TERVERIFIKASI",
+        "dibalik": false,
+        "dicatatOleh": {
+          "id": "pgn-demo-ananda",
+          "nama": "Ananda Syafira (DEMO)"
+        },
+        "dicatatPada": "2026-12-10T11:00:00+07:00"
+      }
+    ],
+    "dicatatOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura (DEMO)"
+    },
+    "dicatatPada": "2026-12-09T20:45:00+07:00",
+    "bolehCocokkan": true,
+    "alasanTidakBolehCocokkan": null
+  }
+}

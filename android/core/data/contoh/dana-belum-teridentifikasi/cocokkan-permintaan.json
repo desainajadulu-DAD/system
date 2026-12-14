@@ -1,0 +1,8 @@
+{
+  "kunciIdempotensi": "8d3a1c55-2e4f-4b6a-8c90-1a2b3c4d5e6f",
+  "versiData": 1,
+  "alokasi": [
+    { "pesananId": "ps-demo-1", "nominalRp": 1500000 },
+    { "pesananId": "ps-demo-2", "nominalRp": 500000 }
+  ]
+}
