@@ -5,6 +5,14 @@ import type { ReactNode } from "react";
  * Ikon selalu dekoratif (`aria-hidden`); nama untuk pembaca layar diberikan oleh tombol atau tautan induknya.
  */
 const BENTUK = {
+  telepon: <path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4q0 2-3 1A19 19 0 0 1 3 6q0-3 1-3Z" />,
+  gembok: <path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2" />,
+  lihat: <><path d="M2 12Q12-4 22 12Q12 28 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
+  sembunyikan: <path d="M3 3l18 18M9 5q7-2 13 7l-3 4M6 7l-4 5q6 10 15 6M10 10a3 3 0 0 0 4 4" />,
+  masuk: <path d="M11 4h9v16h-9M3 12h12m-5-5 5 5-5 5" />,
+  pelindung: <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5" />,
+  printer: <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h1" />,
+
   beranda: <path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10" />,
   pesanan: (
     <>

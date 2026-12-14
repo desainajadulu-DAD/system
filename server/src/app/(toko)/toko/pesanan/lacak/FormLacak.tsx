@@ -5,7 +5,7 @@ import { useState, useTransition, type ReactNode, type SyntheticEvent } from "re
 import { KolomTeks } from "@/komponen/Kolom";
 import { TombolUtama } from "@/komponen/Tombol";
 import { skemaPermintaanLacak } from "@/kontrak/status-pesanan/kontrak";
-import { useLuring } from "../../_komponen/Luring";
+import { useLuring } from "@/komponen/Luring";
 import { teksForm } from "../../_komponen/form";
 import gaya from "../../toko.module.css";
 import { aksiLacakPesanan } from "./aksi-lacak";

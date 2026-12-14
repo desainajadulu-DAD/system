@@ -1,36 +1,40 @@
 package id.desainajadulu.fitur.kasir.layar
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.GradasiTim
+import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.WarnaStatus
 import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.DataContohKasir
+import id.desainajadulu.fitur.kasir.model.ProdukKasir
 
 /** Sudut kartu besar kasir (spanduk, kartu saldo, kartu produk) agar terasa lembut seperti aplikasi kasir modern. */
-internal val SUDUT_KARTU_KASIR = 20.dp
-private const val AMBANG_GELAP = 0.5f
-private const val ALFA_HIASAN = 0.18f
+internal val SUDUT_KARTU_KASIR = 12.dp
 private const val SUDUT_RELATIF_UBIN = 0.25f
-private const val SKALA_HIASAN_KEDUA = 0.66f
 
 /** Ikon tiap kategori. Kategori baru tanpa ikon khusus memakai ikon kisi. */
 @DrawableRes
@@ -72,44 +76,63 @@ internal fun UbinKategori(kategori: String, ukuran: Dp, ukuranIkon: Dp, modifier
     }
 }
 
-/** Warna permukaan bermerek (spanduk dan kartu saldo): ungu gelap ke ungu DAD; teks selalu lulus kontras AA. */
-internal class WarnaMerekKasir(val gradasi: Brush, val teks: Color, val aksen: Color, val aksenKedua: Color)
-
+/** Mockup Google Stitch per varian. Produk baru mendapat simbol kategori. */
 @Composable
-internal fun warnaMerekKasir(): WarnaMerekKasir {
-    val skema = MaterialTheme.colorScheme
-    val gelap = skema.background.luminance() < AMBANG_GELAP
-    val gradasi =
-        if (gelap) {
-            Brush.linearGradient(listOf(skema.onPrimary, skema.primaryContainer))
+internal fun GambarProduk(produk: ProdukKasir, modifier: Modifier) {
+    val gambar = when (produk.kode) {
+        "CTH-STP-01" -> R.drawable.kasir_flash
+        "CTH-STP-02" -> R.drawable.kasir_bulat
+        "CTH-STP-03" -> R.drawable.kasir_otomatis
+        "CTH-IDC-01" -> R.drawable.kasir_id_depan
+        "CTH-IDC-02" -> R.drawable.kasir_id_belakang
+        "CTH-LNY-01" -> R.drawable.kasir_tali
+        "CTH-STK-01" -> R.drawable.kasir_vinyl
+        "CTH-STK-02" -> R.drawable.kasir_chromo
+        "CTH-STK-03" -> R.drawable.kasir_bening
+        "CTH-CTK-01" -> R.drawable.kasir_dokumen
+        "CTH-CTK-02" -> R.drawable.kasir_kartu
+        else -> null
+    }
+    Box(
+        modifier.clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.surfaceContainerLow),
+        contentAlignment = Alignment.Center
+    ) {
+        if (gambar == null) {
+            UbinKategori(produk.kategori, 44.dp, 24.dp)
         } else {
-            Brush.linearGradient(listOf(skema.onPrimaryContainer, skema.primary))
+            Image(painterResource(gambar), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
-    return WarnaMerekKasir(
-        gradasi = gradasi,
-        teks = if (gelap) skema.onPrimaryContainer else skema.onPrimary,
-        aksen = skema.tertiary,
-        aksenKedua = skema.secondary
-    )
+    }
 }
 
-/** Lingkaran hiasan oranye dan teal di pojok permukaan bermerek, mengambil warna aksen logo DAD. */
 @Composable
-internal fun BoxScope.HiasanMerek(warna: WarnaMerekKasir, ukuran: Dp) {
-    Box(
-        Modifier
-            .align(Alignment.TopEnd)
-            .offset(x = ukuran / 3, y = -ukuran / 3)
-            .size(ukuran)
-            .clip(CircleShape)
-            .background(warna.aksen.copy(alpha = ALFA_HIASAN))
-    )
-    Box(
-        Modifier
-            .align(Alignment.BottomEnd)
-            .offset(x = -ukuran / 2, y = ukuran / 2)
-            .size(ukuran * SKALA_HIASAN_KEDUA)
-            .clip(CircleShape)
-            .background(warna.aksenKedua.copy(alpha = ALFA_HIASAN))
-    )
+internal fun aksenKasir(): Brush {
+    val skema = MaterialTheme.colorScheme
+    return if (skema.background.luminance() < AMBANG_TERANG) {
+        Brush.linearGradient(listOf(skema.primary, skema.inverseSurface))
+    } else {
+        GradasiTim
+    }
+}
+
+private const val AMBANG_TERANG = 0.5f
+
+private const val SKALA_SOROT = 1.12f
+
+/** Angka langsung berubah. Efek hanya memengaruhi gambar, tanpa menahan input atau nilai transaksi. */
+@Composable
+internal fun Modifier.sorotPerubahan(nilai: Any): Modifier {
+    val skala = remember { Animatable(1f) }
+    val sebelumnya = remember { androidx.compose.runtime.mutableStateOf(nilai) }
+    LaunchedEffect(nilai) {
+        if (sebelumnya.value != nilai) {
+            sebelumnya.value = nilai
+            skala.snapTo(SKALA_SOROT)
+            skala.animateTo(1f, tween(TokenDad.Animasi.MIKRO_MS))
+        }
+    }
+    return graphicsLayer {
+        scaleX = skala.value
+        scaleY = skala.value
+    }
 }

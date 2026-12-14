@@ -30,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import id.desainajadulu.core.desain.R as RDesain
@@ -170,8 +171,16 @@ private fun KartuPesanan(pesanan: PesananContoh, onKlik: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j1),
         onKlik = onKlik
     ) {
-        Text(pesanan.nomor, style = MaterialTheme.typography.titleMedium)
-        Text(pesanan.pelanggan, style = MaterialTheme.typography.bodyMedium)
-        ChipStatus(pesanan.status)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = TokenDad.Jarak.j2)) {
+                Text(pesanan.nomor, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    pesanan.pelanggan,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            ChipStatus(pesanan.status)
+        }
     }
 }

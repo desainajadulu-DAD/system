@@ -96,3 +96,23 @@ test("katalog menyimpan saringan di alamat dan menampilkan keadaan kosong", asyn
   await page.goBack();
   await expect(page).toHaveURL(/jenis=SIAP_BELI/);
 });
+
+test("katalog menggabungkan divisi, cara pesan, dan pencarian", async ({ page }) => {
+  await page.goto("/toko/katalog");
+  const hasil = page.getByRole("list", { name: "Hasil katalog" });
+  const workshop = page.getByRole("navigation", { name: "Divisi produk" }).getByRole("link", { name: "Workshop" });
+  await workshop.click();
+  await expect(workshop).toHaveAttribute("aria-current", "true");
+  await page.getByLabel("Filter dan urutkan", { exact: true }).click();
+  await page.getByLabel("Cara pesan", { exact: true }).selectOption("PENAWARAN");
+  await page.getByRole("button", { name: "Terapkan" }).click();
+  await expect(page.getByRole("status").filter({ hasText: /Lewat penawaran/ })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Cari produk atau layanan" }).fill("gerobak");
+  await page.getByRole("button", { name: "Cari", exact: true }).click();
+  await expect(page).toHaveURL(/[?&]jenis=PENAWARAN(?:&|$)/);
+  await expect(hasil.getByRole("listitem")).toHaveCount(1);
+  await hasil.getByRole("link", { name: /Gerobak Custom/ }).click();
+  await expect(page.getByRole("link", { name: "Minta Penawaran", exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("searchbox", { name: "Cari produk atau layanan" })).toHaveValue("gerobak");
+});

@@ -1,3 +1,4 @@
+import { Ikon } from "@/komponen/ikon";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
@@ -13,25 +14,37 @@ async function IsiMasuk({ searchParams }: PropsHalaman): Promise<ReactNode> {
   return <FormMasuk lanjut={typeof lanjut === "string" ? lanjut : undefined} />;
 }
 
-/** Halaman masuk web manajemen (TASK-143): akun pribadi, tanpa akun bersama. */
+function Merek(): ReactNode {
+  return (
+    <div className={gaya.merek}>
+      <div>
+        <strong>Desain Aja Dulu</strong>
+        <span>Workshop and Print Shop</span>
+      </div>
+    </div>
+  );
+}
+
 export default function HalamanMasuk(props: PropsHalaman): ReactNode {
   return (
     <main className={gaya.halaman}>
-      <div className={gaya.panel}>
-        <span className={gaya.logo} aria-hidden="true">
-          DAD
-        </span>
-        <div>
-          <h1 className={gaya.judul}>Masuk ke web manajemen</h1>
-          <p className={gaya.keterangan}>Gunakan nomor HP dan kata sandi akun pribadi Anda.</p>
-        </div>
-        <Suspense fallback={<KerangkaMemuat baris={3} label="Memuat formulir masuk" />}>
-          <IsiMasuk {...props} />
-        </Suspense>
-        <p className={gaya.kaki}>
-          <strong>Desain Aja Dulu</strong>
-          Workshop &amp; Printshop
-        </p>
+      <div className={gaya.bingkai}>
+        <aside className={gaya.intro}>
+          <Merek />
+          <p className={gaya.judul}>Semua Ide,<br />Satu Ruang<br /><em>Kreatif.</em></p>
+          <p className={gaya.deskripsi}>Kelola proyek, produksi, dan kreativitas Anda bersama Desain Aja Dulu.</p>
+          <ul className={gaya.fitur}>
+            <li><Ikon nama="desain" />Manajemen Proyek</li>
+            <li><Ikon nama="printer" />Produksi &amp; Desain</li>
+            <li><Ikon nama="pengguna" />Kolaborasi Tim</li>
+          </ul>
+        </aside>
+        <section className={gaya.panel} aria-label="Masuk ke web manajemen">
+          <Merek />
+          <Suspense fallback={<KerangkaMemuat baris={3} label="Memuat formulir masuk" />}>
+            <IsiMasuk {...props} />
+          </Suspense>
+        </section>
       </div>
     </main>
   );

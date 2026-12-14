@@ -39,6 +39,7 @@ fun KartuDad(
     aktif: Boolean = true,
     memuat: Boolean = false,
     sumberInteraksi: MutableInteractionSource? = null,
+    jarakIsi: androidx.compose.ui.unit.Dp = TokenDad.Jarak.j4,
     isi: @Composable ColumnScope.() -> Unit
 ) {
     val sumber = sumberInteraksi ?: remember { MutableInteractionSource() }
@@ -62,7 +63,7 @@ fun KartuDad(
             .sizeIn(minWidth = TokenDad.Jarak.areaSentuhMinimal, minHeight = TokenDad.Jarak.areaSentuhMinimal)
             .efekInteraksi(sumber, keadaan, TokenDad.Sudut.sedang)
     val isiKartu: @Composable ColumnScope.() -> Unit = {
-        Column(modifier = Modifier.padding(TokenDad.Jarak.j4)) {
+        Column(modifier = Modifier.padding(jarakIsi)) {
             if (memuat) KerangkaMemuat(jumlahBaris = 2) else isi()
         }
     }

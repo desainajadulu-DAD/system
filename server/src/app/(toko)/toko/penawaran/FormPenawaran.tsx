@@ -8,10 +8,11 @@ import { KolomPilihan, KolomTeks } from "@/komponen/Kolom";
 import { TombolUtama } from "@/komponen/Tombol";
 import { periksaBerkas, teksUkuran } from "@/modul/toko/berkas";
 import { nomorPesananBerikut } from "../_data/penyimpanan-lokal";
-import { useLuring } from "../_komponen/Luring";
+import { useLuring } from "@/komponen/Luring";
 import { BelumDiatur } from "../_komponen/Umum";
 import { teksForm } from "../_komponen/form";
 import gaya from "../toko.module.css";
+import desain from "./penawaran.module.css";
 
 /** Form permintaan proyek custom (TASK-130). Berkas divalidasi jenis dan ukurannya sebelum dikirim. */
 export function FormPenawaran({
@@ -30,6 +31,8 @@ export function FormPenawaran({
   const [galatBerkas, setGalatBerkas] = useState<string[]>([]);
   const [terkirim, setTerkirim] = useState<string | null>(null);
   const [mengirim, setMengirim] = useState(false);
+  const [kodePilihan, setKodePilihan] = useState(terpilih?.kode ?? "");
+  const layanan = produk.find((item) => item.kode === kodePilihan);
   const [caraAmbil, setCaraAmbil] = useState<"AMBIL_DI_TEMPAT" | "KIRIM">("AMBIL_DI_TEMPAT");
 
   if (terkirim !== null) {
@@ -117,14 +120,23 @@ export function FormPenawaran({
   }
 
   return (
-    <form className={gaya.form} onSubmit={kirim} noValidate>
-      <section className={gaya.kotak} aria-labelledby="judul-kebutuhan">
-        <h2 id="judul-kebutuhan">Kebutuhan</h2>
+    <form className={desain.formulir} onSubmit={kirim} noValidate>
+      <div className={desain.ringkasan}>
+        <span className={desain.ikon}><Ikon nama="toko" ukuran={24} /></span>
+        <div>
+          <span>{layanan ? "Layanan pilihan" : "Permintaan proyek custom"}</span>
+          {layanan && <strong>{layanan.nama}</strong>}
+          <p>Belum ada pembayaran saat mengajukan penawaran.</p>
+        </div>
+      </div>
+      <section className={desain.kartu} aria-labelledby="judul-kebutuhan">
+        <h2 id="judul-kebutuhan">Detail proyek</h2>
         <div className={gaya.form}>
           <KolomPilihan
             label="Layanan"
             name="produk"
-            defaultValue={terpilih?.kode ?? ""}
+            value={kodePilihan}
+            onChange={(e) => { setKodePilihan(e.target.value); }}
             opsi={[{ nilai: "", label: "Lainnya / belum tahu" }, ...produk.map((p) => ({ nilai: p.kode, label: p.nama }))]}
           />
           <KolomTeks
@@ -135,11 +147,6 @@ export function FormPenawaran({
             defaultValue={terpilih?.nama.replace(/^\[DEMO\]\s*/, "") ?? ""}
             pesanGalat={galat.jenisKebutuhan}
           />
-          <div className={gaya.duaKolom}>
-            <KolomTeks label="Ukuran (bila tahu)" name="ukuran" petunjuk="mis. 120 × 60 cm" pesanGalat={galat.ukuran} />
-            <KolomTeks label="Jumlah (bila tahu)" name="jumlah" inputMode="numeric" pesanGalat={galat.jumlah} />
-          </div>
-          <KolomTeks label="Bahan atau finishing (bila tahu)" name="bahan" pesanGalat={galat.bahanFinishing} />
           <div>
             <label htmlFor="catatan" className={gaya.labelKolom}>
               Ceritakan kebutuhan Anda
@@ -150,52 +157,68 @@ export function FormPenawaran({
               className={gaya.areaTeks}
               required
               aria-invalid={galat.catatan !== undefined || undefined}
+              aria-describedby={galat.catatan !== undefined ? "galat-catatan" : "bantuan-catatan"}
               placeholder="Untuk apa, di mana dipasang, gaya yang diinginkan…"
             />
-            {galat.catatan !== undefined ? <p className={gaya.pesanGalat}>{galat.catatan}</p> : null}
+            <p id="bantuan-catatan" className={desain.keterangan}>
+              {kodePilihan === "W02"
+                ? "Misalnya, gerobak kopi untuk depan toko dengan laci, tempat galon, dan ruang untuk mesin kopi."
+                : "Sebutkan penggunaan, lokasi, dan fitur yang Anda perlukan."}
+            </p>
+            {galat.catatan !== undefined ? <p id="galat-catatan" className={gaya.pesanGalat}>{galat.catatan}</p> : null}
           </div>
-          <KolomTeks label="Tanggal dibutuhkan (opsional)" name="tanggal" type="date" pesanGalat={galat.tanggalDibutuhkan} />
-          <div>
-            <span className={gaya.labelKolom}>Referensi (foto, sketsa, logo)</span>
-            <label className={gaya.zonaUnggah}>
-              <Ikon nama="unggah" ukuran={28} />
-              <strong>Pilih berkas</strong>
-              <span className={gaya.keterangan}>
-                JPG, PNG, WEBP, atau PDF · maks. {profil.batasUnggah.jumlahMaksimal} berkas
-                {profil.batasUnggah.ukuranMaksimalByte !== null ? `, ${teksUkuran(profil.batasUnggah.ukuranMaksimalByte)} per berkas` : ""}
-              </span>
-              <input
-                type="file"
-                multiple
-                accept={profil.batasUnggah.tipeDiizinkan.join(",")}
-                onChange={(e) => {
-                  pilihBerkas(e.target.files);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            {galatBerkas.map((g) => (
-              <p key={g} className={gaya.pesanGalat} role="alert">
-                {g}
-              </p>
-            ))}
-            {berkas.length > 0 ? (
-              <ul className={gaya.daftarBerkas}>
-                {berkas.map((b, i) => (
-                  <li key={`${b.name}-${String(i)}`}>
-                    <span>{b.name}</span>
-                    <button type="button" className={gaya.chip} onClick={() => { setBerkas(berkas.filter((_, j) => j !== i)); }}>
-                      Hapus
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+          <fieldset className={desain.spesifikasi}>
+            <legend>Spesifikasi <span>(opsional)</span></legend>
+            <div className={gaya.duaKolom}>
+              <KolomTeks label="Ukuran" name="ukuran" petunjuk="mis. 120 × 60 cm" pesanGalat={galat.ukuran} />
+              <KolomTeks label="Jumlah" name="jumlah" inputMode="numeric" pesanGalat={galat.jumlah} />
+            </div>
+            <KolomTeks label="Bahan atau finishing" name="bahan" pesanGalat={galat.bahanFinishing} />
+            <KolomTeks label="Tanggal dibutuhkan" name="tanggal" type="date" pesanGalat={galat.tanggalDibutuhkan} />
+          </fieldset>
         </div>
       </section>
 
-      <section className={gaya.kotak} aria-labelledby="judul-kontak-penawaran">
+      <section className={desain.kartu} aria-labelledby="judul-referensi">
+        <h2 id="judul-referensi">Referensi <span>(opsional)</span></h2>
+        <p className={desain.keterangan}>Tambahkan foto, sketsa, atau logo yang membantu tim memahami kebutuhan Anda.</p>
+        <label className={gaya.zonaUnggah}>
+          <Ikon nama="unggah" ukuran={28} />
+          <strong>Pilih berkas</strong>
+          <span className={gaya.keterangan}>
+            JPG, PNG, WEBP, atau PDF · maks. {profil.batasUnggah.jumlahMaksimal} berkas
+            {profil.batasUnggah.ukuranMaksimalByte !== null ? `, ${teksUkuran(profil.batasUnggah.ukuranMaksimalByte)} per berkas` : ""}
+          </span>
+          <input
+            type="file"
+            multiple
+            accept={profil.batasUnggah.tipeDiizinkan.join(",")}
+            onChange={(e) => {
+              pilihBerkas(e.target.files);
+              e.target.value = "";
+            }}
+          />
+        </label>
+        {galatBerkas.map((g) => (
+          <p key={g} className={gaya.pesanGalat} role="alert">
+            {g}
+          </p>
+        ))}
+        {berkas.length > 0 ? (
+          <ul className={gaya.daftarBerkas}>
+            {berkas.map((b, i) => (
+              <li key={`${b.name}-${String(i)}`}>
+                <span>{b.name}</span>
+                <button type="button" className={gaya.chip} onClick={() => { setBerkas(berkas.filter((_, j) => j !== i)); }}>
+                  Hapus
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className={desain.kartu} aria-labelledby="judul-kontak-penawaran">
         <h2 id="judul-kontak-penawaran">Kontak dan pengambilan</h2>
         <div className={gaya.form}>
           <KolomTeks label="Nama lengkap" name="nama" autoComplete="name" required pesanGalat={galat["pelanggan.nama"]} />
@@ -229,13 +252,26 @@ export function FormPenawaran({
               </span>
             </label>
           </div>
+        </div>
+      </section>
+
+      <section className={desain.kartu} aria-labelledby="judul-kirim">
+        <h2 id="judul-kirim">Tinjau dan kirim</h2>
+        <div className={gaya.form}>
           <label className={gaya.centang}>
-            <input type="checkbox" name="setuju" value="ya" />
+            <input
+              type="checkbox"
+              name="setuju"
+              value="ya"
+              required
+              aria-invalid={galat.setujuSyarat !== undefined || undefined}
+              aria-describedby={galat.setujuSyarat !== undefined ? "galat-setuju" : undefined}
+            />
             <span>
               Saya menyetujui <Link href="/toko/bantuan">syarat dan kebijakan privasi</Link>.
             </span>
           </label>
-          {galat.setujuSyarat !== undefined ? <p className={gaya.pesanGalat}>{galat.setujuSyarat}</p> : null}
+          {galat.setujuSyarat !== undefined ? <p id="galat-setuju" className={gaya.pesanGalat}>{galat.setujuSyarat}</p> : null}
           <label className={gaya.centang}>
             <input type="checkbox" name="promosi" value="ya" />
             <span className={gaya.keterangan}>Saya mau menerima info promo dari DAD. Tidak wajib.</span>
@@ -246,7 +282,7 @@ export function FormPenawaran({
               <div>Periksa kembali isian yang ditandai.</div>
             </div>
           ) : null}
-          <TombolUtama type="submit" memuat={mengirim} nonaktif={luring} alasanNonaktif="Sambungkan internet untuk mengirim.">
+          <TombolUtama className={desain.kirim} type="submit" memuat={mengirim} nonaktif={luring} alasanNonaktif="Sambungkan internet untuk mengirim.">
             Kirim permintaan
           </TombolUtama>
         </div>

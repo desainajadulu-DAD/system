@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -185,7 +184,7 @@ private fun BarisPecahan(pecahanRp: Long, jumlah: Int, onUbah: (Int) -> Unit) {
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f)
         )
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TombolIkon(
                     ikon = painterResource(R.drawable.kasir_ikon_kurang),

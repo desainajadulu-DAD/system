@@ -62,8 +62,8 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
         <div className={gaya.info}>
           <span aria-hidden="true">ℹ</span>
           <div>
-            Produk ini dipesan lewat penawaran. Ceritakan ukuran, jumlah, dan referensi Anda; tim DAD mengirim rincian harga
-            untuk Anda setujui sebelum membayar.
+            <strong>Siapkan detail kebutuhan Anda</strong>
+            <p>Ceritakan ukuran, jumlah, dan referensi desain. Tidak ada pembayaran saat mengajukan penawaran.</p>
           </div>
         </div>
         <div className={gaya.bilahBeli}>
@@ -136,7 +136,7 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
         </div>
         <div className={gaya.barisAksi}>
           <TombolKedua ikon="keranjang" onClick={() => { tambah(false); }} aria-label="Tambah ke keranjang">
-            Keranjang
+            Tambah ke keranjang
           </TombolKedua>
           <TombolUtama onClick={() => { tambah(true); }}>
             Beli

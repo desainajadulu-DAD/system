@@ -1,0 +1,96 @@
+.halaman {
+  width: min(100%, 760px);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.formulir {
+  display: grid;
+  gap: var(--dad-jarak-4);
+}
+
+.ringkasan {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--dad-jarak-3);
+  padding: var(--dad-jarak-4);
+  border-radius: var(--dad-sudut-besar);
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
+  line-height: 1.4;
+}
+
+.ikon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface);
+  color: var(--dad-warna-primary);
+}
+
+.ringkasan strong {
+  display: block;
+  font-size: 19px;
+}
+
+.ringkasan span,
+.ringkasan p,
+.keterangan {
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.ringkasan p,
+.keterangan {
+  margin: var(--dad-jarak-1) 0 0;
+}
+
+.keterangan {
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.kartu {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-besar);
+  background: var(--dad-warna-surface);
+}
+
+.kartu h2 {
+  margin: 0 0 var(--dad-jarak-3);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.kartu > .keterangan {
+  margin-bottom: var(--dad-jarak-3);
+}
+
+.kartu h2 span,
+.spesifikasi legend span {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  font-weight: 400;
+}
+
+.spesifikasi {
+  display: grid;
+  gap: var(--dad-jarak-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+}
+
+.spesifikasi legend {
+  padding-inline: var(--dad-jarak-1);
+  font-weight: 600;
+}
+
+.kirim {
+  width: 100%;
+}

@@ -8,7 +8,7 @@ import { TombolUtama } from "@/komponen/Tombol";
 import { GalatToko } from "@/modul/toko/galat";
 import { ubahPersetujuan } from "@/modul/toko/member";
 import { simpanPersetujuanDemo, usePersetujuanDemo } from "../_data/penyimpanan-lokal";
-import { useLuring } from "../_komponen/Luring";
+import { useLuring } from "@/komponen/Luring";
 import gaya from "../toko.module.css";
 
 type Satu = PersetujuanKomunikasi["promosiWhatsapp"];

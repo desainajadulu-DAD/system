@@ -18,7 +18,10 @@ import id.desainajadulu.internal.R
 @Composable
 fun BilahAtas(judul: String, onKembali: (() -> Unit)? = null, aksi: @Composable RowScope.() -> Unit = {}) {
     TopAppBar(
-        title = { Text(judul) },
+        title = { Text(judul, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
+        colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+            containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background
+        ),
         navigationIcon = {
             if (onKembali != null) {
                 TombolIkon(

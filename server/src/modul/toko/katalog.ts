@@ -8,6 +8,7 @@ export type UrutKatalog = "RELEVAN" | "NAMA" | "HARGA_NAIK" | "HARGA_TURUN";
 export interface SaringanKatalog {
   q: string;
   kategori: string | null;
+  jalur: ProdukToko["jalur"] | null;
   jenis: JenisSaring;
   hargaMinRp: number | null;
   hargaMaksRp: number | null;
@@ -17,6 +18,7 @@ export interface SaringanKatalog {
 export const SARINGAN_AWAL: SaringanKatalog = {
   q: "",
   kategori: null,
+  jalur: null,
   jenis: "SEMUA",
   hargaMinRp: null,
   hargaMaksRp: null,
@@ -36,10 +38,12 @@ function rupiah(nilai: string): number | null {
 
 export function bacaSaringanKatalog(p: Parameter): SaringanKatalog {
   const jenis = satu(p.jenis);
+  const jalur = satu(p.jalur);
   const urut = satu(p.urut);
   return {
     q: satu(p.q).slice(0, 100),
     kategori: satu(p.kategori) || null,
+    jalur: jalur === "CETAK" || jalur === "PROYEK" ? jalur : null,
     jenis: jenis === "SIAP_BELI" || jenis === "PENAWARAN" ? jenis : "SEMUA",
     hargaMinRp: rupiah(satu(p.min)),
     hargaMaksRp: rupiah(satu(p.maks)),
@@ -56,6 +60,7 @@ export function saringKatalog(produk: readonly ProdukToko[], s: SaringanKatalog)
   const kata = normal(s.q).split(/\s+/).filter(Boolean);
   const pakaiHarga = s.hargaMinRp !== null || s.hargaMaksRp !== null;
   const hasil = produk.filter((p) => {
+    if (s.jalur !== null && p.jalur !== s.jalur) return false;
     if (s.kategori !== null && p.kategoriKode !== s.kategori) return false;
     if (s.jenis === "SIAP_BELI" && !p.bisaDibeli) return false;
     if (s.jenis === "PENAWARAN" && p.bisaDibeli) return false;
@@ -79,6 +84,7 @@ export function tulisSaringanKatalog(s: SaringanKatalog): string {
   const q = new URLSearchParams();
   if (s.q !== "") q.set("q", s.q);
   if (s.kategori !== null) q.set("kategori", s.kategori);
+  if (s.jalur !== null) q.set("jalur", s.jalur);
   if (s.jenis !== "SEMUA") q.set("jenis", s.jenis);
   if (s.hargaMinRp !== null) q.set("min", String(s.hargaMinRp));
   if (s.hargaMaksRp !== null) q.set("maks", String(s.hargaMaksRp));

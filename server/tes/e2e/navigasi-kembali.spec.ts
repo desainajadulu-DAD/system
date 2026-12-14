@@ -106,6 +106,24 @@ test("side sheet: tombol kembali hanya menutup lembar, tetap di daftar yang sama
   await expect(page).toHaveURL(/\/pesanan\?jalur=CETAK$/);
 });
 
+test("side sheet: tautan tab baru tidak menandai riwayat tab asal", async ({ page, context }) => {
+  await page.goto("/pesanan");
+  const lihatCepat = page.getByRole("link", { name: /^Lihat cepat CONTOH-/ }).first();
+  const tabBaru = context.waitForEvent("page");
+  await lihatCepat.click({ modifiers: ["ControlOrMeta"] });
+  const tabLembar = await tabBaru;
+  await expect(tabLembar.getByRole("dialog", { name: /^Ringkasan pesanan CONTOH-/ })).toBeVisible();
+  const alamatLembar = tabLembar.url();
+  await tabLembar.close();
+
+  await page.goto("/beranda");
+  await page.goto(alamatLembar);
+  await expect(page.getByRole("dialog", { name: /^Ringkasan pesanan CONTOH-/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/pesanan$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Pesanan" })).toBeVisible();
+});
+
 test("pindah menu lain lalu kembali: layar terakhir di menu awal masih sama", async ({ page }) => {
   await bukaPesananTersaring(page);
   await page.getByRole("navigation", { name: "Menu utama" }).getByRole("link", { name: "Pelanggan" }).click();

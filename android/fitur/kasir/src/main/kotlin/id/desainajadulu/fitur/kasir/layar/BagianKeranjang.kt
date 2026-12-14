@@ -1,15 +1,14 @@
 package id.desainajadulu.fitur.kasir.layar
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,7 +29,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -39,16 +37,13 @@ import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
 import id.desainajadulu.core.desain.komponen.LayarKosong
 import id.desainajadulu.core.desain.komponen.TombolIkon
-import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.BarisKeranjang
 import id.desainajadulu.fitur.kasir.model.Keranjang
 
-private val LEBAR_JUMLAH = 56.dp
-private val UKURAN_GAMBAR_KECIL = 48.dp
-private val UKURAN_IKON_GAMBAR_KECIL = 24.dp
-private val UKURAN_HIASAN_SALDO = 140.dp
+private val LEBAR_JUMLAH = 48.dp
+private val UKURAN_GAMBAR_KECIL = 56.dp
 
 /** Isi keranjang, total, dan tombol bayar. Tombol bayar nonaktif dengan alasan bila belum siap. */
 @Composable
@@ -56,8 +51,7 @@ fun BagianKeranjang(
     keranjang: Keranjang,
     model: KasirViewModel,
     modifier: Modifier = Modifier,
-    tampilkanKembali: Boolean = true,
-    saldoAwalRp: Long? = null
+    tampilkanKembali: Boolean = true
 ) {
     Column(modifier) {
         JudulBagian(
@@ -72,9 +66,6 @@ fun BagianKeranjang(
                 )
             }
         )
-        if (saldoAwalRp != null) {
-            KartuSaldoLaci(saldoAwalRp, Modifier.padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2))
-        }
         if (keranjang.kosong) {
             LayarKosong(
                 judul = stringResource(R.string.kasir_keranjang_kosong_judul),
@@ -88,6 +79,10 @@ fun BagianKeranjang(
             ) {
                 items(keranjang.baris, key = { it.produk.kode }) { baris ->
                     BarisItemKeranjang(baris, onUbah = { jumlah -> model.ubahJumlah(baris.produk.kode, jumlah) })
+                    androidx.compose.material3.HorizontalDivider(
+                        Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
                 }
             }
         }
@@ -104,20 +99,11 @@ private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
     ) {
-        UbinKategori(produk.kategori, ukuran = UKURAN_GAMBAR_KECIL, ukuranIkon = UKURAN_IKON_GAMBAR_KECIL)
+        GambarProduk(produk, Modifier.size(UKURAN_GAMBAR_KECIL))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
                     Text(produk.nama, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text(
-                        "${produk.varian} · ${stringResource(
-                            R.string.kasir_harga_per,
-                            FormatRupiah.teks(produk.hargaRp),
-                            produk.satuan
-                        )}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
                 Text(
                     FormatRupiah.teks(baris.subtotalRp),
@@ -126,12 +112,21 @@ private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                PengaturJumlah(baris, onUbah)
-                Spacer(Modifier.weight(1f))
-                TombolTeks(
-                    teks = stringResource(R.string.kasir_hapus_singkat),
-                    modifier = Modifier.semantics { contentDescription = labelHapus },
+            Text(
+                produk.varian,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                stringResource(R.string.kasir_harga_per, FormatRupiah.teks(produk.hargaRp), produk.satuan),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { PengaturJumlah(baris, onUbah) }
+                TombolIkon(
+                    ikon = painterResource(R.drawable.kasir_ikon_hapus),
+                    label = labelHapus,
                     onKlik = { onUbah(0) }
                 )
             }
@@ -150,9 +145,14 @@ private fun BarisItemKeranjang(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
 @Composable
 private fun PengaturJumlah(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
     val produk = baris.produk
-    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TombolIkon(
+                modifier = Modifier.tutupPengatur(),
                 ikon = painterResource(R.drawable.kasir_ikon_kurang),
                 label = stringResource(R.string.kasir_kurangi, produk.nama),
                 onKlik = { onUbah(baris.jumlah - 1) }
@@ -162,9 +162,12 @@ private fun PengaturJumlah(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.widthIn(min = LEBAR_JUMLAH)
+                modifier = Modifier.sorotPerubahan(
+                    baris.jumlah
+                ).weight(1f, fill = false).widthIn(min = LEBAR_JUMLAH, max = 74.dp)
             )
             TombolIkon(
+                modifier = Modifier.tutupPengatur(),
                 ikon = painterResource(RDesain.drawable.dad_ikon_tambah),
                 label = stringResource(R.string.kasir_tambahi, produk.nama),
                 onKlik = { onUbah(baris.jumlah + 1) }
@@ -173,41 +176,10 @@ private fun PengaturJumlah(baris: BarisKeranjang, onUbah: (Int) -> Unit) {
     }
 }
 
-/**
- * Kartu saldo laci bergaya kartu saldo dompet digital: ungu bermerek, saldo awal hasil hitung, dan status kasir.
- * Hanya angka yang benar-benar diisi kasir saat buka kasir (KSR-01).
- */
 @Composable
-private fun KartuSaldoLaci(saldoAwalRp: Long, modifier: Modifier = Modifier) {
-    val warna = warnaMerekKasir()
-    Box(
-        modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(SUDUT_KARTU_KASIR))
-            .background(warna.gradasi)
-    ) {
-        HiasanMerek(warna, UKURAN_HIASAN_SALDO)
-        Column(Modifier.padding(TokenDad.Jarak.j5), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.kasir_saldo_laci),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = warna.teks,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(painterResource(R.drawable.kasir_ikon_dompet), contentDescription = null, tint = warna.teks)
-            }
-            Text(
-                FormatRupiah.teks(saldoAwalRp),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
-                color = warna.teks
-            )
-            Spacer(Modifier.height(TokenDad.Jarak.j1))
-            PilStatus(stringResource(R.string.kasir_spanduk_status), warna)
-        }
-    }
-}
+private fun Modifier.tutupPengatur(): Modifier = padding(4.dp)
+    .background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
+    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
 
 @Composable
 private fun KakiTotal(keranjang: Keranjang, onBayar: () -> Unit) {
@@ -224,7 +196,11 @@ private fun KakiTotal(keranjang: Keranjang, onBayar: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(TokenDad.Jarak.j4), verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.primaryContainer).padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
                     stringResource(R.string.kasir_total),
                     style = MaterialTheme.typography.titleMedium,
@@ -240,6 +216,7 @@ private fun KakiTotal(keranjang: Keranjang, onBayar: () -> Unit) {
             TombolUtama(
                 teks = stringResource(R.string.kasir_bayar_tombol, FormatRupiah.teks(keranjang.totalRp)),
                 onKlik = onBayar,
+                ikon = painterResource(R.drawable.kasir_ikon_dompet),
                 aktif = alasan == null,
                 alasanNonaktif = alasan,
                 modifier = Modifier.fillMaxWidth()
@@ -255,22 +232,23 @@ fun BilahRingkasanKeranjang(keranjang: Keranjang, onLihat: () -> Unit) {
     val skema = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(SUDUT_KARTU_KASIR),
-        color = skema.primary,
-        shadowElevation = TokenDad.Bayangan.level4,
+        color = androidx.compose.ui.graphics.Color.Transparent,
+        shadowElevation = 0.dp,
         modifier =
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j3)
+            .padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j2)
             .clip(RoundedCornerShape(SUDUT_KARTU_KASIR))
+            .background(aksenKasir())
             .clickable(role = Role.Button, onClick = onLihat)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j3),
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j2),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
         ) {
             Box(
-                Modifier.size(UKURAN_GAMBAR_KECIL).clip(CircleShape).background(skema.onPrimary),
+                Modifier.size(36.dp).clip(CircleShape).background(skema.onPrimary),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(painterResource(R.drawable.kasir_ikon_keranjang), contentDescription = null, tint = skema.primary)
@@ -283,7 +261,7 @@ fun BilahRingkasanKeranjang(keranjang: Keranjang, onLihat: () -> Unit) {
                 )
                 Text(
                     FormatRupiah.teks(keranjang.totalRp),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = skema.onPrimary
                 )
@@ -297,7 +275,7 @@ fun BilahRingkasanKeranjang(keranjang: Keranjang, onLihat: () -> Unit) {
                 Modifier
                     .clip(CircleShape)
                     .background(skema.onPrimary)
-                    .padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2)
+                    .padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j2)
             )
         }
     }
@@ -314,6 +292,14 @@ internal fun JudulBagian(judul: String, onKembali: (() -> Unit)?, keterangan: St
             .padding(horizontal = TokenDad.Jarak.j2, vertical = TokenDad.Jarak.j2),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (onKembali == null) {
+            Icon(
+                painterResource(R.drawable.kasir_ikon_keranjang),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 8.dp)
+            )
+        }
         if (onKembali != null) {
             TombolIkon(
                 ikon = painterResource(R.drawable.kasir_ikon_kembali),
@@ -330,9 +316,10 @@ internal fun JudulBagian(judul: String, onKembali: (() -> Unit)?, keterangan: St
         if (keterangan != null) {
             Text(
                 keterangan,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(end = TokenDad.Jarak.j2)
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.padding(end = 8.dp).clip(MaterialTheme.shapes.small)
+                    .background(MaterialTheme.colorScheme.primary).padding(horizontal = 8.dp, vertical = 4.dp)
             )
         }
     }

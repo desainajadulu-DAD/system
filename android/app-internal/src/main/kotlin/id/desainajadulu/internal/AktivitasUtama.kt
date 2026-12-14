@@ -26,7 +26,7 @@ class AktivitasUtama : FragmentActivity() {
         pengelola.mulai()
         val peminta = PemintaBiometrikAndroid(this)
         setContent {
-            TemaDad {
+            TemaDad(internalTim = true) {
                 GerbangAkses(pengelola, peminta) { pengguna ->
                     NavigasiAplikasi(sekarang = Instant.now(), pengguna = pengguna, onKeluarAkun = pengelola::keluar)
                 }

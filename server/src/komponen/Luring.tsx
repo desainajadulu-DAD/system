@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
-import gaya from "../toko.module.css";
+import gaya from "./tanggapan.module.css";
 
 function langganan(ubah: () => void): () => void {
   window.addEventListener("online", ubah);
@@ -18,13 +18,13 @@ export function useLuring(): boolean {
   return useSyncExternalStore(langganan, () => !navigator.onLine, () => false);
 }
 
-export function PitaLuring(): ReactNode {
+export function PitaLuring({ children }: { children: ReactNode }): ReactNode {
   const luring = useLuring();
   if (!luring) return null;
   return (
     <div className={gaya.pitaLuring} role="status">
       <Ikon nama="luring" ukuran={18} />
-      Anda sedang luring. Katalog mungkin bukan yang terbaru dan pesanan belum bisa dikirim.
+      <span>{children}</span>
     </div>
   );
 }

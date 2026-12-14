@@ -223,6 +223,32 @@
       "demo": false
     },
     {
+      "kode": "P01",
+      "nama": "Paper Bag Custom",
+      "kategoriKode": "CETAK",
+      "jalur": "CETAK",
+      "jenisJual": "PENAWARAN",
+      "ringkasan": "Tas kertas cetak custom untuk kemasan usaha.",
+      "deskripsi": "Pilih ukuran dan bahan seperti kraft atau art carton. Tim DAD mengonfirmasi pilihan finishing, jumlah minimum, dan harga melalui penawaran.",
+      "foto": [
+        {
+          "url": "/toko/paperbag-custom.webp",
+          "alt": "Paper bag kraft cetak dengan pegangan tali"
+        }
+      ],
+      "hargaRp": null,
+      "satuan": "pcs",
+      "opsi": [],
+      "estimasiPengerjaan": null,
+      "kebutuhanBerkas": "Siapkan ukuran, jumlah, dan logo atau desain yang ingin dicetak.",
+      "aturanBayar": null,
+      "bisaDibeli": false,
+      "alasanTidakBisaDibeli": [
+        "Harga dan spesifikasi dikonfirmasi melalui penawaran."
+      ],
+      "demo": false
+    },
+    {
       "kode": "W02",
       "nama": "Gerobak Custom",
       "kategoriKode": "W02",
@@ -230,7 +256,12 @@
       "jenisJual": "PENAWARAN",
       "ringkasan": "Food cart, coffee cart, dan gerobak usaha custom.",
       "deskripsi": "Gerobak custom berangka besi hollow dengan badan MDF, HPL, atau kayu; finishing cat duco, HPL, atau vinyl branding. Ukuran custom, mulai 80 × 60 cm.",
-      "foto": [],
+      "foto": [
+        {
+          "url": "/toko/gerobak-custom.webp",
+          "alt": "Gerobak kopi kayu dan rangka hitam dari dua sudut"
+        }
+      ],
       "hargaRp": null,
       "satuan": null,
       "opsi": [],

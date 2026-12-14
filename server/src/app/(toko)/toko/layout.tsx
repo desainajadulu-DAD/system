@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { PenyediaSnackbar } from "@/komponen/Snackbar";
 import { bacaProfilToko } from "./_data/repositori-toko";
-import { PitaLuring } from "./_komponen/Luring";
+import { PitaLuring } from "@/komponen/Luring";
 import { NavAtas, NavBawah, TautanAkun } from "./_komponen/Navigasi";
 import gaya from "./toko.module.css";
 
@@ -31,7 +31,7 @@ export default async function TataLetakToko({ children }: { children: ReactNode 
             MODE DEMO · Produk, harga, dan pesanan di sini hanya contoh dan tidak diproses.
           </div>
         ) : null}
-        <PitaLuring />
+        <PitaLuring>Anda sedang luring. Katalog mungkin bukan yang terbaru dan pesanan belum bisa dikirim.</PitaLuring>
         <header className={gaya.header}>
           <div className={gaya.headerIsi}>
             <Link href="/toko" className={gaya.merek}>

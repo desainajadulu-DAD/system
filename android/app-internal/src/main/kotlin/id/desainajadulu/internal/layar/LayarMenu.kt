@@ -3,6 +3,7 @@ package id.desainajadulu.internal.layar
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,10 +35,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.akses.Pengguna
-import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.AvatarInisial
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
+import id.desainajadulu.core.desain.komponen.KartuDad
+import id.desainajadulu.core.desain.komponen.TandaLogoDad
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
@@ -75,11 +77,27 @@ fun LayarBeranda(sekarang: Instant, statusSnackbar: SnackbarHostState, onKeluar:
             siapKeluar = false
         }
     }
-    LayarSambutan(
-        judul = stringResource(R.string.sambutan_judul),
-        keterangan = stringResource(R.string.sambutan_keterangan),
-        tanggal = stringResource(R.string.sambutan_tanggal, formatTanggal(sekarang))
-    )
+    Box(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        KartuDad(Modifier.widthIn(max = LEBAR_TOMBOL_MAKSIMAL), jarakIsi = TokenDad.Jarak.j5) {
+            TandaLogoDad(ukuran = 56.dp, dekoratif = true)
+            Text(
+                stringResource(R.string.sambutan_judul),
+                modifier = Modifier.padding(vertical = 12.dp).semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(stringResource(R.string.sambutan_keterangan), style = MaterialTheme.typography.bodyLarge)
+            HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+            Text(
+                stringResource(R.string.sambutan_tanggal, formatTanggal(sekarang)),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+    }
 }
 
 /** Layar awal menu yang isinya dibuat di task fitur berikutnya. */
@@ -87,11 +105,10 @@ fun LayarBeranda(sekarang: Instant, statusSnackbar: SnackbarHostState, onKeluar:
 fun LayarSegera(judul: String, keterangan: String) {
     Column(Modifier.fillMaxSize()) {
         BilahAtas(judul = judul)
-        Text(
-            text = keterangan,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(TokenDad.Jarak.j4)
-        )
+        KartuDad(Modifier.widthIn(max = LEBAR_TOMBOL_MAKSIMAL).padding(TokenDad.Jarak.j4)) {
+            Icon(painterResource(R.drawable.ikon_produksi), null, tint = MaterialTheme.colorScheme.primary)
+            Text(keterangan, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 
@@ -105,11 +122,12 @@ fun LayarLainnya(pengguna: Pengguna, peran: PeranInternal?, onKeluarAkun: () -> 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_lainnya))
         Column(Modifier.padding(horizontal = TokenDad.Jarak.j4).widthIn(max = LEBAR_TOMBOL_MAKSIMAL)) {
-            KepalaProfil(
-                nama = pengguna.nama,
-                peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
-            )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            KartuDad(Modifier.fillMaxWidth()) {
+                KepalaProfil(
+                    nama = pengguna.nama,
+                    peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
+                )
+            }
             // Asisten AI hanya untuk Owner (keputusan N22); peran lain menunggu keputusan Owner.
             if (peran == PeranInternal.OWNER) {
                 JudulBagian(stringResource(R.string.lainnya_alat_owner))
@@ -145,7 +163,7 @@ private fun KepalaProfil(nama: String, peran: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = TokenDad.Jarak.j5)
+            .padding(vertical = TokenDad.Jarak.j2)
             .testTag(TAG_KARTU_AKUN)
             // Nama dan peran dibacakan sekali sebagai satu kesatuan.
             .semantics(mergeDescendants = true) {},

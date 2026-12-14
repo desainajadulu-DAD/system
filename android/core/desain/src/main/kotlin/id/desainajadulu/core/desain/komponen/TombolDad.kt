@@ -2,6 +2,7 @@ package id.desainajadulu.core.desain.komponen
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.desain.GradasiTim
 import id.desainajadulu.core.desain.R
 import id.desainajadulu.core.desain.TokenDad
 
@@ -57,8 +59,11 @@ fun TombolUtama(
     memuat: Boolean = false,
     berhasil: Boolean = false,
     alasanNonaktif: String? = null,
-    sumberInteraksi: MutableInteractionSource? = null
-) = TombolDasar(JenisTombol.UTAMA, teks, onKlik, modifier, aktif, memuat, berhasil, alasanNonaktif, sumberInteraksi)
+    sumberInteraksi: MutableInteractionSource? = null,
+    ikon: Painter? = null
+) = TombolDasar(
+    JenisTombol.UTAMA, teks, onKlik, modifier, aktif, memuat, berhasil, alasanNonaktif, sumberInteraksi, ikon
+)
 
 /** Tombol kedua: garis tepi `outline` dengan tulisan arang `onSurface`. */
 @Composable
@@ -115,13 +120,23 @@ internal fun TombolDasar(
     val klik = { if (!memuat) onKlik() }
     val isi: @Composable RowScope.() -> Unit = { IsiTombol(teks, memuat, berhasil, ikon) }
     val warna = MaterialTheme.colorScheme
+    val gradasi = aktif && warna.primary == id.desainajadulu.core.desain.SkemaTim.primary
 
     // Lebar kolom = lebar isi tombol (IntrinsicSize.Max), kecuali pemanggil memberi lebar sendiri
     // (misalnya fillMaxWidth); tombol di dalamnya selalu mengisi lebar kolom itu.
     Column(modifier = modifier.width(IntrinsicSize.Max)) {
         when (jenis) {
             JenisTombol.UTAMA ->
-                Button(klik, modTombol, enabled = aktif, shape = bentuk, interactionSource = sumber, content = isi)
+                Button(
+                    onClick = klik,
+                    modifier = if (gradasi) modTombol.background(GradasiTim, bentuk) else modTombol,
+                    colors = warnaUtama(gradasi),
+                    enabled = aktif,
+                    shape = bentuk,
+                    interactionSource = sumber,
+                    elevation = if (gradasi) null else elevasiUtama(),
+                    content = isi
+                )
             JenisTombol.BERBAHAYA ->
                 Button(
                     onClick = klik,
@@ -150,15 +165,31 @@ internal fun TombolDasar(
             JenisTombol.TEKS ->
                 TextButton(klik, modTombol, enabled = aktif, shape = bentuk, interactionSource = sumber, content = isi)
         }
-        if (!aktif && alasanNonaktif != null) {
-            Text(
-                text = alasanNonaktif,
-                style = MaterialTheme.typography.bodySmall,
-                color = warna.onSurfaceVariant,
-                modifier = Modifier.padding(top = TokenDad.Jarak.j1)
-            )
-        }
+        if (!aktif && alasanNonaktif != null) AlasanNonaktif(alasanNonaktif)
     }
+}
+
+@Composable
+private fun warnaUtama(gradasi: Boolean) = ButtonDefaults.buttonColors(
+    containerColor = if (gradasi) Color.Transparent else MaterialTheme.colorScheme.primary,
+    contentColor = MaterialTheme.colorScheme.onPrimary
+)
+
+@Composable
+private fun elevasiUtama() = ButtonDefaults.buttonElevation(
+    defaultElevation = TokenDad.Bayangan.level1,
+    hoveredElevation = TokenDad.Bayangan.level2,
+    pressedElevation = 0.dp
+)
+
+@Composable
+private fun AlasanNonaktif(alasan: String) {
+    Text(
+        text = alasan,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = TokenDad.Jarak.j1)
+    )
 }
 
 @Composable

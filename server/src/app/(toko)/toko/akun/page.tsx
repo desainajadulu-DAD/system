@@ -1,3 +1,4 @@
+import { BilahProgres } from "@/komponen/BilahProgres";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import type { AkunToko } from "@/kontrak/toko/kontrak";
@@ -131,10 +132,11 @@ function BagianMember({ program }: { program: Program }): ReactNode {
         </p>
         {berikut !== null && kurangRp !== null && berikut.minimalBelanjaRp !== null ? (
           <div className={gaya.progresTier}>
-            <label htmlFor="progres-tier">
-              Belanja {teksRupiah(kurangRp)} lagi untuk {berikut.nama}
-            </label>
-            <progress id="progres-tier" max={berikut.minimalBelanjaRp} value={program.belanjaTerhitungRp} />
+            <BilahProgres
+              label={`Belanja ${teksRupiah(kurangRp)} lagi untuk ${berikut.nama}`}
+              nilai={program.belanjaTerhitungRp}
+              maksimum={berikut.minimalBelanjaRp}
+            />
           </div>
         ) : null}
       </section>

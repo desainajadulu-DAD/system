@@ -1,25 +1,33 @@
 package id.desainajadulu.fitur.kasir.layar
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
@@ -64,7 +72,7 @@ fun BagianBayar(keadaan: KeadaanKasir, model: KasirViewModel, modifier: Modifier
 @Composable
 private fun KotakTotal(total: Long) {
     Surface(
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.primaryContainer,
         shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -72,13 +80,13 @@ private fun KotakTotal(total: Long) {
             Text(
                 stringResource(R.string.kasir_total),
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Text(
                 FormatRupiah.teks(total),
-                style = MaterialTheme.typography.displaySmall,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
     }
@@ -89,17 +97,45 @@ private fun PilihanMetode(terpilih: MetodeBayar, onPilih: (MetodeBayar) -> Unit)
     val label = stringResource(R.string.kasir_metode)
     Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
         Text(label, style = MaterialTheme.typography.titleSmall)
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
-            modifier = Modifier.semantics { contentDescription = label }
-        ) {
-            MetodeBayar.entries.forEach { metode ->
-                FilterChip(
-                    selected = metode == terpilih,
-                    onClick = { onPilih(metode) },
-                    label = { Text(labelMetode(metode)) }
-                )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val lebar = maxWidth / LocalDensity.current.fontScale
+            FlowRow(
+                maxItemsInEachRow = if (lebar >= 264.dp) MetodeBayar.entries.size else 1,
+                horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
+                verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
+                modifier = Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }
+            ) {
+                MetodeBayar.entries.forEach { metode ->
+                    UbinMetode(metode, terpilih == metode, { onPilih(metode) }, Modifier.weight(1f))
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun UbinMetode(metode: MetodeBayar, aktif: Boolean, pilih: () -> Unit, modifier: Modifier) {
+    val skema = MaterialTheme.colorScheme
+    val ikon = when (metode) {
+        MetodeBayar.TUNAI -> R.drawable.kasir_ikon_tunai
+        MetodeBayar.QRIS -> R.drawable.kasir_ikon_qris
+        MetodeBayar.TRANSFER -> R.drawable.kasir_ikon_transfer
+    }
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = if (aktif) skema.primaryContainer else skema.surfaceContainerLowest,
+        contentColor = if (aktif) skema.onPrimaryContainer else skema.onSurface,
+        border = if (aktif) BorderStroke(2.dp, skema.primary) else BorderStroke(1.dp, skema.outlineVariant)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().selectable(aktif, role = Role.RadioButton, onClick = pilih)
+                .padding(vertical = TokenDad.Jarak.j2),
+            verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(painterResource(ikon), null)
+            Text(labelMetode(metode), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
     }
 }

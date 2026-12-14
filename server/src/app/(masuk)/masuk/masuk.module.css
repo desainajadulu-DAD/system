@@ -1,79 +1,259 @@
-/* Halaman masuk web manajemen (TASK-143). Hanya token desain, tanpa warna mentah. */
+@font-face {
+  font-family: "Jakarta Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../../gaya/font/PlusJakartaSans-ExtraBold.ttf") format("truetype");
+}
 
 .halaman {
+  --dad-warna-primary: #5315c9;
+  --dad-warna-on-primary: white;
+  --dad-warna-on-surface: #140e25;
+  --dad-warna-on-surface-variant: #534969;
+  --dad-warna-outline: #9687b6;
+  --dad-warna-surface-container-lowest: rgb(255 255 255 / 65%);
+  --dad-sudut-kecil: 14px;
+  --dad-sudut-sedang: 14px;
+  --judul: "Jakarta Display", var(--dad-huruf-keluarga);
+  color-scheme: light;
+  color: var(--dad-warna-on-surface);
   display: grid;
-  place-items: center;
-  min-height: 100vh;
-  padding: var(--dad-jarak-6) var(--dad-jarak-4);
-  box-sizing: border-box;
-  background: var(--dad-warna-surface-container-low);
-}
-
-.panel {
-  display: grid;
-  gap: var(--dad-jarak-5);
-  width: 100%;
-  max-width: 420px;
-  padding: var(--dad-jarak-6);
-  box-sizing: border-box;
-  border: 1px solid var(--dad-warna-outline-variant);
-  border-radius: var(--dad-sudut-besar);
-  background: var(--dad-warna-surface);
-}
-
-@media (max-width: 480px) {
-  .panel {
-    padding: var(--dad-jarak-5) var(--dad-jarak-4);
-    border: 0;
-    background: transparent;
-  }
-
-  .halaman {
-    place-items: start center;
-    background: var(--dad-warna-surface);
-  }
-}
-
-.logo {
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--dad-sudut-sedang);
-  background: var(--dad-warna-primary);
-  color: var(--dad-warna-on-primary);
-  font-size: var(--dad-huruf-label-ukuran);
-  font-weight: var(--dad-huruf-label-tebal);
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(90deg, #ede7ffeb, #f5eaffbd 24%, transparent 37%),
+    linear-gradient(90deg, transparent 77%, #3b18c0 86%, #260c8e),
+    url("/merek/studio-cetak.webp") left center / 86% 100% no-repeat #dcd1fa;
+}
+
+.bingkai {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  width: min(90%, 1536px);
+  margin: 0 auto;
+  padding-block: 36px;
+}
+
+.merek {
+  width: fit-content;
+  line-height: 1.35;
+  padding-left: 14px;
+  border-left: 4px solid var(--dad-warna-primary);
+}
+
+.merek strong {
+  display: block;
+  font: 800 clamp(18px, 2vw, 30px)/1.22 var(--judul);
+  letter-spacing: -0.045em;
+}
+
+.merek span {
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 500;
 }
 
 .judul {
-  margin: 0;
-  font-size: var(--dad-huruf-judul-layar-ukuran);
-  line-height: var(--dad-huruf-judul-layar-tinggi-baris);
-  font-weight: var(--dad-huruf-judul-layar-tebal);
+  margin: clamp(22px, 4.6vh, 58px) 0 0;
+  font: 800 clamp(42px, 4.95vw, 86px)/0.99 var(--judul);
+  letter-spacing: -0.065em;
+  color: #100924;
 }
 
-.keterangan {
-  margin: var(--dad-jarak-2) 0 0;
-  color: var(--dad-warna-on-surface-variant);
+.judul em {
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 1.14;
+  background: linear-gradient(110deg, #8412e4, #2515ac);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.12em;
+}
+
+.judul em::after {
+  content: "";
+  display: block;
+  width: 86%;
+  height: 0.13em;
+  border-radius: 50%;
+  border-top: 0.055em solid #7814cc;
+  transform: rotate(-2deg);
+}
+
+.deskripsi {
+  max-width: 24ch;
+  font-size: clamp(15px, 1.32vw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 8px 0 22px;
+}
+
+.fitur {
+  display: grid;
+  list-style: none;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+
+.fitur li, .bantuan, .formulir label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fitur svg {
+  width: 18px;
+  height: 18px;
+  padding: 6px;
+  background: linear-gradient(125deg, #921ce7, #3511bc);
+  color: white;
+  border-radius: 10px;
+}
+
+.panel {
+  box-sizing: border-box;
+  width: clamp(410px, 35vw, 530px);
+  padding: clamp(24px, 2.5vw, 44px);
+  border: 2px solid #ffffffc9;
+  border-radius: 36px;
+  background: linear-gradient(135deg, #f9f6ffed, #e5dbffde 55%, #ece6ffeb);
+  box-shadow: inset 4px 0 12px #fff, inset -3px -3px 10px #9362e44f, 0 18px 48px #24007454;
+  backdrop-filter: blur(24px);
+}
+
+.panel .merek {
+  margin: 0 auto 24px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
+.panel .merek strong {
+  font-size: clamp(18px, 1.65vw, 24px);
+}
+
+.panel .merek span {
+  font-size: 13px;
+  color: #351677;
+}
+
+.sambutan {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.sambutan h1 {
+  margin: 0 0 6px;
+  font: 800 clamp(23px, 2vw, 30px)/1.25 var(--judul);
+  letter-spacing: -0.05em;
+}
+
+.sambutan span { color: #6713c9; }
+.keterangan, .bantuan { margin: 0; font-size: 14px; }
+
+.bantuan {
+  justify-content: center;
+  margin-top: 6px;
+  font-size: 13px;
 }
 
 .formulir {
   display: grid;
-  gap: var(--dad-jarak-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 
+.formulir label { font-size: 14px; font-weight: 600; }
+.formulir input:not([type="checkbox"]) { min-height: 48px; font-size: 15px; }
+
+.mata, .opsi button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mata {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  margin-inline-end: -10px;
+}
+
+.opsi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: -8px;
+}
+
+.opsi button {
+  color: #460ba3;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.opsi button:hover { text-decoration: underline; }
+
+.formulir button[type="submit"]:enabled {
+  min-height: 50px;
+  background: linear-gradient(110deg, #8205e7, #2408b8);
+  box-shadow: 0 6px 13px #4006bc38;
+  font-weight: 600;
+}
+
+@media (max-width: 1099px) {
+
+  .bingkai { width: 94%; }
+  .panel { width: 390px; }
+
+  .judul { font-size: 4.8vw; }
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .halaman {
+    background:
+      linear-gradient(transparent 35%, #c9b6ee 61%),
+      url("/merek/studio-cetak.webp") 50% top / auto max(62vh, 430px) no-repeat, #c9b6ee;
+    align-items: start;
+  }
+  .intro { display: none; }
+  .bingkai { justify-content: center; padding: clamp(132px, 29vh, 380px) 0 24px; }
+  .panel { width: min(100%, 450px); }
+}
+
+@media (max-width: 540px) {
+  .bingkai { padding-top: clamp(88px, 22vh, 220px); width: 92%; }
+  .panel { padding: 22px 18px; border-radius: 26px; }
+  .panel .merek { margin-bottom: 16px; }
+  .opsi button, .opsi label { font-size: 13px; }
+  .formulir { gap: 12px; }
+}
 .centang {
   display: flex;
   align-items: center;
   gap: var(--dad-jarak-2);
   min-height: var(--dad-jarak-area-sentuh-minimal);
+  width: fit-content;
+  cursor: pointer;
 }
 
 .centang input {
-  width: var(--dad-jarak-5);
-  height: var(--dad-jarak-5);
+  flex: none;
+  width: var(--dad-jarak-4);
+  height: var(--dad-jarak-4);
+  margin: 0;
   accent-color: var(--dad-warna-primary);
 }
 
@@ -106,7 +286,7 @@
   margin: 0;
   padding: var(--dad-jarak-3);
   border-radius: var(--dad-sudut-sedang);
-  background: var(--dad-warna-surface-container-low);
+  background: var(--dad-warna-surface-container-lowest);
   font-family: ui-monospace, monospace;
   font-size: var(--dad-huruf-isi-ukuran);
   letter-spacing: 0.05em;
@@ -128,19 +308,6 @@
   padding-left: var(--dad-jarak-5);
   display: grid;
   gap: var(--dad-jarak-2);
-}
-
-.kaki {
-  margin: 0;
-  text-align: center;
-  color: var(--dad-warna-on-surface-variant);
-  font-size: var(--dad-huruf-keterangan-ukuran);
-}
-
-.kaki strong {
-  display: block;
-  color: var(--dad-warna-on-surface);
-  font-weight: var(--dad-huruf-label-tebal);
 }
 
 .tautan {

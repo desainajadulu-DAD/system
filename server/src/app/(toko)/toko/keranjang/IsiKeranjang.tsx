@@ -10,7 +10,7 @@ import { useSnackbar } from "@/komponen/Snackbar";
 import { TombolTeks, TombolUtama } from "@/komponen/Tombol";
 import { hitungKeranjang, PESAN_MASALAH, syaratCheckout, type BarisTerhitung } from "@/modul/toko/keranjang";
 import { hapusBarisKeranjang, tambahKeKeranjang, ubahBarisKeranjang, useKeranjang } from "../_data/penyimpanan-lokal";
-import { useLuring } from "../_komponen/Luring";
+import { useLuring } from "@/komponen/Luring";
 import { Ilustrasi, LencanaDemo } from "../_komponen/Umum";
 import { Penghitung } from "../produk/[kode]/PemilihProduk";
 import gaya from "../toko.module.css";

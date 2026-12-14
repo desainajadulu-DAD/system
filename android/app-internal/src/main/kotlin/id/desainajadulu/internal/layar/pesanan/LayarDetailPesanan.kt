@@ -1,10 +1,14 @@
 package id.desainajadulu.internal.layar.pesanan
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.ChipStatus
 import id.desainajadulu.core.desain.komponen.LayarKosong
@@ -68,7 +73,10 @@ fun LayarDetailPesanan(
 @Composable
 private fun IsiDetail(pesanan: PesananContoh, catatan: String, draf: String?, onBukaAksi: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4),
+        modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(TokenDad.Jarak.j4)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
+            .padding(TokenDad.Jarak.j4),
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
     ) {
         Text(stringResource(R.string.pesanan_pelanggan, pesanan.pelanggan), style = MaterialTheme.typography.bodyLarge)

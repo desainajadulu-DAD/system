@@ -21,7 +21,7 @@ import {
   terapkanBukti,
 } from "@/modul/toko/pembayaran";
 import { simpanPesananDemo, usePesananDemo } from "../../_data/penyimpanan-lokal";
-import { useLuring } from "../../_komponen/Luring";
+import { useLuring } from "@/komponen/Luring";
 import { BelumDiatur, LencanaDemo } from "../../_komponen/Umum";
 import { teksForm } from "../../_komponen/form";
 import gaya from "../../toko.module.css";

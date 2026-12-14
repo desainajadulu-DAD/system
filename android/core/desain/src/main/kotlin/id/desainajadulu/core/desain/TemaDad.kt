@@ -10,10 +10,14 @@ import androidx.compose.runtime.CompositionLocalProvider
  * Mode gelap mengikuti pengaturan HP kecuali [gelap] diisi.
  */
 @Composable
-fun TemaDad(gelap: Boolean = isSystemInDarkTheme(), isi: @Composable () -> Unit) {
+fun TemaDad(gelap: Boolean = isSystemInDarkTheme(), internalTim: Boolean = false, isi: @Composable () -> Unit) {
     CompositionLocalProvider(LocalWarnaTambahanDad provides if (gelap) WarnaTambahanGelap else WarnaTambahanTerang) {
         MaterialTheme(
-            colorScheme = if (gelap) SkemaWarnaGelap else SkemaWarnaTerang,
+            colorScheme = when {
+                gelap -> SkemaWarnaGelap
+                internalTim -> SkemaTim
+                else -> SkemaWarnaTerang
+            },
             typography = TipografiDad,
             shapes = BentukDad,
             content = isi
