@@ -357,10 +357,10 @@ export interface TabelSesiKasir extends KolomStandar {
   catatan_verifikasi: string | null;
 }
 
-/** Pesanan (migrasi 0019): saat ini hanya pesanan cepat kasir; TASK-034 menambah sumber penawaran. */
+/** Pesanan (migrasi 0019): pesanan cepat kasir, dan pesanan dari penawaran yang disetujui (migrasi 0031, TASK-034). */
 export interface TabelPesanan extends KolomStandar {
   nomor: string;
-  sumber: "KASIR";
+  sumber: SekaliTulis<SumberPesananDb>;
   status: string;
   pelanggan_id: string | null;
   /** Salinan saat pesanan dibuat (migrasi 0021); `NULL` untuk "Pelanggan umum". */
@@ -373,6 +373,52 @@ export interface TabelPesanan extends KolomStandar {
   /** Penekan "Mulai kerjakan" (migrasi 0023); `NULL` saat masih antre. */
   dikerjakan_oleh: string | null;
   dikerjakan_pada: WaktuNull;
+  /** Kolom pesanan dua jalur (migrasi 0031). Rujukan penawaran, jalur, dan salinan uang terkunci trigger. */
+  jalur: ColumnType<JalurPesananDb, JalurPesananDb | undefined, never>;
+  judul: string | null;
+  penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  versi_penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  /** Tanggal tenggat, dibaca sebagai teks `YYYY-MM-DD`. */
+  tenggat: ColumnType<string | null, string | null | undefined, string | null>;
+  penanggung_jawab_id: string | null;
+  catatan: string | null;
+  biaya_tambahan_rp: ColumnType<string, number | undefined, never>;
+  diskon_rp: ColumnType<string, number | undefined, never>;
+  dp_syarat_rp: ColumnType<string | null, number | null | undefined, never>;
+}
+
+export type SumberPesananDb = "KASIR" | "PENAWARAN";
+export type JalurPesananDb = "CETAK" | "PROYEK" | "GABUNGAN";
+export type JalurPekerjaanDb = "CETAK" | "PROYEK";
+
+/** Pekerjaan per jalur (migrasi 0031). Status hanya berpindah lewat `transisi_status_pesanan`. */
+export interface TabelPekerjaan extends KolomStandar {
+  pesanan_id: SekaliTulis<string>;
+  jalur: SekaliTulis<JalurPekerjaanDb>;
+  status: string;
+  penanggung_jawab_id: string | null;
+}
+
+/** Transisi status sah PRD 5.2 (migrasi 0031), append-only. */
+export interface TabelTransisiStatusPesanan {
+  dari_status: SekaliTulis<string>;
+  ke_status: SekaliTulis<string>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Garis waktu status pesanan dan pekerjaan (migrasi 0031), append-only. */
+export interface TabelRiwayatStatusPesanan {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  /** `NULL` untuk perpindahan status pesanan secara keseluruhan. */
+  pekerjaan_id: SekaliTulis<string | null, string | null | undefined>;
+  /** `NULL` untuk baris pembuatan pesanan. */
+  dari_status: SekaliTulis<string | null, string | null | undefined>;
+  ke_status: SekaliTulis<string>;
+  tindakan: SekaliTulis<string>;
+  catatan: SekaliTulis<string | null, string | null | undefined>;
+  oleh: SekaliTulis<string | null, string | null | undefined>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
 /** Riwayat tahap antrean pesanan (migrasi 0023), append-only. */
@@ -411,17 +457,25 @@ export interface TabelItemPesanan {
   id: Generated<string>;
   pesanan_id: SekaliTulis<string>;
   urutan: SekaliTulis<number>;
-  produk_id: SekaliTulis<string>;
-  varian_produk_id: SekaliTulis<string>;
-  kode_varian: SekaliTulis<string>;
+  /** Kosong untuk baris penawaran berharga manual (migrasi 0031). */
+  produk_id: SekaliTulis<string | null, string | null | undefined>;
+  varian_produk_id: SekaliTulis<string | null, string | null | undefined>;
+  kode_varian: SekaliTulis<string | null, string | null | undefined>;
+  /** Nama produk kasir, atau deskripsi baris penawaran. */
   nama_produk: SekaliTulis<string>;
-  nama_varian: SekaliTulis<string>;
+  nama_varian: SekaliTulis<string | null, string | null | undefined>;
   satuan: SekaliTulis<string>;
   harga_satuan_rp: SekaliTulis<string, number>;
   jumlah: SekaliTulis<number>;
   subtotal_rp: SekaliTulis<string, number>;
   /** Catatan baris dari kasir (migrasi 0022), misalnya teks stempel. */
   catatan: SekaliTulis<string | null, string | null | undefined>;
+  /** Salinan baris versi penawaran (migrasi 0031); `NULL` untuk pesanan kasir. */
+  pekerjaan_id: SekaliTulis<string | null, string | null | undefined>;
+  item_penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  spesifikasi: SekaliTulis<string | null, string | null | undefined>;
+  lebar_cm: SekaliTulis<number | null, number | null | undefined>;
+  tinggi_cm: SekaliTulis<number | null, number | null | undefined>;
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
   dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
 }
@@ -769,6 +823,9 @@ export interface Basisdata {
   pesanan: TabelPesanan;
   item_pesanan: TabelItemPesanan;
   riwayat_tahap_pesanan: TabelRiwayatTahapPesanan;
+  pekerjaan: TabelPekerjaan;
+  transisi_status_pesanan: TabelTransisiStatusPesanan;
+  riwayat_status_pesanan: TabelRiwayatStatusPesanan;
   pengajuan_void_kasir: TabelPengajuanVoidKasir;
   pembayaran: TabelPembayaran;
   pengaturan_toko: TabelPengaturanToko;
