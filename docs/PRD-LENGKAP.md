@@ -2863,7 +2863,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 12 | TASK-010 | Skema akun, peran, sesi | G1 · Akun dan keamanan | Backend | [x] PR #16 disetujui Owner dan digabung |
 | 13 | TASK-071a | Layar kasir Android: buka kasir, produk, keranjang, bayar | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
 | 14 | TASK-071b | Layar kasir Android: kontrak API, draf Room, tutup kasir, indikator | Jalur cepat POS · G4 · Kasir | Frontend | [ ] tampilan disetujui Owner 10 Des 2026 (PR #26); uji HP asli dan tablet menyusul |
-| 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] |
+| 15 | TASK-022 | Layar katalog dan kalkulator Android | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [ ] menunggu tinjauan Owner (data contoh, tersambung API) |
 | 16 | TASK-072 | Cetak struk Bluetooth | Jalur cepat POS · G4 · Kasir | Frontend | [ ] |
 | 17 | TASK-023 | Layar master produk dan harga (web) | Jalur cepat POS · G1 · Katalog dan harga | Frontend | [x] frontend DEMO disetujui Owner 13 Desember 2026 (N30); backend di TASK-019 sampai TASK-021 |
 | 18 | TASK-011 | Login, sesi, kunci gagal login, blokir jarak jauh | Jalur cepat POS · G1 · Akun dan keamanan | Backend | [x] |
@@ -3303,7 +3303,7 @@ Kriteria selesai:
 - [x] Tes tabel contoh: banner 300 × 100 cm, stiker A3, kaos DTF 1 pcs (ditolak), nota 40 blok (diterima)
 - [x] Tidak ada perhitungan uang dengan angka desimal
 - [x] KB-S, KB-D, KB-G
-- [x] KB-K untuk layar web TASK-023 (sumber `api`); layar Android TASK-022 belum dibuat
+- [x] KB-K untuk layar web TASK-023 (sumber `api`); layar Android TASK-022 memakai `PabrikRepositori.katalog()` (sumber `API` atau `CONTOH`)
 
 Catatan pelaksanaan (13 Desember 2026): migrasi 0017 (`daftar_harga` tidak bisa dihapus dan tidak bisa diubah setelah diputuskan; `item_daftar_harga` append-only; pemohon bukan penyetuju kecuali harga langsung dari Owner, N30). Endpoint ajukan harga dan keputusan Owner. Kalkulator murni `src/modul/master/kalkulator.ts`: luas dalam cm² bilangan bulat, pembulatan sekali di akhir. Pembulatan sementara "ke rupiah terdekat, setengah ke atas" ditandai `PEMBULATAN_HARGA_SEMENTARA` sampai N4 diputuskan; belum dimasukkan ke tabel pengaturan karena kelompok dan layar pengaturannya belum ada, dipindah ke pengaturan setelah N4. Belum ada produk banner (bersatuan M2) di data awal, jadi tes banner memakai produk uji. Layar `/katalog` memakai layanan server saat `NEXT_PUBLIC_SUMBER_DATA=api`, dengan pelaku dari sesi login; data contoh tetap untuk tes dan tinjauan. Web manajemen belum punya halaman masuk, jadi mode `api` baru bisa dipakai setelah TASK-143.
 Bergantung pada: TASK-020
@@ -3317,10 +3317,12 @@ Langkah:
 1. Daftar produk dengan saring jalur dan kategori; detail produk dengan MOQ, durasi, varian.
 2. Kalkulator dengan isian ukuran dan jumlah; pesan galat bila di bawah MOQ.
 Kriteria selesai:
-- [ ] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Harga yang tampil sama dengan hasil server untuk tabel contoh TASK-021: rumus `core/data/.../katalog/KalkulatorHarga.kt`, tes `KalkulatorHargaTest` memakai tabel yang sama dengan `kalkulator.test.ts`
+- [x] KB-A, KB-L, KB-G: ktlint, detekt, tes unit dan tes antarmuka Compose lulus di lokal; GitHub Actions menunggu PR
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner): layar memakai kontrak `master` dan sudah tersambung ke `GET /api/v1/master/produk`; menunggu tinjauan Owner
 Bergantung pada: TASK-071 (jalur cepat POS; semula TASK-016)
+
+Catatan pengerjaan (13 Desember 2026): modul `android/fitur/katalog/`, dibuka dari menu Lainnya → Data → Katalog & harga (keputusan N36). Daftar disaring jalur, kategori, dan kata cari; detail menampilkan varian dengan MOQ dan kelipatan, daftar harga berlaku, dan kalkulator (ukuran untuk satuan M2, jumlah untuk yang lain) yang menolak jumlah di bawah MOQ. Nilai yang belum diberikan Owner tampil "Belum diatur". Belum diuji di HP dan tablet asli.
 
 #### TASK-023: Layar master produk dan harga (web)
 Fitur: F-018, F-019
@@ -4812,6 +4814,7 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N33 | Hak akses pelanggan untuk Manager (TASK-025a) | TASK-025 menulis "Ayura dan Ananda mengelola pelanggan", sedangkan matriks migrasi 0005 memberi Manager hanya LIHAT untuk modul PLG dan menu web (N7) belum menampilkan Pelanggan untuk Manager. Owner memutuskan Manager cukup melihat: menu web Manager kini memuat Pelanggan dalam mode hanya-lihat (tanpa tambah dan ubah); Owner dan Admin mengelola. Matriks migrasi 0005 tidak berubah. Tampilan layar TASK-025a disetujui Owner pada tanggal yang sama. | **Diputuskan Owner** 13 Desember 2026 |
 | N34 | Anonimisasi dan data pelanggan di server (TASK-024) | (a) Anonimisasi atas permintaan pelanggan (PLG-05) boleh dilakukan Owner dan Manager (keputusan Owner 13 Desember 2026), dengan alasan wajib minimal 10 huruf, karena tindakan ini menghapus data pribadi dan tidak bisa dibatalkan. Nama diganti "Pelanggan dihapus", nama usaha dan nomor dikosongkan, alamat dihapus, izin dicabut; baris pelanggan, saldo, dan transaksi tetap. Tombolnya belum ada di layar (perlu tinjauan tampilan); saat ini lewat API `POST /api/v1/pelanggan/{id}/anonimkan`. (b) Diputuskan Claude: jejak audit dan kunci idempotensi pelanggan tidak menyimpan nama, nomor, atau alamat, hanya kolom yang berubah, jenis, sumber, dan izin, agar anonimisasi benar-benar menghapus data pribadi. (c) Diputuskan Claude: riwayat, jumlah pesanan, dan transaksi terakhir kosong sampai modul penawaran, pesanan, dan pembayaran dibuat; saldo dibaca dari `saldo_pelanggan`. (d) Diputuskan Claude: alamat disimpan ulang saat diubah, jadi pesanan nanti wajib menyalin (snapshot) alamatnya sendiri. | (a) **Diputuskan Owner** 13 Desember 2026; (b)–(d) **Diputuskan Claude** 13 Desember 2026 |
 | N35 | Layar pelanggan Android (TASK-025b) | Diputuskan Claude: (a) Pelanggan dibuka dari menu Lainnya, bagian "Data", untuk Owner, Manager, dan Admin; menu bawah tetap lima. Manager hanya melihat (N33): tombol tambah dan ubah tidak tampil, dan rute formulir menolak peran lain walau pintunya tersembunyi. (b) `BilahAtas` dan dialog "Buang perubahan?" dipindah dari aplikasi ke `core:desain` agar modul fitur memakainya; teks dan perilakunya sama. (c) Aturan titik Google Maps dan nomor WhatsApp disalin ke `core:umum` dengan kasus uji yang sama dengan server, untuk pratinjau di HP; titik yang disimpan tetap dihitung server. (d) Repositori palsu pelanggan menyimpan perubahan di memori selama aplikasi hidup agar alur tambah, detail, dan ubah bisa ditinjau tanpa server. (e) Formulir tidak punya draf (pilihan dialog hanya Buang dan Batal), sama dengan web. | **Diputuskan Claude** 13 Desember 2026 |
+| N36 | Layar katalog dan kalkulator Android (TASK-022) | Diputuskan Claude: (a) Cabang lama `task/TASK-022-katalog-kalkulator*` dibuat sebelum kontrak katalog TASK-023 masuk `main` dan memakai nomor keputusan yang bentrok, jadi layar dibuat ulang di atas kontrak `server/src/kontrak/master`; cabang lama tidak dipakai. (b) Katalog dibuka dari menu Lainnya, bagian "Data", untuk Owner, Manager, Admin, dan Periklanan, sama dengan peran yang boleh membaca master produk di server; layar hanya membaca, perubahan produk dan harga tetap di web manajemen. (c) Server tidak punya endpoint kalkulator, jadi rumus `kalkulator.ts` disalin ke Kotlin (`core:data`, bilangan bulat dan BigInteger) dengan tabel contoh TASK-021 yang sama; bila rumus server berubah, salinan ini ikut diubah. (d) Repositori palsu memakai usulan contoh yang sudah disetujui dari kontrak (`keputusan-berhasil.json`, Rp1.000 per lembar untuk P10, bertanda "CONTOH BENTUK API, bukan harga asli DAD") agar kalkulator bisa ditinjau; tidak ada harga baru yang dikarang. Catatan harga tampil di layar. (e) Saringan jalur, kategori, dan pencarian dikerjakan di HP karena katalog hanya puluhan produk. | **Diputuskan Claude** 13 Desember 2026 |
 
 ### T. Toko online (10 Desember 2026)
 

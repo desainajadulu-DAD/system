@@ -12,6 +12,10 @@ import id.desainajadulu.core.data.kasir.ApiKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.kasir.LayananKasirApi
+import id.desainajadulu.core.data.katalog.ApiKatalogRepository
+import id.desainajadulu.core.data.katalog.FakeKatalogRepository
+import id.desainajadulu.core.data.katalog.KatalogRepository
+import id.desainajadulu.core.data.katalog.LayananKatalogApi
 import id.desainajadulu.core.data.kesehatan.ApiKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.FakeKesehatanRepository
 import id.desainajadulu.core.data.kesehatan.KesehatanRepository
@@ -55,6 +59,11 @@ class PabrikRepositori(
     fun kasir(): KasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeKasirRepository(pembacaContoh)
         SumberData.API -> ApiKasirRepository(retrofit.create(LayananKasirApi::class.java))
+    }
+
+    fun katalog(): KatalogRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> FakeKatalogRepository(pembacaContoh)
+        SumberData.API -> ApiKatalogRepository(retrofit.create(LayananKatalogApi::class.java))
     }
 
     // Repositori palsu pelanggan menyimpan perubahan di memori, jadi satu salinan dipakai semua layar.

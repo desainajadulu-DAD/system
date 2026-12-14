@@ -115,7 +115,13 @@ private fun NavGraphBuilder.formulirPelanggan(
     }
 }
 
+/** Rute menolak peran tanpa izin walau pintu masuknya sudah disembunyikan; server tetap pemeriksa akhir. */
 @Composable
-private fun DijagaPeran(boleh: Boolean, alasan: Int, isi: @Composable () -> Unit) {
-    if (boleh) isi() else LayarSegera(stringResource(R.string.lainnya_pelanggan), stringResource(alasan))
+internal fun DijagaPeran(
+    boleh: Boolean,
+    alasan: Int,
+    judul: Int = R.string.lainnya_pelanggan,
+    isi: @Composable () -> Unit
+) {
+    if (boleh) isi() else LayarSegera(stringResource(judul), stringResource(alasan))
 }
