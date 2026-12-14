@@ -105,4 +105,10 @@ describe("parameter jalur", () => {
   it("jalur tanpa parameter tidak memuat daftar parameter", () => {
     expect(ambil(buatOpenApi(), "paths", "/api/v1/kesehatan", "get")).not.toHaveProperty("parameters");
   });
+
+  it("isi berkas biner menjadi requestBody biner per tipe berkas", () => {
+    const post = ambil(buatOpenApi(), "paths", "/api/v1/pembayaran/{id}/bukti", "post");
+    expect(ambil(post, "requestBody", "content", "image/jpeg")).toEqual({ schema: { type: "string", format: "binary" } });
+    expect(ambil(post, "requestBody", "content")).not.toHaveProperty("application/json");
+  });
 });

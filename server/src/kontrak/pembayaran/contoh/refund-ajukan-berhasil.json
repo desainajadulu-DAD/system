@@ -1,0 +1,33 @@
+{
+  "refund": {
+    "refund": {
+      "id": "rfd-demo-0003-1",
+      "demo": true,
+      "nominalUsulanRp": 200000,
+      "nominalDisetujuiRp": null,
+      "alasan": "Huruf timbul tambahan dibatalkan pelanggan sebelum diproduksi.",
+      "status": "MENUNGGU_PERSETUJUAN",
+      "diajukanOleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "diajukanPada": "2026-12-14T02:00:00.000Z"
+    },
+    "versiData": 1,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "PRODUKSI"
+    },
+    "persetujuanId": "apv-demo-0003-1",
+    "alasanDitolak": null,
+    "transfer": null,
+    "bukti": [],
+    "tindakan": []
+  }
+}

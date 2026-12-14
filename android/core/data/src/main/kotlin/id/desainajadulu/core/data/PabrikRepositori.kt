@@ -32,6 +32,11 @@ import id.desainajadulu.core.data.pelanggan.ApiPelangganRepository
 import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
 import id.desainajadulu.core.data.pelanggan.LayananPelangganApi
 import id.desainajadulu.core.data.pelanggan.PelangganRepository
+import id.desainajadulu.core.data.pembayaran.ApiPembayaranRepository
+import id.desainajadulu.core.data.pembayaran.FakePembayaranRepository
+import id.desainajadulu.core.data.pembayaran.LayananPembayaranApi
+import id.desainajadulu.core.data.pembayaran.PembayaranRepository
+import id.desainajadulu.core.data.pembayaran.PengirimBukti
 import id.desainajadulu.core.data.penawaran.ApiPenawaranRepository
 import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.LayananPenawaranApi
@@ -121,6 +126,36 @@ class PabrikRepositori(
             pesananContoh.getOrPut(peran) { FakePesananRepository(pembacaContoh, peran) }
         }
         SumberData.API -> ApiPesananRepository(retrofit.create(LayananPesananApi::class.java))
+    }
+
+    // Satu salinan repositori palsu pembayaran per peran, karena pelaku contohnya berbeda (Owner, Manager, Admin).
+    private val pembayaranContoh = mutableMapOf<String?, FakePembayaranRepository>()
+    private val pembayaranApi: ApiPembayaranRepository by lazy {
+        ApiPembayaranRepository(retrofit.create(LayananPembayaranApi::class.java))
+    }
+
+    /** Pembayaran, verifikasi, pembalik, dan refund (TASK-041; dipenuhi server di TASK-036 sampai TASK-038). */
+    fun pembayaran(peran: String?): PembayaranRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(pembayaranContoh) {
+            pembayaranContoh.getOrPut(peran) { FakePembayaranRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> pembayaranApi
+    }
+
+    /**
+     * Pengirim foto bukti untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua salinan repositori palsu
+     * agar bukti terlihat dari peran mana pun.
+     */
+    val pengirimBukti: PengirimBukti get() = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> PengirimBukti { jenis, targetId, isi, tipe ->
+            val semua = synchronized(pembayaranContoh) {
+                pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }
+                pembayaranContoh.values.toList()
+            }
+            val hasil = semua.map { it.kirim(jenis, targetId, isi, tipe) }
+            hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
+        }
+        SumberData.API -> pembayaranApi
     }
 
     /**

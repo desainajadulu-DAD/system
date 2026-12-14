@@ -59,6 +59,16 @@ describe("data contoh setiap modul", () => {
     expect(new Set(nama).size).toBe(nama.length);
   });
 
+  it.each(
+    DAFTAR_KONTRAK.flatMap((k) => k.endpoint.map((e) => [`${k.modul}/${e.id}`, e] as const)),
+  )("%s: isi berkas biner tidak bersamaan dengan isi JSON", (_judul, endpoint) => {
+    expect(endpoint.permintaanBerkas !== undefined && endpoint.permintaan !== undefined).toBe(false);
+    if (endpoint.permintaanBerkas) {
+      expect(endpoint.permintaanBerkas.tipe.length).toBeGreaterThan(0);
+      expect(endpoint.metode).toBe("POST");
+    }
+  });
+
   it("id endpoint unik di seluruh kontrak", () => {
     const id = DAFTAR_KONTRAK.flatMap((k) => k.endpoint.map((e) => `${k.modul}.${e.id}`));
     expect(new Set(id).size).toBe(id.length);

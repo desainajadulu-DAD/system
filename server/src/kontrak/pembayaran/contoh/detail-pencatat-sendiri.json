@@ -1,0 +1,52 @@
+{
+  "pembayaran": {
+    "id": "byr-demo-0006-1",
+    "demo": true,
+    "versiData": 1,
+    "pesanan": {
+      "id": "psn-demo-0006",
+      "nomor": "PSN-DEMO-0006",
+      "judul": "[DEMO] Stiker label kemasan",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "MENUNGGU_DP"
+    },
+    "jenis": "DP",
+    "metode": "TRANSFER",
+    "nominalRp": 500000,
+    "tanggalBayar": "2026-12-14",
+    "rekeningTujuan": {
+      "id": "rek-demo-1",
+      "label": "Rekening DEMO (bukan rekening asli)"
+    },
+    "namaPengirim": "CV Sumber Rejeki",
+    "catatan": null,
+    "bukti": [],
+    "status": "MENUNGGU_VERIFIKASI",
+    "dicatatOleh": {
+      "id": "pgn-demo-ananda",
+      "nama": "Ananda Syafira"
+    },
+    "dicatatPada": "2026-12-14T03:30:00.000Z",
+    "verifikasi": null,
+    "pembalik": null,
+    "tindakan": [
+      {
+        "kode": "VERIFIKASI",
+        "label": "Verifikasi",
+        "butuhAlasan": false,
+        "boleh": false,
+        "alasanTidakBoleh": "Anda yang mencatat pembayaran ini. Pembayaran yang dicatat Manager diverifikasi Owner."
+      },
+      {
+        "kode": "TOLAK",
+        "label": "Tolak",
+        "butuhAlasan": true,
+        "boleh": false,
+        "alasanTidakBoleh": "Anda yang mencatat pembayaran ini. Pembayaran yang dicatat Manager diverifikasi Owner."
+      }
+    ]
+  }
+}

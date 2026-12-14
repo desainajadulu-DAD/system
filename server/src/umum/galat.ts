@@ -174,6 +174,42 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "DP belum terverifikasi. Pesanan belum boleh masuk desain atau produksi.",
   },
+  PEMBAYARAN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Pembayaran ini baru saja diubah orang lain. Muat ulang lalu periksa lagi.",
+  },
+  PEMBAYARAN_SUDAH_DIPUTUSKAN: {
+    status: 409,
+    pesan: "Pembayaran ini sudah diverifikasi atau ditolak. Keputusan tidak bisa diubah; koreksi lewat pembalik.",
+  },
+  PENCATAT_TIDAK_BOLEH_VERIFIKASI: {
+    status: 403,
+    pesan: "Anda yang mencatat pembayaran ini. Verifikasi harus dilakukan orang lain.",
+  },
+  VERIFIKASI_PERLU_OWNER: {
+    status: 403,
+    pesan: "Pembayaran yang dicatat Manager hanya bisa diverifikasi Owner.",
+  },
+  METODE_TIDAK_TERSEDIA: {
+    status: 409,
+    pesan: "Metode pembayaran ini belum bisa dipakai. Lihat alasannya di formulir.",
+  },
+  REFUND_MELEBIHI_DANA: {
+    status: 409,
+    pesan: "Nominal refund melebihi dana terverifikasi pesanan yang belum direfund.",
+  },
+  REFUND_BELUM_DISETUJUI: {
+    status: 409,
+    pesan: "Refund belum disetujui Owner. Transfer belum boleh dicatat.",
+  },
+  BERKAS_TIDAK_DIDUKUNG: {
+    status: 415,
+    pesan: "Jenis berkas tidak didukung. Kirim foto JPG, PNG, atau WebP.",
+  },
+  BERKAS_TERLALU_BESAR: {
+    status: 413,
+    pesan: "Ukuran berkas melebihi batas unggahan.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

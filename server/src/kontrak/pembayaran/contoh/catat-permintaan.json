@@ -1,0 +1,10 @@
+{
+  "kunciIdempotensi": "6f1c2b9e-3a47-4d8e-9b0a-2c5d7e8f9a10",
+  "metode": "QRIS",
+  "nominalRp": 1000000,
+  "tanggalBayar": "2026-12-13",
+  "rekeningTujuanId": "qris-demo-1",
+  "namaPengirim": null,
+  "catatan": "Pelanggan membayar termin kedua lewat QRIS.",
+  "jumlahBuktiDirencanakan": 1
+}

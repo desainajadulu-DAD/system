@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Hanya folder cache foto kamera; antrean unggah menyalin isinya ke folder aplikasi sendiri. -->
+    <cache-path name="foto_bukti" path="foto-bukti/" />
+</paths>

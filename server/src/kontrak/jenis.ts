@@ -39,6 +39,11 @@ export interface KontrakEndpoint<TRespons extends z.ZodType = z.ZodType> {
    * teks. Contoh `permintaan` untuk endpoint tanpa isi diperiksa dengan skema ini.
    */
   kueri?: z.ZodObject;
+  /**
+   * Isi permintaan berupa satu berkas biner (misalnya foto bukti transfer), bukan JSON. Tidak boleh bersamaan dengan
+   * `permintaan`. Tipe yang diizinkan ditulis di sini; batas ukuran diambil server dari pengaturan unggahan.
+   */
+  permintaanBerkas?: { tipe: readonly string[]; keterangan: string };
   /** Respons berhasil. */
   respons: { status: number; deskripsi: string; skema: TRespons };
   /** Kode galat yang mungkin dikembalikan; status HTTP diambil dari katalog galat. */

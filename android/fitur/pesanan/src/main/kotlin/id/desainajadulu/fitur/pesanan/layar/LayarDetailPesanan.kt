@@ -64,6 +64,7 @@ fun LayarDetailPesanan(
     onKembali: () -> Unit,
     onUbahCatatan: (nomor: String, catatanSekarang: String) -> Unit,
     onPesan: (teks: String, berhasil: Boolean) -> Unit,
+    onKelolaPembayaran: (() -> Unit)? = null,
     repositori: PesananRepository? = null,
     model: DetailPesananViewModel = viewModel(
         key = "pesanan-$idPesanan",
@@ -98,7 +99,8 @@ fun LayarDetailPesanan(
                 draf = draf,
                 tindakanBerjalan = keadaan.tindakanBerjalan,
                 onPilihTindakan = { tandaDialog = tanda(it) },
-                onBukaAksi = { lembarTerbuka = true }
+                onBukaAksi = { lembarTerbuka = true },
+                onKelolaPembayaran = onKelolaPembayaran
             )
         } else {
             BelumAdaPesanan(keadaan, onCobaLagi = model::muat)
@@ -190,7 +192,8 @@ private fun IsiDetail(
     draf: String?,
     tindakanBerjalan: TindakanPesanan?,
     onPilihTindakan: (TindakanPesanan) -> Unit,
-    onBukaAksi: () -> Unit
+    onBukaAksi: () -> Unit,
+    onKelolaPembayaran: (() -> Unit)?
 ) {
     Column(Modifier.fillMaxSize()) {
         if (pesanan.demo) LabelDemo()
@@ -223,6 +226,14 @@ private fun IsiDetail(
                     )
                 }
                 pesanan.pembayaran?.let { KartuPembayaran(it) }
+                // Pintu masuk pembayaran (TASK-041) hanya untuk peran dengan hak BYR; graf menentukan callback-nya.
+                if (pesanan.pembayaran != null && onKelolaPembayaran != null) {
+                    TombolKedua(
+                        teks = stringResource(R.string.pesanan_kelola_pembayaran),
+                        onKlik = onKelolaPembayaran,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
                 KartuGarisWaktu(pesanan)
                 KartuCatatan(pesanan.catatan, draf)
             }

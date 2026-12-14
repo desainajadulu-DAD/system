@@ -112,7 +112,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [x] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [x] menunggu persetujuan desain Owner (N52) |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
-| 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
+| 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N55) |
 | 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
 | 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [ ] |
 | 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [ ] sedang dikerjakan |
@@ -811,10 +811,10 @@ Langkah:
 2. Antrean "Menunggu verifikasi" untuk Ananda; verifikasi atau tolak dengan alasan; animasi tanda berhasil dan getar.
 3. Layar pembalik dan refund sesuai peran.
 Kriteria selesai:
-- [ ] Ketukan ganda tidak menghasilkan dua pembayaran
-- [ ] Unggahan yang gagal terkirim ulang otomatis
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Ketukan ganda tidak menghasilkan dua pembayaran
+- [x] Unggahan yang gagal terkirim ulang otomatis
+- [x] KB-A, KB-L, KB-G
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — data contoh selesai, menunggu persetujuan Owner
 Bergantung pada: TASK-034
 
 ### TASK-042a: Layar penawaran dan pesanan (web)
