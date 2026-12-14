@@ -1,0 +1,37 @@
+{
+  "pelanggan": {
+    "id": "plg-contoh-02",
+    "nama": "Budi Santoso",
+    "namaUsaha": "Fotokopi Contoh Budi",
+    "whatsapp": "6281200001002",
+    "jenis": "UMKM",
+    "sumber": "DATANG_LANGSUNG",
+    "jumlahPesanan": 0,
+    "saldoRp": 0,
+    "terakhirTransaksi": null,
+    "dibuat": "2026-12-01T08:45:00+07:00",
+    "diubah": "2026-12-13T10:00:00+07:00",
+    "alamat": [
+      {
+        "id": "alm-contoh-07",
+        "label": "KIRIM",
+        "alamat": "Jl. Contoh Lama No. 21, Tebing Tinggi",
+        "tautanMaps": null,
+        "titik": null
+      }
+    ],
+    "izin": {
+      "promosiWhatsapp": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      },
+      "portofolio": {
+        "aktif": true,
+        "diubahPada": "2026-12-13T10:00:00+07:00",
+        "sumber": "STAF"
+      }
+    },
+    "riwayat": []
+  }
+}

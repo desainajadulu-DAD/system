@@ -1,0 +1,18 @@
+{
+  "nama": "Budi Santoso",
+  "namaUsaha": "Fotokopi Contoh Budi",
+  "whatsapp": "081200001002",
+  "jenis": "UMKM",
+  "sumber": "DATANG_LANGSUNG",
+  "alamat": [
+    {
+      "label": "KIRIM",
+      "alamat": "Jl. Contoh Lama No. 21, Tebing Tinggi",
+      "tautanMaps": null
+    }
+  ],
+  "izin": {
+    "promosiWhatsapp": false,
+    "portofolio": true
+  }
+}

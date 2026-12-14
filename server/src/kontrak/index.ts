@@ -4,6 +4,7 @@ import type { KontrakModul } from "@/kontrak/jenis";
 import { kontrakKasir } from "@/kontrak/kasir/kontrak";
 import { kontrakKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { kontrakPengaturan } from "@/kontrak/pengaturan/kontrak";
+import { kontrakPelanggan } from "@/kontrak/pelanggan/kontrak";
 import { kontrakPengguna } from "@/kontrak/pengguna/kontrak";
 import { kontrakPersetujuan } from "@/kontrak/persetujuan/kontrak";
 import { kontrakMaster } from "@/kontrak/master/kontrak";
@@ -31,4 +32,5 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakMemberCrm,
   kontrakStatusPesanan,
   kontrakMaster,
+  kontrakPelanggan,
 ];

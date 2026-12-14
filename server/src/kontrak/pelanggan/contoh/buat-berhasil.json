@@ -1,0 +1,40 @@
+{
+  "pelanggan": {
+    "id": "plg-contoh-06",
+    "nama": "Andi Pratama",
+    "namaUsaha": "Warung Contoh Andi",
+    "whatsapp": "6281200001006",
+    "jenis": "UMKM",
+    "sumber": "FB",
+    "jumlahPesanan": 0,
+    "saldoRp": 0,
+    "terakhirTransaksi": null,
+    "dibuat": "2026-12-13T09:30:00+07:00",
+    "diubah": "2026-12-13T09:30:00+07:00",
+    "alamat": [
+      {
+        "id": "alm-contoh-06",
+        "label": "PASANG",
+        "alamat": "Jl. Contoh Baru No. 7, Tebing Tinggi",
+        "tautanMaps": "https://www.google.com/maps/@3.3301500,99.1550200,18z",
+        "titik": {
+          "lintang": 3.33015,
+          "bujur": 99.15502
+        }
+      }
+    ],
+    "izin": {
+      "promosiWhatsapp": {
+        "aktif": true,
+        "diubahPada": "2026-12-13T09:30:00+07:00",
+        "sumber": "STAF"
+      },
+      "portofolio": {
+        "aktif": false,
+        "diubahPada": null,
+        "sumber": null
+      }
+    },
+    "riwayat": []
+  }
+}
