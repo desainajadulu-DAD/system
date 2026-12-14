@@ -90,7 +90,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 23 | TASK-020 | Master produk dan data awal P01–W06 | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] |
 | 24 | TASK-021 | Daftar harga dan kalkulator harga | Jalur cepat POS · G1 · Katalog dan harga | Backend | [x] layar web tersambung untuk sumber `api`; halaman masuk web selesai di TASK-143 |
 | 25 | TASK-070 | Kasir (server) | Jalur cepat POS · G4 · Kasir | Backend | [x] langkah 4 menunggu G6, G7 |
-| 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
+| 26 | TASK-114 | Pelanggan di kasir: nama dan nomor WhatsApp atau "Pelanggan umum" | Jalur cepat POS · G4 · Kasir | Campuran | [x] |
 | 27 | TASK-115 | Catatan pesanan kasir: teks stempel, foto, dan file desain | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 28 | TASK-116 | Antrean pesanan kasir dan status siap diambil | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
 | 29 | TASK-117 | Batal (void) transaksi kasir dengan alasan dan persetujuan | Jalur cepat POS · G4 · Kasir | Campuran | [ ] |
@@ -1125,8 +1125,8 @@ Langkah:
 2. Backend: transaksi menyimpan rujukan pelanggan dan salinan nama serta nomor saat transaksi dibuat. Tabel pelanggan memakai tabel yang nanti dipakai TASK-024, bukan tabel terpisah.
 3. Nomor WhatsApp hanya terlihat oleh peran yang berhak (`docs/workflow-pelanggan.md` bagian 8).
 Kriteria selesai:
-- [ ] Transaksi tanpa pelanggan tetap bisa dengan "Pelanggan umum"
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Transaksi tanpa pelanggan tetap bisa dengan "Pelanggan umum"
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K (keputusan N40)
 Bergantung pada: TASK-070
 
 ### TASK-115: Catatan pesanan kasir
