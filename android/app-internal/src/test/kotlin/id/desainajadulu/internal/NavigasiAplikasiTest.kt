@@ -97,6 +97,32 @@ class NavigasiAplikasiTest {
     }
 
     @Test
+    fun `Manager membuka laporan harian kasir lalu kembali`() {
+        // TASK-119: laporan harian kasir hanya untuk Owner dan Manager.
+        pasang("MANAGER")
+        aturanCompose.onNode(itemMenu("Kasir")).performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Laporan harian kasir")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("Laporan harian kasir").performScrollTo().performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Rp 396.000").assertIsDisplayed()
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Laporan harian kasir").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Admin tidak melihat tombol laporan harian kasir`() {
+        pasang("ADMIN")
+        aturanCompose.onNode(itemMenu("Kasir")).performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Persetujuan void")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onAllNodes(hasText("Laporan harian kasir")).assertCountEquals(0)
+    }
+
+    @Test
     fun `peran yang belum dikenal hanya mendapat Beranda dan Lainnya`() {
         pasang("PERAN_BARU")
         aturanCompose.onAllNodes(itemMenu("Pesanan")).assertCountEquals(0)

@@ -68,6 +68,7 @@ fun LayarKasir(
     repositoriPelanggan: PelangganRepository? = null,
     onBukaAntrean: (() -> Unit)? = null,
     onBukaVoid: ((sesiId: String?) -> Unit)? = null,
+    onBukaLaporan: (() -> Unit)? = null,
     model: KasirViewModel = modelKasir(repositori, repositoriPelanggan)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
@@ -85,7 +86,17 @@ fun LayarKasir(
 
     CompositionLocalProvider(LocalKasirResmi provides keadaan.tersambungServer) {
         IsiLayarKasir(
-            IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir, onBukaAntrean, onBukaVoid),
+            IsiKasir(
+                keadaan,
+                model,
+                kataCari,
+                namaKasir,
+                onPesan,
+                onTutupKasir,
+                onBukaAntrean,
+                onBukaVoid,
+                onBukaLaporan
+            ),
             modifier
         )
     }
@@ -109,7 +120,8 @@ private fun IsiLayarKasir(isi: IsiKasir, modifier: Modifier) {
                     onBuka = model::bukaKasir,
                     modifier = Modifier.fillMaxSize(),
                     memproses = keadaan.memproses,
-                    onBukaVoid = isi.onBukaVoid?.let { buka -> { buka(null) } }
+                    onBukaVoid = isi.onBukaVoid?.let { buka -> { buka(null) } },
+                    onBukaLaporan = isi.onBukaLaporan
                 )
             keadaan.tutup != null -> BagianTutupKasir(keadaan, model.tutup)
             else ->
@@ -173,7 +185,9 @@ internal class IsiKasir(
     val onTutupKasir: () -> Unit,
     val onBukaAntrean: (() -> Unit)? = null,
     /** Layar void (TASK-117) untuk sesi yang sedang dibuka, atau `null` (persetujuan saja) bila kasir belum dibuka. */
-    val onBukaVoid: ((String?) -> Unit)? = null
+    val onBukaVoid: ((String?) -> Unit)? = null,
+    /** Laporan harian kasir (TASK-119), hanya untuk Owner dan Manager. */
+    val onBukaLaporan: (() -> Unit)? = null
 )
 
 @Composable

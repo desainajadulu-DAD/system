@@ -21,6 +21,7 @@ object Rute {
     const val ANTREAN_KASIR = "kasir/antrean"
     const val ARG_SESI = "sesi"
     const val VOID_KASIR = "kasir/void?$ARG_SESI={$ARG_SESI}"
+    const val LAPORAN_KASIR = "kasir/laporan"
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"

@@ -36,7 +36,8 @@ fun BagianBukaKasir(
     onBuka: (Long) -> Unit,
     modifier: Modifier = Modifier,
     memproses: Boolean = false,
-    onBukaVoid: (() -> Unit)? = null
+    onBukaVoid: (() -> Unit)? = null,
+    onBukaLaporan: (() -> Unit)? = null
 ) {
     var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
     Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
@@ -75,6 +76,14 @@ fun BagianBukaKasir(
             onBukaVoid?.let {
                 TombolKedua(
                     teks = stringResource(R.string.kasir_persetujuan_void),
+                    onKlik = it,
+                    modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j2)
+                )
+            }
+            // Owner dan Manager membaca laporan harian tanpa membuka kasir (TASK-119).
+            onBukaLaporan?.let {
+                TombolKedua(
+                    teks = stringResource(R.string.kasir_buka_laporan),
                     onKlik = it,
                     modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j2)
                 )
