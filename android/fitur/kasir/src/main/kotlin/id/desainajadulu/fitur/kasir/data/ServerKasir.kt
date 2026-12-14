@@ -42,7 +42,17 @@ data class SesiServer(val sesi: SesiLokal, val ringkasan: RingkasanSesi, val seh
 class ServerKasir(private val repositori: KasirRepository) {
     suspend fun daftarProduk(): HasilServer<List<ProdukKasir>> = repositori.daftarProduk().peta { respons ->
         respons.produk.map {
-            ProdukKasir(it.kode, it.nama, it.varian, it.kategori, it.satuan, it.hargaRp, it.moq, it.kelipatan)
+            ProdukKasir(
+                it.kode,
+                it.nama,
+                it.varian,
+                it.kategori,
+                it.satuan,
+                it.hargaRp,
+                it.moq,
+                it.kelipatan,
+                it.wajibCatatan
+            )
         }
     }
 
@@ -58,7 +68,7 @@ class ServerKasir(private val repositori: KasirRepository) {
                 kunciIdempotensi = kunci,
                 sesiId = sesiId,
                 pelangganId = kiriman.pelanggan?.id,
-                baris = kiriman.keranjang.baris.map { BarisPermintaanKasir(it.produk.kode, it.jumlah) },
+                baris = kiriman.keranjang.baris.map { BarisPermintaanKasir(it.produk.kode, it.jumlah, it.catatan) },
                 metode = kiriman.metode.name,
                 diterimaRp = if (kiriman.metode == MetodeBayar.TUNAI) kiriman.diterimaRp else null
             )
@@ -115,9 +125,10 @@ class ServerKasir(private val repositori: KasirRepository) {
                             satuan = b.satuan,
                             hargaRp = b.hargaSatuanRp,
                             moq = produkAsal?.moq ?: 1,
-                            kelipatan = produkAsal?.kelipatan
+                            kelipatan = produkAsal?.kelipatan,
+                            wajibCatatan = produkAsal?.wajibCatatan ?: false
                         )
-                    BarisKeranjang(produk, b.jumlah)
+                    BarisKeranjang(produk, b.jumlah, b.catatan)
                 }
             )
         return TransaksiLokal(

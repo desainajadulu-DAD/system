@@ -228,6 +228,8 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
               </dd>
               <dt>Boleh dijual di kasir</dt>
               <dd>{p.bolehKasir ? "Ya, bila aktif dan berharga" : "Tidak"}</dd>
+              <dt>Wajib catatan di kasir</dt>
+              <dd>{p.wajibCatatanKasir ? "Ya, catatan diisi sebelum dibayar" : "Tidak"}</dd>
             </dl>
             {p.catatanSumber !== null ? (
               <p className={gaya.samar} data-testid="catatan-sumber">

@@ -44,13 +44,17 @@ private class ServerPalsu : KasirRepository {
     var gagalTransaksi: HasilData.Galat? = null
     val kunciTransaksi = mutableListOf<String>()
     val pelangganTransaksi = mutableListOf<String?>()
+    val catatanTransaksi = mutableListOf<List<String?>>()
+    var wajibCatatan = false
     val permintaanTutup = mutableListOf<PermintaanTutupKasir>()
     private var nomor = 0
 
     private val kasir = OrangKasir("usr-1", "Ayura")
-    private val produk = ProdukKasirServer("P06-V1", "Stempel", "Persegi", "Identitas", "pcs", 80_000, 1, null)
-
-    override suspend fun daftarProduk() = HasilData.Berhasil(ResponsProdukKasir(listOf(produk)))
+    override suspend fun daftarProduk() = HasilData.Berhasil(
+        ResponsProdukKasir(
+            listOf(ProdukKasirServer("P06-V1", "Stempel", "Persegi", "Identitas", "pcs", 80_000, 1, null, wajibCatatan))
+        )
+    )
 
     override suspend fun sesiAktif() = HasilData.Berhasil(ResponsSesiAktif(sesi?.takeIf { it.status == "DIBUKA" }))
 
@@ -73,10 +77,20 @@ private class ServerPalsu : KasirRepository {
     override suspend fun buatTransaksi(permintaan: PermintaanTransaksiKasir): HasilData<ResponsTransaksiKasir> {
         kunciTransaksi += permintaan.kunciIdempotensi
         pelangganTransaksi += permintaan.pelangganId
+        catatanTransaksi += permintaan.baris.map { it.catatan }
         gagalTransaksi?.let { return it }
         nomor += 1
         val baris = permintaan.baris.map {
-            BarisTransaksiKasir(it.kodeProduk, "Stempel", "Persegi", "pcs", 80_000, it.jumlah, 80_000L * it.jumlah)
+            BarisTransaksiKasir(
+                it.kodeProduk,
+                "Stempel",
+                "Persegi",
+                "pcs",
+                80_000,
+                it.jumlah,
+                80_000L * it.jumlah,
+                it.catatan
+            )
         }
         val total = baris.sumOf { it.subtotalRp }
         val s = checkNotNull(sesi)
@@ -210,6 +224,25 @@ class KasirServerTest {
         assertNull(model.keadaan.value.galat)
         assertEquals(2, server.kunciTransaksi.size)
         assertEquals(server.kunciTransaksi[0], server.kunciTransaksi[1])
+    }
+
+    @Test
+    fun `produk wajib catatan tidak bisa dibayar sebelum catatan terisi dan catatannya terkirim`() {
+        server.wajibCatatan = true
+        val model = model()
+        model.bukaKasir(200_000)
+        model.tambah(model.keadaan.value.produk.first())
+        model.lihatKeranjang()
+        model.keBayar()
+        assertEquals(LangkahKasir.KERANJANG, model.keadaan.value.langkah)
+        model.ubahCatatan("P06-V1", "CV MAJU\nTinta biru")
+        model.keBayar()
+        model.ubahDiterima(100_000)
+        model.selesaikan()
+        assertEquals(listOf(listOf<String?>("CV MAJU\nTinta biru")), server.catatanTransaksi)
+        val baris = model.keadaan.value.transaksiTerakhir?.keranjang?.baris?.single()
+        assertEquals("CV MAJU\nTinta biru", baris?.catatan)
+        assertTrue(baris?.produk?.wajibCatatan == true)
     }
 
     @Test

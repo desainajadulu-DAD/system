@@ -93,7 +93,9 @@ class PengendaliPelangganKasirTest {
     fun `transaksi data contoh menyimpan pelanggan untuk struk`() {
         val model = model()
         model.bukaKasir(100_000)
-        model.tambah(model.keadaan.value.produk.first())
+        val produk = model.keadaan.value.produk.first()
+        model.tambah(produk)
+        model.ubahCatatan(produk.kode, "Teks stempel uji")
         model.lihatKeranjang()
         model.keBayar()
         model.ubahDiterima(1_000_000)

@@ -124,7 +124,7 @@ async function bukaSah(peran = "ADMIN", saldoAwalRp = 200_000): Promise<SesiKasi
   return skemaResponsSesi.parse(await res.json()).sesi;
 }
 
-type Baris = { kodeProduk: string; jumlah: number }[];
+type Baris = { kodeProduk: string; jumlah: number; catatan?: string | null }[];
 const BELANJA: Baris = [
   { kodeProduk: "P06-V1", jumlah: 1 },
   { kodeProduk: "P10-V1", jumlah: 2 },
@@ -217,6 +217,7 @@ describe("transaksi kasir (KSR-02, U04)", () => {
       hargaSatuanRp: 75_000,
       jumlah: 1,
       subtotalRp: 75_000,
+      catatan: null,
     });
     expect(t.kasir.id).toBe(idAkun.get("ADMIN"));
     expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["TRANSAKSI_KASIR_DICATAT"]);
@@ -467,5 +468,55 @@ describe("pelanggan di kasir (TASK-114)", () => {
       SELECT nama_pelanggan, whatsapp_pelanggan, total_rp FROM pesanan WHERE nomor = ${t.nomor}`.execute(db);
     expect(rows).toEqual([{ nama_pelanggan: "Pelanggan dihapus", whatsapp_pelanggan: null, total_rp: String(t.totalRp) }]);
     expect((await galat(await transaksi(sesi.id, { pelangganId: p.id }))).kode).toBe("TIDAK_DITEMUKAN");
+  });
+});
+
+describe("catatan pesanan kasir (TASK-115)", () => {
+  beforeAll(async () => {
+    await sql`UPDATE produk SET wajib_catatan_kasir = true WHERE kode = 'P06'`.execute(dbMigrasi);
+  });
+  afterAll(async () => {
+    await sql`UPDATE produk SET wajib_catatan_kasir = false WHERE kode = 'P06'`.execute(dbMigrasi);
+  });
+
+  it("daftar produk memberi tahu produk yang wajib catatan", async () => {
+    const { produk } = skemaResponsProdukKasir.parse(await (await getProduk(minta("ADMIN", "/produk"))).json());
+    expect(produk.map((p) => [p.kode, p.wajibCatatan])).toEqual([
+      ["P06-V1", true],
+      ["P10-V1", false],
+    ]);
+  });
+
+  it("produk wajib catatan ditolak tanpa catatan; catatan kosong atau terlalu panjang ditolak", async () => {
+    const sesi = await bukaSah();
+    const tanpa = await galat(await transaksi(sesi.id));
+    expect(tanpa).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
+    expect(tanpa.pesan).toContain("Catatan wajib diisi untuk Stempel");
+    const spasi = await transaksi(sesi.id, { baris: [{ kodeProduk: "P06-V1", jumlah: 1, catatan: "   " }] });
+    expect((await galat(spasi)).status).toBe(400);
+    const panjang = await transaksi(sesi.id, { baris: [{ kodeProduk: "P06-V1", jumlah: 1, catatan: "a".repeat(501) }] });
+    expect((await galat(panjang)).status).toBe(400);
+    const { rows } = await sql<{ n: string }>`SELECT count(*) AS n FROM pesanan`.execute(db);
+    expect(rows[0].n).toBe("0");
+  });
+
+  it("catatan tersimpan per baris di salinan transaksi, tidak masuk jejak audit, dan tidak bisa diubah", async () => {
+    const sesi = await bukaSah();
+    const penanda = await urutanAuditTerakhir(db);
+    const res = await transaksi(sesi.id, {
+      baris: [
+        { kodeProduk: "P06-V1", jumlah: 1, catatan: "  CV MAJU JAYA\nHuruf 14 pt, tinta biru  " },
+        { kodeProduk: "P10-V1", jumlah: 2, catatan: null },
+      ],
+    });
+    expect(res.status).toBe(201);
+    const t = skemaResponsTransaksi.parse(await res.json()).transaksi;
+    expect(t.baris.map((b) => b.catatan)).toEqual(["CV MAJU JAYA\nHuruf 14 pt, tinta biru", null]);
+    const audit = await bacaAuditSetelah(db, penanda);
+    expect(JSON.stringify(audit)).not.toContain("MAJU JAYA");
+    expect(JSON.stringify(audit)).toContain('"adaCatatan":true');
+    await expect(sql`UPDATE item_pesanan SET catatan = 'diubah' WHERE pesanan_id = ${t.id}`.execute(dbMigrasi)).rejects.toThrow(
+      /tidak boleh diubah/,
+    );
   });
 });

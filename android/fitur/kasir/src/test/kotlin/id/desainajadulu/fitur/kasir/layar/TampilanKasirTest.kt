@@ -56,6 +56,8 @@ class TampilanKasirTest {
         tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
         tambah("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang")
         tambah("Tambah ID Card Instan PVC 0,76 mm, 1 sisi ke keranjang")
+        // Stempel wajib catatan (TASK-115); alur catatan diuji terpisah.
+        model.ubahCatatan("CTH-STP-01", "CV CONTOH JAYA")
         // Kembali ke atas agar tangkapan layar memperlihatkan kepala, spanduk, dan kategori.
         aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
         aturan.waitForIdle()
@@ -143,6 +145,36 @@ class TampilanKasirTest {
         aturan.waitForIdle()
         aturan.onNodeWithText("Rina Contoh").assertIsDisplayed()
         aturan.onNodeWithText("081299998888").assertIsDisplayed()
+    }
+
+    @Test
+    fun `stempel wajib catatan sebelum bayar dan catatan tersimpan di transaksi`() {
+        pasang()
+        tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        aturan.onNodeWithText("Lihat keranjang").performClick()
+        aturan.onNodeWithText("Produk ini wajib catatan, misalnya teks stempel").assertIsDisplayed()
+        aturan.onNodeWithText("Bayar Rp 75.000").assertIsNotEnabled()
+        aturan.onNodeWithText("Isi catatan Stempel Flash dulu sebelum bayar").assertIsDisplayed()
+        simpan("03b-hp-keranjang-wajib-catatan")
+
+        aturan.onNodeWithContentDescription("Tambah catatan untuk Stempel Flash").performClick()
+        aturan.waitForIdle()
+        aturan.onNodeWithText("Catatan Stempel Flash").assertIsDisplayed()
+        aturan.onNodeWithText("Simpan catatan").assertIsNotEnabled()
+        aturan.onNodeWithContentDescription("Catatan").performTextInput("CV MAJU JAYA\nHuruf 14 pt, tinta biru")
+        simpan("03c-hp-lembar-catatan")
+        aturan.onNodeWithText("Simpan catatan").performClick()
+        aturan.waitForIdle()
+        aturan.onNodeWithText("CV MAJU JAYA\nHuruf 14 pt, tinta biru").assertIsDisplayed()
+        aturan.onNodeWithText("Bayar Rp 75.000").assertIsEnabled()
+        simpan("03d-hp-keranjang-bercatatan")
+
+        aturan.onNodeWithText("Bayar Rp 75.000").performClick()
+        aturan.onNodeWithText("Uang pas").performClick()
+        aturan.onNodeWithText("Selesaikan pembayaran").performClick()
+        aturan.onNodeWithText("Pembayaran tercatat").assertIsDisplayed()
+        val baris = model.keadaan.value.transaksiTerakhir?.keranjang?.baris?.single()
+        assertEquals("CV MAJU JAYA\nHuruf 14 pt, tinta biru", baris?.catatan)
     }
 
     @Test

@@ -18,7 +18,9 @@ data class BarisBelanja(
     val jumlah: Int,
     val satuan: String,
     val hargaSatuanRp: Long,
-    val subtotalRp: Long
+    val subtotalRp: Long,
+    /** Catatan pesanan baris ini (TASK-115), misalnya teks stempel; dicetak menjorok di bawah rincian. */
+    val catatan: String? = null
 )
 
 /** Satu baris pembayaran, misalnya "Tunai" dan "Kembalian". */
@@ -56,6 +58,7 @@ sealed interface BarisCetak {
 /** Menyusun struk menjadi baris-baris selebar kertas, lalu ke byte ESC/POS atau teks biasa. */
 object TataLetakStruk {
     private const val UMPAN_AKHIR = 3
+    private const val INDEN_CATATAN = "    "
 
     fun susun(struk: Struk, lebar: LebarKertas): List<BarisCetak> = buildList {
         val k = lebar.kolom
@@ -74,6 +77,12 @@ object TataLetakStruk {
             bungkus(nama, k).forEach { add(BarisCetak.Teks(it)) }
             val rincian = "  ${b.jumlah} ${b.satuan} x ${rupiah(b.hargaSatuanRp)}"
             add(BarisCetak.Teks(kiriKanan(rincian, rupiah(b.subtotalRp), k)))
+            b.catatan?.let { catatan ->
+                add(BarisCetak.Teks("  Catatan:"))
+                catatan.lines().filter { it.isNotBlank() }.forEach { baris ->
+                    bungkus(baris, k - INDEN_CATATAN.length).forEach { add(BarisCetak.Teks(INDEN_CATATAN + it)) }
+                }
+            }
         }
         add(BarisCetak.Garis)
         add(BarisCetak.Teks(kiriKanan("TOTAL", rupiah(struk.totalRp), k), tebal = true))

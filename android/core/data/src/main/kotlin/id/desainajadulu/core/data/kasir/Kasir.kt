@@ -67,7 +67,12 @@ data class PermintaanBukaKasir(val kunciIdempotensi: String, val saldoAwalRp: Lo
 
 /** Baris permintaan hanya kode dan jumlah: harga dihitung server dari katalog, bukan dari HP. */
 @Serializable
-data class BarisPermintaanKasir(val kodeProduk: String, val jumlah: Int)
+data class BarisPermintaanKasir(
+    val kodeProduk: String,
+    val jumlah: Int,
+    /** Catatan baris (TASK-115), misalnya teks stempel; wajib untuk produk `wajibCatatan`. */
+    val catatan: String? = null
+)
 
 @Serializable
 data class PermintaanTransaksiKasir(
@@ -94,7 +99,8 @@ data class BarisTransaksiKasir(
     val satuan: String,
     val hargaSatuanRp: Long,
     val jumlah: Int,
-    val subtotalRp: Long
+    val subtotalRp: Long,
+    val catatan: String?
 )
 
 @Serializable
@@ -150,7 +156,9 @@ data class ProdukKasirServer(
     val hargaRp: Long,
     val moq: Int,
     /** Kelipatan jumlah sesudah MOQ; `null` berarti bebas. */
-    val kelipatan: Int?
+    val kelipatan: Int?,
+    /** Tidak bisa dibayar sebelum catatan baris terisi (TASK-115, keputusan N41). */
+    val wajibCatatan: Boolean
 )
 
 @Serializable

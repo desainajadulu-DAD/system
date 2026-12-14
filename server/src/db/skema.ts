@@ -221,6 +221,8 @@ export interface TabelProduk extends KolomStandar {
   estimasi_maks: number | null;
   estimasi_satuan: "HARI_KERJA" | "MINGGU" | null;
   boleh_kasir: ColumnType<boolean, boolean | undefined, boolean>;
+  /** Produk yang wajib bercatatan sebelum dibayar di kasir (migrasi 0022). */
+  wajib_catatan_kasir: ColumnType<boolean, boolean | undefined, boolean>;
   status: ColumnType<StatusProdukDb, StatusProdukDb | undefined, StatusProdukDb>;
   catatan_sumber: string | null;
 }
@@ -380,6 +382,8 @@ export interface TabelItemPesanan {
   harga_satuan_rp: SekaliTulis<string, number>;
   jumlah: SekaliTulis<number>;
   subtotal_rp: SekaliTulis<string, number>;
+  /** Catatan baris dari kasir (migrasi 0022), misalnya teks stempel. */
+  catatan: SekaliTulis<string | null, string | null | undefined>;
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
   dibuat_oleh: SekaliTulis<string | null, string | null | undefined>;
 }

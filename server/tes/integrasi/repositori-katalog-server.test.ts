@@ -81,6 +81,7 @@ describe("repositori katalog sumber api", () => {
       satuanPembelian: p.satuanPembelian,
       estimasi: p.estimasi,
       bolehKasir: p.bolehKasir,
+      wajibCatatanKasir: p.wajibCatatanKasir,
       varian: p.varian,
     };
     expect(await repo.ubah(orang("ADMIN"), "P02", isi)).toMatchObject({ ok: false, galat: { kode: "AKSES_DITOLAK" } });

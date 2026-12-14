@@ -96,6 +96,22 @@ class StrukTest {
     }
 
     @Test
+    fun `catatan baris tercetak menjorok per baris dan tetap muat di kertas 58 mm`() {
+        val catatan = "CV MAJU JAYA SENTOSA ABADI SEJAHTERA\nHuruf 14 pt, tinta biru"
+        val bercatatan = struk.copy(belanja = listOf(struk.belanja.first().copy(catatan = catatan)))
+        val baris = TataLetakStruk.susun(bercatatan, LebarKertas.MM58).filterIsInstance<BarisCetak.Teks>().map {
+            it.isi
+        }
+        val awal = baris.indexOf("  Catatan:")
+        assertTrue(awal > 0)
+        assertEquals("    CV MAJU JAYA SENTOSA ABADI", baris[awal + 1])
+        assertTrue(baris.drop(awal + 1).take(3).contains("    Huruf 14 pt, tinta biru"))
+        assertTrue(baris.all { it.length <= LebarKertas.MM58.kolom })
+        val tanpa = TataLetakStruk.keTeks(TataLetakStruk.susun(struk, LebarKertas.MM58), LebarKertas.MM58)
+        assertFalse(tanpa.contains("Catatan"))
+    }
+
+    @Test
     fun `byte struk diawali inisialisasi dan diakhiri potong kertas`() {
         val hasil = TataLetakStruk.keEscPos(TataLetakStruk.susun(struk, LebarKertas.MM80), LebarKertas.MM80)
         assertArrayEquals(bytes(0x1B, 0x40), hasil.copyOfRange(0, 2))

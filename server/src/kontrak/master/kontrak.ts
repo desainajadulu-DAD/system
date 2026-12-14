@@ -160,6 +160,8 @@ export const skemaProduk = z
     estimasi: skemaEstimasi.nullable(),
     /** Boleh dijual langsung di kasir (MST-02); hanya berlaku bila produk AKTIF dan berharga. */
     bolehKasir: z.boolean(),
+    /** Wajib bercatatan sebelum dibayar di kasir, misalnya stempel (TASK-115, keputusan N41). */
+    wajibCatatanKasir: z.boolean(),
     status: skemaStatusProduk,
     /** Kutipan dokumen bisnis untuk data yang belum pasti, agar Owner tahu asal pilihannya. */
     catatanSumber: z.string().min(1).nullable(),
@@ -236,6 +238,7 @@ export const skemaPermintaanUbahProduk = z
     satuanPembelian: skemaKodeSatuan.nullable(),
     estimasi: skemaEstimasi.nullable(),
     bolehKasir: z.boolean(),
+    wajibCatatanKasir: z.boolean(),
     /** Varian lama membawa `id`; varian baru tanpa `id`. Varian lama yang tidak dikirim ditolak (tidak dihapus). */
     varian: z
       .array(

@@ -8,6 +8,7 @@
   "satuanPembelian": null,
   "estimasi": null,
   "bolehKasir": false,
+  "wajibCatatanKasir": false,
   "varian": [
     {
       "id": "P10-V1",

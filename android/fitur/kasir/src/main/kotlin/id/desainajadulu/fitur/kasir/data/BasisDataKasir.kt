@@ -1,6 +1,8 @@
 package id.desainajadulu.fitur.kasir.data
 
 import android.content.Context
+import androidx.room.AutoMigration
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -53,7 +55,9 @@ data class EntitasBarisTransaksi(
     val satuan: String,
     val hargaSatuanRp: Long,
     val moq: Int,
-    val jumlah: Int
+    val jumlah: Int,
+    /** Catatan baris (TASK-115, versi 2). */
+    val catatan: String? = null
 )
 
 /** Baris keranjang yang belum dibayar. Dihapus setelah transaksi selesai atau ditinggalkan. */
@@ -67,7 +71,10 @@ data class EntitasDrafBaris(
     val satuan: String,
     val hargaRp: Long,
     val moq: Int,
-    val jumlah: Int
+    val jumlah: Int,
+    /** Catatan baris dan tanda produk wajib catatan (TASK-115, versi 2). */
+    val catatan: String? = null,
+    @ColumnInfo(defaultValue = "0") val wajibCatatan: Boolean = false
 )
 
 /** Satu baris saja (id = 1): langkah, metode, dan uang diterima transaksi yang belum selesai. */
@@ -156,8 +163,10 @@ interface DaoKasir {
         EntitasDrafBaris::class,
         EntitasDrafTransaksi::class
     ],
-    version = 1,
-    exportSchema = true
+    version = 2,
+    exportSchema = true,
+    // Versi 2 (TASK-115) hanya menambah kolom catatan; dipindah otomatis tanpa kehilangan draf atau antrean.
+    autoMigrations = [AutoMigration(from = 1, to = 2)]
 )
 abstract class BasisDataKasir : RoomDatabase() {
     abstract fun dao(): DaoKasir

@@ -48,7 +48,8 @@ fun TransaksiSelesai.keStruk(namaKasir: String?, label: LabelStruk): Struk {
                 jumlah = it.jumlah,
                 satuan = it.produk.satuan,
                 hargaSatuanRp = it.produk.hargaRp,
-                subtotalRp = it.subtotalRp
+                subtotalRp = it.subtotalRp,
+                catatan = it.catatan
             )
         },
         totalRp = keranjang.totalRp,

@@ -53,6 +53,8 @@ export const skemaStatusTransaksiKasir = z.enum(["LUNAS", "MENUNGGU_VERIFIKASI"]
 const skemaOrang = z.object({ id: z.string().min(1), nama: z.string().min(1) }).strict();
 const skemaKunciIdempotensi = z.uuid();
 const skemaAlasan = z.string().trim().min(1, "Alasan selisih wajib diisi.").max(500);
+/** Catatan per baris (TASK-115), misalnya teks stempel, ukuran huruf, dan warna tinta. */
+const skemaCatatanBaris = z.string().trim().min(1, "Catatan tidak boleh kosong.").max(500, "Catatan maksimal 500 huruf.");
 
 export const skemaRincianPecahan = z
   .object({
@@ -123,7 +125,16 @@ export const skemaPermintaanTransaksiKasir = z
     /** Pelanggan terdaftar; `null` atau tidak dikirim = "Pelanggan umum" (TASK-114). */
     pelangganId: z.string().min(1).nullable().optional(),
     baris: z
-      .array(z.object({ kodeProduk: z.string().min(1), jumlah: z.int().min(1).max(100_000) }).strict())
+      .array(
+        z
+          .object({
+            kodeProduk: z.string().min(1),
+            jumlah: z.int().min(1).max(100_000),
+            /** Wajib untuk produk `wajibCatatan`; `null` atau tidak dikirim = tanpa catatan. */
+            catatan: skemaCatatanBaris.nullable().optional(),
+          })
+          .strict(),
+      )
       .min(1, "Keranjang masih kosong."),
     metode: skemaMetodeBayar,
     /** Wajib untuk tunai; `null` untuk QRIS dan transfer. */
@@ -144,6 +155,7 @@ export const skemaBarisTransaksi = z
     hargaSatuanRp: skemaRupiah,
     jumlah: z.int().min(1),
     subtotalRp: skemaRupiah,
+    catatan: skemaCatatanBaris.nullable(),
   })
   .strict()
   .refine((b) => b.subtotalRp === b.hargaSatuanRp * b.jumlah, {
@@ -240,6 +252,8 @@ export const skemaProdukKasir = z
     moq: z.int().min(1),
     /** Kelipatan jumlah sesudah MOQ; `null` berarti bebas. */
     kelipatan: z.int().min(1).nullable(),
+    /** Tidak bisa dibayar sebelum catatan baris terisi (TASK-115, keputusan N41). */
+    wajibCatatan: z.boolean(),
   })
   .strict();
 

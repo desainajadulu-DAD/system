@@ -5,7 +5,8 @@
   "baris": [
     {
       "kodeProduk": "CTH-STK-01",
-      "jumlah": 1
+      "jumlah": 1,
+      "catatan": null
     }
   ],
   "metode": "QRIS",
