@@ -15,6 +15,7 @@ import { LABEL_STATUS_PENAWARAN, teksJalur, WARNA_STATUS_PENAWARAN } from "./_da
 import { repositoriPenawaran } from "./_data/repositori-penawaran";
 import { adaSaringan, bacaSaringan, keKueri, tulisQuery, ubahSaringan, type ParameterUrl, type SaringanPenawaran } from "./_data/saringan-penawaran";
 import { FormSaringPenawaran } from "./FormSaringPenawaran";
+import gayaFormulir from "./formulir.module.css";
 import gaya from "./penawaran.module.css";
 
 export const metadata: Metadata = { title: "Penawaran · Sistem DAD" };
@@ -48,7 +49,7 @@ async function IsiPenawaran({ searchParams }: PropsHalaman): Promise<ReactNode> 
         keadaan={penawaran.length === 0 ? "kosong" : "normal"}
         kosong={{
           judul: tersaring ? "Tidak ada penawaran yang cocok" : "Belum ada penawaran",
-          penjelasan: tersaring ? "Ubah atau hapus saringan untuk melihat penawaran lain." : "Penawaran disusun dari inquiry pelanggan di aplikasi Android.",
+          penjelasan: tersaring ? "Ubah atau hapus saringan untuk melihat penawaran lain." : "Catat inquiry pelanggan, lalu susun penawarannya dari web atau aplikasi Android.",
           aksi: tersaring ? <Link href="/penawaran">Hapus semua saringan</Link> : undefined,
         }}
       >
@@ -107,7 +108,15 @@ async function IsiPenawaran({ searchParams }: PropsHalaman): Promise<ReactNode> 
 export default function HalamanPenawaran({ searchParams }: PropsHalaman): ReactNode {
   return (
     <>
-      <KepalaHalaman judul="Penawaran" keterangan="Penawaran berversi untuk pelanggan, dari draf sampai menjadi pesanan." />
+      <KepalaHalaman
+        judul="Penawaran"
+        keterangan="Penawaran berversi untuk pelanggan, dari draf sampai menjadi pesanan."
+        aksi={
+          <Link href="/penawaran/inquiry/baru" className={gayaFormulir.tautanBatal} data-utama="ya">
+            Inquiry baru
+          </Link>
+        }
+      />
       <Suspense fallback={<Tabel keterangan="Daftar penawaran" kolom={KOLOM} keadaan="memuat" />}>
         <JagaAkses kode="penawaran">
           <IsiPenawaran searchParams={searchParams} />
