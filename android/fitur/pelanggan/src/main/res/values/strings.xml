@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks layar pelanggan (TASK-025b), selaras dengan layar web TASK-025a. -->
+<resources>
+    <string name="pelanggan_judul">Pelanggan</string>
+    <string name="pelanggan_tambah">Tambah pelanggan</string>
+    <string name="pelanggan_cari">Cari nama, usaha, atau nomor</string>
+    <string name="pelanggan_cari_petunjuk">Nomor dicari minimal 4 angka</string>
+    <string name="pelanggan_semua_jenis">Semua</string>
+    <string name="pelanggan_tidak_cocok_judul">Tidak ada pelanggan yang cocok</string>
+    <string name="pelanggan_tidak_cocok_isi">Periksa ejaan nama, atau cari dengan 4 angka terakhir nomor WhatsApp.</string>
+    <string name="pelanggan_hapus_pencarian">Hapus pencarian</string>
+    <string name="pelanggan_kosong_judul">Belum ada pelanggan</string>
+    <string name="pelanggan_kosong_kelola">Tambahkan pelanggan pertama lewat tombol Tambah pelanggan.</string>
+    <string name="pelanggan_kosong_lihat">Pelanggan dicatat oleh Admin dan Owner.</string>
+    <string name="pelanggan_galat_daftar">Daftar pelanggan gagal dimuat</string>
+    <string name="pelanggan_galat_detail">Data pelanggan gagal dimuat</string>
+    <string name="pelanggan_galat_jaringan">Server tidak bisa dihubungi. Periksa internet, lalu coba lagi.</string>
+    <string name="pelanggan_galat_umum">Terjadi kesalahan. Coba lagi sebentar lagi.</string>
+    <string name="pelanggan_saldo_lencana">Saldo %1$s</string>
+    <string name="pelanggan_jumlah_pesanan">%1$d pesanan</string>
+    <string name="pelanggan_belum_transaksi">Belum ada transaksi</string>
+    <string name="pelanggan_terakhir">Terakhir %1$s</string>
+    <string name="pelanggan_baris_bacaan">%1$s, %2$s, %3$s</string>
+
+    <!-- Detail -->
+    <string name="pelanggan_detail_judul">Rincian pelanggan</string>
+    <string name="pelanggan_ubah">Ubah data pelanggan</string>
+    <string name="pelanggan_hanya_lihat">Peran Anda hanya melihat data pelanggan. Penambahan dan perubahan dilakukan Admin atau Owner.</string>
+    <string name="pelanggan_bagian_data">Data pelanggan</string>
+    <string name="pelanggan_whatsapp">WhatsApp</string>
+    <string name="pelanggan_jenis">Jenis pelanggan</string>
+    <string name="pelanggan_sumber">Sumber pelanggan</string>
+    <string name="pelanggan_saldo">Saldo pelanggan</string>
+    <string name="pelanggan_saldo_isi">%1$s (kelebihan bayar, bisa dipakai di pesanan berikutnya)</string>
+    <string name="pelanggan_sejak">Tercatat sejak</string>
+    <string name="pelanggan_bagian_alamat">Alamat</string>
+    <string name="pelanggan_alamat_kosong_judul">Belum ada alamat</string>
+    <string name="pelanggan_alamat_kosong_isi">Alamat kirim atau pasang ditambahkan lewat Ubah data pelanggan.</string>
+    <string name="pelanggan_buka_maps">Buka di Google Maps</string>
+    <string name="pelanggan_tanpa_titik">Belum ada titik lokasi.</string>
+    <string name="pelanggan_bagian_izin">Izin pelanggan</string>
+    <string name="pelanggan_izin_promosi">Promosi lewat WhatsApp</string>
+    <string name="pelanggan_izin_portofolio">Foto pesanan untuk portofolio</string>
+    <string name="pelanggan_izin_belum">Belum ditanyakan</string>
+    <string name="pelanggan_izin_ya">Setuju · dicatat %1$s</string>
+    <string name="pelanggan_izin_tidak">Tidak setuju · dicatat %1$s</string>
+    <string name="pelanggan_bagian_riwayat">Riwayat</string>
+    <string name="pelanggan_riwayat_kosong_judul">Belum ada riwayat</string>
+    <string name="pelanggan_riwayat_kosong_isi">Penawaran, pesanan, pembayaran, dan komplain pelanggan ini muncul di sini.</string>
+    <string name="pelanggan_riwayat_judul">%1$s %2$s</string>
+    <string name="pelanggan_pesan_whatsapp">Halo %1$s, ini dari Desain Aja Dulu.</string>
+    <string name="pelanggan_whatsapp_gagal">WhatsApp tidak bisa dibuka di HP ini.</string>
+    <string name="pelanggan_maps_gagal">Google Maps tidak bisa dibuka di HP ini.</string>
+
+    <!-- Formulir -->
+    <string name="pelanggan_formulir_baru">Tambah pelanggan</string>
+    <string name="pelanggan_formulir_ubah">Ubah data pelanggan</string>
+    <string name="pelanggan_nama">Nama pelanggan</string>
+    <string name="pelanggan_nama_usaha">Nama usaha (opsional)</string>
+    <string name="pelanggan_nomor">Nomor WhatsApp</string>
+    <string name="pelanggan_nomor_petunjuk">08… atau 628…</string>
+    <string name="pelanggan_nomor_terdaftar_judul">Nomor ini sudah terdaftar atas nama %1$s.</string>
+    <string name="pelanggan_nomor_terdaftar_isi">Satu nomor WhatsApp hanya untuk satu pelanggan. Buka data yang lama bila orangnya sama.</string>
+    <string name="pelanggan_buka_data_lama">Buka data pelanggan %1$s</string>
+    <string name="pelanggan_alamat_ke">Alamat %1$d</string>
+    <string name="pelanggan_alamat_isi">Alamat lengkap</string>
+    <string name="pelanggan_tautan_maps">Tautan Google Maps (opsional)</string>
+    <string name="pelanggan_tautan_petunjuk_kosong">Tempel tautan dari tombol Bagikan di Google Maps.</string>
+    <string name="pelanggan_titik_terbaca">Titik terbaca: %1$s, %2$s</string>
+    <string name="pelanggan_tautan_disimpan">%1$s Tautan tetap disimpan.</string>
+    <string name="pelanggan_hapus_alamat">Hapus alamat %1$d</string>
+    <string name="pelanggan_tambah_alamat">Tambah alamat</string>
+    <string name="pelanggan_alamat_maks">Paling banyak 5 alamat.</string>
+    <string name="pelanggan_alamat_belum">Belum ada alamat. Alamat boleh ditambahkan nanti.</string>
+    <string name="pelanggan_izin_keterangan">Aktifkan hanya bila pelanggan sendiri menyetujui. Setiap perubahan dicatat waktunya.</string>
+    <string name="pelanggan_izin_promosi_ket">Pesan tentang pesanan tetap dikirim walau tidak diaktifkan.</string>
+    <string name="pelanggan_izin_portofolio_ket">Untuk media sosial dan situs DAD.</string>
+    <string name="pelanggan_simpan">Simpan pelanggan</string>
+    <string name="pelanggan_simpan_perubahan">Simpan perubahan</string>
+    <string name="pelanggan_perbaiki_isian">Perbaiki isian yang ditandai dulu.</string>
+    <string name="pelanggan_tersimpan">Pelanggan tersimpan</string>
+    <string name="pelanggan_perubahan_tersimpan">Perubahan tersimpan</string>
+
+    <!-- Galat kolom -->
+    <string name="pelanggan_galat_nama_kosong">Nama wajib diisi.</string>
+    <string name="pelanggan_galat_terlalu_panjang">Isian terlalu panjang.</string>
+    <string name="pelanggan_galat_nomor">Nomor WhatsApp harus diawali 08 atau 628 dan berisi 10–15 angka.</string>
+    <string name="pelanggan_galat_nomor_terdaftar">Nomor ini sudah dipakai pelanggan lain.</string>
+    <string name="pelanggan_galat_jenis">Pilih jenis pelanggan.</string>
+    <string name="pelanggan_galat_sumber">Pilih dari mana pelanggan mengenal DAD.</string>
+    <string name="pelanggan_galat_alamat">Alamat wajib diisi.</string>
+    <string name="pelanggan_galat_tautan">Tautan lokasi harus dari Google Maps.</string>
+
+    <!-- Pesan tanpa titik, sama dengan PESAN_TANPA_TITIK di server -->
+    <string name="pelanggan_maps_bukan_tautan">Tempel tautan dari Google Maps, diawali https://.</string>
+    <string name="pelanggan_maps_bukan_google">Tautan ini bukan dari Google Maps.</string>
+    <string name="pelanggan_maps_pendek">Tautan pendek belum berisi titik. Buka tautannya, lalu salin alamat lengkap dari bilah alamat browser.</string>
+    <string name="pelanggan_maps_tanpa_titik">Titik lokasi tidak terbaca dari tautan ini. Tekan lama lokasinya di Google Maps, lalu bagikan tautannya.</string>
+
+    <!-- Label kode kontrak -->
+    <string name="pelanggan_jenis_perorangan">Perorangan</string>
+    <string name="pelanggan_jenis_umkm">UMKM</string>
+    <string name="pelanggan_jenis_korporat">Korporat dan instansi</string>
+    <string name="pelanggan_sumber_datang">Datang langsung ke toko</string>
+    <string name="pelanggan_sumber_wa">WhatsApp langsung</string>
+    <string name="pelanggan_sumber_gmaps">Google Maps</string>
+    <string name="pelanggan_sumber_ig">Instagram</string>
+    <string name="pelanggan_sumber_tt">TikTok</string>
+    <string name="pelanggan_sumber_fb">Facebook</string>
+    <string name="pelanggan_sumber_yt">YouTube</string>
+    <string name="pelanggan_sumber_situs">Situs desainajadulu.com</string>
+    <string name="pelanggan_sumber_tokopedia">Tokopedia</string>
+    <string name="pelanggan_sumber_rekomendasi">Rekomendasi pelanggan lain</string>
+    <string name="pelanggan_sumber_lainnya">Lainnya</string>
+    <string name="pelanggan_label_kirim">Alamat kirim</string>
+    <string name="pelanggan_label_pasang">Alamat pasang</string>
+    <string name="pelanggan_riwayat_penawaran">Penawaran</string>
+    <string name="pelanggan_riwayat_pesanan">Pesanan</string>
+    <string name="pelanggan_riwayat_pembayaran">Pembayaran</string>
+    <string name="pelanggan_riwayat_komplain">Komplain</string>
+</resources>

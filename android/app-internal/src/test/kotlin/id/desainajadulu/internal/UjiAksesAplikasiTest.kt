@@ -81,7 +81,7 @@ class UjiAksesAplikasiTest {
         buka(terkunci = false)
         aturan.onNode(itemMenu("Lainnya")).performClick()
         aturan.onNodeWithText("Owner Contoh").assertIsDisplayed()
-        aturan.onNodeWithText("Keluar dari akun").performClick()
+        aturan.onNodeWithText("Keluar dari akun").performScrollTo().performClick()
         aturan.onNodeWithText("Keluar").performClick()
         aturan.waitForIdle()
 

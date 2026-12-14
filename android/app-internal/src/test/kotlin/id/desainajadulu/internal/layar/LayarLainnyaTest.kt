@@ -1,14 +1,22 @@
 package id.desainajadulu.internal.layar
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.TemaDad
 import id.desainajadulu.internal.navigasi.PeranInternal
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,5 +44,32 @@ class LayarLainnyaTest {
         val pengguna = Pengguna(id = "u-1", nama = "Surya Contoh", peran = "OWNER")
         aturan.setContent { TemaDad { LayarLainnya(pengguna, PeranInternal.OWNER, onKeluarAkun = {}) } }
         aturan.onNode(hasText("Akun") and isHeading()).assertIsDisplayed()
+    }
+
+    @Test
+    fun `Owner, Manager, dan Admin melihat menu Pelanggan (keputusan N33)`() {
+        var peran by mutableStateOf(PeranInternal.MANAGER)
+        var dibuka = false
+        val pengguna = Pengguna(id = "u-2", nama = "Ananda Contoh", peran = "MANAGER")
+        aturan.setContent {
+            TemaDad { LayarLainnya(pengguna, peran, onKeluarAkun = {}, onBukaPelanggan = { dibuka = true }) }
+        }
+        listOf(PeranInternal.MANAGER, PeranInternal.ADMIN, PeranInternal.OWNER).forEach {
+            peran = it
+            aturan.onNodeWithText("Pelanggan").assertIsDisplayed()
+        }
+        aturan.onNodeWithText("Pelanggan").performClick()
+        assertTrue(dibuka)
+    }
+
+    @Test
+    fun `Desainer dan Produksi tidak melihat menu Pelanggan`() {
+        var peran by mutableStateOf(PeranInternal.DESAINER)
+        val pengguna = Pengguna(id = "u-3", nama = "Budi Contoh", peran = "DESAINER")
+        aturan.setContent { TemaDad { LayarLainnya(pengguna, peran, onKeluarAkun = {}) } }
+        listOf(PeranInternal.DESAINER, PeranInternal.PRODUKSI, PeranInternal.KEPALA_PRODUKSI).forEach {
+            peran = it
+            aturan.onAllNodesWithText("Pelanggan").assertCountEquals(0)
+        }
     }
 }

@@ -24,7 +24,6 @@
     <string name="peran_produksi">Produksi</string>
 
     <!-- Navigasi umum -->
-    <string name="kembali">Kembali</string>
     <string name="keluar_tekan_lagi">Tekan sekali lagi untuk keluar</string>
     <string name="data_contoh">Data contoh. Data asli tersambung setelah server siap.</string>
 
@@ -55,11 +54,6 @@
     <string name="pesanan_draf">Draf: %1$s</string>
 
     <!-- Dialog buang perubahan -->
-    <string name="buang_judul">Buang perubahan?</string>
-    <string name="buang_isi">Perubahan di formulir ini belum disimpan.</string>
-    <string name="buang_simpan_draf">Simpan draf</string>
-    <string name="buang_buang">Buang</string>
-    <string name="buang_batal">Batal</string>
 
     <!-- Layar menu lain -->
     <string name="produksi_keterangan">Antrean desain, SPK, dan QC dibuat di tahap alur kerja.</string>
@@ -68,6 +62,10 @@
     <string name="lainnya_akun">Akun</string>
     <string name="lainnya_alat_owner">Alat Owner</string>
     <string name="lainnya_asisten">Asisten AI</string>
+    <string name="lainnya_data">Data</string>
+    <string name="lainnya_pelanggan">Pelanggan</string>
+    <string name="akses_pelanggan">Layar ini hanya untuk Owner, Manager, dan Admin.</string>
+    <string name="akses_kelola_pelanggan">Penambahan dan perubahan pelanggan dilakukan Admin atau Owner.</string>
     <string name="akses_khusus_owner">Layar ini hanya untuk Owner.</string>
     <string name="lainnya_peran">Peran: %1$s</string>
     <string name="lainnya_keluar">Keluar dari akun</string>
