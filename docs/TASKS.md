@@ -110,7 +110,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 42 | TASK-031 | Penawaran berversi, diskon, termin | G2 · Penawaran | Backend | [x] server, versi, diskon, termin, terjadwal (N49) |
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [x] PDF penawaran berkop, kanal di pengaturan (N50) |
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [x] |
-| 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [ ] |
+| 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [x] menunggu persetujuan desain Owner (N52) |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
 | 48 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
@@ -793,9 +793,9 @@ Langkah:
 1. Daftar dengan chip status, tanda terlambat, saringan PSN-09, tarik untuk segarkan.
 2. Detail dengan garis waktu status, item per jalur, pembayaran, dan tindakan sesuai peran.
 Kriteria selesai:
-- [ ] Posisi gulir dan saringan pulih saat kembali dari detail
-- [ ] Tindakan yang tidak diizinkan peran tidak tampil, dan server tetap menolak bila dipanggil
-- [ ] KB-A, KB-L, KB-G
+- [x] Posisi gulir dan saringan pulih saat kembali dari detail
+- [x] Tindakan yang tidak diizinkan peran tidak tampil, dan server tetap menolak bila dipanggil (penolakan server diuji di TASK-034)
+- [x] KB-A, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-033
 
