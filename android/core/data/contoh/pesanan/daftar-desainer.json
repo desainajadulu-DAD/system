@@ -1,0 +1,107 @@
+{
+  "pesanan": [
+    {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "demo": true,
+      "jalur": "GABUNGAN",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      },
+      "status": "PRODUKSI",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "QC"
+        },
+        {
+          "jalur": "PROYEK",
+          "status": "PRODUKSI"
+        }
+      ],
+      "tenggat": "2026-12-18",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura",
+        "peran": "ADMIN"
+      },
+      "pembayaran": null,
+      "diubahPada": "2026-12-13T08:10:00.000Z"
+    },
+    {
+      "id": "psn-demo-0002",
+      "nomor": "PSN-DEMO-0002",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Kartu nama 2 kotak",
+      "pelanggan": {
+        "id": "plg-contoh-05",
+        "nama": "Putri Rahayu"
+      },
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "MENUNGGU_PERSETUJUAN_DESAIN"
+        }
+      ],
+      "tenggat": "2026-12-13",
+      "terlambat": true,
+      "penanggungJawab": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima",
+        "peran": "DESAINER"
+      },
+      "pembayaran": null,
+      "diubahPada": "2026-12-12T09:00:00.000Z"
+    },
+    {
+      "id": "psn-demo-0004",
+      "nomor": "PSN-DEMO-0004",
+      "demo": true,
+      "jalur": "CETAK",
+      "judul": "[DEMO] Stiker label kemasan",
+      "pelanggan": {
+        "id": "plg-contoh-04",
+        "nama": "Rahmat Hidayat"
+      },
+      "status": "PROSES_DESAIN",
+      "pekerjaan": [
+        {
+          "jalur": "CETAK",
+          "status": "PROSES_DESAIN"
+        }
+      ],
+      "tenggat": "2026-12-15",
+      "terlambat": false,
+      "penanggungJawab": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima",
+        "peran": "DESAINER"
+      },
+      "pembayaran": null,
+      "diubahPada": "2026-12-12T07:20:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null,
+  "pilihanPenanggungJawab": [
+    {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    {
+      "id": "pgn-demo-bima",
+      "nama": "Bima",
+      "peran": "DESAINER"
+    },
+    {
+      "id": "pgn-demo-heru",
+      "nama": "Heru",
+      "peran": "KEPALA_PRODUKSI"
+    }
+  ]
+}

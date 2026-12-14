@@ -1,0 +1,21 @@
+{
+  "pesanan": [],
+  "kursorBerikutnya": null,
+  "pilihanPenanggungJawab": [
+    {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    {
+      "id": "pgn-demo-bima",
+      "nama": "Bima",
+      "peran": "DESAINER"
+    },
+    {
+      "id": "pgn-demo-heru",
+      "nama": "Heru",
+      "peran": "KEPALA_PRODUKSI"
+    }
+  ]
+}

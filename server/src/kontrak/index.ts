@@ -9,6 +9,7 @@ import { kontrakPengaturan } from "@/kontrak/pengaturan/kontrak";
 import { kontrakPelanggan } from "@/kontrak/pelanggan/kontrak";
 import { kontrakPenawaran } from "@/kontrak/penawaran/kontrak";
 import { kontrakPengguna } from "@/kontrak/pengguna/kontrak";
+import { kontrakPesanan } from "@/kontrak/pesanan/kontrak";
 import { kontrakPersetujuan } from "@/kontrak/persetujuan/kontrak";
 import { kontrakMaster } from "@/kontrak/master/kontrak";
 import { kontrakStatusPesanan } from "@/kontrak/status-pesanan/kontrak";
@@ -41,4 +42,5 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakPelanggan,
   kontrakPenawaran,
   kontrakTautanPenawaran,
+  kontrakPesanan,
 ];

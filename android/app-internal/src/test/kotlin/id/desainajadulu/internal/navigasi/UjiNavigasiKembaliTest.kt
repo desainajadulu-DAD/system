@@ -19,9 +19,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import id.desainajadulu.core.desain.komponen.StatusPesanan
+import id.desainajadulu.fitur.pesanan.layar.TAG_DAFTAR_PESANAN
 import id.desainajadulu.internal.AktivitasUtama
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,62 +44,64 @@ class UjiNavigasiKembaliTest {
     @Test
     fun `daftar - saring - detail - kembali, saringan tetap`() {
         aturan.bukaMenu("Pesanan")
-        val qc = aturan.activity.getString(StatusPesanan.QC.label)
-        aturan.chipSaringan(qc).performScrollTo().performClick()
-        aturan.onNodeWithText("CONTOH-018").performClick()
-        aturan.onNodeWithText("Pesanan CONTOH-018").assertIsDisplayed()
+        val produksi = aturan.activity.getString(StatusPesanan.PRODUKSI.label)
+        aturan.chipSaringan(produksi).performScrollTo().performClick()
+        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("PSN-DEMO-0001")
+        aturan.onNodeWithText("PSN-DEMO-0001").performClick()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0001").assertIsDisplayed()
 
         aturan.tekanKembali()
 
-        aturan.chipSaringan(qc).assertIsSelected()
-        aturan.onNodeWithText("CONTOH-006").assertIsDisplayed()
-        aturan.onAllNodesWithText("CONTOH-001").assertCountEquals(0)
+        aturan.chipSaringan(produksi).assertIsSelected()
+        aturan.onNode(kartuPesanan("PSN-DEMO-0001")).assertIsDisplayed()
+        aturan.onAllNodesWithText("PSN-DEMO-0005").assertCountEquals(0)
     }
 
     @Test
     fun `daftar - gulir - detail - kembali, posisi gulir tetap`() {
         aturan.bukaMenu("Pesanan")
-        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("CONTOH-030")
-        aturan.onNodeWithText("CONTOH-030").performClick()
-        aturan.onNodeWithText("Pesanan CONTOH-030").assertIsDisplayed()
+        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("PSN-DEMO-0008")
+        aturan.onNodeWithText("PSN-DEMO-0008").performClick()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0008").assertIsDisplayed()
 
         aturan.tekanKembali()
 
-        aturan.onNodeWithText("CONTOH-030").assertIsDisplayed()
-        aturan.onAllNodesWithText("CONTOH-001").assertCountEquals(0)
+        aturan.onNodeWithText("PSN-DEMO-0008").assertIsDisplayed()
+        aturan.onAllNodesWithText("PSN-DEMO-0003").assertCountEquals(0)
     }
 
     @Test
     fun `pencarian aktif - kembali, pencarian tertutup dan daftar semula tampil`() {
         aturan.bukaMenu("Pesanan")
-        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("CONTOH-030")
+        aturan.onNode(hasScrollToKeyAction()).performScrollToKey("PSN-DEMO-0008")
         aturan.onNodeWithContentDescription("Cari pesanan").performClick()
-        aturan.onNode(hasSetTextAction()).performTextInput("CONTOH-040")
-        aturan.onAllNodesWithText("CONTOH-001").assertCountEquals(0)
+        aturan.onNode(hasSetTextAction()).performTextInput("PSN-DEMO-0001")
+        aturan.onNode(kartuPesanan("PSN-DEMO-0001")).assertIsDisplayed()
+        aturan.onAllNodesWithText("PSN-DEMO-0008").assertCountEquals(0)
 
         aturan.tekanKembali()
 
         aturan.onAllNodes(hasSetTextAction()).assertCountEquals(0)
-        aturan.onNodeWithText("CONTOH-030").assertIsDisplayed()
-        aturan.onAllNodesWithText("CONTOH-040").assertCountEquals(0)
+        aturan.onNodeWithText("PSN-DEMO-0008").assertIsDisplayed()
+        aturan.onAllNodesWithText("PSN-DEMO-0001").assertCountEquals(0)
     }
 
     @Test
     fun `ketuk ganda panah kembali selama transisi hanya menutup satu layar`() {
-        aturan.bukaDetail("CONTOH-001")
+        aturan.bukaDetail("PSN-DEMO-0001")
         aturan.mainClock.autoAdvance = false
         aturan.onNodeWithContentDescription("Kembali").performClick()
         aturan.mainClock.advanceTimeBy(JEDA_KETUK_GANDA_MS)
         aturan.onNodeWithContentDescription("Kembali").performClick()
         aturan.mainClock.autoAdvance = true
 
-        aturan.onNodeWithText("CONTOH-001").assertIsDisplayed()
+        aturan.onNodeWithText("PSN-DEMO-0001").assertIsDisplayed()
         aturan.onAllNodesWithText("Selamat datang di DAD Tim").assertCountEquals(0)
     }
 
     @Test
     fun `menekan menu aktif saat formulir belum disimpan memunculkan dialog buang perubahan`() {
-        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.bukaFormulirCatatan("PSN-DEMO-0001")
         aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
 
         aturan.bukaMenu("Pesanan")
@@ -109,19 +113,19 @@ class UjiNavigasiKembaliTest {
 
     @Test
     fun `bottom sheet terbuka - kembali, hanya bottom sheet yang tertutup`() {
-        aturan.bukaDetail("CONTOH-001")
+        aturan.bukaDetail("PSN-DEMO-0001")
         aturan.onNodeWithText("Aksi pesanan").performClick()
         aturan.onNodeWithText("Ubah catatan").assertIsDisplayed()
 
         aturan.tekanKembali()
 
         aturan.onAllNodesWithText("Ubah catatan").assertCountEquals(0)
-        aturan.onNodeWithText("Pesanan CONTOH-001").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0001").assertIsDisplayed()
     }
 
     @Test
     fun `formulir terisi sebagian - kembali, dialog buang perubahan muncul`() {
-        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.bukaFormulirCatatan("PSN-DEMO-0001")
         aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
 
         aturan.tekanKembali()
@@ -136,55 +140,56 @@ class UjiNavigasiKembaliTest {
 
     @Test
     fun `simpan draf dari dialog kembali ke detail dengan draf dan snackbar`() {
-        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.bukaFormulirCatatan("PSN-DEMO-0001")
         aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
         aturan.onNodeWithContentDescription("Kembali").performClick()
         aturan.onNodeWithText("Simpan draf").performClick()
 
-        aturan.onNodeWithText("Pesanan CONTOH-001").assertIsDisplayed()
-        aturan.onNodeWithText("Draf: Kirim sore").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0001").assertIsDisplayed()
+        aturan.onNodeWithText("Draf: Kirim sore").performScrollTo().assertIsDisplayed()
         aturan.onNodeWithText("Draf catatan disimpan").assertIsDisplayed()
     }
 
     @Test
     fun `simpan formulir kembali ke pembuka dengan data baru dan snackbar`() {
-        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.bukaFormulirCatatan("PSN-DEMO-0001")
         aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
         aturan.onNodeWithText("Simpan").performClick()
 
-        aturan.onNodeWithText("Catatan: Kirim sore").assertIsDisplayed()
+        aturan.onNodeWithText("Kirim sore").performScrollTo().assertIsDisplayed()
         aturan.onNodeWithText("Catatan disimpan").assertIsDisplayed()
+        aturan.onAllNodesWithText("Draf: Kirim sore").assertCountEquals(0)
     }
 
     @Test
     fun `formulir tanpa perubahan - kembali langsung tanpa dialog`() {
-        aturan.bukaFormulirCatatan("CONTOH-001")
+        aturan.bukaFormulirCatatan("PSN-DEMO-0001")
 
         aturan.tekanKembali()
 
         aturan.onAllNodesWithText("Buang perubahan?").assertCountEquals(0)
-        aturan.onNodeWithText("Pesanan CONTOH-001").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0001").assertIsDisplayed()
     }
 
     @Test
     fun `pindah ke menu bawah lain lalu kembali, layar terakhir di menu awal masih sama`() {
-        aturan.bukaDetail("CONTOH-002")
+        aturan.bukaDetail("PSN-DEMO-0002")
         aturan.bukaMenu("Beranda")
         aturan.onNodeWithText("Selamat datang di DAD Tim").assertIsDisplayed()
 
         aturan.bukaMenu("Pesanan")
 
-        aturan.onNodeWithText("Pesanan CONTOH-002").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0002").assertIsDisplayed()
     }
 
     @Test
     fun `menekan menu yang sedang aktif kembali ke layar awal menu itu`() {
-        aturan.bukaDetail("CONTOH-002")
+        aturan.bukaDetail("PSN-DEMO-0002")
 
         aturan.bukaMenu("Pesanan")
 
-        aturan.onNodeWithText("Pesanan CONTOH-002").assertDoesNotExist()
-        aturan.onNodeWithText("CONTOH-002").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0002").assertDoesNotExist()
+        aturan.onNodeWithText("PSN-DEMO-0002").assertIsDisplayed()
     }
 
     @Test
@@ -222,12 +227,13 @@ class UjiNavigasiKembaliTest {
     @Test
     fun `putar layar - saringan, detail, isi formulir, dan perubahan belum disimpan tetap`() {
         aturan.bukaMenu("Pesanan")
-        val qc = aturan.activity.getString(StatusPesanan.QC.label)
-        aturan.chipSaringan(qc).performScrollTo().performClick()
-        aturan.onNodeWithText("CONTOH-006").performClick()
+        val produksi = aturan.activity.getString(StatusPesanan.PRODUKSI.label)
+        aturan.chipSaringan(produksi).performScrollTo().performClick()
+        aturan.onNodeWithText("PSN-DEMO-0003").performClick()
         aturan.onNodeWithText("Aksi pesanan").performClick()
         aturan.onNodeWithText("Ubah catatan").performClick()
-        aturan.onNode(hasSetTextAction()).performTextInput("Kirim sore")
+        // PSN-DEMO-0003 sudah punya catatan; isinya diganti agar teks formulir bisa dicocokkan utuh.
+        aturan.onNode(hasSetTextAction()).performTextReplacement("Kirim sore")
 
         aturan.activityRule.scenario.recreate()
 
@@ -235,9 +241,9 @@ class UjiNavigasiKembaliTest {
         aturan.tekanKembali()
         aturan.onNodeWithText("Buang perubahan?").assertIsDisplayed()
         aturan.onNodeWithText("Buang").performClick()
-        aturan.onNodeWithText("Pesanan CONTOH-006").assertIsDisplayed()
+        aturan.onNodeWithText("Pesanan PSN-DEMO-0003").assertIsDisplayed()
         aturan.tekanKembali()
-        aturan.chipSaringan(qc).assertIsSelected()
+        aturan.chipSaringan(produksi).assertIsSelected()
     }
 }
 
@@ -245,6 +251,8 @@ class UjiNavigasiKembaliTest {
 private const val JEDA_KETUK_GANDA_MS = 100L
 
 private typealias AturanAktivitas = AndroidComposeTestRule<ActivityScenarioRule<AktivitasUtama>, AktivitasUtama>
+
+private fun kartuPesanan(nomor: String) = hasText(nomor) and hasAnyAncestor(hasTestTag(TAG_DAFTAR_PESANAN))
 
 internal fun itemMenu(label: String) = hasText(label) and hasAnyAncestor(hasTestTag(TAG_MENU_BAWAH))
 

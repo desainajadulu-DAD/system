@@ -1764,6 +1764,109 @@
           "berkas": "tautan-penawaran/keputusan-sudah-diputuskan.json"
         }
       ]
+    },
+    "pesanan": {
+      "daftarPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/daftar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/daftar-berhasil.json"
+        },
+        {
+          "nama": "desainer",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/daftar-desainer.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/daftar-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pesanan/akses-ditolak.json"
+        }
+      ],
+      "detailPesanan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/detail-berhasil.json"
+        },
+        {
+          "nama": "desainer",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/detail-desainer.json"
+        },
+        {
+          "nama": "menunggu-dp",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/detail-menunggu-dp.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pesanan/detail-tidak-ditemukan.json"
+        }
+      ],
+      "tindakanPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/tindakan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/tindakan-berhasil.json"
+        },
+        {
+          "nama": "dp-belum",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/tindakan-dp-belum.json"
+        },
+        {
+          "nama": "tidak-sah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/tindakan-tidak-sah.json"
+        },
+        {
+          "nama": "sudah-diubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/tindakan-sudah-diubah.json"
+        }
+      ],
+      "ubahCatatanPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/ubah-catatan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/ubah-catatan-berhasil.json"
+        }
+      ]
     }
   }
 }

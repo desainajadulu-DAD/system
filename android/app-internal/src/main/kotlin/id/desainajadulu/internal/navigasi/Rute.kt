@@ -12,9 +12,11 @@ object Rute {
 
     const val GRAF_PESANAN = "graf_pesanan"
     const val DAFTAR_PESANAN = "pesanan"
-    const val ARG_NOMOR = "nomor"
-    const val DETAIL_PESANAN = "pesanan/{$ARG_NOMOR}"
-    const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_NOMOR}/ubah-catatan"
+
+    /** Id pesanan dari server (bukan nomor tampilan), sama dengan `GET /api/v1/pesanan/{id}`. */
+    const val ARG_ID_PESANAN = "idPesanan"
+    const val DETAIL_PESANAN = "pesanan/{$ARG_ID_PESANAN}"
+    const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/ubah-catatan"
 
     const val GRAF_KASIR = "graf_kasir"
     const val KASIR = "kasir"
@@ -41,9 +43,9 @@ object Rute {
     const val PENAWARAN_DARI_INQUIRY = "lainnya/inquiry/{$ARG_ID}/penawaran-baru"
     const val DETAIL_PENAWARAN = "lainnya/penawaran/{$ARG_ID}"
 
-    fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
+    fun detailPesanan(id: String): String = "pesanan/${Uri.encode(id)}"
 
-    fun ubahCatatanPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}/ubah-catatan"
+    fun ubahCatatanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/ubah-catatan"
 
     /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
     fun voidKasir(sesiId: String?): String = if (sesiId ==
@@ -70,7 +72,7 @@ object Rute {
  */
 object TautanDalam {
     private const val AWALAN = "dad://tim"
-    const val POLA_DETAIL_PESANAN = "$AWALAN/pesanan/{${Rute.ARG_NOMOR}}"
+    const val POLA_DETAIL_PESANAN = "$AWALAN/pesanan/{${Rute.ARG_ID_PESANAN}}"
 
-    fun detailPesanan(nomor: String): Uri = Uri.parse("$AWALAN/pesanan/${Uri.encode(nomor)}")
+    fun detailPesanan(id: String): Uri = Uri.parse("$AWALAN/pesanan/${Uri.encode(id)}")
 }

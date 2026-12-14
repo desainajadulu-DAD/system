@@ -36,6 +36,10 @@ import id.desainajadulu.core.data.penawaran.ApiPenawaranRepository
 import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.LayananPenawaranApi
 import id.desainajadulu.core.data.penawaran.PenawaranRepository
+import id.desainajadulu.core.data.pesanan.ApiPesananRepository
+import id.desainajadulu.core.data.pesanan.FakePesananRepository
+import id.desainajadulu.core.data.pesanan.LayananPesananApi
+import id.desainajadulu.core.data.pesanan.PesananRepository
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.core.jaringan.PencegatSesi
@@ -105,6 +109,18 @@ class PabrikRepositori(
     fun penawaran(): PenawaranRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> penawaranContoh
         SumberData.API -> ApiPenawaranRepository(retrofit.create(LayananPenawaranApi::class.java))
+    }
+
+    // Repositori palsu pesanan menyimpan perubahan di memori dan meniru penyaringan per peran, jadi satu salinan per
+    // peran dipakai semua layar.
+    private val pesananContoh = mutableMapOf<String?, PesananRepository>()
+
+    /** Pesanan staf (TASK-040; dipenuhi server di TASK-034). [peran] hanya dipakai repositori palsu. */
+    fun pesanan(peran: String?): PesananRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(pesananContoh) {
+            pesananContoh.getOrPut(peran) { FakePesananRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> ApiPesananRepository(retrofit.create(LayananPesananApi::class.java))
     }
 
     /**

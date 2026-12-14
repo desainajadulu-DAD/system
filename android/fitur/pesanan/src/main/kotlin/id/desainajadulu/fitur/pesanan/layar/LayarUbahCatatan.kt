@@ -1,4 +1,4 @@
-package id.desainajadulu.internal.layar.pesanan
+package id.desainajadulu.fitur.pesanan.layar
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +21,7 @@ import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.DialogBuangPerubahan
 import id.desainajadulu.core.desain.komponen.KolomTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
-import id.desainajadulu.internal.R
+import id.desainajadulu.fitur.pesanan.R
 
 /**
  * Formulir ubah catatan pesanan. Bila ada perubahan belum disimpan, tombol kembali (bilah atas maupun HP)
@@ -52,7 +52,11 @@ fun LayarUbahCatatan(
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
         ) {
             Text(stringResource(R.string.pesanan_detail_judul, nomor))
-            KolomTeks(status = kolom, label = stringResource(R.string.pesanan_catatan_label))
+            KolomTeks(
+                status = kolom,
+                label = stringResource(R.string.pesanan_catatan_label),
+                petunjuk = stringResource(R.string.pesanan_catatan_petunjuk)
+            )
             TombolUtama(teks = stringResource(R.string.pesanan_simpan), onKlik = { onSimpan(kolom.text.toString()) })
         }
     }

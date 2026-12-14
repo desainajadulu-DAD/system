@@ -1,0 +1,109 @@
+{
+  "pesanan": {
+    "id": "psn-demo-0005",
+    "nomor": "PSN-DEMO-0005",
+    "demo": true,
+    "versiData": 2,
+    "jalur": "CETAK",
+    "judul": "[DEMO] Banner promo 3×1 m",
+    "asal": "PENAWARAN",
+    "penawaran": {
+      "id": "pnw-contoh-0015-v1",
+      "nomor": "PNW-2026-0015",
+      "versi": 1
+    },
+    "pelanggan": {
+      "id": "plg-contoh-02",
+      "nama": "Budi Santoso"
+    },
+    "status": "MENUNGGU_DP",
+    "tenggat": "2026-12-16",
+    "terlambat": false,
+    "penanggungJawab": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura",
+      "peran": "ADMIN"
+    },
+    "pekerjaan": [
+      {
+        "id": "pkj-demo-0005-cetak",
+        "jalur": "CETAK",
+        "status": "MENUNGGU_DP",
+        "penanggungJawab": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura",
+          "peran": "ADMIN"
+        },
+        "item": [
+          {
+            "id": "itm-demo-0005-1",
+            "nama": "Banner flexi 280 g (DEMO)",
+            "spesifikasi": "3 × 1 m, lipat tepi dan mata ayam",
+            "jumlah": "1 lembar",
+            "subtotalRp": 450000
+          }
+        ]
+      }
+    ],
+    "riwayat": [
+      {
+        "status": "MENUNGGU_DP",
+        "jalur": null,
+        "pada": "2026-12-13T02:00:00.000Z",
+        "oleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "catatan": "Dibuat dari penawaran PNW-2026-0015 versi 1."
+      }
+    ],
+    "pembayaran": {
+      "totalRp": 450000,
+      "terverifikasiRp": 0,
+      "menungguVerifikasiRp": 225000,
+      "sisaRp": 450000,
+      "dpSyaratRp": 225000,
+      "dpTerverifikasi": false,
+      "riwayat": [
+        {
+          "id": "byr-demo-0005-1",
+          "jenis": "DP",
+          "nominalRp": 225000,
+          "metode": "QRIS",
+          "status": "MENUNGGU_VERIFIKASI",
+          "dicatatPada": "2026-12-13T02:15:00.000Z"
+        }
+      ]
+    },
+    "tindakan": [
+      {
+        "kode": "MULAI_DESAIN",
+        "label": "Mulai desain",
+        "pekerjaanId": null,
+        "butuhAlasan": false,
+        "boleh": false,
+        "alasanTidakBoleh": "DP belum terverifikasi. Manager perlu mencocokkan DP dengan mutasi rekening dulu."
+      },
+      {
+        "kode": "MULAI_PRODUKSI",
+        "label": "Langsung produksi (file final dari pelanggan)",
+        "pekerjaanId": null,
+        "butuhAlasan": false,
+        "boleh": false,
+        "alasanTidakBoleh": "DP belum terverifikasi. Manager perlu mencocokkan DP dengan mutasi rekening dulu."
+      },
+      {
+        "kode": "AJUKAN_PEMBATALAN",
+        "label": "Ajukan pembatalan ke Owner",
+        "pekerjaanId": null,
+        "butuhAlasan": true,
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ],
+    "catatan": null,
+    "bolehUbahCatatan": true,
+    "dibuatPada": "2026-12-13T02:00:00.000Z",
+    "diubahPada": "2026-12-13T02:15:00.000Z"
+  }
+}

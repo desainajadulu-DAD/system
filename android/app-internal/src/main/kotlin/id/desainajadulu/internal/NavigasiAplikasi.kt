@@ -51,7 +51,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             navigation(startDestination = Rute.BERANDA, route = Rute.GRAF_BERANDA) {
                 composable(Rute.BERANDA) { LayarBeranda(sekarang, statusSnackbar, onKeluar = keluar) }
             }
-            grafPesanan(pengendali, tampilkanPesan)
+            grafPesanan(pengendali, peran, tampilkanPesan)
             grafKasir(pengendali, pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
             navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
                 layarProduksi(pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }

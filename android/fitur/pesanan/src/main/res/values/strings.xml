@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Daftar pesanan (TASK-040; PSN-05, PSN-09) -->
+    <string name="pesanan_judul">Pesanan</string>
+    <string name="pesanan_demo">DEMO</string>
+    <string name="pesanan_demo_keterangan">Data contoh, bukan pesanan sungguhan</string>
+    <string name="pesanan_cari">Cari pesanan</string>
+    <string name="pesanan_cari_label">Nomor, judul, atau nama pelanggan</string>
+    <string name="pesanan_tutup_cari">Tutup pencarian</string>
+    <string name="pesanan_saringan">Saringan status</string>
+    <string name="pesanan_saringan_lain">Saringan lain</string>
+    <string name="pesanan_saringan_semua">Semua aktif</string>
+    <string name="pesanan_jalur_semua">Jalur: Semua</string>
+    <!-- %1$s = nama jalur -->
+    <string name="pesanan_jalur_terpilih">Jalur: %1$s</string>
+    <string name="pesanan_pj_semua">Penanggung jawab</string>
+    <!-- %1$s = nama staf -->
+    <string name="pesanan_pj_terpilih">PJ: %1$s</string>
+    <string name="pesanan_tenggat_semua">Tenggat</string>
+    <string name="pesanan_tenggat_hari_ini">Tenggat hari ini</string>
+    <string name="pesanan_tenggat_tujuh_hari">Tenggat 7 hari</string>
+    <string name="pesanan_terlambat_saja">Terlambat saja</string>
+    <string name="pesanan_pilih_jalur">Pilih jalur</string>
+    <string name="pesanan_pilih_pj">Pilih penanggung jawab</string>
+    <string name="pesanan_pilih_tenggat">Pilih tenggat</string>
+    <string name="pesanan_semua">Semua</string>
+    <string name="pesanan_jalur_cetak">Cetak</string>
+    <string name="pesanan_jalur_proyek">Proyek</string>
+    <string name="pesanan_jalur_gabungan">Gabungan</string>
+    <!-- %1$s = nama jalur, %2$s = status -->
+    <string name="pesanan_status_jalur">%1$s: %2$s</string>
+    <string name="pesanan_kosong_judul">Tidak ada pesanan</string>
+    <string name="pesanan_kosong_keterangan">Tidak ada pesanan yang cocok dengan saringan atau pencarian ini.</string>
+    <string name="pesanan_kosong_aksi">Hapus saringan</string>
+    <string name="pesanan_terlambat">Terlambat</string>
+    <!-- %1$s = tanggal pendek, misalnya 18 Des -->
+    <string name="pesanan_tenggat">Tenggat %1$s</string>
+    <string name="pesanan_tanpa_tenggat">Belum dijadwalkan</string>
+    <!-- %1$s = nama staf -->
+    <string name="pesanan_pj">PJ: %1$s</string>
+    <!-- %1$s = rupiah -->
+    <string name="pesanan_sisa">Sisa %1$s</string>
+    <string name="pesanan_lunas">Lunas</string>
+    <string name="pesanan_dp_belum">DP belum terverifikasi</string>
+
+    <!-- Detail pesanan -->
+    <!-- %1$s = nomor pesanan -->
+    <string name="pesanan_detail_judul">Pesanan %1$s</string>
+    <string name="pesanan_detail_memuat">Pesanan</string>
+    <string name="pesanan_pelanggan">Pelanggan</string>
+    <string name="pesanan_tenggat_label">Tenggat</string>
+    <string name="pesanan_pj_label">Penanggung jawab</string>
+    <string name="pesanan_belum_ada">Belum ada</string>
+    <!-- %1$s = nomor penawaran, %2$d = versi -->
+    <string name="pesanan_dari_penawaran">Dari penawaran %1$s versi %2$d</string>
+    <string name="pesanan_dari_kasir">Pesanan cepat dari kasir</string>
+    <string name="pesanan_pekerjaan">Pekerjaan per jalur</string>
+    <!-- %1$s = nama jalur -->
+    <string name="pesanan_jalur_kartu">Jalur %1$s</string>
+    <string name="pesanan_pembayaran">Pembayaran</string>
+    <string name="pesanan_total">Total</string>
+    <string name="pesanan_terverifikasi">Terverifikasi</string>
+    <string name="pesanan_menunggu_verifikasi">Menunggu verifikasi</string>
+    <string name="pesanan_menunggu_keterangan">Belum dihitung lunas sampai diverifikasi Manager</string>
+    <string name="pesanan_sisa_label">Sisa</string>
+    <string name="pesanan_dp_terverifikasi">DP terverifikasi</string>
+    <string name="pesanan_riwayat_bayar">Riwayat pembayaran</string>
+    <string name="pesanan_belum_ada_bayar">Belum ada pembayaran tercatat</string>
+    <!-- %1$s = jenis, %2$s = metode -->
+    <string name="pesanan_jenis_metode">%1$s · %2$s</string>
+    <string name="pesanan_garis_waktu">Garis waktu status</string>
+    <!-- %1$s = waktu, %2$s = nama staf -->
+    <string name="pesanan_waktu_oleh">%1$s · %2$s</string>
+    <string name="pesanan_catatan">Catatan</string>
+    <string name="pesanan_catatan_kosong">Belum ada catatan</string>
+    <!-- %1$s = isi draf -->
+    <string name="pesanan_draf">Draf: %1$s</string>
+    <string name="pesanan_aksi">Aksi pesanan</string>
+    <string name="pesanan_ubah_catatan">Ubah catatan</string>
+    <string name="pesanan_tidak_ada_aksi">Tidak ada aksi untuk peran Anda di pesanan ini.</string>
+    <string name="pesanan_tidak_ditemukan">Pesanan tidak ditemukan</string>
+    <string name="pesanan_galat_muat">Pesanan belum bisa dimuat. Periksa koneksi lalu coba lagi.</string>
+    <string name="pesanan_galat_tindakan">Tindakan belum tersimpan. Periksa koneksi lalu coba lagi.</string>
+    <!-- %1$s = label tindakan -->
+    <string name="pesanan_konfirmasi_judul">%1$s?</string>
+    <string name="pesanan_konfirmasi_isi">Status pesanan akan berubah dan tercatat di garis waktu atas nama Anda.</string>
+    <string name="pesanan_konfirmasi_ya">Ya, lanjutkan</string>
+    <string name="pesanan_alasan_isi">Tulis alasannya. Alasan tercatat di garis waktu dan jejak audit.</string>
+    <string name="pesanan_tindakan_tersimpan">Status pesanan diperbarui</string>
+
+    <!-- Formulir ubah catatan -->
+    <string name="pesanan_catatan_label">Catatan pesanan</string>
+    <string name="pesanan_catatan_petunjuk">Paling banyak 500 karakter. Kosongkan untuk menghapus catatan.</string>
+    <string name="pesanan_simpan">Simpan</string>
+    <string name="pesanan_catatan_tersimpan">Catatan disimpan</string>
+    <string name="pesanan_draf_tersimpan">Draf catatan disimpan</string>
+
+    <!-- Nama jenis dan metode pembayaran -->
+    <string name="pesanan_bayar_dp">DP</string>
+    <string name="pesanan_bayar_termin">Termin</string>
+    <string name="pesanan_bayar_pelunasan">Pelunasan</string>
+    <string name="pesanan_metode_tunai">Tunai</string>
+    <string name="pesanan_metode_qris">QRIS</string>
+    <string name="pesanan_metode_transfer">Transfer</string>
+    <string name="pesanan_bayar_menunggu">Menunggu verifikasi</string>
+    <string name="pesanan_bayar_terverifikasi">Terverifikasi</string>
+    <string name="pesanan_bayar_ditolak">Ditolak</string>
+</resources>
