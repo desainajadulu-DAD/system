@@ -95,7 +95,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
+  await sql`TRUNCATE pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, pembayaran, dana_belum_teridentifikasi, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
 });
 
 afterAll(async () => {
