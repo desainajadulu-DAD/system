@@ -114,7 +114,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N55) |
 | 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
-| 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [ ] |
+| 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N57) |
 | 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [x] (N56) |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
@@ -854,9 +854,10 @@ Berkas/area: `server/src/app/(kelola)/pembayaran`
 Langkah:
 1. Tabel pembayaran dengan saring, urut, cari, halaman; tindakan setara Android.
 2. Layar verifikasi dengan tampilan bukti berdampingan dengan rincian.
+   Catatan: urutan antrean tetap terlama lebih dulu dengan halaman kursor; cari ditambahkan ke kontrak daftar; foto bukti baru keterangannya sampai TASK-050 (N57).
 Kriteria selesai:
-- [ ] Alur U01 bagian pembayaran bisa dijalankan sepenuhnya dari web (tes Playwright)
-- [ ] KB-S, KB-L, KB-G
+- [x] Alur U01 bagian pembayaran bisa dijalankan sepenuhnya dari web (tes Playwright `tes/e2e/pembayaran.spec.ts`)
+- [x] KB-S, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-041 (kontrak pembayaran), TASK-042a
 
