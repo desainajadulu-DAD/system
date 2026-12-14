@@ -189,6 +189,10 @@ data class PermintaanUbahPenawaran(val versiData: Int, val isi: IsiPenawaran)
 @Serializable
 data class PermintaanTanpaIsi(val kunciIdempotensi: String)
 
+/** Isi `POST /api/v1/penawaran/{id}/tautan-baru`: alasan mencabut tautan lama (5–300 huruf, TASK-033). */
+@Serializable
+data class PermintaanTautanBaru(val kunciIdempotensi: String, val alasan: String)
+
 @Serializable
 data class BarisPenawaran(
     val id: String,
@@ -304,6 +308,9 @@ interface PenawaranRepository {
     suspend fun kirim(id: String, permintaan: PermintaanTanpaIsi): HasilData<ResponsPenawaran>
 
     suspend fun versiBaru(id: String, permintaan: PermintaanTanpaIsi): HasilData<ResponsPenawaran>
+
+    /** Cabut tautan pelanggan aktif lalu buat yang baru (TASK-033). */
+    suspend fun tautanBaru(id: String, permintaan: PermintaanTautanBaru): HasilData<ResponsPenawaran>
 }
 
 /** Endpoint penawaran untuk Retrofit. */
@@ -328,6 +335,9 @@ interface LayananPenawaranApi {
 
     @POST("api/v1/penawaran/{id}/versi-baru")
     suspend fun versiBaru(@Path("id") id: String, @Body permintaan: PermintaanTanpaIsi): Response<ResponsPenawaran>
+
+    @POST("api/v1/penawaran/{id}/tautan-baru")
+    suspend fun tautanBaru(@Path("id") id: String, @Body permintaan: PermintaanTautanBaru): Response<ResponsPenawaran>
 }
 
 class ApiPenawaranRepository(private val api: LayananPenawaranApi) : PenawaranRepository {
@@ -346,4 +356,7 @@ class ApiPenawaranRepository(private val api: LayananPenawaranApi) : PenawaranRe
 
     override suspend fun versiBaru(id: String, permintaan: PermintaanTanpaIsi) =
         panggilApi { api.versiBaru(id, permintaan) }
+
+    override suspend fun tautanBaru(id: String, permintaan: PermintaanTautanBaru) =
+        panggilApi { api.tautanBaru(id, permintaan) }
 }

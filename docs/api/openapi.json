@@ -56,6 +56,9 @@
     },
     {
       "name": "penawaran"
+    },
+    {
+      "name": "tautan-penawaran"
     }
   ],
   "paths": {
@@ -55817,7 +55820,7 @@
                           }
                         ],
                         "tautan": {
-                          "url": "https://desainajadulu.com/p/DEMO7Kq2xR",
+                          "url": "https://desainajadulu.com/p/DEMO7Kq2xRtUaVbWcXdYe0",
                           "dibuatPada": "2026-12-14T11:25:00+07:00"
                         },
                         "bolehDikirim": false,
@@ -56841,6 +56844,2392 @@
                   "kunciIdempotensi"
                 ],
                 "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/penawaran/{id}/tautan-baru": {
+      "post": {
+        "operationId": "tautanBaruPenawaran",
+        "summary": "Cabut tautan pelanggan lama dan buat tautan baru",
+        "tags": [
+          "penawaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "Tautan baru dibuat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "penawaran": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "versiData": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "DRAF",
+                            "MENUNGGU_PERSETUJUAN_INTERNAL",
+                            "TERKIRIM",
+                            "DISETUJUI",
+                            "DITOLAK",
+                            "KEDALUWARSA"
+                          ]
+                        },
+                        "inquiry": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "namaUsaha": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama",
+                            "namaUsaha"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "baris": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "itemInquiryId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "kodeProduk": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idVarian": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "spesifikasi": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "ukuran": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lebarCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      },
+                                      "tinggiCm": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "lebarCm",
+                                      "tinggiCm"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jumlah": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "hargaSatuanRp": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "subtotalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "sumberHarga": {
+                                "type": "string",
+                                "enum": [
+                                  "KATALOG",
+                                  "MANUAL"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "itemInquiryId",
+                              "jalur",
+                              "kodeProduk",
+                              "idVarian",
+                              "deskripsi",
+                              "spesifikasi",
+                              "ukuran",
+                              "jumlah",
+                              "satuan",
+                              "hargaSatuanRp",
+                              "subtotalRp",
+                              "sumberHarga"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "biayaTambahan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 150
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "deskripsi",
+                              "nominalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "subtotalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "diskon": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "jenis": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOMINAL",
+                                    "PERSEN"
+                                  ]
+                                },
+                                "nilaiBp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10000
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "nominalRp": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                },
+                                "alasan": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "jenis",
+                                "nilaiBp",
+                                "nominalRp",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "totalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "termin": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "urutan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "persenBp": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "syarat": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "wajibFotoBukti": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "urutan",
+                              "nama",
+                              "persenBp",
+                              "nominalRp",
+                              "syarat",
+                              "wajibFotoBukti"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "berlakuSampai": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "ketentuan": {
+                          "type": "object",
+                          "properties": {
+                            "estimasiPengerjaan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "jatahRevisi": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 20
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "pengecualian": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "garansi": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "ketentuanPembatalan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "estimasiPengerjaan",
+                            "jatahRevisi",
+                            "pengecualian",
+                            "garansi",
+                            "ketentuanPembatalan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "catatan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "persetujuan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "DISKON",
+                                  "PERUBAHAN_HARGA"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "MENUNGGU",
+                                  "DISETUJUI",
+                                  "DITOLAK"
+                                ]
+                              },
+                              "menungguPeran": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "MANAGER",
+                                      "OWNER"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "alasanDitolak": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nomor",
+                              "jenis",
+                              "status",
+                              "menungguPeran",
+                              "alasanDitolak"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "tautan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "dibuatPada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "url",
+                                "dibuatPada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "bolehDikirim": {
+                          "type": "boolean"
+                        },
+                        "alasanTidakBisaDikirim": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "diubahPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "versi",
+                        "versiData",
+                        "status",
+                        "inquiry",
+                        "pelanggan",
+                        "baris",
+                        "biayaTambahan",
+                        "subtotalRp",
+                        "diskon",
+                        "totalRp",
+                        "termin",
+                        "berlakuSampai",
+                        "ketentuan",
+                        "catatan",
+                        "persetujuan",
+                        "tautan",
+                        "bolehDikirim",
+                        "alasanTidakBisaDikirim",
+                        "dibuatPada",
+                        "diubahPada"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "penawaran"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "penawaran": {
+                        "id": "pnw-contoh-12",
+                        "nomor": "PNW-2026-0012",
+                        "versi": 1,
+                        "versiData": 3,
+                        "status": "TERKIRIM",
+                        "inquiry": {
+                          "id": "inq-contoh-01",
+                          "nomor": "INQ-2026-0031"
+                        },
+                        "pelanggan": {
+                          "id": "plg-contoh-01",
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "baris": [
+                          {
+                            "id": "brs-contoh-01",
+                            "itemInquiryId": "itm-contoh-01",
+                            "jalur": "PROYEK",
+                            "kodeProduk": "W05",
+                            "idVarian": "W05-V1",
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "hargaSatuanRp": 2500000,
+                            "subtotalRp": 5000000,
+                            "sumberHarga": "MANUAL"
+                          },
+                          {
+                            "id": "brs-contoh-02",
+                            "itemInquiryId": "itm-contoh-02",
+                            "jalur": "PROYEK",
+                            "kodeProduk": null,
+                            "idVarian": null,
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "spesifikasi": null,
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "hargaSatuanRp": 150000,
+                            "subtotalRp": 1800000,
+                            "sumberHarga": "MANUAL"
+                          },
+                          {
+                            "id": "brs-contoh-03",
+                            "itemInquiryId": "itm-contoh-03",
+                            "jalur": "CETAK",
+                            "kodeProduk": "P12",
+                            "idVarian": "P12-V1",
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "spesifikasi": "Finishing mata ayam (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 2,
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 125000,
+                            "subtotalRp": 250000,
+                            "sumberHarga": "MANUAL"
+                          }
+                        ],
+                        "biayaTambahan": [
+                          {
+                            "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+                            "nominalRp": 1000000
+                          }
+                        ],
+                        "subtotalRp": 8050000,
+                        "diskon": {
+                          "jenis": "NOMINAL",
+                          "nilaiBp": null,
+                          "nominalRp": 805000,
+                          "alasan": "Pelanggan langganan (DEMO)"
+                        },
+                        "totalRp": 7245000,
+                        "termin": [
+                          {
+                            "urutan": 1,
+                            "nama": "DP",
+                            "persenBp": 5000,
+                            "nominalRp": 3622500,
+                            "syarat": "Penawaran disetujui pelanggan",
+                            "wajibFotoBukti": false
+                          },
+                          {
+                            "urutan": 2,
+                            "nama": "Rangka selesai (DEMO)",
+                            "persenBp": 3000,
+                            "nominalRp": 2173500,
+                            "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)",
+                            "wajibFotoBukti": true
+                          },
+                          {
+                            "urutan": 3,
+                            "nama": "Pemasangan selesai (DEMO)",
+                            "persenBp": 2000,
+                            "nominalRp": 1449000,
+                            "syarat": "Terpasang dan menyala di lokasi (DEMO)",
+                            "wajibFotoBukti": true
+                          }
+                        ],
+                        "berlakuSampai": "2026-12-28",
+                        "ketentuan": {
+                          "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+                          "jatahRevisi": 2,
+                          "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+                          "garansi": "Garansi lampu 6 bulan (DEMO)",
+                          "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+                        },
+                        "catatan": null,
+                        "persetujuan": [
+                          {
+                            "id": "apv-contoh-07",
+                            "nomor": "APV-2026-0007",
+                            "jenis": "DISKON",
+                            "status": "DISETUJUI",
+                            "menungguPeran": null,
+                            "alasanDitolak": null
+                          }
+                        ],
+                        "tautan": {
+                          "url": "https://desainajadulu.com/p/DEMOb9Lm4QwZ2nHs8TfVk1",
+                          "dibuatPada": "2026-12-15T08:40:00+07:00"
+                        },
+                        "bolehDikirim": false,
+                        "alasanTidakBisaDikirim": "Penawaran sudah terkirim. Buat versi baru untuk mengubahnya.",
+                        "dibuatPada": "2026-12-14T10:05:00+07:00",
+                        "diubahPada": "2026-12-14T11:25:00+07:00"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "alasan": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "alasan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "7d0f3c1a-5b2e-4c8d-9a61-2f4e8b0c3d15",
+                    "alasan": "Tautan lama terkirim ke nomor yang salah (DEMO)."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tautan/{kode}/penawaran": {
+      "get": {
+        "operationId": "penawaranPelanggan",
+        "summary": "Penawaran untuk pelanggan lewat tautan berkode acak (publik, dibatasi lajunya)",
+        "tags": [
+          "tautan-penawaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "Penawaran tanpa data internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "penawaran": {
+                      "type": "object",
+                      "properties": {
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "MENUNGGU_KEPUTUSAN",
+                            "DISETUJUI",
+                            "DITOLAK",
+                            "KEDALUWARSA",
+                            "SEDANG_DIPERBARUI"
+                          ]
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "namaUsaha": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nama",
+                            "namaUsaha"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dikirimPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "berlakuSampai": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "baris": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "spesifikasi": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "ukuran": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lebarCm": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                      },
+                                      "tinggiCm": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                      }
+                                    },
+                                    "required": [
+                                      "lebarCm",
+                                      "tinggiCm"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jumlah": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "hargaSatuanRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "subtotalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "deskripsi",
+                              "spesifikasi",
+                              "ukuran",
+                              "jumlah",
+                              "satuan",
+                              "hargaSatuanRp",
+                              "subtotalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "biayaTambahan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "deskripsi",
+                              "nominalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "subtotalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "diskon": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "nilaiBp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10000
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "nominalRp": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "nilaiBp",
+                                "nominalRp"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "totalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "termin": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "urutan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "persenBp": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "syarat": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "urutan",
+                              "nama",
+                              "persenBp",
+                              "nominalRp",
+                              "syarat"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "ketentuan": {
+                          "type": "object",
+                          "properties": {
+                            "estimasiPengerjaan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "jatahRevisi": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "pengecualian": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "garansi": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "ketentuanPembatalan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "estimasiPengerjaan",
+                            "jatahRevisi",
+                            "pengecualian",
+                            "garansi",
+                            "ketentuanPembatalan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "catatan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "keputusan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "jenis": {
+                                  "type": "string",
+                                  "enum": [
+                                    "SETUJU",
+                                    "TOLAK"
+                                  ]
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "alasan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "jenis",
+                                "pada",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "bolehDiputuskan": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "nomor",
+                        "versi",
+                        "status",
+                        "pelanggan",
+                        "dikirimPada",
+                        "berlakuSampai",
+                        "baris",
+                        "biayaTambahan",
+                        "subtotalRp",
+                        "diskon",
+                        "totalRp",
+                        "termin",
+                        "ketentuan",
+                        "catatan",
+                        "keputusan",
+                        "bolehDiputuskan"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "penawaran"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "menunggu": {
+                    "value": {
+                      "penawaran": {
+                        "nomor": "PNW-2026-0012",
+                        "versi": 1,
+                        "status": "MENUNGGU_KEPUTUSAN",
+                        "pelanggan": {
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "dikirimPada": "2026-12-14T11:25:00+07:00",
+                        "berlakuSampai": "2026-12-28",
+                        "baris": [
+                          {
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "hargaSatuanRp": 2500000,
+                            "subtotalRp": 5000000
+                          },
+                          {
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "spesifikasi": null,
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "hargaSatuanRp": 150000,
+                            "subtotalRp": 1800000
+                          },
+                          {
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "spesifikasi": "Finishing mata ayam (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 2,
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 125000,
+                            "subtotalRp": 250000
+                          }
+                        ],
+                        "biayaTambahan": [
+                          {
+                            "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+                            "nominalRp": 1000000
+                          }
+                        ],
+                        "subtotalRp": 8050000,
+                        "diskon": {
+                          "nilaiBp": null,
+                          "nominalRp": 805000
+                        },
+                        "totalRp": 7245000,
+                        "termin": [
+                          {
+                            "urutan": 1,
+                            "nama": "DP",
+                            "persenBp": 5000,
+                            "nominalRp": 3622500,
+                            "syarat": "Penawaran disetujui pelanggan"
+                          },
+                          {
+                            "urutan": 2,
+                            "nama": "Rangka selesai (DEMO)",
+                            "persenBp": 3000,
+                            "nominalRp": 2173500,
+                            "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)"
+                          },
+                          {
+                            "urutan": 3,
+                            "nama": "Pemasangan selesai (DEMO)",
+                            "persenBp": 2000,
+                            "nominalRp": 1449000,
+                            "syarat": "Terpasang dan menyala di lokasi (DEMO)"
+                          }
+                        ],
+                        "ketentuan": {
+                          "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+                          "jatahRevisi": 2,
+                          "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+                          "garansi": "Garansi lampu 6 bulan (DEMO)",
+                          "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+                        },
+                        "catatan": null,
+                        "keputusan": null,
+                        "bolehDiputuskan": true
+                      }
+                    }
+                  },
+                  "ditolak": {
+                    "value": {
+                      "penawaran": {
+                        "nomor": "PNW-2026-0012",
+                        "versi": 1,
+                        "status": "DITOLAK",
+                        "pelanggan": {
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "dikirimPada": "2026-12-14T11:25:00+07:00",
+                        "berlakuSampai": "2026-12-28",
+                        "baris": [
+                          {
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "hargaSatuanRp": 2500000,
+                            "subtotalRp": 5000000
+                          },
+                          {
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "spesifikasi": null,
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "hargaSatuanRp": 150000,
+                            "subtotalRp": 1800000
+                          },
+                          {
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "spesifikasi": "Finishing mata ayam (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 2,
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 125000,
+                            "subtotalRp": 250000
+                          }
+                        ],
+                        "biayaTambahan": [
+                          {
+                            "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+                            "nominalRp": 1000000
+                          }
+                        ],
+                        "subtotalRp": 8050000,
+                        "diskon": {
+                          "nilaiBp": null,
+                          "nominalRp": 805000
+                        },
+                        "totalRp": 7245000,
+                        "termin": [
+                          {
+                            "urutan": 1,
+                            "nama": "DP",
+                            "persenBp": 5000,
+                            "nominalRp": 3622500,
+                            "syarat": "Penawaran disetujui pelanggan"
+                          },
+                          {
+                            "urutan": 2,
+                            "nama": "Rangka selesai (DEMO)",
+                            "persenBp": 3000,
+                            "nominalRp": 2173500,
+                            "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)"
+                          },
+                          {
+                            "urutan": 3,
+                            "nama": "Pemasangan selesai (DEMO)",
+                            "persenBp": 2000,
+                            "nominalRp": 1449000,
+                            "syarat": "Terpasang dan menyala di lokasi (DEMO)"
+                          }
+                        ],
+                        "ketentuan": {
+                          "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+                          "jatahRevisi": 2,
+                          "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+                          "garansi": "Garansi lampu 6 bulan (DEMO)",
+                          "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+                        },
+                        "catatan": null,
+                        "keputusan": {
+                          "jenis": "TOLAK",
+                          "pada": "2026-12-15T09:12:00+07:00",
+                          "alasan": "Anggaran belum cukup, mohon opsi tanpa huruf timbul (DEMO)."
+                        },
+                        "bolehDiputuskan": false
+                      }
+                    }
+                  },
+                  "sedang-diperbarui": {
+                    "value": {
+                      "penawaran": {
+                        "nomor": "PNW-2026-0012",
+                        "versi": 1,
+                        "status": "SEDANG_DIPERBARUI",
+                        "pelanggan": {
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "dikirimPada": "2026-12-14T11:25:00+07:00",
+                        "berlakuSampai": "2026-12-28",
+                        "baris": [
+                          {
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "hargaSatuanRp": 2500000,
+                            "subtotalRp": 5000000
+                          },
+                          {
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "spesifikasi": null,
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "hargaSatuanRp": 150000,
+                            "subtotalRp": 1800000
+                          },
+                          {
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "spesifikasi": "Finishing mata ayam (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 2,
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 125000,
+                            "subtotalRp": 250000
+                          }
+                        ],
+                        "biayaTambahan": [
+                          {
+                            "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+                            "nominalRp": 1000000
+                          }
+                        ],
+                        "subtotalRp": 8050000,
+                        "diskon": {
+                          "nilaiBp": null,
+                          "nominalRp": 805000
+                        },
+                        "totalRp": 7245000,
+                        "termin": [
+                          {
+                            "urutan": 1,
+                            "nama": "DP",
+                            "persenBp": 5000,
+                            "nominalRp": 3622500,
+                            "syarat": "Penawaran disetujui pelanggan"
+                          },
+                          {
+                            "urutan": 2,
+                            "nama": "Rangka selesai (DEMO)",
+                            "persenBp": 3000,
+                            "nominalRp": 2173500,
+                            "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)"
+                          },
+                          {
+                            "urutan": 3,
+                            "nama": "Pemasangan selesai (DEMO)",
+                            "persenBp": 2000,
+                            "nominalRp": 1449000,
+                            "syarat": "Terpasang dan menyala di lokasi (DEMO)"
+                          }
+                        ],
+                        "ketentuan": {
+                          "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+                          "jatahRevisi": 2,
+                          "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+                          "garansi": "Garansi lampu 6 bulan (DEMO)",
+                          "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+                        },
+                        "catatan": null,
+                        "keputusan": null,
+                        "bolehDiputuskan": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Tautan penawaran tidak ditemukan atau sudah diganti. Minta tautan baru lewat WhatsApp DAD."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "terlalu-banyak": {
+                    "value": {
+                      "kode": "TERLALU_BANYAK_PERMINTAAN",
+                      "pesan": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tautan/{kode}/penawaran/keputusan": {
+      "post": {
+        "operationId": "keputusanPenawaranPelanggan",
+        "summary": "Pelanggan menyetujui atau menolak versi penawaran yang dilihatnya",
+        "tags": [
+          "tautan-penawaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "Keputusan tercatat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "penawaran": {
+                      "type": "object",
+                      "properties": {
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "versi": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "MENUNGGU_KEPUTUSAN",
+                            "DISETUJUI",
+                            "DITOLAK",
+                            "KEDALUWARSA",
+                            "SEDANG_DIPERBARUI"
+                          ]
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "namaUsaha": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nama",
+                            "namaUsaha"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "dikirimPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "berlakuSampai": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "baris": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "spesifikasi": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "ukuran": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "lebarCm": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                      },
+                                      "tinggiCm": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                      }
+                                    },
+                                    "required": [
+                                      "lebarCm",
+                                      "tinggiCm"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "jumlah": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "satuan": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "hargaSatuanRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "subtotalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "deskripsi",
+                              "spesifikasi",
+                              "ukuran",
+                              "jumlah",
+                              "satuan",
+                              "hargaSatuanRp",
+                              "subtotalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "biayaTambahan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deskripsi": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "deskripsi",
+                              "nominalRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "subtotalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "diskon": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "nilaiBp": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10000
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "nominalRp": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "nilaiBp",
+                                "nominalRp"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "totalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "termin": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "urutan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "persenBp": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "syarat": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "urutan",
+                              "nama",
+                              "persenBp",
+                              "nominalRp",
+                              "syarat"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "ketentuan": {
+                          "type": "object",
+                          "properties": {
+                            "estimasiPengerjaan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "jatahRevisi": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "pengecualian": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "garansi": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "ketentuanPembatalan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "estimasiPengerjaan",
+                            "jatahRevisi",
+                            "pengecualian",
+                            "garansi",
+                            "ketentuanPembatalan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "catatan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "keputusan": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "jenis": {
+                                  "type": "string",
+                                  "enum": [
+                                    "SETUJU",
+                                    "TOLAK"
+                                  ]
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "alasan": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "jenis",
+                                "pada",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "bolehDiputuskan": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "nomor",
+                        "versi",
+                        "status",
+                        "pelanggan",
+                        "dikirimPada",
+                        "berlakuSampai",
+                        "baris",
+                        "biayaTambahan",
+                        "subtotalRp",
+                        "diskon",
+                        "totalRp",
+                        "termin",
+                        "ketentuan",
+                        "catatan",
+                        "keputusan",
+                        "bolehDiputuskan"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "penawaran"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "penawaran": {
+                        "nomor": "PNW-2026-0012",
+                        "versi": 1,
+                        "status": "DISETUJUI",
+                        "pelanggan": {
+                          "nama": "Sari Wulandari",
+                          "namaUsaha": "Kedai Kopi Sari"
+                        },
+                        "dikirimPada": "2026-12-14T11:25:00+07:00",
+                        "berlakuSampai": "2026-12-28",
+                        "baris": [
+                          {
+                            "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+                            "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 200,
+                              "tinggiCm": 80
+                            },
+                            "jumlah": 2,
+                            "satuan": "unit",
+                            "hargaSatuanRp": 2500000,
+                            "subtotalRp": 5000000
+                          },
+                          {
+                            "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+                            "spesifikasi": null,
+                            "ukuran": null,
+                            "jumlah": 12,
+                            "satuan": "huruf",
+                            "hargaSatuanRp": 150000,
+                            "subtotalRp": 1800000
+                          },
+                          {
+                            "deskripsi": "Spanduk flexi 280 g (DEMO)",
+                            "spesifikasi": "Finishing mata ayam (DEMO).",
+                            "ukuran": {
+                              "lebarCm": 300,
+                              "tinggiCm": 100
+                            },
+                            "jumlah": 2,
+                            "satuan": "pcs",
+                            "hargaSatuanRp": 125000,
+                            "subtotalRp": 250000
+                          }
+                        ],
+                        "biayaTambahan": [
+                          {
+                            "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+                            "nominalRp": 1000000
+                          }
+                        ],
+                        "subtotalRp": 8050000,
+                        "diskon": {
+                          "nilaiBp": null,
+                          "nominalRp": 805000
+                        },
+                        "totalRp": 7245000,
+                        "termin": [
+                          {
+                            "urutan": 1,
+                            "nama": "DP",
+                            "persenBp": 5000,
+                            "nominalRp": 3622500,
+                            "syarat": "Penawaran disetujui pelanggan"
+                          },
+                          {
+                            "urutan": 2,
+                            "nama": "Rangka selesai (DEMO)",
+                            "persenBp": 3000,
+                            "nominalRp": 2173500,
+                            "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)"
+                          },
+                          {
+                            "urutan": 3,
+                            "nama": "Pemasangan selesai (DEMO)",
+                            "persenBp": 2000,
+                            "nominalRp": 1449000,
+                            "syarat": "Terpasang dan menyala di lokasi (DEMO)"
+                          }
+                        ],
+                        "ketentuan": {
+                          "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+                          "jatahRevisi": 2,
+                          "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+                          "garansi": "Garansi lampu 6 bulan (DEMO)",
+                          "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+                        },
+                        "catatan": null,
+                        "keputusan": {
+                          "jenis": "SETUJU",
+                          "pada": "2026-12-15T09:12:00+07:00",
+                          "alasan": null
+                        },
+                        "bolehDiputuskan": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: PENAWARAN_BERUBAH, PENAWARAN_SUDAH_DIPUTUSKAN, PENAWARAN_KEDALUWARSA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "PENAWARAN_BERUBAH",
+                        "PENAWARAN_SUDAH_DIPUTUSKAN",
+                        "PENAWARAN_KEDALUWARSA"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berubah": {
+                    "value": {
+                      "kode": "PENAWARAN_BERUBAH",
+                      "pesan": "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru."
+                    }
+                  },
+                  "sudah-diputuskan": {
+                    "value": {
+                      "kode": "PENAWARAN_SUDAH_DIPUTUSKAN",
+                      "pesan": "Penawaran ini sudah Anda putuskan sebelumnya."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versi": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "keputusan": {
+                    "type": "string",
+                    "enum": [
+                      "SETUJU",
+                      "TOLAK"
+                    ]
+                  },
+                  "alasan": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 5,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "versi",
+                  "keputusan",
+                  "alasan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "versi": 1,
+                    "keputusan": "SETUJU",
+                    "alasan": null
+                  }
+                },
+                "tolak": {
+                  "value": {
+                    "versi": 1,
+                    "keputusan": "TOLAK",
+                    "alasan": "Anggaran belum cukup, mohon opsi tanpa huruf timbul (DEMO)."
+                  }
+                }
               }
             }
           }

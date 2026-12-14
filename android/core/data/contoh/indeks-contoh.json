@@ -1686,6 +1686,83 @@
           "status": 201,
           "berkas": "penawaran/versi-baru-berhasil.json"
         }
+      ],
+      "tautanBaruPenawaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/tautan-baru-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/tautan-baru-berhasil.json"
+        }
+      ]
+    },
+    "tautan-penawaran": {
+      "penawaranPelanggan": [
+        {
+          "nama": "menunggu",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "tautan-penawaran/penawaran-menunggu.json"
+        },
+        {
+          "nama": "ditolak",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "tautan-penawaran/penawaran-ditolak.json"
+        },
+        {
+          "nama": "sedang-diperbarui",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "tautan-penawaran/penawaran-sedang-diperbarui.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "tautan-penawaran/penawaran-tidak-ditemukan.json"
+        },
+        {
+          "nama": "terlalu-banyak",
+          "jenis": "galat",
+          "status": 429,
+          "berkas": "tautan-penawaran/penawaran-terlalu-banyak.json"
+        }
+      ],
+      "keputusanPenawaranPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "tautan-penawaran/keputusan-permintaan.json"
+        },
+        {
+          "nama": "tolak",
+          "jenis": "permintaan",
+          "berkas": "tautan-penawaran/keputusan-tolak-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "tautan-penawaran/keputusan-berhasil.json"
+        },
+        {
+          "nama": "berubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "tautan-penawaran/keputusan-berubah.json"
+        },
+        {
+          "nama": "sudah-diputuskan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "tautan-penawaran/keputusan-sudah-diputuskan.json"
+        }
       ]
     }
   }

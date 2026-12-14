@@ -661,7 +661,6 @@ export interface TabelVersiPenawaran extends KolomStandar {
   ketentuan_pembatalan: string | null;
   catatan: string | null;
   persetujuan_diskon_id: string | null;
-  kode_tautan: string | null;
   terkirim_pada: Waktu | null;
   terkirim_oleh: string | null;
   diingatkan_pada: Waktu | null;
@@ -715,6 +714,29 @@ export interface TabelTerminPenawaran {
   dibuat_oleh: string | null;
 }
 
+/** Tautan pelanggan berkode acak; disimpan hash dan salinan terenkripsi (migrasi 0030; TTS-01, TTS-06). */
+export interface TabelTautanPelanggan extends KolomStandar {
+  jenis: SekaliTulis<"PENAWARAN">;
+  penawaran_id: SekaliTulis<string | null>;
+  kode_hash: SekaliTulis<Buffer>;
+  kode_terenkripsi: SekaliTulis<Buffer | null>;
+  dicabut_pada: Waktu | null;
+  dicabut_oleh: string | null;
+  alasan_cabut: string | null;
+}
+
+/** Keputusan pelanggan atas satu versi penawaran; append-only (migrasi 0030; TTS-04). */
+export interface TabelKeputusanPenawaran {
+  id: Generated<string>;
+  versi_penawaran_id: string;
+  tautan_id: string;
+  keputusan: "SETUJU" | "TOLAK";
+  alasan: string | null;
+  alamat_ip: string;
+  perangkat: string | null;
+  dibuat_pada: WaktuBawaan;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -766,4 +788,6 @@ export interface Basisdata {
   item_penawaran: TabelItemPenawaran;
   biaya_penawaran: TabelBiayaPenawaran;
   termin_penawaran: TabelTerminPenawaran;
+  tautan_pelanggan: TabelTautanPelanggan;
+  keputusan_penawaran: TabelKeputusanPenawaran;
 }

@@ -10,7 +10,11 @@ import type { Basisdata } from "@/db/skema";
  */
 
 /** Kejadian di `docs/workflow-tim.md` bagian 7 yang sudah dipicu. Task berikutnya menambah jenisnya di sini. */
-export type JenisKejadian = "PERSETUJUAN_DIBUTUHKAN" | "SURVEI_DITUGASKAN" | "PENAWARAN_PERLU_TINDAK_LANJUT";
+export type JenisKejadian =
+  | "PERSETUJUAN_DIBUTUHKAN"
+  | "SURVEI_DITUGASKAN"
+  | "PENAWARAN_PERLU_TINDAK_LANJUT"
+  | "PENAWARAN_DIPUTUSKAN_PELANGGAN";
 
 export interface EntriKejadian {
   jenis: JenisKejadian;

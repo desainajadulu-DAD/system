@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import type { Kysely, Transaction } from "kysely";
 import type { z } from "zod";
 import type { Basisdata } from "@/db/skema";
@@ -15,6 +14,8 @@ import { ambilPengaturan } from "@/modul/pengaturan/baca";
 import { ajukanPersetujuan } from "@/modul/persetujuan/ajukan";
 import { pastikanDisetujui } from "@/modul/persetujuan/periksa";
 import { periksaKatalog } from "@/modul/penjualan/inquiry";
+import { buatTautanPenawaran, type TautanAktif } from "@/modul/tautan/kode";
+import { sisipkanTautanBaru } from "@/modul/tautan/penawaran";
 import { buatGalat, validasi } from "@/umum/galat";
 import { tanggalWib } from "@/umum/waktu";
 import { alasanTidakBisaDikirim, bacaPenawaran, POLA_UUID, statusEfektif, tidakDitemukan, type Penawaran } from "./baca";
@@ -408,6 +409,7 @@ export async function kirimPenawaran(
 ): Promise<{ penawaran: Penawaran }> {
   validasi(skemaPermintaanTanpaIsi, isiMentah);
   const sekarang = opsi.sekarang ?? new Date();
+  let tautanBaru: TautanAktif | null = null;
   await denganTransaksi(db, async (trx) => {
     const v = await kunciVersi(trx, id);
     if (v.status === "TERKIRIM") return;
@@ -421,7 +423,6 @@ export async function kirimPenawaran(
       .updateTable("versi_penawaran")
       .set((eb) => ({
         status: "TERKIRIM",
-        kode_tautan: randomBytes(12).toString("base64url"),
         terkirim_pada: sekarang,
         terkirim_oleh: pelaku.id,
         diubah_pada: sekarang,
@@ -430,6 +431,14 @@ export async function kirimPenawaran(
       }))
       .where("id", "=", id)
       .execute();
+    // Satu tautan per penawaran: versi baru memakai tautan yang sama (pelanggan selalu melihat versi terkirim terbaru).
+    const ada = await trx
+      .selectFrom("tautan_pelanggan")
+      .select("id")
+      .where("penawaran_id", "=", v.penawaran_id)
+      .where("dicabut_pada", "is", null)
+      .executeTakeFirst();
+    if (ada === undefined) tautanBaru = await buatTautanPenawaran(trx, v.penawaran_id, pelaku.id, sekarang);
     await catatAudit(trx, {
       pelakuId: pelaku.id,
       tindakan: "PENAWARAN_DIKIRIM",
@@ -439,7 +448,7 @@ export async function kirimPenawaran(
       perangkat: opsi.perangkat ?? null,
     });
   });
-  return bacaPenawaran(db, id, sekarang);
+  return sisipkanTautanBaru(await bacaPenawaran(db, id, sekarang), tautanBaru);
 }
 
 /** POST /api/v1/penawaran/{id}/versi-baru: salin versi terakhir yang sudah terkirim menjadi versi DRAF berikutnya. */
