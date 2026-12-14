@@ -202,6 +202,23 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Refund belum disetujui Owner. Transfer belum boleh dicatat.",
   },
+  // Invoice dan penomoran dokumen (TASK-035; BYR-01, BYR-02, BYR-03).
+  INVOICE_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Invoice ini baru saja diubah orang lain. Muat ulang lalu periksa lagi.",
+  },
+  INVOICE_SUDAH_ADA: {
+    status: 409,
+    pesan: "Termin ini sudah punya invoice yang belum dibatalkan. Buka invoice yang ada.",
+  },
+  INVOICE_TIDAK_BISA_TERBIT: {
+    status: 409,
+    pesan: "Invoice belum bisa diterbitkan. Lihat alasannya di detail invoice.",
+  },
+  INVOICE_TERKUNCI: {
+    status: 409,
+    pesan: "Status invoice saat ini tidak memungkinkan tindakan ini. Invoice terbit tidak bisa diubah.",
+  },
   BERKAS_TIDAK_DIDUKUNG: {
     status: 415,
     pesan: "Jenis berkas tidak didukung. Kirim foto JPG, PNG, atau WebP.",

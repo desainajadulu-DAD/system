@@ -2108,6 +2108,99 @@
           "berkas": "pembayaran/refund-bukti-berhasil.json"
         }
       ]
+    },
+    "invoice": {
+      "daftarInvoicePenawaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "invoice/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "invoice/akses-ditolak.json"
+        }
+      ],
+      "detailInvoice": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "invoice/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "invoice/tidak-ditemukan.json"
+        }
+      ],
+      "buatInvoice": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "invoice/buat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "invoice/buat-berhasil.json"
+        },
+        {
+          "nama": "sudah-ada",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "invoice/buat-sudah-ada.json"
+        }
+      ],
+      "terbitkanInvoice": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "invoice/terbit-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "invoice/terbit-berhasil.json"
+        },
+        {
+          "nama": "rekening-kosong",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "invoice/terbit-rekening-kosong.json"
+        }
+      ],
+      "voidInvoice": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "invoice/void-permintaan.json"
+        },
+        {
+          "nama": "menunggu",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "invoice/void-menunggu.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "invoice/void-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "invoice/void-belum-disetujui.json"
+        }
+      ]
     }
   }
 }
