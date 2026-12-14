@@ -16,12 +16,14 @@ import {
 import { MenuPonsel, Pratinjau } from "./Pratinjau";
 import s from "./landing.module.css";
 
-const url = "https://www.desainajadulu.com/";
+import { situs as url } from "./layanan/data";
+import { Pengukuran } from "./Pengukuran";
 const title = "Percetakan & Workshop Tebing Tinggi | Desain Aja Dulu";
 const description =
   "Gerobak custom, neon box, kemasan, aplikasi kasir dan toko online di Tebing Tinggi. Lihat contoh desain dan konsultasikan kebutuhan usaha Anda.";
 export const metadata: Metadata = {
   title,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   description,
   alternates: { canonical: url },
   icons: { icon: "/landing/dad.webp" },
@@ -65,9 +67,9 @@ const wa = (topik: string) =>
     "Halo Desain Aja Dulu, saya ingin konsultasi tentang " + topik + ".",
   );
 const layanan = [
-  ["Workshop", "studio-0", "#workshop"],
-  ["Printshop", "studio-1", "#printshop"],
-  ["Aplikasi Custom", "pos", "#aplikasi-custom"],
+  ["Workshop", "studio-0", "/layanan/workshop"],
+  ["Printshop", "studio-1", "/layanan/printshop"],
+  ["Aplikasi Custom", "pos", "/layanan/aplikasi-custom"],
 ];
 const karya = [
   ["Container Booth", "container-black-bar", "workshop"],
@@ -142,7 +144,7 @@ export default function Akar(): ReactNode {
         </div>
       </header>
       <main>
-        <section className={s.hero}>
+        <section className={s.hero} id="utama">
           <Image
             src="/landing/gerobak.webp"
             alt="Konsep gerobak kopi dengan kemasan senada"
@@ -183,7 +185,7 @@ export default function Akar(): ReactNode {
           <h2>Apa yang ingin Anda buat?</h2>
           <div className={s.grid}>
             {layanan.map(([nama, foto, href]) => (
-              <a key={nama} href={href}>
+              <Link key={nama} href={href}>
                 <div>
                   <Image
                     src={"/landing/" + foto + ".webp"}
@@ -195,7 +197,7 @@ export default function Akar(): ReactNode {
                 </div>
                 {nama}
                 <ArrowUpRight />
-              </a>
+              </Link>
             ))}
           </div>
         </section>
@@ -332,7 +334,7 @@ export default function Akar(): ReactNode {
             </div>
           </div>
         </section>
-        <section className={s.end}>
+        <section className={s.end} id="konsultasi">
           <div className={s.row}>
             <h2>Sudah punya ide?</h2>
             <Konsultasi />
@@ -357,6 +359,7 @@ export default function Akar(): ReactNode {
           <small>© Desain Aja Dulu</small>
         </div>
       </footer>
+      <Pengukuran layanan="beranda" />
     </div>
   );
 }

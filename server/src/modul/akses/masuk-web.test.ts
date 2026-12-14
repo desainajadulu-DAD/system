@@ -52,7 +52,7 @@ describe("jalur yang wajib sesi web", () => {
   });
 
   it("membiarkan halaman masuk, toko, tautan status, API, dan berkas statis", () => {
-    for (const jalur of ["/", "/masuk", "/toko", "/toko/produk/P01", "/s/ABC123", "/api/v1/sesi", "/_next/static/a.js", "/favicon.ico"]) {
+    for (const jalur of ["/", "/layanan/workshop", "/masuk", "/toko", "/toko/produk/P01", "/s/ABC123", "/api/v1/sesi", "/_next/static/a.js", "/favicon.ico"]) {
       expect(perluSesiWeb(jalur), jalur).toBe(false);
     }
   });

@@ -21,7 +21,7 @@ export function tujuanSetelahMasuk(lanjut: string | string[] | undefined): strin
 }
 
 /** Jalur yang tidak butuh sesi web manajemen: halaman masuk, toko online, tautan status pesanan, dan API. */
-const JALUR_PUBLIK = ["/masuk", "/toko", "/s", "/api", "/_next"];
+const JALUR_PUBLIK = ["/layanan", "/masuk", "/toko", "/s", "/api", "/_next"];
 
 /**
  * Apakah jalur ini bagian web manajemen yang wajib sesi login. API punya penjaganya sendiri (`endpoint`),
