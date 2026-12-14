@@ -1,0 +1,362 @@
+import { randomUUID } from "node:crypto";
+import { sql } from "kysely";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET as getIndikator } from "@/app/api/v1/kasir/indikator/route";
+import { GET as getProduk } from "@/app/api/v1/kasir/produk/route";
+import { GET as getSesiAktif } from "@/app/api/v1/kasir/sesi-aktif/route";
+import { POST as postBuka } from "@/app/api/v1/kasir/sesi/route";
+import { POST as postTutup } from "@/app/api/v1/kasir/sesi/[id]/tutup/route";
+import { POST as postVerifikasi } from "@/app/api/v1/kasir/sesi/[id]/verifikasi/route";
+import { POST as postTransaksi } from "@/app/api/v1/kasir/transaksi/route";
+import { denganTransaksi } from "@/db/transaksi";
+import {
+  skemaResponsIndikator,
+  skemaResponsProdukKasir,
+  skemaResponsSesi,
+  skemaResponsSesiAktif,
+  skemaResponsTransaksi,
+  type SesiKasir,
+} from "@/kontrak/kasir/kontrak";
+import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
+import { buatSesi } from "@/modul/akses/sesi";
+import { bacaProduk } from "@/modul/master/produk";
+import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, urutanAuditTerakhir } from "../bantuan";
+
+/**
+ * TASK-070: kasir di server (F-070; KSR-01, KSR-02, KSR-03, KSR-05, KSR-06; U04 dan U14 tingkat server).
+ * PERHATIAN: semua harga di berkas ini angka uji fiktif untuk memeriksa alur, bukan harga DAD.
+ */
+
+const bersama = vi.hoisted((): { db: unknown } => ({ db: null }));
+vi.mock("next/server", () => ({ connection: () => Promise.resolve() }));
+vi.mock("@/db/koneksi", async (asli) => ({
+  ...(await asli<object>()),
+  ambilDb: () => bersama.db,
+}));
+vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+
+const dbMigrasi = buatDbMigrasiTes();
+const db = buatDbAplikasiTes();
+bersama.db = db;
+const token = new Map<string, string>();
+const idAkun = new Map<string, string>();
+
+/** Harga uji fiktif: P06 rata, P10 rata dengan MOQ 2, P09 berjenjang (tidak tampil di kasir), P01 bukan produk kasir. */
+async function siapkanProdukUji(ownerId: string): Promise<void> {
+  const aktifkan = async (kode: string, bolehKasir: boolean, moq: number | null, kelipatan: number | null) => {
+    await sql`UPDATE produk SET status = 'AKTIF', boleh_kasir = ${bolehKasir} WHERE kode = ${kode}`.execute(dbMigrasi);
+    await sql`UPDATE varian_produk SET moq = ${moq}, kelipatan = ${kelipatan} WHERE kode = ${`${kode}-V1`}`.execute(dbMigrasi);
+  };
+  await aktifkan("P06", true, null, null);
+  await aktifkan("P10", true, 2, 1);
+  await aktifkan("P09", true, null, null);
+  await aktifkan("P01", false, null, null);
+  const harga = async (kode: string, tingkat: [number, number | null, number][]) => {
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO daftar_harga (kode, produk_id, nomor, status, berlaku_mulai, alasan, diajukan_oleh, diajukan_pada,
+        langsung_owner, diputuskan_oleh, diputuskan_pada)
+      SELECT ${`HRG-${kode}-1`}, id, 1, 'DISETUJUI', DATE '2026-01-01', 'Harga uji fiktif', ${ownerId}, now(), true, ${ownerId}, now()
+      FROM produk WHERE kode = ${kode} RETURNING id`.execute(dbMigrasi);
+    for (const [min, maks, rp] of tingkat) {
+      await sql`INSERT INTO item_daftar_harga (daftar_harga_id, varian_produk_id, jumlah_min, jumlah_maks, harga_rp)
+                SELECT ${rows[0].id}, id, ${min}, ${maks}, ${rp} FROM varian_produk WHERE kode = ${`${kode}-V1`}`.execute(dbMigrasi);
+    }
+  };
+  await harga("P06", [[1, null, 75_000]]);
+  await harga("P10", [[1, null, 12_000]]);
+  await harga("P09", [[1, 99, 3_000], [100, null, 2_000]]);
+  await harga("P01", [[1, null, 5_000]]);
+}
+
+beforeAll(async () => {
+  await kosongkanDataAkses(dbMigrasi);
+  const owner = await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: "081200000001", kataSandi: "sandi-owner-uji-1" });
+  idAkun.set("OWNER", owner.id);
+  token.set("OWNER", (await denganTransaksi(db, (trx) => buatSesi(trx, owner.id, "HP Uji"))).token);
+  let nomor = 70;
+  for (const peran of ["MANAGER", "ADMIN", "DESAINER"]) {
+    nomor += 1;
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO pengguna (nama, nomor_hp, kata_sandi_hash, dibuat_oleh)
+      VALUES (${`Uji ${peran}`}, ${`0812000000${String(nomor)}`}, '$argon2id$v=19$m=19456,t=2,p=1$YQ$YQ', ${owner.id})
+      RETURNING id`.execute(db);
+    await sql`INSERT INTO peran_pengguna (pengguna_id, peran_id, dibuat_oleh)
+              SELECT ${rows[0].id}, id, ${owner.id} FROM peran WHERE kode = ${peran}`.execute(db);
+    idAkun.set(peran, rows[0].id);
+    token.set(peran, (await denganTransaksi(db, (trx) => buatSesi(trx, rows[0].id, "HP Uji"))).token);
+  }
+  await siapkanProdukUji(owner.id);
+});
+
+beforeEach(async () => {
+  await sql`TRUNCATE pembayaran, item_pesanan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
+});
+
+afterAll(async () => {
+  await kosongkanDataAkses(dbMigrasi);
+  await db.destroy();
+  await dbMigrasi.destroy();
+});
+
+function minta(peran: string, jalur: string, metode = "GET", isi?: unknown): Request {
+  return new Request(`http://localhost/api/v1/kasir${jalur}`, {
+    method: metode,
+    headers: { Authorization: `Bearer ${token.get(peran) ?? ""}`, "Content-Type": "application/json" },
+    body: isi === undefined ? undefined : JSON.stringify(isi),
+  });
+}
+const konteks = (id: string) => ({ params: Promise.resolve({ id }) });
+
+async function galat(res: Response): Promise<{ status: number; kode: string; pesan: string }> {
+  const isi = (await res.json()) as { kode: string; pesan: string };
+  return { status: res.status, kode: isi.kode, pesan: isi.pesan };
+}
+
+const buka = (peran = "ADMIN", saldoAwalRp = 200_000, kunci = randomUUID()) =>
+  postBuka(minta(peran, "/sesi", "POST", { kunciIdempotensi: kunci, saldoAwalRp }));
+
+async function bukaSah(peran = "ADMIN", saldoAwalRp = 200_000): Promise<SesiKasir> {
+  const res = await buka(peran, saldoAwalRp);
+  expect(res.status).toBe(201);
+  return skemaResponsSesi.parse(await res.json()).sesi;
+}
+
+type Baris = { kodeProduk: string; jumlah: number }[];
+const BELANJA: Baris = [
+  { kodeProduk: "P06-V1", jumlah: 1 },
+  { kodeProduk: "P10-V1", jumlah: 2 },
+];
+
+const transaksi = (sesiId: string, opsi: { baris?: Baris; metode?: string; diterimaRp?: number | null; peran?: string; kunci?: string } = {}) =>
+  postTransaksi(
+    minta(opsi.peran ?? "ADMIN", "/transaksi", "POST", {
+      kunciIdempotensi: opsi.kunci ?? randomUUID(),
+      sesiId,
+      baris: opsi.baris ?? BELANJA,
+      metode: opsi.metode ?? "TUNAI",
+      diterimaRp: opsi.diterimaRp === undefined ? 100_000 : opsi.diterimaRp,
+    }),
+  );
+
+const tutup = (sesiId: string, pecahan: { pecahanRp: number; jumlah: number }[], alasanSelisih: string | null = null, peran = "ADMIN") =>
+  postTutup(
+    minta(peran, `/sesi/${sesiId}/tutup`, "POST", {
+      kunciIdempotensi: randomUUID(),
+      rincianPecahan: pecahan,
+      uangFisikRp: pecahan.reduce((j, p) => j + p.pecahanRp * p.jumlah, 0),
+      alasanSelisih,
+    }),
+    konteks(sesiId),
+  );
+
+const verifikasi = (sesiId: string, peran = "MANAGER", catatan: string | null = null) =>
+  postVerifikasi(minta(peran, `/sesi/${sesiId}/verifikasi`, "POST", { catatan }), konteks(sesiId));
+
+describe("daftar produk kasir (KSR-02, KSR-03)", () => {
+  it("hanya varian aktif boleh kasir dengan satu harga rata yang berlaku", async () => {
+    const res = await getProduk(minta("ADMIN", "/produk"));
+    expect(res.status).toBe(200);
+    const { produk } = skemaResponsProdukKasir.parse(await res.json());
+    expect(produk.map((p) => p.kode)).toEqual(["P06-V1", "P10-V1"]);
+    expect(produk[0]).toMatchObject({ nama: "Stempel", satuan: "pcs", hargaRp: 75_000, moq: 1, kelipatan: null });
+    expect(produk[1]).toMatchObject({ satuan: "lembar", hargaRp: 12_000, moq: 2, kelipatan: 1 });
+  });
+
+  it("Manager boleh melihat; Desainer ditolak", async () => {
+    expect((await getProduk(minta("MANAGER", "/produk"))).status).toBe(200);
+    expect((await galat(await getProduk(minta("DESAINER", "/produk")))).kode).toBe("AKSES_DITOLAK");
+  });
+});
+
+describe("buka kasir (KSR-01)", () => {
+  it("membuka sesi bernomor dan sesi aktif hanya milik kasirnya", async () => {
+    const penanda = await urutanAuditTerakhir(db);
+    const sesi = await bukaSah();
+    expect(sesi).toMatchObject({ status: "DIBUKA", saldoAwalRp: 200_000, penutupan: null, verifikasi: null });
+    expect(sesi.nomor).toMatch(/^KSR-\d{4}-0001$/);
+    expect(sesi.ringkasan).toEqual({ jumlahTransaksi: 0, tunaiMasukRp: 0, nonTunaiMenungguRp: 0, seharusnyaDiLaciRp: 200_000 });
+    expect(skemaResponsSesiAktif.parse(await (await getSesiAktif(minta("ADMIN", "/sesi-aktif"))).json()).sesi?.id).toBe(sesi.id);
+    expect(skemaResponsSesiAktif.parse(await (await getSesiAktif(minta("OWNER", "/sesi-aktif"))).json()).sesi).toBeNull();
+    expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DIBUKA"]);
+  });
+
+  it("satu laci: sesi kedua ditolak; kirim ulang kunci yang sama mendapat sesi yang sama", async () => {
+    const kunci = randomUUID();
+    const pertama = skemaResponsSesi.parse(await (await buka("ADMIN", 200_000, kunci)).json()).sesi;
+    const ulang = await buka("ADMIN", 200_000, kunci);
+    expect(ulang.status).toBe(201);
+    expect(skemaResponsSesi.parse(await ulang.json()).sesi.id).toBe(pertama.id);
+    expect(await galat(await buka("ADMIN"))).toMatchObject({ status: 409, kode: "KASIR_SUDAH_DIBUKA" });
+    expect(await galat(await buka("OWNER"))).toMatchObject({ status: 409, kode: "KASIR_SUDAH_DIBUKA" });
+  });
+
+  it("Manager tidak membuka kasir (KSR LIHAT dan SETUJUI saja)", async () => {
+    expect((await galat(await buka("MANAGER"))).kode).toBe("AKSES_DITOLAK");
+  });
+});
+
+describe("transaksi kasir (KSR-02, U04)", () => {
+  it("tunai: harga dari server, salinan nama dan harga, kembalian, LUNAS", async () => {
+    const sesi = await bukaSah();
+    const penanda = await urutanAuditTerakhir(db);
+    const res = await transaksi(sesi.id);
+    expect(res.status).toBe(201);
+    const t = skemaResponsTransaksi.parse(await res.json()).transaksi;
+    expect(t).toMatchObject({ sesiId: sesi.id, totalRp: 99_000, diterimaRp: 100_000, kembalianRp: 1_000, status: "LUNAS", metode: "TUNAI" });
+    expect(t.nomor).toMatch(/^PSN-\d{4}-00001$/);
+    expect(t.baris[0]).toEqual({
+      kodeProduk: "P06-V1",
+      nama: "Stempel",
+      varian: t.baris[0].varian,
+      satuan: "pcs",
+      hargaSatuanRp: 75_000,
+      jumlah: 1,
+      subtotalRp: 75_000,
+    });
+    expect(t.kasir.id).toBe(idAkun.get("ADMIN"));
+    expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["TRANSAKSI_KASIR_DICATAT"]);
+    // Produk yang sudah terjual hanya bisa dinonaktifkan (MST-09).
+    expect((await bacaProduk(db, "P06"))[0].produk.terpakaiTransaksi).toBe(true);
+    expect((await bacaProduk(db, "P09"))[0].produk.terpakaiTransaksi).toBe(false);
+  });
+
+  it("kirim ulang dengan kunci yang sama tidak mencatat dua kali", async () => {
+    const sesi = await bukaSah();
+    const kunci = randomUUID();
+    const a = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { kunci })).json()).transaksi;
+    const b = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { kunci })).json()).transaksi;
+    expect(b.id).toBe(a.id);
+    const { rows } = await sql<{ n: string }>`SELECT count(*) AS n FROM pembayaran`.execute(db);
+    expect(rows[0].n).toBe("1");
+  });
+
+  it("QRIS menunggu verifikasi mutasi, tanpa uang diterima", async () => {
+    const sesi = await bukaSah();
+    const t = skemaResponsTransaksi.parse(await (await transaksi(sesi.id, { metode: "QRIS", diterimaRp: null })).json()).transaksi;
+    expect(t).toMatchObject({ status: "MENUNGGU_VERIFIKASI", diterimaRp: null, kembalianRp: null, totalRp: 99_000 });
+  });
+
+  it("uang kurang, di bawah MOQ, dan produk bukan kasir ditolak", async () => {
+    const sesi = await bukaSah();
+    expect(await galat(await transaksi(sesi.id, { diterimaRp: 90_000 }))).toEqual({
+      status: 400,
+      kode: "VALIDASI_GAGAL",
+      pesan: "Uang diterima kurang Rp 9.000.",
+    });
+    const moq = await galat(await transaksi(sesi.id, { baris: [{ kodeProduk: "P10-V1", jumlah: 1 }] }));
+    expect(moq).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
+    expect(moq.pesan).toContain("minimal");
+    for (const kodeProduk of ["P09-V1", "P01-V1", "TIDAK-ADA"]) {
+      expect(await galat(await transaksi(sesi.id, { baris: [{ kodeProduk, jumlah: 1 }] }))).toMatchObject({
+        status: 404,
+        kode: "TIDAK_DITEMUKAN",
+      });
+    }
+    const { rows } = await sql<{ n: string }>`SELECT count(*) AS n FROM pesanan`.execute(db);
+    expect(rows[0].n).toBe("0");
+  });
+
+  it("ditolak sebelum kasir dibuka, di sesi orang lain, dan setelah ditutup", async () => {
+    expect((await galat(await transaksi(randomUUID()))).kode).toBe("KASIR_BELUM_DIBUKA");
+    expect((await galat(await transaksi("bukan-uuid"))).kode).toBe("KASIR_BELUM_DIBUKA");
+    const sesi = await bukaSah();
+    expect((await galat(await transaksi(sesi.id, { peran: "OWNER" }))).kode).toBe("AKSES_DITOLAK");
+    expect((await tutup(sesi.id, [{ pecahanRp: 100_000, jumlah: 2 }])).status).toBe(200);
+    expect(await galat(await transaksi(sesi.id))).toMatchObject({ status: 409, kode: "SESI_KASIR_SUDAH_DITUTUP" });
+  });
+
+  it("transaksi bersamaan mendapat nomor berurutan tanpa ganda", async () => {
+    const sesi = await bukaSah();
+    const hasil = await Promise.all(Array.from({ length: 5 }, () => transaksi(sesi.id)));
+    const nomor = await Promise.all(hasil.map(async (r) => skemaResponsTransaksi.parse(await r.json()).transaksi.nomor));
+    expect(new Set(nomor).size).toBe(5);
+    expect(nomor.map((n) => Number(n.slice(-5))).sort()).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe("tutup dan verifikasi kasir (KSR-06, U14)", () => {
+  async function sesiBerisi(): Promise<SesiKasir> {
+    const sesi = await bukaSah();
+    await transaksi(sesi.id); // tunai 99.000
+    await transaksi(sesi.id, { metode: "QRIS", diterimaRp: null }); // QRIS 99.000
+    return sesi;
+  }
+  // Seharusnya di laci 200.000 + 99.000 = 299.000; pecahan ini 298.000 (kurang 1.000).
+  const KURANG_SERIBU = [
+    { pecahanRp: 100_000, jumlah: 2 },
+    { pecahanRp: 50_000, jumlah: 1 },
+    { pecahanRp: 20_000, jumlah: 2 },
+    { pecahanRp: 5_000, jumlah: 1 },
+    { pecahanRp: 2_000, jumlah: 1 },
+    { pecahanRp: 1_000, jumlah: 1 },
+  ];
+
+  it("selisih wajib beralasan; tercatat dengan ringkasan dan terkunci setelah ditutup", async () => {
+    const sesi = await sesiBerisi();
+    expect(await galat(await tutup(sesi.id, KURANG_SERIBU))).toEqual({
+      status: 400,
+      kode: "VALIDASI_GAGAL",
+      pesan: "Alasan selisih wajib diisi karena hasil hitung kurang Rp 1.000.",
+    });
+    const penanda = await urutanAuditTerakhir(db);
+    const res = await tutup(sesi.id, KURANG_SERIBU, "Kembalian terlebih Rp 1.000.");
+    expect(res.status).toBe(200);
+    const ditutup = skemaResponsSesi.parse(await res.json()).sesi;
+    expect(ditutup.status).toBe("DITUTUP");
+    expect(ditutup.ringkasan).toEqual({ jumlahTransaksi: 2, tunaiMasukRp: 99_000, nonTunaiMenungguRp: 99_000, seharusnyaDiLaciRp: 299_000 });
+    expect(ditutup.penutupan).toMatchObject({ uangFisikRp: 298_000, selisihRp: -1_000, alasanSelisih: "Kembalian terlebih Rp 1.000." });
+    expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DITUTUP"]);
+    expect((await galat(await tutup(sesi.id, KURANG_SERIBU, "Ulang"))).kode).toBe("SESI_KASIR_SUDAH_DITUTUP");
+    expect(skemaResponsSesiAktif.parse(await (await getSesiAktif(minta("ADMIN", "/sesi-aktif"))).json()).sesi).toBeNull();
+  });
+
+  it("tanpa selisih tidak butuh alasan; sesi lain tidak bisa ditutup orang lain", async () => {
+    const sesi = await bukaSah();
+    expect((await galat(await tutup(sesi.id, [{ pecahanRp: 100_000, jumlah: 2 }], null, "OWNER"))).kode).toBe("AKSES_DITOLAK");
+    const res = await tutup(sesi.id, [{ pecahanRp: 100_000, jumlah: 2 }]);
+    expect(skemaResponsSesi.parse(await res.json()).sesi.penutupan).toMatchObject({ selisihRp: 0, alasanSelisih: null });
+    expect((await galat(await tutup(randomUUID(), []))).kode).toBe("TIDAK_DITEMUKAN");
+  });
+
+  it("Manager memverifikasi; tunai sesi ikut terverifikasi, QRIS tetap menunggu mutasi", async () => {
+    const sesi = await sesiBerisi();
+    expect((await galat(await verifikasi(sesi.id))).kode).toBe("VALIDASI_GAGAL"); // belum ditutup
+    await tutup(sesi.id, KURANG_SERIBU, "Kembalian terlebih Rp 1.000.");
+    expect((await galat(await verifikasi(sesi.id, "ADMIN"))).kode).toBe("AKSES_DITOLAK");
+    const penanda = await urutanAuditTerakhir(db);
+    const res = await verifikasi(sesi.id, "MANAGER", "Selisih sesuai struk.");
+    expect(res.status).toBe(200);
+    const s = skemaResponsSesi.parse(await res.json()).sesi;
+    expect(s.status).toBe("TERVERIFIKASI");
+    expect(s.verifikasi).toMatchObject({ oleh: { id: idAkun.get("MANAGER") }, catatan: "Selisih sesuai struk." });
+    expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DIVERIFIKASI"]);
+    const { rows } = await sql<{ metode: string; status: string; diverifikasi_oleh: string | null }>`
+      SELECT metode, status, diverifikasi_oleh FROM pembayaran ORDER BY metode`.execute(db);
+    expect(rows).toEqual([
+      { metode: "QRIS", status: "MENUNGGU_VERIFIKASI", diverifikasi_oleh: null },
+      { metode: "TUNAI", status: "TERVERIFIKASI", diverifikasi_oleh: idAkun.get("MANAGER") },
+    ]);
+    // Kirim ulang oleh pemverifikasi yang sama dijawab sesi yang sama; orang lain ditolak.
+    expect((await verifikasi(sesi.id, "MANAGER", "Selisih sesuai struk.")).status).toBe(200);
+    expect((await galat(await verifikasi(sesi.id, "OWNER"))).kode).toBe("VALIDASI_GAGAL");
+  });
+
+  it("kasir tidak memverifikasi tutup kasirnya sendiri", async () => {
+    const sesi = await bukaSah("OWNER");
+    await tutup(sesi.id, [{ pecahanRp: 100_000, jumlah: 2 }], null, "OWNER");
+    expect(await galat(await verifikasi(sesi.id, "OWNER"))).toEqual({
+      status: 403,
+      kode: "TIDAK_BOLEH_MENYETUJUI_SENDIRI",
+      pesan: "Tutup kasir harus diverifikasi orang lain, bukan pencatatnya.",
+    });
+  });
+});
+
+describe("indikator kasir (KSR-05)", () => {
+  it("bentuk kontrak; pesanan cepat yang sudah diserahkan tidak dihitung siap diambil", async () => {
+    const sesi = await bukaSah();
+    await transaksi(sesi.id);
+    const res = await getIndikator(minta("ADMIN", "/indikator"));
+    expect(skemaResponsIndikator.parse(await res.json()).indikator).toEqual({ siapDiambil: 0, jatuhTempoHariIni: 0, pesananSiap: [] });
+  });
+});

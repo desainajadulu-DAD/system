@@ -1,0 +1,590 @@
+import { sql, type Kysely, type Transaction } from "kysely";
+import type { Basisdata } from "@/db/skema";
+import { denganTransaksi } from "@/db/transaksi";
+import { ribuan } from "@/komponen/format-rupiah";
+import {
+  skemaPermintaanBukaKasir,
+  skemaPermintaanTransaksiKasir,
+  skemaPermintaanTutupKasir,
+  skemaPermintaanVerifikasiTutupKasir,
+  skemaSesiKasir,
+  skemaTransaksiKasir,
+  type IndikatorKasir,
+  type ProdukKasir,
+  type SesiKasir,
+  type TransaksiKasir,
+} from "@/kontrak/kasir/kontrak";
+import type { Produk, UsulanHarga } from "@/kontrak/master/kontrak";
+import { catatAudit } from "@/modul/audit/layanan";
+import { denganIdempotensi } from "@/modul/idempotensi/layanan";
+import { bacaRiwayatHarga } from "@/modul/master/baca-harga";
+import { hitungHarga } from "@/modul/master/kalkulator";
+import { hargaBerlaku } from "@/modul/master/katalog";
+import { bacaProduk } from "@/modul/master/produk";
+import { buatGalat, validasi } from "@/umum/galat";
+import { tanggalWib, waktuWib } from "@/umum/waktu";
+import { ambilNomorDokumen } from "./nomor-dokumen";
+
+/**
+ * Kasir di server (TASK-070; F-070; KSR-01, KSR-02, KSR-03, KSR-05, KSR-06; keputusan E3 dan N38), memenuhi
+ * kontrak `kasir`.
+ *
+ * - Satu laci, satu sesi dibuka sekaligus. Hanya kasir pemilik sesi yang mencatat transaksi dan menutupnya.
+ * - Transaksi kasir = pesanan cepat bersumber `KASIR` (status `SELESAI`, barang diserahkan di tempat) ditambah satu
+ *   pembayaran lunas. Harga dihitung server dengan kalkulator yang sama dengan katalog; HP hanya mengirim kode dan
+ *   jumlah. Kode produk kasir adalah kode varian master (`P06-V1`).
+ * - Semua pembayaran tercatat `MENUNGGU_VERIFIKASI`. Tunai menjadi `TERVERIFIKASI` saat Manager memverifikasi tutup
+ *   kasirnya; QRIS dan transfer menunggu pencocokan mutasi (TASK-037). Status transaksi di kontrak (`LUNAS` atau
+ *   `MENUNGGU_VERIFIKASI`) adalah sudut pandang kasir: tunai sudah di tangan.
+ * - Hak akses diperiksa pemanggil (route `endpoint()`) dari matriks KSR.
+ */
+
+export interface PelakuKasir {
+  id: string;
+}
+
+export interface OpsiKasir {
+  sekarang?: Date;
+  perangkat?: string | null;
+}
+
+type Db = Kysely<Basisdata> | Transaction<Basisdata>;
+
+const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PELANGGAN_UMUM = "Pelanggan umum";
+const BATAS_PESANAN_SIAP = 5;
+
+const rupiah = (nilai: number): string => `Rp ${ribuan(nilai)}`;
+const angka = (nilai: string | number | null): number => Number(nilai ?? 0);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Produk kasir
+
+interface BarangKasir extends ProdukKasir {
+  produkId: string;
+  varianId: string;
+  produk: Produk;
+  berlaku: UsulanHarga;
+}
+
+/**
+ * Varian yang boleh dijual di kasir hari ini: produk `AKTIF` dan `bolehKasir`, varian aktif, satuan jual bukan per
+ * luas, dan harga berlaku untuk varian itu tepat satu rentang mulai 1 tanpa batas atas (N38).
+ */
+async function bacaBarangKasir(db: Db, sekarang: Date): Promise<Map<string, BarangKasir>> {
+  const tanggal = tanggalWib(sekarang);
+  const produk = (await bacaProduk(db)).filter((b) => b.produk.status === "AKTIF" && b.produk.bolehKasir && b.produk.satuanJual !== "M2");
+  const hasil = new Map<string, BarangKasir>();
+  if (produk.length === 0) return hasil;
+  const riwayat = await bacaRiwayatHarga(db, { produkId: produk.map((b) => b.id) });
+  const satuan = await db.selectFrom("satuan").select(["kode", "simbol"]).execute();
+  const simbol = new Map(satuan.map((s) => [s.kode, s.simbol]));
+  const varianDb = await db.selectFrom("varian_produk").select(["id", "kode"]).where("produk_id", "in", produk.map((b) => b.id)).execute();
+  const idVarian = new Map(varianDb.map((v) => [v.kode, v.id]));
+
+  for (const b of produk) {
+    const berlaku = hargaBerlaku(riwayat.get(b.id) ?? [], tanggal);
+    if (berlaku === null || b.produk.satuanJual === null) continue;
+    for (const v of b.produk.varian) {
+      if (!v.aktif) continue;
+      const tingkat = berlaku.tingkat.filter((t) => t.idVarian === v.id);
+      const varianId = idVarian.get(v.id);
+      if (varianId === undefined || tingkat.length !== 1 || tingkat[0].jumlahMin !== 1 || tingkat[0].jumlahMaks !== null) continue;
+      hasil.set(v.id, {
+        kode: v.id,
+        nama: b.produk.nama,
+        varian: v.spesifikasi === null ? v.nama : `${v.nama}, ${v.spesifikasi}`,
+        kategori: b.produk.kategori,
+        satuan: simbol.get(b.produk.satuanJual) ?? b.produk.satuanJual,
+        hargaRp: tingkat[0].hargaRp,
+        moq: v.moq ?? 1,
+        kelipatan: v.kelipatan,
+        produkId: b.id,
+        varianId,
+        produk: b.produk,
+        berlaku,
+      });
+    }
+  }
+  return hasil;
+}
+
+/** GET /api/v1/kasir/produk, urut kode varian. */
+export async function daftarProdukKasir(db: Kysely<Basisdata>, sekarang = new Date()): Promise<{ produk: ProdukKasir[] }> {
+  const barang = [...(await bacaBarangKasir(db, sekarang)).values()].sort((a, b) => a.kode.localeCompare(b.kode));
+  return {
+    produk: barang.map((b) => ({
+      kode: b.kode,
+      nama: b.nama,
+      varian: b.varian,
+      kategori: b.kategori,
+      satuan: b.satuan,
+      hargaRp: b.hargaRp,
+      moq: b.moq,
+      kelipatan: b.kelipatan,
+    })),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Sesi kasir: baca
+
+async function ringkasanSesi(db: Db, sesiId: string) {
+  const { rows } = await sql<{ jumlah_transaksi: string; tunai_rp: string; non_tunai_rp: string }>`
+    SELECT
+      (SELECT count(*) FROM pesanan WHERE sesi_kasir_id = ${sesiId}) AS jumlah_transaksi,
+      COALESCE(sum(CASE WHEN metode = 'TUNAI' THEN (CASE WHEN jenis = 'DIBALIK' THEN -nominal_rp ELSE nominal_rp END) END), 0)
+        AS tunai_rp,
+      COALESCE(sum(CASE WHEN metode <> 'TUNAI' AND jenis = 'PEMBAYARAN' AND status = 'MENUNGGU_VERIFIKASI' THEN nominal_rp END), 0)
+        AS non_tunai_rp
+    FROM pembayaran WHERE sesi_kasir_id = ${sesiId}`.execute(db);
+  const r = rows[0];
+  return { jumlahTransaksi: angka(r.jumlah_transaksi), tunaiMasukRp: angka(r.tunai_rp), nonTunaiMenungguRp: angka(r.non_tunai_rp) };
+}
+
+async function bacaSesi(db: Db, saring: { id?: string; kasirDibuka?: string }): Promise<SesiKasir | null> {
+  let q = db
+    .selectFrom("sesi_kasir as s")
+    .innerJoin("pengguna as k", "k.id", "s.kasir_id")
+    .leftJoin("pengguna as t", "t.id", "s.ditutup_oleh")
+    .leftJoin("pengguna as v", "v.id", "s.diverifikasi_oleh")
+    .selectAll("s")
+    .select(["k.nama as nama_kasir", "t.nama as nama_penutup", "v.nama as nama_pemverifikasi"]);
+  if (saring.id !== undefined) q = q.where("s.id", "=", saring.id);
+  if (saring.kasirDibuka !== undefined) q = q.where("s.kasir_id", "=", saring.kasirDibuka).where("s.status", "=", "DIBUKA");
+  const s = await q.executeTakeFirst();
+  if (s === undefined) return null;
+
+  const ringkasan = await ringkasanSesi(db, s.id);
+  const saldoAwal = angka(s.saldo_awal_rp);
+  return skemaSesiKasir.parse({
+    id: s.id,
+    nomor: s.nomor,
+    status: s.status,
+    kasir: { id: s.kasir_id, nama: s.nama_kasir },
+    dibukaPada: waktuWib(s.dibuka_pada),
+    saldoAwalRp: saldoAwal,
+    ringkasan: {
+      ...ringkasan,
+      // Setelah ditutup, jumlah seharusnya adalah salinan saat tutup kasir.
+      seharusnyaDiLaciRp: s.seharusnya_rp === null ? saldoAwal + ringkasan.tunaiMasukRp : angka(s.seharusnya_rp),
+    },
+    penutupan:
+      s.status === "DIBUKA" || s.ditutup_oleh === null || s.ditutup_pada === null
+        ? null
+        : {
+            rincianPecahan: s.rincian_pecahan,
+            uangFisikRp: angka(s.uang_fisik_rp),
+            selisihRp: angka(s.selisih_rp),
+            alasanSelisih: s.alasan_selisih,
+            ditutupOleh: { id: s.ditutup_oleh, nama: s.nama_penutup ?? "" },
+            ditutupPada: waktuWib(s.ditutup_pada),
+          },
+    verifikasi:
+      s.diverifikasi_oleh === null || s.diverifikasi_pada === null
+        ? null
+        : {
+            oleh: { id: s.diverifikasi_oleh, nama: s.nama_pemverifikasi ?? "" },
+            pada: waktuWib(s.diverifikasi_pada),
+            catatan: s.catatan_verifikasi,
+          },
+  });
+}
+
+async function bacaSesiWajib(db: Db, id: string): Promise<SesiKasir> {
+  const sesi = await bacaSesi(db, { id });
+  if (sesi === null) throw buatGalat("TIDAK_DITEMUKAN", "Sesi kasir tidak ditemukan.");
+  return sesi;
+}
+
+/** GET /api/v1/kasir/sesi-aktif: sesi yang sedang dibuka pengguna ini. */
+export async function sesiAktif(db: Kysely<Basisdata>, pelaku: PelakuKasir): Promise<{ sesi: SesiKasir | null }> {
+  return { sesi: await bacaSesi(db, { kasirDibuka: pelaku.id }) };
+}
+
+/** Kunci baris sesi untuk tindakan; `null` bila id bukan sesi. */
+async function kunciSesi(trx: Transaction<Basisdata>, id: string) {
+  if (!POLA_UUID.test(id)) return null;
+  return (
+    (await trx
+      .selectFrom("sesi_kasir")
+      .select(["id", "kasir_id", "status", "saldo_awal_rp", "ditutup_oleh", "diverifikasi_oleh"])
+      .where("id", "=", id)
+      .forUpdate()
+      .executeTakeFirst()) ?? null
+  );
+}
+
+function adalahGalatUnik(galat: unknown, constraint: string): boolean {
+  const g = galat as { code?: string; constraint?: string } | null;
+  return g?.code === "23505" && g.constraint === constraint;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Buka kasir (KSR-01)
+
+/** POST /api/v1/kasir/sesi: Owner dan Admin (KSR KELOLA). */
+export async function bukaKasir(
+  db: Kysely<Basisdata>,
+  pelaku: PelakuKasir,
+  isiMentah: unknown,
+  opsi: OpsiKasir = {},
+): Promise<{ sesi: SesiKasir }> {
+  const isi = validasi(skemaPermintaanBukaKasir, isiMentah);
+  const sekarang = opsi.sekarang ?? new Date();
+  const { id } = await denganTransaksi(db, (trx) =>
+    denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: "bukaKasir", isi }, async () => {
+      const dibuka = await trx
+        .selectFrom("sesi_kasir as s")
+        .innerJoin("pengguna as k", "k.id", "s.kasir_id")
+        .select(["s.kasir_id", "k.nama"])
+        .where("s.status", "=", "DIBUKA")
+        .executeTakeFirst();
+      if (dibuka !== undefined) {
+        throw buatGalat(
+          "KASIR_SUDAH_DIBUKA",
+          dibuka.kasir_id === pelaku.id ? undefined : `Kasir sedang dibuka oleh ${dibuka.nama}. Minta ${dibuka.nama} menutup kasir dulu.`,
+        );
+      }
+      const nomor = await ambilNomorDokumen(trx, "KSR", sekarang);
+      const baris = await trx
+        .insertInto("sesi_kasir")
+        .values({
+          nomor,
+          kasir_id: pelaku.id,
+          saldo_awal_rp: isi.saldoAwalRp,
+          dibuka_pada: sekarang,
+          dibuat_pada: sekarang,
+          diubah_pada: sekarang,
+          dibuat_oleh: pelaku.id,
+          diubah_oleh: pelaku.id,
+        })
+        .returning("id")
+        .executeTakeFirstOrThrow()
+        .catch((galat: unknown) => {
+          throw adalahGalatUnik(galat, "sesi_kasir_satu_dibuka") ? buatGalat("KASIR_SUDAH_DIBUKA") : galat;
+        });
+      await catatAudit(trx, {
+        pelakuId: pelaku.id,
+        tindakan: "KASIR_DIBUKA",
+        jenisObjek: "SESI_KASIR",
+        objekId: baris.id,
+        dataSesudah: { nomor, saldoAwalRp: isi.saldoAwalRp },
+        perangkat: opsi.perangkat ?? null,
+      });
+      return { id: baris.id };
+    }),
+  );
+  return { sesi: await bacaSesiWajib(db, id) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Transaksi kasir (KSR-02, KSR-03)
+
+async function bacaTransaksi(db: Db, pesananId: string): Promise<TransaksiKasir> {
+  const p = await db
+    .selectFrom("pesanan as p")
+    .innerJoin("pembayaran as b", (j) => j.onRef("b.pesanan_id", "=", "p.id").on("b.jenis", "=", "PEMBAYARAN"))
+    .innerJoin("pengguna as k", "k.id", "b.dicatat_oleh")
+    .select(["p.id", "p.nomor", "p.sesi_kasir_id", "p.total_rp", "p.dibuat_pada", "b.metode", "b.diterima_rp", "b.kembalian_rp", "b.dicatat_oleh", "k.nama"])
+    .where("p.id", "=", pesananId)
+    .executeTakeFirstOrThrow();
+  const item = await db
+    .selectFrom("item_pesanan")
+    .select(["kode_varian", "nama_produk", "nama_varian", "satuan", "harga_satuan_rp", "jumlah", "subtotal_rp"])
+    .where("pesanan_id", "=", pesananId)
+    .orderBy("urutan")
+    .execute();
+  return skemaTransaksiKasir.parse({
+    id: p.id,
+    nomor: p.nomor,
+    sesiId: p.sesi_kasir_id,
+    kasir: { id: p.dicatat_oleh, nama: p.nama },
+    dibuatPada: waktuWib(p.dibuat_pada),
+    baris: item.map((i) => ({
+      kodeProduk: i.kode_varian,
+      nama: i.nama_produk,
+      varian: i.nama_varian,
+      satuan: i.satuan,
+      hargaSatuanRp: angka(i.harga_satuan_rp),
+      jumlah: i.jumlah,
+      subtotalRp: angka(i.subtotal_rp),
+    })),
+    totalRp: angka(p.total_rp),
+    metode: p.metode,
+    diterimaRp: p.diterima_rp === null ? null : angka(p.diterima_rp),
+    kembalianRp: p.kembalian_rp === null ? null : angka(p.kembalian_rp),
+    status: p.metode === "TUNAI" ? "LUNAS" : "MENUNGGU_VERIFIKASI",
+  });
+}
+
+/** POST /api/v1/kasir/transaksi: kasir pemilik sesi yang dibuka (KSR KELOLA). */
+export async function buatTransaksiKasir(
+  db: Kysely<Basisdata>,
+  pelaku: PelakuKasir,
+  isiMentah: unknown,
+  opsi: OpsiKasir = {},
+): Promise<{ transaksi: TransaksiKasir }> {
+  const isi = validasi(skemaPermintaanTransaksiKasir, isiMentah);
+  const sekarang = opsi.sekarang ?? new Date();
+  const { id } = await denganTransaksi(db, (trx) =>
+    denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: "buatTransaksiKasir", isi }, async () => {
+      const sesi = await kunciSesi(trx, isi.sesiId);
+      if (sesi === null) throw buatGalat("KASIR_BELUM_DIBUKA");
+      if (sesi.kasir_id !== pelaku.id) throw buatGalat("AKSES_DITOLAK", "Sesi kasir ini dibuka orang lain. Buka kasir dengan akun Anda sendiri.");
+      if (sesi.status !== "DIBUKA") throw buatGalat("SESI_KASIR_SUDAH_DITUTUP");
+
+      const barang = await bacaBarangKasir(trx, sekarang);
+      const baris = isi.baris.map((b) => {
+        const item = barang.get(b.kodeProduk);
+        if (item === undefined) throw buatGalat("TIDAK_DITEMUKAN", `Produk ${b.kodeProduk} tidak dijual di kasir. Muat ulang daftar produk.`);
+        const hasil = hitungHarga(item.produk, item.berlaku, { cara: "JUMLAH", idVarian: item.kode, jumlah: b.jumlah });
+        if (!hasil.ok) throw buatGalat("VALIDASI_GAGAL", `${item.nama} (${item.varian}): ${hasil.pesan}`);
+        return { item, jumlah: b.jumlah, hargaSatuanRp: hasil.hargaSatuanRp, subtotalRp: hasil.totalRp };
+      });
+      const totalRp = baris.reduce((jumlah, b) => jumlah + b.subtotalRp, 0);
+      if (totalRp <= 0) throw buatGalat("VALIDASI_GAGAL", "Total transaksi Rp 0 tidak bisa dicatat sebagai pembayaran.");
+      if (isi.diterimaRp !== null && isi.diterimaRp < totalRp) {
+        throw buatGalat("VALIDASI_GAGAL", `Uang diterima kurang ${rupiah(totalRp - isi.diterimaRp)}.`);
+      }
+
+      const nomor = await ambilNomorDokumen(trx, "PSN", sekarang);
+      const pesanan = await trx
+        .insertInto("pesanan")
+        .values({
+          nomor,
+          sumber: "KASIR",
+          status: "SELESAI",
+          sesi_kasir_id: sesi.id,
+          total_rp: totalRp,
+          dibuat_pada: sekarang,
+          diubah_pada: sekarang,
+          dibuat_oleh: pelaku.id,
+          diubah_oleh: pelaku.id,
+        })
+        .returning("id")
+        .executeTakeFirstOrThrow();
+      await trx
+        .insertInto("item_pesanan")
+        .values(
+          baris.map((b, i) => ({
+            pesanan_id: pesanan.id,
+            urutan: i + 1,
+            produk_id: b.item.produkId,
+            varian_produk_id: b.item.varianId,
+            kode_varian: b.item.kode,
+            nama_produk: b.item.nama,
+            nama_varian: b.item.varian,
+            satuan: b.item.satuan,
+            harga_satuan_rp: b.hargaSatuanRp,
+            jumlah: b.jumlah,
+            subtotal_rp: b.subtotalRp,
+            dibuat_pada: sekarang,
+            dibuat_oleh: pelaku.id,
+          })),
+        )
+        .execute();
+      await trx
+        .insertInto("pembayaran")
+        .values({
+          pesanan_id: pesanan.id,
+          sesi_kasir_id: sesi.id,
+          metode: isi.metode,
+          nominal_rp: totalRp,
+          diterima_rp: isi.diterimaRp,
+          kembalian_rp: isi.diterimaRp === null ? null : isi.diterimaRp - totalRp,
+          status: "MENUNGGU_VERIFIKASI",
+          dicatat_oleh: pelaku.id,
+          dicatat_pada: sekarang,
+          dibuat_pada: sekarang,
+          diubah_pada: sekarang,
+        })
+        .execute();
+      await catatAudit(trx, {
+        pelakuId: pelaku.id,
+        tindakan: "TRANSAKSI_KASIR_DICATAT",
+        jenisObjek: "PESANAN",
+        objekId: pesanan.id,
+        dataSesudah: {
+          nomor,
+          sesiId: sesi.id,
+          metode: isi.metode,
+          totalRp,
+          baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp })),
+        },
+        perangkat: opsi.perangkat ?? null,
+      });
+      return { id: pesanan.id };
+    }),
+  );
+  return { transaksi: await bacaTransaksi(db, id) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Tutup dan verifikasi kasir (KSR-06)
+
+/** POST /api/v1/kasir/sesi/{id}/tutup: kasir pemilik sesi (KSR KELOLA). Hasil tutup tidak bisa diubah lagi. */
+export async function tutupKasir(
+  db: Kysely<Basisdata>,
+  pelaku: PelakuKasir,
+  sesiId: string,
+  isiMentah: unknown,
+  opsi: OpsiKasir = {},
+): Promise<{ sesi: SesiKasir }> {
+  const isi = validasi(skemaPermintaanTutupKasir, isiMentah);
+  const sekarang = opsi.sekarang ?? new Date();
+  await denganTransaksi(db, (trx) =>
+    denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: `tutupKasir ${sesiId}`, isi }, async () => {
+      const sesi = await kunciSesi(trx, sesiId);
+      if (sesi === null) throw buatGalat("TIDAK_DITEMUKAN", "Sesi kasir tidak ditemukan.");
+      if (sesi.kasir_id !== pelaku.id) throw buatGalat("AKSES_DITOLAK", "Tutup kasir dilakukan oleh kasir yang membukanya.");
+      if (sesi.status !== "DIBUKA") throw buatGalat("SESI_KASIR_SUDAH_DITUTUP");
+
+      const { tunaiMasukRp } = await ringkasanSesi(trx, sesi.id);
+      const seharusnyaRp = angka(sesi.saldo_awal_rp) + tunaiMasukRp;
+      const selisihRp = isi.uangFisikRp - seharusnyaRp;
+      if (selisihRp !== 0 && isi.alasanSelisih === null) {
+        throw buatGalat(
+          "VALIDASI_GAGAL",
+          `Alasan selisih wajib diisi karena hasil hitung ${selisihRp < 0 ? "kurang" : "lebih"} ${rupiah(Math.abs(selisihRp))}.`,
+        );
+      }
+      await trx
+        .updateTable("sesi_kasir")
+        .set((eb) => ({
+          status: "DITUTUP",
+          rincian_pecahan: JSON.stringify(isi.rincianPecahan),
+          uang_fisik_rp: isi.uangFisikRp,
+          seharusnya_rp: seharusnyaRp,
+          selisih_rp: selisihRp,
+          alasan_selisih: isi.alasanSelisih,
+          ditutup_oleh: pelaku.id,
+          ditutup_pada: sekarang,
+          diubah_pada: sekarang,
+          diubah_oleh: pelaku.id,
+          versi: eb("versi", "+", 1),
+        }))
+        .where("id", "=", sesi.id)
+        .execute();
+      await catatAudit(trx, {
+        pelakuId: pelaku.id,
+        tindakan: "KASIR_DITUTUP",
+        jenisObjek: "SESI_KASIR",
+        objekId: sesi.id,
+        dataSesudah: { uangFisikRp: isi.uangFisikRp, seharusnyaRp, selisihRp },
+        alasan: isi.alasanSelisih,
+        perangkat: opsi.perangkat ?? null,
+      });
+      return { id: sesi.id };
+    }),
+  );
+  return { sesi: await bacaSesiWajib(db, sesiId) };
+}
+
+/**
+ * POST /api/v1/kasir/sesi/{id}/verifikasi: Owner dan Manager (KSR SETUJUI), bukan kasir atau penutup sesi itu.
+ * Pembayaran tunai sesi ikut terverifikasi karena uangnya sudah dihitung dan dicocokkan. Kirim ulang oleh
+ * pemverifikasi yang sama dijawab dengan sesi yang sama.
+ */
+export async function verifikasiTutupKasir(
+  db: Kysely<Basisdata>,
+  pelaku: PelakuKasir,
+  sesiId: string,
+  isiMentah: unknown,
+  opsi: OpsiKasir = {},
+): Promise<{ sesi: SesiKasir }> {
+  const isi = validasi(skemaPermintaanVerifikasiTutupKasir, isiMentah);
+  const sekarang = opsi.sekarang ?? new Date();
+  await denganTransaksi(db, async (trx) => {
+    const sesi = await kunciSesi(trx, sesiId);
+    if (sesi === null) throw buatGalat("TIDAK_DITEMUKAN", "Sesi kasir tidak ditemukan.");
+    if (sesi.status === "TERVERIFIKASI" && sesi.diverifikasi_oleh === pelaku.id) return;
+    if (sesi.status === "TERVERIFIKASI") throw buatGalat("VALIDASI_GAGAL", "Tutup kasir ini sudah diverifikasi.");
+    if (sesi.status === "DIBUKA") throw buatGalat("VALIDASI_GAGAL", "Kasir belum ditutup. Verifikasi dilakukan setelah tutup kasir.");
+    if (sesi.kasir_id === pelaku.id || sesi.ditutup_oleh === pelaku.id) {
+      throw buatGalat("TIDAK_BOLEH_MENYETUJUI_SENDIRI", "Tutup kasir harus diverifikasi orang lain, bukan pencatatnya.");
+    }
+    await trx
+      .updateTable("sesi_kasir")
+      .set((eb) => ({
+        status: "TERVERIFIKASI",
+        diverifikasi_oleh: pelaku.id,
+        diverifikasi_pada: sekarang,
+        catatan_verifikasi: isi.catatan,
+        diubah_pada: sekarang,
+        diubah_oleh: pelaku.id,
+        versi: eb("versi", "+", 1),
+      }))
+      .where("id", "=", sesi.id)
+      .execute();
+    const tunai = await trx
+      .updateTable("pembayaran")
+      .set((eb) => ({ status: "TERVERIFIKASI", diverifikasi_oleh: pelaku.id, diverifikasi_pada: sekarang, diubah_pada: sekarang, versi: eb("versi", "+", 1) }))
+      .where("sesi_kasir_id", "=", sesi.id)
+      .where("metode", "=", "TUNAI")
+      .where("status", "=", "MENUNGGU_VERIFIKASI")
+      .executeTakeFirst();
+    await catatAudit(trx, {
+      pelakuId: pelaku.id,
+      tindakan: "KASIR_DIVERIFIKASI",
+      jenisObjek: "SESI_KASIR",
+      objekId: sesi.id,
+      dataSesudah: { pembayaranTunaiTerverifikasi: Number(tunai.numUpdatedRows) },
+      alasan: isi.catatan,
+      perangkat: opsi.perangkat ?? null,
+    });
+  });
+  return { sesi: await bacaSesiWajib(db, sesiId) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Indikator (KSR-05)
+
+/**
+ * GET /api/v1/kasir/indikator. `siapDiambil` dari pesanan `SIAP_DISERAHKAN`. Jatuh tempo dihitung dari invoice
+ * (TASK-035), sehingga sampai modul itu ada nilainya 0.
+ */
+export async function indikatorKasir(db: Kysely<Basisdata>): Promise<{ indikator: IndikatorKasir }> {
+  const jumlah = await db
+    .selectFrom("pesanan")
+    .select((eb) => eb.fn.countAll<string>().as("n"))
+    .where("status", "=", "SIAP_DISERAHKAN")
+    .executeTakeFirstOrThrow();
+  const siap = await db
+    .selectFrom("pesanan as p")
+    .leftJoin("pelanggan as c", "c.id", "p.pelanggan_id")
+    .select(["p.id", "p.nomor", "c.nama as pelanggan"])
+    .where("p.status", "=", "SIAP_DISERAHKAN")
+    .orderBy("p.diubah_pada")
+    .limit(BATAS_PESANAN_SIAP)
+    .execute();
+  const item =
+    siap.length === 0
+      ? []
+      : await db
+          .selectFrom("item_pesanan")
+          .select(["pesanan_id", "nama_produk", "jumlah", "satuan"])
+          .where(
+            "pesanan_id",
+            "in",
+            siap.map((s) => s.id),
+          )
+          .orderBy("urutan")
+          .execute();
+  return {
+    indikator: {
+      siapDiambil: angka(jumlah.n),
+      jatuhTempoHariIni: 0,
+      pesananSiap: siap.map((s) => {
+        const milik = item.filter((i) => i.pesanan_id === s.id);
+        const pertama = milik.at(0);
+        const ringkas = pertama === undefined ? "Pesanan" : `${pertama.nama_produk} ${String(pertama.jumlah)} ${pertama.satuan}`;
+        return {
+          nomor: s.nomor,
+          pelanggan: s.pelanggan ?? PELANGGAN_UMUM,
+          ringkasan: milik.length > 1 ? `${ringkas} +${String(milik.length - 1)} lainnya` : ringkas,
+        };
+      }),
+    },
+  };
+}

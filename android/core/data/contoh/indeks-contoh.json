@@ -502,6 +502,20 @@
           "status": 200,
           "berkas": "kasir/indikator-berhasil.json"
         }
+      ],
+      "daftarProdukKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/produk-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/produk-kosong.json"
+        }
       ]
     },
     "audit": {
