@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -30,7 +31,7 @@ private val LEBAR_MAKSIMAL_FORMULIR = 480.dp
 
 /** Buka kasir dengan saldo awal hasil hitung (KSR-01). Tanpa kasir dibuka tidak ada transaksi tunai. */
 @Composable
-fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
+fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier, memproses: Boolean = false) {
     var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
     Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         KartuDad(modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_FORMULIR).padding(TokenDad.Jarak.j4)) {
@@ -60,6 +61,7 @@ fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
                 teks = stringResource(R.string.kasir_buka_tombol),
                 onKlik = { saldo?.let(onBuka) },
                 aktif = saldo != null,
+                memuat = memproses,
                 alasanNonaktif = stringResource(R.string.kasir_buka_alasan),
                 modifier = Modifier.fillMaxWidth().padding(top = TokenDad.Jarak.j4)
             )
@@ -67,9 +69,13 @@ fun BagianBukaKasir(onBuka: (Long) -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+/** `true` bila layar kasir tersambung server dan memakai harga resmi; label data contoh tidak ditampilkan. */
+internal val LocalKasirResmi = staticCompositionLocalOf { false }
+
 /** Penanda bahwa layar masih memakai data contoh, agar harga contoh tidak dikira harga resmi. */
 @Composable
 internal fun LabelDataContoh(modifier: Modifier = Modifier) {
+    if (LocalKasirResmi.current) return
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
         shape = MaterialTheme.shapes.small,

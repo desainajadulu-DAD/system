@@ -502,6 +502,20 @@
           "status": 200,
           "berkas": "kasir/indikator-berhasil.json"
         }
+      ],
+      "daftarProdukKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/produk-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir/produk-kosong.json"
+        }
       ]
     },
     "audit": {
@@ -1244,6 +1258,105 @@
           "jenis": "galat",
           "status": 403,
           "berkas": "master/keputusan-diri-sendiri.json"
+        }
+      ]
+    },
+    "pelanggan": {
+      "daftarPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/daftar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/daftar-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pelanggan/akses-ditolak.json"
+        }
+      ],
+      "cekWhatsappPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/cek-whatsapp-permintaan.json"
+        },
+        {
+          "nama": "terdaftar",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/cek-whatsapp-terdaftar.json"
+        },
+        {
+          "nama": "belum-terdaftar",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/cek-whatsapp-kosong.json"
+        }
+      ],
+      "detailPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/detail-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pelanggan/detail-tidak-ditemukan.json"
+        }
+      ],
+      "buatPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/buat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pelanggan/buat-berhasil.json"
+        },
+        {
+          "nama": "nomor-terdaftar",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pelanggan/buat-nomor-terdaftar.json"
+        }
+      ],
+      "ubahPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/ubah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/ubah-berhasil.json"
+        }
+      ],
+      "anonimkanPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pelanggan/anonimkan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pelanggan/anonimkan-berhasil.json"
         }
       ]
     }

@@ -1,0 +1,19 @@
+{
+  "kunciIdempotensi": "3b9f2c4e-7d1a-4e5b-8c6f-2a1d0e9b7c55",
+  "nama": "Andi Pratama",
+  "namaUsaha": "Warung Contoh Andi",
+  "whatsapp": "081200001006",
+  "jenis": "UMKM",
+  "sumber": "FB",
+  "alamat": [
+    {
+      "label": "PASANG",
+      "alamat": "Jl. Contoh Baru No. 7, Tebing Tinggi",
+      "tautanMaps": "https://www.google.com/maps/@3.3301500,99.1550200,18z"
+    }
+  ],
+  "izin": {
+    "promosiWhatsapp": true,
+    "portofolio": false
+  }
+}

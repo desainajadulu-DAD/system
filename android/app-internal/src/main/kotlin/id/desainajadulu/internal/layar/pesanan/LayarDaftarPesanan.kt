@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.ChipStatus
 import id.desainajadulu.core.desain.komponen.DaftarDad
 import id.desainajadulu.core.desain.komponen.KartuDad
@@ -44,7 +45,6 @@ import id.desainajadulu.core.desain.komponen.TombolIkon
 import id.desainajadulu.internal.R
 import id.desainajadulu.internal.contoh.DataContohPesanan
 import id.desainajadulu.internal.contoh.PesananContoh
-import id.desainajadulu.internal.layar.BilahAtas
 
 const val TAG_DAFTAR_PESANAN = "daftar_pesanan"
 private const val TANPA_GULIR = -1

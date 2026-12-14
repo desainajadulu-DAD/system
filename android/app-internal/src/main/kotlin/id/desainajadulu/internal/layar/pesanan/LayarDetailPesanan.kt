@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.ChipStatus
 import id.desainajadulu.core.desain.komponen.LayarKosong
 import id.desainajadulu.core.desain.komponen.LembarBawahDad
@@ -23,7 +24,6 @@ import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.internal.R
 import id.desainajadulu.internal.contoh.DataContohPesanan
 import id.desainajadulu.internal.contoh.PesananContoh
-import id.desainajadulu.internal.layar.BilahAtas
 
 /**
  * Detail pesanan. [catatan] dan [draf] datang dari formulir ubah catatan lewat `SavedStateHandle`

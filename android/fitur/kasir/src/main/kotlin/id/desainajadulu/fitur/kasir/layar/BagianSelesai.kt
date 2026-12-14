@@ -29,7 +29,6 @@ import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.WarnaStatusDad
 import id.desainajadulu.core.desain.komponen.FormatRupiah
 import id.desainajadulu.core.desain.komponen.KartuDad
-import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.fitur.kasir.R
 import id.desainajadulu.fitur.kasir.model.MetodeBayar
@@ -40,12 +39,17 @@ private val UKURAN_IKON = 36.dp
 
 /**
  * Transaksi berhasil dicatat: ringkasan seperti struk, lalu cetak struk atau mulai transaksi baru.
- * Cetak struk Bluetooth dikerjakan di TASK-072; sementara tombol menampilkan pesan.
+ * Struk dicetak ke printer Bluetooth (TASK-072); gagal cetak tidak membatalkan transaksi yang sudah tersimpan.
  */
 @Composable
-fun BagianSelesai(transaksi: TransaksiSelesai?, onTransaksiBaru: () -> Unit, onPesan: (String) -> Unit) {
+fun BagianSelesai(
+    transaksi: TransaksiSelesai?,
+    onTransaksiBaru: () -> Unit,
+    onPesan: (String) -> Unit,
+    namaKasir: String? = null,
+    cetak: CetakStrukViewModel = modelCetak()
+) {
     if (transaksi == null) return
-    val pesanCetak = stringResource(R.string.kasir_cetak_belum)
     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_STRUK).padding(TokenDad.Jarak.j4),
@@ -74,11 +78,7 @@ fun BagianSelesai(transaksi: TransaksiSelesai?, onTransaksiBaru: () -> Unit, onP
                 onKlik = onTransaksiBaru,
                 modifier = Modifier.fillMaxWidth()
             )
-            TombolKedua(
-                teks = stringResource(R.string.kasir_cetak_struk),
-                onKlik = { onPesan(pesanCetak) },
-                modifier = Modifier.fillMaxWidth()
-            )
+            KontrolCetakStruk(transaksi, namaKasir, onPesan, cetak)
         }
     }
 }

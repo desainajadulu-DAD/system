@@ -42,4 +42,10 @@
     <string name="dad_nama_merek">Desain Aja Dulu</string>
     <string name="dad_tagline_merek">Workshop &amp; Printshop</string>
     <string name="dad_logo">Logo Desain Aja Dulu</string>
+    <string name="dad_kembali">Kembali</string>
+    <string name="dad_buang_judul">Buang perubahan?</string>
+    <string name="dad_buang_isi">Perubahan di formulir ini belum disimpan.</string>
+    <string name="dad_buang_simpan_draf">Simpan draf</string>
+    <string name="dad_buang_buang">Buang</string>
+    <string name="dad_buang_batal">Batal</string>
 </resources>

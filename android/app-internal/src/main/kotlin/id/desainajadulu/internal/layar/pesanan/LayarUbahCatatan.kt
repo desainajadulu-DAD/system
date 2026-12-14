@@ -6,9 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -16,15 +14,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import id.desainajadulu.core.desain.TokenDad
+import id.desainajadulu.core.desain.komponen.BilahAtas
+import id.desainajadulu.core.desain.komponen.DialogBuangPerubahan
 import id.desainajadulu.core.desain.komponen.KolomTeks
-import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
 import id.desainajadulu.internal.R
-import id.desainajadulu.internal.layar.BilahAtas
 
 /**
  * Formulir ubah catatan pesanan. Bila ada perubahan belum disimpan, tombol kembali (bilah atas maupun HP)
@@ -72,22 +69,4 @@ fun LayarUbahCatatan(
             onBatal = { dialogTerbuka = false }
         )
     }
-}
-
-/** Dialog "Buang perubahan?" (katalog komponen bagian 3.2), dipakai ulang oleh formulir lain. */
-@Composable
-fun DialogBuangPerubahan(onSimpanDraf: () -> Unit, onBuang: () -> Unit, onBatal: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onBatal,
-        shape = RoundedCornerShape(TokenDad.Sudut.ekstraBesar),
-        title = { Text(stringResource(R.string.buang_judul)) },
-        text = { Text(stringResource(R.string.buang_isi)) },
-        confirmButton = { TombolTeks(teks = stringResource(R.string.buang_simpan_draf), onKlik = onSimpanDraf) },
-        dismissButton = {
-            Column(horizontalAlignment = Alignment.End) {
-                TombolTeks(teks = stringResource(R.string.buang_buang), onKlik = onBuang)
-                TombolTeks(teks = stringResource(R.string.buang_batal), onKlik = onBatal)
-            }
-        }
-    )
 }

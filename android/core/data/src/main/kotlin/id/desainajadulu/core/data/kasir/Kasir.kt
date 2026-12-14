@@ -128,8 +128,36 @@ data class IndikatorKasir(val siapDiambil: Int, val jatuhTempoHariIni: Int, val 
 @Serializable
 data class ResponsIndikatorKasir(val indikator: IndikatorKasir)
 
+/**
+ * Produk boleh kasir dengan harga resmi yang berlaku (`GET /api/v1/kasir/produk`, keputusan N38). [kode] adalah kode
+ * varian master dan dikirim sebagai `kodeProduk` saat transaksi.
+ */
+@Serializable
+data class ProdukKasirServer(
+    val kode: String,
+    val nama: String,
+    val varian: String,
+    val kategori: String,
+    val satuan: String,
+    val hargaRp: Long,
+    val moq: Int,
+    /** Kelipatan jumlah sesudah MOQ; `null` berarti bebas. */
+    val kelipatan: Int?
+)
+
+@Serializable
+data class ResponsProdukKasir(val produk: List<ProdukKasirServer>)
+
 /** Repositori kasir. Layar hanya mengenal antarmuka ini; sumbernya dipilih `PabrikRepositori`. */
 interface KasirRepository {
+    /**
+     * `true` bila jawaban berasal dari server sungguhan: layar kasir mencatat buka, transaksi, dan tutup ke server.
+     * `false` untuk data contoh: layar tetap mencatat di HP saja agar tinjauan tampilan tidak bergantung server.
+     */
+    val sumberResmi: Boolean get() = false
+
+    suspend fun daftarProduk(): HasilData<ResponsProdukKasir>
+
     suspend fun sesiAktif(): HasilData<ResponsSesiAktif>
 
     suspend fun bukaKasir(permintaan: PermintaanBukaKasir): HasilData<ResponsSesiKasir>
@@ -146,6 +174,9 @@ class FakeKasirRepository(
     private val pembaca: PembacaContoh = PembacaContoh(),
     private val skenario: Map<String, String> = emptyMap()
 ) : KasirRepository {
+    override suspend fun daftarProduk(): HasilData<ResponsProdukKasir> =
+        jawab("daftarProdukKasir", ResponsProdukKasir.serializer())
+
     override suspend fun sesiAktif(): HasilData<ResponsSesiAktif> =
         jawab("sesiKasirAktif", ResponsSesiAktif.serializer())
 
@@ -171,6 +202,9 @@ class FakeKasirRepository(
 
 /** Endpoint kasir untuk Retrofit. */
 interface LayananKasirApi {
+    @GET("api/v1/kasir/produk")
+    suspend fun daftarProduk(): Response<ResponsProdukKasir>
+
     @GET("api/v1/kasir/sesi-aktif")
     suspend fun sesiAktif(): Response<ResponsSesiAktif>
 
@@ -191,6 +225,10 @@ interface LayananKasirApi {
 }
 
 class ApiKasirRepository(private val api: LayananKasirApi) : KasirRepository {
+    override val sumberResmi: Boolean = true
+
+    override suspend fun daftarProduk(): HasilData<ResponsProdukKasir> = panggilApi { api.daftarProduk() }
+
     override suspend fun sesiAktif(): HasilData<ResponsSesiAktif> = panggilApi { api.sesiAktif() }
 
     override suspend fun bukaKasir(permintaan: PermintaanBukaKasir): HasilData<ResponsSesiKasir> =

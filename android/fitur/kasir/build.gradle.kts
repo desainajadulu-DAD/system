@@ -47,6 +47,8 @@ kotlin {
 dependencies {
     implementation(project(":core:desain"))
     implementation(project(":core:data"))
+    implementation(project(":core:printer"))
+    implementation(project(":core:umum"))
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.activity.compose)

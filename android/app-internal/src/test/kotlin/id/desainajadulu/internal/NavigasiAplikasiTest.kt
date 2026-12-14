@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import id.desainajadulu.core.data.akses.Pengguna
@@ -77,12 +78,12 @@ class NavigasiAplikasiTest {
         aturanCompose.onNodeWithText("Pengguna Contoh").assertIsDisplayed()
         aturanCompose.onNodeWithText("Peran: Admin").assertIsDisplayed()
 
-        aturanCompose.onNodeWithText("Keluar dari akun").performClick()
+        aturanCompose.onNodeWithText("Keluar dari akun").performScrollTo().performClick()
         aturanCompose.onNodeWithText("Keluar dari akun?").assertIsDisplayed()
         aturanCompose.onNodeWithText("Batal").performClick()
         assertEquals(0, jumlahKeluarAkun)
 
-        aturanCompose.onNodeWithText("Keluar dari akun").performClick()
+        aturanCompose.onNodeWithText("Keluar dari akun").performScrollTo().performClick()
         aturanCompose.onNodeWithText("Keluar").performClick()
         assertEquals(1, jumlahKeluarAkun)
     }

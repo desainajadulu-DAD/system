@@ -6,6 +6,8 @@ import contohBukaBerhasil from "./contoh/buka-berhasil.json";
 import contohBukaPermintaan from "./contoh/buka-permintaan.json";
 import contohBukaSudahDibuka from "./contoh/buka-sudah-dibuka.json";
 import contohIndikatorBerhasil from "./contoh/indikator-berhasil.json";
+import contohProdukBerhasil from "./contoh/produk-berhasil.json";
+import contohProdukKosong from "./contoh/produk-kosong.json";
 import contohSesiAktifBuka from "./contoh/sesi-aktif-buka.json";
 import contohSesiAktifKosong from "./contoh/sesi-aktif-kosong.json";
 import contohTransaksiBerhasilQris from "./contoh/transaksi-berhasil-qris.json";
@@ -209,6 +211,28 @@ export const skemaIndikatorKasir = z
   })
   .strict();
 
+/**
+ * Produk yang boleh dijual di kasir (KSR-02, KSR-03; keputusan N38). `kode` adalah kode varian master (`P06-V1`)
+ * dan dipakai sebagai `kodeProduk` saat transaksi. Hanya varian dengan satu harga rata (tanpa rentang jumlah) yang
+ * muncul, agar total di HP selalu sama dengan hitungan server.
+ */
+export const skemaProdukKasir = z
+  .object({
+    kode: z.string().min(1),
+    nama: z.string().min(1),
+    varian: z.string().min(1),
+    kategori: z.string().min(1),
+    satuan: z.string().min(1),
+    hargaRp: skemaRupiah,
+    moq: z.int().min(1),
+    /** Kelipatan jumlah sesudah MOQ; `null` berarti bebas. */
+    kelipatan: z.int().min(1).nullable(),
+  })
+  .strict();
+
+export const skemaResponsProdukKasir = z.object({ produk: z.array(skemaProdukKasir) }).strict();
+export type ProdukKasir = z.infer<typeof skemaProdukKasir>;
+
 export const skemaResponsSesiAktif = z.object({ sesi: skemaSesiKasir.nullable() }).strict();
 export const skemaResponsSesi = z.object({ sesi: skemaSesiKasir }).strict();
 export const skemaResponsTransaksi = z.object({ transaksi: skemaTransaksiKasir }).strict();
@@ -325,6 +349,20 @@ export const endpointVerifikasiTutupKasir = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsSesi>;
 
+/** GET /api/v1/kasir/produk — produk boleh kasir dengan harga resmi yang berlaku hari ini (KSR-02, KSR-03). */
+export const endpointProdukKasir = {
+  id: "daftarProdukKasir",
+  metode: "GET",
+  jalur: "/api/v1/kasir/produk",
+  ringkasan: "Daftar produk kasir",
+  respons: { status: 200, deskripsi: "Produk aktif boleh kasir dengan harga berlaku", skema: skemaResponsProdukKasir },
+  galat: ["AKSES_DITOLAK"],
+  contoh: [
+    { nama: "berhasil", jenis: "berhasil", berkas: "produk-berhasil.json", data: contohProdukBerhasil },
+    { nama: "kosong", jenis: "berhasil", berkas: "produk-kosong.json", data: contohProdukKosong },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsProdukKasir>;
+
 /** GET /api/v1/kasir/indikator — indikator dasar layar kasir (KSR-05). */
 export const endpointIndikatorKasir = {
   id: "indikatorKasir",
@@ -345,5 +383,6 @@ export const kontrakKasir: KontrakModul = {
     endpointTutupKasir,
     endpointVerifikasiTutupKasir,
     endpointIndikatorKasir,
+    endpointProdukKasir,
   ],
 };

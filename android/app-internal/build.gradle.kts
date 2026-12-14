@@ -78,6 +78,8 @@ dependencies {
     implementation(project(":fitur:akses"))
     implementation(project(":fitur:kasir"))
     implementation(project(":fitur:asisten"))
+    implementation(project(":fitur:pelanggan"))
+    implementation(project(":fitur:katalog"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

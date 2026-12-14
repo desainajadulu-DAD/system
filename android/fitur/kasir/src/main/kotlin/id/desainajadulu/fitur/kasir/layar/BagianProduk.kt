@@ -54,8 +54,8 @@ import id.desainajadulu.core.desain.komponen.FormatRupiah
 import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.LayarKosong
 import id.desainajadulu.fitur.kasir.R
-import id.desainajadulu.fitur.kasir.model.DataContohKasir
 import id.desainajadulu.fitur.kasir.model.ProdukKasir
+import id.desainajadulu.fitur.kasir.model.SaringProduk
 
 const val TAG_GRID_PRODUK = "grid_produk"
 
@@ -79,8 +79,8 @@ internal fun BagianProduk(
     modifier: Modifier = Modifier
 ) {
     val kataCari = isi.kataCari
-    var kategori by rememberSaveable { mutableStateOf(DataContohKasir.KATEGORI_SEMUA) }
-    val produk = DataContohKasir.saring(kategori, kataCari.text.toString())
+    var kategori by rememberSaveable { mutableStateOf(SaringProduk.SEMUA) }
+    val produk = SaringProduk.saring(keadaan.produk, kategori, kataCari.text.toString())
     val jarak = if (lebar) TokenDad.Jarak.j5 else TokenDad.Jarak.j4
     LazyVerticalGrid(
         columns = GridCells.Adaptive(LEBAR_MINIMAL_KARTU),
@@ -92,14 +92,16 @@ internal fun BagianProduk(
         selebar { KepalaKasir(isi.namaKasir, kataCari, lebar) }
         selebar { SpandukKasir(keadaan.saldoAwalRp ?: 0, keadaan.ringkasan.jumlahTransaksi, lebar, isi.onTutupKasir) }
         keadaan.indikator?.let { indikator -> selebar { BarisIndikator(indikator) } }
-        selebar { BarisKategori(kategori, onPilih = { kategori = it }) }
+        selebar { BarisKategori(keadaan.produk, kategori, onPilih = { kategori = it }) }
         selebar {
             JudulKelompok(
                 stringResource(R.string.kasir_produk_judul),
                 stringResource(R.string.kasir_jumlah_produk, produk.size)
             )
         }
-        if (produk.isEmpty()) {
+        if (keadaan.produk.isEmpty() && keadaan.tersambungServer) {
+            selebar { ProdukResmiKosong(keadaan.memuatProduk, onMuatUlang = model.sambungan::muatUlangProduk) }
+        } else if (produk.isEmpty()) {
             selebar {
                 LayarKosong(
                     judul = stringResource(R.string.kasir_produk_kosong_judul),
@@ -107,7 +109,7 @@ internal fun BagianProduk(
                     teksAksi = stringResource(R.string.kasir_produk_kosong_aksi),
                     onAksi = {
                         kataCari.clearText()
-                        kategori = DataContohKasir.KATEGORI_SEMUA
+                        kategori = SaringProduk.SEMUA
                     }
                 )
             }
@@ -117,6 +119,20 @@ internal fun BagianProduk(
             }
         }
     }
+}
+
+/**
+ * Belum ada produk resmi: produk harus AKTIF, ditandai boleh kasir, dan punya harga resmi satu tarif dari Owner
+ * (keputusan N38). Selama dimuat, tombol menampilkan indikator.
+ */
+@Composable
+private fun ProdukResmiKosong(memuat: Boolean, onMuatUlang: () -> Unit) {
+    LayarKosong(
+        judul = stringResource(R.string.kasir_produk_resmi_kosong_judul),
+        keterangan = stringResource(R.string.kasir_produk_resmi_kosong_keterangan),
+        teksAksi = stringResource(if (memuat) R.string.kasir_produk_memuat else R.string.kasir_produk_muat_ulang),
+        onAksi = { if (!memuat) onMuatUlang() }
+    )
 }
 
 private fun LazyGridScope.selebar(isi: @Composable () -> Unit) {
@@ -145,7 +161,7 @@ internal fun JudulKelompok(judul: String, keterangan: String? = null) {
 
 /** Ubin kategori bergulir mendatar: ikon berwarna, nama, dan jumlah produk. Ubin terpilih berwarna ungu penuh. */
 @Composable
-private fun BarisKategori(terpilih: String, onPilih: (String) -> Unit) {
+private fun BarisKategori(daftar: List<ProdukKasir>, terpilih: String, onPilih: (String) -> Unit) {
     val label = stringResource(R.string.kasir_kategori)
     Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)) {
         JudulKelompok(stringResource(R.string.kasir_kategori_judul))
@@ -158,8 +174,8 @@ private fun BarisKategori(terpilih: String, onPilih: (String) -> Unit) {
                 .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
         ) {
-            DataContohKasir.kategori.forEach { kategori ->
-                val jumlah = DataContohKasir.saring(kategori, "").size
+            SaringProduk.kategori(daftar).forEach { kategori ->
+                val jumlah = SaringProduk.saring(daftar, kategori, "").size
                 UbinPilihKategori(kategori, jumlah, kategori == terpilih, onPilih = { onPilih(kategori) })
             }
         }

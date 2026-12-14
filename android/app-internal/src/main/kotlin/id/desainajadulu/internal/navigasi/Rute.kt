@@ -25,10 +25,24 @@ object Rute {
     const val GRAF_LAINNYA = "graf_lainnya"
     const val LAINNYA = "lainnya"
     const val ASISTEN = "lainnya/asisten"
+    const val ARG_ID = "id"
+    const val DAFTAR_PELANGGAN = "lainnya/pelanggan"
+    const val PELANGGAN_BARU = "lainnya/pelanggan-baru"
+    const val DETAIL_PELANGGAN = "lainnya/pelanggan/{$ARG_ID}"
+    const val UBAH_PELANGGAN = "lainnya/pelanggan/{$ARG_ID}/ubah"
+    const val ARG_KODE = "kode"
+    const val DAFTAR_KATALOG = "lainnya/katalog"
+    const val DETAIL_KATALOG = "lainnya/katalog/{$ARG_KODE}"
 
     fun detailPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}"
 
     fun ubahCatatanPesanan(nomor: String): String = "pesanan/${Uri.encode(nomor)}/ubah-catatan"
+
+    fun detailPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}"
+
+    fun ubahPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}/ubah"
+
+    fun detailKatalog(kode: String): String = "lainnya/katalog/${Uri.encode(kode)}"
 }
 
 /**

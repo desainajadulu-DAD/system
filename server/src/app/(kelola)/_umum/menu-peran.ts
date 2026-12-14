@@ -112,7 +112,8 @@ const MENU_PERAN: Record<Exclude<PeranInternal, "OWNER">, readonly KodeModul[]> 
   // persetujuan kampanye tetap Owner.
   // Katalog dan harga (TASK-023, keputusan N30): Manager mengubah data produk dan mengajukan harga; aktivasi dan
   // persetujuan harga tetap Owner.
-  MANAGER: ["beranda", "pesanan", "toko-online", "member-crm", "katalog", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
+  // Pelanggan (TASK-025a, keputusan N33): Manager hanya melihat; tambah dan ubah tetap Owner dan Admin.
+  MANAGER: ["beranda", "pesanan", "pelanggan", "toko-online", "member-crm", "katalog", "pembayaran", "kasir", "pengeluaran", "absensi", "penggajian", "persetujuan", "laporan"],
   // Pelanggan, penawaran (butuh kalkulator di katalog), kasir, pencatatan pembayaran, SPK, QC dan serah terima printshop.
   ADMIN: [
     "beranda",
