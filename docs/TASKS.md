@@ -111,7 +111,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 43 | TASK-032 | PDF dokumen berkop | G2 · Penawaran | Backend | [x] PDF penawaran berkop, kanal di pengaturan (N50) |
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [x] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [x] menunggu persetujuan desain Owner (N52) |
-| 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [ ] |
+| 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [ ] |
 | 48 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
@@ -697,10 +697,10 @@ Langkah:
 3. Status pesanan gabungan dihitung dari status pekerjaannya.
 4. Penanda terlambat dihitung dari tenggat; daftar dengan saringan PSN-09.
 Kriteria selesai:
-- [ ] Tes untuk setiap transisi sah dan contoh transisi tidak sah yang ditolak (PSN-02)
-- [ ] Masuk `PROSES_DESAIN`/`PRODUKSI` tanpa DP terverifikasi ditolak (PSN-04, R06)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-040 tersambung ke API, tes kontrak lulus)
+- [x] Tes untuk setiap transisi sah dan contoh transisi tidak sah yang ditolak (PSN-02)
+- [x] Masuk `PROSES_DESAIN`/`PRODUKSI` tanpa DP terverifikasi ditolak (PSN-04, R06)
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K (tahap backend: layar TASK-040 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-040
 
 ### TASK-035: Penomoran dokumen dan invoice

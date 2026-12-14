@@ -1866,6 +1866,31 @@
           "status": 200,
           "berkas": "pesanan/ubah-catatan-berhasil.json"
         }
+      ],
+      "buatPesananDariPenawaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/buat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pesanan/buat-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/buat-belum-disetujui.json"
+        },
+        {
+          "nama": "sudah-ada",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/buat-sudah-ada.json"
+        }
       ]
     }
   }

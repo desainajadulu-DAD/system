@@ -1,5 +1,5 @@
 import { sql, type Kysely, type Transaction } from "kysely";
-import type { Basisdata, TabelIzinPelanggan, TabelPesanan } from "@/db/skema";
+import type { Basisdata, TabelIzinPelanggan, SumberPesananDb } from "@/db/skema";
 import { denganTransaksi } from "@/db/transaksi";
 import { normalisasiNomorWhatsApp } from "@/komponen/tautan-whatsapp";
 import {
@@ -112,7 +112,7 @@ const LABEL_STATUS_PESANAN: Record<string, string> = {
   SELESAI: "Selesai",
   DIBATALKAN: "Dibatalkan",
 };
-const LABEL_SUMBER_PESANAN: Record<TabelPesanan["sumber"], string> = { KASIR: "Kasir" };
+const LABEL_SUMBER_PESANAN: Record<SumberPesananDb, string> = { KASIR: "Kasir", PENAWARAN: "Penawaran" };
 const MAKS_RIWAYAT = 50;
 
 /** Riwayat pesanan pelanggan, terbaru dulu (TASK-114). Penawaran, pembayaran, dan komplain menyusul modulnya. */

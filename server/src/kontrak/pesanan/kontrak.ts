@@ -6,6 +6,10 @@ import { skemaTanggal } from "@/kontrak/pengaturan/kontrak";
 import { skemaJalurPesanan } from "@/kontrak/status-pesanan/kontrak";
 import { DAFTAR_STATUS_PESANAN, type StatusPesanan } from "@/komponen/status-pesanan";
 import contohAksesDitolak from "./contoh/akses-ditolak.json";
+import contohBuatBelumDisetujui from "./contoh/buat-belum-disetujui.json";
+import contohBuatBerhasil from "./contoh/buat-berhasil.json";
+import contohBuatPermintaan from "./contoh/buat-permintaan.json";
+import contohBuatSudahAda from "./contoh/buat-sudah-ada.json";
 import contohDaftarBerhasil from "./contoh/daftar-berhasil.json";
 import contohDaftarDesainer from "./contoh/daftar-desainer.json";
 import contohDaftarKosong from "./contoh/daftar-kosong.json";
@@ -197,7 +201,11 @@ const jumlahStatus = (daftar: readonly z.infer<typeof skemaPembayaranPesanan>[],
 
 const skemaRincianBayar = z
   .object({
+    /** Total tagihan: jumlah harga baris + biaya tambahan - diskon, salinan dari versi penawaran yang disetujui. */
     totalRp: skemaRupiah,
+    /** Biaya tambahan penawaran (misalnya ongkos pasang) yang tidak menjadi baris pekerjaan. */
+    biayaTambahanRp: skemaRupiah,
+    diskonRp: skemaRupiah,
     /** Hanya dana yang sudah diverifikasi Manager; bukti yang belum dicocokkan tidak dihitung. */
     terverifikasiRp: skemaRupiah,
     menungguVerifikasiRp: skemaRupiah,
@@ -267,9 +275,13 @@ export const skemaDetailPesanan = z
   .refine((p) => p.pekerjaan.flatMap((k) => k.item).every((i) => (i.subtotalRp === null) === (p.pembayaran === null)), {
     error: "Harga baris disembunyikan bila dan hanya bila pembayaran disembunyikan.",
   })
-  .refine((p) => p.pembayaran === null || p.pembayaran.totalRp === p.pekerjaan.flatMap((k) => k.item).reduce((t, i) => t + (i.subtotalRp ?? 0), 0), {
-    error: "Total pembayaran harus jumlah subtotal item.",
-  })
+  .refine(
+    (p) =>
+      p.pembayaran === null ||
+      p.pembayaran.totalRp ===
+        p.pekerjaan.flatMap((k) => k.item).reduce((t, i) => t + (i.subtotalRp ?? 0), 0) + p.pembayaran.biayaTambahanRp - p.pembayaran.diskonRp,
+    { error: "Total pembayaran harus jumlah subtotal item ditambah biaya tambahan dikurangi diskon." },
+  )
   .refine(
     (p) =>
       p.tindakan.every((t) => {
@@ -300,6 +312,20 @@ export const skemaPermintaanUbahCatatan = z
   })
   .strict();
 
+/** Permintaan membuat pesanan dari penawaran yang disetujui pelanggan (PSN-01). */
+export const skemaPermintaanBuatPesanan = z
+  .object({
+    kunciIdempotensi: skemaKunciIdempotensi,
+    judul: z.string().trim().min(2, "Judul pesanan minimal 2 huruf.").max(200, "Judul pesanan paling banyak 200 huruf."),
+    /** Tanggal tenggat yang disepakati dengan pelanggan; `null` bila belum dijadwalkan. */
+    tenggat: skemaTanggal.nullable(),
+    /** Id staf penanggung jawab; `null` berarti pembuat pesanan. */
+    penanggungJawabId: z.uuid().nullable(),
+    catatan: z.string().trim().max(500, "Catatan paling banyak 500 huruf.").nullable(),
+  })
+  .strict();
+
+export type PermintaanBuatPesanan = z.infer<typeof skemaPermintaanBuatPesanan>;
 export type RingkasPesanan = z.infer<typeof skemaRingkasPesanan>;
 export type KueriDaftarPesanan = z.infer<typeof skemaKueriDaftarPesanan>;
 export type ResponsDaftarPesanan = z.infer<typeof skemaResponsDaftarPesanan>;
@@ -392,7 +418,28 @@ export const endpointUbahCatatanPesanan = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsPesanan>;
 
+/**
+ * POST /api/v1/penawaran/{id}/pesanan — buat pesanan dari versi penawaran yang disetujui pelanggan (PSN-01, TASK-034).
+ * Baris, spesifikasi, harga, biaya, diskon, dan syarat DP (termin pertama) disalin dari versi itu. Satu penawaran
+ * hanya menjadi satu pesanan; pesanan mulai di `MENUNGGU_DP`.
+ */
+export const endpointBuatPesanan = {
+  id: "buatPesananDariPenawaran",
+  metode: "POST",
+  jalur: "/api/v1/penawaran/{id}/pesanan",
+  ringkasan: "Buat pesanan dari penawaran yang disetujui",
+  permintaan: skemaPermintaanBuatPesanan,
+  respons: { status: 201, deskripsi: "Pesanan baru", skema: skemaResponsPesanan },
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "PENAWARAN_BELUM_DISETUJUI", "PESANAN_SUDAH_ADA"],
+  contoh: [
+    { nama: "permintaan", jenis: "permintaan", berkas: "buat-permintaan.json", data: contohBuatPermintaan },
+    { nama: "berhasil", jenis: "berhasil", berkas: "buat-berhasil.json", data: contohBuatBerhasil },
+    { nama: "belum-disetujui", jenis: "galat", berkas: "buat-belum-disetujui.json", data: contohBuatBelumDisetujui },
+    { nama: "sudah-ada", jenis: "galat", berkas: "buat-sudah-ada.json", data: contohBuatSudahAda },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsPesanan>;
+
 export const kontrakPesanan: KontrakModul = {
   modul: "pesanan",
-  endpoint: [endpointDaftarPesanan, endpointDetailPesanan, endpointTindakanPesanan, endpointUbahCatatanPesanan],
+  endpoint: [endpointDaftarPesanan, endpointDetailPesanan, endpointTindakanPesanan, endpointUbahCatatanPesanan, endpointBuatPesanan],
 };

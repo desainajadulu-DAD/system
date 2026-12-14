@@ -134,7 +134,10 @@ data class PembayaranPesanan(
 
 @Serializable
 data class RincianBayar(
+    /** Jumlah harga baris + biaya tambahan - diskon (salinan versi penawaran). */
     val totalRp: Long,
+    val biayaTambahanRp: Long,
+    val diskonRp: Long,
     val terverifikasiRp: Long,
     val menungguVerifikasiRp: Long,
     val sisaRp: Long,
