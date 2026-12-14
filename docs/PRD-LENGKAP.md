@@ -2896,8 +2896,10 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 44 | TASK-033 | Tautan pelanggan dan persetujuan penawaran | G2 · Penawaran | Backend | [x] |
 | 45 | TASK-040 | Layar pesanan Android | G2 · Pesanan | Frontend | [x] menunggu persetujuan desain Owner (N52) |
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
-| 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N54) |
-| 48 | TASK-042 | Layar penawaran, pesanan, pembayaran (web) | G2 · Pembayaran | Frontend | [ ] |
+| 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N55) |
+| 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
+| 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [ ] |
+| 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [ ] |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
@@ -3502,7 +3504,7 @@ Kriteria selesai:
 - [ ] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
 - [ ] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
 - [ ] KB-S, KB-D, KB-G
-Bergantung pada: TASK-042
+Bergantung pada: TASK-042b
 
 #### TASK-036: Pencatatan pembayaran dan alokasi
 Fitur: F-036
@@ -3550,7 +3552,7 @@ Kriteria selesai:
 - [ ] Setelah pembalik, saldo benar dan catatan asal tetap terlihat (U10)
 - [ ] Pemicu basis data menolak `UPDATE`/`DELETE` pada nilai pembayaran (R02)
 - [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-041, TASK-042 tersambung ke API, tes kontrak lulus)
+- [ ] KB-K (tahap backend: layar TASK-041, TASK-042a, TASK-042b tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-037
 
 #### TASK-039: Layar inquiry dan penawaran Android
@@ -3599,19 +3601,47 @@ Kriteria selesai:
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — data contoh selesai, menunggu persetujuan Owner
 Bergantung pada: TASK-034
 
-#### TASK-042: Layar penawaran, pesanan, pembayaran (web)
-Fitur: F-031, F-034, F-036
-Tujuan: Modul uang lengkap di web manajemen.
+#### TASK-042a: Layar penawaran dan pesanan (web)
+Fitur: F-031, F-034
+Tujuan: Penawaran dan pesanan bisa dikelola penuh dari web manajemen.
 Skill: Kerja Bertahap, Vercel React Best Practices
-Berkas/area: `server/src/app/(kelola)/penawaran`, `.../pesanan`, `.../pembayaran`
+Berkas/area: `server/src/app/(kelola)/penawaran`, `.../pesanan`
 Langkah:
-1. Tabel dengan saring, urut, cari, halaman; detail dan tindakan setara Android.
+1. Tabel dengan saring, urut, cari, halaman; detail dan tindakan setara Android, memakai kontrak dan modul server yang sudah ada (TASK-031, TASK-034).
+   Catatan: urutan daftar tetap terbaru diubah lebih dulu dengan halaman kursor; menyusun inquiry dan penawaran dari web dipindah ke TASK-042c (N54).
+Kriteria selesai:
+- [x] Alur U01 bagian penawaran (kirim, tautan, versi baru) dan pesanan (buat dari penawaran disetujui, tindakan status, catatan) bisa dijalankan dari web (tes Playwright `penawaran.spec.ts`, `pesanan.spec.ts`)
+- [x] KB-S, KB-L, KB-G
+- [x] KB-F (tahap frontend: data contoh sesuai kontrak; persetujuan Owner di PR)
+Bergantung pada: TASK-040, TASK-034
+
+#### TASK-042c: Formulir inquiry dan penawaran (web)
+Fitur: F-030, F-031
+Tujuan: Admin bisa mencatat inquiry dan menyusun atau mengubah draf penawaran dari web manajemen, setara layar Android TASK-039.
+Skill: Kerja Bertahap, Vercel React Best Practices, Stitch (N46)
+Berkas/area: `server/src/app/(kelola)/penawaran`
+Langkah:
+1. Rancang formulir inquiry dan penawaran (baris per jalur, biaya tambahan, diskon, termin, masa berlaku, ketentuan) di Stitch.
+2. Sambungkan ke kontrak `buatInquiry`, `ubahInquiry`, `buatPenawaran`, `ubahPenawaran` yang sudah dipenuhi server (TASK-030, TASK-031).
+Kriteria selesai:
+- [ ] Alur U01 dari inquiry sampai penawaran terkirim bisa dijalankan sepenuhnya dari web (tes Playwright)
+- [ ] Formulir lulus uji navigasi kembali dan dialog buang perubahan
+- [ ] KB-S, KB-L, KB-G, KB-F
+Bergantung pada: TASK-042a
+
+#### TASK-042b: Layar pembayaran dan verifikasi (web)
+Fitur: F-036
+Tujuan: Pembayaran dicatat dan diverifikasi dari web manajemen.
+Skill: Kerja Bertahap, Vercel React Best Practices
+Berkas/area: `server/src/app/(kelola)/pembayaran`
+Langkah:
+1. Tabel pembayaran dengan saring, urut, cari, halaman; tindakan setara Android.
 2. Layar verifikasi dengan tampilan bukti berdampingan dengan rincian.
 Kriteria selesai:
-- [ ] Alur U01 bagian uang bisa dijalankan sepenuhnya dari web (tes Playwright)
+- [ ] Alur U01 bagian pembayaran bisa dijalankan sepenuhnya dari web (tes Playwright)
 - [ ] KB-S, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
-Bergantung pada: TASK-041
+Bergantung pada: TASK-041 (kontrak pembayaran), TASK-042a
 
 #### TASK-043: Perubahan order dan pembatalan
 Fitur: F-038
@@ -3625,7 +3655,7 @@ Langkah:
 Kriteria selesai:
 - [ ] U13 lulus; perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi
 - [ ] KB-S, KB-A, KB-L, KB-G
-Bergantung pada: TASK-041, TASK-042
+Bergantung pada: TASK-041, TASK-042a, TASK-042b
 
 #### TASK-049: Testing gelombang G2
 Fitur: semua fitur G2
@@ -4875,7 +4905,8 @@ Ditemukan saat menyusun `docs/PRD.md`. Sistem dibangun dengan pengaturan yang bi
 | N51 | Tautan pelanggan dan persetujuan penawaran (TASK-033) | Diputuskan Claude: (a) tabel `tautan_pelanggan` (migrasi 0030) menyimpan kode acak 128 bit hanya sebagai **hash SHA-256** untuk pencarian, ditambah salinan AES-256-GCM dengan kunci server baru `KUNCI_TAUTAN_PELANGGAN` (32 byte base64, seperti kunci TOTP) agar staf bisa menyalin tautannya lagi; tanpa kunci, tautan hanya tampil sekali di respons yang membuatnya dan staf memakai `POST /api/v1/penawaran/{id}/tautan-baru`; kolom lama `versi_penawaran.kode_tautan` dipindah sebagai hash lalu dihapus; (b) satu tautan aktif per penawaran, menunjuk penawaran (bukan versi) sehingga pelanggan selalu melihat versi terkirim terbaru; tautan dicabut dengan alasan dan tidak pernah dihapus (pemicu); (c) halaman publik di `/p/{kode}` (bukan `/s/`, yang sudah dipakai tautan status pesanan), API publik `GET /api/v1/tautan/{kode}/penawaran`, `POST .../keputusan`, dan PDF `.../pdf`; tidak menampilkan id, alasan diskon, persetujuan internal, atau kontak pelanggan; (d) keputusan menyebut nomor versi; versi lama atau adanya versi lebih baru (termasuk draf yang sedang disusun, ditampilkan "Sedang diperbarui") ditolak `PENAWARAN_BERUBAH`; satu versi hanya diputuskan sekali; `keputusan_penawaran` append-only menyimpan waktu, IP (dari `X-Forwarded-For` yang ditimpa proksi balik), dan perangkat; status versi menjadi DISETUJUI/DITOLAK di transaksi yang sama, dengan jejak audit dan kejadian `PENAWARAN_DIPUTUSKAN_PELANGGAN` untuk Admin; (e) kode salah, rusak, atau dicabut selalu `TIDAK_DITEMUKAN` dengan pesan sama; batas teknis 10 kegagalan per IP per 15 menit, setelahnya semua permintaan IP itu `TERLALU_BANYAK_PERMINTAAN` (pembatas di memori satu proses, cukup untuk satu VPS); (f) halaman yang tidak ditemukan dirender dari dalam Suspense, jadi status HTTP-nya 200 dengan isi "Tautan tidak ditemukan" dan `noindex`; API tetap 404; (g) menyetujui belum membentuk pesanan; pesanan dari penawaran disetujui dibuat di TASK-034; tombol "Buat tautan baru" di layar staf menyusul bersama kirim WhatsApp (TASK-059). | Diputuskan Claude 14 Desember 2026 |
 | N52 | Kontrak dan layar pesanan Android (TASK-040) | Diputuskan Claude: (a) satu endpoint tindakan `POST /api/v1/pesanan/{id}/tindakan` dengan kode (`MULAI_DESAIN`, `LULUS_QC`, `AJUKAN_PEMBATALAN`, dan lainnya sesuai PRD 5.2), kunci idempotensi, dan `versiData` untuk penguncian optimis; daftar tindakan **disaring server per peran** dan aplikasi tidak menambah tindakan sendiri; tindakan yang belum boleh (misalnya DP belum terverifikasi) tetap dikirim dengan `boleh: false` dan alasannya agar staf tahu sebabnya; (b) data uang (`pembayaran`, subtotal item) bernilai `null` untuk peran tanpa hak BYR, jadi Desainer dan Kepala Produksi tidak melihat harga; (c) daftar bawaan tidak memuat SELESAI dan DIBATALKAN; (d) galat baru `PESANAN_SUDAH_DIUBAH`, `TRANSISI_TIDAK_SAH`, `DP_BELUM_TERVERIFIKASI` (409); (e) endpoint `PUT /api/v1/pesanan/{id}/catatan` ditambahkan agar alur formulir ubah catatan (uji navigasi 3.3) tetap ada; teks formulir dipegang sebagai draf sampai server menerimanya; (f) status pesanan gabungan sementara = status pekerjaan paling awal di urutan PRD 5.2, ditetapkan ulang di TASK-034; (g) navigasi dan tautan notifikasi memakai **id** pesanan, bukan nomor tampilan; (h) tindakan maju untuk seluruh pesanan tampil di kartu kepala, tindakan per jalur di kartu jalurnya, pembatalan (butuh alasan) dan ubah catatan di lembar "Aksi pesanan"; tombol lembar aksi menempel di bawah layar; (i) data contoh bertanda DEMO (`PSN-DEMO-000x`) menggantikan data lama `CONTOH-00x`; nilai uang di data contoh hanya ilustrasi, bukan harga DAD. Penyimpangan dari rancangan Stitch dicatat di `docs/desain/stitch/TASK-040.md`. | Diputuskan Claude 14 Desember 2026 |
 | N53 | Server pesanan dua jalur dan mesin status (TASK-034) | Diputuskan Claude: (a) pesanan dari penawaran dibuat staf lewat `POST /api/v1/penawaran/{id}/pesanan` (PSN KELOLA: Owner, Manager, Admin), bukan otomatis saat pelanggan menyetujui, sesuai workflow-tim tahap 4; judul dan tenggat ditulis staf, penanggung jawab bawaan pembuatnya; satu penawaran hanya menjadi satu pesanan; (b) baris, spesifikasi, ukuran, dan harga versi yang disetujui disalin ke `item_pesanan`; biaya tambahan dan diskon disalin sebagai jumlah, sehingga kontrak rincian bayar ditambah `biayaTambahanRp` dan `diskonRp` (total = baris + biaya - diskon); (c) **syarat DP = nominal termin pertama versi yang disetujui** (sejalan T16), jadi tidak bergantung pada pembulatan N4; DP dianggap terverifikasi bila jumlah pembayaran `TERVERIFIKASI` yang tidak dibalik mencapai syarat itu; bukti yang menunggu verifikasi tidak dihitung; (d) satu `pekerjaan` per jalur; status pesanan = status pekerjaan yang paling belum maju (urutan MENUNGGU_DP, PROSES_DESAIN, MENUNGGU_PERSETUJUAN_DESAIN, PRODUKSI, PERBAIKAN, QC, MENUNGGU_PELUNASAN, SIAP_DISERAHKAN, SELESAI); karena status gabungan bisa melompat (misalnya PRODUKSI ke PERBAIKAN), trigger transisi PRD 5.2 menjaga status **pekerjaan**, bukan status gabungan; (e) hak tindakan: mulai desain PSN atau DSN KELOLA; draf desain DSN; revisi desain DSN atau PSN (Admin mencatat jawaban pelanggan); mulai produksi, produksi selesai, dan perbaikan selesai SPK; lulus QC dan perlu perbaikan QC; masuk PROSES_DESAIN atau PRODUKSI (termasuk revisi) selalu memeriksa DP; (f) **tutup pesanan dan pengajuan pembatalan ditahan**: tampil dengan `boleh: false` dan ditolak server sampai checklist tutup (PSN-08, TASK-062) dan alur pembatalan dengan persetujuan Owner serta ringkasan biaya (PSN-07, TASK-043) tersedia; perpindahan MENUNGGU_PELUNASAN ke SIAP_DISERAHKAN dibuat bersama verifikasi pelunasan (TASK-037); loloskan DP kurang dengan persetujuan Owner (PSN-04) menyusul di TASK-043; (g) daftar dan detail hanya memuat pesanan dari penawaran; pesanan cepat kasir tetap di antrean kasir (TASK-116); (h) penanda terlambat: tenggat sebelum hari ini (WIB) dan status belum SELESAI atau DIBATALKAN; saringan tenggat "7 hari" mencakup hari ini sampai 7 hari ke depan; (i) jenis pembayaran di riwayat (DP, termin, pelunasan) dihitung dari urutan dana tercatat, karena tabel pembayaran belum punya jenis tagihan (menyusul invoice TASK-035); (j) halaman daftar 30 pesanan dengan kursor (waktu ubah dan id). | Diputuskan Claude 14 Desember 2026 |
-| N54 | Kontrak dan layar pembayaran Android (TASK-041) | Diputuskan Claude: (a) foto bukti dikirim **terpisah sebagai berkas biner** sesudah pembayaran tercatat, lewat antrean WorkManager yang mengirim ulang otomatis saat sinyal kembali; server menyaring berkas sama dengan **hash SHA-256** sehingga kirim ulang tidak menambah bukti; foto diperkecil ke sisi 2000 px JPEG di HP; (b) **tunai hanya lewat kasir**: di formulir catat pembayaran, Tunai tampil nonaktif dengan alasan dari server agar uang tunai selalu masuk sesi kasir dan struk; (c) foto bukti **wajib di layar** untuk transfer dan QRIS (1–5 foto), tetapi tetap hanya pendukung: status tetap `MENUNGGU_VERIFIKASI` sampai orang lain memverifikasi dari mutasi rekening atau tutup kasir; (d) daftar "Cocokkan dulu" (nominal, tanggal, rekening resmi) wajib dicentang sebelum tombol Verifikasi aktif; ini **penjaga di layar saja**, server tetap pemeriksa akhir; (e) refund diajukan lewat antrean persetujuan jenis `PEMBATALAN_REFUND`, nominal diputuskan Owner, lalu transfer dicatat dengan foto bukti; tidak ada refund tunai; (f) layar pembayaran berada di graf Pesanan (tombol "Kelola pembayaran" di detail pesanan untuk Owner, Manager, Admin); antrean verifikasi di menu Lainnya untuk Owner dan Manager; (g) pratinjau gambar bukti (unduhan dengan sesi staf) menyusul di tahap backend, layar frontend menampilkan ukuran dan waktu unggah; (h) semua tombol tindakan berasal dari daftar `tindakan` server, aplikasi tidak menambah tindakan sendiri. **Menunggu konfirmasi Owner** (hak akses dan data pribadi): (i) siapa yang boleh **membalik** pembayaran terverifikasi; data contoh memberinya ke Owner dan Manager (hak BYR SETUJUI); (ii) apakah nomor rekening pelanggan untuk refund perlu disimpan di sistem; sementara **tidak disimpan**, hanya tanggal transfer, catatan, dan foto bukti. | Diputuskan Claude 14 Desember 2026; butir (i) dan (ii) menunggu Owner |
+| N54 | Layar penawaran dan pesanan web manajemen (TASK-042a) | Diputuskan Claude: (a) TASK-042 dipecah: **042a** penawaran dan pesanan (backend sudah ada dari TASK-031 sampai TASK-034), **042b** pembayaran (menunggu kontrak TASK-041), dan **042c** formulir inquiry dan penawaran di web; selama 042c belum selesai, inquiry dan penawaran disusun dari aplikasi Android (TASK-039); (b) endpoint baru `GET /api/v1/penawaran` (PNW LIHAT) mengembalikan **versi terbaru** tiap penawaran dengan status efektif yang sama dengan rincian (menunggu persetujuan internal dan kedaluwarsa dibaca dari data, N49), saringan status, jalur (termasuk gabungan), cari (nomor penawaran, nomor inquiry, nama pelanggan atau usaha), dan kursor 30 baris seperti daftar pesanan; baris memuat rujukan pesanan bila sudah dibuat; (c) web memanggil layanan server yang sama dengan API (tanpa lompatan HTTP) dan memeriksa hak yang sama: lihat PNW LIHAT; kirim, versi baru, ganti tautan PNW KELOLA; buat pesanan PSN KELOLA; rincian penawaran web ditambah daftar versi dan pesanan terkait dari fungsi server `bacaKonteksPenawaran`; (d) menu web mengikuti `menu-peran.ts` (N8): pesanan untuk Owner, Manager, Admin; penawaran untuk Owner dan Admin; Desainer mendapat "Tidak punya akses" walau API memberinya PSN LIHAT, karena Desainer bekerja dari antrean desain di Android; (e) daftar memakai halaman kursor ("Halaman berikutnya", "Ke halaman pertama") dan urutan tetap terbaru diubah lebih dulu, tanpa urut per kolom, karena kontrak daftar belum menyediakan urutan lain; saringan disimpan di URL (`status`, `jalur`, `pj`, `tenggat`, `terlambat=ya`, `cari`, `kursor`); (f) sumber data contoh menghitung tombol tindakan pesanan dengan mesin status server (`mesin-status.ts`) dan alasan kirim penawaran dengan `alasanTidakBisaDikirim`, agar layar contoh sama dengan layar tersambung; Unduh PDF nonaktif di data contoh; (g) tombol Buat pesanan tampil sejak penawaran terkirim (nonaktif "Menunggu jawaban pelanggan") dan aktif setelah disetujui; judul bawaan nama usaha dan nomor penawaran, penanggung jawab bawaan pembuatnya. Rancangan Stitch dan penyimpangannya: `docs/desain/stitch/TASK-042a.md`. | Diputuskan Claude 14 Desember 2026 |
+| N55 | Kontrak dan layar pembayaran Android (TASK-041) | Diputuskan Claude: (a) foto bukti dikirim **terpisah sebagai berkas biner** sesudah pembayaran tercatat, lewat antrean WorkManager yang mengirim ulang otomatis saat sinyal kembali; server menyaring berkas sama dengan **hash SHA-256** sehingga kirim ulang tidak menambah bukti; foto diperkecil ke sisi 2000 px JPEG di HP; (b) **tunai hanya lewat kasir**: di formulir catat pembayaran, Tunai tampil nonaktif dengan alasan dari server agar uang tunai selalu masuk sesi kasir dan struk; (c) foto bukti **wajib di layar** untuk transfer dan QRIS (1–5 foto), tetapi tetap hanya pendukung: status tetap `MENUNGGU_VERIFIKASI` sampai orang lain memverifikasi dari mutasi rekening atau tutup kasir; (d) daftar "Cocokkan dulu" (nominal, tanggal, rekening resmi) wajib dicentang sebelum tombol Verifikasi aktif; ini **penjaga di layar saja**, server tetap pemeriksa akhir; (e) refund diajukan lewat antrean persetujuan jenis `PEMBATALAN_REFUND`, nominal diputuskan Owner, lalu transfer dicatat dengan foto bukti; tidak ada refund tunai; (f) layar pembayaran berada di graf Pesanan (tombol "Kelola pembayaran" di detail pesanan untuk Owner, Manager, Admin); antrean verifikasi di menu Lainnya untuk Owner dan Manager; (g) pratinjau gambar bukti (unduhan dengan sesi staf) menyusul di tahap backend, layar frontend menampilkan ukuran dan waktu unggah; (h) semua tombol tindakan berasal dari daftar `tindakan` server, aplikasi tidak menambah tindakan sendiri. **Menunggu konfirmasi Owner** (hak akses dan data pribadi): (i) siapa yang boleh **membalik** pembayaran terverifikasi; data contoh memberinya ke Owner dan Manager (hak BYR SETUJUI); (ii) apakah nomor rekening pelanggan untuk refund perlu disimpan di sistem; sementara **tidak disimpan**, hanya tanggal transfer, catatan, dan foto bukti. | Diputuskan Claude 14 Desember 2026; butir (i) dan (ii) menunggu Owner |
 
 ### T. Toko online (10 Desember 2026)
 

@@ -1620,6 +1620,25 @@
           "berkas": "penawaran/buat-penawaran-berhasil.json"
         }
       ],
+      "daftarPenawaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/daftar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/daftar-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/daftar-kosong.json"
+        }
+      ],
       "detailPenawaran": [
         {
           "nama": "berhasil",
