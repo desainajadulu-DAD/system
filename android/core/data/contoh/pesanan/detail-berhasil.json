@@ -1,0 +1,89 @@
+{
+  "pesanan": {
+    "id": "psn-0003",
+    "nomor": "PSN-2026-0003",
+    "pelanggan": "Kedai Kopi Sari (DEMO)",
+    "status": "PRODUKSI",
+    "jalur": "GABUNGAN",
+    "tenggat": "2026-12-13",
+    "terlambat": true,
+    "hariTerlambat": 1,
+    "penanggungJawab": {
+      "id": "stf-deni",
+      "nama": "Deni (DEMO)"
+    },
+    "totalRp": 7245000,
+    "versi": 1,
+    "dibuatPada": "2026-12-02T10:12:00+07:00",
+    "riwayat": [
+      {
+        "status": "MENUNGGU_DP",
+        "pada": "2026-12-02T10:12:00+07:00",
+        "oleh": "Sistem (penawaran disetujui)"
+      },
+      {
+        "status": "PROSES_DESAIN",
+        "pada": "2026-12-04T09:30:00+07:00",
+        "oleh": "Rina (DEMO)"
+      },
+      {
+        "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+        "pada": "2026-12-06T15:05:00+07:00",
+        "oleh": "Sari (DEMO)"
+      },
+      {
+        "status": "PRODUKSI",
+        "pada": "2026-12-09T08:40:00+07:00",
+        "oleh": "Rina (DEMO)"
+      }
+    ],
+    "pekerjaan": [
+      {
+        "jalur": "CETAK",
+        "status": "QC",
+        "item": [
+          {
+            "id": "itm-0003-1",
+            "nama": "Spanduk flexi 300 x 100 cm (DEMO)",
+            "jumlah": "2 pcs"
+          }
+        ]
+      },
+      {
+        "jalur": "PROYEK",
+        "status": "PRODUKSI",
+        "item": [
+          {
+            "id": "itm-0003-2",
+            "nama": "Neon box akrilik 120 x 60 cm (DEMO)",
+            "jumlah": "2 unit"
+          },
+          {
+            "id": "itm-0003-3",
+            "nama": "Pemasangan di lokasi (DEMO)",
+            "jumlah": "1 kali"
+          }
+        ]
+      }
+    ],
+    "pembayaran": {
+      "totalRp": 7245000,
+      "terverifikasiRp": 3622500,
+      "sisaRp": 3622500,
+      "menungguVerifikasi": 1
+    },
+    "catatan": null,
+    "tindakan": [
+      {
+        "kode": "UBAH_STATUS",
+        "label": "Pindahkan ke QC",
+        "statusTujuan": "QC"
+      },
+      {
+        "kode": "UBAH_CATATAN",
+        "label": "Ubah catatan",
+        "statusTujuan": null
+      }
+    ]
+  }
+}

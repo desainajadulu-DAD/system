@@ -1,0 +1,491 @@
+{
+  "pesanan": [
+    {
+      "id": "psn-0001",
+      "nomor": "PSN-2026-0001",
+      "pelanggan": "Kedai Kopi Sari (DEMO)",
+      "status": "MENUNGGU_DP",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-11",
+      "terlambat": true,
+      "hariTerlambat": 3,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 1500000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0002",
+      "nomor": "PSN-2026-0002",
+      "pelanggan": "Klinik Gigi Sehat (DEMO)",
+      "status": "PROSES_DESAIN",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-12",
+      "terlambat": true,
+      "hariTerlambat": 2,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 2550000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0003",
+      "nomor": "PSN-2026-0003",
+      "pelanggan": "Kedai Kopi Sari (DEMO)",
+      "status": "PRODUKSI",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-13",
+      "terlambat": true,
+      "hariTerlambat": 1,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 7245000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0004",
+      "nomor": "PSN-2026-0004",
+      "pelanggan": "Toko Roti Mawar (DEMO)",
+      "status": "QC",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-14",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 1200000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0005",
+      "nomor": "PSN-2026-0005",
+      "pelanggan": "Apotek Sejahtera (DEMO)",
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-15",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 2250000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0006",
+      "nomor": "PSN-2026-0006",
+      "pelanggan": "Bengkel Maju Jaya (DEMO)",
+      "status": "PERBAIKAN",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-16",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 3300000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0007",
+      "nomor": "PSN-2026-0007",
+      "pelanggan": "Salon Ayu (DEMO)",
+      "status": "MENUNGGU_PELUNASAN",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-17",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": null,
+      "totalRp": 900000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0008",
+      "nomor": "PSN-2026-0008",
+      "pelanggan": "Warung Bu Tini (DEMO)",
+      "status": "SIAP_DISERAHKAN",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-18",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 1950000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0009",
+      "nomor": "PSN-2026-0009",
+      "pelanggan": "Laundry Bersih (DEMO)",
+      "status": "SELESAI",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-19",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 3000000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0010",
+      "nomor": "PSN-2026-0010",
+      "pelanggan": "Sekolah Harapan (DEMO)",
+      "status": "DIBATALKAN",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-20",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 600000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0011",
+      "nomor": "PSN-2026-0011",
+      "pelanggan": "Kedai Kopi Sari (DEMO)",
+      "status": "MENUNGGU_DP",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-21",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 1650000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0012",
+      "nomor": "PSN-2026-0012",
+      "pelanggan": "Klinik Gigi Sehat (DEMO)",
+      "status": "PROSES_DESAIN",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-22",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 2700000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0013",
+      "nomor": "PSN-2026-0013",
+      "pelanggan": "Bistro Nusantara (DEMO)",
+      "status": "PRODUKSI",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-23",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 3750000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0014",
+      "nomor": "PSN-2026-0014",
+      "pelanggan": "Toko Roti Mawar (DEMO)",
+      "status": "QC",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-24",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": null,
+      "totalRp": 1350000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0015",
+      "nomor": "PSN-2026-0015",
+      "pelanggan": "Apotek Sejahtera (DEMO)",
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-25",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 2400000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0016",
+      "nomor": "PSN-2026-0016",
+      "pelanggan": "Bengkel Maju Jaya (DEMO)",
+      "status": "PERBAIKAN",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-26",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 3450000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0017",
+      "nomor": "PSN-2026-0017",
+      "pelanggan": "Salon Ayu (DEMO)",
+      "status": "MENUNGGU_PELUNASAN",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-27",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 1050000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0018",
+      "nomor": "PSN-2026-0018",
+      "pelanggan": "Warung Bu Tini (DEMO)",
+      "status": "SIAP_DISERAHKAN",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-28",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 2100000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0019",
+      "nomor": "PSN-2026-0019",
+      "pelanggan": "Laundry Bersih (DEMO)",
+      "status": "SELESAI",
+      "jalur": "CETAK",
+      "tenggat": "2026-12-29",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 3150000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0020",
+      "nomor": "PSN-2026-0020",
+      "pelanggan": "Sekolah Harapan (DEMO)",
+      "status": "DIBATALKAN",
+      "jalur": "PROYEK",
+      "tenggat": "2026-12-30",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 750000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0021",
+      "nomor": "PSN-2026-0021",
+      "pelanggan": "Kedai Kopi Sari (DEMO)",
+      "status": "MENUNGGU_DP",
+      "jalur": "GABUNGAN",
+      "tenggat": "2026-12-31",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": null,
+      "totalRp": 1800000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0022",
+      "nomor": "PSN-2026-0022",
+      "pelanggan": "Klinik Gigi Sehat (DEMO)",
+      "status": "PROSES_DESAIN",
+      "jalur": "CETAK",
+      "tenggat": "2027-01-01",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 2850000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0023",
+      "nomor": "PSN-2026-0023",
+      "pelanggan": "Bistro Nusantara (DEMO)",
+      "status": "PRODUKSI",
+      "jalur": "PROYEK",
+      "tenggat": "2027-01-02",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 450000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0024",
+      "nomor": "PSN-2026-0024",
+      "pelanggan": "Toko Roti Mawar (DEMO)",
+      "status": "QC",
+      "jalur": "GABUNGAN",
+      "tenggat": "2027-01-03",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-sari",
+        "nama": "Sari (DEMO)"
+      },
+      "totalRp": 1500000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0025",
+      "nomor": "PSN-2026-0025",
+      "pelanggan": "Apotek Sejahtera (DEMO)",
+      "status": "MENUNGGU_PERSETUJUAN_DESAIN",
+      "jalur": "CETAK",
+      "tenggat": "2027-01-04",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 2550000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0026",
+      "nomor": "PSN-2026-0026",
+      "pelanggan": "Bengkel Maju Jaya (DEMO)",
+      "status": "PERBAIKAN",
+      "jalur": "PROYEK",
+      "tenggat": "2027-01-05",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 3600000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0027",
+      "nomor": "PSN-2026-0027",
+      "pelanggan": "Salon Ayu (DEMO)",
+      "status": "MENUNGGU_PELUNASAN",
+      "jalur": "GABUNGAN",
+      "tenggat": "2027-01-06",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-deni",
+        "nama": "Deni (DEMO)"
+      },
+      "totalRp": 1200000,
+      "versi": 1
+    },
+    {
+      "id": "psn-0028",
+      "nomor": "PSN-2026-0028",
+      "pelanggan": "Warung Bu Tini (DEMO)",
+      "status": "SIAP_DISERAHKAN",
+      "jalur": "CETAK",
+      "tenggat": "2027-01-07",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": null,
+      "totalRp": 2250000,
+      "versi": 2
+    },
+    {
+      "id": "psn-0029",
+      "nomor": "PSN-2026-0029",
+      "pelanggan": "Laundry Bersih (DEMO)",
+      "status": "SELESAI",
+      "jalur": "PROYEK",
+      "tenggat": "2027-01-08",
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-rina",
+        "nama": "Rina (DEMO)"
+      },
+      "totalRp": 3300000,
+      "versi": 3
+    },
+    {
+      "id": "psn-0030",
+      "nomor": "PSN-2026-0030",
+      "pelanggan": "Sekolah Harapan (DEMO)",
+      "status": "DIBATALKAN",
+      "jalur": "GABUNGAN",
+      "tenggat": null,
+      "terlambat": false,
+      "hariTerlambat": 0,
+      "penanggungJawab": {
+        "id": "stf-budi",
+        "nama": "Budi (DEMO)"
+      },
+      "totalRp": 900000,
+      "versi": 1
+    }
+  ],
+  "penanggungJawab": [
+    {
+      "id": "stf-rina",
+      "nama": "Rina (DEMO)"
+    },
+    {
+      "id": "stf-budi",
+      "nama": "Budi (DEMO)"
+    },
+    {
+      "id": "stf-deni",
+      "nama": "Deni (DEMO)"
+    },
+    {
+      "id": "stf-sari",
+      "nama": "Sari (DEMO)"
+    }
+  ],
+  "diperbaruiPada": "2026-12-14T08:00:00+07:00"
+}

@@ -125,6 +125,12 @@ const KATALOG_GALAT = {
     pesan: "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru.",
   },
 
+  // Pesanan dan mesin status (PSN-02, TASK-040/TASK-034).
+  TRANSISI_STATUS_DITOLAK: {
+    status: 409,
+    pesan: "Status pesanan tidak bisa dipindahkan ke tahap itu dari tahap sekarang.",
+  },
+
   // Asisten AI web manajemen (OpenUI, keputusan N22).
   ASISTEN_TIDAK_AKTIF: {
     status: 503,

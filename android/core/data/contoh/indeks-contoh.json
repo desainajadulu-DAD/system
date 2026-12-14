@@ -1764,6 +1764,85 @@
           "berkas": "tautan-penawaran/keputusan-sudah-diputuskan.json"
         }
       ]
+    },
+    "pesanan": {
+      "daftarPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/daftar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/daftar-berhasil.json"
+        }
+      ],
+      "detailPesanan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/detail-berhasil.json"
+        },
+        {
+          "nama": "tanpa-pembayaran",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/detail-tanpa-pembayaran.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "pesanan/detail-tidak-ditemukan.json"
+        }
+      ],
+      "ubahStatusPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/status-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/status-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "pesanan/akses-ditolak.json"
+        },
+        {
+          "nama": "transisi-ditolak",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/status-transisi-ditolak.json"
+        },
+        {
+          "nama": "sudah-berubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pesanan/status-sudah-berubah.json"
+        }
+      ],
+      "ubahCatatanPesanan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pesanan/catatan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pesanan/catatan-berhasil.json"
+        }
+      ]
     }
   }
 }
