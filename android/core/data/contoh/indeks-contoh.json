@@ -1534,6 +1534,121 @@
           "berkas": "pelanggan/anonimkan-berhasil.json"
         }
       ]
+    },
+    "penawaran": {
+      "buatInquiry": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/buat-inquiry-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "penawaran/buat-inquiry-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "penawaran/akses-ditolak.json"
+        }
+      ],
+      "detailInquiry": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/detail-inquiry-berhasil.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "penawaran/inquiry-tidak-ditemukan.json"
+        }
+      ],
+      "buatPenawaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/buat-penawaran-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "penawaran/buat-penawaran-berhasil.json"
+        }
+      ],
+      "detailPenawaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/detail-berhasil.json"
+        },
+        {
+          "nama": "disetujui-internal",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/detail-disetujui-internal.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "penawaran/detail-tidak-ditemukan.json"
+        }
+      ],
+      "ubahPenawaran": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "penawaran/ubah-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/ubah-berhasil.json"
+        },
+        {
+          "nama": "terkunci",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "penawaran/ubah-terkunci.json"
+        },
+        {
+          "nama": "sudah-diubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "penawaran/ubah-sudah-diubah.json"
+        }
+      ],
+      "kirimPenawaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "penawaran/kirim-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "penawaran/kirim-belum-disetujui.json"
+        }
+      ],
+      "versiBaruPenawaran": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "penawaran/versi-baru-berhasil.json"
+        }
+      ]
     }
   }
 }

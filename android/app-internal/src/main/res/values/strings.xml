@@ -69,6 +69,11 @@
     <string name="lainnya_laporan_kasir">Laporan harian kasir</string>
     <string name="akses_laporan_kasir">Laporan harian kasir hanya untuk Owner dan Manager.</string>
     <string name="lainnya_laporan">Laporan</string>
+    <string name="lainnya_penjualan">Penjualan</string>
+    <string name="lainnya_inquiry_baru">Inquiry dan penawaran baru</string>
+    <string name="lainnya_penawaran">Penawaran</string>
+    <string name="akses_penawaran">Penawaran hanya untuk Owner, Manager, dan Admin.</string>
+    <string name="akses_kelola_penawaran">Inquiry dan penawaran dibuat Admin atau Owner.</string>
     <string name="akses_katalog">Katalog hanya untuk Owner, Manager, Admin, dan Periklanan.</string>
     <string name="akses_pelanggan">Layar ini hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_kelola_pelanggan">Penambahan dan perubahan pelanggan dilakukan Admin atau Owner.</string>

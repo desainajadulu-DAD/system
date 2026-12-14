@@ -102,6 +102,15 @@ const KATALOG_GALAT = {
     pesan: "Masa berlaku penawaran ini sudah habis. Minta penawaran baru lewat DAD.",
   },
   PENAWARAN_SUDAH_DIPUTUSKAN: { status: 409, pesan: "Penawaran ini sudah Anda putuskan sebelumnya." },
+  // Penawaran staf (TASK-039/TASK-031, PNW-04).
+  PENAWARAN_TERKUNCI: {
+    status: 409,
+    pesan: "Penawaran yang sudah terkirim tidak bisa diubah. Buat versi baru.",
+  },
+  PENAWARAN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Penawaran ini sudah diubah orang lain. Muat ulang lalu coba lagi.",
+  },
   PENAWARAN_BERUBAH: {
     status: 409,
     pesan: "Penawaran sudah direvisi staf. Muat ulang halaman lalu periksa rincian terbaru.",

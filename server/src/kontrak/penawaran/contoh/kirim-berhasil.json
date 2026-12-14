@@ -1,0 +1,138 @@
+{
+  "penawaran": {
+    "id": "pnw-contoh-12",
+    "nomor": "PNW-2026-0012",
+    "versi": 1,
+    "versiData": 3,
+    "status": "TERKIRIM",
+    "inquiry": {
+      "id": "inq-contoh-01",
+      "nomor": "INQ-2026-0031"
+    },
+    "pelanggan": {
+      "id": "plg-contoh-01",
+      "nama": "Sari Wulandari",
+      "namaUsaha": "Kedai Kopi Sari"
+    },
+    "baris": [
+      {
+        "id": "brs-contoh-01",
+        "itemInquiryId": "itm-contoh-01",
+        "jalur": "PROYEK",
+        "kodeProduk": "W05",
+        "idVarian": "W05-V1",
+        "deskripsi": "Neon box akrilik 2 sisi (DEMO)",
+        "spesifikasi": "Logo kedai, lampu LED putih (DEMO).",
+        "ukuran": {
+          "lebarCm": 200,
+          "tinggiCm": 80
+        },
+        "jumlah": 2,
+        "satuan": "unit",
+        "hargaSatuanRp": 2500000,
+        "subtotalRp": 5000000,
+        "sumberHarga": "MANUAL"
+      },
+      {
+        "id": "brs-contoh-02",
+        "itemInquiryId": "itm-contoh-02",
+        "jalur": "PROYEK",
+        "kodeProduk": null,
+        "idVarian": null,
+        "deskripsi": "Huruf timbul stainless tinggi 40 cm (DEMO)",
+        "spesifikasi": null,
+        "ukuran": null,
+        "jumlah": 12,
+        "satuan": "huruf",
+        "hargaSatuanRp": 150000,
+        "subtotalRp": 1800000,
+        "sumberHarga": "MANUAL"
+      },
+      {
+        "id": "brs-contoh-03",
+        "itemInquiryId": "itm-contoh-03",
+        "jalur": "CETAK",
+        "kodeProduk": "P12",
+        "idVarian": "P12-V1",
+        "deskripsi": "Spanduk flexi 280 g (DEMO)",
+        "spesifikasi": "Finishing mata ayam (DEMO).",
+        "ukuran": {
+          "lebarCm": 300,
+          "tinggiCm": 100
+        },
+        "jumlah": 2,
+        "satuan": "pcs",
+        "hargaSatuanRp": 125000,
+        "subtotalRp": 250000,
+        "sumberHarga": "MANUAL"
+      }
+    ],
+    "biayaTambahan": [
+      {
+        "deskripsi": "Pemasangan di fasad ruko lantai 2 (DEMO)",
+        "nominalRp": 1000000
+      }
+    ],
+    "subtotalRp": 8050000,
+    "diskon": {
+      "jenis": "NOMINAL",
+      "nilaiBp": null,
+      "nominalRp": 805000,
+      "alasan": "Pelanggan langganan (DEMO)"
+    },
+    "totalRp": 7245000,
+    "termin": [
+      {
+        "urutan": 1,
+        "nama": "DP",
+        "persenBp": 5000,
+        "nominalRp": 3622500,
+        "syarat": "Penawaran disetujui pelanggan",
+        "wajibFotoBukti": false
+      },
+      {
+        "urutan": 2,
+        "nama": "Rangka selesai (DEMO)",
+        "persenBp": 3000,
+        "nominalRp": 2173500,
+        "syarat": "Rangka neon box dan huruf timbul selesai (DEMO)",
+        "wajibFotoBukti": true
+      },
+      {
+        "urutan": 3,
+        "nama": "Pemasangan selesai (DEMO)",
+        "persenBp": 2000,
+        "nominalRp": 1449000,
+        "syarat": "Terpasang dan menyala di lokasi (DEMO)",
+        "wajibFotoBukti": true
+      }
+    ],
+    "berlakuSampai": "2026-12-28",
+    "ketentuan": {
+      "estimasiPengerjaan": "Sekitar 14 hari kerja setelah DP terverifikasi (DEMO)",
+      "jatahRevisi": 2,
+      "pengecualian": "Izin reklame dan listrik lokasi oleh pelanggan (DEMO)",
+      "garansi": "Garansi lampu 6 bulan (DEMO)",
+      "ketentuanPembatalan": "DP tidak dikembalikan bila pesanan dibatalkan oleh pelanggan."
+    },
+    "catatan": null,
+    "persetujuan": [
+      {
+        "id": "apv-contoh-07",
+        "nomor": "APV-2026-0007",
+        "jenis": "DISKON",
+        "status": "DISETUJUI",
+        "menungguPeran": null,
+        "alasanDitolak": null
+      }
+    ],
+    "tautan": {
+      "url": "https://desainajadulu.com/p/DEMO7Kq2xR",
+      "dibuatPada": "2026-12-14T11:25:00+07:00"
+    },
+    "bolehDikirim": false,
+    "alasanTidakBisaDikirim": "Penawaran sudah terkirim. Buat versi baru untuk mengubahnya.",
+    "dibuatPada": "2026-12-14T10:05:00+07:00",
+    "diubahPada": "2026-12-14T11:25:00+07:00"
+  }
+}

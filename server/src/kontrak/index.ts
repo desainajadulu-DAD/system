@@ -7,6 +7,7 @@ import { kontrakKasirVoid } from "@/kontrak/kasir-void/kontrak";
 import { kontrakKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { kontrakPengaturan } from "@/kontrak/pengaturan/kontrak";
 import { kontrakPelanggan } from "@/kontrak/pelanggan/kontrak";
+import { kontrakPenawaran } from "@/kontrak/penawaran/kontrak";
 import { kontrakPengguna } from "@/kontrak/pengguna/kontrak";
 import { kontrakPersetujuan } from "@/kontrak/persetujuan/kontrak";
 import { kontrakMaster } from "@/kontrak/master/kontrak";
@@ -37,4 +38,5 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakStatusPesanan,
   kontrakMaster,
   kontrakPelanggan,
+  kontrakPenawaran,
 ];

@@ -42,6 +42,7 @@ import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
+import id.desainajadulu.internal.navigasi.PERAN_KELOLA_PENAWARAN
 import id.desainajadulu.internal.navigasi.PERAN_LAPORAN_KASIR
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_PELANGGAN
@@ -111,7 +112,8 @@ fun LayarLainnya(
     onBukaAsisten: () -> Unit = {},
     onBukaPelanggan: () -> Unit = {},
     onBukaKatalog: () -> Unit = {},
-    onBukaLaporanKasir: () -> Unit = {}
+    onBukaLaporanKasir: () -> Unit = {},
+    onBukaInquiryBaru: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -132,6 +134,11 @@ fun LayarLainnya(
             }
             if (peran in PERAN_LIHAT_PELANGGAN) {
                 BarisMenu(R.drawable.ikon_pelanggan, stringResource(R.string.lainnya_pelanggan), onBukaPelanggan)
+            }
+            // Inquiry dan penawaran dibuat Owner dan Admin (TASK-039; matriks PNW di migrasi 0005).
+            if (peran in PERAN_KELOLA_PENAWARAN) {
+                JudulBagian(stringResource(R.string.lainnya_penjualan))
+                BarisMenu(R.drawable.ikon_pesanan, stringResource(R.string.lainnya_inquiry_baru), onBukaInquiryBaru)
             }
             // Laporan harian kasir untuk Owner dan Manager (TASK-119, N44).
             if (peran in PERAN_LAPORAN_KASIR) {
