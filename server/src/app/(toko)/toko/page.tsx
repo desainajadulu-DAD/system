@@ -82,7 +82,15 @@ export default async function BerandaToko(): Promise<ReactNode> {
         Proyek custom
         <Link href="/toko/katalog?jenis=PENAWARAN">Lihat semua</Link>
       </h2>
-      <GridProduk produk={proyek} label="Layanan proyek custom" />
+      {proyek.length === 0 ? (
+        <LayarKosong
+          judul="Daftar layanan proyek belum ditampilkan"
+          penjelasan="Anda tetap bisa menceritakan kebutuhan proyek lewat Minta penawaran."
+          ikon="katalog"
+        />
+      ) : (
+        <GridProduk produk={proyek} label="Layanan proyek custom" />
+      )}
 
       <h2 className={gaya.judulBagian}>Karya pilihan</h2>
       <LayarKosong

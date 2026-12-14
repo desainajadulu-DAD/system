@@ -2954,7 +2954,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 103 | TASK-131 | Toko online: persetujuan penawaran, akun member, poin, Bantuan/FAQ (data contoh) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 104 | TASK-132 | Panel staf toko: pesanan online, verifikasi pembayaran, kasus khusus, rekonsiliasi, checklist konfigurasi (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32); uji HP asli dan tablet menyusul |
 | 105 | TASK-133 | Panel member dan CRM: wizard aturan, profil, segmen, persetujuan, draf kampanye, funnel (web) | G7 · Toko online | Frontend | [ ] tampilan disetujui Owner 11 Des 2026 (PR #32 digabung); uji HP asli dan tablet menyusul |
-| 106 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [~] backend: pengaturan dan produk toko staf selesai, katalog publik berikutnya |
+| 106 | TASK-134 | Katalog toko dan pengaturan toko (server) | G7 · Toko online | Frontend → Backend | [x] frontend disetujui Owner 13 Des 2026; [x] backend (unggah foto dan QRIS menunggu TASK-050) |
 | 107 | TASK-135 | Checkout online, unggah bukti, verifikasi, kasus khusus (server) | G7 · Toko online | Backend | [ ] |
 | 108 | TASK-136 | Akun pelanggan dan persetujuan komunikasi (server) | G7 · Toko online | Backend | [ ] menunggu D5 |
 | 109 | TASK-137 | Buku poin dan tier idempotent (server) | G7 · Toko online | Backend | [ ] menunggu T13 |
@@ -4531,6 +4531,15 @@ Catatan pelaksanaan (13 Desember 2026, tahap backend bagian 1: pengaturan dan pr
 - Layar `/toko-online/pengaturan` dan `/toko-online/produk` tersambung ke server pada sumber `api` (`repositori-pengaturan-toko-server.ts`).
 - Diuji dengan tes integrasi `tes/integrasi/pengaturan-toko.test.ts` (10 tes): keadaan awal, hak N31, idempotensi, checkout produksi ditolak, riwayat tidak bisa diubah, harga tambahan bertahan saat isi diubah, produk belum aktif tidak bisa tampil, dan batasan basis data. Alur layar juga diuji manual pada sumber `api` dengan akun Owner dan Manager uji.
 - Belum: endpoint publik katalog toko dari basis data (hanya `AKTIF`) di bagian 2. Unggah berkas foto dan gambar QRIS menunggu penyimpanan berkas (TASK-050); sampai itu tersedia, foto dan QRIS berupa alamat berkas.
+
+Catatan pelaksanaan (14 Desember 2026, tahap backend bagian 2: katalog toko untuk pelanggan):
+- Endpoint publik `GET /api/v1/toko/profil`, `GET /api/v1/toko/katalog`, dan `GET /api/v1/toko/katalog/{kode}` membaca basis data. Aturan murni ada di `src/modul/toko/katalog-publik.ts`, kueri di `layanan-katalog-publik.ts`.
+- Produk tampil hanya bila `AKTIF` di katalog, ditandai tampil oleh staf, dan ringkasan serta deskripsinya terisi. Produk lain dijawab "tidak ditemukan", sama seperti kode yang tidak ada. Catatan izin foto dan data internal tidak ikut keluar.
+- Harga hanya dari daftar harga yang disetujui dan berlaku hari ini. Keputusan mandiri: checkout memakai satu harga satuan, jadi harga hanya ditampilkan bila daftar harga berisi tepat satu tingkat untuk semua jumlah mulai 1. Harga bertingkat tidak diringkas menjadi satu angka. Produk dengan jumlah minimal pesanan (MOQ) di atas 1 belum bisa dibeli langsung karena kontrak checkout belum membawa jumlah minimal; pelanggan diarahkan ke penawaran. Dibuka kembali di TASK-135 bila checkout mendukung MOQ.
+- Alasan "belum bisa dibeli" memakai bahasa pelanggan: harga belum diatur, harga bertingkat, jumlah minimal, aturan bayar belum diatur, harga pilihan belum diatur, dan pemesanan online ditutup.
+- Halaman `/toko` memakai sumber `api` lewat `connection()` di dalam `Suspense`, sehingga build tidak butuh basis data. Bagian "Proyek custom" kini punya keadaan kosong seperti bagian "Siap dibeli".
+- Diuji dengan tes integrasi `tes/integrasi/katalog-toko-publik.test.ts` (4 tes) dan tes unit `katalog-publik.test.ts`. Halaman `/toko`, detail produk, dan produk tersembunyi juga diperiksa manual pada sumber `api` dengan data uji.
+- Belum: unggah berkas foto dan QRIS menunggu TASK-050. Keranjang, checkout, dan pesanan pelanggan masih data contoh sampai TASK-135.
 
 #### TASK-135: Checkout, bukti, verifikasi (server)
 Langkah: checkout idempotent membuat pesanan + invoice; unggah bukti ke penyimpanan berkas; verifikasi dua orang; kasus khusus lewat pembalik dan nota kredit; jejak audit.

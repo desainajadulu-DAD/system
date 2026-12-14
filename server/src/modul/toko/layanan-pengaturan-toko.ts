@@ -225,7 +225,7 @@ async function konteksProduk(db: Koneksi, sekarang: Date): Promise<KonteksProduk
 }
 
 /** Produk toko dalam bentuk kontrak. `kode` kosong = semua produk katalog, urut kode. */
-async function bacaProdukToko(db: Koneksi, sekarang: Date, kode?: string): Promise<ProdukTokoStaf[]> {
+export async function bacaProdukToko(db: Koneksi, sekarang: Date, kode?: string): Promise<ProdukTokoStaf[]> {
   const katalog = await bacaProduk(db, kode);
   if (katalog.length === 0) return [];
   const produkId = katalog.map((k) => k.id);

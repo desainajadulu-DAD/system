@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
+import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
 import { PenyediaSnackbar } from "@/komponen/Snackbar";
 import { bacaProfilToko } from "./_data/repositori-toko";
 import { PitaLuring } from "./_komponen/Luring";
@@ -17,8 +18,18 @@ export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width"
 /**
  * Tata letak toko online pelanggan (TASK-130): header dengan merek dan menu, pita DEMO selama data
  * contoh dipakai, pita luring, dan menu bawah di HP. Terpisah dari web manajemen (kelola).
+ * Profil toko dibaca di dalam Suspense karena pada sumber `api` dibaca dari basis data per permintaan
+ * (TASK-134 bagian 2); pada data contoh kerangka tetap dibuat statis.
  */
-export default async function TataLetakToko({ children }: { children: ReactNode }): Promise<ReactNode> {
+export default function TataLetakToko({ children }: { children: ReactNode }): ReactNode {
+  return (
+    <Suspense fallback={<KerangkaMemuat baris={6} label="Memuat toko" />}>
+      <KerangkaToko>{children}</KerangkaToko>
+    </Suspense>
+  );
+}
+
+async function KerangkaToko({ children }: { children: ReactNode }): Promise<ReactNode> {
   const profil = await bacaProfilToko();
   return (
     <PenyediaSnackbar>
