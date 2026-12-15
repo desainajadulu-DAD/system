@@ -8,11 +8,11 @@ import { tanggalWib } from "@/umum/waktu";
  * nomor yang terlompat. Baris penghitung terkunci sampai transaksi selesai, jadi dua dokumen bersamaan tidak
  * pernah mendapat nomor yang sama. Tahun mengikuti tanggal WIB.
  *
- * Format: `KSR-2026-0001` (sesi kasir), `PSN-2026-00001` (pesanan), `APV-2026-0001` (permintaan persetujuan, TASK-016), `INQ-2026-0001` (inquiry, TASK-030), `PNW-2026-0001` (penawaran, TASK-031), `INV-2026-0001` (invoice, TASK-035; nomor diambil saat terbit). `KWT-2026-0001` (kuitansi, TASK-037), `NKR-2026-0001` (nota kredit, TASK-038).
+ * Format: `KSR-2026-0001` (sesi kasir), `PSN-2026-00001` (pesanan), `APV-2026-0001` (permintaan persetujuan, TASK-016), `INQ-2026-0001` (inquiry, TASK-030), `PNW-2026-0001` (penawaran, TASK-031), `INV-2026-0001` (invoice, TASK-035; nomor diambil saat terbit). `KWT-2026-0001` (kuitansi, TASK-037), `NKR-2026-0001` (nota kredit, TASK-038), `PRB-2026-0001` (perubahan order, TASK-043b).
  */
-export type JenisDokumen = "KSR" | "PSN" | "APV" | "INQ" | "PNW" | "INV" | "KWT" | "NKR";
+export type JenisDokumen = "KSR" | "PSN" | "APV" | "INQ" | "PNW" | "INV" | "KWT" | "NKR" | "PRB";
 
-const PANJANG_NOMOR: Record<JenisDokumen, number> = { KSR: 4, PSN: 5, APV: 4, INQ: 4, PNW: 4, INV: 4, KWT: 4, NKR: 4 };
+const PANJANG_NOMOR: Record<JenisDokumen, number> = { KSR: 4, PSN: 5, APV: 4, INQ: 4, PNW: 4, INV: 4, KWT: 4, NKR: 4, PRB: 4 };
 
 export async function ambilNomorDokumen(trx: Transaction<Basisdata>, jenis: JenisDokumen, sekarang: Date): Promise<string> {
   const tahun = Number(tanggalWib(sekarang).slice(0, 4));

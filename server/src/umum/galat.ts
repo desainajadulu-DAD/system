@@ -162,6 +162,11 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Status pesanan saat ini tidak memungkinkan tindakan ini. Muat ulang lalu periksa statusnya.",
   },
+  // Perubahan order (TASK-043b, PSN-06).
+  PERUBAHAN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Permintaan perubahan ini sudah diubah orang lain. Muat ulang lalu coba lagi.",
+  },
   PENAWARAN_BELUM_DISETUJUI: {
     status: 409,
     pesan: "Pesanan hanya bisa dibuat dari penawaran yang sudah disetujui pelanggan.",

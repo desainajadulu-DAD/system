@@ -14,6 +14,7 @@ import { ambilPengaturan } from "@/modul/pengaturan/baca";
 import { alokasikanPesanan, kunciPesananPenawaran } from "@/modul/keuangan/pembayaran/alokasi";
 import { ajukanPersetujuan } from "@/modul/persetujuan/ajukan";
 import { pastikanDisetujui } from "@/modul/persetujuan/periksa";
+import { nominalTerminSetelahPerubahan } from "@/modul/pesanan/perubahan-aturan";
 import { buatGalat, validasi } from "@/umum/galat";
 import { tanggalWib } from "@/umum/waktu";
 import { bacaInvoice, invoiceTidakDitemukan, PESAN_REKENING_KOSONG, POLA_UUID } from "./baca";
@@ -58,6 +59,8 @@ function periksaJatuhTempo(jatuhTempo: string | null | undefined, sekarang: Date
 
 interface IsiDraf {
   penawaranId: string;
+  /** Versi yang dipakai pesanan (TASK-043b); `null` bila penawaran belum menjadi pesanan. */
+  versiBerlakuId: string | null;
   terminUrutan: number;
   jatuhTempo: string | null;
   catatan: string | null;
@@ -72,6 +75,56 @@ function jenisTermin(urutan: number, terakhir: number): JenisInvoiceDb {
 
 const persen = (bp: number) => `${(bp / 100).toLocaleString("id-ID")}%`;
 
+/** Versi yang dipakai pesanan dari penawaran ini, atau `null` bila belum menjadi pesanan. */
+export async function versiBerlakuPenawaran(trx: Trx, penawaranId: string): Promise<string | null> {
+  const p = await trx.selectFrom("pesanan").select("versi_penawaran_id").where("penawaran_id", "=", penawaranId).executeTakeFirst();
+  return p?.versi_penawaran_id ?? null;
+}
+
+/**
+ * Nominal invoice termin `urutan` dari versi `versiId`. Tanpa invoice versi lain: nominal termin itu sendiri. Bila ada
+ * invoice dari versi sebelum perubahan order (TASK-043b, alur-pembayaran kasus 9): kumulatif termin dikurangi yang
+ * sudah ditagih, sehingga harga naik ditagih selisihnya dan harga turun tidak menambah tagihan.
+ */
+async function nominalTermin(
+  trx: Trx,
+  penawaranId: string,
+  versiId: string,
+  termin: readonly { urutan: number; nominal_rp: string }[],
+  urutan: number,
+): Promise<{ nominalRp: number; sebelumnyaRp: number; penyesuaian: boolean }> {
+  const terminRp = termin.map((x) => Number(x.nominal_rp));
+  const { lama, sebelumnya } = await trx
+    .selectFrom("invoice")
+    .select((eb) => [
+      eb.fn.coalesce(eb.fn.sum<string>(eb.case().when("versi_penawaran_id", "<>", versiId).then(eb.ref("nominal_rp")).end()), eb.lit(0)).as("lama"),
+      eb.fn
+        .coalesce(
+          eb.fn.sum<string>(
+            eb
+              .case()
+              .when(eb.and([eb("versi_penawaran_id", "=", versiId), eb("termin_urutan", "<", urutan)]))
+              .then(eb.ref("nominal_rp"))
+              .end(),
+          ),
+          eb.lit(0),
+        )
+        .as("sebelumnya"),
+    ])
+    .where("penawaran_id", "=", penawaranId)
+    .where("status", "<>", "VOID")
+    .executeTakeFirstOrThrow();
+  const invoiceVersiLamaRp = Number(lama);
+  if (invoiceVersiLamaRp === 0) {
+    return {
+      nominalRp: terminRp[urutan - 1] ?? 0,
+      sebelumnyaRp: terminRp.slice(0, urutan - 1).reduce((n, x) => n + x, 0),
+      penyesuaian: false,
+    };
+  }
+  return { ...nominalTerminSetelahPerubahan({ terminRp, urutan, invoiceVersiLamaRp, invoiceTerminSebelumnyaRp: Number(sebelumnya) }), penyesuaian: true };
+}
+
 /** Tulis draf invoice; mengembalikan id dan nominalnya. Versi penawaran dikunci agar termin tidak dibuatkan dua kali. */
 async function tulisDraf(trx: Trx, isi: IsiDraf): Promise<{ id: string; nomorPenawaran: string; nominalRp: number; jenis: JenisInvoiceDb }> {
   const v = await trx
@@ -82,6 +135,7 @@ async function tulisDraf(trx: Trx, isi: IsiDraf): Promise<{ id: string; nomorPen
     .select(["pl.nama", "pl.whatsapp"])
     .where("v.penawaran_id", "=", isi.penawaranId)
     .where("v.status", "=", "DISETUJUI")
+    .$if(isi.versiBerlakuId !== null, (q) => q.where("v.id", "=", isi.versiBerlakuId as string))
     .forUpdate("v")
     .executeTakeFirst();
   if (v === undefined) throw buatGalat("PENAWARAN_BELUM_DISETUJUI", "Invoice hanya bisa dibuat dari penawaran yang sudah disetujui pelanggan.");
@@ -93,8 +147,16 @@ async function tulisDraf(trx: Trx, isi: IsiDraf): Promise<{ id: string; nomorPen
     .execute();
   const t = termin.find((x) => x.urutan === isi.terminUrutan);
   if (t === undefined) throw buatGalat("VALIDASI_GAGAL", `Termin ${String(isi.terminUrutan)} tidak ada di penawaran ${v.nomor}.`);
-  const nominalRp = Number(t.nominal_rp);
-  if (nominalRp < 1) throw buatGalat("VALIDASI_GAGAL", `Nominal termin ${String(t.urutan)} nol, jadi tidak perlu invoice.`);
+  const hitung = await nominalTermin(trx, v.penawaran_id, v.id, termin, t.urutan);
+  const nominalRp = hitung.nominalRp;
+  if (nominalRp < 1) {
+    throw buatGalat(
+      "VALIDASI_GAGAL",
+      hitung.penyesuaian
+        ? `Termin ${String(t.urutan)} sudah tertutup oleh invoice sebelum perubahan order, jadi tidak perlu invoice.`
+        : `Nominal termin ${String(t.urutan)} nol, jadi tidak perlu invoice.`,
+    );
+  }
   const aktif = await trx
     .selectFrom("invoice")
     .select("nomor")
@@ -105,7 +167,7 @@ async function tulisDraf(trx: Trx, isi: IsiDraf): Promise<{ id: string; nomorPen
     throw buatGalat("INVOICE_SUDAH_ADA", `Termin ${String(t.urutan)} sudah punya invoice ${aktif.nomor ?? "draf"}. Buka invoice yang ada.`);
   }
   const jenis = jenisTermin(t.urutan, termin.at(-1)?.urutan ?? t.urutan);
-  const sebelumnyaRp = termin.filter((x) => x.urutan < t.urutan).reduce((n, x) => n + Number(x.nominal_rp), 0);
+  const sebelumnyaRp = hitung.sebelumnyaRp;
   const { id } = await trx
     .insertInto("invoice")
     .values({
@@ -137,7 +199,7 @@ async function tulisDraf(trx: Trx, isi: IsiDraf): Promise<{ id: string; nomorPen
     .values({
       invoice_id: id,
       urutan: 1,
-      deskripsi: `Termin ${String(t.urutan)} - ${t.nama} ${persen(t.persen_bp)} dari penawaran ${v.nomor} versi ${String(v.nomor_versi)}`,
+      deskripsi: `Termin ${String(t.urutan)} - ${t.nama} ${persen(t.persen_bp)} dari penawaran ${v.nomor} versi ${String(v.nomor_versi)}${hitung.penyesuaian ? " (selisih setelah perubahan order)" : ""}`,
       nominal_rp: nominalRp,
       dibuat_pada: isi.sekarang,
       dibuat_oleh: isi.pelakuId,
@@ -224,6 +286,7 @@ export async function buatInvoice(db: Db, pelaku: PelakuInvoice, penawaranId: st
       if (ada === undefined) throw buatGalat("TIDAK_DITEMUKAN", "Penawaran tidak ditemukan.");
       const { id } = await tulisDraf(trx, {
         penawaranId,
+        versiBerlakuId: await versiBerlakuPenawaran(trx, penawaranId),
         terminUrutan: isi.terminUrutan,
         jatuhTempo: isi.jatuhTempo,
         catatan: isi.catatan,
@@ -366,19 +429,24 @@ export async function voidInvoice(db: Db, pelaku: PelakuInvoice, id: string, isi
  * Dipanggil di transaksi keputusan pelanggan (TASK-033) setelah versi menjadi `DISETUJUI`: invoice DP dari termin
  * pertama dibuat dan langsung diterbitkan bila rekening resmi sudah diatur. Bila belum, invoice tetap draf dengan
  * alasan "Rekening resmi belum diatur" sehingga staf melihatnya dan bisa menerbitkan setelah Owner mengisi rekening.
- * Termin pertama bernominal nol (penawaran gratis) tidak dibuatkan invoice.
+ * Termin pertama bernominal nol (penawaran gratis) tidak dibuatkan invoice. Dipanggil juga saat perubahan order
+ * diterapkan (TASK-043b): DP versi revisi ditagih selisihnya terhadap invoice sebelumnya, nol bila tidak naik.
  */
 export async function buatInvoiceDpOtomatis(trx: Trx, penawaranId: string, sekarang: Date): Promise<{ id: string; nomor: string | null } | null> {
-  const t = await trx
+  const versiBerlakuId = await versiBerlakuPenawaran(trx, penawaranId);
+  const termin = await trx
     .selectFrom("termin_penawaran as t")
     .innerJoin("versi_penawaran as v", "v.id", "t.versi_penawaran_id")
-    .select("t.nominal_rp")
+    .select(["t.urutan", "t.nominal_rp", "v.id as versi_id"])
     .where("v.penawaran_id", "=", penawaranId)
     .where("v.status", "=", "DISETUJUI")
-    .where("t.urutan", "=", 1)
-    .executeTakeFirst();
-  if (t === undefined || Number(t.nominal_rp) < 1) return null;
-  const draf = await tulisDraf(trx, { penawaranId, terminUrutan: 1, jatuhTempo: null, catatan: null, pelakuId: null, sekarang });
+    .$if(versiBerlakuId !== null, (q) => q.where("v.id", "=", versiBerlakuId as string))
+    .orderBy("t.urutan")
+    .execute();
+  if (termin.length === 0) return null;
+  const { nominalRp } = await nominalTermin(trx, penawaranId, termin[0].versi_id, termin, 1);
+  if (nominalRp < 1) return null;
+  const draf = await tulisDraf(trx, { penawaranId, versiBerlakuId, terminUrutan: 1, jatuhTempo: null, catatan: null, pelakuId: null, sekarang });
   const rekening = await ambilPengaturan(trx, "rekening_resmi", sekarang);
   if (rekening === null) return { id: draf.id, nomor: null };
   const nomor = await terbitkanTerkunci(

@@ -874,11 +874,11 @@ Langkah:
 1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
 2. Pembatalan dengan alasan, ringkasan biaya yang sudah keluar, persetujuan Owner (kecuali penawaran ditolak atau kedaluwarsa), DP tidak dikembalikan.
 3. Tombol di Android dan web.
-Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan).
+Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan). TASK-043b dipecah lagi (N67): **TASK-043b-1** server (tabel `perubahan_order`, kontrak, endpoint, invoice selisih DP; selesai, menunggu tinjauan Owner) dan **TASK-043b-2** layar web dan Android (Stitch dulu). Owner memutuskan setiap perubahan order perlu persetujuan Owner.
 Kriteria selesai:
 - [x] U13 lulus (TASK-043a: tes integrasi server, Playwright web, tes Compose Android)
-- [ ] Perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi (TASK-043b)
-- [ ] KB-S, KB-A, KB-L, KB-G (TASK-043a lulus; TASK-043b menyusul)
+- [x] Perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi (TASK-043b-1: `server/tes/integrasi/perubahan-order.test.ts`)
+- [ ] KB-S, KB-A, KB-L, KB-G (TASK-043a lulus; TASK-043b-1 server lulus; layar TASK-043b-2 menyusul)
 Bergantung pada: TASK-041, TASK-042a, TASK-042b
 
 ### TASK-049: Testing gelombang G2
@@ -907,7 +907,7 @@ Bergantung pada: TASK-043
 Fitur: F-050
 Tujuan: File asli pelanggan dan foto kerja tersimpan aman.
 Skill: Kerja Bertahap, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
-Berkas/area: `server/src/modul/berkas`, `server/src/modul/tautan/unggah.ts`, `server/src/app/(tautan)/u/[kode]`, migrasi 0038
+Berkas/area: `server/src/modul/berkas`, `server/src/modul/tautan/unggah.ts`, `server/src/app/(tautan)/u/[kode]`, migrasi 0039
 Langkah:
 1. Antarmuka `PenyimpananBerkas` dengan implementasi disk lokal (bisa diganti penyimpanan S3-compatible nanti).
 2. Tabel `berkas` (pemilik objek, jenis, ukuran, hash); periksa jenis dan ukuran (batas dari pengaturan).
