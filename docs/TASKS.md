@@ -127,7 +127,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [x] menunggu angka batas unggah dari Owner (N68) |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
-| 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] sedang dikerjakan |
+| 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [x] server selesai; sambungan Android ke API menyusul (N69) |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
@@ -945,9 +945,10 @@ Langkah:
 2. Antrean cetak per tenggat; antrean proyek per tahap; tugaskan ke Bima atau Heru dan tim.
 3. Tindakan hentikan dan minta klarifikasi (SPK-06).
 Kriteria selesai:
-- [ ] SPK sebelum DP terverifikasi atau sebelum desain disetujui ditolak (U06)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-056 tersambung ke API, tes kontrak lulus)
+- [x] SPK sebelum DP terverifikasi atau sebelum desain disetujui ditolak (U06)
+- [x] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-056 tersambung ke API, tes kontrak lulus) — respons server lulus skema kontrak `spk`; sambungan Android (pengganti `FakeSpkRepository`) menyusul
+Catatan N69 (15 Desember 2026): SPK terbit otomatis saat `MULAI_PRODUKSI` (DP terverifikasi wajib), migrasi 0040, tahap terakhir selesai memindahkan pekerjaan ke QC, foto progres disimpan di `berkas`.
 Bergantung pada: TASK-056
 
 ### TASK-053: QC (server)
