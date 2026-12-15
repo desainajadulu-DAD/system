@@ -866,7 +866,7 @@ export interface TabelTautanPelanggan extends KolomStandar {
 
 export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS" | "DESAIN";
 
-export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN";
+export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN" | "FOTO_QC";
 export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
 
 /** Berkas tersimpan (migrasi 0038, TASK-050); append-only, isi berkas di penyimpanan berkas. */
@@ -1115,6 +1115,91 @@ export interface TabelKeputusanDesain {
   pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+export type KelompokQcDb = "UKURAN" | "BAHAN" | "WARNA" | "FINISHING" | "KONSTRUKSI" | "FUNGSI" | "JUMLAH" | "KEBERSIHAN_KEMASAN";
+export type StatusQcDb = "MENUNGGU" | "PERBAIKAN" | "MENUNGGU_KEPUTUSAN" | "LULUS";
+export type HasilQcDb = "LULUS" | "PERBAIKAN" | "TOLAK";
+
+/** Templat checklist QC per jalur atau per produk (QC-01, TASK-053, N72). */
+export interface TabelTemplatQc {
+  id: Generated<string>;
+  nama: string;
+  jalur: JalurPekerjaanDb;
+  produk_id: string | null;
+  aktif: Generated<boolean>;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
+}
+
+export interface TabelButirTemplatQc {
+  id: Generated<string>;
+  templat_id: string;
+  urutan: number;
+  kelompok: KelompokQcDb;
+  nama: string;
+  acuan: string | null;
+}
+
+/** Satu pemeriksaan QC per pekerjaan; putaran naik setiap kali kembali dari perbaikan. */
+export interface TabelPemeriksaanQc {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  pekerjaan_id: SekaliTulis<string>;
+  spk_id: SekaliTulis<string>;
+  templat_id: SekaliTulis<string>;
+  jalur: SekaliTulis<JalurPekerjaanDb>;
+  status: ColumnType<StatusQcDb, StatusQcDb | undefined, StatusQcDb>;
+  putaran: ColumnType<number, number | undefined, number>;
+  foto_wajib: SekaliTulis<boolean>;
+  pemeriksa_id: string;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: SekaliTulis<string>;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
+}
+
+/** Salinan butir templat saat pemeriksaan dibuat; append-only. */
+export interface TabelButirQc {
+  id: Generated<string>;
+  qc_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  kelompok: SekaliTulis<KelompokQcDb>;
+  nama: SekaliTulis<string>;
+  acuan: SekaliTulis<string>;
+}
+
+export interface CatatanButirQc {
+  butirId: string;
+  catatan: string;
+}
+
+/** Hasil satu putaran QC; append-only. */
+export interface TabelHasilQc {
+  id: Generated<string>;
+  qc_id: SekaliTulis<string>;
+  putaran: SekaliTulis<number>;
+  hasil: SekaliTulis<HasilQcDb>;
+  alasan: SekaliTulis<string | null, string | null | undefined>;
+  penanggung_jawab_id: SekaliTulis<string | null, string | null | undefined>;
+  butir_tidak_sesuai: SekaliTulis<CatatanButirQc[], string>;
+  persetujuan_id: SekaliTulis<string | null, string | null | undefined>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Foto bukti QC per putaran (QC-04); append-only. */
+export interface TabelFotoQc {
+  id: Generated<string>;
+  qc_id: SekaliTulis<string>;
+  berkas_id: SekaliTulis<string>;
+  putaran: SekaliTulis<number>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
   versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
@@ -1185,6 +1270,12 @@ export interface Basisdata {
   versi_desain: TabelVersiDesain;
   berkas_versi_desain: TabelBerkasVersiDesain;
   keputusan_desain: TabelKeputusanDesain;
+  templat_qc: TabelTemplatQc;
+  butir_templat_qc: TabelButirTemplatQc;
+  pemeriksaan_qc: TabelPemeriksaanQc;
+  butir_qc: TabelButirQc;
+  hasil_qc: TabelHasilQc;
+  foto_qc: TabelFotoQc;
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;
