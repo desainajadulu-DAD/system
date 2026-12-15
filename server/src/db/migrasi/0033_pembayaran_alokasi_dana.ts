@@ -136,11 +136,14 @@ export async function up(db: Kysely<unknown>): Promise<void> {
       pembayaran_id UUID NOT NULL REFERENCES pembayaran (id) ON DELETE RESTRICT,
       invoice_id UUID NOT NULL REFERENCES invoice (id) ON DELETE RESTRICT,
       nominal_rp BIGINT NOT NULL CONSTRAINT alokasi_nominal_positif CHECK (nominal_rp > 0),
-      dibuat_oleh UUID NOT NULL REFERENCES pengguna (id) ON DELETE RESTRICT,
-      dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT now(),
-      CONSTRAINT alokasi_satu_per_pasangan UNIQUE (pembayaran_id, invoice_id)
+      -- NULL bila dialokasikan sistem (misalnya saat invoice DP otomatis terbit).
+      dibuat_oleh UUID REFERENCES pengguna (id) ON DELETE RESTRICT,
+      dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT now()
     )
   `.execute(db);
+  // Pasangan pembayaran-invoice boleh muncul lebih dari sekali: invoice yang terbuka lagi (pembayaran lain ditolak)
+  // ditutup dengan baris baru karena alokasi tidak pernah diubah.
+  await sql`CREATE INDEX alokasi_pembayaran_idx ON alokasi_pembayaran (pembayaran_id)`.execute(db);
   await sql`CREATE INDEX alokasi_invoice_idx ON alokasi_pembayaran (invoice_id)`.execute(db);
   await sql`CREATE INDEX alokasi_dibuat_oleh_idx ON alokasi_pembayaran (dibuat_oleh)`.execute(db);
   await sql`

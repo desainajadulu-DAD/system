@@ -866,7 +866,7 @@ export interface TabelAlokasiPembayaran {
   pembayaran_id: SekaliTulis<string>;
   invoice_id: SekaliTulis<string>;
   nominal_rp: SekaliTulis<string, number>;
-  dibuat_oleh: SekaliTulis<string>;
+  dibuat_oleh: SekaliTulis<string | null>;
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
