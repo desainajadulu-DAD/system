@@ -15,7 +15,7 @@ import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { buatGalat, validasi } from "@/umum/galat";
 import { bacaDetailPesanan, bacaHak, danaPesanan, namaJalur, POLA_UUID, pesananTidakDitemukan, type PelakuPesanan } from "./baca";
 import { terbitkanSpk } from "@/modul/produksi/terbit";
-import { ATURAN_TINDAKAN, bolehPeran, butuhDp, type JalurPekerjaan } from "./mesin-status";
+import { alasanDesainBelumFinal, ATURAN_TINDAKAN, bolehPeran, butuhDp, type JalurPekerjaan } from "./mesin-status";
 import { pindahkanPekerjaan, type BarisPekerjaan } from "./pindah-pekerjaan";
 
 /**
@@ -252,6 +252,11 @@ export async function jalankanTindakanPesanan(
       }
       if (aturan.ditahan !== null || target === null) throw buatGalat("TRANSISI_TIDAK_SAH", aturan.ditahan ?? undefined);
       if (aturan.butuhAlasan && isi.alasan === null) throw buatGalat("VALIDASI_GAGAL", "Tulis alasan minimal 5 huruf.");
+      if (isi.kode === "MULAI_PRODUKSI" && asal === "MENUNGGU_PERSETUJUAN_DESAIN") {
+        const d = await trx.selectFrom("pekerjaan_desain").select("status").where("pekerjaan_id", "=", target.id).executeTakeFirst();
+        const alasan = alasanDesainBelumFinal(isi.kode, asal, d?.status);
+        if (alasan !== null) throw buatGalat("TRANSISI_TIDAK_SAH", alasan);
+      }
       const dana = await danaPesanan(trx, p.id, Number(p.total_rp), Number(p.dp_syarat_rp ?? 0));
       const tujuan = aturan.tujuan(dana);
       if (butuhDp(tujuan) && !dana.dpTerverifikasi) throw buatGalat("DP_BELUM_TERVERIFIKASI");

@@ -2,6 +2,7 @@ import type { Transaction } from "kysely";
 import type { Basisdata } from "@/db/skema";
 import type { StatusPesanan } from "@/komponen/status-pesanan";
 import type { KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
+import { pastikanPekerjaanDesain } from "@/modul/desain/terbit";
 import { statusGabungan, type JalurPekerjaan } from "./mesin-status";
 
 type Trx = Transaction<Basisdata>;
@@ -20,7 +21,8 @@ export interface PindahPekerjaan {
   tujuan: StatusPesanan;
   kode: KodeTindakanPesanan;
   catatan: string | null;
-  pelakuId: string;
+  /** `null` bila dipicu pelanggan lewat tautan (keputusan desain, TASK-051). */
+  pelakuId: string | null;
   sekarang: Date;
 }
 
@@ -39,6 +41,7 @@ export async function pindahkanPekerjaan(trx: Trx, m: PindahPekerjaan): Promise<
     .insertInto("riwayat_status_pesanan")
     .values({ pesanan_id: p.id, pekerjaan_id: target.id, dari_status: target.status, ke_status: tujuan, tindakan: m.kode, catatan: m.catatan, oleh: pelakuId, pada: sekarang })
     .execute();
+  if (tujuan === "PROSES_DESAIN" && pelakuId !== null) await pastikanPekerjaanDesain(trx, { pekerjaanId: target.id, pelakuId, sekarang });
   const statusBaru = statusGabungan(m.semua.map((k) => (k.id === target.id ? tujuan : (k.status as StatusPesanan))));
   await trx
     .updateTable("pesanan")

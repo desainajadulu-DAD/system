@@ -1,6 +1,7 @@
 import type { Transaction } from "kysely";
 import type { StatusPesanan } from "@/komponen/status-pesanan";
 import type { Basisdata } from "@/db/skema";
+import { pastikanPekerjaanDesain } from "@/modul/desain/terbit";
 import { statusGabungan } from "./mesin-status";
 
 /**
@@ -31,6 +32,7 @@ export async function pindahkanPekerjaanOtomatis(
       .set((eb) => ({ status: k.ke, diubah_pada: sekarang, diubah_oleh: pelakuId, versi: eb("versi", "+", 1) }))
       .where("id", "=", k.id)
       .execute();
+    if (k.ke === "PROSES_DESAIN") await pastikanPekerjaanDesain(trx, { pekerjaanId: k.id, pelakuId, sekarang });
   }
   await trx
     .insertInto("riwayat_status_pesanan")

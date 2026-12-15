@@ -189,7 +189,8 @@ async function bacaPekerjaan(db: Db, pesananId: readonly string[]) {
   return db
     .selectFrom("pekerjaan as k")
     .leftJoin("pengguna as pj", "pj.id", "k.penanggung_jawab_id")
-    .select(["k.id", "k.pesanan_id", "k.jalur", "k.status", "k.penanggung_jawab_id", "pj.nama as pj_nama"])
+    .leftJoin("pekerjaan_desain as d", "d.pekerjaan_id", "k.id")
+    .select(["k.id", "k.pesanan_id", "k.jalur", "k.status", "k.penanggung_jawab_id", "pj.nama as pj_nama", "d.status as status_desain"])
     .select(subPeran("k.penanggung_jawab_id").as("pj_peran"))
     .where("k.pesanan_id", "in", [...pesananId])
     .orderBy("k.pesanan_id")
@@ -248,7 +249,7 @@ export async function bacaDetailPesanan(db: Db, pelaku: PelakuPesanan, id: strin
   const dana = hitungDana(bayar, totalRp, dpSyaratRp, direfund.get(p.id) ?? 0);
   const jalur = p.jalur;
   const status = p.status as StatusPesanan;
-  const ringkasKerja = pekerjaan.map((k) => ({ id: k.id, jalur: k.jalur, status: k.status as StatusPesanan }));
+  const ringkasKerja = pekerjaan.map((k) => ({ id: k.id, jalur: k.jalur, status: k.status as StatusPesanan, statusDesain: k.status_desain }));
   // Syarat DP dan sisa selalu dihitung dari dana terverifikasi, juga untuk peran yang tidak melihat angka uang.
   const danaTindakan = hak.lihatUang ? dana : await danaPesanan(db, p.id, totalRp, dpSyaratRp);
   return {

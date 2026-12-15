@@ -1,6 +1,7 @@
 import type { Transaction } from "kysely";
 import type { Basisdata, ButirSpesifikasiSpk, LokasiSpk } from "@/db/skema";
 import { catatAudit } from "@/modul/audit/layanan";
+import { SYARAT_ITEM_BERLAKU } from "@/modul/pesanan/baca";
 import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { TAHAP_BAWAAN, type JalurSpk } from "./aturan";
 
@@ -63,10 +64,12 @@ export async function terbitkanSpk(trx: Trx, m: MasukanTerbit): Promise<void> {
     .executeTakeFirstOrThrow();
   const jalur: JalurSpk = k.jalur;
   const baris = await trx
-    .selectFrom("item_pesanan")
-    .select(["nama_produk", "nama_varian", "jumlah", "satuan", "lebar_cm", "tinggi_cm", "spesifikasi", "catatan"])
-    .where("pekerjaan_id", "=", m.pekerjaanId)
-    .orderBy("urutan")
+    .selectFrom("item_pesanan as i")
+    .select(["i.nama_produk", "i.nama_varian", "i.jumlah", "i.satuan", "i.lebar_cm", "i.tinggi_cm", "i.spesifikasi", "i.catatan"])
+    .where("i.pekerjaan_id", "=", m.pekerjaanId)
+    // Baris versi lama yang sudah diganti perubahan order tidak ikut disalin (N67).
+    .where(SYARAT_ITEM_BERLAKU)
+    .orderBy("i.urutan")
     .execute();
   const spesifikasi = susunSpesifikasi(baris, k.judul ?? k.nomor);
   const lokasi = jalur === "PROYEK" ? await lokasiPasang(trx, k.pelanggan_id) : null;
