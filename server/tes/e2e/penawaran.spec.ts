@@ -6,6 +6,8 @@ test("daftar penawaran: saringan dan cari tersimpan di URL dan pulih dengan tomb
   await page.goto("/penawaran");
   await expect(page.getByRole("heading", { level: 1, name: "Penawaran" })).toBeVisible();
   const baris = page.getByRole("table", { name: "Daftar penawaran" }).getByRole("row");
+  // Hitung setelah data daftar tampil; sebelum itu tabel baru berisi baris kepala dan baris memuat.
+  await expect(page.getByTestId("tautan-detail").first()).toBeVisible();
   const jumlahAwal = await baris.count();
 
   await page.getByLabel("Jalur").selectOption("PROYEK");

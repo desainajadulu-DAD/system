@@ -122,7 +122,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [x] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [x] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [x] menunggu tinjauan Owner |
-| 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
+| 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g2.md`) |
+| 55a | TASK-049a | Id penawaran di respons API (temuan T-G2-01) | G2 · Uji dan deploy G2 | Backend | [ ] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
@@ -893,11 +894,25 @@ Langkah:
 4. Jalankan skenario UAT U05–U10, U13 dan seluruh tes gelombang sebelumnya (regresi).
 5. Perbaiki temuan sebagai task kecil terpisah; setelah semua lulus, beri tag rilis staging `v0.2.0`.
 Kriteria selesai:
-- [ ] Semua tes ujung ke ujung dan regresi lulus
-- [ ] Hasil uji manual HP dan tablet tercatat
-- [ ] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy")
-- [ ] KB-G
+- [x] Semua tes ujung ke ujung dan regresi lulus (`docs/uji/uat-g2.md`)
+- [ ] Hasil uji manual HP dan tablet tercatat (daftar uji siap, menunggu Owner)
+- [x] Staging diperbarui (bila TASK-082 sudah ada; bila belum, ditandai "siap deploy"): **siap deploy**
+- [x] KB-G
 Bergantung pada: TASK-043
+
+### TASK-049a: Id penawaran di respons API (temuan T-G2-01)
+Fitur: F-033, F-034, F-035
+Tujuan: Klien yang hanya memakai API (Android) bisa membuat pesanan dan invoice dari penawaran.
+Skill: Kerja Bertahap, Superpowers
+Berkas/area: `server/src/kontrak/penawaran/`, `server/src/modul/penjualan/penawaran/`, `android/core/data/.../penawaran/`
+Langkah:
+1. Tambahkan `penawaranId` (id penawaran, bukan id versi) pada respons penawaran dan contoh kontrak.
+2. Samakan model Android.
+3. `server/tes/integrasi/uat-g2.test.ts` memakai `penawaranId` dari API, bukan `bacaKonteksPenawaran`.
+Kriteria selesai:
+- [ ] Respons penawaran memuat `penawaranId` dan tes kontrak lulus
+- [ ] Tes UAT G2 memakai id dari API
+Bergantung pada: TASK-049
 
 ---
 

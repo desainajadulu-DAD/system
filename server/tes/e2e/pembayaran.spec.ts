@@ -104,22 +104,24 @@ test("saringan ada di URL: tombol kembali dan muat ulang memulihkannya", async (
   await page.goto("/pembayaran");
   await expect(page.getByRole("heading", { level: 1, name: "Pembayaran" })).toBeVisible();
   await expect(page.getByText("Foto bukti hanya pendukung.", { exact: false })).toBeVisible();
+  // Lewat peran `search`: saat halaman dialirkan ulang, isi baru sempat ada di DOM tersembunyi bersama yang lama.
+  const saringan = page.getByRole("search", { name: "Saring pembayaran" });
 
-  await page.getByLabel("Status").selectOption("TERVERIFIKASI");
+  await saringan.getByLabel("Status").selectOption("TERVERIFIKASI");
   await expect(page).toHaveURL(/\/pembayaran\?status=TERVERIFIKASI$/);
   await expect(page.getByRole("table")).toContainText("Terverifikasi");
 
-  await page.getByLabel("Cari").fill("PSN-DEMO-0003");
+  await saringan.getByLabel("Cari").fill("PSN-DEMO-0003");
   await page.getByRole("button", { name: "Terapkan" }).click();
   await expect(page).toHaveURL(/status=TERVERIFIKASI&cari=PSN-DEMO-0003$/);
   await page.reload();
-  await expect(page.getByLabel("Cari")).toHaveValue("PSN-DEMO-0003");
+  await expect(saringan.getByLabel("Cari")).toHaveValue("PSN-DEMO-0003");
 
   await page.goBack();
   await expect(page).toHaveURL(/\/pembayaran\?status=TERVERIFIKASI$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/pembayaran$/);
-  await expect(page.getByLabel("Status")).toHaveValue("MENUNGGU_VERIFIKASI");
+  await expect(saringan.getByLabel("Status")).toHaveValue("MENUNGGU_VERIFIKASI");
 });
 
 test("refund: Admin mengajukan, Manager mencatat transfer refund yang sudah disetujui", async ({ page, context }) => {
