@@ -120,7 +120,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [x] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [x] |
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [x] |
-| 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
+| 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [x] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
@@ -767,10 +767,10 @@ Langkah:
 2. Nota kredit merujuk invoice asal; refund dengan alur BYR-10 (Owner menyetujui nominal, Manager mentransfer dan mengunggah bukti).
 3. Refund tunai dari laci ditolak.
 Kriteria selesai:
-- [ ] Setelah pembalik, saldo benar dan catatan asal tetap terlihat (U10)
-- [ ] Pemicu basis data menolak `UPDATE`/`DELETE` pada nilai pembayaran (R02)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-041, TASK-042a, TASK-042b tersambung ke API, tes kontrak lulus)
+- [x] Setelah pembalik, saldo benar dan catatan asal tetap terlihat (U10)
+- [x] Pemicu basis data menolak `UPDATE`/`DELETE` pada nilai pembayaran (R02)
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K (tahap backend: layar TASK-041, TASK-042a, TASK-042b tersambung ke API, tes kontrak lulus); foto bukti menyusul TASK-050
 Bergantung pada: TASK-037
 
 Catatan N62: dikerjakan dua bagian. TASK-038a (server): migrasi 0035 (`alasan_pembalik`, tabel `refund` terkunci), endpoint pembalik, ajukan refund, rincian refund, catat transfer, nota kredit PDF, dan daftar pembayaran, dengan tes U10, R02, refund dua orang, dan kursor. TASK-038b: menyambungkan layar web `/pembayaran` dan Android fitur pembayaran ke API (KB-K). Unggah bukti menyusul di TASK-050.
