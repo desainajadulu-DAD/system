@@ -1,0 +1,67 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0003",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Spanduk promo pembukaan",
+      "pelanggan": {
+        "id": "plg-demo-03",
+        "nama": "Apotek Sejahtera (DEMO)"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "MENUNGGU",
+    "terkunci": false,
+    "jadwalInstalasi": null,
+    "penanggungJawab": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "tenggat": "2026-12-17",
+    "diubahPada": "2026-12-15T08:00:00.000Z",
+    "versiData": 1,
+    "pembayaran": {
+      "lunas": true,
+      "tempoDisetujui": false
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0003-1",
+        "nama": "Spanduk flexi 300 × 100 cm (DEMO)",
+        "satuan": "lembar",
+        "jumlahPesanan": 2,
+        "jumlahDiserahkan": 0
+      },
+      {
+        "id": "itm-demo-0003-2",
+        "nama": "X-banner 60 × 160 cm (DEMO)",
+        "satuan": "unit",
+        "jumlahPesanan": 1,
+        "jumlahDiserahkan": 0
+      }
+    ],
+    "lokasi": null,
+    "foto": [],
+    "penyerahan": [],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SERAHKAN",
+        "label": "Serahkan ke pelanggan",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

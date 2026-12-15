@@ -1,0 +1,115 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0007",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0007",
+      "nomor": "PSN-DEMO-0007",
+      "judul": "[DEMO] Booth kopi portabel",
+      "pelanggan": {
+        "id": "plg-demo-07",
+        "nama": "Kopi Senja (DEMO)"
+      }
+    },
+    "jalur": "PROYEK",
+    "status": "SELESAI",
+    "terkunci": false,
+    "jadwalInstalasi": "2026-12-20T03:00:00.000Z",
+    "penanggungJawab": {
+      "id": "pgn-demo-heru",
+      "nama": "Heru"
+    },
+    "tenggat": "2026-12-20",
+    "diubahPada": "2026-12-20T05:10:00.000Z",
+    "versiData": 5,
+    "pembayaran": {
+      "lunas": true,
+      "tempoDisetujui": false
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI",
+      "INSTALASI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0007-1",
+        "nama": "Booth kopi portabel (DEMO)",
+        "satuan": "unit",
+        "jumlahPesanan": 1,
+        "jumlahDiserahkan": 1
+      }
+    ],
+    "lokasi": {
+      "alamat": "Jl. Contoh Raya No. 45, Tebing Tinggi (DEMO)",
+      "lintang": 3.3285,
+      "bujur": 99.1625
+    },
+    "foto": [
+      {
+        "id": "fst-demo-0007-3",
+        "jenis": "SESUDAH",
+        "tipe": "image/jpeg",
+        "ukuranByte": 405000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-3",
+        "penyerahanId": "pny-demo-0007-1",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-20T05:00:00.000Z"
+      },
+      {
+        "id": "fst-demo-0007-2",
+        "jenis": "SEBELUM",
+        "tipe": "image/jpeg",
+        "ukuranByte": 404000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-2",
+        "penyerahanId": null,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T08:20:00.000Z"
+      },
+      {
+        "id": "fst-demo-0007-1",
+        "jenis": "SEBELUM",
+        "tipe": "image/jpeg",
+        "ukuranByte": 403000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-1",
+        "penyerahanId": null,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T08:18:00.000Z"
+      }
+    ],
+    "penyerahan": [
+      {
+        "id": "pny-demo-0007-1",
+        "cara": "INSTALASI",
+        "nomorResi": null,
+        "kurir": null,
+        "jumlah": [
+          {
+            "itemId": "itm-demo-0007-1",
+            "jumlah": 1
+          }
+        ],
+        "kondisi": "BAIK",
+        "catatanKondisi": null,
+        "namaPenerima": "Raka Pratama (DEMO)",
+        "tandaTanganUrl": "/api/v1/serah-terima/srt-demo-0007/tanda-tangan/pny-demo-0007-1",
+        "garansiMulai": "2026-12-20",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-20T05:10:00.000Z"
+      }
+    ],
+    "tindakan": []
+  }
+}

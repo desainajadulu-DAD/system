@@ -1,0 +1,18 @@
+{
+  "kunciIdempotensi": "4d5e6f70-8192-4da3-beb4-cf3a4b5c6d74",
+  "versiData": 1,
+  "cara": "AMBIL_DI_TOKO",
+  "nomorResi": null,
+  "kurir": null,
+  "jumlah": [
+    {
+      "itemId": "itm-demo-0003-1",
+      "jumlah": 2
+    }
+  ],
+  "kondisi": "BAIK",
+  "catatanKondisi": null,
+  "namaPenerima": "Rina (DEMO)",
+  "tandaTanganPng": "iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAYAAAA16j4lAAAA30lEQVR42u3aSxaCMAxG4W7IgRP3v7N6XIAKCiFJv8EdQvvnwulzzDkH+qIIBINgEAyCQTAIBsEEg2AQDILfc7s/5jeqFz8iY8nQ1UVHZiwfvJLof/P9kjFt8DOfWyljuuCRxaucsYTgo6VklHx0f/a+r03wbJLP7Mee947oQkQJuEp01HCxtZ0RWYTool/d3tltbmlvZPraOv1RWfIZExPPJ47ox1Kz2tVm7S9SrdlWWJdG57Oz1DTjR8H2hvsccjjdaZ7R+WzzjG49uNEBgkEwCAbBIBgEEwyCQTAS8AQYpw3bgZTlbAAAAABJRU5ErkJggg==",
+  "fotoId": []
+}

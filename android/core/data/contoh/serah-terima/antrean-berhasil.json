@@ -1,0 +1,97 @@
+{
+  "serahTerima": [
+    {
+      "id": "srt-demo-0005",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0005",
+        "nomor": "PSN-DEMO-0005",
+        "judul": "[DEMO] Stiker label kemasan",
+        "pelanggan": {
+          "id": "plg-demo-05",
+          "nama": "Dapur Bunda (DEMO)"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "MENUNGGU",
+      "terkunci": true,
+      "jadwalInstalasi": null,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "tenggat": "2026-12-16",
+      "diubahPada": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "id": "srt-demo-0003",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0003",
+        "nomor": "PSN-DEMO-0003",
+        "judul": "[DEMO] Spanduk promo pembukaan",
+        "pelanggan": {
+          "id": "plg-demo-03",
+          "nama": "Apotek Sejahtera (DEMO)"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "MENUNGGU",
+      "terkunci": false,
+      "jadwalInstalasi": null,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "tenggat": "2026-12-17",
+      "diubahPada": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "id": "srt-demo-0006",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0006",
+        "nomor": "PSN-DEMO-0006",
+        "judul": "[DEMO] Kartu nama karyawan",
+        "pelanggan": {
+          "id": "plg-demo-06",
+          "nama": "PT Maju Bersama (DEMO)"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "MENUNGGU",
+      "terkunci": false,
+      "jadwalInstalasi": null,
+      "penanggungJawab": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "tenggat": "2026-12-16",
+      "diubahPada": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "id": "srt-demo-0007",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0007",
+        "nomor": "PSN-DEMO-0007",
+        "judul": "[DEMO] Booth kopi portabel",
+        "pelanggan": {
+          "id": "plg-demo-07",
+          "nama": "Kopi Senja (DEMO)"
+        }
+      },
+      "jalur": "PROYEK",
+      "status": "MENUNGGU",
+      "terkunci": false,
+      "jadwalInstalasi": "2026-12-20T03:00:00.000Z",
+      "penanggungJawab": {
+        "id": "pgn-demo-heru",
+        "nama": "Heru"
+      },
+      "tenggat": "2026-12-20",
+      "diubahPada": "2026-12-15T08:30:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null
+}

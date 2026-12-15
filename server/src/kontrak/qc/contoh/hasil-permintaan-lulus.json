@@ -1,0 +1,49 @@
+{
+  "kunciIdempotensi": "1a2b3c4d-5e6f-4a70-8b81-9c0d1e2f3a41",
+  "versiData": 2,
+  "butir": [
+    {
+      "butirId": "btq-0009-1",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-2",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-3",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-4",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-5",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-6",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-7",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-8",
+      "sesuai": true,
+      "catatan": null
+    }
+  ],
+  "hasil": "LULUS",
+  "alasan": null,
+  "penanggungJawabId": null
+}

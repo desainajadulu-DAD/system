@@ -1,0 +1,105 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0007",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0007",
+      "nomor": "PSN-DEMO-0007",
+      "judul": "[DEMO] Booth kopi portabel",
+      "pelanggan": {
+        "id": "plg-demo-07",
+        "nama": "Kopi Senja (DEMO)"
+      }
+    },
+    "jalur": "PROYEK",
+    "status": "MENUNGGU",
+    "terkunci": false,
+    "jadwalInstalasi": "2026-12-20T03:00:00.000Z",
+    "penanggungJawab": {
+      "id": "pgn-demo-heru",
+      "nama": "Heru"
+    },
+    "tenggat": "2026-12-20",
+    "diubahPada": "2026-12-20T05:00:00.000Z",
+    "versiData": 4,
+    "pembayaran": {
+      "lunas": true,
+      "tempoDisetujui": false
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI",
+      "INSTALASI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0007-1",
+        "nama": "Booth kopi portabel (DEMO)",
+        "satuan": "unit",
+        "jumlahPesanan": 1,
+        "jumlahDiserahkan": 0
+      }
+    ],
+    "lokasi": {
+      "alamat": "Jl. Contoh Raya No. 45, Tebing Tinggi (DEMO)",
+      "lintang": 3.3285,
+      "bujur": 99.1625
+    },
+    "foto": [
+      {
+        "id": "fst-demo-0007-3",
+        "jenis": "SESUDAH",
+        "tipe": "image/jpeg",
+        "ukuranByte": 405000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-3",
+        "penyerahanId": null,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-20T05:00:00.000Z"
+      },
+      {
+        "id": "fst-demo-0007-2",
+        "jenis": "SEBELUM",
+        "tipe": "image/jpeg",
+        "ukuranByte": 404000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-2",
+        "penyerahanId": null,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T08:20:00.000Z"
+      },
+      {
+        "id": "fst-demo-0007-1",
+        "jenis": "SEBELUM",
+        "tipe": "image/jpeg",
+        "ukuranByte": 403000,
+        "url": "/api/v1/serah-terima/srt-demo-0007/foto/fst-demo-0007-1",
+        "penyerahanId": null,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T08:18:00.000Z"
+      }
+    ],
+    "penyerahan": [],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SERAHKAN",
+        "label": "Simpan serah terima",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

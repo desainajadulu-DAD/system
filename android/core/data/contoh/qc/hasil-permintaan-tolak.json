@@ -1,0 +1,49 @@
+{
+  "kunciIdempotensi": "3c4d5e6f-7081-4c92-ada3-be2f3a4b5c63",
+  "versiData": 2,
+  "butir": [
+    {
+      "butirId": "btq-0009-1",
+      "sesuai": false,
+      "catatan": "Tinggi meja tidak sesuai spesifikasi SPK."
+    },
+    {
+      "butirId": "btq-0009-2",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-3",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-4",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-5",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-6",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-7",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-8",
+      "sesuai": true,
+      "catatan": null
+    }
+  ],
+  "hasil": "TOLAK",
+  "alasan": "Tinggi meja tidak sesuai spesifikasi dan tidak bisa diperbaiki tanpa membuat ulang rangka.",
+  "penanggungJawabId": null
+}
