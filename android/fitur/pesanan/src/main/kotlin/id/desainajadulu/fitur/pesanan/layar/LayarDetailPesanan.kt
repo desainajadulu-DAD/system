@@ -67,6 +67,7 @@ fun LayarDetailPesanan(
     onPesan: (teks: String, berhasil: Boolean) -> Unit,
     onKelolaPembayaran: (() -> Unit)? = null,
     onBatalkanPesanan: (() -> Unit)? = null,
+    onPerubahanOrder: (() -> Unit)? = null,
     muatUlang: Boolean = false,
     onMuatUlangDiproses: () -> Unit = {},
     repositori: PesananRepository? = null,
@@ -121,6 +122,12 @@ fun LayarDetailPesanan(
             onUbahCatatan = {
                 lembarTerbuka = false
                 onUbahCatatan(pesanan.nomor, pesanan.catatan.orEmpty())
+            },
+            onPerubahanOrder = onPerubahanOrder?.let { buka ->
+                {
+                    lembarTerbuka = false
+                    buka()
+                }
             },
             onPilihTindakan = {
                 lembarTerbuka = false
@@ -291,6 +298,7 @@ private fun IsiDetail(
 private fun LembarAksi(
     pesanan: DetailPesanan,
     onUbahCatatan: () -> Unit,
+    onPerubahanOrder: (() -> Unit)?,
     onPilihTindakan: (TindakanPesanan) -> Unit,
     onTutup: () -> Unit
 ) {
@@ -300,8 +308,10 @@ private fun LembarAksi(
             if (pesanan.bolehUbahCatatan) {
                 TombolTeks(teks = stringResource(R.string.pesanan_ubah_catatan), onKlik = onUbahCatatan)
             }
+            // Perubahan order (TASK-043b-2) punya layar sendiri; tombol di sana ditentukan server per peran.
+            onPerubahanOrder?.let { TombolTeks(teks = stringResource(R.string.ubah_buka), onKlik = it) }
             tindakanPesanan.forEach { t -> TombolTindakan(t, null, onPilihTindakan) }
-            if (!pesanan.bolehUbahCatatan && tindakanPesanan.isEmpty()) {
+            if (!pesanan.bolehUbahCatatan && onPerubahanOrder == null && tindakanPesanan.isEmpty()) {
                 Text(stringResource(R.string.pesanan_tidak_ada_aksi), style = MaterialTheme.typography.bodyMedium)
             }
         }
