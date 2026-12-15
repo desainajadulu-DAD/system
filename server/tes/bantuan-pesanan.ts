@@ -96,7 +96,10 @@ async function tulisPenawaranUji(
   return { penawaranId, versiId, totalRp, terminRp, pelangganId };
 }
 
-/** Catat pembayaran langsung (TASK-036 belum ada); status `TERVERIFIKASI` memakai pemverifikasi berbeda dari pencatat. */
+/**
+ * Catat pembayaran transfer langsung ke tabel, tanpa layanan dan tanpa alokasi invoice, untuk menyiapkan keadaan uji.
+ * Status `TERVERIFIKASI` memakai pemverifikasi berbeda dari pencatat. Layanan catat ada di `modul/keuangan/pembayaran`.
+ */
 export async function catatPembayaranUji(
   db: Kysely<Basisdata>,
   pesananId: string,
@@ -107,13 +110,14 @@ export async function catatPembayaranUji(
 ): Promise<string> {
   const diputuskan = status !== "MENUNGGU_VERIFIKASI";
   const { rows } = await sql<{ id: string }>`
-    INSERT INTO pembayaran (pesanan_id, metode, nominal_rp, status, dicatat_oleh, dicatat_pada, diverifikasi_oleh, diverifikasi_pada)
+    INSERT INTO pembayaran (pesanan_id, metode, nominal_rp, status, dicatat_oleh, dicatat_pada, diverifikasi_oleh, diverifikasi_pada,
+      tanggal_bayar, rekening_tujuan_kode, rekening_tujuan_label)
     VALUES (${pesananId}, 'TRANSFER', ${nominalRp}, ${status}, ${pencatatId}, now(),
-      ${diputuskan ? pemverifikasiId : null}, ${diputuskan ? sql`now()` : null})
+      ${diputuskan ? pemverifikasiId : null}, ${diputuskan ? sql`now()` : null}, CURRENT_DATE, 'TRANSFER', 'Rekening uji')
     RETURNING id`.execute(db);
   return rows[0].id;
 }
 
 /** Tabel pesanan dua jalur untuk dikosongkan di tes (pemicu append-only tidak menolak TRUNCATE). */
 export const TABEL_PESANAN_UJI =
-  "riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, pekerjaan, pesanan";
+  "riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan";

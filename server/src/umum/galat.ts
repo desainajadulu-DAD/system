@@ -194,6 +194,18 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Metode pembayaran ini belum bisa dipakai. Lihat alasannya di formulir.",
   },
+  ALOKASI_MELEBIHI_DANA: {
+    status: 409,
+    pesan: "Total pencocokan melebihi sisa dana. Kurangi nominal salah satu pesanan.",
+  },
+  DANA_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Dana ini baru saja dicocokkan orang lain. Muat ulang lalu periksa sisanya.",
+  },
+  PESANAN_TIDAK_MENERIMA_PEMBAYARAN: {
+    status: 409,
+    pesan: "Pesanan ini sudah dibatalkan, jadi tidak bisa menerima pembayaran.",
+  },
   REFUND_MELEBIHI_DANA: {
     status: 409,
     pesan: "Nominal refund melebihi dana terverifikasi pesanan yang belum direfund.",

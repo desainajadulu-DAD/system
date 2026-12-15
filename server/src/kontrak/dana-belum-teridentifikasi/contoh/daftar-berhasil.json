@@ -1,0 +1,88 @@
+{
+  "dana": [
+    {
+      "id": "dana-demo-2",
+      "versiData": 2,
+      "metode": "QRIS",
+      "nominalRp": 750000,
+      "tanggalDana": "2026-12-09",
+      "rekeningTujuan": {
+        "id": "QRIS",
+        "label": "QRIS DEMO (bukan QRIS asli)"
+      },
+      "namaPengirim": null,
+      "catatan": null,
+      "status": "SEBAGIAN_DICOCOKKAN",
+      "dicocokkanRp": 500000,
+      "sisaRp": 250000,
+      "umurHari": 5,
+      "pembayaran": [
+        {
+          "id": "byr-demo-23",
+          "pesanan": {
+            "id": "ps-demo-3",
+            "nomor": "PSN-2026-0038"
+          },
+          "nominalRp": 500000,
+          "status": "TERVERIFIKASI",
+          "dibalik": false,
+          "dicatatOleh": {
+            "id": "pgn-demo-ananda",
+            "nama": "Ananda Syafira (DEMO)"
+          },
+          "dicatatPada": "2026-12-10T11:00:00+07:00"
+        }
+      ],
+      "dicatatOleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura (DEMO)"
+      },
+      "dicatatPada": "2026-12-09T20:45:00+07:00",
+      "bolehCocokkan": true,
+      "alasanTidakBolehCocokkan": null
+    },
+    {
+      "id": "dana-demo-1",
+      "versiData": 1,
+      "metode": "TRANSFER",
+      "nominalRp": 2000000,
+      "tanggalDana": "2026-12-12",
+      "rekeningTujuan": {
+        "id": "TRANSFER",
+        "label": "Rekening DEMO ••0000 (bukan rekening asli)"
+      },
+      "namaPengirim": "PT CONTOH SEJAHTERA",
+      "catatan": "Masuk tanpa berita transfer.",
+      "status": "BELUM_DICOCOKKAN",
+      "dicocokkanRp": 0,
+      "sisaRp": 2000000,
+      "umurHari": 2,
+      "pembayaran": [],
+      "dicatatOleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura (DEMO)"
+      },
+      "dicatatPada": "2026-12-12T15:10:00+07:00",
+      "bolehCocokkan": true,
+      "alasanTidakBolehCocokkan": null
+    }
+  ],
+  "ringkasan": {
+    "jumlah": 2,
+    "totalSisaRp": 2250000
+  },
+  "bolehCatat": true,
+  "alasanTidakBolehCatat": null,
+  "rekeningTujuan": [
+    {
+      "id": "TRANSFER",
+      "metode": "TRANSFER",
+      "label": "Rekening DEMO ••0000 (bukan rekening asli)"
+    },
+    {
+      "id": "QRIS",
+      "metode": "QRIS",
+      "label": "QRIS DEMO (bukan QRIS asli)"
+    }
+  ]
+}

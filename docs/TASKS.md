@@ -117,7 +117,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N57) |
 | 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [x] (N56) |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [x] invoice per termin, DP otomatis, void lewat persetujuan (N58) |
-| 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
+| 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [x] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
@@ -733,9 +733,10 @@ Langkah:
 3. Alokasi ke beberapa invoice dengan total ≤ nominal (R16); kelebihan menjadi saldo pelanggan.
 4. Fungsi saldo pesanan BYR-11 di server.
 Kriteria selesai:
-- [ ] Permintaan ganda dengan kunci idempotensi sama hanya tercatat sekali
-- [ ] Alokasi melebihi nominal ditolak; kasus 3–7 `alur-pembayaran.md` teruji
-- [ ] KB-S, KB-D, KB-G
+- [x] Permintaan ganda dengan kunci idempotensi sama hanya tercatat sekali
+- [x] Alokasi melebihi nominal ditolak; kasus 3–7 `alur-pembayaran.md` teruji
+- [x] KB-S, KB-D, KB-G
+Catatan N59: unggah bukti dan penyambungan layar menyusul (TASK-037, TASK-038); dana belum teridentifikasi baru tersedia lewat API.
 Bergantung pada: TASK-035
 
 ### TASK-037: Verifikasi pembayaran dua orang

@@ -11,6 +11,7 @@ import { catatAudit } from "@/modul/audit/layanan";
 import { denganIdempotensi } from "@/modul/idempotensi/layanan";
 import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { ambilPengaturan } from "@/modul/pengaturan/baca";
+import { alokasikanPesanan, kunciPesananPenawaran } from "@/modul/keuangan/pembayaran/alokasi";
 import { ajukanPersetujuan } from "@/modul/persetujuan/ajukan";
 import { pastikanDisetujui } from "@/modul/persetujuan/periksa";
 import { buatGalat, validasi } from "@/umum/galat";
@@ -241,6 +242,9 @@ export async function terbitkanInvoice(db: Db, pelaku: PelakuInvoice, id: string
   periksaJatuhTempo(isi.jatuhTempo, sekarang);
   return denganTransaksi(db, (trx) =>
     denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: `terbitkanInvoice ${id}`, isi }, async () => {
+      // Pesanan dikunci sebelum invoice, sama dengan urutan pencatatan pembayaran (TASK-036), agar tidak saling mengunci.
+      const asal = POLA_UUID.test(id) ? await trx.selectFrom("invoice").select("penawaran_id").where("id", "=", id).executeTakeFirst() : undefined;
+      const pesananId = asal === undefined ? null : await kunciPesananPenawaran(trx, asal.penawaran_id);
       const inv = await kunciInvoice(trx, id, isi.versiData);
       if (inv.status !== "DRAF") {
         throw buatGalat(
@@ -249,6 +253,8 @@ export async function terbitkanInvoice(db: Db, pelaku: PelakuInvoice, id: string
         );
       }
       await terbitkanTerkunci(trx, inv, pelaku.id, isi.jatuhTempo, { sekarang, perangkat: opsi.perangkat ?? null });
+      // Pembayaran pesanan yang belum tertampung langsung menutup invoice yang baru terbit (BYR-06).
+      if (pesananId !== null) await alokasikanPesanan(trx, pesananId, pelaku.id, sekarang);
       return bacaInvoice(trx, id, sekarang);
     }),
   );
@@ -382,5 +388,7 @@ export async function buatInvoiceDpOtomatis(trx: Trx, penawaranId: string, sekar
     undefined,
     { sekarang, perangkat: null },
   );
+  const pesananId = await kunciPesananPenawaran(trx, penawaranId);
+  if (pesananId !== null) await alokasikanPesanan(trx, pesananId, null, sekarang);
   return { id: draf.id, nomor };
 }

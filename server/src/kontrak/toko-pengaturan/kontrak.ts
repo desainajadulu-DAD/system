@@ -84,7 +84,8 @@ const skemaQrisResmi = z
   })
   .strict();
 
-const skemaPembayaran = z
+/** Rekening dan QRIS resmi toko; dipakai juga sebagai rekening tujuan pencatatan pembayaran (TASK-036, N59). */
+export const skemaPembayaranToko = z
   .object({
     /** `null` = belum diisi Owner. Hanya transfer bank dan QRIS (keputusan Owner untuk toko online). */
     transfer: skemaRekeningResmi.nullable(),
@@ -107,7 +108,7 @@ export const skemaPengaturanToko = z
     identitasKontak: skemaIdentitasKontak,
     pengambilan: skemaPengambilan,
     unggahan: skemaUnggahan,
-    pembayaran: skemaPembayaran,
+    pembayaran: skemaPembayaranToko,
     checkout: skemaCheckout,
     /** Hasil penilaian server: terbuka bila saklar dibuka dan semua syarat terpenuhi. */
     checkoutTerbuka: z.boolean(),
@@ -150,7 +151,7 @@ export const skemaPermintaanUbahPengaturanToko = z
         .strict(),
       z.object({ bagian: z.literal("PENGAMBILAN"), nilai: skemaPengambilan }).strict(),
       z.object({ bagian: z.literal("UNGGAHAN"), nilai: skemaUnggahan }).strict(),
-      z.object({ bagian: z.literal("PEMBAYARAN"), nilai: skemaPembayaran }).strict(),
+      z.object({ bagian: z.literal("PEMBAYARAN"), nilai: skemaPembayaranToko }).strict(),
       z.object({ bagian: z.literal("CHECKOUT"), nilai: skemaCheckout }).strict(),
     ]),
     alasan: skemaAlasan,

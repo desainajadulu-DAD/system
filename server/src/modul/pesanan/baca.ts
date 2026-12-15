@@ -54,7 +54,7 @@ export async function bacaHak(db: Db, peran: string): Promise<HakPelaku> {
 // Pembayaran
 // ---------------------------------------------------------------------------------------------
 
-interface BarisBayar {
+export interface BarisBayar {
   id: string;
   pesanan_id: string;
   metode: "TUNAI" | "QRIS" | "TRANSFER";
@@ -99,7 +99,16 @@ export async function danaPesanan(db: Db, pesananId: string, totalRp: number, dp
 }
 
 /** Jenis tampilan pembayaran menurut urutan dana yang tercatat: menutup DP, melunasi, atau termin di antaranya. */
-function jenisBayar(bayar: readonly BarisBayar[], totalRp: number, dpSyaratRp: number) {
+export interface JenisBayarPesanan {
+  id: string;
+  jenis: "DP" | "TERMIN" | "PELUNASAN";
+  nominalRp: number;
+  metode: BarisBayar["metode"];
+  status: BarisBayar["status"];
+  dicatatPada: string;
+}
+
+export function jenisBayar(bayar: readonly BarisBayar[], totalRp: number, dpSyaratRp: number): JenisBayarPesanan[] {
   let sebelum = 0;
   return bayar.map((b) => {
     const nominal = Number(b.nominal_rp);

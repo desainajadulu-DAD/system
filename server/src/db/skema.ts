@@ -499,6 +499,14 @@ export interface TabelPembayaran {
   dibuat_pada: WaktuBawaan;
   diubah_pada: WaktuBawaan;
   versi: Generated<number>;
+  /** Kolom TASK-036 (migrasi 0033): salinan formulir catat; ikut dikunci pemicu nilai. */
+  tanggal_bayar: ColumnType<Date | null, string | null | undefined, never>;
+  rekening_tujuan_kode: ColumnType<"TRANSFER" | "QRIS" | null, "TRANSFER" | "QRIS" | null | undefined, never>;
+  rekening_tujuan_label: ColumnType<string | null, string | null | undefined, never>;
+  nama_pengirim: ColumnType<string | null, string | null | undefined, never>;
+  catatan: ColumnType<string | null, string | null | undefined, never>;
+  jumlah_bukti_direncanakan: ColumnType<number, number | undefined, never>;
+  dana_id: ColumnType<string | null, string | null | undefined, never>;
 }
 
 export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";
@@ -835,6 +843,33 @@ export interface TabelItemInvoice {
   dibuat_oleh: string | null;
 }
 
+/** Uang masuk tanpa keterangan pesanan (kasus 7); nilainya terkunci (migrasi 0033). */
+export interface TabelDanaBelumTeridentifikasi {
+  id: Generated<string>;
+  metode: SekaliTulis<"TRANSFER" | "QRIS">;
+  nominal_rp: SekaliTulis<string, number>;
+  tanggal_dana: SekaliTulis<Date, string>;
+  rekening_tujuan_kode: SekaliTulis<"TRANSFER" | "QRIS">;
+  rekening_tujuan_label: SekaliTulis<string>;
+  nama_pengirim: SekaliTulis<string | null>;
+  catatan: SekaliTulis<string | null>;
+  dicatat_oleh: SekaliTulis<string>;
+  dicatat_pada: SekaliTulis<Date, Date | string>;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  versi: Generated<number>;
+}
+
+/** Bagian pembayaran yang menutup satu invoice; hanya bisa ditambah (migrasi 0033, R16). */
+export interface TabelAlokasiPembayaran {
+  id: Generated<string>;
+  pembayaran_id: SekaliTulis<string>;
+  invoice_id: SekaliTulis<string>;
+  nominal_rp: SekaliTulis<string, number>;
+  dibuat_oleh: SekaliTulis<string | null>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -893,4 +928,6 @@ export interface Basisdata {
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;
+  dana_belum_teridentifikasi: TabelDanaBelumTeridentifikasi;
+  alokasi_pembayaran: TabelAlokasiPembayaran;
 }
