@@ -118,7 +118,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [x] (N56) |
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [x] invoice per termin, DP otomatis, void lewat persetujuan (N58) |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [x] |
-| 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
+| 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [x] |
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
@@ -1233,8 +1233,8 @@ Langkah:
 2. Pembayaran tunai masuk laci dan dialokasikan ke invoice; non-tunai menunggu verifikasi seperti biasa.
 3. Pembayaran lebih menjadi saldo pelanggan (`docs/alur-pembayaran.md` bagian 6).
 Kriteria selesai:
-- [ ] Tombol serah terima tetap terkunci sampai saldo nol
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Tombol serah terima tetap terkunci sampai saldo nol (tes integrasi `pelunasan-kasir.test.ts`, tes tampilan `TampilanPelunasanTest`)
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K (keputusan N60; uji di HP asli dan tablet menunggu Owner)
 Bergantung pada: TASK-036, TASK-070
 
 ### TASK-119: Laporan harian kasir untuk Owner

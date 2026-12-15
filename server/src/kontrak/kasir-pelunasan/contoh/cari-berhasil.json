@@ -1,0 +1,20 @@
+{
+  "pesanan": [
+    {
+      "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "nomor": "PSN-2026-0042",
+      "pelanggan": "Contoh Pelanggan",
+      "status": "MENUNGGU_PELUNASAN",
+      "totalRp": 3000000,
+      "sisaRp": 1500000
+    },
+    {
+      "id": "8b2c3d4e-5f60-4b7c-9d8e-0f1a2b3c4d5e",
+      "nomor": "PSN-2026-0038",
+      "pelanggan": "Contoh Pelanggan",
+      "status": "PRODUKSI",
+      "totalRp": 750000,
+      "sisaRp": 375000
+    }
+  ]
+}

@@ -181,3 +181,35 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
     .execute();
   return saldo;
 }
+
+/**
+ * Samakan status invoice dan saldo pelanggan setelah pembayaran terverifikasi di luar verifikasi satu per satu,
+ * misalnya tunai pelunasan yang ikut terverifikasi saat tutup kasir diverifikasi (TASK-118, N60). Hanya pesanan dari
+ * penawaran yang punya invoice dan saldo.
+ */
+export async function samakanSesudahVerifikasi(trx: Trx, pembayaranId: readonly string[], pelakuId: string | null, sekarang: Date): Promise<void> {
+  if (pembayaranId.length === 0) return;
+  const invoice = await trx
+    .selectFrom("alokasi_pembayaran")
+    .select("invoice_id")
+    .distinct()
+    .where("pembayaran_id", "in", [...pembayaranId])
+    .execute();
+  await perbaruiStatusInvoice(
+    trx,
+    invoice.map((i) => i.invoice_id),
+    pelakuId,
+    sekarang,
+  );
+  const pelanggan = await trx
+    .selectFrom("pembayaran as b")
+    .innerJoin("pesanan as p", "p.id", "b.pesanan_id")
+    .select("p.pelanggan_id")
+    .distinct()
+    .where("b.id", "in", [...pembayaranId])
+    .where("p.sumber", "=", "PENAWARAN")
+    .execute();
+  for (const { pelanggan_id } of pelanggan) {
+    if (pelanggan_id !== null) await perbaruiSaldoPelanggan(trx, pelanggan_id, sekarang);
+  }
+}
