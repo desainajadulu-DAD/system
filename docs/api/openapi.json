@@ -15090,7 +15090,7 @@
                   "tidak-ditemukan": {
                     "value": {
                       "kode": "TIDAK_DITEMUKAN",
-                      "pesan": "Pesanan tidak ditemukan atau tidak dibayar lewat kasir."
+                      "pesan": "Pesanan proyek tidak ditemukan."
                     }
                   }
                 }
