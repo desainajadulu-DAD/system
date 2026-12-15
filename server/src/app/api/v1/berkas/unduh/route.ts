@@ -4,7 +4,7 @@ import { periksaTokenUnduh } from "@/modul/berkas/tanda";
 import { buatGalat } from "@/umum/galat";
 
 /**
- * GET /api/v1/berkas/unduh?t=…: isi berkas lewat URL bertanda tangan berumur 5 menit (TASK-050; keputusan N68).
+ * GET /api/v1/berkas/unduh?t=…: isi berkas lewat URL bertanda tangan berumur 5 menit (TASK-050; keputusan N69).
  * URL hanya dibuat sesudah hak staf atau tautan pelanggan diperiksa. Token rusak, palsu, atau kedaluwarsa dijawab
  * `TIDAK_DITEMUKAN` tanpa membedakan sebabnya.
  */

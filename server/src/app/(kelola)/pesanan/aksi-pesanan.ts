@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type { PermintaanAjukanPembatalan, PermintaanJalankanPembatalan, ResponsPembatalan } from "@/kontrak/pembatalan-pesanan/kontrak";
+import type { PermintaanCatatPerubahan, PermintaanTindakanPerubahan, ResponsPerubahanOrder } from "@/kontrak/perubahan-order/kontrak";
 import type { DetailPesanan, PermintaanTindakanPesanan, PermintaanUbahCatatan } from "@/kontrak/pesanan/kontrak";
 import { wajibPelaku } from "../_umum/pelaku";
 import { repositoriPesanan } from "./_data/repositori-pesanan";
@@ -35,4 +36,12 @@ export async function aksiAjukanPembatalan(id: string, isi: PermintaanAjukanPemb
 
 export async function aksiJalankanPembatalan(id: string, isi: PermintaanJalankanPembatalan): Promise<HasilApi<ResponsPembatalan>> {
   return segarkan(await repositoriPesanan().jalankanPembatalan(await wajibPelaku(), id, isi));
+}
+
+export async function aksiCatatPerubahan(id: string, isi: PermintaanCatatPerubahan): Promise<HasilApi<ResponsPerubahanOrder>> {
+  return segarkan(await repositoriPesanan().catatPerubahan(await wajibPelaku(), id, isi));
+}
+
+export async function aksiTindakanPerubahan(id: string, isi: PermintaanTindakanPerubahan): Promise<HasilApi<ResponsPerubahanOrder>> {
+  return segarkan(await repositoriPesanan().tindakanPerubahan(await wajibPelaku(), id, isi));
 }

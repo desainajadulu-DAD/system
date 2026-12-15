@@ -24,7 +24,7 @@ import { alamatTautan, bacaKunciTautan, buatKodeTautan, dekripsiKode, enkripsiKo
 import type { KlienPelanggan } from "./penawaran";
 
 /**
- * Tautan unggah file asli pelanggan (TASK-050; F-050; DSN-01; TTS-06; keputusan N68).
+ * Tautan unggah file asli pelanggan (TASK-050; F-050; DSN-01; TTS-06; keputusan N69).
  *
  * - Kode acak sama dengan tautan penawaran (hash SHA-256 di basis data, salinan terenkripsi bila kunci diatur).
  *   Kode salah atau dicabut selalu `TIDAK_DITEMUKAN` dan dihitung per IP; setelah batasnya semua permintaan dari IP
