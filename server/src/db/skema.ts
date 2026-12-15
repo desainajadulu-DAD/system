@@ -373,18 +373,21 @@ export interface TabelPesanan extends KolomStandar {
   /** Penekan "Mulai kerjakan" (migrasi 0023); `NULL` saat masih antre. */
   dikerjakan_oleh: string | null;
   dikerjakan_pada: WaktuNull;
-  /** Kolom pesanan dua jalur (migrasi 0031). Rujukan penawaran, jalur, dan salinan uang terkunci trigger. */
+  /**
+   * Kolom pesanan dua jalur (migrasi 0031). Rujukan penawaran, jalur, dan salinan uang terkunci trigger; versi dan
+   * salinan uang hanya berubah lewat perubahan order yang diterapkan (migrasi 0037, `modul/pesanan/perubahan`).
+   */
   jalur: ColumnType<JalurPesananDb, JalurPesananDb | undefined, never>;
   judul: string | null;
   penawaran_id: SekaliTulis<string | null, string | null | undefined>;
-  versi_penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  versi_penawaran_id: ColumnType<string | null, string | null | undefined, string>;
   /** Tanggal tenggat, dibaca sebagai teks `YYYY-MM-DD`. */
   tenggat: ColumnType<string | null, string | null | undefined, string | null>;
   penanggung_jawab_id: string | null;
   catatan: string | null;
-  biaya_tambahan_rp: ColumnType<string, number | undefined, never>;
-  diskon_rp: ColumnType<string, number | undefined, never>;
-  dp_syarat_rp: ColumnType<string | null, number | null | undefined, never>;
+  biaya_tambahan_rp: ColumnType<string, number | undefined, number>;
+  diskon_rp: ColumnType<string, number | undefined, number>;
+  dp_syarat_rp: ColumnType<string | null, number | null | undefined, number>;
 }
 
 export type SumberPesananDb = "KASIR" | "PENAWARAN";
@@ -551,6 +554,32 @@ export interface TabelPembatalanPesanan {
   dijalankan_oleh: ColumnType<string | null, string | null | undefined, string>;
   dijalankan_pada: ColumnType<Date | null, Date | null | undefined, Date>;
   dibuat_pada: ColumnType<Date, Date | undefined, never>;
+  diubah_pada: ColumnType<Date, Date | undefined, Date>;
+  versi: ColumnType<number, number | undefined, number>;
+}
+
+/** Permintaan perubahan order (migrasi 0037, TASK-043b); status dibaca dari kolom, revisi, dan persetujuannya. */
+export interface TabelPerubahanOrder {
+  id: ColumnType<string, string | undefined, never>;
+  nomor: ColumnType<string, string, never>;
+  pesanan_id: ColumnType<string, string, never>;
+  versi_asal_id: ColumnType<string, string, never>;
+  permintaan: ColumnType<string, string, never>;
+  dampak_bahan: ColumnType<string | null, string | null | undefined, string>;
+  dampak_jadwal: ColumnType<string | null, string | null | undefined, string>;
+  dampak_pekerjaan: ColumnType<string | null, string | null | undefined, string>;
+  dinilai_oleh: ColumnType<string | null, string | null | undefined, string>;
+  dinilai_pada: ColumnType<Date | null, Date | null | undefined, Date>;
+  versi_revisi_id: ColumnType<string | null, string | null | undefined, string>;
+  persetujuan_id: ColumnType<string | null, string | null | undefined, string>;
+  diterapkan_oleh: ColumnType<string | null, string | null | undefined, string>;
+  diterapkan_pada: ColumnType<Date | null, Date | null | undefined, Date>;
+  dibatalkan_oleh: ColumnType<string | null, string | null | undefined, string>;
+  dibatalkan_pada: ColumnType<Date | null, Date | null | undefined, Date>;
+  alasan_batal: ColumnType<string | null, string | null | undefined, string>;
+  dibuat_oleh: ColumnType<string, string, never>;
+  dibuat_pada: ColumnType<Date, Date | undefined, never>;
+  diubah_oleh: ColumnType<string | null, string | null | undefined, string>;
   diubah_pada: ColumnType<Date, Date | undefined, Date>;
   versi: ColumnType<number, number | undefined, number>;
 }
@@ -955,6 +984,7 @@ export interface Basisdata {
   pembayaran: TabelPembayaran;
   refund: TabelRefund;
   pembatalan_pesanan: TabelPembatalanPesanan;
+  perubahan_order: TabelPerubahanOrder;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;
   produk_toko: TabelProdukToko;
