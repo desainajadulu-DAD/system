@@ -9,8 +9,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
-/** Bukti untuk pembayaran atau untuk transfer refund. */
-enum class JenisBukti { PEMBAYARAN, REFUND }
+/** Bukti untuk pembayaran, untuk transfer refund, atau foto progres SPK (TASK-056). */
+enum class JenisBukti { PEMBAYARAN, REFUND, PROGRES_SPK }
 
 /**
  * Satu foto bukti yang menunggu dikirim. Foto disalin ke folder aplikasi saat dicatat, sehingga tetap ada walau
@@ -24,6 +24,8 @@ data class BuktiTertunda(
     val namaBerkas: String,
     val tipe: String,
     val percobaan: Int = 0,
+    /** Tahap aktif saat foto progres SPK diambil; `null` untuk bukti pembayaran dan refund. */
+    val tahapId: String? = null,
     /** Terisi bila server menolak berkas secara permanen (misalnya terlalu besar); tidak dikirim ulang. */
     val galatPermanen: String? = null
 )
@@ -45,7 +47,7 @@ interface PenyimpananAntreanBukti {
 enum class HasilPutaran { SELESAI, ULANGI }
 
 /**
- * Antrean unggah foto bukti (TASK-041). Pembayaran dicatat lebih dulu dengan kunci idempotensi; fotonya menyusul
+ * Antrean unggah foto bukti (TASK-041) dan foto progres SPK (TASK-056). Pembayaran dicatat lebih dulu dengan kunci idempotensi; fotonya menyusul
  * lewat antrean ini agar sinyal buruk tidak menggagalkan pencatatan.
  *
  * Aturan kirim ulang:
@@ -63,10 +65,16 @@ class AntreanBukti(
     private val kunci = Mutex()
 
     /** Menambah foto ke antrean; pemanggil lalu menjadwalkan pekerja ([JadwalUnggahBukti]). */
-    suspend fun tambah(jenis: JenisBukti, targetId: String, isi: ByteArray, tipe: String): BuktiTertunda {
+    suspend fun tambah(
+        jenis: JenisBukti,
+        targetId: String,
+        isi: ByteArray,
+        tipe: String,
+        tahapId: String? = null
+    ): BuktiTertunda {
         require(tipe in TIPE_BERKAS_BUKTI) { "Tipe berkas $tipe tidak didukung." }
         val id = buatId()
-        val bukti = BuktiTertunda(id, jenis, targetId, "bukti-$id", tipe)
+        val bukti = BuktiTertunda(id, jenis, targetId, "bukti-$id", tipe, tahapId = tahapId)
         kunci.withLock {
             penyimpanan.simpanIsi(bukti.namaBerkas, isi)
             penyimpanan.tulis(penyimpanan.baca() + bukti)
@@ -93,7 +101,7 @@ class AntreanBukti(
             if (bukti.galatPermanen != null) return@mapNotNull bukti
             val isi = penyimpanan.bacaIsi(bukti.namaBerkas)
                 ?: return@mapNotNull bukti.copy(galatPermanen = PESAN_BERKAS_HILANG)
-            when (val hasil = pengirim.kirim(bukti.jenis, bukti.targetId, isi, bukti.tipe)) {
+            when (val hasil = pengirim.kirim(bukti, isi)) {
                 is HasilData.Berhasil -> {
                     penyimpanan.hapusIsi(bukti.namaBerkas)
                     null
