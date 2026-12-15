@@ -2001,6 +2001,72 @@
         }
       ]
     },
+    "pembatalan-pesanan": {
+      "pratinjauPembatalan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembatalan-pesanan/pratinjau-berhasil.json"
+        },
+        {
+          "nama": "disetujui",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembatalan-pesanan/pratinjau-disetujui.json"
+        },
+        {
+          "nama": "tidak-boleh",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembatalan-pesanan/pratinjau-tidak-boleh.json"
+        }
+      ],
+      "ajukanPembatalan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembatalan-pesanan/ajukan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "pembatalan-pesanan/ajukan-berhasil.json"
+        },
+        {
+          "nama": "tidak-sah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembatalan-pesanan/ajukan-tidak-sah.json"
+        },
+        {
+          "nama": "sudah-diajukan",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembatalan-pesanan/ajukan-sudah-diajukan.json"
+        }
+      ],
+      "jalankanPembatalan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "pembatalan-pesanan/jalankan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "pembatalan-pesanan/jalankan-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "pembatalan-pesanan/jalankan-belum-disetujui.json"
+        }
+      ]
+    },
     "pembayaran": {
       "keuanganPesanan": [
         {

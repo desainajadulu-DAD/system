@@ -3,6 +3,7 @@ import { berhasil, gagal } from "@/contoh/repositori";
 import { ambilDb } from "@/db/koneksi";
 import { punyaHak } from "@/modul/akses/izin";
 import { bacaDetailPesanan, daftarPesanan } from "@/modul/pesanan/baca";
+import { ajukanPembatalan, bacaPratinjauPembatalan, jalankanPembatalan } from "@/modul/pesanan/pembatalan";
 import { jalankanTindakanPesanan, ubahCatatanPesanan } from "@/modul/pesanan/simpan";
 import { GalatAplikasi } from "@/umum/galat";
 import type { Pelaku } from "../../_umum/peran-contoh";
@@ -42,6 +43,21 @@ export function buatRepositoriPesananServer(): RepositoriPesanan {
     async tindakan(pelaku, id, isi) {
       if (!(await boleh(pelaku, "LIHAT"))) return gagal("AKSES_DITOLAK");
       return jalankan(async () => (await jalankanTindakanPesanan(ambilDb(), pelaku, id, isi)).pesanan);
+    },
+
+    async pratinjauPembatalan(pelaku, id) {
+      if (!(await boleh(pelaku, "KELOLA"))) return gagal("AKSES_DITOLAK", "Peran Anda tidak boleh membatalkan pesanan.");
+      return jalankan(() => bacaPratinjauPembatalan(ambilDb(), pelaku, id));
+    },
+
+    async ajukanPembatalan(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "KELOLA"))) return gagal("AKSES_DITOLAK", "Peran Anda tidak boleh membatalkan pesanan.");
+      return jalankan(() => ajukanPembatalan(ambilDb(), pelaku, id, isi));
+    },
+
+    async jalankanPembatalan(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "KELOLA"))) return gagal("AKSES_DITOLAK", "Peran Anda tidak boleh membatalkan pesanan.");
+      return jalankan(() => jalankanPembatalan(ambilDb(), pelaku, id, isi));
     },
 
     async ubahCatatan(pelaku, id, isi) {

@@ -73,6 +73,20 @@ fun TombolKedua(
     sumberInteraksi: MutableInteractionSource? = null
 ) = TombolDasar(JenisTombol.KEDUA, teks, onKlik, modifier, aktif, memuat, berhasil, alasanNonaktif, sumberInteraksi)
 
+/**
+ * Tombol berbahaya: latar `error`, tulisan `onError`. Untuk aksi yang sulit dibatalkan di luar dialog, misalnya
+ * mengajukan atau menjalankan pembatalan pesanan. Tetap diikuti dialog konfirmasi.
+ */
+@Composable
+fun TombolBahaya(
+    teks: String,
+    onKlik: () -> Unit,
+    modifier: Modifier = Modifier,
+    aktif: Boolean = true,
+    memuat: Boolean = false,
+    alasanNonaktif: String? = null
+) = TombolDasar(JenisTombol.BERBAHAYA, teks, onKlik, modifier, aktif, memuat, alasanNonaktif = alasanNonaktif)
+
 /** Tombol teks untuk aksi ringan. */
 @Composable
 fun TombolTeks(

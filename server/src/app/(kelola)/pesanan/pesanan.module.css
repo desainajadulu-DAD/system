@@ -298,6 +298,25 @@
   inline-size: 100%;
 }
 
+/* Tautan ke formulir pembatalan (TASK-043a): bentuk tombol garis, warna galat karena tindakannya sulit dibatalkan. */
+.tautanBahaya {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  padding: 0 var(--dad-jarak-5);
+  border: 1px solid var(--dad-warna-error);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-error);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+}
+
+.tautanBahaya:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}
+
 .pesanGalat {
   margin: 0;
   color: var(--dad-warna-error);

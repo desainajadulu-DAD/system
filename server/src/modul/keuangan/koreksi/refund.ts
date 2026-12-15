@@ -41,7 +41,7 @@ interface PesananRefund {
 }
 
 
-async function bacaDanaBersih(trx: Trx, pesananId: string): Promise<{ terverifikasiRp: number; direfundRp: number; berjalanRp: number }> {
+async function bacaDanaBersih(trx: Kysely<Basisdata>, pesananId: string): Promise<{ terverifikasiRp: number; direfundRp: number; berjalanRp: number }> {
   const { rows } = await sql<{ terverifikasi_rp: string; direfund_rp: string; berjalan_rp: string }>`
     SELECT
       (SELECT COALESCE(sum(b.nominal_rp), 0) FROM pembayaran b

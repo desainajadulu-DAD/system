@@ -19,6 +19,7 @@ import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.fitur.pesanan.R as RPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarDaftarPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarDetailPesanan
+import id.desainajadulu.fitur.pesanan.layar.LayarPembatalanPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarUbahCatatan
 import id.desainajadulu.internal.AplikasiDadTim
 import id.desainajadulu.internal.R
@@ -31,6 +32,7 @@ private const val KUNCI_CATATAN_MASUK = "catatan_masuk"
 private const val KUNCI_DRAF = "draf"
 private const val KUNCI_HASIL = "hasil"
 private const val HASIL_DRAF = "draf"
+private const val KUNCI_MUAT_ULANG = "muat_ulang"
 
 /**
  * Kunci `SavedStateHandle` entri layar formulir: `true` bila ada perubahan belum disimpan.
@@ -47,6 +49,9 @@ val PERAN_LIHAT_PESANAN =
         PeranInternal.DESAINER,
         PeranInternal.KEPALA_PRODUKSI
     )
+
+/** Peran yang boleh membatalkan pesanan, sama dengan hak kelola PSN di migrasi 0005. Server tetap pemeriksa akhir. */
+val PERAN_BATALKAN_PESANAN = setOf(PeranInternal.OWNER, PeranInternal.MANAGER, PeranInternal.ADMIN)
 
 @Composable
 private fun repositoriPesanan(peran: PeranInternal?): PesananRepository? {
@@ -83,6 +88,7 @@ fun NavGraphBuilder.grafPesanan(
             val penyimpan = entri.savedStateHandle
             val draf by penyimpan.getStateFlow<String?>(KUNCI_DRAF, null).collectAsStateWithLifecycle()
             val catatanMasuk by penyimpan.getStateFlow<String?>(KUNCI_CATATAN_MASUK, null).collectAsStateWithLifecycle()
+            val muatUlang by penyimpan.getStateFlow(KUNCI_MUAT_ULANG, false).collectAsStateWithLifecycle()
             TampilkanHasilFormulir(penyimpan, tampilkanPesan)
             DijagaPeran(boleh, R.string.akses_pesanan, judul = R.string.menu_pesanan) {
                 LayarDetailPesanan(
@@ -105,12 +111,46 @@ fun NavGraphBuilder.grafPesanan(
                     } else {
                         null
                     },
+                    onBatalkanPesanan = if (peran in PERAN_BATALKAN_PESANAN) {
+                        { if (entri.masihAktif()) pengendali.navigate(Rute.pembatalanPesanan(id)) }
+                    } else {
+                        null
+                    },
+                    muatUlang = muatUlang,
+                    onMuatUlangDiproses = { penyimpan[KUNCI_MUAT_ULANG] = false },
                     repositori = repositoriPesanan(peran)
                 )
             }
         }
         layarUbahCatatan(pengendali)
+        layarPembatalan(pengendali, peran, tampilkanPesan)
         layarPembayaranPesanan(pengendali, peran, tampilkanPesan)
+    }
+}
+
+/**
+ * Batalkan pesanan (TASK-043a). Setelah pengajuan atau pembatalan berhasil, detail pesanan di bawahnya diminta
+ * memuat ulang agar status dan tindakannya sesuai server.
+ */
+private fun NavGraphBuilder.layarPembatalan(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    tampilkanPesan: (VisualSnackbarDad) -> Unit
+) {
+    composable(Rute.PEMBATALAN_PESANAN) { entri ->
+        val induk = remember(entri) { pengendali.previousBackStackEntry?.savedStateHandle }
+        val pabrik = (LocalContext.current.applicationContext as? AplikasiDadTim)?.pabrikRepositori
+        val repositori = remember(pabrik) { pabrik?.pembatalanPesanan() }
+        DijagaPeran(peran in PERAN_BATALKAN_PESANAN, R.string.akses_batal_pesanan, judul = R.string.menu_pesanan) {
+            LayarPembatalanPesanan(
+                idPesanan = entri.arguments?.getString(Rute.ARG_ID_PESANAN).orEmpty(),
+                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onBerubah = { induk?.set(KUNCI_MUAT_ULANG, true) },
+                onPesan = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) },
+                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
+                repositori = repositori
+            )
+        }
     }
 }
 

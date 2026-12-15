@@ -1,4 +1,5 @@
 import type { HasilApi } from "@/contoh/jenis";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
 import { berhasil, gagal, jadikanJanji, periksaIsi, simpanGlobal, tanggalWib, waktuWib, type Sinkron } from "@/contoh/repositori";
 import contohDaftar from "@/kontrak/pembayaran/contoh/daftar-berhasil.json";
 import contohDetail from "@/kontrak/pembayaran/contoh/detail-berhasil.json";
@@ -29,14 +30,15 @@ import { skemaResponsDaftarPesanan } from "@/kontrak/pesanan/kontrak";
 import type { z } from "zod";
 import type { PeranInternal } from "../../_umum/menu-peran";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatRepositoriPembayaranServer } from "./repositori-pembayaran-server";
 import type { KueriDaftarPembayaran } from "./saringan-pembayaran";
 
 /**
  * Repositori pembayaran untuk web manajemen (TASK-042b; kontrak `pembayaran` dari TASK-041).
  *
- * Server pembayaran dibuat di TASK-036 sampai TASK-038, jadi layar web sementara selalu memakai **data contoh**
- * berlabel DEMO, seperti toko online sebelum backend-nya ada. Repositori ini meniru aturan yang nanti dipenuhi
- * server, sama dengan repositori palsu Android (`FakePembayaranRepository`):
+ * Sumber data `api` memakai layanan server pembayaran (TASK-036 sampai TASK-038; `repositori-pembayaran-server.ts`).
+ * Sumber data `contoh` memakai **data contoh** berlabel DEMO untuk pengembangan dan tinjauan Owner. Repositori
+ * contoh ini meniru aturan server, sama dengan repositori palsu Android (`FakePembayaranRepository`):
  * - LIHAT dan KELOLA (catat, foto bukti, ajukan refund): Owner, Manager, Admin. SETUJUI (verifikasi, tolak,
  *   balik, catat transfer refund): Owner dan Manager (matriks hak migrasi 0005).
  * - Pencatat tidak boleh memverifikasi pembayaran yang sama (R07); yang dicatat Manager diverifikasi Owner.
@@ -548,7 +550,8 @@ export function buatRepositoriPembayaranContoh(sekarang: () => string = () => wa
   };
 }
 
-/** Repositori yang dipakai layar: data contoh satu per proses server sampai server pembayaran tersedia. */
+/** Repositori yang dipakai layar: layanan server untuk sumber `api`, data contoh satu per proses untuk `contoh`. */
 export function repositoriPembayaran(): RepositoriPembayaran {
+  if (konfigurasiDariEnv().sumber === "api") return buatRepositoriPembayaranServer();
   return jadikanJanji(simpanGlobal("__dadRepositoriPembayaranWeb", () => buatRepositoriPembayaranContoh()));
 }

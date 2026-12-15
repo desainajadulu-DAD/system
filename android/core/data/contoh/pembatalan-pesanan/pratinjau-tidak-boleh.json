@@ -1,0 +1,32 @@
+{
+  "demo": true,
+  "pesanan": {
+    "id": "psn-demo-0005",
+    "nomor": "PSN-DEMO-0005",
+    "judul": "[DEMO] Banner promo 3×1 m",
+    "status": "MENUNGGU_DP",
+    "versiData": 2,
+    "pelanggan": {
+      "id": "plg-contoh-02",
+      "nama": "Budi Santoso"
+    }
+  },
+  "ringkasan": {
+    "pekerjaan": [
+      {
+        "jalur": "CETAK",
+        "status": "MENUNGGU_DP"
+      }
+    ],
+    "totalRp": 450000,
+    "dpSyaratRp": 225000,
+    "terverifikasiRp": 0,
+    "menungguVerifikasiRp": 225000,
+    "dpTidakDikembalikanRp": 0,
+    "kelebihanDpRp": 0
+  },
+  "butuhPersetujuan": true,
+  "langkah": "TIDAK_BOLEH",
+  "alasanTidakBoleh": "Masih ada pembayaran Rp 225.000 yang menunggu verifikasi. Verifikasi atau tolak dulu agar ringkasan dana benar.",
+  "terakhir": null
+}

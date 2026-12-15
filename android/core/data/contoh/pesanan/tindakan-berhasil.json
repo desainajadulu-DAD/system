@@ -167,8 +167,8 @@
         "label": "Ajukan pembatalan ke Owner",
         "pekerjaanId": null,
         "butuhAlasan": true,
-        "boleh": true,
-        "alasanTidakBoleh": null
+        "boleh": false,
+        "alasanTidakBoleh": "Pekerjaan Cetak sudah di tahap Menunggu pelunasan. Pembatalan hanya bisa sampai tahap produksi."
       }
     ],
     "catatan": "Pelanggan minta neon box dipasang sebelum pembukaan kedai.",
