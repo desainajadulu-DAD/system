@@ -1,0 +1,27 @@
+{
+  "tautanDesain": {
+    "pesanan": { "nomor": "PSN-2026-0042", "judul": "DEMO Spanduk pembukaan toko" },
+    "namaPelanggan": "DEMO Pelanggan",
+    "desain": [
+      {
+        "id": "dsn-demo-0001",
+        "jalur": "CETAK",
+        "status": "MENUNGGU_PERSETUJUAN",
+        "versi": {
+          "nomor": 2,
+          "catatanDesainer": "Warna logo dibuat lebih terang sesuai permintaan.",
+          "dikirimPada": "2026-12-15T10:15:00+07:00",
+          "berkas": [
+            { "nama": "spanduk-v2.pdf", "tipe": "application/pdf", "ukuranByte": 2450000, "url": "/api/v1/berkas/unduh?t=dsn-demo-0002.DEMO" }
+          ]
+        },
+        "revisi": { "dipakai": 1, "jatah": 3, "sisa": 2 },
+        "menungguBiayaTambahan": false,
+        "bolehPutuskan": true,
+        "riwayat": [
+          { "versi": 1, "keputusan": "REVISI", "catatan": "Warna logo kurang terang.", "pada": "2026-12-14T16:00:00+07:00" }
+        ]
+      }
+    ]
+  }
+}

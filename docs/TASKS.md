@@ -126,7 +126,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 55a | TASK-049a | Id penawaran di respons API (temuan T-G2-01) | G2 · Uji dan deploy G2 | Backend | [ ] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [x] menunggu angka batas unggah dari Owner (N69) |
-| 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] sedang dikerjakan |
+| 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [x] |
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [x] server selesai; sambungan Android ke API menyusul (N70) |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
@@ -945,9 +945,10 @@ Langkah:
 3. Persetujuan menyimpan versi, waktu, IP, perangkat; versi disetujui menjadi file final.
 4. Checklist cek file siap cetak (DSN-05).
 Kriteria selesai:
-- [ ] U11 lulus (revisi keempat produk cetak meminta biaya tambahan)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-055 tersambung ke API, tes kontrak lulus)
+- [x] U11 lulus (revisi keempat produk cetak meminta biaya tambahan)
+- [x] KB-S, KB-D, KB-G
+- [ ] KB-K (tahap backend: layar TASK-055 tersambung ke API, tes kontrak lulus) — respons server lulus skema kontrak `desain` dan `desain-pelanggan`; sambungan Android (pengganti repositori contoh desain) menyusul
+Catatan N71 (15 Desember 2026): migrasi 0041 (`pekerjaan_desain`, `versi_desain`, `berkas_versi_desain`, `keputusan_desain`), keputusan pelanggan lewat tautan jenis DESAIN (`/d/{kode}`; halaman pelanggan di TASK-058), biaya revisi tambahan lewat alur perubahan order, `MULAI_PRODUKSI` dari tahap desain menunggu desain final.
 Bergantung pada: TASK-050
 
 ### TASK-052: SPK dan antrean produksi (server)

@@ -157,8 +157,12 @@ async function mulaiDesain(baris: readonly BarisUji[], jatahRevisi: number | nul
   return { pesanan, desain: new Map(desain.map((d) => [d.jalur, d.id])), versiPenawaranId: pw.versiId };
 }
 
+async function desainDari(res: Response, status = 200): Promise<DetailDesain> {
+  return (await isiDari(res, skemaResponsDesain, status)).desain;
+}
+
 async function detail(peran: string, desainId: string): Promise<DetailDesain> {
-  return (await isiDari(await getDetail(minta(peran, `/desain/${desainId}`), konteks({ id: desainId })), skemaResponsDesain)).desain;
+  return desainDari(await getDetail(minta(peran, `/desain/${desainId}`), konteks({ id: desainId })));
 }
 
 async function versiBaru(d: DetailDesain, jumlah = 1, catatan: string | null = null): Promise<DetailDesain> {
@@ -166,7 +170,7 @@ async function versiBaru(d: DetailDesain, jumlah = 1, catatan: string | null = n
     minta("DESAINER", `/desain/${d.id}/versi`, "POST", { kunciIdempotensi: randomUUID(), versiData: d.versiData, catatan, jumlahBerkasDirencanakan: jumlah }),
     konteks({ id: d.id }),
   );
-  return (await isiDari(res, skemaResponsDesain, 201)).desain;
+  return desainDari(res, 201);
 }
 
 function unggah(d: DetailDesain, nomor: number, nama: string, isi: Uint8Array, peran = "DESAINER"): Promise<Response> {
@@ -183,8 +187,8 @@ function tindakanDesain(d: DetailDesain, kode: "KIRIM_KE_PELANGGAN" | "MULAI_REV
 /** Buat versi, unggah satu draf, lalu kirim ke pelanggan. */
 async function kirimDraf(d: DetailDesain): Promise<DetailDesain> {
   let x = await versiBaru(d);
-  x = await isiDari(await unggah(x, x.versiTerakhir, `draf-v${String(x.versiTerakhir)}.png`, png()), skemaResponsDesain);
-  return isiDari(await tindakanDesain(x, "KIRIM_KE_PELANGGAN"), skemaResponsDesain);
+  x = await desainDari(await unggah(x, x.versiTerakhir, `draf-v${String(x.versiTerakhir)}.png`, png()));
+  return desainDari(await tindakanDesain(x, "KIRIM_KE_PELANGGAN"));
 }
 
 /** Tautan desain baru untuk pesanan; mengembalikan kodenya. */
@@ -272,16 +276,16 @@ describe("draf berversi dan unggah berkas (DSN-02, N63 e)", () => {
     );
 
     const isi = png();
-    d = await isiDari(await unggah(d, 1, "depan.png", isi), skemaResponsDesain);
-    d = await isiDari(await unggah(d, 1, "depan-lagi.png", isi), skemaResponsDesain);
+    d = await desainDari(await unggah(d, 1, "depan.png", isi));
+    d = await desainDari(await unggah(d, 1, "depan-lagi.png", isi));
     expect(d.versi[0].berkas.map((b) => b.nama)).toEqual(["depan.png"]);
     expect(d.tindakan.find((t) => t.kode === "KIRIM_KE_PELANGGAN")).toMatchObject({ boleh: false, alasanTidakBoleh: "Baru 1 dari 2 berkas terunggah." });
     await galat(await tindakanDesain(d, "KIRIM_KE_PELANGGAN"), 409, "TRANSISI_TIDAK_SAH");
     await galat(await unggah(d, 1, "catatan.html", new TextEncoder().encode("<html></html>")), 415, "BERKAS_TIDAK_DIDUKUNG");
 
-    d = await isiDari(await unggah(d, 1, "belakang.png", png()), skemaResponsDesain);
+    d = await desainDari(await unggah(d, 1, "belakang.png", png()));
     await galat(await unggah(d, 1, "ketiga.png", png()), 409, "TRANSISI_TIDAK_SAH");
-    d = await isiDari(await tindakanDesain(d, "KIRIM_KE_PELANGGAN"), skemaResponsDesain);
+    d = await desainDari(await tindakanDesain(d, "KIRIM_KE_PELANGGAN"));
     expect(d).toMatchObject({ status: "MENUNGGU_PERSETUJUAN", versi: [{ status: "MENUNGGU_PERSETUJUAN" }] });
     expect(d.versi[0].dikirimPada).not.toBeNull();
     await galat(await unggah(d, 1, "susulan.png", png()), 409, "TRANSISI_TIDAK_SAH");
@@ -299,8 +303,8 @@ describe("draf berversi dan unggah berkas (DSN-02, N63 e)", () => {
     const { desain } = await mulaiDesain([PROYEK], null);
     const d = await detail("DESAINER", desain.get("PROYEK") ?? "");
     const isi = { kunciIdempotensi: randomUUID(), versiData: d.versiData, catatan: null, jumlahBerkasDirencanakan: 1 };
-    const a = await isiDari(await postVersi(minta("DESAINER", `/desain/${d.id}/versi`, "POST", isi), konteks({ id: d.id })), skemaResponsDesain, 201);
-    const b = await isiDari(await postVersi(minta("DESAINER", `/desain/${d.id}/versi`, "POST", isi), konteks({ id: d.id })), skemaResponsDesain, 201);
+    const a = await desainDari(await postVersi(minta("DESAINER", `/desain/${d.id}/versi`, "POST", isi), konteks({ id: d.id })), 201);
+    const b = await desainDari(await postVersi(minta("DESAINER", `/desain/${d.id}/versi`, "POST", isi), konteks({ id: d.id })), 201);
     expect(b).toEqual(a);
     expect(await db.selectFrom("versi_desain").select("id").where("desain_id", "=", d.id).execute()).toHaveLength(1);
     await galat(await tindakanDesain(d, "KIRIM_KE_PELANGGAN"), 409, "DESAIN_SUDAH_DIUBAH");
@@ -322,7 +326,7 @@ describe("keputusan pelanggan di tautan, jatah revisi, dan cek siap cetak (DSN-0
       await isiDari(await putuskan(kode, d.id, i, "REVISI", `Revisi ke-${String(i)}: warna diganti.`), endpointLihatDesainPelanggan.respons.skema);
       d = await detail("DESAINER", d.id);
       expect(d.revisi.dipakai).toBe(i);
-      if (i < 4) d = await isiDari(await tindakanDesain(d, "MULAI_REVISI"), skemaResponsDesain);
+      if (i < 4) d = await desainDari(await tindakanDesain(d, "MULAI_REVISI"));
     }
 
     // Revisi keempat di atas jatah 3: tidak bisa dimulai sebelum biaya tambahan disetujui (U11).
@@ -348,7 +352,7 @@ describe("keputusan pelanggan di tautan, jatah revisi, dan cek siap cetak (DSN-0
     await sql`ALTER TABLE versi_penawaran ENABLE TRIGGER versi_penawaran_jaga`.execute(dbMigrasi);
     d = await detail("DESAINER", d.id);
     expect(d.revisi).toEqual({ dipakai: 4, jatah: 4, diAtasJatah: false, menungguBiayaTambahan: false });
-    d = await isiDari(await tindakanDesain(d, "MULAI_REVISI"), skemaResponsDesain);
+    d = await desainDari(await tindakanDesain(d, "MULAI_REVISI"));
     d = await kirimDraf(d);
 
     // Versi lama ditolak; versi terbaru disetujui.
@@ -381,12 +385,11 @@ describe("keputusan pelanggan di tautan, jatah revisi, dan cek siap cetak (DSN-0
       409,
       "CEK_SIAP_CETAK_BELUM_LENGKAP",
     );
-    d = await isiDari(
+    d = await desainDari(
       await putSiapCetak(
         minta("DESAINER", `/desain/${d.id}/siap-cetak`, "PUT", { kunciIdempotensi: randomUUID(), versiData: d.versiData, butirDicentang: ["UKURAN", "RESOLUSI", "MODE_WARNA", "BATAS_POTONG"] }),
         konteks({ id: d.id }),
       ),
-      skemaResponsDesain,
     );
     expect(d).toMatchObject({ status: "FINAL", fileFinal: { versi: 5 }, cekSiapCetak: { selesai: { oleh: { id: id("DESAINER") } } } });
     expect(d.fileFinal?.berkas).toHaveLength(1);
@@ -415,7 +418,7 @@ describe("keputusan pelanggan di tautan, jatah revisi, dan cek siap cetak (DSN-0
     await isiDari(await putuskan(kode, d.id, 1, "REVISI", "Tinggi huruf ditambah."), endpointLihatDesainPelanggan.respons.skema);
     d = await detail("DESAINER", d.id);
     expect(d.revisi).toEqual({ dipakai: 1, jatah: null, diAtasJatah: false, menungguBiayaTambahan: false });
-    d = await isiDari(await tindakanDesain(d, "MULAI_REVISI"), skemaResponsDesain);
+    d = await desainDari(await tindakanDesain(d, "MULAI_REVISI"));
     d = await kirimDraf(d);
     await isiDari(await putuskan(kode, d.id, 2, "SETUJU"), endpointLihatDesainPelanggan.respons.skema);
     d = await detail("DESAINER", d.id);
@@ -427,10 +430,11 @@ describe("keputusan pelanggan di tautan, jatah revisi, dan cek siap cetak (DSN-0
     await galat(await getTautanDesain(mintaPublik("/tautan/AAAAAAAAAAAAAAAAAAAAAA/desain"), konteks({ kode: "AAAAAAAAAAAAAAAAAAAAAA" })), 404, "TIDAK_DITEMUKAN");
   });
 
-  it("kirim draf dan minta revisi lewat tombol pesanan ditahan; tindakan desain tertolak setelah pekerjaan dibatalkan", async () => {
+  it("kirim draf dan minta revisi lewat tombol pesanan ditahan (N71)", async () => {
     const { pesanan } = await mulaiDesain([CETAK], 3);
     const p = await bacaPesanan(pesanan.id);
-    expect(p.tindakan.find((t) => t.kode === "KIRIM_DRAF_DESAIN")).toMatchObject({ boleh: false });
+    expect(p.tindakan.map((t) => t.kode)).not.toContain("KIRIM_DRAF_DESAIN");
     await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
+    await galat(await tindakan("ADMIN", p, "MINTA_REVISI_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
   });
 });

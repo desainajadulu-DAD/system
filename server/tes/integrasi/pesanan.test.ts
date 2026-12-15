@@ -14,6 +14,7 @@ import { buatSesi } from "@/modul/akses/sesi";
 import { detailSpk } from "@/modul/produksi/baca";
 import { perbaruiTahapSpk } from "@/modul/produksi/simpan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
+import { setujuiDesainUji } from "../bantuan-desain";
 import { buatPenawaranUji, catatPembayaranUji, type BarisUji } from "../bantuan-pesanan";
 
 /**
@@ -232,12 +233,11 @@ describe("transisi sah (PSN-02, PRD 5.2)", () => {
     let p = await buat([CETAK]);
     await bayar(p, 150_000);
     p = await berhasil("ADMIN", p, "MULAI_DESAIN");
-    p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
+    // Draf dikirim dan diputuskan pelanggan lewat modul desain (N71); tombol pesanan ditahan.
+    await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
+    await setujuiDesainUji(db, p.id, { id: id("DESAINER"), peran: "DESAINER" }, { revisiDulu: "Warna logo kurang terang" });
+    p = await detail("ADMIN", p.id);
     expect(p.status).toBe("MENUNGGU_PERSETUJUAN_DESAIN");
-    await galat(await tindakan("ADMIN", p, "MINTA_REVISI_DESAIN"), 400, "VALIDASI_GAGAL");
-    p = await berhasil("ADMIN", p, "MINTA_REVISI_DESAIN", { alasan: "Warna logo kurang terang" });
-    expect(p.status).toBe("PROSES_DESAIN");
-    p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
     p = await berhasil("ADMIN", p, "MULAI_PRODUKSI");
     expect(p.status).toBe("PRODUKSI");
     p = await selesaiProduksi("DESAINER", p);
@@ -354,7 +354,7 @@ describe("penguncian optimis, idempotensi, dan audit", () => {
     expect(b).toEqual(a);
     expect(a.versiData).toBe(2);
     await galat(await tindakan("ADMIN", p, "MULAI_DESAIN", { kunci, alasan: "isi berbeda" }), 400, "VALIDASI_GAGAL");
-    await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "PESANAN_SUDAH_DIUBAH");
+    await galat(await tindakan("DESAINER", p, "MULAI_PRODUKSI"), 409, "PESANAN_SUDAH_DIUBAH");
     const audit = await bacaAuditSetelah(db, penanda);
     expect(audit.filter((x) => x.tindakan === "PESANAN_TINDAKAN")).toHaveLength(1);
     expect(audit[0]).toMatchObject({ jenisObjek: "PESANAN", objekId: p.id, pelakuId: id("ADMIN") });

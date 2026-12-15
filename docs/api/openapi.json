@@ -82,6 +82,9 @@
       "name": "desain"
     },
     {
+      "name": "desain-pelanggan"
+    },
+    {
       "name": "spk"
     },
     {
@@ -86212,6 +86215,1308 @@
                       "MODE_WARNA",
                       "BATAS_POTONG"
                     ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/desain/{id}/tautan": {
+      "get": {
+        "operationId": "tautanDesain",
+        "summary": "Tautan desain aktif untuk pelanggan",
+        "tags": [
+          "desain"
+        ],
+        "responses": {
+          "200": {
+            "description": "Tautan aktif, atau `null` bila belum dibuat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tautanDesain": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibuatPada": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "dibuatPada"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tautanDesain"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "aktif": {
+                    "value": {
+                      "tautanDesain": {
+                        "url": "https://desainajadulu.com/d/DEMOdemoDEMOdemoDEMOde",
+                        "dibuatPada": "2026-12-15T10:16:00+07:00"
+                      }
+                    }
+                  },
+                  "belum-ada": {
+                    "value": {
+                      "tautanDesain": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "buatTautanDesain",
+        "summary": "Buat tautan desain baru untuk pelanggan",
+        "tags": [
+          "desain"
+        ],
+        "responses": {
+          "201": {
+            "description": "Tautan baru; tautan lama tidak berlaku lagi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tautanDesain": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibuatPada": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "dibuatPada"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tautanDesain"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tautanDesain": {
+                        "url": "https://desainajadulu.com/d/DEMOdemoDEMOdemoDEMOde",
+                        "dibuatPada": "2026-12-15T10:16:00+07:00"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: TRANSISI_TIDAK_SAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TRANSISI_TIDAK_SAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tautan/{kode}/desain": {
+      "get": {
+        "operationId": "lihatDesainPelanggan",
+        "summary": "Draf desain untuk pelanggan lewat tautan berkode acak (publik, dibatasi lajunya)",
+        "tags": [
+          "desain-pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Draf desain terbaru per jalur tanpa data internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tautanDesain": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "judul": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nomor",
+                            "judul"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "namaPelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "desain": {
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "DIKERJAKAN",
+                                  "MENUNGGU_PERSETUJUAN",
+                                  "REVISI_DIMINTA",
+                                  "DISETUJUI"
+                                ]
+                              },
+                              "versi": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "nomor": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "catatanDesainer": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 500
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "dikirimPada": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      "berkas": {
+                                        "minItems": 1,
+                                        "maxItems": 10,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "nama": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            "tipe": {
+                                              "type": "string",
+                                              "enum": [
+                                                "image/jpeg",
+                                                "image/png",
+                                                "image/webp",
+                                                "application/pdf"
+                                              ]
+                                            },
+                                            "ukuranByte": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "url": {
+                                              "type": "string",
+                                              "format": "starts_with",
+                                              "pattern": "^\\/api\\/v1\\/berkas\\/unduh\\?.*"
+                                            }
+                                          },
+                                          "required": [
+                                            "nama",
+                                            "tipe",
+                                            "ukuranByte",
+                                            "url"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "nomor",
+                                      "catatanDesainer",
+                                      "dikirimPada",
+                                      "berkas"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "revisi": {
+                                "type": "object",
+                                "properties": {
+                                  "dipakai": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "jatah": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "sisa": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "dipakai",
+                                  "jatah",
+                                  "sisa"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "menungguBiayaTambahan": {
+                                "type": "boolean"
+                              },
+                              "bolehPutuskan": {
+                                "type": "boolean"
+                              },
+                              "riwayat": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "versi": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "keputusan": {
+                                      "type": "string",
+                                      "enum": [
+                                        "SETUJU",
+                                        "REVISI"
+                                      ]
+                                    },
+                                    "catatan": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "versi",
+                                    "keputusan",
+                                    "catatan",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jalur",
+                              "status",
+                              "versi",
+                              "revisi",
+                              "menungguBiayaTambahan",
+                              "bolehPutuskan",
+                              "riwayat"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "namaPelanggan",
+                        "desain"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tautanDesain"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tautanDesain": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0042",
+                          "judul": "DEMO Spanduk pembukaan toko"
+                        },
+                        "namaPelanggan": "DEMO Pelanggan",
+                        "desain": [
+                          {
+                            "id": "dsn-demo-0001",
+                            "jalur": "CETAK",
+                            "status": "MENUNGGU_PERSETUJUAN",
+                            "versi": {
+                              "nomor": 2,
+                              "catatanDesainer": "Warna logo dibuat lebih terang sesuai permintaan.",
+                              "dikirimPada": "2026-12-15T10:15:00+07:00",
+                              "berkas": [
+                                {
+                                  "nama": "spanduk-v2.pdf",
+                                  "tipe": "application/pdf",
+                                  "ukuranByte": 2450000,
+                                  "url": "/api/v1/berkas/unduh?t=dsn-demo-0002.DEMO"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "dipakai": 1,
+                              "jatah": 3,
+                              "sisa": 2
+                            },
+                            "menungguBiayaTambahan": false,
+                            "bolehPutuskan": true,
+                            "riwayat": [
+                              {
+                                "versi": 1,
+                                "keputusan": "REVISI",
+                                "catatan": "Warna logo kurang terang.",
+                                "pada": "2026-12-14T16:00:00+07:00"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "melebihi-jatah": {
+                    "value": {
+                      "tautanDesain": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0043",
+                          "judul": "DEMO Brosur promo"
+                        },
+                        "namaPelanggan": "DEMO Pelanggan",
+                        "desain": [
+                          {
+                            "id": "dsn-demo-0002",
+                            "jalur": "CETAK",
+                            "status": "REVISI_DIMINTA",
+                            "versi": {
+                              "nomor": 4,
+                              "catatanDesainer": null,
+                              "dikirimPada": "2026-12-15T09:00:00+07:00",
+                              "berkas": [
+                                {
+                                  "nama": "brosur-v4.png",
+                                  "tipe": "image/png",
+                                  "ukuranByte": 830000,
+                                  "url": "/api/v1/berkas/unduh?t=dsn-demo-0004.DEMO"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "dipakai": 4,
+                              "jatah": 3,
+                              "sisa": 0
+                            },
+                            "menungguBiayaTambahan": true,
+                            "bolehPutuskan": false,
+                            "riwayat": [
+                              {
+                                "versi": 4,
+                                "keputusan": "REVISI",
+                                "catatan": "Ganti foto produk utama.",
+                                "pada": "2026-12-15T11:00:00+07:00"
+                              },
+                              {
+                                "versi": 3,
+                                "keputusan": "REVISI",
+                                "catatan": "Font judul terlalu kecil.",
+                                "pada": "2026-12-14T15:00:00+07:00"
+                              },
+                              {
+                                "versi": 2,
+                                "keputusan": "REVISI",
+                                "catatan": "Tambahkan nomor WhatsApp.",
+                                "pada": "2026-12-13T15:00:00+07:00"
+                              },
+                              {
+                                "versi": 1,
+                                "keputusan": "REVISI",
+                                "catatan": "Warna latar terlalu gelap.",
+                                "pada": "2026-12-12T15:00:00+07:00"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Tautan desain tidak ditemukan atau sudah diganti. Minta tautan baru lewat WhatsApp DAD."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tautan/{kode}/desain/keputusan": {
+      "post": {
+        "operationId": "keputusanDesainPelanggan",
+        "summary": "Pelanggan menyetujui draf desain atau meminta revisi",
+        "tags": [
+          "desain-pelanggan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Keputusan tercatat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tautanDesain": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "judul": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nomor",
+                            "judul"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "namaPelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "desain": {
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jalur": {
+                                "type": "string",
+                                "enum": [
+                                  "CETAK",
+                                  "PROYEK"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "DIKERJAKAN",
+                                  "MENUNGGU_PERSETUJUAN",
+                                  "REVISI_DIMINTA",
+                                  "DISETUJUI"
+                                ]
+                              },
+                              "versi": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "nomor": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "catatanDesainer": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 500
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "dikirimPada": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      "berkas": {
+                                        "minItems": 1,
+                                        "maxItems": 10,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "nama": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            "tipe": {
+                                              "type": "string",
+                                              "enum": [
+                                                "image/jpeg",
+                                                "image/png",
+                                                "image/webp",
+                                                "application/pdf"
+                                              ]
+                                            },
+                                            "ukuranByte": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "url": {
+                                              "type": "string",
+                                              "format": "starts_with",
+                                              "pattern": "^\\/api\\/v1\\/berkas\\/unduh\\?.*"
+                                            }
+                                          },
+                                          "required": [
+                                            "nama",
+                                            "tipe",
+                                            "ukuranByte",
+                                            "url"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "nomor",
+                                      "catatanDesainer",
+                                      "dikirimPada",
+                                      "berkas"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "revisi": {
+                                "type": "object",
+                                "properties": {
+                                  "dipakai": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "jatah": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "sisa": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "dipakai",
+                                  "jatah",
+                                  "sisa"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "menungguBiayaTambahan": {
+                                "type": "boolean"
+                              },
+                              "bolehPutuskan": {
+                                "type": "boolean"
+                              },
+                              "riwayat": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "versi": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "keputusan": {
+                                      "type": "string",
+                                      "enum": [
+                                        "SETUJU",
+                                        "REVISI"
+                                      ]
+                                    },
+                                    "catatan": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "versi",
+                                    "keputusan",
+                                    "catatan",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "jalur",
+                              "status",
+                              "versi",
+                              "revisi",
+                              "menungguBiayaTambahan",
+                              "bolehPutuskan",
+                              "riwayat"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "namaPelanggan",
+                        "desain"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tautanDesain"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tautanDesain": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0042",
+                          "judul": "DEMO Spanduk pembukaan toko"
+                        },
+                        "namaPelanggan": "DEMO Pelanggan",
+                        "desain": [
+                          {
+                            "id": "dsn-demo-0001",
+                            "jalur": "CETAK",
+                            "status": "DISETUJUI",
+                            "versi": {
+                              "nomor": 2,
+                              "catatanDesainer": "Warna logo dibuat lebih terang sesuai permintaan.",
+                              "dikirimPada": "2026-12-15T10:15:00+07:00",
+                              "berkas": [
+                                {
+                                  "nama": "spanduk-v2.pdf",
+                                  "tipe": "application/pdf",
+                                  "ukuranByte": 2450000,
+                                  "url": "/api/v1/berkas/unduh?t=dsn-demo-0002.DEMO"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "dipakai": 1,
+                              "jatah": 3,
+                              "sisa": 2
+                            },
+                            "menungguBiayaTambahan": false,
+                            "bolehPutuskan": false,
+                            "riwayat": [
+                              {
+                                "versi": 2,
+                                "keputusan": "SETUJU",
+                                "catatan": null,
+                                "pada": "2026-12-15T12:00:00+07:00"
+                              },
+                              {
+                                "versi": 1,
+                                "keputusan": "REVISI",
+                                "catatan": "Warna logo kurang terang.",
+                                "pada": "2026-12-14T16:00:00+07:00"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: DESAIN_BERUBAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "DESAIN_BERUBAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berubah": {
+                    "value": {
+                      "kode": "DESAIN_BERUBAH",
+                      "pesan": "Draf desain sudah berubah atau sudah diputuskan. Muat ulang halaman lalu periksa draf terbaru."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "desainId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "versi": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "keputusan": {
+                    "type": "string",
+                    "enum": [
+                      "SETUJU",
+                      "REVISI"
+                    ]
+                  },
+                  "catatan": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 5,
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "desainId",
+                  "versi",
+                  "keputusan",
+                  "catatan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "desainId": "dsn-demo-0001",
+                    "versi": 2,
+                    "keputusan": "SETUJU",
+                    "catatan": null
+                  }
+                },
+                "revisi-permintaan": {
+                  "value": {
+                    "desainId": "dsn-demo-0001",
+                    "versi": 2,
+                    "keputusan": "REVISI",
+                    "catatan": "Ukuran tulisan alamat diperbesar."
                   }
                 }
               }
