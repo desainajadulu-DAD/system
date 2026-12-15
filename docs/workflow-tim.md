@@ -120,8 +120,8 @@ Pengecualian dari aturan DP 50% ini sudah disetujui Owner (keputusan E3, 6 Desem
 1. Ayura mencatat permintaan perubahan.
 2. Bima atau tim workshop menilai dampaknya pada bahan, biaya, jadwal, dan pekerjaan yang sudah jalan.
 3. Ayura membuat penawaran revisi.
-4. Pelanggan menyetujui; bila harga naik di atas batas, Surya ikut menyetujui.
-5. Produksi melanjutkan dengan spesifikasi baru.
+4. Pelanggan menyetujui revisi, lalu Surya menyetujui **setiap** perubahan order (N66).
+5. Selama belum disetujui dan diterapkan, produksi tetap memakai spesifikasi lama; setelah diterapkan, produksi melanjutkan dengan spesifikasi baru dan kekurangan DP ditagih lewat invoice selisih.
 
 ### 4.4 Komplain dan garansi
 
@@ -206,7 +206,7 @@ Batas nominal belum ditentukan (keputusan A5).
 | Perubahan harga katalog | Ayura atau Ananda | Ananda | Surya |
 | Verifikasi DP dan pelunasan | Ayura | — | Ananda |
 | Hasil QC "tolak" | Ayura | Ananda | Surya bila ada biaya |
-| Perubahan order yang menaikkan harga di atas batas | Ayura | Ananda | Surya |
+| Setiap perubahan order (N66) | Ayura | Ananda | Surya |
 | Pembatalan dan refund | Ayura | Ananda | Surya |
 | Void transaksi | Ayura | Ananda | Surya |
 
