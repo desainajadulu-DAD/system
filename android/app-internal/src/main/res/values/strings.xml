@@ -57,6 +57,7 @@
     <string name="akses_pelunasan">Pelunasan di kasir hanya untuk Owner dan Admin.</string>
     <string name="akses_void">Void transaksi kasir hanya untuk Owner, Manager, dan Admin.</string>
     <string name="lainnya_laporan_kasir">Laporan harian kasir</string>
+    <string name="akses_batal_pesanan">Pembatalan pesanan hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_pembayaran">Pembayaran hanya untuk Owner, Manager, dan Admin.</string>
     <string name="akses_verifikasi_pembayaran">Verifikasi pembayaran hanya untuk Owner dan Manager.</string>
     <string name="akses_laporan_kasir">Laporan harian kasir hanya untuk Owner dan Manager.</string>

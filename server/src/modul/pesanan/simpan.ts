@@ -246,6 +246,9 @@ export async function jalankanTindakanPesanan(
       const target = aturan.tingkatPesanan ? null : pilihPekerjaan(semua, isi.pekerjaanId);
       const asal = (target?.status ?? p.status) as StatusPesanan;
       if (!TINDAKAN_SAH[isi.kode].includes(asal)) throw buatGalat("TRANSISI_TIDAK_SAH");
+      if (isi.kode === "AJUKAN_PEMBATALAN") {
+        throw buatGalat("TRANSISI_TIDAK_SAH", "Pembatalan diajukan lewat formulir pembatalan agar alasan dan biaya tercatat.");
+      }
       if (aturan.ditahan !== null || target === null) throw buatGalat("TRANSISI_TIDAK_SAH", aturan.ditahan ?? undefined);
       if (aturan.butuhAlasan && isi.alasan === null) throw buatGalat("VALIDASI_GAGAL", "Tulis alasan minimal 5 huruf.");
       const dana = await danaPesanan(trx, p.id, Number(p.total_rp), Number(p.dp_syarat_rp ?? 0));

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition, type ReactNode } from "react";
 import { DialogBerbahaya, DialogKonfirmasi } from "@/komponen/Dialog";
 import { useSnackbar } from "@/komponen/Snackbar";
@@ -14,6 +15,7 @@ type Tindakan = DetailPesanan["tindakan"][number];
  * Tindakan pesanan untuk peran pelaku (PSN-02, PSN-04). Daftar dan syaratnya dari server: tindakan yang tertahan
  * tampil nonaktif dengan alasannya. Setiap tindakan dikonfirmasi dulu; yang butuh alasan memakai dialog berbahaya.
  * Satu kunci idempotensi per tindakan yang dibuka, jadi ketukan ganda tidak memindahkan status dua kali.
+ * Pembatalan membuka formulir pembatalan (PSN-07, TASK-043a) agar alasan, biaya, dan persetujuan Owner tercatat.
  */
 export function PanelTindakan({ pesanan }: { pesanan: DetailPesanan }): ReactNode {
   const { tampilkan } = useSnackbar();
@@ -54,6 +56,15 @@ export function PanelTindakan({ pesanan }: { pesanan: DetailPesanan }): ReactNod
       )}
       {pesanan.tindakan.map((t, i) => {
         const Tombol = i === utama ? TombolUtama : TombolKedua;
+        if (t.kode === "AJUKAN_PEMBATALAN" && t.boleh) {
+          return (
+            <div key={`${t.kode}-pesanan`} className={gaya.butirTindakan}>
+              <Link href={`/pesanan/${encodeURIComponent(pesanan.id)}/pembatalan`} className={gaya.tautanBahaya}>
+                {t.label}
+              </Link>
+            </div>
+          );
+        }
         return (
           <div key={`${t.kode}-${t.pekerjaanId ?? "pesanan"}`} className={gaya.butirTindakan}>
             <Tombol

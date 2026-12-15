@@ -45,6 +45,7 @@ import id.desainajadulu.fitur.pesanan.R
 
 const val TAG_DETAIL_PESANAN = "detail_pesanan"
 private const val KODE_TIDAK_DITEMUKAN = "TIDAK_DITEMUKAN"
+private const val KODE_AJUKAN_PEMBATALAN = "AJUKAN_PEMBATALAN"
 private val LEBAR_ISI_MAKS = 720.dp
 
 /**
@@ -65,6 +66,9 @@ fun LayarDetailPesanan(
     onUbahCatatan: (nomor: String, catatanSekarang: String) -> Unit,
     onPesan: (teks: String, berhasil: Boolean) -> Unit,
     onKelolaPembayaran: (() -> Unit)? = null,
+    onBatalkanPesanan: (() -> Unit)? = null,
+    muatUlang: Boolean = false,
+    onMuatUlangDiproses: () -> Unit = {},
     repositori: PesananRepository? = null,
     model: DetailPesananViewModel = viewModel(
         key = "pesanan-$idPesanan",
@@ -76,6 +80,9 @@ fun LayarDetailPesanan(
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
     var tandaDialog by rememberSaveable { mutableStateOf<String?>(null) }
     var lembarTerbuka by rememberSaveable { mutableStateOf(false) }
+    // Pembatalan punya layar sendiri (alasan dan biaya tercatat, TASK-043a); tindakan lain lewat dialog.
+    val pilihTindakan = pemilihTindakan(onBatalkanPesanan) { tandaDialog = tanda(it) }
+    EfekMuatUlang(muatUlang, model::muat, onMuatUlangDiproses)
 
     EfekDetail(
         model = model,
@@ -98,7 +105,7 @@ fun LayarDetailPesanan(
                 pesanan = pesanan,
                 draf = draf,
                 tindakanBerjalan = keadaan.tindakanBerjalan,
-                onPilihTindakan = { tandaDialog = tanda(it) },
+                onPilihTindakan = pilihTindakan,
                 onBukaAksi = { lembarTerbuka = true },
                 onKelolaPembayaran = onKelolaPembayaran
             )
@@ -117,20 +124,47 @@ fun LayarDetailPesanan(
             },
             onPilihTindakan = {
                 lembarTerbuka = false
-                tandaDialog = tanda(it)
+                pilihTindakan(it)
             },
             onTutup = { lembarTerbuka = false }
         )
     }
-    val dipilih = pesanan?.tindakan?.firstOrNull { tanda(it) == tandaDialog }
-    if (dipilih != null) {
-        DialogTindakan(
-            tindakan = dipilih,
-            memuat = keadaan.tindakanBerjalan != null,
-            onJalankan = { alasan -> model.jalankan(dipilih, alasan) },
-            onTutup = { if (keadaan.tindakanBerjalan == null) tandaDialog = null }
-        )
+    DialogTindakanTerpilih(pesanan, tandaDialog, model) { tandaDialog = null }
+}
+
+private fun pemilihTindakan(
+    onBatalkanPesanan: (() -> Unit)?,
+    bukaDialog: (TindakanPesanan) -> Unit
+): (TindakanPesanan) -> Unit = { t ->
+    if (t.kode == KODE_AJUKAN_PEMBATALAN && onBatalkanPesanan != null) onBatalkanPesanan() else bukaDialog(t)
+}
+
+/** Memuat ulang detail setelah layar lain (misalnya pembatalan) mengubah pesanan ini. */
+@Composable
+private fun EfekMuatUlang(muatUlang: Boolean, muat: () -> Unit, onDiproses: () -> Unit) {
+    LaunchedEffect(muatUlang) {
+        if (muatUlang) {
+            muat()
+            onDiproses()
+        }
     }
+}
+
+@Composable
+private fun DialogTindakanTerpilih(
+    pesanan: DetailPesanan?,
+    tandaTerpilih: String?,
+    model: DetailPesananViewModel,
+    onTutup: () -> Unit
+) {
+    val keadaan by model.keadaan.collectAsStateWithLifecycle()
+    val dipilih = pesanan?.tindakan?.firstOrNull { tanda(it) == tandaTerpilih } ?: return
+    DialogTindakan(
+        tindakan = dipilih,
+        memuat = keadaan.tindakanBerjalan != null,
+        onJalankan = { alasan -> model.jalankan(dipilih, alasan) },
+        onTutup = { if (keadaan.tindakanBerjalan == null) onTutup() }
+    )
 }
 
 /**

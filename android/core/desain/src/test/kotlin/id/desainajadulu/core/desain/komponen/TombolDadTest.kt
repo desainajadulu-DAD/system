@@ -2,6 +2,9 @@ package id.desainajadulu.core.desain.komponen
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
@@ -78,6 +81,19 @@ class TombolDadTest {
         aturan.onNodeWithText("Lihat detail").fokuskanDenganKeyboard(aturan, pengelola)
 
         aturan.onNodeWithText("Lihat detail").assert(keadaan(KeadaanKomponen.FOKUS))
+    }
+
+    @Test
+    fun `tombol bahaya bisa ditekan, dan saat memuat tekanan diabaikan`() {
+        var jumlahKlik = 0
+        var memuat by mutableStateOf(false)
+        aturan.pasang { TombolBahaya(teks = "Ajukan pembatalan", onKlik = { jumlahKlik++ }, memuat = memuat) }
+
+        aturan.onNodeWithText("Ajukan pembatalan").assertAreaSentuhMinimal().performClick()
+        memuat = true
+        aturan.onNodeWithText("Ajukan pembatalan").performClick()
+
+        assertEquals(1, jumlahKlik)
     }
 
     @Test
