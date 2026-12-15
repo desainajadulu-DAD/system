@@ -35,6 +35,14 @@ export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
     });
     function ukur(e: MouseEvent) {
       if (!(e.target instanceof Element)) return;
+      if (e.target.closest("[data-konsultasi]")) {
+        kirim("event", "klik_whatsapp", { layanan: "paket", posisi: "paket", detail_diisi: true });
+        return;
+      }
+      if (e.target.closest("#paket [data-contoh] button")) {
+        kirim("event", "pilih_paket", { layanan: "paket" });
+        return;
+      }
       const demo = e.target.closest<HTMLButtonElement>("button[data-demo]");
       if (demo) {
         kirim("event", "pilih_demo", { layanan: "aplikasi-custom", modul: demo.dataset.demo });
@@ -50,6 +58,7 @@ export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
       const a = e.target.closest("a");
       if (!a) return;
       const event =
+        a.pathname === "/profil-dad.pdf" ? "unduh_profil" :
         a.hostname === "wa.me"
           ? "klik_whatsapp"
           : a.hostname === "goo.gl"

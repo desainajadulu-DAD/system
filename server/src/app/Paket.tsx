@@ -17,6 +17,14 @@ const opsi: Record<string, { id: string; nama: string }[]> = {
 const semua = Object.values(opsi).flat();
 export function Paket(): ReactNode {
   const [ids, pilih] = useState<string[]>([]);
+  const [tahap, aturTahap] = useState("");
+  const [waktu, aturWaktu] = useState("");
+  const [catatan, aturCatatan] = useState("");
+  function bersihkan(): void {
+    aturTahap("");
+    aturWaktu("");
+    aturCatatan("");
+  }
   const item = semua.filter((p) => ids.includes(p.id));
   const paketAktif = contoh.find((p) => ids.length === p.isi.length && p.isi.every((i) => ids.includes(i)));
   const pesan =
@@ -24,8 +32,12 @@ export function Paket(): ReactNode {
     (paketAktif ? " untuk " + paketAktif.nama : "") +
     ".\n" +
     item.map((p) => "• " + p.nama).join("\n") +
+    (tahap ? "\nTahap usaha: " + tahap : "") +
+    (waktu ? "\nTarget: " + waktu : "") +
+    (catatan.trim() ? "\nKebutuhan: " + catatan.trim().replace(/[\uD800-\uDFFF]/gu, "�") : "") +
     "\nMohon informasi bahan, estimasi biaya dan waktu pengerjaan.";
   function ubah(id: string): void {
+    if (ids.length === 1 && ids.includes(id)) bersihkan();
     pilih((lama) => (lama.includes(id) ? lama.filter((i) => i !== id) : [...lama, id]));
   }
   return (
@@ -35,7 +47,7 @@ export function Paket(): ReactNode {
       <p>Mulai dari contoh paket atau pilih sendiri. Memilih contoh akan mengganti daftar Anda.</p>
       <div className={s.paket}>
         <div>
-          <div role="group" aria-label="Contoh paket" className={s.opsi}>
+          <div role="group" data-contoh="" aria-label="Contoh paket" className={s.opsi}>
             {contoh.map((p) => (
               <button
                 key={p.nama}
@@ -99,14 +111,46 @@ export function Paket(): ReactNode {
                 className={s.reset}
                 onClick={() => {
                   pilih([]);
+                  bersihkan();
                 }}
               >
                 Kosongkan daftar
               </button>
-              <p>Periksa dan edit pesan di WhatsApp sebelum mengirim. Belum ada pesanan yang dibuat.</p>
+              <details className={s.brief}>
+                <summary>Detail kebutuhan (opsional) <ChevronDown size={18} /></summary>
+                <label>Tahap usaha
+                  <select value={tahap} onChange={(e) => { aturTahap(e.target.value); }}>
+                    <option value="">Pilih tahap</option>
+                    <option>Baru akan buka</option>
+                    <option>Sudah berjalan</option>
+                    <option>Membuka cabang</option>
+                  </select>
+                </label>
+                <label>Target selesai
+                  <select value={waktu} onChange={(e) => { aturWaktu(e.target.value); }}>
+                    <option value="">Belum ditentukan</option>
+                    <option>Minggu ini</option>
+                    <option>Bulan ini</option>
+                    <option>Bulan depan</option>
+                    <option>Lebih dari sebulan lagi</option>
+                  </select>
+                </label>
+                <label>Ukuran, jumlah atau kebutuhan khusus
+                  <textarea rows={3} maxLength={180} placeholder="Misalnya, lebar lokasi 2 meter dan perlu ruang untuk mesin kopi"
+                    value={catatan} onChange={(e) => { aturCatatan(e.target.value); }} />
+                </label>
+                <p>Hindari data pribadi. Detail ini diteruskan saat Anda membuka WhatsApp.</p>
+              </details>
+              <p>Periksa pesan di WhatsApp sebelum mengirim. Jadwal perlu dikonfirmasi tim DAD.</p>
             </>
           )}
-          {item.length ? (
+          {item.length && (tahap || waktu || catatan.trim()) ? (
+            <button type="button" className={s.cta} data-konsultasi="paket"
+              onClick={() => { window.location.assign(whatsapp(pesan)); }}>
+              <MessageCircle size={19} />
+              Bahas paket di WhatsApp
+            </button>
+          ) : item.length ? (
             <a data-layanan="paket" href={whatsapp(pesan)} className={s.cta}>
               <MessageCircle size={19} />
               Bahas paket di WhatsApp

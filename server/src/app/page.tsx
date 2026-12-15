@@ -17,6 +17,7 @@ const description =
   "Gerobak custom, neon box, kemasan, aplikasi kasir dan toko online di Tebing Tinggi. Lihat contoh desain dan konsultasikan kebutuhan usaha Anda.";
 export const metadata: Metadata = {
   title,
+  twitter: { card: "summary_large_image", title, description, images: [url + "landing/gerobak.webp"] },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   description,
   alternates: { canonical: url },
@@ -26,7 +27,13 @@ export const metadata: Metadata = {
     description,
     url,
     locale: "id_ID",
-    images: [url + "landing/gerobak.webp"],
+    type: "website",
+    siteName: "Desain Aja Dulu",
+    images: [{
+      url: url + "landing/gerobak.webp",
+      width: 1536, height: 1024, type: "image/webp",
+      alt: "Konsep gerobak kopi dan kemasan Desain Aja Dulu",
+    }],
   },
 };
 import { sosial } from "./sosial";
@@ -47,6 +54,7 @@ const profil = {
     })),
   },
   url,
+  email: "disainajadulu@gmail.com",
   telephone: "+" + nomor,
   hasMap: peta,
   sameAs: sosial.map((item) => item[1]),
@@ -274,6 +282,18 @@ export default function Akar(): ReactNode {
                 </a>
               </p>
               <details>
+                <summary>Studi kasus internal DAD</summary>
+                <p>
+                  Satu pesanan stempel perlu menjawab tiga pertanyaan. Varian apa yang dipilih pelanggan?
+                  Berapa totalnya di kasir? Sudah sampai mana pengerjaannya?
+                </p>
+                <p>
+                  Di demo Toko Online, lihat cara pembeli memilih produk. Buka POS untuk memeriksa
+                  varian dan total. Di Office, tim bisa mencari pesanan dan melihat statusnya.
+                  Setiap gambar memakai data demo yang terpisah.
+                </p>
+              </details>
+              <details>
                 <summary>Teknologi yang kami gunakan</summary>
                 <p>Web · Next.js, React, TypeScript, CSS Modules</p>
                 <p>
@@ -285,7 +305,7 @@ export default function Akar(): ReactNode {
                 <p>Pengujian · Playwright, Vitest, JUnit, Robolectric, Docker Compose dan GitHub Actions</p>
               </details>
             </div>
-            <Pratinjau />
+            <Pratinjau konsultasi />
           </div>
         </section>
         <section className={s.wrap}>
@@ -308,7 +328,7 @@ export default function Akar(): ReactNode {
           <h2>Sebelum mulai produksi</h2>
           <div className={s.grid}>
             <article>
-              <h3>Gerobak atau booth?</h3>
+              <h3 id="panduan-gerobak">Gerobak atau booth?</h3>
               <p>
                 Gerobak cocok untuk berpindah tempat. Booth memberi ruang untuk membagi area kasir, persiapan
                 dan pengambilan pesanan.
@@ -323,7 +343,7 @@ export default function Akar(): ReactNode {
               </details>
             </article>
             <article>
-              <h3>Memilih bahan kemasan</h3>
+              <h3 id="panduan-kemasan">Memilih bahan kemasan</h3>
               <p>
                 Catat berat isi, suhu dan lama perjalanan. Kotak untuk roti kering dan wadah minuman dingin
                 menghadapi kondisi yang berbeda.
@@ -338,7 +358,7 @@ export default function Akar(): ReactNode {
               </details>
             </article>
             <article>
-              <h3>Menyiapkan aplikasi kasir</h3>
+              <h3 id="panduan-kasir">Menyiapkan aplikasi kasir</h3>
               <p>
                 Ambil satu transaksi yang paling sering terjadi. Catat pilihan produk, perubahan jumlah,
                 pembayaran dan informasi yang harus muncul di struk.
@@ -380,6 +400,8 @@ export default function Akar(): ReactNode {
               <a href={wa("status pesanan saya. Nomor pesanan: …")}>
                 Cek pesanan via WhatsApp <ArrowUpRight size={18} />
               </a>
+              <br />
+              <a href={"mailto:" + profil.email}>Kirim berkas lewat email <ArrowUpRight size={18} /></a>
               <br />
               <a href={peta}>
                 Lihat lokasi dan ulasan di Google Maps <ArrowUpRight />

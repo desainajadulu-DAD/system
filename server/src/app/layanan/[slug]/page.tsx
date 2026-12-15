@@ -33,8 +33,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title,
       description: j.deskripsi,
       url: j.url,
-      images: [situs + "landing/" + j.foto + ".webp"],
+      locale: "id_ID",
+      siteName: "Desain Aja Dulu",
+      type: "website",
+      images: [{ url: situs + "landing/" + j.foto + ".webp", alt: j.alt, type: "image/webp" }],
     },
+    twitter: { card: "summary_large_image", title, description: j.deskripsi, images: [situs + "landing/" + j.foto + ".webp"] },
     icons: { icon: "/landing/dad.webp" },
   };
 }
@@ -125,6 +129,9 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
           <h2>{j.tanya}</h2>
           <p>{j.jawab}</p>
           <div className={s.actions}>
+            <Link href={"/#panduan-" + (j.slug === "workshop" ? "gerobak" : j.slug === "printshop" ? "kemasan" : "kasir")}>
+              Baca panduan <ArrowUpRight />
+            </Link>
             <Link href="/#paket">
               Susun paket usaha <ArrowUpRight />
             </Link>

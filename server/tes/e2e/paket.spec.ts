@@ -58,3 +58,43 @@ test("tombol kontak kembali saat beralih dari paket ke portofolio", async ({ pag
   await expect(page.locator("#portofolio")).toBeInViewport();
   await expect(kontak).toBeVisible();
 });
+
+test("detail konsultasi dibawa ke WhatsApp dan hilang setelah daftar dikosongkan", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#paket");
+  const paket = page.locator("#paket");
+  await paket.getByRole("button", { name: "Toko retail" }).click();
+  await paket.locator("summary").filter({ hasText: "Detail kebutuhan" }).click();
+  await paket.getByLabel("Tahap usaha").selectOption({ label: "Membuka cabang" });
+  await paket.getByLabel("Target selesai").selectOption({ label: "Bulan depan" });
+  const isi = "Papan 2 × 1 m & 50 tas + logo ☕";
+  await paket.getByRole("textbox").fill(isi);
+  await expect(paket.locator('a[href*="wa.me"]')).toHaveCount(0);
+  await page.route("https://wa.me/**", (route) => route.fulfill({ status: 204 }));
+  const permintaan = page.waitForRequest("https://wa.me/**");
+  await paket.getByRole("button", { name: "Bahas paket di WhatsApp" }).click();
+  const pesan = new URL((await permintaan).url()).searchParams.get("text");
+  for (const teks of [isi, "Membuka cabang", "Bulan depan", "Toko retail"]) expect(pesan).toContain(teks);
+  await paket.getByText("Kosongkan daftar").click();
+  await paket.getByRole("button", { name: "Usaha kuliner" }).click();
+  await paket.locator("summary").filter({ hasText: "Detail kebutuhan" }).click();
+  await expect(paket.getByRole("textbox")).toHaveValue("");
+  await expect(paket.getByLabel("Tahap usaha")).toHaveValue("");
+  await expect(paket.getByLabel("Target selesai")).toHaveValue("");
+});
+
+test("metadata berbagi dan panduan tersedia untuk tiap divisi", async ({ page, request }) => {
+  for (const jalur of ["/", "/layanan/workshop", "/layanan/printshop", "/layanan/aplikasi-custom"]) {
+    await page.goto(jalur);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "id_ID");
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    const gambar = new URL((await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "");
+    expect((await request.get(gambar.pathname)).headers()["content-type"]).toContain("image/");
+    if (jalur !== "/") {
+      await page.getByRole("link", { name: "Baca panduan" }).click();
+      const topik = jalur === "/layanan/workshop" ? "gerobak" : jalur === "/layanan/printshop" ? "kemasan" : "kasir";
+      await expect(page).toHaveURL(new RegExp("/#panduan-" + topik + "$"));
+      await expect(page.locator("#panduan-" + topik)).toBeInViewport();
+    }
+  }
+});

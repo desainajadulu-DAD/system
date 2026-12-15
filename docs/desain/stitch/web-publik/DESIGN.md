@@ -42,3 +42,9 @@ Gunakan gambar gerobak dan paper bag dari situs DAD sebagai referensi visual. Ja
 ## Pemulihan katalog lama
 
 Gunakan kembali menu Layanan, kisi artikel, pilihan demo dan kontrol formulir DAD. Empat kolom menu desktop memuat Workshop, dua kelompok Printshop dan Digital Technology. Di layar kecil kelompok dibuka satu per satu. Pakai pilihan yang mudah disentuh, batas fokus ungu dan judul layanan yang sama di menu, detail dan ringkasan paket. Foto konsep dipisahkan dari dokumentasi produksi yang berizin. Tidak ada render layar baru karena versi New Stitch Agent belum dapat dipastikan.
+
+## Tinjauan enam prioritas
+
+Versi ini memakai komponen yang sudah tersedia. Menu detail konsultasi mengikuti panel pilihan paket dengan label 15 px, input 16 px, latar putih, batas #9686AD dan fokus ungu 3 px. Pada lebar 320 px, pertahankan pilihan satu kolom dan akses ke tombol WhatsApp dengan menggulir. Sembunyikan tombol DADI selama ringkasan terlihat. Kartu terkait memakai komponen katalog yang sama dengan daftar produk.
+
+Untuk render berikutnya di New Stitch Agent, pertahankan identitas tiga divisi, gunakan master logo transparan dari pemilik dan foto produk berizin. Siapkan variasi lebar 390, 768 dan 1440 px. Arsipkan proyek dan tangkapan layar sebelum perubahan visual. Belum ada render baru karena versi agen belum dapat diverifikasi.

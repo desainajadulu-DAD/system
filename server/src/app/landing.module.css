@@ -865,3 +865,38 @@
     font-size: 12px;
   }
 }
+
+.root .paket .brief summary {
+  font-size: 16px;
+  gap: 8px;
+}
+.brief label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.brief :is(select, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  margin-top: 6px;
+  padding: 12px;
+  font: 400 16px/1.45 DMS, sans-serif;
+  color: #121018;
+  border: 1px solid #9686ad;
+  background: white;
+  border-radius: 10px;
+  resize: vertical;
+}
+.brief :is(select, textarea):focus-visible {
+  outline: 3px solid #6911c7;
+  outline-offset: 2px;
+}
+.root .paket button[data-konsultasi] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  transition: transform .2s, filter .2s;
+}
