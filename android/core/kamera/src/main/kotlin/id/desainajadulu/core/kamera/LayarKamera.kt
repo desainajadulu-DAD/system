@@ -1,4 +1,4 @@
-package id.desainajadulu.fitur.produksi.layar
+package id.desainajadulu.core.kamera
 
 import android.Manifest
 import android.content.Context
@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,7 +40,7 @@ import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
-import id.desainajadulu.fitur.produksi.R
+import id.desainajadulu.core.kamera.R
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -46,11 +48,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Kamera foto progres dengan CameraX (TASK-056). Foto diperkecil dan dikompres JPEG di HP lalu diserahkan ke [onFoto];
- * pemanggil memasukkannya ke antrean unggah. Bila izin kamera ditolak, foto bisa dipilih dari galeri.
+ * Kamera bersama dengan CameraX (TASK-056, TASK-057). Foto diperkecil dan dikompres JPEG di HP lalu diserahkan ke
+ * [onFoto]; pemanggil mengirimnya langsung atau lewat antrean unggah. Bila izin kamera ditolak, foto bisa dipilih dari
+ * galeri.
  */
 @Composable
-fun LayarKameraProgres(onFoto: (ByteArray) -> Unit, onTutup: () -> Unit) {
+fun LayarKamera(judul: String, onFoto: (ByteArray) -> Unit, onTutup: () -> Unit) {
     val konteks = LocalContext.current
     var izin by remember { mutableStateOf(punyaIzinKamera(konteks)) }
     var memproses by remember { mutableStateOf(false) }
@@ -69,7 +72,7 @@ fun LayarKameraProgres(onFoto: (ByteArray) -> Unit, onTutup: () -> Unit) {
     }
     val pilihGaleri = { galeri.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     Column(Modifier.fillMaxSize()) {
-        BilahAtas(judul = stringResource(R.string.prd_kamera_judul), onKembali = onTutup)
+        BilahAtas(judul = judul, onKembali = onTutup)
         if (izin) {
             PratinjauKamera(
                 memproses = memproses,
@@ -90,14 +93,14 @@ fun LayarKameraProgres(onFoto: (ByteArray) -> Unit, onTutup: () -> Unit) {
                 Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4),
                 verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
             ) {
-                Keterangan(stringResource(R.string.prd_kamera_izin))
+                Keterangan(stringResource(R.string.kmr_izin))
                 TombolUtama(
-                    stringResource(R.string.prd_kamera_izinkan),
+                    stringResource(R.string.kmr_izinkan),
                     { mintaIzin.launch(Manifest.permission.CAMERA) },
                     Modifier.fillMaxWidth()
                 )
-                TombolKedua(stringResource(R.string.prd_kamera_galeri), pilihGaleri, Modifier.fillMaxWidth())
-                TombolTeks(stringResource(R.string.prd_kamera_tutup), onTutup)
+                TombolKedua(stringResource(R.string.kmr_galeri), pilihGaleri, Modifier.fillMaxWidth())
+                TombolTeks(stringResource(R.string.kmr_tutup), onTutup)
             }
         }
     }
@@ -133,9 +136,9 @@ private fun PratinjauKamera(
             Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4),
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
         ) {
-            if (gagal) Keterangan(stringResource(R.string.prd_kamera_gagal))
+            if (gagal) Keterangan(stringResource(R.string.kmr_gagal))
             TombolUtama(
-                teks = stringResource(if (memproses) R.string.prd_kamera_memproses else R.string.prd_kamera_jepret),
+                teks = stringResource(if (memproses) R.string.kmr_memproses else R.string.kmr_jepret),
                 onKlik = {
                     onMulai()
                     pengendali.takePicture(
@@ -153,9 +156,14 @@ private fun PratinjauKamera(
                 modifier = Modifier.fillMaxWidth(),
                 memuat = memproses
             )
-            TombolKedua(stringResource(R.string.prd_kamera_galeri), onGaleri, Modifier.fillMaxWidth())
+            TombolKedua(stringResource(R.string.kmr_galeri), onGaleri, Modifier.fillMaxWidth())
         }
     }
+}
+
+@Composable
+private fun Keterangan(teks: String) {
+    Text(teks, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 private fun punyaIzinKamera(konteks: Context) =
@@ -165,7 +173,7 @@ private const val SISI_MAKS = 2000
 private const val KUALITAS = 85
 
 /** Memutar sesuai sensor, memperkecil ke sisi terpanjang [SISI_MAKS] piksel, lalu kompres JPEG. */
-internal fun kompresFoto(asli: Bitmap, putar: Int = 0): ByteArray {
+fun kompresFoto(asli: Bitmap, putar: Int = 0): ByteArray {
     val skala = minOf(1f, SISI_MAKS.toFloat() / maxOf(asli.width, asli.height))
     val matriks = Matrix().apply {
         postScale(skala, skala)
