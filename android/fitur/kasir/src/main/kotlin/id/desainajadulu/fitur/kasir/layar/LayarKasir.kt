@@ -68,6 +68,7 @@ fun LayarKasir(
     repositoriPelanggan: PelangganRepository? = null,
     onBukaAntrean: (() -> Unit)? = null,
     onBukaVoid: ((sesiId: String?) -> Unit)? = null,
+    onBukaPelunasan: ((sesiId: String?) -> Unit)? = null,
     model: KasirViewModel = modelKasir(repositori, repositoriPelanggan)
 ) {
     val keadaan by model.keadaan.collectAsStateWithLifecycle()
@@ -77,7 +78,7 @@ fun LayarKasir(
     PemberitahuanGalat(keadaan.galat, onPesan, onDitampilkan = model.sambungan::galatDitampilkan)
     val alasanBelumBisaTutup = stringResource(R.string.kasir_tutup_alasan_keranjang)
     val onTutupKasir = { if (!model.tutup.mulai()) onPesan(alasanBelumBisaTutup) }
-    // Kembali dari layar void: ringkasan sesi (void disetujui, tunai dikembalikan) diambil ulang dari server.
+    // Kembali dari layar void atau pelunasan: ringkasan sesi (void, tunai masuk atau keluar) diambil ulang dari server.
     LifecycleResumeEffect(model) {
         model.sambungan.segarkanSesi()
         onPauseOrDispose { }
@@ -85,7 +86,17 @@ fun LayarKasir(
 
     CompositionLocalProvider(LocalKasirResmi provides keadaan.tersambungServer) {
         IsiLayarKasir(
-            IsiKasir(keadaan, model, kataCari, namaKasir, onPesan, onTutupKasir, onBukaAntrean, onBukaVoid),
+            IsiKasir(
+                keadaan,
+                model,
+                kataCari,
+                namaKasir,
+                onPesan,
+                onTutupKasir,
+                onBukaAntrean,
+                onBukaVoid,
+                onBukaPelunasan
+            ),
             modifier
         )
     }
@@ -173,7 +184,9 @@ internal class IsiKasir(
     val onTutupKasir: () -> Unit,
     val onBukaAntrean: (() -> Unit)? = null,
     /** Layar void (TASK-117) untuk sesi yang sedang dibuka, atau `null` (persetujuan saja) bila kasir belum dibuka. */
-    val onBukaVoid: ((String?) -> Unit)? = null
+    val onBukaVoid: ((String?) -> Unit)? = null,
+    /** Pelunasan pesanan proyek (TASK-118) ke sesi yang sedang dibuka. */
+    val onBukaPelunasan: ((String?) -> Unit)? = null
 )
 
 @Composable

@@ -21,6 +21,8 @@ const LABEL_ANAK: Partial<Record<string, string>> = {
   kampanye: "Kampanye",
   satuan: "Satuan resmi",
   ubah: "Ubah",
+  inquiry: "Inquiry",
+  susun: "Susun penawaran",
 };
 
 function labelPotongan(potongan: string, indeks: number): string {

@@ -1,0 +1,27 @@
+{
+  "dana": {
+    "id": "dana-demo-1",
+    "versiData": 1,
+    "metode": "TRANSFER",
+    "nominalRp": 2000000,
+    "tanggalDana": "2026-12-12",
+    "rekeningTujuan": {
+      "id": "TRANSFER",
+      "label": "Rekening DEMO ••0000 (bukan rekening asli)"
+    },
+    "namaPengirim": "PT CONTOH SEJAHTERA",
+    "catatan": "Masuk tanpa berita transfer.",
+    "status": "BELUM_DICOCOKKAN",
+    "dicocokkanRp": 0,
+    "sisaRp": 2000000,
+    "umurHari": 0,
+    "pembayaran": [],
+    "dicatatOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura (DEMO)"
+    },
+    "dicatatPada": "2026-12-12T15:10:00+07:00",
+    "bolehCocokkan": true,
+    "alasanTidakBolehCocokkan": null
+  }
+}

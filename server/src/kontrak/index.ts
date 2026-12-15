@@ -1,9 +1,14 @@
 import { kontrakAkses } from "@/kontrak/akses/kontrak";
 import { kontrakAudit } from "@/kontrak/audit/kontrak";
+import { kontrakDesain } from "@/kontrak/desain/kontrak";
+import { kontrakSpk } from "@/kontrak/spk/kontrak";
+import { kontrakDanaBelumTeridentifikasi } from "@/kontrak/dana-belum-teridentifikasi/kontrak";
 import type { KontrakModul } from "@/kontrak/jenis";
 import { kontrakKasir } from "@/kontrak/kasir/kontrak";
 import { kontrakKasirLaporan } from "@/kontrak/kasir-laporan/kontrak";
+import { kontrakKasirPelunasan } from "@/kontrak/kasir-pelunasan/kontrak";
 import { kontrakKasirVoid } from "@/kontrak/kasir-void/kontrak";
+import { kontrakInvoice } from "@/kontrak/invoice/kontrak";
 import { kontrakKesehatan } from "@/kontrak/kesehatan/kontrak";
 import { kontrakPengaturan } from "@/kontrak/pengaturan/kontrak";
 import { kontrakPelanggan } from "@/kontrak/pelanggan/kontrak";
@@ -33,6 +38,7 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakKasir,
   kontrakKasirVoid,
   kontrakKasirLaporan,
+  kontrakKasirPelunasan,
   kontrakAudit,
   kontrakToko,
   kontrakTokoStaf,
@@ -45,4 +51,8 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakTautanPenawaran,
   kontrakPesanan,
   kontrakPembayaran,
+  kontrakDesain,
+  kontrakSpk,
+  kontrakDanaBelumTeridentifikasi,
+  kontrakInvoice,
 ];

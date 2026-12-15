@@ -32,9 +32,18 @@ object Rute {
     const val ANTREAN_KASIR = "kasir/antrean"
     const val ARG_SESI = "sesi"
     const val VOID_KASIR = "kasir/void?$ARG_SESI={$ARG_SESI}"
+    const val PELUNASAN_KASIR = "kasir/pelunasan?$ARG_SESI={$ARG_SESI}"
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"
+    const val ANTREAN_PRODUKSI_KASIR = "produksi/antrean-kasir"
+    const val ANTREAN_DESAIN = "produksi/desain"
+    const val ARG_ID_DESAIN = "idDesain"
+    const val DETAIL_DESAIN = "produksi/desain/{$ARG_ID_DESAIN}"
+    const val SIAP_CETAK_DESAIN = "produksi/desain/{$ARG_ID_DESAIN}/siap-cetak"
+    const val ANTREAN_SPK = "produksi/spk"
+    const val ARG_ID_SPK = "idSpk"
+    const val DETAIL_SPK = "produksi/spk/{$ARG_ID_SPK}"
 
     const val GRAF_LAINNYA = "graf_lainnya"
     const val LAINNYA = "lainnya"
@@ -67,6 +76,10 @@ object Rute {
         "kasir/void?$ARG_SESI=${Uri.encode(sesiId)}"
     }
 
+    /** Layar pelunasan pesanan proyek; [sesiId] `null` = kasir belum dibuka, hanya bisa melihat tagihan (TASK-118). */
+    fun pelunasanKasir(sesiId: String?): String =
+        if (sesiId == null) "kasir/pelunasan" else "kasir/pelunasan?$ARG_SESI=${Uri.encode(sesiId)}"
+
     fun detailPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}"
 
     fun ubahPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}/ubah"
@@ -76,6 +89,18 @@ object Rute {
     fun penawaranDariInquiry(idInquiry: String): String = "lainnya/inquiry/${Uri.encode(idInquiry)}/penawaran-baru"
 
     fun detailPenawaran(id: String): String = "lainnya/penawaran/${Uri.encode(id)}"
+}
+
+/** Pembangun rute layar desain (TASK-055); polanya ada di [Rute]. */
+object RuteDesain {
+    fun rincian(id: String): String = "produksi/desain/${Uri.encode(id)}"
+
+    fun siapCetak(id: String): String = "produksi/desain/${Uri.encode(id)}/siap-cetak"
+}
+
+/** Pembangun rute layar SPK (TASK-056); polanya ada di [Rute]. */
+object RuteSpk {
+    fun rincian(id: String): String = "produksi/spk/${Uri.encode(id)}"
 }
 
 /** Pembangun rute layar pembayaran (TASK-041); polanya ada di [Rute]. */

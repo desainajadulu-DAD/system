@@ -1,0 +1,41 @@
+{
+  "tab": "REVISI_MASUK",
+  "pekerjaan": [
+    {
+      "id": "dsn-demo-0009-cetak",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0009",
+        "nomor": "PSN-DEMO-0009",
+        "judul": "[DEMO] Menu kafe dan standing banner",
+        "pelanggan": {
+          "id": "plg-contoh-06",
+          "nama": "Kedai Kopi Sari"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "REVISI_DIMINTA",
+      "versiTerakhir": 4,
+      "revisi": {
+        "dipakai": 4,
+        "jatah": 3,
+        "diAtasJatah": true,
+        "menungguBiayaTambahan": true
+      },
+      "tenggat": "2026-12-19",
+      "terlambat": false,
+      "desainer": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima"
+      },
+      "diubahPada": "2026-12-09T01:00:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null,
+  "jumlahPerTab": {
+    "DIKERJAKAN": 2,
+    "MENUNGGU_PELANGGAN": 1,
+    "REVISI_MASUK": 1,
+    "CEK_SIAP_CETAK": 1
+  }
+}

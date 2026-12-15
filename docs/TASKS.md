@@ -114,19 +114,19 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 46 | TASK-034 | Pesanan dua jalur dan mesin status | G2 · Pesanan | Backend | [x] (N53) |
 | 47 | TASK-041 | Layar pembayaran dan verifikasi Android | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N55) |
 | 48 | TASK-042a | Layar penawaran dan pesanan (web) | G2 · Pembayaran | Frontend | [x] (N54) |
-| 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [ ] |
-| 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [ ] |
-| 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [ ] |
-| 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [ ] |
-| 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [ ] |
-| 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
+| 48b | TASK-042b | Layar pembayaran dan verifikasi (web) | G2 · Pembayaran | Frontend | [x] menunggu persetujuan desain Owner (N57) |
+| 48c | TASK-042c | Formulir inquiry dan penawaran (web) | G2 · Pembayaran | Frontend | [x] (N56) |
+| 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [x] invoice per termin, DP otomatis, void lewat persetujuan (N58) |
+| 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [x] |
+| 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [x] |
+| 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [x] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
-| 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
+| 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
-| 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
+| 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
@@ -717,9 +717,9 @@ Langkah:
 4. Void lewat persetujuan Owner; nomor lama tetap tercatat.
 5. PDF invoice memakai templat TASK-032, hanya menampilkan rekening resmi (G1; bila kosong, invoice tidak bisa diterbitkan).
 Kriteria selesai:
-- [ ] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
-- [ ] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
-- [ ] KB-S, KB-D, KB-G
+- [x] Penerbitan bersamaan tidak menghasilkan nomor ganda (tes konkurensi)
+- [x] Invoice terbit tidak bisa diubah; void tanpa persetujuan ditolak (BYR-02)
+- [x] KB-S, KB-D, KB-G
 Bergantung pada: TASK-042b
 
 ### TASK-036: Pencatatan pembayaran dan alokasi
@@ -733,9 +733,10 @@ Langkah:
 3. Alokasi ke beberapa invoice dengan total ≤ nominal (R16); kelebihan menjadi saldo pelanggan.
 4. Fungsi saldo pesanan BYR-11 di server.
 Kriteria selesai:
-- [ ] Permintaan ganda dengan kunci idempotensi sama hanya tercatat sekali
-- [ ] Alokasi melebihi nominal ditolak; kasus 3–7 `alur-pembayaran.md` teruji
-- [ ] KB-S, KB-D, KB-G
+- [x] Permintaan ganda dengan kunci idempotensi sama hanya tercatat sekali
+- [x] Alokasi melebihi nominal ditolak; kasus 3–7 `alur-pembayaran.md` teruji
+- [x] KB-S, KB-D, KB-G
+Catatan N59: unggah bukti dan penyambungan layar menyusul (TASK-037, TASK-038); dana belum teridentifikasi baru tersedia lewat API.
 Bergantung pada: TASK-035
 
 ### TASK-037: Verifikasi pembayaran dua orang
@@ -749,9 +750,10 @@ Langkah:
 3. Verifikasi memperbarui status invoice dan memicu transisi pesanan (DP → `PROSES_DESAIN`; pelunasan → `SIAP_DISERAHKAN`).
 4. Kuitansi PDF terbit otomatis.
 Kriteria selesai:
-- [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
-- [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
-- [ ] KB-S, KB-D, KB-G
+- [x] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
+- [x] DP terverifikasi menaikkan status pesanan; DP kurang tidak (persetujuan Owner untuk DP kurang di TASK-043, N53(f))
+- [x] KB-S, KB-D, KB-G
+Catatan N61: tunai diverifikasi lewat tutup kasir; kuitansi `KWT` terbit untuk pesanan proyek dan PDF-nya di `GET /api/v1/pembayaran/{id}/kuitansi/pdf`; jalur `MENUNGGU_DP → PRODUKSI` menunggu keputusan Owner.
 Catatan N39 dan N42: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke status dari `statusSetelahMutasiTerverifikasi()` di `server/src/modul/kasir/antrean.ts`: `PRODUKSI` (masuk antre) bila `pesanan.perlu_dikerjakan`, selain itu `SIAP_DISERAHKAN`.
 Bergantung pada: TASK-036
 
@@ -770,6 +772,8 @@ Kriteria selesai:
 - [ ] KB-S, KB-D, KB-G
 - [ ] KB-K (tahap backend: layar TASK-041, TASK-042a, TASK-042b tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-037
+
+Catatan N62: dikerjakan dua bagian. TASK-038a (server): migrasi 0035 (`alasan_pembalik`, tabel `refund` terkunci), endpoint pembalik, ajukan refund, rincian refund, catat transfer, nota kredit PDF, dan daftar pembayaran, dengan tes U10, R02, refund dua orang, dan kursor. TASK-038b: menyambungkan layar web `/pembayaran` dan Android fitur pembayaran ke API (KB-K). Unggah bukti menyusul di TASK-050.
 
 ### TASK-039: Layar inquiry dan penawaran Android
 Fitur: F-030, F-031
@@ -840,9 +844,10 @@ Langkah:
 1. Rancang formulir inquiry dan penawaran (baris per jalur, biaya tambahan, diskon, termin, masa berlaku, ketentuan) di Stitch.
 2. Sambungkan ke kontrak `buatInquiry`, `ubahInquiry`, `buatPenawaran`, `ubahPenawaran` yang sudah dipenuhi server (TASK-030, TASK-031).
 Kriteria selesai:
-- [ ] Alur U01 dari inquiry sampai penawaran terkirim bisa dijalankan sepenuhnya dari web (tes Playwright)
-- [ ] Formulir lulus uji navigasi kembali dan dialog buang perubahan
-- [ ] KB-S, KB-L, KB-G, KB-F
+- [x] Alur U01 dari inquiry sampai penawaran terkirim bisa dijalankan sepenuhnya dari web (tes Playwright)
+- [x] Formulir lulus uji navigasi kembali dan dialog buang perubahan
+- [x] KB-S, KB-L, KB-G, KB-F
+Catatan: item baru dari web selalu custom dan harga yang diketik disimpan MANUAL; pencarian produk katalog di formulir web menunggu kontrak pencarian katalog (N56).
 Bergantung pada: TASK-042a
 
 ### TASK-042b: Layar pembayaran dan verifikasi (web)
@@ -853,9 +858,10 @@ Berkas/area: `server/src/app/(kelola)/pembayaran`
 Langkah:
 1. Tabel pembayaran dengan saring, urut, cari, halaman; tindakan setara Android.
 2. Layar verifikasi dengan tampilan bukti berdampingan dengan rincian.
+   Catatan: urutan antrean tetap terlama lebih dulu dengan halaman kursor; cari ditambahkan ke kontrak daftar; foto bukti baru keterangannya sampai TASK-050 (N57).
 Kriteria selesai:
-- [ ] Alur U01 bagian pembayaran bisa dijalankan sepenuhnya dari web (tes Playwright)
-- [ ] KB-S, KB-L, KB-G
+- [x] Alur U01 bagian pembayaran bisa dijalankan sepenuhnya dari web (tes Playwright `tes/e2e/pembayaran.spec.ts`)
+- [x] KB-S, KB-L, KB-G
 - [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
 Bergantung pada: TASK-041 (kontrak pembayaran), TASK-042a
 
@@ -978,9 +984,9 @@ Berkas/area: `android/fitur/desain/`
 Langkah:
 1. Antrean desain, unggah draf, lihat catatan revisi dan sisa jatah, tandai file final, checklist siap cetak.
 Kriteria selesai:
-- [ ] Bima tidak melihat data pembayaran
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Bima tidak melihat data pembayaran (kontrak desain tanpa data uang, dijaga tes kontrak server dan tes Android)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 178 tes unit dan Compose; uji di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-F (tahap frontend: kontrak dan data contoh sesuai, layar memakai repositori palsu; persetujuan Owner atas tampilan belum; keputusan N63)
 Bergantung pada: TASK-049
 
 ### TASK-056: Layar SPK dan antrean Android
@@ -992,9 +998,9 @@ Langkah:
 1. Antrean per peran, detail SPK, perbarui tahap, kendala, foto progres dengan CameraX lewat antrean unggah.
 2. Tombol hentikan dan minta klarifikasi; tombol **Buka di Google Maps** untuk lokasi proyek.
 Kriteria selesai:
-- [ ] Foto tetap terkirim setelah koneksi pulih
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Foto tetap terkirim setelah koneksi pulih (foto progres masuk antrean unggah WorkManager yang sama dengan foto bukti; dijaga tes `SpkRepositoryTest` dan `ProduksiViewModelTest`)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 189 tes unit dan Compose; uji kamera di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-F (tahap frontend: kontrak dan data contoh sesuai, layar memakai repositori palsu; persetujuan Owner atas tampilan belum; keputusan N64)
 Bergantung pada: TASK-051
 
 ### TASK-057: Layar QC dan serah terima Android
@@ -1230,8 +1236,8 @@ Langkah:
 2. Pembayaran tunai masuk laci dan dialokasikan ke invoice; non-tunai menunggu verifikasi seperti biasa.
 3. Pembayaran lebih menjadi saldo pelanggan (`docs/alur-pembayaran.md` bagian 6).
 Kriteria selesai:
-- [ ] Tombol serah terima tetap terkunci sampai saldo nol
-- [ ] KB-A, KB-L, KB-G, KB-F, KB-K
+- [x] Tombol serah terima tetap terkunci sampai saldo nol (tes integrasi `pelunasan-kasir.test.ts`, tes tampilan `TampilanPelunasanTest`)
+- [x] KB-A, KB-L, KB-G, KB-F, KB-K (keputusan N60; uji di HP asli dan tablet menunggu Owner)
 Bergantung pada: TASK-036, TASK-070
 
 ### TASK-119: Laporan harian kasir untuk Owner

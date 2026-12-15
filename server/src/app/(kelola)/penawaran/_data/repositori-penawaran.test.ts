@@ -74,3 +74,77 @@ describe("repositori penawaran contoh (TASK-042a)", () => {
     expect(d.ok && jadi.ok && d.data.konteks.pesanan).toEqual(jadi.ok ? jadi.data : null);
   });
 });
+
+describe("formulir inquiry dan penawaran contoh (TASK-042c)", () => {
+  const brief = {
+    kanal: "WA" as const,
+    jalur: ["CETAK" as const],
+    kebutuhan: "Spanduk pembukaan toko dua buah (DEMO).",
+    survei: null,
+    tenggat: null,
+    item: [{ jalur: "CETAK" as const, kodeProduk: null, idVarian: null, deskripsi: "Spanduk flexi (DEMO)", ukuran: { lebarCm: 300, tinggiCm: 100 }, jumlah: 2, satuan: "lembar", catatan: null }],
+  };
+  const isiPenawaran = (itemInquiryId: string, berlakuSampai: string | null) => ({
+    baris: [{ itemInquiryId, jalur: "CETAK" as const, kodeProduk: null, idVarian: null, deskripsi: "Spanduk flexi (DEMO)", spesifikasi: null, ukuran: null, jumlah: 2, satuan: "lembar", hargaSatuanRp: 150_000, sumberHarga: "MANUAL" as const }],
+    biayaTambahan: [{ deskripsi: "Pasang (DEMO)", nominalRp: 50_000 }],
+    diskon: null,
+    termin: [
+      { nama: "DP", persenBp: 5000, syarat: null, wajibFotoBukti: false },
+      { nama: "Pelunasan", persenBp: 5000, syarat: null, wajibFotoBukti: false },
+    ],
+    berlakuSampai,
+    ketentuan: { estimasiPengerjaan: null, jatahRevisi: null, pengecualian: null, garansi: null, ketentuanPembatalan: null },
+    catatan: null,
+  });
+
+  it("inquiry → ubah → susun penawaran → ubah draf → kirim, dengan kunci idempotensi dan penguncian optimis", async () => {
+    const r = repositoriPenawaran();
+    const kunciInquiry = kunci();
+    const buat = await r.buatInquiry(ADMIN, { ...kunciInquiry, pelangganId: "plg-contoh-01", ...brief });
+    if (!buat.ok) throw new Error(buat.galat.pesan);
+    expect(buat.status).toBe(201);
+    expect(buat.data.pelanggan.id).toBe("plg-contoh-01");
+    const ulang = await r.buatInquiry(ADMIN, { ...kunciInquiry, pelangganId: "plg-contoh-01", ...brief });
+    expect(ulang.ok && ulang.data.id).toBe(buat.data.id);
+
+    const lama = await r.ubahInquiry(ADMIN, buat.data.id, { versiData: buat.data.versi + 1, ...brief });
+    expect(!lama.ok && lama.galat.kode).toBe("INQUIRY_SUDAH_DIUBAH");
+    const ubah = await r.ubahInquiry(ADMIN, buat.data.id, { versiData: buat.data.versi, ...brief, tenggat: "2027-01-31" });
+    if (!ubah.ok) throw new Error(ubah.galat.pesan);
+    expect(ubah.data.tenggat).toBe("2027-01-31");
+
+    const itemId = ubah.data.item[0].id;
+    const susun = await r.buat(ADMIN, { ...kunci(), inquiryId: buat.data.id, isi: isiPenawaran(itemId, null) });
+    if (!susun.ok) throw new Error(susun.galat.pesan);
+    expect(skemaPenawaran.parse(susun.data)).toMatchObject({ status: "DRAF", totalRp: 350_000, bolehDikirim: false });
+    const inq = await r.detailInquiry(ADMIN, buat.data.id);
+    expect(inq.ok && inq.data.inquiry).toMatchObject({ status: "DITAWARKAN", penawaranId: susun.data.id });
+    const lagi = await r.buat(ADMIN, { ...kunci(), inquiryId: buat.data.id, isi: isiPenawaran(itemId, null) });
+    expect(lagi.ok).toBe(false);
+
+    const ubahDraf = await r.ubah(ADMIN, susun.data.id, { versiData: susun.data.versiData, isi: isiPenawaran(itemId, "2099-12-31") });
+    if (!ubahDraf.ok) throw new Error(ubahDraf.galat.pesan);
+    expect(ubahDraf.data.bolehDikirim).toBe(true);
+    const basi = await r.ubah(ADMIN, susun.data.id, { versiData: susun.data.versiData, isi: isiPenawaran(itemId, "2099-12-31") });
+    expect(!basi.ok && basi.galat.kode).toBe("PENAWARAN_SUDAH_DIUBAH");
+
+    const kirim = await r.kirim(ADMIN, susun.data.id, kunci());
+    expect(kirim.ok && kirim.data.status).toBe("TERKIRIM");
+    const terkunci = await r.ubah(ADMIN, susun.data.id, { versiData: kirim.ok ? kirim.data.versiData : 0, isi: isiPenawaran(itemId, "2099-12-31") });
+    expect(!terkunci.ok && terkunci.galat.kode).toBe("PENAWARAN_TERKUNCI");
+    const daftar = await r.daftar(ADMIN, { cari: susun.data.nomor });
+    expect(daftar.ok && daftar.data.penawaran.map((p) => p.status)).toEqual(["TERKIRIM"]);
+  });
+
+  it("hak: Manager hanya melihat; pelanggan tak dikenal ditolak; inquiry penawaran contoh dirakit dari barisnya", async () => {
+    const r = repositoriPenawaran();
+    expect((await r.buatInquiry(MANAGER, { ...kunci(), pelangganId: "plg-contoh-01", ...brief })).ok).toBe(false);
+    const asing = await r.buatInquiry(ADMIN, { ...kunci(), pelangganId: "plg-tidak-ada", ...brief });
+    expect(!asing.ok && asing.galat.pesan).toBe("Pelanggan tidak ditemukan.");
+    const lihat = await r.detailInquiry(MANAGER, "inq-contoh-30");
+    expect(lihat.ok && lihat.data).toMatchObject({ hak: { kelola: false }, inquiry: { status: "DITAWARKAN", nomor: "INQ-2026-0030" } });
+    const awal = await r.detailInquiry(OWNER, "inq-contoh-32");
+    expect(awal.ok && awal.data.inquiry.status).toBe("INQUIRY");
+    expect((await r.detailInquiry(OWNER, "tidak-ada")).ok).toBe(false);
+  });
+});

@@ -159,7 +159,8 @@ internal fun SpandukKasir(
     lebar: Boolean,
     onTutupKasir: () -> Unit,
     onBukaAntrean: (() -> Unit)? = null,
-    onBukaVoid: (() -> Unit)? = null
+    onBukaVoid: (() -> Unit)? = null,
+    onBukaPelunasan: (() -> Unit)? = null
 ) {
     val warna = warnaMerekKasir()
     Box(
@@ -198,7 +199,7 @@ internal fun SpandukKasir(
                     fontWeight = FontWeight.Bold,
                     color = warna.teks
                 )
-                BarisTombolSpanduk(warna, onTutupKasir, onBukaAntrean, onBukaVoid)
+                BarisTombolSpanduk(warna, onTutupKasir, onBukaAntrean, onBukaVoid, onBukaPelunasan)
             }
             Box(Modifier.size(TokenDad.Jarak.j4))
             TandaLogoDad(
@@ -235,7 +236,8 @@ private fun BarisTombolSpanduk(
     warna: WarnaMerekKasir,
     onTutupKasir: () -> Unit,
     onBukaAntrean: (() -> Unit)?,
-    onBukaVoid: (() -> Unit)?
+    onBukaVoid: (() -> Unit)?,
+    onBukaPelunasan: (() -> Unit)?
 ) {
     FlowRow(
         modifier = Modifier.padding(top = TokenDad.Jarak.j2),
@@ -260,6 +262,10 @@ private fun BarisTombolSpanduk(
         // Void transaksi sesi ini dan persetujuannya (TASK-117).
         onBukaVoid?.let {
             TombolSpanduk(warna, R.drawable.kasir_ikon_kunci, stringResource(R.string.kasir_buka_void), it)
+        }
+        // Pelunasan pesanan proyek di kasir (TASK-118).
+        onBukaPelunasan?.let {
+            TombolSpanduk(warna, R.drawable.kasir_ikon_dompet, stringResource(R.string.kasir_pelunasan), it)
         }
     }
 }

@@ -1,0 +1,61 @@
+{
+  "desain": {
+    "id": "dsn-demo-0011-cetak",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0011",
+      "nomor": "PSN-DEMO-0011",
+      "judul": "[DEMO] Brosur lipat tiga",
+      "pelanggan": {
+        "id": "plg-contoh-03",
+        "nama": "Dewi Anggraini"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "DIKERJAKAN",
+    "versiTerakhir": 0,
+    "revisi": {
+      "dipakai": 0,
+      "jatah": 3,
+      "diAtasJatah": false,
+      "menungguBiayaTambahan": false
+    },
+    "tenggat": "2026-12-19",
+    "terlambat": false,
+    "desainer": {
+      "id": "pgn-demo-bima",
+      "nama": "Bima"
+    },
+    "diubahPada": "2026-12-14T01:00:00.000Z",
+    "versiData": 1,
+    "brief": {
+      "item": [
+        {
+          "id": "itm-demo-0011-1",
+          "nama": "Brosur lipat tiga A4",
+          "spesifikasi": "Art paper, cetak bolak-balik",
+          "jumlah": "1 rim"
+        }
+      ],
+      "catatan": null
+    },
+    "fileAsli": [],
+    "versi": [],
+    "cekSiapCetak": null,
+    "fileFinal": null,
+    "tindakan": [
+      {
+        "kode": "UNGGAH_DRAF",
+        "label": "Unggah draf",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "KIRIM_KE_PELANGGAN",
+        "label": "Tandai siap ditinjau pelanggan",
+        "boleh": false,
+        "alasanTidakBoleh": "Belum ada draf yang bisa dikirim."
+      }
+    ]
+  }
+}

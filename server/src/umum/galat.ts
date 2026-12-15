@@ -194,6 +194,18 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Metode pembayaran ini belum bisa dipakai. Lihat alasannya di formulir.",
   },
+  ALOKASI_MELEBIHI_DANA: {
+    status: 409,
+    pesan: "Total pencocokan melebihi sisa dana. Kurangi nominal salah satu pesanan.",
+  },
+  DANA_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Dana ini baru saja dicocokkan orang lain. Muat ulang lalu periksa sisanya.",
+  },
+  PESANAN_TIDAK_MENERIMA_PEMBAYARAN: {
+    status: 409,
+    pesan: "Pesanan ini sudah dibatalkan, jadi tidak bisa menerima pembayaran.",
+  },
   REFUND_MELEBIHI_DANA: {
     status: 409,
     pesan: "Nominal refund melebihi dana terverifikasi pesanan yang belum direfund.",
@@ -202,6 +214,23 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Refund belum disetujui Owner. Transfer belum boleh dicatat.",
   },
+  // Invoice dan penomoran dokumen (TASK-035; BYR-01, BYR-02, BYR-03).
+  INVOICE_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Invoice ini baru saja diubah orang lain. Muat ulang lalu periksa lagi.",
+  },
+  INVOICE_SUDAH_ADA: {
+    status: 409,
+    pesan: "Termin ini sudah punya invoice yang belum dibatalkan. Buka invoice yang ada.",
+  },
+  INVOICE_TIDAK_BISA_TERBIT: {
+    status: 409,
+    pesan: "Invoice belum bisa diterbitkan. Lihat alasannya di detail invoice.",
+  },
+  INVOICE_TERKUNCI: {
+    status: 409,
+    pesan: "Status invoice saat ini tidak memungkinkan tindakan ini. Invoice terbit tidak bisa diubah.",
+  },
   BERKAS_TIDAK_DIDUKUNG: {
     status: 415,
     pesan: "Jenis berkas tidak didukung. Kirim foto JPG, PNG, atau WebP.",
@@ -209,6 +238,30 @@ const KATALOG_GALAT = {
   BERKAS_TERLALU_BESAR: {
     status: 413,
     pesan: "Ukuran berkas melebihi batas unggahan.",
+  },
+
+  // Desain berversi, jatah revisi, dan cek siap cetak (DSN-02 sampai DSN-05, TASK-055).
+  DESAIN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Pekerjaan desain ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  REVISI_MELEBIHI_JATAH: {
+    status: 409,
+    pesan: "Revisi ini melebihi jatah. Tunggu biaya tambahan disetujui pelanggan sebelum dikerjakan.",
+  },
+  CEK_SIAP_CETAK_BELUM_LENGKAP: {
+    status: 409,
+    pesan: "Centang semua butir cek file siap cetak dulu.",
+  },
+
+  // SPK, tahap kerja, kendala, foto progres, dan klarifikasi (SPK-02 sampai SPK-06, TASK-056).
+  SPK_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "SPK ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  SPK_TERTAHAN: {
+    status: 409,
+    pesan: "SPK tertahan sampai klarifikasi dijawab.",
   },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 

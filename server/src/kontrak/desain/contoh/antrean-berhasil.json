@@ -1,0 +1,70 @@
+{
+  "tab": "DIKERJAKAN",
+  "pekerjaan": [
+    {
+      "id": "dsn-demo-0004-cetak",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0004",
+        "nomor": "PSN-DEMO-0004",
+        "judul": "[DEMO] Stiker label kemasan",
+        "pelanggan": {
+          "id": "plg-contoh-04",
+          "nama": "Rahmat Hidayat"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "DIKERJAKAN",
+      "versiTerakhir": 1,
+      "revisi": {
+        "dipakai": 1,
+        "jatah": 3,
+        "diAtasJatah": false,
+        "menungguBiayaTambahan": false
+      },
+      "tenggat": "2026-12-15",
+      "terlambat": false,
+      "desainer": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima"
+      },
+      "diubahPada": "2026-12-12T02:00:00.000Z"
+    },
+    {
+      "id": "dsn-demo-0011-cetak",
+      "demo": true,
+      "pesanan": {
+        "id": "psn-demo-0011",
+        "nomor": "PSN-DEMO-0011",
+        "judul": "[DEMO] Brosur lipat tiga",
+        "pelanggan": {
+          "id": "plg-contoh-03",
+          "nama": "Dewi Anggraini"
+        }
+      },
+      "jalur": "CETAK",
+      "status": "DIKERJAKAN",
+      "versiTerakhir": 0,
+      "revisi": {
+        "dipakai": 0,
+        "jatah": 3,
+        "diAtasJatah": false,
+        "menungguBiayaTambahan": false
+      },
+      "tenggat": "2026-12-19",
+      "terlambat": false,
+      "desainer": {
+        "id": "pgn-demo-bima",
+        "nama": "Bima"
+      },
+      "diubahPada": "2026-12-14T01:00:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null,
+  "jumlahPerTab": {
+    "DIKERJAKAN": 2,
+    "MENUNGGU_PELANGGAN": 1,
+    "REVISI_MASUK": 1,
+    "CEK_SIAP_CETAK": 1
+  }
+}

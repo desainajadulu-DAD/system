@@ -1,0 +1,10 @@
+{
+  "dana": [],
+  "ringkasan": {
+    "jumlah": 0,
+    "totalSisaRp": 0
+  },
+  "bolehCatat": false,
+  "alasanTidakBolehCatat": "Rekening dan QRIS resmi belum diatur Owner di pengaturan toko.",
+  "rekeningTujuan": []
+}

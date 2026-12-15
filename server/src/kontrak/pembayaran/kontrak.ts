@@ -207,6 +207,8 @@ export const skemaKueriDaftarPembayaran = z
     /** Tanpa status: `MENUNGGU_VERIFIKASI` (antrean verifikasi). */
     status: skemaStatusPembayaran.optional(),
     metode: skemaMetode.optional(),
+    /** Cari nomor pesanan atau nama pelanggan (TASK-042b); tanpa beda huruf besar dan kecil. */
+    cari: z.string().trim().min(1).max(100).optional(),
     kursor: z.string().min(1).max(200).optional(),
   })
   .strict();
@@ -436,7 +438,7 @@ export const endpointCatatPembayaran = {
   ringkasan: "Catat pembayaran pesanan",
   permintaan: skemaPermintaanCatatPembayaran,
   respons: { status: 201, deskripsi: "Pembayaran tercatat, menunggu verifikasi", skema: skemaResponsPembayaran },
-  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "METODE_TIDAK_TERSEDIA"],
+  galat: ["VALIDASI_GAGAL", "AKSES_DITOLAK", "TIDAK_DITEMUKAN", "METODE_TIDAK_TERSEDIA", "PESANAN_TIDAK_MENERIMA_PEMBAYARAN"],
   contoh: [
     { nama: "permintaan", jenis: "permintaan", berkas: "catat-permintaan.json", data: contohCatatPermintaan },
     { nama: "berhasil", jenis: "berhasil", berkas: "catat-berhasil.json", data: contohCatatBerhasil },

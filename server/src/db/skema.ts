@@ -499,6 +499,41 @@ export interface TabelPembayaran {
   dibuat_pada: WaktuBawaan;
   diubah_pada: WaktuBawaan;
   versi: Generated<number>;
+  /** Kolom TASK-036 (migrasi 0033): salinan formulir catat; ikut dikunci pemicu nilai. */
+  tanggal_bayar: ColumnType<Date | null, string | null | undefined, never>;
+  rekening_tujuan_kode: ColumnType<"TRANSFER" | "QRIS" | null, "TRANSFER" | "QRIS" | null | undefined, never>;
+  rekening_tujuan_label: ColumnType<string | null, string | null | undefined, never>;
+  nama_pengirim: ColumnType<string | null, string | null | undefined, never>;
+  catatan: ColumnType<string | null, string | null | undefined, never>;
+  jumlah_bukti_direncanakan: ColumnType<number, number | undefined, never>;
+  dana_id: ColumnType<string | null, string | null | undefined, never>;
+  /** Kolom TASK-037 (migrasi 0034): data keputusan verifikasi dan kuitansi; terkunci setelah diputuskan. */
+  sumber_verifikasi: ColumnType<"MUTASI_REKENING" | "TUTUP_KASIR" | null, "MUTASI_REKENING" | "TUTUP_KASIR" | null | undefined>;
+  alasan_tolak: ColumnType<string | null, string | null | undefined>;
+  nomor_kuitansi: ColumnType<string | null, string | null | undefined>;
+  /** Alasan baris `DIBALIK` dari endpoint pembalik (migrasi 0035); kosong untuk pembalik void kasir. */
+  alasan_pembalik: ColumnType<string | null, string | null | undefined, never>;
+}
+
+/** Pengajuan refund, transfer, dan nota kreditnya (migrasi 0035; BYR-10). Status dibaca dari persetujuan. */
+export interface TabelRefund {
+  id: ColumnType<string, string | undefined, never>;
+  pesanan_id: ColumnType<string, string, never>;
+  persetujuan_id: ColumnType<string, string, never>;
+  nominal_usulan_rp: ColumnType<string, number, never>;
+  alasan: ColumnType<string, string, never>;
+  diajukan_oleh: ColumnType<string, string, never>;
+  diajukan_pada: ColumnType<Date, Date | undefined, never>;
+  ditransfer_oleh: ColumnType<string | null, never, string>;
+  ditransfer_pada: ColumnType<Date | null, never, Date>;
+  tanggal_transfer: ColumnType<Date | null, never, string>;
+  catatan_transfer: ColumnType<string | null, never, string | null>;
+  jumlah_bukti_direncanakan: ColumnType<number, never, number>;
+  nomor_nota_kredit: ColumnType<string | null, never, string>;
+  invoice_rujukan_id: ColumnType<string | null, never, string | null>;
+  dibuat_pada: ColumnType<Date, Date | undefined, never>;
+  diubah_pada: ColumnType<Date, Date | undefined, Date>;
+  versi: ColumnType<number, number | undefined, number>;
 }
 
 export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";
@@ -791,6 +826,77 @@ export interface TabelKeputusanPenawaran {
   dibuat_pada: WaktuBawaan;
 }
 
+export type JenisInvoiceDb = "DP" | "TERMIN" | "PELUNASAN";
+export type StatusInvoiceDb = "DRAF" | "TERBIT" | "SEBAGIAN_DIBAYAR" | "LUNAS" | "VOID";
+
+/** Invoice per termin penawaran (migrasi 0032); terkunci setelah terbit. */
+export interface TabelInvoice extends KolomStandar {
+  nomor: string | null;
+  jenis: SekaliTulis<JenisInvoiceDb>;
+  status: ColumnType<StatusInvoiceDb, StatusInvoiceDb | undefined, StatusInvoiceDb>;
+  penawaran_id: SekaliTulis<string>;
+  versi_penawaran_id: SekaliTulis<string>;
+  termin_penawaran_id: SekaliTulis<string>;
+  pelanggan_id: SekaliTulis<string>;
+  nama_pelanggan: SekaliTulis<string>;
+  whatsapp_pelanggan: SekaliTulis<string | null>;
+  termin_urutan: SekaliTulis<number>;
+  termin_nama: SekaliTulis<string>;
+  termin_persen_bp: SekaliTulis<number>;
+  nominal_rp: ColumnType<string, number, never>;
+  total_pekerjaan_rp: ColumnType<string, number, never>;
+  termin_sebelumnya_rp: ColumnType<string, number, never>;
+  ketentuan_pembatalan: SekaliTulis<string | null>;
+  jatuh_tempo: TanggalDb;
+  catatan: string | null;
+  rekening_resmi: string | null;
+  terbit_pada: Waktu | null;
+  terbit_oleh: string | null;
+  void_alasan: string | null;
+  void_persetujuan_id: string | null;
+  void_dasar: "DRAF" | "OWNER" | "PERSETUJUAN" | null;
+  void_pada: Waktu | null;
+  void_oleh: string | null;
+}
+
+/** Rincian tagihan invoice (salinan); hanya ditulis selama draf (migrasi 0032). */
+export interface TabelItemInvoice {
+  id: Generated<string>;
+  invoice_id: string;
+  urutan: number;
+  deskripsi: string;
+  nominal_rp: RupiahDb;
+  dibuat_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+}
+
+/** Uang masuk tanpa keterangan pesanan (kasus 7); nilainya terkunci (migrasi 0033). */
+export interface TabelDanaBelumTeridentifikasi {
+  id: Generated<string>;
+  metode: SekaliTulis<"TRANSFER" | "QRIS">;
+  nominal_rp: SekaliTulis<string, number>;
+  tanggal_dana: SekaliTulis<Date, string>;
+  rekening_tujuan_kode: SekaliTulis<"TRANSFER" | "QRIS">;
+  rekening_tujuan_label: SekaliTulis<string>;
+  nama_pengirim: SekaliTulis<string | null>;
+  catatan: SekaliTulis<string | null>;
+  dicatat_oleh: SekaliTulis<string>;
+  dicatat_pada: SekaliTulis<Date, Date | string>;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  versi: Generated<number>;
+}
+
+/** Bagian pembayaran yang menutup satu invoice; hanya bisa ditambah (migrasi 0033, R16). */
+export interface TabelAlokasiPembayaran {
+  id: Generated<string>;
+  pembayaran_id: SekaliTulis<string>;
+  invoice_id: SekaliTulis<string>;
+  nominal_rp: SekaliTulis<string, number>;
+  dibuat_oleh: SekaliTulis<string | null>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   pengguna: TabelPengguna;
   peran: TabelPeran;
@@ -828,6 +934,7 @@ export interface Basisdata {
   riwayat_status_pesanan: TabelRiwayatStatusPesanan;
   pengajuan_void_kasir: TabelPengajuanVoidKasir;
   pembayaran: TabelPembayaran;
+  refund: TabelRefund;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;
   produk_toko: TabelProdukToko;
@@ -847,4 +954,8 @@ export interface Basisdata {
   termin_penawaran: TabelTerminPenawaran;
   tautan_pelanggan: TabelTautanPelanggan;
   keputusan_penawaran: TabelKeputusanPenawaran;
+  invoice: TabelInvoice;
+  item_invoice: TabelItemInvoice;
+  dana_belum_teridentifikasi: TabelDanaBelumTeridentifikasi;
+  alokasi_pembayaran: TabelAlokasiPembayaran;
 }

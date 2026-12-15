@@ -68,8 +68,8 @@ beforeEach(async () => {
   await sql`ALTER TABLE pelanggan DISABLE TRIGGER pelanggan_tolak_hapus`.execute(dbMigrasi);
   await sql`ALTER TABLE saldo_pelanggan DISABLE TRIGGER saldo_pelanggan_tolak_hapus`.execute(dbMigrasi);
   await kosongkanDataPersetujuan(dbMigrasi);
-  await sql`TRUNCATE keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kunci_idempotensi,
-            pengajuan_void_kasir, riwayat_tahap_pesanan, pembayaran, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan,
+  await sql`TRUNCATE alokasi_pembayaran, item_invoice, invoice, keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kunci_idempotensi,
+            pengajuan_void_kasir, riwayat_tahap_pesanan, refund, pembayaran, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan,
             saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan`.execute(dbMigrasi);
   await sql`ALTER TABLE pelanggan ENABLE TRIGGER pelanggan_tolak_hapus`.execute(dbMigrasi);
   await sql`ALTER TABLE saldo_pelanggan ENABLE TRIGGER saldo_pelanggan_tolak_hapus`.execute(dbMigrasi);
@@ -317,6 +317,9 @@ describe("keputusan pelanggan", () => {
 
     const staf = skemaRespons.parse(await (await getDetail(minta("ADMIN", `/penawaran/${penawaran.id}`), konteks(penawaran.id))).json()).penawaran;
     expect(staf.status).toBe("DISETUJUI");
+    // TASK-035: invoice DP termin pertama dibuat di transaksi yang sama; rekening resmi belum diatur, jadi tetap draf.
+    const invoice = await dbMigrasi.selectFrom("invoice").select(["jenis", "status", "nomor", "termin_urutan"]).execute();
+    expect(invoice).toEqual([{ jenis: "DP", status: "DRAF", nomor: null, termin_urutan: 1 }]);
 
     const lagi = await putuskan(kode, ip, { versi: 1, keputusan: "TOLAK", alasan: "Berubah pikiran." });
     expect(lagi.res.status).toBe(409);

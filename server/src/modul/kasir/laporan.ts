@@ -19,8 +19,8 @@ import { waktuWib } from "@/umum/waktu";
  *
  * - Satu hari = sesi kasir yang dibuka pada tanggal itu (WIB); sesi yang melewati tengah malam tetap milik hari ia
  *   dibuka.
- * - Penjualan bersih per metode = pembayaran kasir yang tidak dibalik (void disetujui) dan tidak ditolak. Uang
- *   seharusnya di laci untuk sesi yang sudah ditutup diambil dari salinan tutup kasir; kontrak memeriksa bahwa salinan
+ * - Penjualan bersih per metode = pembayaran yang diterima di sesi kasir (transaksi kasir dan pelunasan pesanan proyek,
+ *   TASK-118) yang tidak dibalik (void disetujui) dan tidak ditolak. Uang seharusnya di laci untuk sesi yang sudah ditutup diambil dari salinan tutup kasir; kontrak memeriksa bahwa salinan
  *   itu sama dengan saldo awal ditambah tunai bersih, sehingga laporan yang tidak cocok dengan tutup kasir tidak pernah
  *   terkirim diam-diam.
  * - Hanya membaca. Hak akses (KSR SETUJUI: Owner dan Manager) diperiksa pemanggil. Ekspor CSV dicatat di jejak audit
@@ -75,19 +75,22 @@ async function bacaSesiHari(db: Db, tanggal: string) {
 /** Penjualan bersih per sesi dan metode: pembayaran yang tidak dibalik dan tidak ditolak. */
 async function bacaPenjualan(db: Db, sesiId: readonly string[]) {
   const { rows } = await sql<{ sesi_kasir_id: string; metode: string; jumlah: string; total_rp: string }>`
-    SELECT p.sesi_kasir_id, b.metode, count(*) AS jumlah, sum(b.nominal_rp) AS total_rp
-    FROM pembayaran b JOIN pesanan p ON p.id = b.pesanan_id
-    WHERE p.sesi_kasir_id = ANY(${sesiId}::uuid[]) AND b.jenis = 'PEMBAYARAN' AND b.status <> 'DITOLAK'
+    SELECT b.sesi_kasir_id, b.metode, count(*) AS jumlah, sum(b.nominal_rp) AS total_rp
+    FROM pembayaran b
+    WHERE b.sesi_kasir_id = ANY(${sesiId}::uuid[]) AND b.jenis = 'PEMBAYARAN' AND b.status <> 'DITOLAK'
       AND NOT EXISTS (SELECT 1 FROM pembayaran r WHERE r.merujuk_id = b.id AND r.jenis = 'DIBALIK')
-    GROUP BY p.sesi_kasir_id, b.metode`.execute(db);
+    GROUP BY b.sesi_kasir_id, b.metode`.execute(db);
   return rows;
 }
 
-/** Jumlah transaksi, void disetujui (dan nilai pembaliknya), serta void yang masih menunggu per sesi. */
+/**
+ * Jumlah transaksi (pembayaran yang diterima di sesi, termasuk pelunasan pesanan proyek), void disetujui (dan nilai
+ * pembaliknya), serta void yang masih menunggu per sesi.
+ */
 async function bacaHitunganSesi(db: Db, sesiId: readonly string[]) {
   const { rows } = await sql<{ id: string; transaksi: string; void_disetujui: string; void_menunggu: string; void_rp: string }>`
     SELECT s.id,
-      (SELECT count(*) FROM pesanan p WHERE p.sesi_kasir_id = s.id) AS transaksi,
+      (SELECT count(*) FROM pembayaran b WHERE b.sesi_kasir_id = s.id AND b.jenis = 'PEMBAYARAN') AS transaksi,
       (SELECT count(*) FROM pengajuan_void_kasir v WHERE v.sesi_kasir_id = s.id AND v.status = 'DISETUJUI') AS void_disetujui,
       (SELECT count(*) FROM pengajuan_void_kasir v WHERE v.sesi_kasir_id = s.id AND v.status = 'MENUNGGU') AS void_menunggu,
       (SELECT COALESCE(sum(r.nominal_rp), 0) FROM pembayaran r JOIN pesanan p ON p.id = r.pesanan_id
@@ -136,9 +139,9 @@ async function bacaNonTunaiMenunggu(db: Db, sesiId: readonly string[]) {
       u.nama AS nama_pencatat
     FROM pembayaran b
     JOIN pesanan p ON p.id = b.pesanan_id
-    JOIN sesi_kasir s ON s.id = p.sesi_kasir_id
+    JOIN sesi_kasir s ON s.id = b.sesi_kasir_id
     JOIN pengguna u ON u.id = b.dicatat_oleh
-    WHERE p.sesi_kasir_id = ANY(${sesiId}::uuid[]) AND b.metode <> 'TUNAI' AND b.jenis = 'PEMBAYARAN'
+    WHERE b.sesi_kasir_id = ANY(${sesiId}::uuid[]) AND b.metode <> 'TUNAI' AND b.jenis = 'PEMBAYARAN'
       AND b.status = 'MENUNGGU_VERIFIKASI'
       AND NOT EXISTS (SELECT 1 FROM pembayaran r WHERE r.merujuk_id = b.id AND r.jenis = 'DIBALIK')
     ORDER BY b.dicatat_pada, p.nomor`.execute(db);

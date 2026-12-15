@@ -8,17 +8,25 @@ import id.desainajadulu.core.data.asisten.ApiAsistenRepository
 import id.desainajadulu.core.data.asisten.AsistenRepository
 import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
+import id.desainajadulu.core.data.desain.ApiDesainRepository
+import id.desainajadulu.core.data.desain.DesainRepository
+import id.desainajadulu.core.data.desain.FakeDesainRepository
+import id.desainajadulu.core.data.desain.LayananDesainApi
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
 import id.desainajadulu.core.data.kasir.ApiLaporanKasirRepository
+import id.desainajadulu.core.data.kasir.ApiPelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.ApiVoidKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.FakeLaporanKasirRepository
+import id.desainajadulu.core.data.kasir.FakePelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.FakeVoidKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.kasir.LaporanKasirRepository
 import id.desainajadulu.core.data.kasir.LayananKasirApi
 import id.desainajadulu.core.data.kasir.LayananLaporanKasirApi
+import id.desainajadulu.core.data.kasir.LayananPelunasanKasirApi
 import id.desainajadulu.core.data.kasir.LayananVoidKasirApi
+import id.desainajadulu.core.data.kasir.PelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.VoidKasirRepository
 import id.desainajadulu.core.data.katalog.ApiKatalogRepository
 import id.desainajadulu.core.data.katalog.FakeKatalogRepository
@@ -33,7 +41,9 @@ import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
 import id.desainajadulu.core.data.pelanggan.LayananPelangganApi
 import id.desainajadulu.core.data.pelanggan.PelangganRepository
 import id.desainajadulu.core.data.pembayaran.ApiPembayaranRepository
+import id.desainajadulu.core.data.pembayaran.BuktiTertunda
 import id.desainajadulu.core.data.pembayaran.FakePembayaranRepository
+import id.desainajadulu.core.data.pembayaran.JenisBukti
 import id.desainajadulu.core.data.pembayaran.LayananPembayaranApi
 import id.desainajadulu.core.data.pembayaran.PembayaranRepository
 import id.desainajadulu.core.data.pembayaran.PengirimBukti
@@ -45,6 +55,10 @@ import id.desainajadulu.core.data.pesanan.ApiPesananRepository
 import id.desainajadulu.core.data.pesanan.FakePesananRepository
 import id.desainajadulu.core.data.pesanan.LayananPesananApi
 import id.desainajadulu.core.data.pesanan.PesananRepository
+import id.desainajadulu.core.data.spk.ApiSpkRepository
+import id.desainajadulu.core.data.spk.FakeSpkRepository
+import id.desainajadulu.core.data.spk.LayananSpkApi
+import id.desainajadulu.core.data.spk.SpkRepository
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.core.jaringan.PencegatSesi
@@ -59,6 +73,8 @@ import retrofit2.Retrofit
  *
  * [pemegangSesi] memberi token sesi ke setiap permintaan API dan menerima laporan sesi dicabut.
  */
+// Satu fungsi per modul repositori; memecah pabrik hanya memindahkan pilihan sumber data ke banyak tempat.
+@Suppress("TooManyFunctions")
 class PabrikRepositori(
     private val konfigurasi: KonfigurasiData,
     private val pembacaContoh: PembacaContoh = PembacaContoh(),
@@ -86,6 +102,14 @@ class PabrikRepositori(
     fun voidKasir(): VoidKasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeVoidKasirRepository(pembacaContoh)
         SumberData.API -> ApiVoidKasirRepository(retrofit.create(LayananVoidKasirApi::class.java))
+    }
+
+    /** Pelunasan pesanan proyek di kasir (TASK-118, N60). Tanpa keadaan, jadi cukup dibuat sekali. */
+    val pelunasanKasir: PelunasanKasirRepository by lazy {
+        when (konfigurasi.sumber) {
+            SumberData.CONTOH -> FakePelunasanKasirRepository(pembacaContoh)
+            SumberData.API -> ApiPelunasanKasirRepository(retrofit.create(LayananPelunasanKasirApi::class.java))
+        }
     }
 
     /** Laporan harian kasir untuk Owner dan Manager (TASK-119, N44). */
@@ -143,19 +167,62 @@ class PabrikRepositori(
     }
 
     /**
-     * Pengirim foto bukti untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua salinan repositori palsu
-     * agar bukti terlihat dari peran mana pun.
+     * Pengirim foto bukti dan foto progres SPK untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua
+     * salinan repositori palsu agar terlihat dari peran mana pun.
      */
-    val pengirimBukti: PengirimBukti get() = when (konfigurasi.sumber) {
-        SumberData.CONTOH -> PengirimBukti { jenis, targetId, isi, tipe ->
-            val semua = synchronized(pembayaranContoh) {
-                pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }
-                pembayaranContoh.values.toList()
+    val pengirimBukti: PengirimBukti get() = PengirimBukti { bukti, isi ->
+        if (bukti.jenis == JenisBukti.PROGRES_SPK) kirimFotoSpk(bukti, isi) else kirimBuktiBayar(bukti, isi)
+    }
+
+    private suspend fun kirimBuktiBayar(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> =
+        when (konfigurasi.sumber) {
+            SumberData.CONTOH -> {
+                val semua = synchronized(pembayaranContoh) {
+                    pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }
+                    pembayaranContoh.values.toList()
+                }
+                val hasil = semua.map { it.kirim(bukti, isi) }
+                hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
             }
-            val hasil = semua.map { it.kirim(jenis, targetId, isi, tipe) }
-            hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
+            SumberData.API -> pembayaranApi.kirim(bukti, isi)
         }
-        SumberData.API -> pembayaranApi
+
+    private suspend fun kirimFotoSpk(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> {
+        val semua = when (konfigurasi.sumber) {
+            SumberData.CONTOH -> synchronized(spkContoh) {
+                spkContoh.getOrPut(null) { FakeSpkRepository(pembacaContoh) }
+                spkContoh.values.toList()
+            }
+            SumberData.API -> listOf(spkApi)
+        }
+        val hasil = semua.map { it.unggahFoto(bukti.targetId, bukti.tahapId, isi, bukti.tipe) }
+        return when (val pertama = hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()) {
+            is HasilData.Berhasil -> HasilData.Berhasil(Unit)
+            is HasilData.Galat -> pertama
+        }
+    }
+
+    // Satu salinan repositori palsu SPK per peran: antrean dan hak per peran berbeda (Desainer, Kepala produksi, dst).
+    private val spkContoh = mutableMapOf<String?, SpkRepository>()
+    private val spkApi: SpkRepository by lazy { ApiSpkRepository(retrofit.create(LayananSpkApi::class.java)) }
+
+    /** SPK dan antrean produksi (TASK-056; dipenuhi server di TASK-052). [peran] hanya dipakai repositori palsu. */
+    fun spk(peran: String?): SpkRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(spkContoh) {
+            spkContoh.getOrPut(peran) { FakeSpkRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> spkApi
+    }
+
+    // Satu salinan repositori palsu desain per peran, karena hak dan pelaku contohnya berbeda (Owner, Desainer, Admin).
+    private val desainContoh = mutableMapOf<String?, DesainRepository>()
+
+    /** Antrean dan versi desain (TASK-055; dipenuhi server di TASK-049). [peran] hanya dipakai repositori palsu. */
+    fun desain(peran: String?): DesainRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(desainContoh) {
+            desainContoh.getOrPut(peran) { FakeDesainRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> ApiDesainRepository(retrofit.create(LayananDesainApi::class.java))
     }
 
     /**

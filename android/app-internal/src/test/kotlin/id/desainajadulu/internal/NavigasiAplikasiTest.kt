@@ -68,7 +68,54 @@ class NavigasiAplikasiTest {
         pasang("PRODUKSI")
         aturanCompose.onNode(itemMenu("Produksi")).performClick()
         aturanCompose.waitForIdle()
+        // Produksi tidak punya hak desain (DSN), jadi pintu antrean desain tidak tampil.
+        aturanCompose.onAllNodes(hasText("Antrean desain")).assertCountEquals(0)
+        aturanCompose.onNodeWithText("Antrean pesanan kasir").performClick()
+        aturanCompose.waitForIdle()
         aturanCompose.onNodeWithText("Antrean kasir").assertIsDisplayed()
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean pesanan kasir").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Desainer membuka antrean desain lalu rincian tanpa data pembayaran`() {
+        // TASK-055, F-051: Desainer mengelola antrean desain; tidak ada nominal atau Rp di layar desain.
+        pasang("DESAINER")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean desain").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("[DEMO] Stiker label kemasan")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("[DEMO] Stiker label kemasan").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Unggah draf versi 2")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onAllNodes(hasText("Rp", substring = true)).assertCountEquals(0)
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Hanya pekerjaan saya").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Kepala Produksi membuka antrean SPK lalu rincian tanpa data uang`() {
+        // TASK-056, F-052: SPK proyek per tahap; tidak ada nominal atau Rp di layar SPK.
+        pasang("KEPALA_PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean SPK").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("[DEMO] Booth kopi portabel")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("[DEMO] Booth kopi portabel").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("SPK-DEMO-0007")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onAllNodes(hasText("Rp", substring = true)).assertCountEquals(0)
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("[DEMO] Booth kopi portabel").assertIsDisplayed()
     }
 
     @Test
@@ -76,6 +123,8 @@ class NavigasiAplikasiTest {
         // Owner menambahkan Kepala Produksi ke peran antrean (N42, 14 Desember 2026).
         pasang("KEPALA_PRODUKSI")
         aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean pesanan kasir").performClick()
         aturanCompose.waitForIdle()
         aturanCompose.onNodeWithText("Antrean kasir").assertIsDisplayed()
     }

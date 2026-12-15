@@ -70,7 +70,7 @@ class PembayaranViewModelTest {
 
     private class Antrean {
         val penyimpanan = PenyimpananAntreanBuktiMemori()
-        val antrean = AntreanBukti(penyimpanan, { _, _, _, _ -> HasilData.Berhasil(Unit) })
+        val antrean = AntreanBukti(penyimpanan, { _, _ -> HasilData.Berhasil(Unit) })
         var dijadwalkan = 0
         var fotoRusak = emptySet<String>()
         val unggah = UnggahBukti(antrean, { f ->

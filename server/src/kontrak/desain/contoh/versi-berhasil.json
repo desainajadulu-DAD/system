@@ -1,0 +1,119 @@
+{
+  "desain": {
+    "id": "dsn-demo-0004-cetak",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0004",
+      "nomor": "PSN-DEMO-0004",
+      "judul": "[DEMO] Stiker label kemasan",
+      "pelanggan": {
+        "id": "plg-contoh-04",
+        "nama": "Rahmat Hidayat"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "DIKERJAKAN",
+    "versiTerakhir": 2,
+    "revisi": {
+      "dipakai": 1,
+      "jatah": 3,
+      "diAtasJatah": false,
+      "menungguBiayaTambahan": false
+    },
+    "tenggat": "2026-12-15",
+    "terlambat": false,
+    "desainer": {
+      "id": "pgn-demo-bima",
+      "nama": "Bima"
+    },
+    "diubahPada": "2026-12-14T02:00:00.000Z",
+    "versiData": 4,
+    "brief": {
+      "item": [
+        {
+          "id": "itm-demo-0004-1",
+          "nama": "Stiker label kemasan bulat",
+          "spesifikasi": "Vinyl glossy, diameter 5 cm",
+          "jumlah": "500 lembar"
+        }
+      ],
+      "catatan": "Logo di tengah, komposisi dan tanggal kedaluwarsa di tepi bawah."
+    },
+    "fileAsli": [
+      {
+        "id": "asl-dsn-demo-0004-cetak-1",
+        "nama": "logo-rahmat-DEMO.pdf",
+        "tipe": "application/pdf",
+        "ukuranByte": 1452210,
+        "url": "/api/v1/berkas/asl-dsn-demo-0004-cetak-1",
+        "diunggahPada": "2026-12-09T02:30:00.000Z"
+      },
+      {
+        "id": "asl-dsn-demo-0004-cetak-2",
+        "nama": "komposisi-DEMO.jpg",
+        "tipe": "image/jpeg",
+        "ukuranByte": 312004,
+        "url": "/api/v1/berkas/asl-dsn-demo-0004-cetak-2",
+        "diunggahPada": "2026-12-09T02:30:00.000Z"
+      }
+    ],
+    "versi": [
+      {
+        "nomor": 2,
+        "status": "DRAF",
+        "catatanDesainer": "Logo lebih gelap, komposisi diperbesar.",
+        "berkas": [],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-14T02:00:00.000Z",
+        "dikirimPada": null,
+        "keputusan": null
+      },
+      {
+        "nomor": 1,
+        "status": "REVISI_DIMINTA",
+        "catatanDesainer": "Versi pertama, dua pilihan warna.",
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0004-cetak-v1-1",
+            "nama": "dsn-demo-0004-cetak-versi-1-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0004-cetak/versi/1/berkas/bks-dsn-demo-0004-cetak-v1-1",
+            "diunggahPada": "2026-12-11T04:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-11T04:00:00.000Z",
+        "dikirimPada": "2026-12-11T04:10:00.000Z",
+        "keputusan": {
+          "pada": "2026-12-12T01:20:00.000Z",
+          "catatan": "Warna logo lebih gelap dan tulisan komposisi diperbesar."
+        }
+      }
+    ],
+    "cekSiapCetak": null,
+    "fileFinal": null,
+    "tindakan": [
+      {
+        "kode": "UNGGAH_DRAF",
+        "label": "Unggah draf",
+        "boleh": false,
+        "alasanTidakBoleh": "Selesaikan draf versi 2 dulu."
+      },
+      {
+        "kode": "KIRIM_KE_PELANGGAN",
+        "label": "Tandai siap ditinjau pelanggan",
+        "boleh": false,
+        "alasanTidakBoleh": "Berkas draf belum lengkap: 0 dari 1 terkirim."
+      }
+    ]
+  }
+}

@@ -16,7 +16,7 @@ class AntreanBuktiTest {
         private val sisa = ArrayDeque(jawaban.toList())
         var jumlahKirim = 0
 
-        override suspend fun kirim(jenis: JenisBukti, targetId: String, isi: ByteArray, tipe: String): HasilData<Unit> {
+        override suspend fun kirim(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> {
             jumlahKirim++
             return sisa.removeFirstOrNull() ?: HasilData.Berhasil(Unit)
         }

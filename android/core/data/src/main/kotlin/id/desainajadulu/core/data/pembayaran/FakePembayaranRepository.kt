@@ -267,23 +267,24 @@ class FakePembayaranRepository(
     }
 
     /** Antrean unggah memanggil ini; berkas contoh langsung diterima dan menambah daftar bukti. */
-    override suspend fun kirim(jenis: JenisBukti, targetId: String, isi: ByteArray, tipe: String): HasilData<Unit> =
-        synchronized(kunci) {
-            val bukti = { url: String ->
-                BuktiBayar("bkt-demo-${buatId()}", tipe, isi.size.toLong().coerceAtLeast(1), url, sekarang())
-            }
-            when (jenis) {
-                JenisBukti.PEMBAYARAN -> detail[targetId]?.let { d ->
-                    val baru = d.copy(bukti = d.bukti + bukti("/api/v1/pembayaran/${d.id}/bukti/demo"))
-                    detail[targetId] = baru
-                    perbaruiRingkas(baru)
-                }
-                JenisBukti.REFUND -> refund[targetId]?.let { r ->
-                    refund[targetId] = r.copy(bukti = r.bukti + bukti("/api/v1/refund/${r.refund.id}/bukti/demo"))
-                }
-            }?.let { HasilData.Berhasil(Unit) }
-                ?: HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "Data tidak ditemukan.")
+    override suspend fun kirim(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> = synchronized(kunci) {
+        val targetId = bukti.targetId
+        val buktiBaru = { url: String ->
+            BuktiBayar("bkt-demo-${buatId()}", bukti.tipe, isi.size.toLong().coerceAtLeast(1), url, sekarang())
         }
+        when (bukti.jenis) {
+            JenisBukti.PEMBAYARAN -> detail[targetId]?.let { d ->
+                val baru = d.copy(bukti = d.bukti + buktiBaru("/api/v1/pembayaran/${d.id}/bukti/demo"))
+                detail[targetId] = baru
+                perbaruiRingkas(baru)
+            }
+            JenisBukti.REFUND -> refund[targetId]?.let { r ->
+                refund[targetId] = r.copy(bukti = r.bukti + buktiBaru("/api/v1/refund/${r.refund.id}/bukti/demo"))
+            }
+            JenisBukti.PROGRES_SPK -> return@synchronized BUKAN_PEMBAYARAN
+        }?.let { HasilData.Berhasil(Unit) }
+            ?: HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "Data tidak ditemukan.")
+    }
 
     // ---------------------------------------------------------------------------------------------
     // Peniru aturan server

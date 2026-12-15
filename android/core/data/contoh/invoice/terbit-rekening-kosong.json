@@ -1,0 +1,4 @@
+{
+  "kode": "INVOICE_TIDAK_BISA_TERBIT",
+  "pesan": "Rekening resmi belum diatur di pengaturan. Owner perlu mengisinya sebelum invoice terbit."
+}
