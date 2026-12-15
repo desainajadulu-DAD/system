@@ -1,0 +1,20 @@
+{
+  "kunciIdempotensi": "5e6f7081-92a3-4eb4-8fc5-d04b5c6d7e85",
+  "versiData": 4,
+  "cara": "INSTALASI",
+  "nomorResi": null,
+  "kurir": null,
+  "jumlah": [
+    {
+      "itemId": "itm-demo-0007-1",
+      "jumlah": 1
+    }
+  ],
+  "kondisi": "BAIK",
+  "catatanKondisi": null,
+  "namaPenerima": "Raka Pratama (DEMO)",
+  "tandaTanganPng": "iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAYAAAA16j4lAAAA30lEQVR42u3aSxaCMAxG4W7IgRP3v7N6XIAKCiFJv8EdQvvnwulzzDkH+qIIBINgEAyCQTAIBsEEg2AQDILfc7s/5jeqFz8iY8nQ1UVHZiwfvJLof/P9kjFt8DOfWyljuuCRxaucsYTgo6VklHx0f/a+r03wbJLP7Mee947oQkQJuEp01HCxtZ0RWYTool/d3tltbmlvZPraOv1RWfIZExPPJ47ox1Kz2tVm7S9SrdlWWJdG57Oz1DTjR8H2hvsccjjdaZ7R+WzzjG49uNEBgkEwCAbBIBgEEwyCQTAS8AQYpw3bgZTlbAAAAABJRU5ErkJggg==",
+  "fotoId": [
+    "fst-demo-0007-3"
+  ]
+}

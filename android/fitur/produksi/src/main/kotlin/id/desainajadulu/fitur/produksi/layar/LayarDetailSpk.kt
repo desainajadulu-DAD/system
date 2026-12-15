@@ -37,6 +37,7 @@ import id.desainajadulu.core.desain.komponen.LayarKosong
 import id.desainajadulu.core.desain.komponen.TombolKedua
 import id.desainajadulu.core.desain.komponen.TombolTeks
 import id.desainajadulu.core.desain.komponen.TombolUtama
+import id.desainajadulu.core.kamera.LayarKamera
 import id.desainajadulu.fitur.produksi.R
 
 const val TAG_RINCIAN_SPK = "rincian_spk"
@@ -61,7 +62,7 @@ fun LayarDetailSpk(
     antreanFoto: AntreanFotoProgres? = null,
     hanyaLihat: Boolean = false,
     kamera: @Composable (onFoto: (ByteArray) -> Unit, onTutup: () -> Unit) -> Unit = { onFoto, onTutup ->
-        LayarKameraProgres(onFoto, onTutup)
+        LayarKamera(stringResource(R.string.prd_kamera_judul), onFoto, onTutup)
     },
     model: DetailSpkViewModel = viewModel(
         key = "spk-$idSpk",

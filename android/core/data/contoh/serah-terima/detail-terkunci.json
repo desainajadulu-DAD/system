@@ -1,0 +1,60 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0005",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0005",
+      "nomor": "PSN-DEMO-0005",
+      "judul": "[DEMO] Stiker label kemasan",
+      "pelanggan": {
+        "id": "plg-demo-05",
+        "nama": "Dapur Bunda (DEMO)"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "MENUNGGU",
+    "terkunci": true,
+    "jadwalInstalasi": null,
+    "penanggungJawab": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "tenggat": "2026-12-16",
+    "diubahPada": "2026-12-15T08:00:00.000Z",
+    "versiData": 1,
+    "pembayaran": {
+      "lunas": false,
+      "tempoDisetujui": false
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0005-1",
+        "nama": "Stiker vinyl cutting 5 × 5 cm (DEMO)",
+        "satuan": "lembar",
+        "jumlahPesanan": 500,
+        "jumlahDiserahkan": 0
+      }
+    ],
+    "lokasi": null,
+    "foto": [],
+    "penyerahan": [],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SERAHKAN",
+        "label": "Serahkan ke pelanggan",
+        "boleh": false,
+        "alasanTidakBoleh": "Saldo pesanan belum lunas. Serah terima terkunci sampai lunas atau tempo disetujui Owner."
+      }
+    ]
+  }
+}

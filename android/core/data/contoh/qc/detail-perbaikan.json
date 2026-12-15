@@ -1,0 +1,149 @@
+{
+  "qc": {
+    "id": "qc-demo-0011",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0011",
+      "nomor": "PSN-DEMO-0011",
+      "judul": "[DEMO] Rak display toko",
+      "pelanggan": {
+        "id": "plg-demo-11",
+        "nama": "Toko Makmur (DEMO)"
+      }
+    },
+    "spk": {
+      "id": "spk-demo-0011",
+      "nomor": "SPK-DEMO-0011"
+    },
+    "jalur": "PROYEK",
+    "status": "PERBAIKAN",
+    "putaran": 1,
+    "fotoWajib": true,
+    "pemeriksa": {
+      "id": "pgn-demo-heru",
+      "nama": "Heru"
+    },
+    "tenggat": "2026-12-18",
+    "terlambat": false,
+    "diubahPada": "2026-12-15T07:00:00.000Z",
+    "versiData": 3,
+    "spesifikasi": [
+      {
+        "label": "Bahan",
+        "nilai": "Rangka besi hollow, multipleks berlapis HPL (DEMO)"
+      },
+      {
+        "label": "Ukuran",
+        "nilai": "180 × 60 × 100 cm (DEMO)"
+      },
+      {
+        "label": "Warna",
+        "nilai": "Putih doff dan aksen kayu"
+      }
+    ],
+    "butir": [
+      {
+        "id": "btq-0011-1",
+        "kelompok": "UKURAN",
+        "nama": "Ukuran",
+        "acuan": "180 × 60 × 100 cm (DEMO)"
+      },
+      {
+        "id": "btq-0011-2",
+        "kelompok": "BAHAN",
+        "nama": "Bahan",
+        "acuan": "Rangka besi hollow, multipleks berlapis HPL (DEMO)"
+      },
+      {
+        "id": "btq-0011-3",
+        "kelompok": "WARNA",
+        "nama": "Warna",
+        "acuan": "Putih doff dan aksen kayu"
+      },
+      {
+        "id": "btq-0011-4",
+        "kelompok": "FINISHING",
+        "nama": "Finishing",
+        "acuan": "Edging rapi, tidak ada HPL terkelupas"
+      },
+      {
+        "id": "btq-0011-5",
+        "kelompok": "KONSTRUKSI",
+        "nama": "Konstruksi",
+        "acuan": "Sambungan las dan sekrup kuat, tidak goyang"
+      },
+      {
+        "id": "btq-0011-6",
+        "kelompok": "FUNGSI",
+        "nama": "Fungsi",
+        "acuan": "Laci dan pintu kabinet bergerak lancar"
+      },
+      {
+        "id": "btq-0011-7",
+        "kelompok": "JUMLAH",
+        "nama": "Jumlah",
+        "acuan": "1 unit lengkap dengan aksesoris"
+      },
+      {
+        "id": "btq-0011-8",
+        "kelompok": "KEBERSIHAN_KEMASAN",
+        "nama": "Kebersihan dan kemasan",
+        "acuan": "Bersih dari sisa lem dan debu, siap dibungkus"
+      }
+    ],
+    "foto": [
+      {
+        "id": "fqc-demo-0011-1",
+        "tipe": "image/jpeg",
+        "ukuranByte": 389000,
+        "url": "/api/v1/qc/qc-demo-0011/foto/fqc-demo-0011-1",
+        "putaran": 1,
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T06:40:00.000Z"
+      }
+    ],
+    "riwayat": [
+      {
+        "putaran": 1,
+        "hasil": "PERBAIKAN",
+        "alasan": "Edging HPL sudut kiri bawah terkelupas, perlu lem ulang.",
+        "penanggungJawab": {
+          "id": "pgn-demo-andi",
+          "nama": "Andi (DEMO)"
+        },
+        "butirTidakSesuai": [
+          {
+            "butirId": "btq-0011-4",
+            "catatan": "Bagian sudut kiri bawah HPL sedikit terkelupas."
+          }
+        ],
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-15T07:00:00.000Z"
+      }
+    ],
+    "pilihanPenanggungJawab": [
+      {
+        "id": "pgn-demo-heru",
+        "nama": "Heru"
+      },
+      {
+        "id": "pgn-demo-andi",
+        "nama": "Andi (DEMO)"
+      }
+    ],
+    "tindakan": [
+      {
+        "kode": "SIMPAN_HASIL",
+        "label": "Simpan hasil QC",
+        "boleh": false,
+        "alasanTidakBoleh": "Pekerjaan sedang diperbaiki. QC dibuka lagi setelah perbaikan selesai."
+      }
+    ]
+  }
+}

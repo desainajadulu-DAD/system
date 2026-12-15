@@ -20,11 +20,18 @@ import id.desainajadulu.internal.R
 private val LEBAR_MENU_MAKS = 560.dp
 
 /**
- * Akar menu Produksi: pintu ke antrean desain (TASK-055), antrean SPK (TASK-056), dan antrean pesanan kasir. Pintu
- * yang tidak boleh untuk peran dikirim `null` dan tidak ditampilkan; QC menyusul di TASK-057.
+ * Akar menu Produksi: pintu ke antrean desain (TASK-055), antrean SPK (TASK-056), QC dan serah terima (TASK-057), dan
+ * antrean pesanan kasir. Pintu yang tidak boleh untuk peran dikirim `null` dan tidak ditampilkan.
  */
 @Composable
-fun LayarProduksi(onBukaDesain: (() -> Unit)?, onBukaAntreanKasir: (() -> Unit)?, onBukaSpk: (() -> Unit)? = null) {
+fun LayarProduksi(
+    onBukaDesain: (() -> Unit)?,
+    onBukaAntreanKasir: (() -> Unit)?,
+    onBukaSpk: (() -> Unit)? = null,
+    onBukaQc: (() -> Unit)? = null,
+    onBukaSerahTerima: (() -> Unit)? = null
+) {
+    val pintu = listOf(onBukaDesain, onBukaAntreanKasir, onBukaSpk, onBukaQc, onBukaSerahTerima)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BilahAtas(judul = stringResource(R.string.menu_produksi))
         Column(Modifier.padding(horizontal = TokenDad.Jarak.j4).widthIn(max = LEBAR_MENU_MAKS)) {
@@ -36,11 +43,19 @@ fun LayarProduksi(onBukaDesain: (() -> Unit)?, onBukaAntreanKasir: (() -> Unit)?
                 BarisMenu(R.drawable.ikon_produksi, stringResource(R.string.produksi_spk), it)
                 Keterangan(stringResource(R.string.produksi_spk_keterangan))
             }
+            onBukaQc?.let {
+                BarisMenu(R.drawable.ikon_produksi, stringResource(R.string.produksi_qc), it)
+                Keterangan(stringResource(R.string.produksi_qc_keterangan))
+            }
+            onBukaSerahTerima?.let {
+                BarisMenu(R.drawable.ikon_produksi, stringResource(R.string.produksi_serah_terima), it)
+                Keterangan(stringResource(R.string.produksi_serah_terima_keterangan))
+            }
             onBukaAntreanKasir?.let {
                 BarisMenu(R.drawable.ikon_kasir, stringResource(R.string.produksi_antrean_kasir), it)
                 Keterangan(stringResource(R.string.produksi_antrean_kasir_keterangan))
             }
-            if (onBukaDesain == null && onBukaAntreanKasir == null && onBukaSpk == null) {
+            if (pintu.all { it == null }) {
                 Keterangan(stringResource(R.string.produksi_kosong))
             }
         }

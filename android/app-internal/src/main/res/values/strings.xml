@@ -41,6 +41,12 @@
     <string name="akses_spk">SPK hanya untuk Owner, Manager, Admin, Desainer, Kepala produksi, dan Produksi.</string>
     <string name="produksi_spk">Antrean SPK</string>
     <string name="produksi_spk_keterangan">Tahap kerja, foto progres, kendala, dan klarifikasi</string>
+    <string name="akses_qc">QC hanya untuk Owner, Manager, Admin, dan Kepala produksi.</string>
+    <string name="akses_serah_terima">Serah terima hanya untuk Owner, Manager, Admin, dan Kepala produksi.</string>
+    <string name="produksi_qc">Antrean QC</string>
+    <string name="produksi_qc_keterangan">Checklist mutu, foto bukti, lulus atau perbaikan</string>
+    <string name="produksi_serah_terima">Serah terima</string>
+    <string name="produksi_serah_terima_keterangan">Ambil di toko, ekspedisi, instalasi, dan tanda tangan pelanggan</string>
     <string name="produksi_desain">Antrean desain</string>
     <string name="produksi_desain_keterangan">Draf, revisi pelanggan, dan cek siap cetak</string>
     <string name="produksi_antrean_kasir">Antrean pesanan kasir</string>

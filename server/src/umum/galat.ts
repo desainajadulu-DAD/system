@@ -263,6 +263,26 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "SPK tertahan sampai klarifikasi dijawab.",
   },
+
+  // QC dengan templat, foto bukti, dan hasil (QC-01 sampai QC-04, TASK-057).
+  QC_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "QC ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  QC_FOTO_WAJIB: {
+    status: 422,
+    pesan: "Ambil minimal satu foto bukti QC dulu.",
+  },
+
+  // Serah terima, pengiriman, dan instalasi (SRT-01 sampai SRT-04, TASK-057).
+  SERAH_TERIMA_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Serah terima ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  SERAH_TERIMA_TERKUNCI: {
+    status: 409,
+    pesan: "Saldo pesanan belum lunas. Serah terima terkunci sampai lunas atau tempo disetujui Owner.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;
