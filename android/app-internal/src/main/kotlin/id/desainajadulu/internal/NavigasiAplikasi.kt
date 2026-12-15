@@ -22,11 +22,11 @@ import id.desainajadulu.internal.navigasi.PeranInternal
 import id.desainajadulu.internal.navigasi.Rute
 import id.desainajadulu.internal.navigasi.grafKasir
 import id.desainajadulu.internal.navigasi.grafPesanan
+import id.desainajadulu.internal.navigasi.grafProduksi
 import id.desainajadulu.internal.navigasi.layarKatalog
 import id.desainajadulu.internal.navigasi.layarLaporanKasir
 import id.desainajadulu.internal.navigasi.layarPelanggan
 import id.desainajadulu.internal.navigasi.layarPenawaran
-import id.desainajadulu.internal.navigasi.layarProduksi
 import id.desainajadulu.internal.navigasi.layarVerifikasiPembayaran
 import id.desainajadulu.internal.navigasi.menuUntukPeran
 import java.time.Instant
@@ -54,9 +54,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
             }
             grafPesanan(pengendali, peran, tampilkanPesan)
             grafKasir(pengendali, pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
-            navigation(startDestination = Rute.PRODUKSI, route = Rute.GRAF_PRODUKSI) {
-                layarProduksi(pengguna, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
-            }
+            grafProduksi(pengendali, pengguna, peran, tampilkanPesan)
             navigation(startDestination = Rute.LAINNYA, route = Rute.GRAF_LAINNYA) {
                 composable(Rute.LAINNYA) {
                     LayarLainnya(

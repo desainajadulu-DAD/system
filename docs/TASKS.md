@@ -123,10 +123,10 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [x] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
-| 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [ ] |
+| 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
-| 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [ ] |
+| 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
@@ -984,9 +984,9 @@ Berkas/area: `android/fitur/desain/`
 Langkah:
 1. Antrean desain, unggah draf, lihat catatan revisi dan sisa jatah, tandai file final, checklist siap cetak.
 Kriteria selesai:
-- [ ] Bima tidak melihat data pembayaran
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Bima tidak melihat data pembayaran (kontrak desain tanpa data uang, dijaga tes kontrak server dan tes Android)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 178 tes unit dan Compose; uji di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-F (tahap frontend: kontrak dan data contoh sesuai, layar memakai repositori palsu; persetujuan Owner atas tampilan belum; keputusan N63)
 Bergantung pada: TASK-049
 
 ### TASK-056: Layar SPK dan antrean Android
@@ -998,9 +998,9 @@ Langkah:
 1. Antrean per peran, detail SPK, perbarui tahap, kendala, foto progres dengan CameraX lewat antrean unggah.
 2. Tombol hentikan dan minta klarifikasi; tombol **Buka di Google Maps** untuk lokasi proyek.
 Kriteria selesai:
-- [ ] Foto tetap terkirim setelah koneksi pulih
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Foto tetap terkirim setelah koneksi pulih (foto progres masuk antrean unggah WorkManager yang sama dengan foto bukti; dijaga tes `SpkRepositoryTest` dan `ProduksiViewModelTest`)
+- [ ] KB-A, KB-L, KB-G (gerbang Android lulus: ktlint, detekt, 189 tes unit dan Compose; uji kamera di HP asli dan tablet serta tinjauan Owner belum)
+- [ ] KB-F (tahap frontend: kontrak dan data contoh sesuai, layar memakai repositori palsu; persetujuan Owner atas tampilan belum; keputusan N64)
 Bergantung pada: TASK-051
 
 ### TASK-057: Layar QC dan serah terima Android

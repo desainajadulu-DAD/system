@@ -47,7 +47,7 @@ val PERAN_VOID_KASIR = setOf(PeranInternal.OWNER, PeranInternal.MANAGER, PeranIn
 val PERAN_PELUNASAN_KASIR = setOf(PeranInternal.OWNER, PeranInternal.ADMIN)
 
 @Composable
-private fun RuteAntrean(pengguna: Pengguna, onPesan: (String) -> Unit, onKembali: (() -> Unit)?) {
+internal fun RuteAntrean(pengguna: Pengguna, onPesan: (String) -> Unit, onKembali: (() -> Unit)?) {
     val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
     LayarAntreanKasir(
         pelaku = OrangKasir(pengguna.id, pengguna.nama),
@@ -55,15 +55,6 @@ private fun RuteAntrean(pengguna: Pengguna, onPesan: (String) -> Unit, onKembali
         onKembali = onKembali,
         repositori = aplikasi?.pabrikRepositori?.kasir()
     )
-}
-
-/** Akar menu Produksi: antrean pesanan kasir (TASK-116). Peran di luar [PERAN_ANTREAN_KASIR] melihat alasannya. */
-fun NavGraphBuilder.layarProduksi(pengguna: Pengguna, peran: PeranInternal?, onPesan: (String) -> Unit) {
-    composable(Rute.PRODUKSI) {
-        DijagaPeran(peran in PERAN_ANTREAN_KASIR, R.string.akses_antrean, R.string.menu_produksi) {
-            RuteAntrean(pengguna, onPesan, onKembali = null)
-        }
-    }
 }
 
 /**

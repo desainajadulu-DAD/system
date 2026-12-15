@@ -1,0 +1,181 @@
+{
+  "spk": {
+    "id": "spk-demo-0007",
+    "demo": true,
+    "nomor": "SPK-DEMO-0007",
+    "pesanan": {
+      "id": "psn-demo-0007",
+      "nomor": "PSN-DEMO-0007",
+      "judul": "[DEMO] Booth kopi portabel",
+      "pelanggan": {
+        "id": "plg-demo-07",
+        "nama": "Kopi Senja (DEMO)"
+      }
+    },
+    "jalur": "PROYEK",
+    "status": "DIKERJAKAN",
+    "tahapSelesai": 2,
+    "tahapTotal": 4,
+    "tahapAktif": {
+      "urutan": 3,
+      "nama": "Finishing cat"
+    },
+    "penanggungJawab": [
+      {
+        "id": "pgn-demo-heru",
+        "nama": "Heru"
+      },
+      {
+        "id": "pgn-demo-andi",
+        "nama": "Andi (DEMO)"
+      }
+    ],
+    "tenggat": "2026-12-14",
+    "terlambat": true,
+    "jumlahFoto": 2,
+    "diubahPada": "2026-12-15T03:00:00.000Z",
+    "versiData": 6,
+    "terbitPada": "2026-12-10T03:00:00.000Z",
+    "diterbitkanOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "spesifikasi": [
+      {
+        "label": "Bahan",
+        "nilai": "Rangka besi hollow, panel multipleks berlapis HPL (DEMO)"
+      },
+      {
+        "label": "Ukuran",
+        "nilai": "150 × 80 × 210 cm"
+      },
+      {
+        "label": "Warna",
+        "nilai": "Cokelat kayu dan hitam doff"
+      }
+    ],
+    "catatan": "Roda kunci di keempat sudut; logo pelanggan di panel depan.",
+    "fileFinal": [
+      {
+        "id": "bks-spk-demo-0007-1",
+        "nama": "booth-kopi-senja-final-DEMO.pdf",
+        "tipe": "application/pdf",
+        "ukuranByte": 2411520,
+        "url": "/api/v1/berkas/bks-spk-demo-0007-1"
+      }
+    ],
+    "lokasi": {
+      "alamat": "Jl. Contoh Raya No. 45, Tebing Tinggi (DEMO)",
+      "lintang": 3.3285,
+      "bujur": 99.1625
+    },
+    "tahap": [
+      {
+        "id": "thp-demo-0007-1",
+        "urutan": 1,
+        "nama": "Potong dan las rangka",
+        "status": "SELESAI",
+        "mulaiPada": "2026-12-11T01:00:00.000Z",
+        "selesaiPada": "2026-12-11T09:00:00.000Z",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        }
+      },
+      {
+        "id": "thp-demo-0007-2",
+        "urutan": 2,
+        "nama": "Pemasangan panel",
+        "status": "SELESAI",
+        "mulaiPada": "2026-12-12T01:00:00.000Z",
+        "selesaiPada": "2026-12-15T03:00:00.000Z",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        }
+      },
+      {
+        "id": "thp-demo-0007-3",
+        "urutan": 3,
+        "nama": "Finishing cat",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      },
+      {
+        "id": "thp-demo-0007-4",
+        "urutan": 4,
+        "nama": "Instalasi di lokasi",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      }
+    ],
+    "kendala": [
+      {
+        "id": "kdl-demo-0007-1",
+        "catatan": "Stok HPL motif kayu terlambat datang satu hari, sudah diatasi.",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-14T08:15:00.000Z"
+      }
+    ],
+    "foto": [
+      {
+        "id": "fto-demo-0007-2",
+        "tipe": "image/jpeg",
+        "ukuranByte": 414000,
+        "url": "/api/v1/spk/spk-demo-0007/foto/fto-demo-0007-2",
+        "tahapId": "thp-demo-0007-2",
+        "oleh": {
+          "id": "pgn-demo-andi",
+          "nama": "Andi (DEMO)"
+        },
+        "pada": "2026-12-14T07:00:00.000Z"
+      },
+      {
+        "id": "fto-demo-0007-1",
+        "tipe": "image/jpeg",
+        "ukuranByte": 413000,
+        "url": "/api/v1/spk/spk-demo-0007/foto/fto-demo-0007-1",
+        "tahapId": "thp-demo-0007-1",
+        "oleh": {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        "pada": "2026-12-11T08:30:00.000Z"
+      }
+    ],
+    "klarifikasi": [],
+    "tindakan": [
+      {
+        "kode": "MULAI_TAHAP",
+        "label": "Mulai finishing cat",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto progres",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "CATAT_KENDALA",
+        "label": "Catat kendala",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "MINTA_KLARIFIKASI",
+        "label": "Hentikan dan minta klarifikasi",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tab": "CETAK",
+  "tabTersedia": [
+    "CETAK",
+    "PROYEK",
+    "TERTAHAN"
+  ],
+  "spk": [],
+  "kursorBerikutnya": null,
+  "jumlahPerTab": {
+    "CETAK": 0,
+    "PROYEK": 0,
+    "TERTAHAN": 0
+  }
+}

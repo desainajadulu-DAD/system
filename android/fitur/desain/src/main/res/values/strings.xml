@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Antrean desain (TASK-055, F-051; Stitch layar 1) -->
+    <string name="dsn_antrean_judul">Antrean desain</string>
+    <string name="dsn_saring_saya">Hanya pekerjaan saya</string>
+    <string name="dsn_tab_dikerjakan">Dikerjakan</string>
+    <string name="dsn_tab_menunggu">Menunggu pelanggan</string>
+    <string name="dsn_tab_revisi">Revisi masuk</string>
+    <string name="dsn_tab_siap_cetak">Cek siap cetak</string>
+    <string name="dsn_tab_jumlah">%1$s (%2$d)</string>
+    <string name="dsn_kosong_dikerjakan">Tidak ada desain yang sedang dikerjakan</string>
+    <string name="dsn_kosong_menunggu">Tidak ada desain yang menunggu pelanggan</string>
+    <string name="dsn_kosong_revisi">Tidak ada revisi masuk</string>
+    <string name="dsn_kosong_siap_cetak">Tidak ada desain yang menunggu cek siap cetak</string>
+    <string name="dsn_kosong_keterangan">Pekerjaan baru muncul di sini begitu pesanan masuk tahap desain.</string>
+    <string name="dsn_galat_muat">Antrean desain belum bisa dimuat. Periksa sambungan lalu coba lagi.</string>
+    <string name="dsn_demo">DEMO</string>
+    <string name="dsn_demo_keterangan">Data contoh, bukan pesanan asli.</string>
+
+    <!-- Kartu dan status -->
+    <string name="dsn_status_dikerjakan">Dikerjakan</string>
+    <string name="dsn_status_menunggu">Menunggu pelanggan</string>
+    <string name="dsn_status_revisi">Revisi diminta</string>
+    <string name="dsn_status_disetujui">Disetujui</string>
+    <string name="dsn_status_final">Final siap cetak</string>
+    <string name="dsn_versi_draf">Draf</string>
+    <string name="dsn_versi_menunggu">Menunggu pelanggan</string>
+    <string name="dsn_versi_revisi">Diminta revisi</string>
+    <string name="dsn_versi_disetujui">Disetujui pelanggan</string>
+    <string name="dsn_jalur_cetak">Jalur Cetak</string>
+    <string name="dsn_jalur_proyek">Jalur Proyek</string>
+    <string name="dsn_belum_ada_versi">Belum ada draf</string>
+    <string name="dsn_versi_ke">Versi %1$d</string>
+    <string name="dsn_terlambat">Terlambat</string>
+    <string name="dsn_tenggat">Tenggat %1$s</string>
+    <string name="dsn_tanpa_tenggat">Tanpa tenggat</string>
+    <string name="dsn_revisi_jatah">Revisi %1$d dari %2$d</string>
+    <string name="dsn_revisi_tanpa_jatah">Revisi %1$d (jatah belum diatur)</string>
+    <string name="dsn_revisi_di_atas_jatah">Revisi melebihi jatah</string>
+    <string name="dsn_revisi_menunggu_biaya">Menunggu persetujuan biaya tambahan dari pelanggan</string>
+    <string name="dsn_revisi_pembacaan">Sudah %1$d revisi dari jatah %2$d</string>
+
+    <!-- Rincian desain (Stitch layar 2) -->
+    <string name="dsn_rincian_judul">Rincian desain</string>
+    <string name="dsn_brief">Brief pesanan</string>
+    <string name="dsn_brief_catatan">Catatan: %1$s</string>
+    <string name="dsn_file_asli">File asli dari pelanggan</string>
+    <string name="dsn_file_asli_kosong">Pelanggan belum mengunggah file.</string>
+    <string name="dsn_riwayat_versi">Riwayat versi</string>
+    <string name="dsn_catatan_desainer">Catatan desainer: %1$s</string>
+    <string name="dsn_catatan_pelanggan">Catatan revisi pelanggan</string>
+    <string name="dsn_dibuat_oleh">Dibuat %1$s oleh %2$s</string>
+    <string name="dsn_dikirim">Dikirim ke pelanggan %1$s</string>
+    <string name="dsn_diputuskan">Diputuskan pelanggan %1$s</string>
+    <string name="dsn_berkas_belum_lengkap">%1$d dari %2$d berkas terunggah</string>
+    <string name="dsn_berkas_kosong">Berkas belum terunggah.</string>
+    <string name="dsn_file_final">File final versi %1$d</string>
+    <string name="dsn_cek_selesai">Cek siap cetak selesai %1$s oleh %2$s</string>
+    <string name="dsn_lihat_saja">Anda hanya bisa melihat pekerjaan desain ini.</string>
+    <string name="dsn_persetujuan_pelanggan">Persetujuan atau permintaan revisi dikirim pelanggan dari tautan status pesanan.</string>
+    <string name="dsn_galat_rincian">Rincian desain belum bisa dimuat. Periksa sambungan lalu coba lagi.</string>
+    <string name="dsn_tidak_ditemukan">Pekerjaan desain tidak ditemukan.</string>
+    <string name="dsn_tipe_pdf">PDF</string>
+    <string name="dsn_tipe_gambar">Gambar</string>
+    <string name="dsn_buka_cek">Buka cek siap cetak</string>
+
+    <!-- Unggah draf -->
+    <string name="dsn_unggah_judul">Unggah draf versi %1$d</string>
+    <string name="dsn_unggah_catatan">Catatan untuk pelanggan (boleh kosong)</string>
+    <string name="dsn_unggah_pilih">Pilih berkas</string>
+    <string name="dsn_unggah_terpilih">%1$d berkas dipilih</string>
+    <string name="dsn_unggah_petunjuk">JPG, PNG, WebP, atau PDF. Paling banyak %1$d berkas.</string>
+    <string name="dsn_unggah_kirim">Unggah</string>
+    <string name="dsn_unggah_batal">Batal</string>
+    <string name="dsn_unggah_lanjutkan">Lanjutkan unggah berkas draf versi %1$d</string>
+    <string name="dsn_unggah_berhasil">Draf versi %1$d terunggah.</string>
+    <string name="dsn_unggah_sebagian">%1$d berkas gagal diunggah. Coba unggah lagi.</string>
+    <string name="dsn_unggah_gagal_baca">Berkas tidak bisa dibaca dari HP.</string>
+    <string name="dsn_unggah_terlalu_banyak">Paling banyak %1$d berkas dalam satu versi.</string>
+    <string name="dsn_kirim_berhasil">Draf dikirim ke pelanggan untuk ditinjau.</string>
+    <string name="dsn_revisi_berhasil">Revisi mulai dikerjakan.</string>
+
+    <!-- Cek siap cetak (Stitch layar 3) -->
+    <string name="dsn_siap_cetak_judul">Cek siap cetak</string>
+    <string name="dsn_siap_cetak_petunjuk">Centang setiap butir setelah diperiksa di file final. Tombol aktif bila semua butir sudah dicentang.</string>
+    <string name="dsn_siap_cetak_sisa">%1$d butir belum dicentang</string>
+    <string name="dsn_siap_cetak_berhasil">File final ditandai siap cetak.</string>
+    <string name="dsn_siap_cetak_bukan_cetak">Cek siap cetak hanya untuk desain Jalur Cetak yang sudah disetujui.</string>
+    <string name="dsn_galat_umum">Permintaan belum berhasil. Coba lagi.</string>
+</resources>

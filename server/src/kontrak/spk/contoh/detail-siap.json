@@ -1,0 +1,123 @@
+{
+  "spk": {
+    "id": "spk-demo-0012",
+    "demo": true,
+    "nomor": "SPK-DEMO-0012",
+    "pesanan": {
+      "id": "psn-demo-0012",
+      "nomor": "PSN-DEMO-0012",
+      "judul": "[DEMO] Rangka neon box dua sisi",
+      "pelanggan": {
+        "id": "plg-demo-12",
+        "nama": "Bistro Nusantara (DEMO)"
+      }
+    },
+    "jalur": "PROYEK",
+    "status": "SIAP_DIKERJAKAN",
+    "tahapSelesai": 0,
+    "tahapTotal": 3,
+    "tahapAktif": {
+      "urutan": 1,
+      "nama": "Potong dan las rangka"
+    },
+    "penanggungJawab": [
+      {
+        "id": "pgn-demo-heru",
+        "nama": "Heru"
+      }
+    ],
+    "tenggat": "2026-12-22",
+    "terlambat": false,
+    "jumlahFoto": 0,
+    "diubahPada": "2026-12-15T01:00:00.000Z",
+    "versiData": 1,
+    "terbitPada": "2026-12-15T01:00:00.000Z",
+    "diterbitkanOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "spesifikasi": [
+      {
+        "label": "Bahan",
+        "nilai": "Rangka galvanis, akrilik susu dua sisi (DEMO)"
+      },
+      {
+        "label": "Ukuran",
+        "nilai": "120 × 60 × 15 cm"
+      }
+    ],
+    "catatan": null,
+    "fileFinal": [
+      {
+        "id": "bks-spk-demo-0012-1",
+        "nama": "neon-box-bistro-final-DEMO.pdf",
+        "tipe": "application/pdf",
+        "ukuranByte": 2411520,
+        "url": "/api/v1/berkas/bks-spk-demo-0012-1"
+      }
+    ],
+    "lokasi": {
+      "alamat": "Jl. Contoh Sudirman No. 12, Tebing Tinggi (DEMO)",
+      "lintang": null,
+      "bujur": null
+    },
+    "tahap": [
+      {
+        "id": "thp-demo-0012-1",
+        "urutan": 1,
+        "nama": "Potong dan las rangka",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      },
+      {
+        "id": "thp-demo-0012-2",
+        "urutan": 2,
+        "nama": "Finishing cat",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      },
+      {
+        "id": "thp-demo-0012-3",
+        "urutan": 3,
+        "nama": "Instalasi di lokasi",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      }
+    ],
+    "kendala": [],
+    "foto": [],
+    "klarifikasi": [],
+    "tindakan": [
+      {
+        "kode": "MULAI_TAHAP",
+        "label": "Mulai potong dan las rangka",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto progres",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "CATAT_KENDALA",
+        "label": "Catat kendala",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "MINTA_KLARIFIKASI",
+        "label": "Hentikan dan minta klarifikasi",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}
