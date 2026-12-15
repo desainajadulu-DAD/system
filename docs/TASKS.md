@@ -128,7 +128,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
-| 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] |
+| 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
@@ -874,7 +874,7 @@ Langkah:
 1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
 2. Pembatalan dengan alasan, ringkasan biaya yang sudah keluar, persetujuan Owner (kecuali penawaran ditolak atau kedaluwarsa), DP tidak dikembalikan.
 3. Tombol di Android dan web.
-Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan). TASK-043b dipecah lagi (N66): **TASK-043b-1** server (tabel `perubahan_order`, kontrak, endpoint, invoice selisih DP; selesai, menunggu tinjauan Owner) dan **TASK-043b-2** layar web dan Android (Stitch dulu). Owner memutuskan setiap perubahan order perlu persetujuan Owner.
+Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan). TASK-043b dipecah lagi (N67): **TASK-043b-1** server (tabel `perubahan_order`, kontrak, endpoint, invoice selisih DP; selesai, menunggu tinjauan Owner) dan **TASK-043b-2** layar web dan Android (Stitch dulu). Owner memutuskan setiap perubahan order perlu persetujuan Owner.
 Kriteria selesai:
 - [x] U13 lulus (TASK-043a: tes integrasi server, Playwright web, tes Compose Android)
 - [x] Perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi (TASK-043b-1: `server/tes/integrasi/perubahan-order.test.ts`)
@@ -1009,14 +1009,14 @@ Bergantung pada: TASK-051
 Fitur: F-053, F-054
 Tujuan: Ayura dan Heru menjalankan QC dan serah terima dari HP.
 Skill: Kerja Bertahap, Material 3, Android Skills
-Berkas/area: `android/fitur/qc/`, `android/fitur/serah-terima/`
+Berkas/area: `android/fitur/pascaproduksi/` (QC dan serah terima dalam satu modul, N66 k), `android/core/kamera/`
 Langkah:
 1. Checklist QC dengan foto wajib; hasil dan alasan.
 2. Serah terima dengan tombol terkunci saat saldo belum nol (alasan ditampilkan), tanda tangan di layar, foto sebelum dan sesudah.
 Kriteria selesai:
-- [ ] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
+- [x] KB-A, KB-L, KB-G
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — data contoh sesuai kontrak sudah; menunggu persetujuan desain Owner (N66)
 Bergantung pada: TASK-052
 
 ### TASK-058: Tautan status lengkap

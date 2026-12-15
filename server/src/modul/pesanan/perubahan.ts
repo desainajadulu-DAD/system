@@ -27,17 +27,17 @@ import { pindahkanPekerjaanOtomatis } from "./pindah-otomatis";
 import { alasanPesananTidakBolehUbah, statusPerubahan, STATUS_PERUBAHAN_TUTUP, tindakanPerubahan, type HakPerubahan } from "./perubahan-aturan";
 
 /**
- * Permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; keputusan N66).
+ * Permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; keputusan N67).
  *
  * 1. Staf berhak kelola pesanan mencatat permintaan pelanggan (pesanan sampai tahap produksi, satu permintaan terbuka).
  * 2. Desainer (Jalur Cetak), tim produksi (Jalur Proyek), atau staf kelola menilai dampak bahan, jadwal, dan pekerjaan
  *    yang sudah berjalan. Penilai tanpa hak lihat pembayaran tidak menerima data uang.
  * 3. Staf membuat penawaran revisi dari versi yang dipakai pesanan, mengubah dan mengirimnya di layar penawaran;
  *    pelanggan memutuskan lewat tautan yang sama.
- * 4. Setelah pelanggan setuju, permintaan diajukan ke Owner (`PERUBAHAN_ORDER`, selalu masuk antrean, N66). Owner
+ * 4. Setelah pelanggan setuju, permintaan diajukan ke Owner (`PERUBAHAN_ORDER`, selalu masuk antrean, N67). Owner
  *    yang menerapkan sendiri dianggap memutuskan (N29).
  * 5. Diterapkan: pesanan berpindah ke versi revisi beserta salinan uang dan baris barangnya; invoice selisih DP
- *    dibuat seperti DP biasa. Sebelum itu produksi tetap memakai spesifikasi lama (N66).
+ *    dibuat seperti DP biasa. Sebelum itu produksi tetap memakai spesifikasi lama (N67).
  */
 
 type Db = Kysely<Basisdata>;
@@ -526,7 +526,7 @@ async function ajukanOwner(k: Konteks): Promise<void> {
     },
     { sekarang: k.sekarang },
   );
-  if (!hasil.perluPersetujuan) throw new Error("Perubahan order dari selain Owner wajib masuk antrean persetujuan (N66).");
+  if (!hasil.perluPersetujuan) throw new Error("Perubahan order dari selain Owner wajib masuk antrean persetujuan (N67).");
   await perbaruiBaris(k, { persetujuan_id: hasil.id });
   await audit(k, "PERUBAHAN_ORDER_DIAJUKAN", { persetujuan: hasil.nomor, ...u });
 }
@@ -617,7 +617,7 @@ async function terapkan(k: Konteks): Promise<void> {
     }))
     .where("id", "=", p.id)
     .execute();
-  // Ikuti sistem (N66): DP versi revisi ditagih selisihnya seperti DP biasa; harga turun tidak menambah tagihan.
+  // Ikuti sistem (N67): DP versi revisi ditagih selisihnya seperti DP biasa; harga turun tidak menambah tagihan.
   const invoice = await buatInvoiceDpOtomatis(trx, b.penawaran_id, k.sekarang);
   // Syarat DP turun dan dana terverifikasi sudah mencukupi: pekerjaan yang menunggu DP maju seperti DP terverifikasi.
   const dana = await bacaDanaBersih(trx, p.id);

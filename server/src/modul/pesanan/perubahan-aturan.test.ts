@@ -36,7 +36,7 @@ describe("tindakanPerubahan", () => {
     expect(tindakanPerubahan("SIAP_DITERAPKAN", ADMIN, null).tindakan).toEqual(["TERAPKAN", "BATALKAN"]);
   });
 
-  it("Owner langsung menerapkan setelah pelanggan setuju (N66, N29)", () => {
+  it("Owner langsung menerapkan setelah pelanggan setuju (N67, N29)", () => {
     expect(tindakanPerubahan("DISETUJUI_PELANGGAN", OWNER, null).tindakan).toEqual(["TERAPKAN", "BATALKAN"]);
   });
 

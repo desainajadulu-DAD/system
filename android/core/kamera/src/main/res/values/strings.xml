@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kmr_jepret">Ambil foto</string>
+    <string name="kmr_galeri">Pilih dari galeri</string>
+    <string name="kmr_tutup">Tutup kamera</string>
+    <string name="kmr_izin">Izinkan kamera untuk memotret, atau pilih foto dari galeri.</string>
+    <string name="kmr_izinkan">Izinkan kamera</string>
+    <string name="kmr_gagal">Foto gagal diambil. Coba lagi.</string>
+    <string name="kmr_memproses">Menyiapkan foto…</string>
+</resources>

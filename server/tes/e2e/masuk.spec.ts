@@ -11,8 +11,8 @@ const kolomSandi = "Kata sandi";
 test("Admin masuk langsung dan diarahkan ke tujuan yang sah", async ({ page, context }) => {
   await context.clearCookies();
   await page.goto("/masuk?lanjut=/katalog");
-  await expect(page.getByRole("heading", { level: 1, name: "Masuk ke web manajemen" })).toBeVisible();
-  await page.getByLabel(kolomNomor).fill("081200000003");
+  await expect(page.getByRole("heading", { level: 1, name: "Selamat Datang Kembali." })).toBeVisible();
+  await page.getByLabel(kolomNomor, { exact: true }).fill("081200000003");
   await page.getByLabel(kolomSandi, { exact: true }).fill("contoh-sandi-admin");
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/^http:\/\/[^/]+\/katalog$/);
@@ -24,7 +24,7 @@ test("Admin masuk langsung dan diarahkan ke tujuan yang sah", async ({ page, con
 test("tujuan ke situs lain diabaikan", async ({ page, context }) => {
   await context.clearCookies();
   await page.goto("/masuk?lanjut=//contoh-jahat.test");
-  await page.getByLabel(kolomNomor).fill("081200000003");
+  await page.getByLabel(kolomNomor, { exact: true }).fill("081200000003");
   await page.getByLabel(kolomSandi, { exact: true }).fill("contoh-sandi-admin");
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/^http:\/\/[^/]+\/beranda$/);
@@ -32,10 +32,10 @@ test("tujuan ke situs lain diabaikan", async ({ page, context }) => {
 
 test("validasi di browser dan pesan kredensial salah yang tidak membedakan nomor", async ({ page }) => {
   await page.goto("/masuk");
-  await page.getByLabel(kolomNomor).fill("12345");
+  await page.getByLabel(kolomNomor, { exact: true }).fill("12345");
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page.getByText("Nomor HP harus diawali 08, 628, atau +628.")).toBeVisible();
-  await page.getByLabel(kolomNomor).fill("081299999999");
+  await page.getByLabel(kolomNomor, { exact: true }).fill("081299999999");
   await page.getByLabel(kolomSandi, { exact: true }).fill("apa-saja");
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Nomor HP atau kata sandi salah." })).toBeVisible();
@@ -45,7 +45,7 @@ test("validasi di browser dan pesan kredensial salah yang tidak membedakan nomor
 test("Owner: kode salah ditolak, kode benar memberi sesi", async ({ page, context }) => {
   await context.clearCookies();
   await page.goto("/masuk");
-  await page.getByLabel(kolomNomor).fill("081200000001");
+  await page.getByLabel(kolomNomor, { exact: true }).fill("081200000001");
   await page.getByLabel(kolomSandi, { exact: true }).fill("contoh-sandi-owner");
   await page.getByRole("button", { name: "Masuk" }).click();
   const form = page.getByRole("form", { name: "Verifikasi dua langkah" });
@@ -65,7 +65,7 @@ test("Owner: kode salah ditolak, kode benar memberi sesi", async ({ page, contex
 test("Manager mendaftarkan autentikator lalu masuk", async ({ page, context }) => {
   await context.clearCookies();
   await page.goto("/masuk");
-  await page.getByLabel(kolomNomor).fill("081200000002");
+  await page.getByLabel(kolomNomor, { exact: true }).fill("081200000002");
   await page.getByLabel(kolomSandi, { exact: true }).fill("contoh-sandi-manager");
   await page.getByRole("button", { name: "Masuk" }).click();
   await page.getByLabel("Kode verifikasi").fill("246810");
@@ -87,7 +87,7 @@ test("lima kali kata sandi salah mengunci akun", async ({ page }) => {
   await page.goto("/masuk");
   const sandi = page.getByLabel(kolomSandi, { exact: true });
   for (let i = 0; i < 5; i += 1) {
-    await page.getByLabel(kolomNomor).fill("081200000003");
+    await page.getByLabel(kolomNomor, { exact: true }).fill("081200000003");
     await sandi.fill("salah");
     await page.getByRole("button", { name: "Masuk" }).click();
     await expect(page.getByRole("alert").filter({ hasText: /salah|terkunci/ })).toBeVisible();
@@ -103,6 +103,6 @@ test("tombol keluar di header mengakhiri sesi dan membuka halaman masuk", async 
   await page.goto("/beranda");
   await page.getByRole("button", { name: "Keluar" }).click();
   await expect(page).toHaveURL(/^http:\/\/[^/]+\/masuk$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Masuk ke web manajemen" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Selamat Datang Kembali." })).toBeVisible();
   expect((await context.cookies()).find((c) => c.name === "dad-peran-contoh")).toBeUndefined();
 });

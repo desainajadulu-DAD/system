@@ -21,7 +21,7 @@ import { buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataP
 import { buatPenawaranUji, TABEL_PESANAN_UJI } from "../bantuan-pesanan";
 
 /**
- * TASK-043b: permintaan perubahan order (F-038; PSN-06; SOP 03 bagian 12; keputusan N66). Kriteria: perubahan tanpa
+ * TASK-043b: permintaan perubahan order (F-038; PSN-06; SOP 03 bagian 12; keputusan N67). Kriteria: perubahan tanpa
  * persetujuan pelanggan dan Owner tidak mengubah spesifikasi produksi; Owner memutuskan semua perubahan; uang
  * mengikuti sistem (invoice selisih DP). Angka uang di sini data uji, bukan data asli.
  */
@@ -184,7 +184,7 @@ async function invoicePenawaran(penawaranId: string) {
   return db.selectFrom("invoice").select(["jenis", "nominal_rp", "status", "termin_sebelumnya_rp"]).where("penawaran_id", "=", penawaranId).orderBy("dibuat_pada").execute();
 }
 
-describe("alur lengkap perubahan order (PSN-06, N66)", () => {
+describe("alur lengkap perubahan order (PSN-06, N67)", () => {
   it("spesifikasi produksi tetap lama sampai pelanggan dan Owner setuju, lalu pesanan memakai revisi dan selisih DP ditagih", async () => {
     const { pesananId, penawaranId } = await pesananUji();
     const { kode, nomorVersi } = await sampaiTerkirim(pesananId, 120_000);
@@ -208,7 +208,7 @@ describe("alur lengkap perubahan order (PSN-06, N66)", () => {
     expect(r.aktif?.tindakan).toEqual(["AJUKAN_OWNER", "BATALKAN"]);
     expect(r.aktif?.revisi?.uang).toEqual({ totalLamaRp: 200_000, totalBaruRp: 240_000, selisihRp: 40_000, dpSyaratLamaRp: 100_000, dpSyaratBaruRp: 120_000 });
 
-    // N66: Admin tidak bisa menerapkan tanpa Owner, berapa pun selisihnya.
+    // N67: Admin tidak bisa menerapkan tanpa Owner, berapa pun selisihnya.
     await galat(await tindakan("ADMIN", pesananId, { tindakan: "TERAPKAN" }), 409, "PERSETUJUAN_BELUM_DISETUJUI");
     r = await isiDari(await tindakan("ADMIN", pesananId, { tindakan: "AJUKAN_OWNER" }));
     expect(r.aktif?.status).toBe("MENUNGGU_OWNER");

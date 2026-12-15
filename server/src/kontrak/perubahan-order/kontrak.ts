@@ -14,11 +14,11 @@ import contohTindakanNilai from "./contoh/tindakan-nilai.json";
 import contohTindakanTerapkan from "./contoh/tindakan-terapkan.json";
 
 /**
- * Kontrak permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; N66).
+ * Kontrak permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; N67).
  *
  * Alur: staf mencatat permintaan pelanggan → Desainer (Jalur Cetak), tim workshop (Jalur Proyek), atau Admin menilai
  * dampaknya → Admin membuat penawaran revisi dari versi yang berlaku lalu mengirimnya → pelanggan menyetujui lewat
- * tautan → permintaan diajukan ke Owner (N66: setiap perubahan order, berapa pun nilainya) → setelah disetujui,
+ * tautan → permintaan diajukan ke Owner (N67: setiap perubahan order, berapa pun nilainya) → setelah disetujui,
  * perubahan diterapkan dan pesanan memakai versi revisi. Selama belum diterapkan, produksi tetap memakai spesifikasi
  * lama. Uang (total, selisih, syarat DP) hanya dikirim ke peran yang boleh melihat pembayaran.
  */

@@ -1,0 +1,49 @@
+{
+  "kunciIdempotensi": "2b3c4d5e-6f70-4b81-9c92-ad1e2f3a4b52",
+  "versiData": 2,
+  "butir": [
+    {
+      "butirId": "btq-0009-1",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-2",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-3",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-4",
+      "sesuai": false,
+      "catatan": "Bagian sudut kiri bawah HPL sedikit terkelupas."
+    },
+    {
+      "butirId": "btq-0009-5",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-6",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-7",
+      "sesuai": true,
+      "catatan": null
+    },
+    {
+      "butirId": "btq-0009-8",
+      "sesuai": true,
+      "catatan": null
+    }
+  ],
+  "hasil": "PERBAIKAN",
+  "alasan": "Edging HPL sudut kiri bawah terkelupas, perlu lem ulang.",
+  "penanggungJawabId": "pgn-demo-andi"
+}

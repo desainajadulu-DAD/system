@@ -42,6 +42,14 @@ export const bacaProfilToko = cache(async (): Promise<ProfilToko> => {
   return profilTokoPublik(ambilDb());
 });
 
+/** Halaman publik tidak menampilkan data contoh ketika profil produksi belum tersedia. */
+export const profilEtalase = cache(async (): Promise<ProfilToko | null> => {
+  if (!sumberApi()) return bacaProfilToko();
+  await connection();
+  const profil = await bacaProfilToko().catch(() => null);
+  return profil?.mode === "PRODUKSI" ? profil : null;
+});
+
 export const bacaKatalogToko = cache(async (): Promise<{ kategori: KategoriToko[]; produk: ProdukToko[] }> => {
   if (!sumberApi()) {
     return {
@@ -50,6 +58,7 @@ export const bacaKatalogToko = cache(async (): Promise<{ kategori: KategoriToko[
     };
   }
   await connection();
+  if (!(await profilEtalase())) return { kategori: [], produk: [] };
   return katalogTokoPublik(ambilDb());
 });
 

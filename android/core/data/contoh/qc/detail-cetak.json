@@ -1,0 +1,99 @@
+{
+  "qc": {
+    "id": "qc-demo-0004",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0004",
+      "nomor": "PSN-DEMO-0004",
+      "judul": "[DEMO] Brosur A5 lipat dua",
+      "pelanggan": {
+        "id": "plg-demo-04",
+        "nama": "Klinik Sehat (DEMO)"
+      }
+    },
+    "spk": {
+      "id": "spk-demo-0004",
+      "nomor": "SPK-DEMO-0004"
+    },
+    "jalur": "CETAK",
+    "status": "MENUNGGU",
+    "putaran": 1,
+    "fotoWajib": false,
+    "pemeriksa": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "tenggat": "2026-12-15",
+    "terlambat": true,
+    "diubahPada": "2026-12-15T05:00:00.000Z",
+    "versiData": 1,
+    "spesifikasi": [
+      {
+        "label": "Bahan",
+        "nilai": "Art paper (DEMO)"
+      },
+      {
+        "label": "Ukuran",
+        "nilai": "A5, lipat dua"
+      },
+      {
+        "label": "Jumlah",
+        "nilai": "500 lembar (DEMO)"
+      }
+    ],
+    "butir": [
+      {
+        "id": "btq-0004-1",
+        "kelompok": "UKURAN",
+        "nama": "Ukuran dan potong",
+        "acuan": "A5, lipat dua"
+      },
+      {
+        "id": "btq-0004-2",
+        "kelompok": "BAHAN",
+        "nama": "Bahan",
+        "acuan": "Art paper (DEMO)"
+      },
+      {
+        "id": "btq-0004-3",
+        "kelompok": "WARNA",
+        "nama": "Warna cetak",
+        "acuan": "Sesuai bukti cetak yang disetujui"
+      },
+      {
+        "id": "btq-0004-4",
+        "kelompok": "JUMLAH",
+        "nama": "Jumlah",
+        "acuan": "500 lembar (DEMO)"
+      },
+      {
+        "id": "btq-0004-5",
+        "kelompok": "KEBERSIHAN_KEMASAN",
+        "nama": "Kemasan",
+        "acuan": "Diikat per 100 lembar, bebas noda"
+      }
+    ],
+    "foto": [],
+    "riwayat": [],
+    "pilihanPenanggungJawab": [
+      {
+        "id": "pgn-demo-bima",
+        "nama": "Bima"
+      }
+    ],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto bukti",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SIMPAN_HASIL",
+        "label": "Simpan hasil QC",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

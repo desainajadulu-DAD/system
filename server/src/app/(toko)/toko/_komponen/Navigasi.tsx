@@ -1,5 +1,6 @@
 "use client";
 
+import { tokoPublik, whatsapp } from "@/modul/toko/publik";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -41,8 +42,13 @@ export function NavAtas(): ReactNode {
   const pathname = usePathname();
   return (
     <nav aria-label="Menu toko" className={gaya.navAtas}>
-      {MENU.map((m) => (
-        <Link key={m.href} href={m.href} className={gaya.tautanNav} aria-current={aktif(pathname, m.href) ? "page" : undefined}>
+      {MENU.filter((m) => !tokoPublik || m.ikon !== "pesanan").map((m) => (
+        <Link
+          key={m.href}
+          href={m.href}
+          className={gaya.tautanNav}
+          aria-current={aktif(pathname, m.href) ? "page" : undefined}
+        >
           <Ikon nama={m.ikon} ukuran={20} />
           {m.label}
           {m.ikon === "keranjang" ? <JumlahKeranjang /> : null}
@@ -56,8 +62,13 @@ export function NavBawah(): ReactNode {
   const pathname = usePathname();
   return (
     <nav aria-label="Menu toko" className={gaya.navBawah}>
-      {MENU.map((m) => (
-        <Link key={m.href} href={m.href} className={gaya.tautanBawah} aria-current={aktif(pathname, m.href) ? "page" : undefined}>
+      {MENU.filter((m) => !tokoPublik || m.ikon !== "pesanan").map((m) => (
+        <Link
+          key={m.href}
+          href={m.href}
+          className={gaya.tautanBawah}
+          aria-current={aktif(pathname, m.href) ? "page" : undefined}
+        >
           <Ikon nama={m.ikon} ukuran={24} />
           {m.label}
           {m.ikon === "keranjang" ? <JumlahKeranjang /> : null}
@@ -70,6 +81,16 @@ export function NavBawah(): ReactNode {
 /** Tombol akun di header, tampil di HP dan layar lebar (menu bawah sudah penuh lima item). */
 export function TautanAkun(): ReactNode {
   const pathname = usePathname();
+  if (tokoPublik)
+    return (
+      <a
+        className={gaya.tautanAkun}
+        href={whatsapp("saya perlu bantuan dengan pesanan saya.")}
+        aria-label="Bantuan WhatsApp"
+      >
+        <Ikon nama="telepon" ukuran={22} />
+      </a>
+    );
   return (
     <Link
       href="/toko/akun"

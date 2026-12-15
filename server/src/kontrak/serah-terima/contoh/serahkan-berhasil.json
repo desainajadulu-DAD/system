@@ -1,0 +1,90 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0003",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Spanduk promo pembukaan",
+      "pelanggan": {
+        "id": "plg-demo-03",
+        "nama": "Apotek Sejahtera (DEMO)"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "SEBAGIAN",
+    "terkunci": false,
+    "jadwalInstalasi": null,
+    "penanggungJawab": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "tenggat": "2026-12-17",
+    "diubahPada": "2026-12-16T02:00:00.000Z",
+    "versiData": 2,
+    "pembayaran": {
+      "lunas": true,
+      "tempoDisetujui": false
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0003-1",
+        "nama": "Spanduk flexi 300 × 100 cm (DEMO)",
+        "satuan": "lembar",
+        "jumlahPesanan": 2,
+        "jumlahDiserahkan": 2
+      },
+      {
+        "id": "itm-demo-0003-2",
+        "nama": "X-banner 60 × 160 cm (DEMO)",
+        "satuan": "unit",
+        "jumlahPesanan": 1,
+        "jumlahDiserahkan": 0
+      }
+    ],
+    "lokasi": null,
+    "foto": [],
+    "penyerahan": [
+      {
+        "id": "pny-demo-0003-1",
+        "cara": "AMBIL_DI_TOKO",
+        "nomorResi": null,
+        "kurir": null,
+        "jumlah": [
+          {
+            "itemId": "itm-demo-0003-1",
+            "jumlah": 2
+          }
+        ],
+        "kondisi": "BAIK",
+        "catatanKondisi": null,
+        "namaPenerima": "Rina (DEMO)",
+        "tandaTanganUrl": "/api/v1/serah-terima/srt-demo-0003/tanda-tangan/pny-demo-0003-1",
+        "garansiMulai": null,
+        "oleh": {
+          "id": "pgn-demo-ayura",
+          "nama": "Ayura"
+        },
+        "pada": "2026-12-16T02:00:00.000Z"
+      }
+    ],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SERAHKAN",
+        "label": "Serahkan ke pelanggan",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

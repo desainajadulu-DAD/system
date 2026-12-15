@@ -2,13 +2,13 @@ import { labelStatus, type StatusPesanan } from "@/komponen/status-pesanan";
 import type { StatusPerubahan, TindakanPerubahan } from "@/kontrak/perubahan-order/kontrak";
 
 /**
- * Aturan murni permintaan perubahan order (TASK-043b; PSN-06; SOP 03 bagian 12; keputusan N66), dipakai server dan
+ * Aturan murni permintaan perubahan order (TASK-043b; PSN-06; SOP 03 bagian 12; keputusan N67), dipakai server dan
  * sumber data contoh web.
  *
  * - Perubahan hanya untuk pesanan yang sudah disetujui dan belum lewat produksi: `MENUNGGU_DP`, `PROSES_DESAIN`,
  *   `PRODUKSI`. Sesudah itu (QC, serah terima, selesai) barang sudah jadi; perubahan menjadi pesanan baru.
  * - Status dibaca dari kolom permintaan, status versi revisi, dan status persetujuannya; tidak disimpan dua kali.
- * - N66: setiap perubahan order butuh keputusan Owner. Owner yang menerapkan sendiri dianggap memutuskan (N29);
+ * - N67: setiap perubahan order butuh keputusan Owner. Owner yang menerapkan sendiri dianggap memutuskan (N29);
  *   peran lain mengajukan ke antrean persetujuan lalu menerapkan setelah disetujui.
  */
 

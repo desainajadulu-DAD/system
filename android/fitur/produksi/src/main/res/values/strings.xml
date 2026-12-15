@@ -102,11 +102,4 @@
 
     <!-- Kamera -->
     <string name="prd_kamera_judul">Foto progres</string>
-    <string name="prd_kamera_jepret">Ambil foto</string>
-    <string name="prd_kamera_galeri">Pilih dari galeri</string>
-    <string name="prd_kamera_tutup">Tutup kamera</string>
-    <string name="prd_kamera_izin">Izinkan kamera untuk memotret progres, atau pilih foto dari galeri.</string>
-    <string name="prd_kamera_izinkan">Izinkan kamera</string>
-    <string name="prd_kamera_gagal">Foto gagal diambil. Coba lagi.</string>
-    <string name="prd_kamera_memproses">Menyiapkan foto…</string>
 </resources>

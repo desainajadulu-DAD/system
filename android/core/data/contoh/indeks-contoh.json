@@ -2632,6 +2632,247 @@
         }
       ]
     },
+    "qc": {
+      "antreanQc": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "qc/antrean-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/antrean-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/antrean-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "qc/akses-ditolak.json"
+        }
+      ],
+      "detailQc": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/detail-berhasil.json"
+        },
+        {
+          "nama": "tanpa-foto",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/detail-tanpa-foto.json"
+        },
+        {
+          "nama": "cetak",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/detail-cetak.json"
+        },
+        {
+          "nama": "perbaikan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/detail-perbaikan.json"
+        },
+        {
+          "nama": "lihat-saja",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/detail-lihat-saja.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "qc/detail-tidak-ditemukan.json"
+        }
+      ],
+      "fotoQc": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/foto-berhasil.json"
+        },
+        {
+          "nama": "terlalu-besar",
+          "jenis": "galat",
+          "status": 413,
+          "berkas": "qc/foto-terlalu-besar.json"
+        }
+      ],
+      "hasilQc": [
+        {
+          "nama": "permintaan-lulus",
+          "jenis": "permintaan",
+          "berkas": "qc/hasil-permintaan-lulus.json"
+        },
+        {
+          "nama": "lulus",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/hasil-lulus.json"
+        },
+        {
+          "nama": "permintaan-perbaikan",
+          "jenis": "permintaan",
+          "berkas": "qc/hasil-permintaan-perbaikan.json"
+        },
+        {
+          "nama": "perbaikan",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/hasil-perbaikan.json"
+        },
+        {
+          "nama": "permintaan-tolak",
+          "jenis": "permintaan",
+          "berkas": "qc/hasil-permintaan-tolak.json"
+        },
+        {
+          "nama": "tolak",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "qc/hasil-tolak.json"
+        },
+        {
+          "nama": "foto-wajib",
+          "jenis": "galat",
+          "status": 422,
+          "berkas": "qc/hasil-foto-wajib.json"
+        },
+        {
+          "nama": "sudah-diubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "qc/hasil-sudah-diubah.json"
+        }
+      ]
+    },
+    "serah-terima": {
+      "antreanSerahTerima": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "serah-terima/antrean-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/antrean-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/antrean-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "serah-terima/akses-ditolak.json"
+        }
+      ],
+      "detailSerahTerima": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/detail-berhasil.json"
+        },
+        {
+          "nama": "terkunci",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/detail-terkunci.json"
+        },
+        {
+          "nama": "tempo",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/detail-tempo.json"
+        },
+        {
+          "nama": "instalasi",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/detail-instalasi.json"
+        },
+        {
+          "nama": "lihat-saja",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/detail-lihat-saja.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "serah-terima/detail-tidak-ditemukan.json"
+        }
+      ],
+      "fotoSerahTerima": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "serah-terima/foto-berhasil.json"
+        },
+        {
+          "nama": "terlalu-besar",
+          "jenis": "galat",
+          "status": 413,
+          "berkas": "serah-terima/foto-terlalu-besar.json"
+        }
+      ],
+      "serahkan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "serah-terima/serahkan-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "serah-terima/serahkan-berhasil.json"
+        },
+        {
+          "nama": "permintaan-instalasi",
+          "jenis": "permintaan",
+          "berkas": "serah-terima/serahkan-permintaan-instalasi.json"
+        },
+        {
+          "nama": "instalasi",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "serah-terima/serahkan-instalasi.json"
+        },
+        {
+          "nama": "terkunci",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "serah-terima/serahkan-terkunci.json"
+        },
+        {
+          "nama": "sudah-diubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "serah-terima/serahkan-sudah-diubah.json"
+        }
+      ]
+    },
     "dana-belum-teridentifikasi": {
       "daftarDanaBelumTeridentifikasi": [
         {

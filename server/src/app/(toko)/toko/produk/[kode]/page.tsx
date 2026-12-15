@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { situs } from "@/app/layanan/data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
@@ -6,23 +8,46 @@ import { Ikon } from "@/komponen/ikon";
 import { bacaKatalogToko, cariProdukToko } from "../../_data/repositori-toko";
 import { TombolFavorit } from "../../_komponen/TombolFavorit";
 import { HargaProduk, Ilustrasi, LencanaDemo, namaKategori } from "../../_komponen/Umum";
+import { GridProduk } from "../../_komponen/KartuProduk";
+import { produkTerkait } from "@/modul/toko/katalog";
 import { PemilihProduk } from "./PemilihProduk";
 import gaya from "../../toko.module.css";
 
 type PropsHalaman = { params: Promise<{ kode: string }> };
 
-export async function generateMetadata({ params }: PropsHalaman): Promise<{ title: string }> {
-  const produk = await cariProdukToko(decodeURIComponent((await params).kode));
-  return { title: produk?.nama ?? "Produk tidak ditemukan" };
+export async function generateMetadata({ params }: PropsHalaman): Promise<Metadata> {
+  const produk = await cariProdukToko((await params).kode);
+  if (produk && !produk.demo)
+    return {
+      title: produk.nama,
+      description: produk.deskripsi,
+      alternates: { canonical: situs + "toko/produk/" + encodeURIComponent(produk.kode) },
+    };
+  return { robots: { index: false }, title: produk?.nama ?? "Produk tidak ditemukan" };
 }
 
 /** Detail produk atau layanan (TASK-130). Estimasi dan kebutuhan berkas hanya tampil bila diatur admin. */
 async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
-  const kode = decodeURIComponent((await params).kode);
-  const [produk, { kategori }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
+  const kode = (await params).kode;
+  const [produk, { kategori, produk: daftar }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
   if (produk === undefined) notFound();
+  const terkait = produkTerkait(produk, daftar);
   return (
     <>
+      {!produk.demo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": produk.jalur === "PROYEK" ? "Service" : "Product",
+              name: produk.nama,
+              description: produk.deskripsi,
+              image: produk.foto.map((f) => f.url),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <Link href="/toko/katalog" className={gaya.kembali}>
         <Ikon nama="kiri" ukuran={20} />
         Katalog
@@ -61,6 +86,12 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
           <PemilihProduk produk={produk} />
         </div>
       </div>
+      {terkait.length > 0 && (
+        <section>
+          <h2 className={gaya.judulBagian}>Pilihan lain dalam kategori ini</h2>
+          <GridProduk produk={terkait} label="Produk terkait" />
+        </section>
+      )}
     </>
   );
 }

@@ -1,0 +1,60 @@
+{
+  "serahTerima": {
+    "id": "srt-demo-0006",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0006",
+      "nomor": "PSN-DEMO-0006",
+      "judul": "[DEMO] Kartu nama karyawan",
+      "pelanggan": {
+        "id": "plg-demo-06",
+        "nama": "PT Maju Bersama (DEMO)"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "MENUNGGU",
+    "terkunci": false,
+    "jadwalInstalasi": null,
+    "penanggungJawab": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "tenggat": "2026-12-16",
+    "diubahPada": "2026-12-15T08:00:00.000Z",
+    "versiData": 1,
+    "pembayaran": {
+      "lunas": false,
+      "tempoDisetujui": true
+    },
+    "caraTersedia": [
+      "AMBIL_DI_TOKO",
+      "EKSPEDISI"
+    ],
+    "item": [
+      {
+        "id": "itm-demo-0006-1",
+        "nama": "Kartu nama art carton (DEMO)",
+        "satuan": "kotak",
+        "jumlahPesanan": 10,
+        "jumlahDiserahkan": 0
+      }
+    ],
+    "lokasi": null,
+    "foto": [],
+    "penyerahan": [],
+    "tindakan": [
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "SERAHKAN",
+        "label": "Serahkan ke pelanggan",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}

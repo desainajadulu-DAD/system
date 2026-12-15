@@ -244,7 +244,7 @@ function ringkasAudit(nomor: string, nomorVersi: number, hitung: HasilHitung, is
 }
 
 /**
- * Penawaran yang sudah menjadi pesanan hanya berubah lewat permintaan perubahan order (TASK-043b, N66): versi baru
+ * Penawaran yang sudah menjadi pesanan hanya berubah lewat permintaan perubahan order (TASK-043b, N67): versi baru
  * dibuat dari halaman pesanan, dan draf hanya boleh dikirim bila menjadi revisi permintaan yang masih terbuka.
  */
 async function pastikanRevisiLewatPerubahan(trx: Transaction<Basisdata>, penawaranId: string, versiDikirim: string | null): Promise<void> {

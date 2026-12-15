@@ -1,11 +1,11 @@
 import { sql, type Kysely, type RawBuilder } from "kysely";
 
 /**
- * Permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; keputusan N66).
+ * Permintaan perubahan order (TASK-043b; F-038; PSN-06; SOP 03 bagian 12; `docs/workflow-tim.md` 4.3; keputusan N67).
  *
  * - Satu baris per permintaan perubahan: dicatat, dinilai dampaknya (bahan, jadwal, pekerjaan berjalan), dibuatkan
- *   penawaran revisi, disetujui pelanggan lewat tautan, disetujui Owner (N66: semua perubahan order), lalu diterapkan.
- * - Selama belum diterapkan, produksi tetap memakai spesifikasi lama (N66). Spesifikasi baru berlaku hanya lewat
+ *   penawaran revisi, disetujui pelanggan lewat tautan, disetujui Owner (N67: semua perubahan order), lalu diterapkan.
+ * - Selama belum diterapkan, produksi tetap memakai spesifikasi lama (N67). Spesifikasi baru berlaku hanya lewat
  *   penerapan: pesanan berpindah ke versi revisi dan salinan uangnya (total, biaya tambahan, diskon, syarat DP) ikut.
  * - Pemicu `jaga_pesanan` dan `jaga_pesanan_penawaran` kini mengizinkan perubahan rujukan versi dan salinan uang itu
  *   hanya bila ada perubahan order yang sudah diterapkan untuk versi baru tersebut; jalur dan penawaran tetap terkunci.
