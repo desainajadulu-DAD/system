@@ -39,6 +39,7 @@
     <string name="lainnya_katalog">Katalog &amp; harga</string>
     <string name="akses_antrean">Antrean pesanan hanya untuk Owner, Manager, Admin, Desainer, Kepala Produksi, dan Produksi.</string>
     <string name="akses_pesanan">Pesanan hanya untuk Owner, Manager, Admin, Desainer, dan Kepala Produksi.</string>
+    <string name="akses_pelunasan">Pelunasan di kasir hanya untuk Owner dan Admin.</string>
     <string name="akses_void">Void transaksi kasir hanya untuk Owner, Manager, dan Admin.</string>
     <string name="lainnya_laporan_kasir">Laporan harian kasir</string>
     <string name="akses_pembayaran">Pembayaran hanya untuk Owner, Manager, dan Admin.</string>

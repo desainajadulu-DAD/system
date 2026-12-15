@@ -32,6 +32,7 @@ object Rute {
     const val ANTREAN_KASIR = "kasir/antrean"
     const val ARG_SESI = "sesi"
     const val VOID_KASIR = "kasir/void?$ARG_SESI={$ARG_SESI}"
+    const val PELUNASAN_KASIR = "kasir/pelunasan?$ARG_SESI={$ARG_SESI}"
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"
@@ -66,6 +67,10 @@ object Rute {
     } else {
         "kasir/void?$ARG_SESI=${Uri.encode(sesiId)}"
     }
+
+    /** Layar pelunasan pesanan proyek; [sesiId] `null` = kasir belum dibuka, hanya bisa melihat tagihan (TASK-118). */
+    fun pelunasanKasir(sesiId: String?): String =
+        if (sesiId == null) "kasir/pelunasan" else "kasir/pelunasan?$ARG_SESI=${Uri.encode(sesiId)}"
 
     fun detailPelanggan(id: String): String = "lainnya/pelanggan/${Uri.encode(id)}"
 

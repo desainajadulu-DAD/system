@@ -10,15 +10,19 @@ import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
 import id.desainajadulu.core.data.kasir.ApiLaporanKasirRepository
+import id.desainajadulu.core.data.kasir.ApiPelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.ApiVoidKasirRepository
 import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.FakeLaporanKasirRepository
+import id.desainajadulu.core.data.kasir.FakePelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.FakeVoidKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.kasir.LaporanKasirRepository
 import id.desainajadulu.core.data.kasir.LayananKasirApi
 import id.desainajadulu.core.data.kasir.LayananLaporanKasirApi
+import id.desainajadulu.core.data.kasir.LayananPelunasanKasirApi
 import id.desainajadulu.core.data.kasir.LayananVoidKasirApi
+import id.desainajadulu.core.data.kasir.PelunasanKasirRepository
 import id.desainajadulu.core.data.kasir.VoidKasirRepository
 import id.desainajadulu.core.data.katalog.ApiKatalogRepository
 import id.desainajadulu.core.data.katalog.FakeKatalogRepository
@@ -86,6 +90,14 @@ class PabrikRepositori(
     fun voidKasir(): VoidKasirRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> FakeVoidKasirRepository(pembacaContoh)
         SumberData.API -> ApiVoidKasirRepository(retrofit.create(LayananVoidKasirApi::class.java))
+    }
+
+    /** Pelunasan pesanan proyek di kasir (TASK-118, N60). Tanpa keadaan, jadi cukup dibuat sekali. */
+    val pelunasanKasir: PelunasanKasirRepository by lazy {
+        when (konfigurasi.sumber) {
+            SumberData.CONTOH -> FakePelunasanKasirRepository(pembacaContoh)
+            SumberData.API -> ApiPelunasanKasirRepository(retrofit.create(LayananPelunasanKasirApi::class.java))
+        }
     }
 
     /** Laporan harian kasir untuk Owner dan Manager (TASK-119, N44). */
