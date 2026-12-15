@@ -342,3 +342,26 @@
 .tautan:hover {
   text-decoration: underline;
 }
+
+/* Tautan unduh dokumen (nota kredit PDF), setara tombol tautan penawaran. */
+.tautanDokumen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--dad-jarak-area-sentuh-minimal);
+  padding-inline: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-secondary);
+  border-radius: var(--dad-sudut-sedang);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+  text-decoration: none;
+}
+
+.tautanDokumen:hover {
+  background: var(--dad-warna-surface-container-low);
+}
+
+.tautanDokumen:focus-visible {
+  outline: 2px solid var(--dad-warna-primary);
+  outline-offset: 2px;
+}

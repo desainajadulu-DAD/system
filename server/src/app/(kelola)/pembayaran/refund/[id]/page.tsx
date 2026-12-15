@@ -128,6 +128,19 @@ async function IsiRefund({ params }: PropsHalaman): Promise<ReactNode> {
                       : r.bukti.map((b, i) => `Foto ${String(i + 1)} (${ukuranBerkas(b.ukuranByte)})`).join(", ")}
                   </dd>
                 </dl>
+                {r.refund.demo ? null : (
+                  <p>
+                    {/* Nota kredit terbit bersama pencatatan transfer dan merujuk invoice asal (N62). */}
+                    <a
+                      href={`/api/v1/refund/${encodeURIComponent(r.refund.id)}/nota-kredit/pdf`}
+                      target="_blank"
+                      rel="noopener"
+                      className={gaya.tautanDokumen}
+                    >
+                      Unduh nota kredit (PDF)
+                    </a>
+                  </p>
+                )}
               </Kartu>
             </section>
           )}
