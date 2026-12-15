@@ -974,6 +974,8 @@ export interface TabelAlokasiPembayaran {
 }
 
 export interface Basisdata {
+  referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
+  versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
   pengguna: TabelPengguna;
   peran: TabelPeran;
   hak_akses: TabelHakAkses;

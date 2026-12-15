@@ -169,3 +169,18 @@
   padding: 0;
   list-style: none;
 }
+
+.tumpuk {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tataDetail table {
+  position: relative;
+}
+
+@media (max-width: 959px) {
+  .tataDetail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

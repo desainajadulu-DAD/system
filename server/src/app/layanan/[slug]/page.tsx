@@ -1,3 +1,4 @@
+import { alamatGaleri } from "../galeri";
 import { daftar } from "../pilihan";
 import { whatsapp } from "@/modul/toko/publik";
 import { Pratinjau } from "../../Pratinjau";
@@ -115,6 +116,7 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
                   <h3>{nama}</h3>
                   <p>{panduan}</p>
                   {acuan && <p className={s.acuan}>{acuan}</p>}
+                  {alamatGaleri(id)&&<div><Link href={alamatGaleri(id)??"/"}>Lihat galeri konsep</Link></div>}
                   <a href={whatsapp(j.slug === "workshop"
                     ? "saya ingin membahas " + nama + ". Kapan proyek ini bisa selesai? Target saya ..."
                     : "saya ingin membahas " + nama + " untuk usaha saya.")}>

@@ -1,3 +1,10 @@
+import Image from "next/image";
+import { galeri } from "@/app/layanan/galeri";
+import { ambilDb } from "@/db/koneksi";
+import { bolehKelolaKatalog } from "@/modul/master/katalog";
+import { referensi, bahanAktif } from "@/modul/master/operasional";
+import { Master } from "./Master";
+import m from "./master.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -32,8 +39,8 @@ type Saringan = "semua" | JalurProduk;
 
 const SARINGAN: readonly { kode: Saringan; label: string }[] = [
   { kode: "semua", label: "Semua" },
-  { kode: "CETAK", label: "Jalur Cetak" },
-  { kode: "PROYEK", label: "Jalur Proyek" },
+  { kode: "CETAK", label: "Printshop · Jalur Cetak" },
+  { kode: "PROYEK", label: "Workshop · Jalur Proyek" },
 ];
 
 const KOLOM: KolomTabel[] = ["Produk", "Satuan jual", "MOQ per varian", "Estimasi", "Harga", "Checklist", "Status"].map(
@@ -86,6 +93,16 @@ function TabelProduk({ baris }: { baris: RingkasanProduk[] }): ReactNode {
       {baris.map(({ produk: p, checklist, harga }) => (
         <tr key={p.kode}>
           <td>
+            {galeri(p.kode) && (
+              <Image
+                className={m.thumb}
+                unoptimized
+                width={52}
+                height={52}
+                src={"/produk/" + p.kode + "-0.webp"}
+                alt="Ilustrasi konsep"
+              />
+            )}
             <Link href={`/katalog/${p.kode}`} className={gaya.tautanNama}>
               {p.kode} · {p.nama}
             </Link>
@@ -126,16 +143,41 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
   const hasil = await repositoriKatalog().daftar(pelaku);
   if (!hasil.ok) return <LayarGalat judul="Katalog gagal dimuat" penjelasan={hasil.galat.pesan} />;
   const { produk, usulanMenunggu } = hasil.data;
-  const baris = saring === "semua" ? produk : produk.filter((r) => r.produk.jalur === saring);
+  const q = typeof parameter.q === "string" ? parameter.q.trim() : "";
+  const baris = produk.filter(
+    ({ produk: p }) =>
+      (saring === "semua" || p.jalur === saring) &&
+      [p.kode, p.nama, p.kategori, p.subkategori].join(" ").toLowerCase().includes(q.toLowerCase()),
+  );
+  const refs =
+    konfigurasiDariEnv().sumber === "api" && bolehKelolaKatalog(pelaku.peran) ? await referensi(ambilDb()) : null;
   const aktif = produk.filter((r) => r.produk.status === "AKTIF").length;
 
   return (
     <>
+      {refs && (
+        <Master
+          key={saring}
+          jalur={saring}
+          refData={refs}
+          bahan={await bahanAktif(ambilDb())}
+          satuan={(
+            await ambilDb().selectFrom("satuan").select("kode").where("status", "=", "AKTIF").orderBy("kode").execute()
+          ).map((s) => s.kode)}
+          daftar={produk.map(({ produk: { kode, nama, kategori, subkategori, jalur } }) => ({
+            kode,
+            nama,
+            kategori,
+            subkategori,
+            jalur,
+            sumber: null,
+          }))}
+        />
+      )}
       <p className={gaya.pesanInfo} role="note">
         {konfigurasiDariEnv().sumber === "contoh" ? "Data DEMO dari dokumen bisnis" : "Katalog dari server"}:{" "}
-        {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil
-        &ldquo;Belum diatur&rdquo;. Produk tanpa harga disetujui dijual lewat penawaran, tidak lewat kasir atau
-        checkout.
+        {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil &ldquo;Belum diatur&rdquo;.
+        Produk tanpa harga disetujui dijual lewat penawaran, tidak lewat kasir atau checkout.
       </p>
       <UsulanMenunggu usulan={usulanMenunggu} owner={pelaku.peran === "OWNER"} />
       <div className={gaya.bilahAlat}>
@@ -158,6 +200,11 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
             ))}
           </ul>
         </nav>
+        <form className={m.row} action="/katalog">
+          <input type="hidden" name="jalur" value={saring} />
+          <input name="q" defaultValue={q} aria-label="Cari produk" placeholder="Nama, kategori atau kode" />
+          <button>Cari</button>
+        </form>
       </div>
       <TabelProduk baris={baris} />
     </>
