@@ -55,6 +55,14 @@ import id.desainajadulu.core.data.pesanan.ApiPesananRepository
 import id.desainajadulu.core.data.pesanan.FakePesananRepository
 import id.desainajadulu.core.data.pesanan.LayananPesananApi
 import id.desainajadulu.core.data.pesanan.PesananRepository
+import id.desainajadulu.core.data.qc.ApiQcRepository
+import id.desainajadulu.core.data.qc.FakeQcRepository
+import id.desainajadulu.core.data.qc.LayananQcApi
+import id.desainajadulu.core.data.qc.QcRepository
+import id.desainajadulu.core.data.serahterima.ApiSerahTerimaRepository
+import id.desainajadulu.core.data.serahterima.FakeSerahTerimaRepository
+import id.desainajadulu.core.data.serahterima.LayananSerahTerimaApi
+import id.desainajadulu.core.data.serahterima.SerahTerimaRepository
 import id.desainajadulu.core.data.spk.ApiSpkRepository
 import id.desainajadulu.core.data.spk.FakeSpkRepository
 import id.desainajadulu.core.data.spk.LayananSpkApi
@@ -212,6 +220,28 @@ class PabrikRepositori(
             spkContoh.getOrPut(peran) { FakeSpkRepository(pembacaContoh, peran) }
         }
         SumberData.API -> spkApi
+    }
+
+    private val qcContoh = mutableMapOf<String?, QcRepository>()
+    private val qcApi: QcRepository by lazy { ApiQcRepository(retrofit.create(LayananQcApi::class.java)) }
+
+    /** QC dengan foto bukti (TASK-057; dipenuhi server di TASK-053). [peran] hanya dipakai repositori palsu. */
+    fun qc(peran: String?): QcRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(qcContoh) { qcContoh.getOrPut(peran) { FakeQcRepository(pembacaContoh, peran) } }
+        SumberData.API -> qcApi
+    }
+
+    private val serahTerimaContoh = mutableMapOf<String?, SerahTerimaRepository>()
+    private val serahTerimaApi: SerahTerimaRepository by lazy {
+        ApiSerahTerimaRepository(retrofit.create(LayananSerahTerimaApi::class.java))
+    }
+
+    /** Serah terima dan instalasi (TASK-057; dipenuhi server di TASK-054). [peran] hanya dipakai repositori palsu. */
+    fun serahTerima(peran: String?): SerahTerimaRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(serahTerimaContoh) {
+            serahTerimaContoh.getOrPut(peran) { FakeSerahTerimaRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> serahTerimaApi
     }
 
     // Satu salinan repositori palsu desain per peran, karena hak dan pelaku contohnya berbeda (Owner, Desainer, Admin).

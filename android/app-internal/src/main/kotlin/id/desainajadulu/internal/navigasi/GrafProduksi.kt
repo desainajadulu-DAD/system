@@ -11,12 +11,22 @@ import androidx.navigation.compose.navigation
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.data.desain.DesainRepository
 import id.desainajadulu.core.data.pembayaran.JadwalUnggahBukti
+import id.desainajadulu.core.data.qc.QcRepository
+import id.desainajadulu.core.data.serahterima.SerahTerimaRepository
 import id.desainajadulu.core.data.spk.SpkRepository
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.fitur.desain.layar.LayarAntreanDesain
 import id.desainajadulu.fitur.desain.layar.LayarDetailDesain
 import id.desainajadulu.fitur.desain.layar.LayarSiapCetak
+import id.desainajadulu.fitur.pascaproduksi.qc.LayarAntreanQc
+import id.desainajadulu.fitur.pascaproduksi.qc.LayarDetailQc
+import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarAntreanSerahTerima
+import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarDetailSerahTerima
 import id.desainajadulu.fitur.produksi.layar.AntreanFotoProgres
+import id.desainajadulu.fitur.pascaproduksi.qc.LayarAntreanQc
+import id.desainajadulu.fitur.pascaproduksi.qc.LayarDetailQc
+import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarAntreanSerahTerima
+import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarDetailSerahTerima
 import id.desainajadulu.fitur.produksi.layar.AntreanFotoProgresBukti
 import id.desainajadulu.fitur.produksi.layar.LayarAntreanSpk
 import id.desainajadulu.fitur.produksi.layar.LayarDetailSpk
@@ -44,6 +54,32 @@ val PERAN_LIHAT_SPK = setOf(
 /** Peran yang boleh mengubah tahap, mencatat kendala, dan mengunggah foto progres SPK. */
 val PERAN_KELOLA_SPK = PERAN_LIHAT_SPK - PeranInternal.MANAGER
 
+/**
+ * Peran yang boleh melihat QC dan serah terima (N66): Owner, Manager, Admin, Kepala produksi. Manager hanya melihat;
+ * Kepala produksi hanya Jalur Proyek (disaring server).
+ */
+val PERAN_LIHAT_PASCAPRODUKSI = setOf(
+    PeranInternal.OWNER,
+    PeranInternal.MANAGER,
+    PeranInternal.ADMIN,
+    PeranInternal.KEPALA_PRODUKSI
+)
+
+/** Peran yang boleh mencatat hasil QC dan serah terima. */
+val PERAN_KELOLA_PASCAPRODUKSI = PERAN_LIHAT_PASCAPRODUKSI - PeranInternal.MANAGER
+
+@Composable
+private fun repositoriQc(peran: PeranInternal?): QcRepository? {
+    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+    return remember(aplikasi, peran) { aplikasi?.pabrikRepositori?.qc(peran?.name) }
+}
+
+@Composable
+private fun repositoriSerahTerima(peran: PeranInternal?): SerahTerimaRepository? {
+    val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
+    return remember(aplikasi, peran) { aplikasi?.pabrikRepositori?.serahTerima(peran?.name) }
+}
+
 @Composable
 private fun repositoriSpk(peran: PeranInternal?): SpkRepository? {
     val aplikasi = LocalContext.current.applicationContext as? AplikasiDadTim
@@ -67,8 +103,8 @@ private fun repositoriDesain(peran: PeranInternal?): DesainRepository? {
 private fun NavBackStackEntry.arg(nama: String): String = arguments?.getString(nama).orEmpty()
 
 /**
- * Menu Produksi: pusat produksi → antrean desain (TASK-055), antrean SPK (TASK-056), dan antrean pesanan kasir
- * (TASK-116). Rute menolak peran
+ * Menu Produksi: pusat produksi → antrean desain (TASK-055), antrean SPK (TASK-056), QC dan serah terima
+ * (TASK-057), dan antrean pesanan kasir (TASK-116). Rute menolak peran
  * tanpa hak walau pintunya disembunyikan; server tetap pemeriksa akhir.
  */
 fun NavGraphBuilder.grafProduksi(
@@ -80,6 +116,7 @@ fun NavGraphBuilder.grafProduksi(
     val bolehDesain = peran in PERAN_LIHAT_DESAIN
     val bolehAntrean = peran in PERAN_ANTREAN_KASIR
     val bolehSpk = peran in PERAN_LIHAT_SPK
+    val bolehPasca = peran in PERAN_LIHAT_PASCAPRODUKSI
     val onPesan: (String, Boolean) -> Unit = { teks, berhasil ->
         tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil))
     }
@@ -88,7 +125,9 @@ fun NavGraphBuilder.grafProduksi(
         LayarProduksi(
             onBukaDesain = if (bolehDesain) ({ buka(Rute.ANTREAN_DESAIN) }) else null,
             onBukaSpk = if (bolehSpk) ({ buka(Rute.ANTREAN_SPK) }) else null,
-            onBukaAntreanKasir = if (bolehAntrean) ({ buka(Rute.ANTREAN_PRODUKSI_KASIR) }) else null
+            onBukaAntreanKasir = if (bolehAntrean) ({ buka(Rute.ANTREAN_PRODUKSI_KASIR) }) else null,
+            onBukaQc = if (bolehPasca) ({ buka(Rute.ANTREAN_QC) }) else null,
+            onBukaSerahTerima = if (bolehPasca) ({ buka(Rute.ANTREAN_SERAH_TERIMA) }) else null
         )
     }
     composable(Rute.ANTREAN_PRODUKSI_KASIR) { entri ->
@@ -133,6 +172,56 @@ fun NavGraphBuilder.grafProduksi(
         }
     }
     ruteSpk(pengendali, peran, bolehSpk, onPesan)
+    rutePascaproduksi(pengendali, peran, bolehPasca, onPesan)
+}
+
+private fun NavGraphBuilder.rutePascaproduksi(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    boleh: Boolean,
+    onPesan: (String, Boolean) -> Unit
+) {
+    val hanyaLihat = peran !in PERAN_KELOLA_PASCAPRODUKSI
+    composable(Rute.ANTREAN_QC) { entri ->
+        DijagaPeran(boleh, R.string.akses_qc, R.string.menu_produksi) {
+            LayarAntreanQc(
+                onBukaQc = { if (entri.masihAktif()) pengendali.navigate(RutePascaproduksi.qc(it)) },
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                repositori = repositoriQc(peran)
+            )
+        }
+    }
+    composable(Rute.DETAIL_QC) { entri ->
+        DijagaPeran(boleh, R.string.akses_qc, R.string.menu_produksi) {
+            LayarDetailQc(
+                idQc = entri.arg(Rute.ARG_ID_QC),
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onPesan = onPesan,
+                repositori = repositoriQc(peran),
+                hanyaLihat = hanyaLihat
+            )
+        }
+    }
+    composable(Rute.ANTREAN_SERAH_TERIMA) { entri ->
+        DijagaPeran(boleh, R.string.akses_serah_terima, R.string.menu_produksi) {
+            LayarAntreanSerahTerima(
+                onBuka = { if (entri.masihAktif()) pengendali.navigate(RutePascaproduksi.serahTerima(it)) },
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                repositori = repositoriSerahTerima(peran)
+            )
+        }
+    }
+    composable(Rute.DETAIL_SERAH_TERIMA) { entri ->
+        DijagaPeran(boleh, R.string.akses_serah_terima, R.string.menu_produksi) {
+            LayarDetailSerahTerima(
+                idSerahTerima = entri.arg(Rute.ARG_ID_SERAH_TERIMA),
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onPesan = onPesan,
+                repositori = repositoriSerahTerima(peran),
+                hanyaLihat = hanyaLihat
+            )
+        }
+    }
 }
 
 private fun NavGraphBuilder.ruteSpk(

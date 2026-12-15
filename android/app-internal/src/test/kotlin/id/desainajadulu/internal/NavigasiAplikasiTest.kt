@@ -119,6 +119,45 @@ class NavigasiAplikasiTest {
     }
 
     @Test
+    fun `Kepala Produksi membuka QC lalu serah terima tanpa data uang`() {
+        // TASK-057, F-053/F-054: QC proyek dan serah terima; status bayar tanpa nominal.
+        pasang("KEPALA_PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean QC").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("SPK-DEMO-0009")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("SPK-DEMO-0009").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Daftar cek QC")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Serah terima").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("PSN-DEMO-0007")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("PSN-DEMO-0007").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("Buka di Google Maps")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onAllNodes(hasText("Rp", substring = true)).assertCountEquals(0)
+    }
+
+    @Test
+    fun `Produksi tidak melihat pintu QC dan serah terima`() {
+        pasang("PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean SPK").assertIsDisplayed()
+        aturanCompose.onNodeWithText("Antrean QC").assertDoesNotExist()
+        aturanCompose.onNodeWithText("Serah terima").assertDoesNotExist()
+    }
+
+    @Test
     fun `Kepala Produksi juga membuka antrean kasir`() {
         // Owner menambahkan Kepala Produksi ke peran antrean (N42, 14 Desember 2026).
         pasang("KEPALA_PRODUKSI")
