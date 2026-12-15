@@ -40,9 +40,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 export default async function Layanan(props: Props): Promise<ReactNode> {
   const j = await detail(props);
-  const tautan =
-    "https://wa.me/6281234915936?text=" +
-    encodeURIComponent("Halo DAD, saya ingin konsultasi " + j.nama + ". Kebutuhan usaha saya ...");
+  const tautan = whatsapp("saya ingin konsultasi " + j.nama + ". Kebutuhan usaha saya ...");
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -102,8 +100,9 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
             <h2>Mulai dari kebutuhan Anda</h2>
             {j.slug !== "aplikasi-custom" && (
               <p>
-                Jumlah minimum dan waktu pengerjaan mengacu pada katalog sebelumnya. Konfirmasikan bahan,
-                jumlah dan jadwal terbaru dengan tim DAD sebelum memesan.
+                {j.slug === "workshop"
+                  ? "Kapan proyek harus selesai? Kirim ukuran, lokasi dan tanggal yang Anda butuhkan agar tim DAD bisa memeriksa jadwal produksi."
+                  : "Jumlah minimum dan waktu cetak mengacu pada katalog sebelumnya. Konfirmasikan bahan, jumlah dan jadwal terbaru dengan tim DAD sebelum memesan."}
               </p>
             )}
             <div className={s.grid}>
@@ -112,7 +111,9 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
                   <h3>{nama}</h3>
                   <p>{panduan}</p>
                   {acuan && <p className={s.acuan}>{acuan}</p>}
-                  <a href={whatsapp("saya ingin membahas " + nama + " untuk usaha saya.")}>
+                  <a href={whatsapp(j.slug === "workshop"
+                    ? "saya ingin membahas " + nama + ". Kapan proyek ini bisa selesai? Target saya ..."
+                    : "saya ingin membahas " + nama + " untuk usaha saya.")}>
                     Tanya tentang {nama} <ArrowUpRight size={16} />
                   </a>
                 </article>

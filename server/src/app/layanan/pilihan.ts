@@ -13,28 +13,25 @@ export const daftar: Record<string, Layanan[]> = {
       nama: "Desain 3D interior & eksterior",
       panduan:
         "Siapkan denah, foto ruang dan ukuran bukaan. Bahas tata letak serta sudut pandang render sebelum membuat gambar kerja.",
-      acuan: "3–7 hari kerja",
     },
     {
       id: "gerobak",
       nama: "Gerobak custom",
       panduan:
         "Ukur jalur masuk dan peralatan di atas meja. Rangka besi hollow dapat dipadukan dengan kayu atau MDF berlapis HPL.",
-      acuan: "2–3 minggu",
+      acuan: "Estimasi 2–3 minggu setelah kebutuhan dan penawaran disepakati",
     },
     {
       id: "container",
       nama: "Container booth",
       panduan:
         "Tentukan posisi pintu, jalur listrik, air dan area antrean. Pilihan ukuran meliputi 10, 20 dan 40 kaki.",
-      acuan: "4–6 minggu",
     },
     {
       id: "furnitur",
       nama: "Furnitur kafe & bar",
       panduan:
         "Sesuaikan tinggi meja, kursi dan meja bar dengan ruang gerak tim. Diskusikan pilihan kayu, besi atau MDF berlapis HPL.",
-      acuan: "2–4 minggu",
     },
     {
       id: "neon-box",
@@ -47,7 +44,6 @@ export const daftar: Record<string, Layanan[]> = {
       nama: "Penataan interior kafe",
       panduan:
         "Tentukan bagian yang dikerjakan, mulai dari meja layanan, dinding dan lantai hingga plafon serta pencahayaan.",
-      acuan: "3–8 minggu",
     },
   ],
   printshop: [

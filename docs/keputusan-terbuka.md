@@ -272,3 +272,16 @@ Dari permintaan Owner membangun toko online, panel verifikasi, member, dan CRM. 
 | T16 | Nominal DP di penawaran | Diputuskan Claude: nominal DP ditulis staf di setiap penawaran (bukan dihitung otomatis), sehingga tidak bergantung pada aturan pembulatan N4. Kontrak memastikan DP + sisa = total. Penawaran punya nomor versi; persetujuan pelanggan atas versi lama ditolak (`PENAWARAN_BERUBAH`). Masa berlaku kosong berarti tidak kedaluwarsa otomatis. | Diputuskan Claude 10 Desember 2026 |
 | T17 | Tolak penawaran dan persetujuan promosi | Diputuskan Claude: alasan menolak penawaran opsional bagi pelanggan. Persetujuan promosi dicatat per kanal (WhatsApp, email) beserta waktu dan sumbernya; promosi email tidak bisa aktif tanpa alamat email. Pemberitahuan pesanan bukan promosi dan tidak bisa dimatikan pelanggan. | Diputuskan Claude 10 Desember 2026 |
 | T18 | Hak akses panel toko online | Owner, Manager, dan Admin membuka panel toko online; Admin melihat pesanan, menambah catatan, dan membuka kasus, tetapi tidak memverifikasi pembayaran. Verifikasi oleh Manager atau Owner, dan tidak boleh oleh orang yang mencatat pembayaran itu. Kasus diselesaikan Manager atau Owner (bukan pembukanya, kecuali Owner); refund hanya disetujui Owner. Rekonsiliasi harian dan checklist produksi hanya Owner dan Manager. | Disetujui Owner 11 Desember 2026 |
+
+## Estimasi Workshop di website publik
+
+Sumber yang dibandingkan adalah [situs DAD](https://www.desainajadulu.com/) dan [katalog Workshop](bisnis/01-katalog-workshop.md). Mohon Owner mengesahkan durasi serta kapan penghitungan dimulai. Sementara itu, empat kartu berikut mengarahkan pelanggan untuk meminta jadwal lewat WhatsApp tanpa menjanjikan durasi.
+
+| Kode | Layanan | Website | Katalog internal |
+|---|---|---|---|
+| W01 | Desain 3D | 3–7 hari kerja | 14 hari kerja |
+| W03 | Container booth | 4–6 minggu | 2–3 minggu |
+| W04 | Furnitur kafe dan bar | 2–4 minggu | 2–3 minggu |
+| W06 | Penataan interior kafe | 3–8 minggu | 3–4 minggu |
+
+W02 tetap menampilkan estimasi 2–3 minggu setelah kebutuhan dan penawaran disepakati. W05 memerlukan konsultasi. Angka Printshop masih merupakan acuan website lama. Belum ada perubahan pada aturan produksi dan transaksi.

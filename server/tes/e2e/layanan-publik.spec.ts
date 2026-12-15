@@ -39,3 +39,22 @@ test("menu ponsel, kontak per layanan dan preferensi DADI", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Kecilkan DADI" })).toBeVisible();
 });
+
+test("semua kartu membawa nama layanan ke nomor DAD dan jadwal yang belum disepakati tidak dijanjikan", async ({ page }) => {
+  for (const [slug, jumlah] of [["workshop", 6], ["printshop", 12], ["aplikasi-custom", 3]] as const) {
+    await page.goto("/layanan/" + slug);
+    const kartu = page.locator("main article[id]").filter({ has: page.locator('a[href^="https://wa.me/"]') });
+    await expect(kartu).toHaveCount(jumlah);
+    for (const item of await kartu.all()) {
+      const nama = await item.locator("h3").innerText();
+      const url = new URL((await item.locator('a[href^="https://wa.me/"]').getAttribute("href")) ?? "");
+      expect(url.pathname).toBe("/6281234915936");
+      expect(url.searchParams.get("text")).toContain(nama);
+      if (slug !== "workshop") continue;
+      expect(url.searchParams.get("text")).toContain("Target saya");
+      if (await item.getAttribute("id") !== "gerobak") {
+        await expect(item).not.toContainText(/\d+ (hari|minggu)/);
+      }
+    }
+  }
+});
