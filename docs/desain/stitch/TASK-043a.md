@@ -30,3 +30,10 @@ Dibuat 15 Desember 2026 dengan **Stitch** (keputusan N46) lewat server MCP `stit
 | Kartu "Proyek aktif" dengan estimasi selesai dan nama mesin | **Tidak dipakai** | Data itu tidak ada di kontrak; diganti daftar pekerjaan per jalur dengan statusnya |
 | Menu samping "PrintShop Pro", "Print Queue", "Inventory" | **Tidak dipakai** | Web memakai tata letak `(kelola)` yang sudah ada |
 | Kolom biaya berisi "0" | **Diubah** menjadi kosong | Kosong berarti "belum diisi", bukan nol rupiah |
+| Tombol "Kembali" di dialog | **Ditambah** | "Batal" di samping "Batalkan pesanan" mudah tertukar |
+| Langkah kedua tahapan | **Diubah**: "Keputusan Owner" selama menunggu | "Disetujui Owner" baru tampil setelah benar-benar disetujui |
+
+## Tangkapan layar hasil penerapan
+
+- Web (Playwright, data contoh DEMO): `TASK-043a/web/` — 1 formulir Admin, 2 galat alasan, 3 dialog konfirmasi, 4 menunggu Owner, 5 tidak bisa dibatalkan (QC), 6 Owner di layar sempit.
+- Android (Robolectric, data contoh DEMO): `TASK-043a/android/` — 11 formulir, 12 galat alasan, 13 dialog konfirmasi, 14 menunggu Owner, 15 jalankan pembatalan (gelap), 16 tidak bisa dibatalkan.

@@ -874,9 +874,11 @@ Langkah:
 1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
 2. Pembatalan dengan alasan, ringkasan biaya yang sudah keluar, persetujuan Owner (kecuali penawaran ditolak atau kedaluwarsa), DP tidak dikembalikan.
 3. Tombol di Android dan web.
+Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan).
 Kriteria selesai:
-- [ ] U13 lulus; perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi
-- [ ] KB-S, KB-A, KB-L, KB-G
+- [x] U13 lulus (TASK-043a: tes integrasi server, Playwright web, tes Compose Android)
+- [ ] Perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi (TASK-043b)
+- [ ] KB-S, KB-A, KB-L, KB-G (TASK-043a lulus; TASK-043b menyusul)
 Bergantung pada: TASK-041, TASK-042a, TASK-042b
 
 ### TASK-049: Testing gelombang G2
