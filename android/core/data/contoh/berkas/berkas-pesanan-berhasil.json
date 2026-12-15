@@ -1,0 +1,46 @@
+{
+  "berkas": [
+    {
+      "id": "brk-demo-0003",
+      "nama": "stiker-kemasan-bulat.png",
+      "tipe": "image/png",
+      "ukuranByte": 2600000,
+      "url": "/api/v1/berkas/brk-demo-0003",
+      "diunggahPada": "2026-12-15T07:20:00.000Z",
+      "sumber": "PELANGGAN"
+    },
+    {
+      "id": "brk-demo-0002",
+      "nama": "foto-produk-kopi.jpg",
+      "tipe": "image/jpeg",
+      "ukuranByte": 3100000,
+      "url": "/api/v1/berkas/brk-demo-0002",
+      "diunggahPada": "2026-12-15T07:18:00.000Z",
+      "sumber": "PELANGGAN"
+    },
+    {
+      "id": "brk-demo-0001",
+      "nama": "spanduk-promo-lebaran.pdf",
+      "tipe": "application/pdf",
+      "ukuranByte": 8400000,
+      "url": "/api/v1/berkas/brk-demo-0001",
+      "diunggahPada": "2026-12-15T07:15:00.000Z",
+      "sumber": "PELANGGAN"
+    }
+  ],
+  "tautanUnggah": {
+    "url": "https://desainajadulu.com/u/DEMOdemoDEMOdemo0000aa",
+    "dibuatPada": "2026-12-15T07:00:00.000Z"
+  },
+  "batas": {
+    "ukuranMaksimalByte": 20000000,
+    "jumlahMaksimal": 5,
+    "tipeDiizinkan": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf"
+    ]
+  },
+  "bolehBuatTautan": true
+}
