@@ -367,7 +367,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   }
 
   it("menyaring status, jalur, terlambat, tenggat, penanggung jawab, dan kata cari", async () => {
-    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const lewat = await buat([CETAK], { tenggat: "2020-01-01" });
     const gabungan = await buat([CETAK, PROYEK], { tenggat: "2099-01-01" });
     const proyek = await buat([PROYEK], { peran: "OWNER" });
@@ -397,7 +397,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   });
 
   it("halaman berikutnya lewat kursor tanpa baris ganda atau terlewat", async () => {
-    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const dibuat = new Set<string>();
     for (let i = 0; i < 32; i += 1) dibuat.add((await buat([CETAK])).id);
     const satu = await daftar("ADMIN");

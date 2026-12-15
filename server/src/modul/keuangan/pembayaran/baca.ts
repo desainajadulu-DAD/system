@@ -12,6 +12,7 @@ import {
 import { jenisBayar } from "@/modul/pesanan/baca";
 import { buatGalat } from "@/umum/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
+import { bacaRefundPesanan, hitungBatasRefund } from "@/modul/keuangan/koreksi/refund-dana";
 import { hitungSaldoPesanan } from "./aturan";
 import { bacaRekeningTujuan, pesanBelumDiatur, type RekeningTujuan } from "./rekening";
 
@@ -22,8 +23,8 @@ import { bacaRekeningTujuan, pesanBelumDiatur, type RekeningTujuan } from "./rek
  *   diverifikasi tidak ditampilkan; pembayaran terverifikasi yang dibalik tetap tampil dengan tanda `dibalik`.
  * - Tindakan verifikasi dan tolak hanya boleh untuk peran ber-hak `BYR SETUJUI` yang bukan pencatatnya; pembayaran
  *   yang dicatat Manager hanya diverifikasi Owner (BYR-05). Endpoint-nya di `verifikasi.ts` (TASK-037); pembalik di
- *   TASK-038. Tunai kasir diverifikasi lewat tutup kasir, bukan satu per satu.
- * - Bukti foto dan refund belum tersimpan di server (TASK-050, TASK-038) sehingga daftarnya kosong.
+ *   `koreksi/pembalik.ts` (TASK-038). Tunai kasir diverifikasi lewat tutup kasir, bukan satu per satu.
+ * - Bukti foto belum tersimpan di server (TASK-050) sehingga daftarnya kosong. Refund dibaca dari `koreksi/refund-baca.ts`.
  */
 
 type DbAtauTrx = Kysely<Basisdata> | Transaction<Basisdata>;
@@ -92,7 +93,7 @@ export async function bacaPesananBayar(db: DbAtauTrx, pesananId: string): Promis
   return p;
 }
 
-function ringkasPesanan(p: PesananBayar): DetailPembayaran["pesanan"] {
+export function ringkasPesanan(p: PesananBayar): DetailPembayaran["pesanan"] {
   return {
     id: p.id,
     nomor: p.nomor,
@@ -109,7 +110,7 @@ function ringkasPesanan(p: PesananBayar): DetailPembayaran["pesanan"] {
 // Baris pembayaran
 // ---------------------------------------------------------------------------------------------
 
-interface BarisPembayaran {
+export interface BarisPembayaran {
   id: string;
   pesanan_id: string;
   sesi_kasir_id: string | null;
@@ -136,13 +137,17 @@ interface BarisPembayaran {
   pembalik_oleh: string | null;
   pembalik_nama: string | null;
   pembalik_pada: Date | null;
+  pembalik_alasan: string | null;
 }
 
 /**
  * Pembayaran pesanan (bukan baris pembalik), urut waktu catat. Yang dibalik sebelum diverifikasi (void kasir)
  * dibuang karena dananya tidak pernah diakui.
  */
-async function bacaBarisPembayaran(db: DbAtauTrx, where: { pesananId?: string; id?: string }): Promise<BarisPembayaran[]> {
+export async function bacaBarisPembayaran(
+  db: DbAtauTrx,
+  where: { pesananId?: string; id?: string; pesananIds?: readonly string[] },
+): Promise<BarisPembayaran[]> {
   const { rows } = await sql<BarisPembayaran>`
     SELECT b.id, b.pesanan_id, b.sesi_kasir_id, b.metode, b.nominal_rp, b.status,
       to_char(b.tanggal_bayar, 'YYYY-MM-DD') AS tanggal_bayar, b.rekening_tujuan_kode, b.rekening_tujuan_label,
@@ -150,7 +155,7 @@ async function bacaBarisPembayaran(db: DbAtauTrx, where: { pesananId?: string; i
       (SELECT r.kode FROM peran_pengguna pp JOIN peran r ON r.id = pp.peran_id WHERE pp.pengguna_id = b.dicatat_oleh LIMIT 1) AS pencatat_peran,
       b.dicatat_pada, b.diverifikasi_oleh, v.nama AS pemverifikasi_nama, b.diverifikasi_pada, b.versi,
       b.sumber_verifikasi, b.alasan_tolak, b.nomor_kuitansi,
-      k.id AS pembalik_id, k.dicatat_oleh AS pembalik_oleh, kp.nama AS pembalik_nama, k.dicatat_pada AS pembalik_pada
+      k.id AS pembalik_id, k.dicatat_oleh AS pembalik_oleh, kp.nama AS pembalik_nama, k.dicatat_pada AS pembalik_pada, k.alasan_pembalik AS pembalik_alasan
     FROM pembayaran b
     JOIN pengguna c ON c.id = b.dicatat_oleh
     LEFT JOIN pengguna v ON v.id = b.diverifikasi_oleh
@@ -160,11 +165,12 @@ async function bacaBarisPembayaran(db: DbAtauTrx, where: { pesananId?: string; i
       AND (k.id IS NULL OR b.status = 'TERVERIFIKASI')
       ${where.pesananId === undefined ? sql`` : sql`AND b.pesanan_id = ${where.pesananId}`}
       ${where.id === undefined ? sql`` : sql`AND b.id = ${where.id}`}
+      ${where.pesananIds === undefined ? sql`` : sql`AND b.pesanan_id = ANY(${[...where.pesananIds]}::uuid[])`}
     ORDER BY b.dicatat_pada, b.id`.execute(db);
   return rows;
 }
 
-function jenisPerPembayaran(baris: readonly BarisPembayaran[], p: PesananBayar): Map<string, "DP" | "TERMIN" | "PELUNASAN"> {
+export function jenisPerPembayaran(baris: readonly BarisPembayaran[], p: PesananBayar): Map<string, "DP" | "TERMIN" | "PELUNASAN"> {
   const berlaku = baris.filter((b) => b.pembalik_id === null);
   const jenis = jenisBayar(
     berlaku.map((b) => ({
@@ -260,11 +266,11 @@ function detail(
           alasanTolak: b.status === "DITOLAK" ? (b.alasan_tolak ?? "Alasan penolakan tidak tercatat.") : null,
         }
       : null,
-    // Alasan pembalik disimpan mulai TASK-038; sampai itu pembalik hanya datang dari koreksi kasir.
+    // Alasan pembalik tersimpan sejak TASK-038; pembalik void kasir menyimpan alasannya di pengajuan void.
     pembalik: pembalik
       ? {
           id: pembalik.id,
-          alasan: "Dibalik lewat koreksi kasir.",
+          alasan: b.pembalik_alasan ?? "Dibalik lewat koreksi kasir.",
           oleh: { id: b.pembalik_oleh ?? "-", nama: b.pembalik_nama ?? "-" },
           pada: waktuWib(pembalik.pada),
         }
@@ -273,7 +279,7 @@ function detail(
   });
 }
 
-function ringkas(
+export function ringkas(
   b: BarisPembayaran,
   p: PesananBayar,
   jenis: "DP" | "TERMIN" | "PELUNASAN",
@@ -343,13 +349,21 @@ export function alasanTidakBolehCatat(p: { status: string }, hak: HakBayar, reke
   return null;
 }
 
+/** Alasan pelaku belum boleh mengajukan refund; `null` bila boleh (BYR-10, N62). */
+function alasanTidakBolehRefund(hak: HakBayar, pelaku: PelakuBayar, alasanDana: string | null): string | null {
+  if (!hak.kelola) return "Peran Anda tidak boleh mengajukan refund.";
+  if (pelaku.peran === "OWNER") return "Refund diajukan Admin atau Manager, lalu Owner memutuskan nominalnya.";
+  return alasanDana;
+}
+
 /** GET /api/v1/pesanan/{id}/pembayaran. */
 export async function bacaKeuanganPesanan(db: DbAtauTrx, pelaku: PelakuBayar, pesananId: string): Promise<{ keuangan: KeuanganPesanan }> {
   const p = await bacaPesananBayar(db, pesananId);
-  const [baris, hak, rekening] = await Promise.all([
+  const [baris, hak, rekening, refund] = await Promise.all([
     bacaBarisPembayaran(db, { pesananId }),
     bacaHakBayar(db, pelaku.peran),
     bacaRekeningTujuan(db),
+    bacaRefundPesanan(db, pesananId),
   ]);
   const jenis = jenisPerPembayaran(baris, p);
   const saldo = hitungSaldoPesanan(
@@ -360,7 +374,10 @@ export async function bacaKeuanganPesanan(db: DbAtauTrx, pelaku: PelakuBayar, pe
       nominalRp: Number(b.nominal_rp),
       dibalik: b.pembalik_id !== null,
     })),
+    refund.dana.direfundRp,
   );
+  const batas = hitungBatasRefund({ status: p.status, totalRp: saldo.totalRp }, saldo.terverifikasiRp, saldo.direfundRp, refund.dana.berjalanRp);
+  const alasanRefund = alasanTidakBolehRefund(hak, pelaku, batas.alasan);
   const alasanCatat = alasanTidakBolehCatat(p, hak, rekening);
   return {
     keuangan: skemaKeuanganPesanan.parse({
@@ -375,14 +392,14 @@ export async function bacaKeuanganPesanan(db: DbAtauTrx, pelaku: PelakuBayar, pe
       dpSyaratRp: saldo.dpSyaratRp,
       dpTerverifikasi: saldo.dpTerverifikasi,
       pembayaran: baris.map((b) => ringkas(b, p, jenis.get(b.id) ?? "TERMIN", pelaku, hak)),
-      refund: [],
+      refund: refund.refund,
       metode: metodeTersedia(rekening),
       rekeningTujuan: rekening.map((r) => ({ id: r.id, label: r.label })),
       bolehCatat: alasanCatat === null,
       alasanTidakBolehCatat: alasanCatat,
-      bolehAjukanRefund: false,
-      alasanTidakBolehRefund: "Pengajuan refund belum tersedia.",
-      batasRefundRp: Math.max(0, saldo.terverifikasiRp - saldo.direfundRp),
+      bolehAjukanRefund: alasanRefund === null,
+      alasanTidakBolehRefund: alasanRefund,
+      batasRefundRp: batas.batasRp,
     }),
   };
 }

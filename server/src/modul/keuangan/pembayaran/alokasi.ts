@@ -128,7 +128,7 @@ export async function perbaruiStatusInvoice(
 
 /**
  * Ringkasan saldo pelanggan (BYR-07): jumlah kelebihan bayar dana bersih di semua pesanan pelanggan yang tidak
- * dibatalkan. Saldo dihitung ulang dari pembayaran, bukan ditambah atau dikurangi, sehingga selalu cocok dengan
+ * dibatalkan, dikurangi refund yang sudah ditransfer. Saldo dihitung ulang dari pembayaran dan refund, bukan ditambah atau dikurangi, sehingga selalu cocok dengan
  * transaksinya. Dipanggil di transaksi verifikasi atau pembalik (TASK-037, TASK-038). Pesanan tanpa pelanggan
  * (pelanggan umum kasir) tidak punya saldo.
  */
@@ -139,8 +139,10 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
     status: string;
     nominal_rp: string | null;
     dibalik: boolean | null;
+    direfund_rp: string;
   }>`
     SELECT p.id, p.total_rp, b.status, b.nominal_rp,
+      (SELECT COALESCE(sum(f.nominal_usulan_rp), 0) FROM refund f WHERE f.pesanan_id = p.id AND f.ditransfer_oleh IS NOT NULL) AS direfund_rp,
       EXISTS (SELECT 1 FROM pembayaran r WHERE r.merujuk_id = b.id AND r.jenis = 'DIBALIK') AS dibalik
     FROM pesanan p
     LEFT JOIN pembayaran b ON b.pesanan_id = p.id AND b.jenis = 'PEMBAYARAN'
@@ -149,6 +151,7 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
     string,
     {
       totalRp: number;
+      direfundRp: number;
       bayar: {
         status: "MENUNGGU_VERIFIKASI" | "TERVERIFIKASI" | "DITOLAK";
         nominalRp: number;
@@ -159,6 +162,7 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
   for (const r of rows) {
     const p = perPesanan.get(r.id) ?? {
       totalRp: Number(r.total_rp),
+      direfundRp: Number(r.direfund_rp),
       bayar: [],
     };
     if (r.nominal_rp !== null) {
@@ -170,7 +174,7 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
     }
     perPesanan.set(r.id, p);
   }
-  const saldo = [...perPesanan.values()].reduce((t, p) => t + hitungSaldoPesanan(p.totalRp, 0, p.bayar).kelebihanRp, 0);
+  const saldo = [...perPesanan.values()].reduce((t, p) => t + hitungSaldoPesanan(p.totalRp, 0, p.bayar, p.direfundRp).kelebihanRp, 0);
   await trx
     .insertInto("saldo_pelanggan")
     .values({

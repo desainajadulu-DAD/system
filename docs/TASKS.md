@@ -773,6 +773,8 @@ Kriteria selesai:
 - [ ] KB-K (tahap backend: layar TASK-041, TASK-042a, TASK-042b tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-037
 
+Catatan N62: dikerjakan dua bagian. TASK-038a (server): migrasi 0035 (`alasan_pembalik`, tabel `refund` terkunci), endpoint pembalik, ajukan refund, rincian refund, catat transfer, nota kredit PDF, dan daftar pembayaran, dengan tes U10, R02, refund dua orang, dan kursor. TASK-038b: menyambungkan layar web `/pembayaran` dan Android fitur pembayaran ke API (KB-K). Unggah bukti menyusul di TASK-050.
+
 ### TASK-039: Layar inquiry dan penawaran Android
 Fitur: F-030, F-031
 Tujuan: Ayura membuat inquiry dan penawaran dari HP lalu mengirimnya.

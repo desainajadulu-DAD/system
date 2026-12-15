@@ -30,11 +30,12 @@ import type { OpsiPembayaran } from "./catat";
 type Db = Kysely<Basisdata>;
 type Trx = Transaction<Basisdata>;
 
-interface BarisKunci {
+export interface BarisKunci {
   id: string;
   pesanan_id: string;
   jenis: "PEMBAYARAN" | "DIBALIK";
   metode: "TUNAI" | "QRIS" | "TRANSFER";
+  nominal_rp: string;
   status: "MENUNGGU_VERIFIKASI" | "TERVERIFIKASI" | "DITOLAK";
   dicatat_oleh: string;
   pencatat_peran: string | null;
@@ -42,7 +43,7 @@ interface BarisKunci {
   dibalik: boolean;
 }
 
-interface PesananKunci {
+export interface PesananKunci {
   id: string;
   sumber: string;
   status: StatusPesanan;
@@ -51,14 +52,14 @@ interface PesananKunci {
   perlu_dikerjakan: boolean;
 }
 
-async function kunciPembayaran(trx: Trx, id: string): Promise<{ b: BarisKunci; p: PesananKunci }> {
+export async function kunciPembayaran(trx: Trx, id: string): Promise<{ b: BarisKunci; p: PesananKunci }> {
   // Baca tanpa kunci untuk tahu pesanannya, lalu kunci pesanan dulu baru pembayarannya (urutan N59).
   const awal = await trx.selectFrom("pembayaran").select("pesanan_id").where("id", "=", id).executeTakeFirst();
   if (awal === undefined) throw pembayaranTidakDitemukan();
   const { rows: pesanan } = await sql<PesananKunci>`
     SELECT id, sumber, status, total_rp, dp_syarat_rp, perlu_dikerjakan FROM pesanan WHERE id = ${awal.pesanan_id} FOR UPDATE`.execute(trx);
   const { rows: bayar } = await sql<BarisKunci>`
-    SELECT b.id, b.pesanan_id, b.jenis, b.metode, b.status, b.dicatat_oleh, b.versi,
+    SELECT b.id, b.pesanan_id, b.jenis, b.metode, b.nominal_rp, b.status, b.dicatat_oleh, b.versi,
       (SELECT r.kode FROM peran_pengguna pp JOIN peran r ON r.id = pp.peran_id WHERE pp.pengguna_id = b.dicatat_oleh LIMIT 1) AS pencatat_peran,
       EXISTS (SELECT 1 FROM pembayaran k WHERE k.merujuk_id = b.id AND k.jenis = 'DIBALIK') AS dibalik
     FROM pembayaran b WHERE b.id = ${id} FOR UPDATE OF b`.execute(trx);
