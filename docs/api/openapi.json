@@ -31,6 +31,9 @@
       "name": "kasir-laporan"
     },
     {
+      "name": "kasir-pelunasan"
+    },
+    {
       "name": "audit"
     },
     {
@@ -14456,6 +14459,1386 @@
             }
           }
         ]
+      }
+    },
+    "/api/v1/kasir/pelunasan": {
+      "get": {
+        "operationId": "cariPelunasanKasir",
+        "summary": "Cari pesanan untuk pelunasan di kasir",
+        "tags": [
+          "kasir-pelunasan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesanan yang cocok, paling baru di atas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pesanan": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomor": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "pelanggan": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "INQUIRY",
+                              "PENAWARAN_TERKIRIM",
+                              "MENUNGGU_DP",
+                              "PROSES_DESAIN",
+                              "MENUNGGU_PERSETUJUAN_DESAIN",
+                              "PRODUKSI",
+                              "QC",
+                              "PERBAIKAN",
+                              "MENUNGGU_PELUNASAN",
+                              "SIAP_DISERAHKAN",
+                              "SELESAI",
+                              "DIBATALKAN"
+                            ]
+                          },
+                          "totalRp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "sisaRp": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nomor",
+                          "pelanggan",
+                          "status",
+                          "totalRp",
+                          "sisaRp"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "pesanan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "pesanan": [
+                        {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "MENUNGGU_PELUNASAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 1500000
+                        },
+                        {
+                          "id": "8b2c3d4e-5f60-4b7c-9d8e-0f1a2b3c4d5e",
+                          "nomor": "PSN-2026-0038",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "PRODUKSI",
+                          "totalRp": 750000,
+                          "sisaRp": 375000
+                        }
+                      ]
+                    }
+                  },
+                  "kosong": {
+                    "value": {
+                      "pesanan": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "akses-ditolak": {
+                    "value": {
+                      "kode": "AKSES_DITOLAK",
+                      "pesan": "Peran Anda tidak boleh menerima pembayaran di kasir."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/kasir/pelunasan/{id}": {
+      "get": {
+        "operationId": "tagihanPelunasanKasir",
+        "summary": "Tagihan pesanan untuk pelunasan di kasir",
+        "tags": [
+          "kasir-pelunasan"
+        ],
+        "responses": {
+          "200": {
+            "description": "Tagihan pesanan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tagihan": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "pelanggan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "INQUIRY",
+                                "PENAWARAN_TERKIRIM",
+                                "MENUNGGU_DP",
+                                "PROSES_DESAIN",
+                                "MENUNGGU_PERSETUJUAN_DESAIN",
+                                "PRODUKSI",
+                                "QC",
+                                "PERBAIKAN",
+                                "MENUNGGU_PELUNASAN",
+                                "SIAP_DISERAHKAN",
+                                "SELESAI",
+                                "DIBATALKAN"
+                              ]
+                            },
+                            "totalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "sisaRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "pelanggan",
+                            "status",
+                            "totalRp",
+                            "sisaRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "invoice": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "DP",
+                                  "TERMIN",
+                                  "PELUNASAN"
+                                ]
+                              },
+                              "urutan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "terbayarRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "sisaRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nomor",
+                              "jenis",
+                              "urutan",
+                              "nominalRp",
+                              "terbayarRp",
+                              "sisaRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "ringkasan": {
+                          "type": "object",
+                          "properties": {
+                            "totalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "terverifikasiRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "menungguRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "sisaRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "kelebihanRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "totalRp",
+                            "terverifikasiRp",
+                            "menungguRp",
+                            "sisaRp",
+                            "kelebihanRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "pembayaran": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "metode": {
+                                "type": "string",
+                                "enum": [
+                                  "TUNAI",
+                                  "QRIS",
+                                  "TRANSFER"
+                                ]
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "MENUNGGU_VERIFIKASI",
+                                  "TERVERIFIKASI"
+                                ]
+                              },
+                              "diKasir": {
+                                "type": "boolean"
+                              },
+                              "dicatatPada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "metode",
+                              "nominalRp",
+                              "status",
+                              "diKasir",
+                              "dicatatPada"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "bolehKelebihan": {
+                          "type": "boolean"
+                        },
+                        "bolehBayar": {
+                          "type": "boolean"
+                        },
+                        "alasanTidakBolehBayar": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "serahTerima": {
+                          "type": "object",
+                          "properties": {
+                            "boleh": {
+                              "type": "boolean"
+                            },
+                            "alasan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "boleh",
+                            "alasan"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "invoice",
+                        "ringkasan",
+                        "pembayaran",
+                        "bolehKelebihan",
+                        "bolehBayar",
+                        "alasanTidakBolehBayar",
+                        "serahTerima"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tagihan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tagihan": {
+                        "pesanan": {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "MENUNGGU_PELUNASAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 1500000
+                        },
+                        "invoice": [
+                          {
+                            "id": "2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091",
+                            "nomor": "INV-2026-0011",
+                            "jenis": "PELUNASAN",
+                            "urutan": 2,
+                            "nominalRp": 1500000,
+                            "terbayarRp": 0,
+                            "sisaRp": 1500000
+                          }
+                        ],
+                        "ringkasan": {
+                          "totalRp": 3000000,
+                          "terverifikasiRp": 1500000,
+                          "menungguRp": 0,
+                          "sisaRp": 1500000,
+                          "kelebihanRp": 0
+                        },
+                        "pembayaran": [
+                          {
+                            "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+                            "metode": "TRANSFER",
+                            "nominalRp": 1500000,
+                            "status": "TERVERIFIKASI",
+                            "diKasir": false,
+                            "dicatatPada": "2026-12-02T03:15:00.000Z"
+                          }
+                        ],
+                        "bolehKelebihan": true,
+                        "bolehBayar": true,
+                        "alasanTidakBolehBayar": null,
+                        "serahTerima": {
+                          "boleh": false,
+                          "alasan": "Serah terima terkunci sampai tagihan lunas. Sisa Rp 1.500.000."
+                        }
+                      }
+                    }
+                  },
+                  "lunas": {
+                    "value": {
+                      "tagihan": {
+                        "pesanan": {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "SIAP_DISERAHKAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 0
+                        },
+                        "invoice": [],
+                        "ringkasan": {
+                          "totalRp": 3000000,
+                          "terverifikasiRp": 1500000,
+                          "menungguRp": 1500000,
+                          "sisaRp": 0,
+                          "kelebihanRp": 0
+                        },
+                        "pembayaran": [
+                          {
+                            "id": "3c4d5e6f-7081-4923-8b4c-5d6e7f809102",
+                            "metode": "TUNAI",
+                            "nominalRp": 1500000,
+                            "status": "MENUNGGU_VERIFIKASI",
+                            "diKasir": true,
+                            "dicatatPada": "2026-12-15T04:20:00.000Z"
+                          },
+                          {
+                            "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+                            "metode": "TRANSFER",
+                            "nominalRp": 1500000,
+                            "status": "TERVERIFIKASI",
+                            "diKasir": false,
+                            "dicatatPada": "2026-12-02T03:15:00.000Z"
+                          }
+                        ],
+                        "bolehKelebihan": true,
+                        "bolehBayar": false,
+                        "alasanTidakBolehBayar": "Tagihan pesanan ini sudah lunas.",
+                        "serahTerima": {
+                          "boleh": false,
+                          "alasan": "Pencatatan serah terima belum tersedia di aplikasi."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Pesanan tidak ditemukan atau tidak dibayar lewat kasir."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/kasir/pelunasan/{id}/bayar": {
+      "post": {
+        "operationId": "bayarPelunasanKasir",
+        "summary": "Terima pembayaran pesanan proyek di kasir",
+        "tags": [
+          "kasir-pelunasan"
+        ],
+        "responses": {
+          "201": {
+            "description": "Pembayaran tercatat menunggu verifikasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tagihan": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "pelanggan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "INQUIRY",
+                                "PENAWARAN_TERKIRIM",
+                                "MENUNGGU_DP",
+                                "PROSES_DESAIN",
+                                "MENUNGGU_PERSETUJUAN_DESAIN",
+                                "PRODUKSI",
+                                "QC",
+                                "PERBAIKAN",
+                                "MENUNGGU_PELUNASAN",
+                                "SIAP_DISERAHKAN",
+                                "SELESAI",
+                                "DIBATALKAN"
+                              ]
+                            },
+                            "totalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "sisaRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "pelanggan",
+                            "status",
+                            "totalRp",
+                            "sisaRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "invoice": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nomor": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "jenis": {
+                                "type": "string",
+                                "enum": [
+                                  "DP",
+                                  "TERMIN",
+                                  "PELUNASAN"
+                                ]
+                              },
+                              "urutan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "terbayarRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "sisaRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nomor",
+                              "jenis",
+                              "urutan",
+                              "nominalRp",
+                              "terbayarRp",
+                              "sisaRp"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "ringkasan": {
+                          "type": "object",
+                          "properties": {
+                            "totalRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "terverifikasiRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "menungguRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "sisaRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "kelebihanRp": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "totalRp",
+                            "terverifikasiRp",
+                            "menungguRp",
+                            "sisaRp",
+                            "kelebihanRp"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "pembayaran": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "metode": {
+                                "type": "string",
+                                "enum": [
+                                  "TUNAI",
+                                  "QRIS",
+                                  "TRANSFER"
+                                ]
+                              },
+                              "nominalRp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "MENUNGGU_VERIFIKASI",
+                                  "TERVERIFIKASI"
+                                ]
+                              },
+                              "diKasir": {
+                                "type": "boolean"
+                              },
+                              "dicatatPada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "metode",
+                              "nominalRp",
+                              "status",
+                              "diKasir",
+                              "dicatatPada"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "bolehKelebihan": {
+                          "type": "boolean"
+                        },
+                        "bolehBayar": {
+                          "type": "boolean"
+                        },
+                        "alasanTidakBolehBayar": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "serahTerima": {
+                          "type": "object",
+                          "properties": {
+                            "boleh": {
+                              "type": "boolean"
+                            },
+                            "alasan": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "boleh",
+                            "alasan"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "invoice",
+                        "ringkasan",
+                        "pembayaran",
+                        "bolehKelebihan",
+                        "bolehBayar",
+                        "alasanTidakBolehBayar",
+                        "serahTerima"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "pembayaran": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "metode": {
+                          "type": "string",
+                          "enum": [
+                            "TUNAI",
+                            "QRIS",
+                            "TRANSFER"
+                          ]
+                        },
+                        "nominalRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "diterimaRp": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "kembalianRp": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "const": "MENUNGGU_VERIFIKASI"
+                        },
+                        "kelebihanRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "metode",
+                        "nominalRp",
+                        "diterimaRp",
+                        "kembalianRp",
+                        "status",
+                        "kelebihanRp"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tagihan",
+                    "pembayaran"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tagihan": {
+                        "pesanan": {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "SIAP_DISERAHKAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 0
+                        },
+                        "invoice": [],
+                        "ringkasan": {
+                          "totalRp": 3000000,
+                          "terverifikasiRp": 1500000,
+                          "menungguRp": 1500000,
+                          "sisaRp": 0,
+                          "kelebihanRp": 0
+                        },
+                        "pembayaran": [
+                          {
+                            "id": "3c4d5e6f-7081-4923-8b4c-5d6e7f809102",
+                            "metode": "TUNAI",
+                            "nominalRp": 1500000,
+                            "status": "MENUNGGU_VERIFIKASI",
+                            "diKasir": true,
+                            "dicatatPada": "2026-12-15T04:20:00.000Z"
+                          },
+                          {
+                            "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+                            "metode": "TRANSFER",
+                            "nominalRp": 1500000,
+                            "status": "TERVERIFIKASI",
+                            "diKasir": false,
+                            "dicatatPada": "2026-12-02T03:15:00.000Z"
+                          }
+                        ],
+                        "bolehKelebihan": true,
+                        "bolehBayar": false,
+                        "alasanTidakBolehBayar": "Tagihan pesanan ini sudah lunas.",
+                        "serahTerima": {
+                          "boleh": false,
+                          "alasan": "Pencatatan serah terima belum tersedia di aplikasi."
+                        }
+                      },
+                      "pembayaran": {
+                        "id": "3c4d5e6f-7081-4923-8b4c-5d6e7f809102",
+                        "metode": "TUNAI",
+                        "nominalRp": 1500000,
+                        "diterimaRp": 1600000,
+                        "kembalianRp": 100000,
+                        "status": "MENUNGGU_VERIFIKASI",
+                        "kelebihanRp": 0
+                      }
+                    }
+                  },
+                  "qris": {
+                    "value": {
+                      "tagihan": {
+                        "pesanan": {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "MENUNGGU_PELUNASAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 0
+                        },
+                        "invoice": [],
+                        "ringkasan": {
+                          "totalRp": 3000000,
+                          "terverifikasiRp": 1500000,
+                          "menungguRp": 1500000,
+                          "sisaRp": 0,
+                          "kelebihanRp": 0
+                        },
+                        "pembayaran": [
+                          {
+                            "id": "4d5e6f70-8192-4034-9c5d-6e7f80910213",
+                            "metode": "QRIS",
+                            "nominalRp": 1500000,
+                            "status": "MENUNGGU_VERIFIKASI",
+                            "diKasir": true,
+                            "dicatatPada": "2026-12-15T04:20:00.000Z"
+                          },
+                          {
+                            "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+                            "metode": "TRANSFER",
+                            "nominalRp": 1500000,
+                            "status": "TERVERIFIKASI",
+                            "diKasir": false,
+                            "dicatatPada": "2026-12-02T03:15:00.000Z"
+                          }
+                        ],
+                        "bolehKelebihan": true,
+                        "bolehBayar": false,
+                        "alasanTidakBolehBayar": "Tagihan pesanan ini sudah lunas.",
+                        "serahTerima": {
+                          "boleh": false,
+                          "alasan": "Menunggu verifikasi mutasi QRIS atau transfer Rp 1.500.000."
+                        }
+                      },
+                      "pembayaran": {
+                        "id": "4d5e6f70-8192-4034-9c5d-6e7f80910213",
+                        "metode": "QRIS",
+                        "nominalRp": 1500000,
+                        "diterimaRp": null,
+                        "kembalianRp": null,
+                        "status": "MENUNGGU_VERIFIKASI",
+                        "kelebihanRp": 0
+                      }
+                    }
+                  },
+                  "kelebihan": {
+                    "value": {
+                      "tagihan": {
+                        "pesanan": {
+                          "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                          "nomor": "PSN-2026-0042",
+                          "pelanggan": "Contoh Pelanggan",
+                          "status": "SIAP_DISERAHKAN",
+                          "totalRp": 3000000,
+                          "sisaRp": 0
+                        },
+                        "invoice": [],
+                        "ringkasan": {
+                          "totalRp": 3000000,
+                          "terverifikasiRp": 1500000,
+                          "menungguRp": 1600000,
+                          "sisaRp": 0,
+                          "kelebihanRp": 100000
+                        },
+                        "pembayaran": [
+                          {
+                            "id": "3c4d5e6f-7081-4923-8b4c-5d6e7f809102",
+                            "metode": "TUNAI",
+                            "nominalRp": 1600000,
+                            "status": "MENUNGGU_VERIFIKASI",
+                            "diKasir": true,
+                            "dicatatPada": "2026-12-15T04:20:00.000Z"
+                          },
+                          {
+                            "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+                            "metode": "TRANSFER",
+                            "nominalRp": 1500000,
+                            "status": "TERVERIFIKASI",
+                            "diKasir": false,
+                            "dicatatPada": "2026-12-02T03:15:00.000Z"
+                          }
+                        ],
+                        "bolehKelebihan": true,
+                        "bolehBayar": false,
+                        "alasanTidakBolehBayar": "Tagihan pesanan ini sudah lunas.",
+                        "serahTerima": {
+                          "boleh": false,
+                          "alasan": "Pencatatan serah terima belum tersedia di aplikasi."
+                        }
+                      },
+                      "pembayaran": {
+                        "id": "3c4d5e6f-7081-4923-8b4c-5d6e7f809102",
+                        "metode": "TUNAI",
+                        "nominalRp": 1600000,
+                        "diterimaRp": 1600000,
+                        "kembalianRp": 0,
+                        "status": "MENUNGGU_VERIFIKASI",
+                        "kelebihanRp": 100000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: KASIR_BELUM_DIBUKA, SESI_KASIR_SUDAH_DITUTUP, PESANAN_TIDAK_MENERIMA_PEMBAYARAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "KASIR_BELUM_DIBUKA",
+                        "SESI_KASIR_SUDAH_DITUTUP",
+                        "PESANAN_TIDAK_MENERIMA_PEMBAYARAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "kasir-belum-dibuka": {
+                    "value": {
+                      "kode": "KASIR_BELUM_DIBUKA",
+                      "pesan": "Kasir belum dibuka. Buka kasir dengan saldo awal dulu."
+                    }
+                  },
+                  "tidak-menerima": {
+                    "value": {
+                      "kode": "PESANAN_TIDAK_MENERIMA_PEMBAYARAN",
+                      "pesan": "Tagihan pesanan ini sudah lunas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "sesiId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "metode": {
+                    "type": "string",
+                    "enum": [
+                      "TUNAI",
+                      "QRIS",
+                      "TRANSFER"
+                    ]
+                  },
+                  "nominalRp": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "diterimaRp": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "sesiId",
+                  "metode",
+                  "nominalRp",
+                  "diterimaRp"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "6f708192-0314-4b56-9e7f-809102132435",
+                    "sesiId": "5e6f7081-9203-4a45-8d6e-7f8091021324",
+                    "metode": "TUNAI",
+                    "nominalRp": 1500000,
+                    "diterimaRp": 1600000
+                  }
+                },
+                "permintaan-qris": {
+                  "value": {
+                    "kunciIdempotensi": "70819203-1425-4c67-8f80-910213243546",
+                    "sesiId": "5e6f7081-9203-4a45-8d6e-7f8091021324",
+                    "metode": "QRIS",
+                    "nominalRp": 1500000,
+                    "diterimaRp": null
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/audit": {

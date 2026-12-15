@@ -1,0 +1,54 @@
+{
+  "tagihan": {
+    "pesanan": {
+      "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "nomor": "PSN-2026-0042",
+      "pelanggan": "Contoh Pelanggan",
+      "status": "MENUNGGU_PELUNASAN",
+      "totalRp": 3000000,
+      "sisaRp": 0
+    },
+    "invoice": [],
+    "ringkasan": {
+      "totalRp": 3000000,
+      "terverifikasiRp": 1500000,
+      "menungguRp": 1500000,
+      "sisaRp": 0,
+      "kelebihanRp": 0
+    },
+    "pembayaran": [
+      {
+        "id": "4d5e6f70-8192-4034-9c5d-6e7f80910213",
+        "metode": "QRIS",
+        "nominalRp": 1500000,
+        "status": "MENUNGGU_VERIFIKASI",
+        "diKasir": true,
+        "dicatatPada": "2026-12-15T04:20:00.000Z"
+      },
+      {
+        "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+        "metode": "TRANSFER",
+        "nominalRp": 1500000,
+        "status": "TERVERIFIKASI",
+        "diKasir": false,
+        "dicatatPada": "2026-12-02T03:15:00.000Z"
+      }
+    ],
+    "bolehKelebihan": true,
+    "bolehBayar": false,
+    "alasanTidakBolehBayar": "Tagihan pesanan ini sudah lunas.",
+    "serahTerima": {
+      "boleh": false,
+      "alasan": "Menunggu verifikasi mutasi QRIS atau transfer Rp 1.500.000."
+    }
+  },
+  "pembayaran": {
+    "id": "4d5e6f70-8192-4034-9c5d-6e7f80910213",
+    "metode": "QRIS",
+    "nominalRp": 1500000,
+    "diterimaRp": null,
+    "kembalianRp": null,
+    "status": "MENUNGGU_VERIFIKASI",
+    "kelebihanRp": 0
+  }
+}

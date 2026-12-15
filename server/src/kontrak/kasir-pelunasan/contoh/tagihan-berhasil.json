@@ -1,0 +1,47 @@
+{
+  "tagihan": {
+    "pesanan": {
+      "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "nomor": "PSN-2026-0042",
+      "pelanggan": "Contoh Pelanggan",
+      "status": "MENUNGGU_PELUNASAN",
+      "totalRp": 3000000,
+      "sisaRp": 1500000
+    },
+    "invoice": [
+      {
+        "id": "2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091",
+        "nomor": "INV-2026-0011",
+        "jenis": "PELUNASAN",
+        "urutan": 2,
+        "nominalRp": 1500000,
+        "terbayarRp": 0,
+        "sisaRp": 1500000
+      }
+    ],
+    "ringkasan": {
+      "totalRp": 3000000,
+      "terverifikasiRp": 1500000,
+      "menungguRp": 0,
+      "sisaRp": 1500000,
+      "kelebihanRp": 0
+    },
+    "pembayaran": [
+      {
+        "id": "1a2b3c4d-5e6f-4701-8a2b-3c4d5e6f7081",
+        "metode": "TRANSFER",
+        "nominalRp": 1500000,
+        "status": "TERVERIFIKASI",
+        "diKasir": false,
+        "dicatatPada": "2026-12-02T03:15:00.000Z"
+      }
+    ],
+    "bolehKelebihan": true,
+    "bolehBayar": true,
+    "alasanTidakBolehBayar": null,
+    "serahTerima": {
+      "boleh": false,
+      "alasan": "Serah terima terkunci sampai tagihan lunas. Sisa Rp 1.500.000."
+    }
+  }
+}

@@ -693,6 +693,95 @@
         }
       ]
     },
+    "kasir-pelunasan": {
+      "cariPelunasanKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir-pelunasan/cari-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-pelunasan/cari-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-pelunasan/cari-kosong.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "kasir-pelunasan/akses-ditolak.json"
+        }
+      ],
+      "tagihanPelunasanKasir": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-pelunasan/tagihan-berhasil.json"
+        },
+        {
+          "nama": "lunas",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "kasir-pelunasan/tagihan-lunas.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "kasir-pelunasan/tagihan-tidak-ditemukan.json"
+        }
+      ],
+      "bayarPelunasanKasir": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "kasir-pelunasan/bayar-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir-pelunasan/bayar-berhasil.json"
+        },
+        {
+          "nama": "permintaan-qris",
+          "jenis": "permintaan",
+          "berkas": "kasir-pelunasan/bayar-permintaan-qris.json"
+        },
+        {
+          "nama": "qris",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir-pelunasan/bayar-qris.json"
+        },
+        {
+          "nama": "kelebihan",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "kasir-pelunasan/bayar-kelebihan.json"
+        },
+        {
+          "nama": "kasir-belum-dibuka",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir-pelunasan/bayar-kasir-belum-dibuka.json"
+        },
+        {
+          "nama": "tidak-menerima",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "kasir-pelunasan/bayar-tidak-menerima.json"
+        }
+      ]
+    },
     "audit": {
       "cariAudit": [
         {
