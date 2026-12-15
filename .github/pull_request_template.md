@@ -13,6 +13,8 @@
 ### Frontend
 - [ ] Kontrak API dan data contoh ditulis atau diperbarui di `server/src/kontrak/`
 - [ ] Layar memakai data contoh dengan bentuk sama persis dengan kontrak
+- [ ] Rancangan Stitch dibuat dulu dan disimpan di `docs/desain/stitch/TASK-XXX.md` (N46)
+- [ ] Layar sama dengan rancangan Stitch; gambar perbandingan berdampingan terlampir (`docs/desain/stitch/TASK-XXX/banding-*.webp`) dan setiap penyimpangan dicatat beserta alasannya (N68)
 - [ ] 8 keadaan komponen, aturan tombol kembali, warna dan huruf sesuai `docs/desain/`
 - [ ] Tangkapan layar HP dan tablet terlampir untuk ditinjau Owner
 

@@ -1,7 +1,7 @@
 import type { TipeBerkasDb } from "@/db/skema";
 
 /**
- * Deteksi jenis berkas dari isinya (TASK-050; NFR-03; keputusan N68). Tipe dari kepala `Content-Type` dan nama berkas
+ * Deteksi jenis berkas dari isinya (TASK-050; NFR-03; keputusan N69). Tipe dari kepala `Content-Type` dan nama berkas
  * tidak dipercaya: server membaca tanda tangan biner di awal berkas, lalu memastikan ekstensi nama berkas cocok.
  * Hanya gambar dan PDF yang bisa dipratinjau di HP yang diterima; skrip, HTML, SVG, arsip, dan program selalu ditolak.
  */

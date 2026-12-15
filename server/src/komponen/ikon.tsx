@@ -114,6 +114,20 @@ const BENTUK = {
     </>
   ),
   centang: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  kirim: <path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7.5v.5" />
+    </>
+  ),
+  jam: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  riwayat: <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4l3 2" />,
   galat: (
     <>
       <circle cx="12" cy="12" r="9" />

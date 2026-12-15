@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
- * URL unduh bertanda tangan berumur pendek (TASK-050; keputusan N68).
+ * URL unduh bertanda tangan berumur pendek (TASK-050; keputusan N69).
  *
  * Token `idBerkas.kedaluwarsa.tanda` dengan tanda HMAC-SHA256 atas `idBerkas.kedaluwarsa`. Kunci dari `KUNCI_URL_BERKAS`
  * (32 byte, base64). Tanpa kunci itu server memakai kunci acak per proses: URL lama tidak berlaku setelah server

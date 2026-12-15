@@ -14,7 +14,7 @@ import contohUnggahTerlaluBesar from "./contoh/unggah-terlalu-besar.json";
 import contohUnggahPenuh from "./contoh/unggah-penuh.json";
 
 /**
- * Kontrak penyimpanan berkas dan unggah file asli pelanggan (TASK-050; F-050; DSN-01; keputusan N68).
+ * Kontrak penyimpanan berkas dan unggah file asli pelanggan (TASK-050; F-050; DSN-01; keputusan N69).
  *
  * - Pelanggan mengunggah file asli lewat tautan berkode acak `/u/{kode}` tanpa akun. Satu tautan aktif per pesanan;
  *   membuat tautan baru mencabut yang lama. Tautan berhenti menerima berkas saat pesanan selesai atau batal, atau saat

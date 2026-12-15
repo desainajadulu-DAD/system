@@ -20,7 +20,7 @@ import { PERAN_PENJAWAB_KLARIFIKASI, ALASAN_BUKAN_PENJAWAB } from "./aturan";
 import { bacaBarisSpk, detailSpk, pastikanTerlihat } from "./baca";
 
 /**
- * Tindakan pelaksana atas SPK (TASK-052; kontrak `spk`; SPK-04, SPK-06; keputusan N64 dan N69).
+ * Tindakan pelaksana atas SPK (TASK-052; kontrak `spk`; SPK-04, SPK-06; keputusan N64 dan N70).
  *
  * - Hak: `SPK KELOLA` dan jalur SPK terlihat oleh peran pelaku. Manager hanya melihat.
  * - Tahap dikerjakan berurutan; tahap terakhir selesai menutup SPK dan memindahkan pekerjaan ke QC di transaksi yang

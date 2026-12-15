@@ -18,6 +18,7 @@ object Rute {
     const val DETAIL_PESANAN = "pesanan/{$ARG_ID_PESANAN}"
     const val UBAH_CATATAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/ubah-catatan"
     const val PEMBATALAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/pembatalan"
+    const val PERUBAHAN_ORDER = "pesanan/{$ARG_ID_PESANAN}/perubahan"
 
     // Pembayaran pesanan (TASK-041): ringkasan, catat, refund, dan rinciannya tetap di graf Pesanan.
     const val KEUANGAN_PESANAN = "pesanan/{$ARG_ID_PESANAN}/pembayaran"
@@ -75,6 +76,8 @@ object Rute {
     fun ubahCatatanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/ubah-catatan"
 
     fun pembatalanPesanan(id: String): String = "pesanan/${Uri.encode(id)}/pembatalan"
+
+    fun perubahanOrder(id: String): String = "pesanan/${Uri.encode(id)}/perubahan"
 
     /** Layar void kasir; [sesiId] `null` = hanya persetujuan (TASK-117). */
     fun voidKasir(sesiId: String?): String = if (sesiId ==

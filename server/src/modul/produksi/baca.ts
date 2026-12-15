@@ -15,7 +15,7 @@ import { tanggalWib, waktuWib } from "@/umum/waktu";
 import { bacaKursor, buatKursor, jalurUntukPeran, spkTerlambat, susunTindakanSpk, tabUntukPeran, type JalurSpk } from "./aturan";
 
 /**
- * Baca SPK untuk pelaksana produksi (TASK-052; kontrak `spk`; SPK-02, SPK-03; keputusan N64 dan N69).
+ * Baca SPK untuk pelaksana produksi (TASK-052; kontrak `spk`; SPK-02, SPK-03; keputusan N64 dan N70).
  *
  * - Tidak ada data uang di sini: pelaksana tidak melihat harga atau pembayaran (PRD bagian 2).
  * - Jalur yang terlihat mengikuti peran: Desainer hanya Jalur Cetak, Kepala produksi dan Produksi hanya Jalur Proyek.

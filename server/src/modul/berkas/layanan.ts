@@ -11,7 +11,7 @@ import { buatKunciSimpan, penyimpananBerkas, type PenyimpananBerkas } from "./pe
 import { buatUrlUnduh } from "./tanda";
 
 /**
- * Layanan penyimpanan berkas (TASK-050; F-050; keputusan N68).
+ * Layanan penyimpanan berkas (TASK-050; F-050; keputusan N69).
  *
  * - Batas jumlah, ukuran, dan jenis diambil dari pengaturan toko bagian Unggahan. Ukuran yang belum diatur Owner
  *   memakai batas teknis 20 MB; nilai pengaturan tidak pernah bisa melewati batas tertinggi 50 MB di kontrak toko.

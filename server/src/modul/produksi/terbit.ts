@@ -5,7 +5,7 @@ import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { TAHAP_BAWAAN, type JalurSpk } from "./aturan";
 
 /**
- * Penerbitan SPK (TASK-052; SPK-01, SPK-02; keputusan N69).
+ * Penerbitan SPK (TASK-052; SPK-01, SPK-02; keputusan N70).
  *
  * SPK terbit otomatis di transaksi yang sama dengan tindakan pesanan `MULAI_PRODUKSI`. Tindakan itu hanya sah dari
  * `MENUNGGU_PERSETUJUAN_DESAIN` (desain disetujui) atau `MENUNGGU_DP` (file final dari pelanggan) dan ditolak bila DP

@@ -1,14 +1,14 @@
 import type { KodeTindakanSpk, StatusSpk, TabAntreanSpk } from "@/kontrak/spk/kontrak";
 
 /**
- * Aturan murni SPK dan antrean produksi (TASK-052; SPK-02 sampai SPK-06; keputusan N64 dan N69). Tanpa basis data.
+ * Aturan murni SPK dan antrean produksi (TASK-052; SPK-02 sampai SPK-06; keputusan N64 dan N70). Tanpa basis data.
  */
 
 export type JalurSpk = "CETAK" | "PROYEK";
 
 /**
  * Tahap kerja bawaan saat SPK terbit. Nama tahap bukan angka bisnis; daftar ini bisa disetel per produk nanti
- * (keputusan N69). Tahap selalu berurutan dan tahap terakhir selesai berarti produksi selesai (masuk QC). Pemasangan
+ * (keputusan N70). Tahap selalu berurutan dan tahap terakhir selesai berarti produksi selesai (masuk QC). Pemasangan
  * Jalur Proyek dicatat di serah terima (cara Instalasi, N66), bukan di tahap SPK.
  */
 export const TAHAP_BAWAAN: Readonly<Record<JalurSpk, readonly string[]>> = {

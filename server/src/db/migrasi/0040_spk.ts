@@ -1,7 +1,7 @@
 import { sql, type Kysely } from "kysely";
 
 /**
- * SPK dan antrean produksi (TASK-052; F-052; SPK-01 sampai SPK-04, SPK-06; keputusan N69).
+ * SPK dan antrean produksi (TASK-052; F-052; SPK-01 sampai SPK-04, SPK-06; keputusan N70).
  *
  * - `spk`: satu SPK per pekerjaan (Cetak atau Proyek). Terbit otomatis di transaksi yang sama dengan tindakan pesanan
  *   `MULAI_PRODUKSI`, yang sudah ditolak bila DP belum terverifikasi (SPK-01, U06). Nomor `SPK-tahun-urut` dari

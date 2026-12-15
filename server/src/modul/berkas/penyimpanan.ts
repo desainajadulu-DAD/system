@@ -2,7 +2,7 @@ import { link, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
 /**
- * Penyimpanan isi berkas (TASK-050; keputusan N68). Basis data hanya menyimpan metadata dan `kunci_simpan`; isi
+ * Penyimpanan isi berkas (TASK-050; keputusan N69). Basis data hanya menyimpan metadata dan `kunci_simpan`; isi
  * berkas ada di sini. Implementasi sekarang disk lokal di VPS; penyimpanan S3-compatible cukup memenuhi antarmuka yang
  * sama tanpa mengubah pemanggil.
  */

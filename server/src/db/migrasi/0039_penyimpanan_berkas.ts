@@ -1,7 +1,7 @@
 import { sql, type Kysely } from "kysely";
 
 /**
- * Penyimpanan berkas dan tautan unggah file pelanggan (TASK-050; F-050; DSN-01; keputusan N68).
+ * Penyimpanan berkas dan tautan unggah file pelanggan (TASK-050; F-050; DSN-01; keputusan N69).
  *
  * - `berkas`: satu baris per berkas yang tersimpan di penyimpanan berkas (disk lokal sekarang, bisa diganti
  *   penyimpanan S3-compatible). Basis data menyimpan metadata: pemilik objek, jenis, nama asli, tipe hasil deteksi isi,

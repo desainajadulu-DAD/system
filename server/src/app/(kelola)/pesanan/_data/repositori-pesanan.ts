@@ -18,11 +18,13 @@ import {
   type RingkasPesanan,
 } from "@/kontrak/pesanan/kontrak";
 import type { ResponsPembatalan } from "@/kontrak/pembatalan-pesanan/kontrak";
+import type { ResponsPerubahanOrder } from "@/kontrak/perubahan-order/kontrak";
 import type { KodeModul } from "@/modul/akses/izin";
 import { ATURAN_TINDAKAN, alasanTertahan, bolehPeran, statusGabungan, susunTindakan } from "@/modul/pesanan/mesin-status";
 import type { PeranInternal } from "../../_umum/menu-peran";
 import type { Pelaku } from "../../_umum/peran-contoh";
 import { buatPembatalanContoh } from "./pembatalan-contoh";
+import { buatPerubahanContoh } from "./perubahan-contoh";
 import { buatRepositoriPesananServer } from "./repositori-pesanan-server";
 
 /**
@@ -40,6 +42,10 @@ export interface RepositoriPesanan {
   pratinjauPembatalan(pelaku: Pelaku, id: string): Promise<HasilApi<ResponsPembatalan>>;
   ajukanPembatalan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPembatalan>>;
   jalankanPembatalan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPembatalan>>;
+  /** Permintaan perubahan order (TASK-043b; PSN-06; N67): baca, catat, dan tindakan langkah demi langkah. */
+  bacaPerubahan(pelaku: Pelaku, id: string): Promise<HasilApi<ResponsPerubahanOrder>>;
+  catatPerubahan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPerubahanOrder>>;
+  tindakanPerubahan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPerubahanOrder>>;
 }
 
 /** Matriks hak migrasi 0005 yang menyangkut pesanan, untuk sumber data contoh. Server membaca tabel `hak_akses`. */
@@ -216,11 +222,30 @@ function buatRepositoriContoh(): Sinkron<RepositoriPesanan> {
   };
 
   const pembatalan = buatPembatalanContoh({ cari, simpan, bolehKelola: (pelaku) => KELOLA[pelaku.peran].includes("PSN") });
+  const perubahan = buatPerubahanContoh({
+    cari,
+    simpan,
+    hak: (pelaku, p) => {
+      const kelola = KELOLA[pelaku.peran];
+      const jalur = new Set(p.pekerjaan.map((k) => k.jalur));
+      const bolehKelola = kelola.includes("PSN");
+      return {
+        lihat: LIHAT_PESANAN.has(pelaku.peran),
+        lihatUang: LIHAT_UANG.has(pelaku.peran),
+        kelola: bolehKelola,
+        menilai: bolehKelola || (kelola.includes("DSN") && jalur.has("CETAK")) || (kelola.includes("SPK") && jalur.has("PROYEK")),
+        owner: pelaku.peran === "OWNER",
+      };
+    },
+  });
 
   return {
     pratinjauPembatalan: (pelaku, id) => pembatalan.pratinjau(pelaku, id),
     ajukanPembatalan: (pelaku, id, isi) => pembatalan.ajukan(pelaku, id, isi),
     jalankanPembatalan: (pelaku, id, isi) => pembatalan.jalankan(pelaku, id, isi),
+    bacaPerubahan: (pelaku, id) => perubahan.baca(pelaku, id),
+    catatPerubahan: (pelaku, id, isi) => perubahan.catat(pelaku, id, isi),
+    tindakanPerubahan: (pelaku, id, isi) => perubahan.tindakan(pelaku, id, isi),
 
     daftar(pelaku, kueri) {
       if (!LIHAT_PESANAN.has(pelaku.peran)) return gagal("AKSES_DITOLAK");
