@@ -125,7 +125,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g2.md`) |
 | 55a | TASK-049a | Id penawaran di respons API (temuan T-G2-01) | G2 · Uji dan deploy G2 | Backend | [ ] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
-| 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
+| 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [x] menunggu angka batas unggah dari Owner (N69) |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
@@ -922,15 +922,16 @@ Bergantung pada: TASK-049
 Fitur: F-050
 Tujuan: File asli pelanggan dan foto kerja tersimpan aman.
 Skill: Kerja Bertahap, Vercel React Best Practices, PostgreSQL Table Design, Database Migrations
-Berkas/area: `server/src/modul/berkas`
+Berkas/area: `server/src/modul/berkas`, `server/src/modul/tautan/unggah.ts`, `server/src/app/(tautan)/u/[kode]`, migrasi 0039
 Langkah:
 1. Antarmuka `PenyimpananBerkas` dengan implementasi disk lokal (bisa diganti penyimpanan S3-compatible nanti).
 2. Tabel `berkas` (pemilik objek, jenis, ukuran, hash); periksa jenis dan ukuran (batas dari pengaturan).
 3. Halaman unggah di tautan pelanggan; unduh lewat URL bertanda tangan berumur pendek.
 Kriteria selesai:
-- [ ] Jenis file berbahaya dan ukuran berlebih ditolak
-- [ ] File tidak bisa diakses tanpa hak atau tautan yang sah
-- [ ] KB-S, KB-D, KB-G
+- [x] Jenis file berbahaya dan ukuran berlebih ditolak
+- [x] File tidak bisa diakses tanpa hak atau tautan yang sah
+- [x] KB-S, KB-D, KB-G
+Catatan N69: jenis berkas ditentukan dari isinya; batas dari pengaturan toko bagian Unggahan (20 MB teknis selama Owner belum mengatur); tautan `/u/{kode}` satu aktif per pesanan; staf membuka berkas dengan hak DSN LIHAT, pelanggan lewat URL bertanda tangan 5 menit. Desain Stitch: `docs/desain/stitch/TASK-050.md`.
 Bergantung pada: TASK-055
 
 ### TASK-051: Desain berversi dan jatah revisi

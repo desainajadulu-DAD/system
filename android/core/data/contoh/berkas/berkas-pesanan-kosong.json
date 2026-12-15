@@ -1,0 +1,15 @@
+{
+  "berkas": [],
+  "tautanUnggah": null,
+  "batas": {
+    "ukuranMaksimalByte": 20000000,
+    "jumlahMaksimal": 5,
+    "tipeDiizinkan": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf"
+    ]
+  },
+  "bolehBuatTautan": true
+}

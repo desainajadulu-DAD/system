@@ -1873,6 +1873,82 @@
         }
       ]
     },
+    "berkas": {
+      "bacaUnggahPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "berkas/unggah-baca-berhasil.json"
+        },
+        {
+          "nama": "ditutup",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "berkas/unggah-baca-ditutup.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "berkas/unggah-tidak-ditemukan.json"
+        }
+      ],
+      "unggahBerkasPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "berkas/unggah-berhasil.json"
+        },
+        {
+          "nama": "tidak-didukung",
+          "jenis": "galat",
+          "status": 415,
+          "berkas": "berkas/unggah-tidak-didukung.json"
+        },
+        {
+          "nama": "terlalu-besar",
+          "jenis": "galat",
+          "status": 413,
+          "berkas": "berkas/unggah-terlalu-besar.json"
+        },
+        {
+          "nama": "penuh",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "berkas/unggah-penuh.json"
+        }
+      ],
+      "berkasPesanan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "berkas/berkas-pesanan-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "berkas/berkas-pesanan-kosong.json"
+        }
+      ],
+      "tautanUnggahBaru": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "berkas/tautan-baru-berhasil.json"
+        },
+        {
+          "nama": "ditutup",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "berkas/tautan-baru-ditutup.json"
+        }
+      ]
+    },
     "pesanan": {
       "daftarPesanan": [
         {

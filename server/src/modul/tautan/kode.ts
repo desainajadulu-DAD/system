@@ -57,10 +57,10 @@ export function dekripsiKode(kunci: Buffer, data: Buffer): string | null {
   }
 }
 
-/** Alamat situs publik untuk tautan pelanggan. */
-export function alamatTautan(kode: string): string {
+/** Alamat situs publik untuk tautan pelanggan: `/p/` penawaran, `/u/` unggah berkas (TASK-050). */
+export function alamatTautan(kode: string, awalan: "p" | "u" = "p"): string {
   const dasar = (process.env.ALAMAT_SITUS_PUBLIK ?? "https://desainajadulu.com").replace(/\/+$/, "");
-  return `${dasar}/p/${kode}`;
+  return `${dasar}/${awalan}/${kode}`;
 }
 
 export interface TautanAktif {
