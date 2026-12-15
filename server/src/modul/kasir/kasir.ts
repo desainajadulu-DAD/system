@@ -615,7 +615,14 @@ export async function verifikasiTutupKasir(
       .execute();
     const tunai = await trx
       .updateTable("pembayaran")
-      .set((eb) => ({ status: "TERVERIFIKASI", diverifikasi_oleh: pelaku.id, diverifikasi_pada: sekarang, diubah_pada: sekarang, versi: eb("versi", "+", 1) }))
+      .set((eb) => ({
+        status: "TERVERIFIKASI",
+        diverifikasi_oleh: pelaku.id,
+        diverifikasi_pada: sekarang,
+        sumber_verifikasi: "TUTUP_KASIR",
+        diubah_pada: sekarang,
+        versi: eb("versi", "+", 1),
+      }))
       .where("sesi_kasir_id", "=", sesi.id)
       .where("metode", "=", "TUNAI")
       .where("status", "=", "MENUNGGU_VERIFIKASI")

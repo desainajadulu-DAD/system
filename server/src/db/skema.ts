@@ -507,6 +507,10 @@ export interface TabelPembayaran {
   catatan: ColumnType<string | null, string | null | undefined, never>;
   jumlah_bukti_direncanakan: ColumnType<number, number | undefined, never>;
   dana_id: ColumnType<string | null, string | null | undefined, never>;
+  /** Kolom TASK-037 (migrasi 0034): data keputusan verifikasi dan kuitansi; terkunci setelah diputuskan. */
+  sumber_verifikasi: ColumnType<"MUTASI_REKENING" | "TUTUP_KASIR" | null, "MUTASI_REKENING" | "TUTUP_KASIR" | null | undefined>;
+  alasan_tolak: ColumnType<string | null, string | null | undefined>;
+  nomor_kuitansi: ColumnType<string | null, string | null | undefined>;
 }
 
 export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";

@@ -14,7 +14,7 @@ import {
 import { catatAudit } from "@/modul/audit/layanan";
 import { denganIdempotensi } from "@/modul/idempotensi/layanan";
 import { alokasikanPesanan } from "@/modul/keuangan/pembayaran/alokasi";
-import { statusGabungan } from "@/modul/pesanan/mesin-status";
+import { pindahkanPekerjaanOtomatis } from "@/modul/pesanan/pindah-otomatis";
 import { buatGalat, validasi } from "@/umum/galat";
 import { tanggalWib, waktuWib } from "@/umum/waktu";
 import { kunciSesi } from "./kasir";
@@ -231,50 +231,9 @@ export async function bacaTagihanPelunasan(db: Db, pesananId: string): Promise<{
 
 /**
  * Pindahkan pekerjaan `MENUNGGU_PELUNASAN` ke `SIAP_DISERAHKAN` setelah tunai di kasir melunasi tagihan (N39, N60).
- * Mengembalikan status pesanan sesudahnya.
  */
-async function siapkanSerahTerima(trx: Trx, p: { id: string; status: StatusPesanan }, pelakuId: string, sekarang: Date): Promise<StatusPesanan> {
-  const semua = await trx.selectFrom("pekerjaan").select(["id", "status"]).where("pesanan_id", "=", p.id).orderBy("jalur").forUpdate().execute();
-  const dipindah = semua.filter((k) => k.status === "MENUNGGU_PELUNASAN");
-  if (dipindah.length === 0) return p.status;
-  await trx
-    .updateTable("pekerjaan")
-    .set((eb) => ({ status: "SIAP_DISERAHKAN", diubah_pada: sekarang, diubah_oleh: pelakuId, versi: eb("versi", "+", 1) }))
-    .where(
-      "id",
-      "in",
-      dipindah.map((k) => k.id),
-    )
-    .execute();
-  await trx
-    .insertInto("riwayat_status_pesanan")
-    .values(
-      dipindah.map((k) => ({
-        pesanan_id: p.id,
-        pekerjaan_id: k.id,
-        dari_status: "MENUNGGU_PELUNASAN",
-        ke_status: "SIAP_DISERAHKAN",
-        tindakan: "LUNAS_DI_KASIR",
-        oleh: pelakuId,
-        pada: sekarang,
-      })),
-    )
-    .execute();
-  const statusBaru = statusGabungan(semua.map((k) => (k.status === "MENUNGGU_PELUNASAN" ? "SIAP_DISERAHKAN" : (k.status as StatusPesanan))));
-  if (statusBaru !== p.status) {
-    await trx
-      .updateTable("pesanan")
-      .set((eb) => ({ status: statusBaru, diubah_pada: sekarang, diubah_oleh: pelakuId, versi: eb("versi", "+", 1) }))
-      .where("id", "=", p.id)
-      .execute();
-    if (semua.length > 1) {
-      await trx
-        .insertInto("riwayat_status_pesanan")
-        .values({ pesanan_id: p.id, dari_status: p.status, ke_status: statusBaru, tindakan: "LUNAS_DI_KASIR", oleh: pelakuId, pada: sekarang })
-        .execute();
-    }
-  }
-  return statusBaru;
+function siapkanSerahTerima(trx: Trx, p: { id: string; status: StatusPesanan }, pelakuId: string, sekarang: Date): Promise<StatusPesanan> {
+  return pindahkanPekerjaanOtomatis(trx, p, new Map([["MENUNGGU_PELUNASAN", "SIAP_DISERAHKAN"]]), "LUNAS_DI_KASIR", pelakuId, sekarang);
 }
 
 /** POST /api/v1/kasir/pelunasan/{id}/bayar */
