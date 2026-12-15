@@ -243,6 +243,30 @@ function ringkasAudit(nomor: string, nomorVersi: number, hitung: HasilHitung, is
   };
 }
 
+/**
+ * Penawaran yang sudah menjadi pesanan hanya berubah lewat permintaan perubahan order (TASK-043b, N67): versi baru
+ * dibuat dari halaman pesanan, dan draf hanya boleh dikirim bila menjadi revisi permintaan yang masih terbuka.
+ */
+async function pastikanRevisiLewatPerubahan(trx: Transaction<Basisdata>, penawaranId: string, versiDikirim: string | null): Promise<void> {
+  const pesanan = await trx.selectFrom("pesanan").select(["id", "nomor"]).where("penawaran_id", "=", penawaranId).executeTakeFirst();
+  if (pesanan === undefined) return;
+  if (versiDikirim !== null) {
+    const terbuka = await trx
+      .selectFrom("perubahan_order")
+      .select("id")
+      .where("pesanan_id", "=", pesanan.id)
+      .where("versi_revisi_id", "=", versiDikirim)
+      .where("diterapkan_pada", "is", null)
+      .where("dibatalkan_pada", "is", null)
+      .executeTakeFirst();
+    if (terbuka !== undefined) return;
+  }
+  throw buatGalat(
+    "VALIDASI_GAGAL",
+    `Penawaran ini sudah menjadi pesanan ${pesanan.nomor}. Ubah lewat permintaan perubahan order di halaman pesanan.`,
+  );
+}
+
 /** Kunci versi beserta kepalanya. */
 async function kunciVersi(trx: Transaction<Basisdata>, id: string) {
   if (!POLA_UUID.test(id)) throw tidakDitemukan();
@@ -413,6 +437,7 @@ export async function kirimPenawaran(
   await denganTransaksi(db, async (trx) => {
     const v = await kunciVersi(trx, id);
     if (v.status === "TERKIRIM") return;
+    await pastikanRevisiLewatPerubahan(trx, v.penawaran_id, id);
     const { penawaran } = await bacaPenawaran(trx, id, sekarang);
     const alasan = alasanTidakBisaDikirim(penawaran.status, penawaran.persetujuan, penawaran.berlakuSampai, tanggalWib(sekarang));
     if (v.persetujuan_diskon_id !== null) {
@@ -451,6 +476,91 @@ export async function kirimPenawaran(
   return sisipkanTautanBaru(await bacaPenawaran(db, id, sekarang), tautanBaru);
 }
 
+/**
+ * Salin isi versi `asalId` (kolom isi, baris, biaya, termin) ke versi DRAF: baris baru bernomor `nomorVersi`, atau
+ * draf yang sudah ada (`drafId`, dipakai perubahan order agar draf yatim dari permintaan yang dibatalkan terpakai lagi).
+ * Diskon dan persetujuan diskonnya ikut tersalin selama nominalnya sama.
+ */
+export async function salinIsiVersi(
+  trx: Transaction<Basisdata>,
+  asalId: string,
+  tujuan: { penawaranId: string; nomorVersi: number } | { drafId: string },
+  pelakuId: string,
+  sekarang: Date,
+): Promise<string> {
+  const { penawaran: asal } = await bacaPenawaran(trx, asalId, sekarang);
+  const kolom = await trx.selectFrom("versi_penawaran").selectAll().where("id", "=", asalId).executeTakeFirstOrThrow();
+  const isiKolom = {
+    subtotal_rp: Number(kolom.subtotal_rp),
+    diskon_jenis: kolom.diskon_jenis,
+    diskon_bp: kolom.diskon_bp,
+    diskon_rp: kolom.diskon_rp === null ? null : Number(kolom.diskon_rp),
+    diskon_alasan: kolom.diskon_alasan,
+    total_rp: Number(kolom.total_rp),
+    berlaku_sampai: asal.berlakuSampai,
+    estimasi_pengerjaan: kolom.estimasi_pengerjaan,
+    jatah_revisi: kolom.jatah_revisi,
+    pengecualian: kolom.pengecualian,
+    garansi: kolom.garansi,
+    ketentuan_pembatalan: kolom.ketentuan_pembatalan,
+    catatan: kolom.catatan,
+    // Persetujuan diskon berlaku untuk penawaran ini selama nominalnya sama (rujukan ke kepala penawaran).
+    persetujuan_diskon_id: kolom.persetujuan_diskon_id,
+    diubah_pada: sekarang,
+    diubah_oleh: pelakuId,
+  };
+  let tujuanId: string;
+  if ("drafId" in tujuan) {
+    await trx
+      .updateTable("versi_penawaran")
+      .set((eb) => ({ ...isiKolom, versi: eb("versi", "+", 1) }))
+      .where("id", "=", tujuan.drafId)
+      .where("status", "=", "DRAF")
+      .executeTakeFirstOrThrow();
+    tujuanId = tujuan.drafId;
+  } else {
+    ({ id: tujuanId } = await trx
+      .insertInto("versi_penawaran")
+      .values({ ...isiKolom, penawaran_id: tujuan.penawaranId, nomor_versi: tujuan.nomorVersi, dibuat_pada: sekarang, dibuat_oleh: pelakuId })
+      .returning("id")
+      .executeTakeFirstOrThrow());
+  }
+  const isi: IsiPenawaran = {
+    baris: asal.baris.map((b) => ({
+      itemInquiryId: b.itemInquiryId,
+      jalur: b.jalur,
+      kodeProduk: b.kodeProduk,
+      idVarian: b.idVarian,
+      deskripsi: b.deskripsi,
+      spesifikasi: b.spesifikasi,
+      ukuran: b.ukuran,
+      jumlah: b.jumlah,
+      satuan: b.satuan,
+      hargaSatuanRp: b.hargaSatuanRp,
+      sumberHarga: b.sumberHarga,
+    })),
+    biayaTambahan: asal.biayaTambahan,
+    diskon: null,
+    termin: asal.termin.map((t) => ({ nama: t.nama, persenBp: t.persenBp, syarat: t.syarat, wajibFotoBukti: t.wajibFotoBukti })),
+    berlakuSampai: asal.berlakuSampai,
+    ketentuan: asal.ketentuan,
+    catatan: asal.catatan,
+  };
+  const varian = new Map(
+    (
+      await trx.selectFrom("item_penawaran").select(["kode_varian", "varian_produk_id"]).where("versi_penawaran_id", "=", asalId).execute()
+    ).flatMap((b) => (b.kode_varian === null || b.varian_produk_id === null ? [] : [[b.kode_varian, b.varian_produk_id] as const])),
+  );
+  const hitung: HasilHitung = {
+    subtotalRp: asal.subtotalRp,
+    diskonRp: asal.diskon?.nominalRp ?? 0,
+    totalRp: asal.totalRp,
+    terminRp: asal.termin.map((t) => t.nominalRp),
+  };
+  await tulisIsi(trx, tujuanId, isi, hitung, varian, pelakuId, sekarang);
+  return tujuanId;
+}
+
 /** POST /api/v1/penawaran/{id}/versi-baru: salin versi terakhir yang sudah terkirim menjadi versi DRAF berikutnya. */
 export async function versiBaruPenawaran(
   db: Kysely<Basisdata>,
@@ -474,69 +584,10 @@ export async function versiBaruPenawaran(
       if (terakhir.id !== v.id) throw buatGalat("VALIDASI_GAGAL", `Buat versi baru dari versi terakhir (versi ${String(terakhir.nomor_versi)}).`);
       if (v.status === "DRAF") throw buatGalat("VALIDASI_GAGAL", "Versi ini masih draf; ubah langsung tanpa versi baru.");
       if (v.status === "DISETUJUI") throw buatGalat("VALIDASI_GAGAL", "Penawaran yang sudah disetujui pelanggan tidak bisa dibuat versi baru.");
+      await pastikanRevisiLewatPerubahan(trx, v.penawaran_id, null);
 
       const { penawaran: asal } = await bacaPenawaran(trx, id, sekarang);
-      const kolom = await trx.selectFrom("versi_penawaran").selectAll().where("id", "=", id).executeTakeFirstOrThrow();
-      const baru = await trx
-        .insertInto("versi_penawaran")
-        .values({
-          penawaran_id: v.penawaran_id,
-          nomor_versi: v.nomor_versi + 1,
-          subtotal_rp: Number(kolom.subtotal_rp),
-          diskon_jenis: kolom.diskon_jenis,
-          diskon_bp: kolom.diskon_bp,
-          diskon_rp: kolom.diskon_rp === null ? null : Number(kolom.diskon_rp),
-          diskon_alasan: kolom.diskon_alasan,
-          total_rp: Number(kolom.total_rp),
-          berlaku_sampai: asal.berlakuSampai,
-          estimasi_pengerjaan: kolom.estimasi_pengerjaan,
-          jatah_revisi: kolom.jatah_revisi,
-          pengecualian: kolom.pengecualian,
-          garansi: kolom.garansi,
-          ketentuan_pembatalan: kolom.ketentuan_pembatalan,
-          catatan: kolom.catatan,
-          // Persetujuan diskon berlaku untuk penawaran ini selama nominalnya sama (rujukan ke kepala penawaran).
-          persetujuan_diskon_id: kolom.persetujuan_diskon_id,
-          dibuat_pada: sekarang,
-          diubah_pada: sekarang,
-          dibuat_oleh: pelaku.id,
-          diubah_oleh: pelaku.id,
-        })
-        .returning("id")
-        .executeTakeFirstOrThrow();
-      const isi: IsiPenawaran = {
-        baris: asal.baris.map((b) => ({
-          itemInquiryId: b.itemInquiryId,
-          jalur: b.jalur,
-          kodeProduk: b.kodeProduk,
-          idVarian: b.idVarian,
-          deskripsi: b.deskripsi,
-          spesifikasi: b.spesifikasi,
-          ukuran: b.ukuran,
-          jumlah: b.jumlah,
-          satuan: b.satuan,
-          hargaSatuanRp: b.hargaSatuanRp,
-          sumberHarga: b.sumberHarga,
-        })),
-        biayaTambahan: asal.biayaTambahan,
-        diskon: null,
-        termin: asal.termin.map((t) => ({ nama: t.nama, persenBp: t.persenBp, syarat: t.syarat, wajibFotoBukti: t.wajibFotoBukti })),
-        berlakuSampai: asal.berlakuSampai,
-        ketentuan: asal.ketentuan,
-        catatan: asal.catatan,
-      };
-      const varian = new Map(
-        (
-          await trx.selectFrom("item_penawaran").select(["kode_varian", "varian_produk_id"]).where("versi_penawaran_id", "=", id).execute()
-        ).flatMap((b) => (b.kode_varian === null || b.varian_produk_id === null ? [] : [[b.kode_varian, b.varian_produk_id] as const])),
-      );
-      const hitung: HasilHitung = {
-        subtotalRp: asal.subtotalRp,
-        diskonRp: asal.diskon?.nominalRp ?? 0,
-        totalRp: asal.totalRp,
-        terminRp: asal.termin.map((t) => t.nominalRp),
-      };
-      await tulisIsi(trx, baru.id, isi, hitung, varian, pelaku.id, sekarang);
+      const baru = { id: await salinIsiVersi(trx, id, { penawaranId: v.penawaran_id, nomorVersi: v.nomor_versi + 1 }, pelaku.id, sekarang) };
       await catatAudit(trx, {
         pelakuId: pelaku.id,
         tindakan: "PENAWARAN_VERSI_BARU",

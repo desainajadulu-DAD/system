@@ -70,6 +70,9 @@
       "name": "pembatalan-pesanan"
     },
     {
+      "name": "perubahan-order"
+    },
+    {
       "name": "pembayaran"
     },
     {
@@ -68205,6 +68208,3740 @@
                   "value": {
                     "kunciIdempotensi": "8e2d4b1f-3c6a-4f7e-a9d2-5b1e7c0f4a28",
                     "versiData": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pesanan/{id}/perubahan": {
+      "get": {
+        "operationId": "bacaPerubahanOrder",
+        "summary": "Permintaan perubahan order sebuah pesanan",
+        "tags": [
+          "perubahan-order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Permintaan aktif, riwayat, dan tindakan yang boleh",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "demo": {
+                      "type": "boolean"
+                    },
+                    "pesanan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "judul": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "PENAWARAN_TERKIRIM",
+                            "MENUNGGU_DP",
+                            "PROSES_DESAIN",
+                            "MENUNGGU_PERSETUJUAN_DESAIN",
+                            "PRODUKSI",
+                            "QC",
+                            "PERBAIKAN",
+                            "MENUNGGU_PELUNASAN",
+                            "SIAP_DISERAHKAN",
+                            "SELESAI",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "versiData": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "jalur": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          }
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "judul",
+                        "status",
+                        "versiData",
+                        "jalur",
+                        "pelanggan"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "aktif": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "DICATAT",
+                                "DINILAI",
+                                "MENYIAPKAN_REVISI",
+                                "MENUNGGU_PELANGGAN",
+                                "DITOLAK_PELANGGAN",
+                                "KEDALUWARSA",
+                                "DISETUJUI_PELANGGAN",
+                                "MENUNGGU_OWNER",
+                                "DITOLAK_OWNER",
+                                "SIAP_DITERAPKAN",
+                                "DITERAPKAN",
+                                "DIBATALKAN"
+                              ]
+                            },
+                            "permintaan": {
+                              "type": "string",
+                              "minLength": 5,
+                              "maxLength": 1000
+                            },
+                            "dicatat": {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "penilaian": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bahan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "jadwal": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "pekerjaanBerjalan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "bahan",
+                                    "jadwal",
+                                    "pekerjaanBerjalan",
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "penawaranId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorPenawaran": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "versiId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorVersi": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "statusVersi": {
+                                      "type": "string",
+                                      "enum": [
+                                        "DRAF",
+                                        "TERKIRIM",
+                                        "DISETUJUI",
+                                        "DITOLAK",
+                                        "KEDALUWARSA"
+                                      ]
+                                    },
+                                    "uang": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "totalLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "totalBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "selisihRp": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "totalLamaRp",
+                                            "totalBaruRp",
+                                            "selisihRp",
+                                            "dpSyaratLamaRp",
+                                            "dpSyaratBaruRp"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "penawaranId",
+                                    "nomorPenawaran",
+                                    "versiId",
+                                    "nomorVersi",
+                                    "statusVersi",
+                                    "uang"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "persetujuan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomor": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MENUNGGU",
+                                        "DISETUJUI",
+                                        "DITOLAK"
+                                      ]
+                                    },
+                                    "alasanDitolak": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nomor",
+                                    "status",
+                                    "alasanDitolak"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "diterapkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibatalkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    "alasan": {
+                                      "type": "string",
+                                      "minLength": 5,
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada",
+                                    "alasan"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "versiData": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "tindakan": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "NILAI_DAMPAK",
+                                  "BUAT_REVISI",
+                                  "AJUKAN_OWNER",
+                                  "TERAPKAN",
+                                  "BATALKAN"
+                                ]
+                              }
+                            },
+                            "tindakanTertahan": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "tindakan": {
+                                    "type": "string",
+                                    "enum": [
+                                      "NILAI_DAMPAK",
+                                      "BUAT_REVISI",
+                                      "AJUKAN_OWNER",
+                                      "TERAPKAN",
+                                      "BATALKAN"
+                                    ]
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "tindakan",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "status",
+                            "permintaan",
+                            "dicatat",
+                            "penilaian",
+                            "revisi",
+                            "persetujuan",
+                            "diterapkan",
+                            "dibatalkan",
+                            "versiData",
+                            "tindakan",
+                            "tindakanTertahan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "riwayat": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomor": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "DICATAT",
+                              "DINILAI",
+                              "MENYIAPKAN_REVISI",
+                              "MENUNGGU_PELANGGAN",
+                              "DITOLAK_PELANGGAN",
+                              "KEDALUWARSA",
+                              "DISETUJUI_PELANGGAN",
+                              "MENUNGGU_OWNER",
+                              "DITOLAK_OWNER",
+                              "SIAP_DITERAPKAN",
+                              "DITERAPKAN",
+                              "DIBATALKAN"
+                            ]
+                          },
+                          "permintaan": {
+                            "type": "string",
+                            "minLength": 5,
+                            "maxLength": 1000
+                          },
+                          "dicatat": {
+                            "type": "object",
+                            "properties": {
+                              "oleh": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nama"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "oleh",
+                              "pada"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "penilaian": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bahan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "jadwal": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "pekerjaanBerjalan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "bahan",
+                                  "jadwal",
+                                  "pekerjaanBerjalan",
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revisi": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "penawaranId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorPenawaran": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "versiId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorVersi": {
+                                    "type": "integer",
+                                    "minimum": 2,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "statusVersi": {
+                                    "type": "string",
+                                    "enum": [
+                                      "DRAF",
+                                      "TERKIRIM",
+                                      "DISETUJUI",
+                                      "DITOLAK",
+                                      "KEDALUWARSA"
+                                    ]
+                                  },
+                                  "uang": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "totalLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "totalBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "selisihRp": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "totalLamaRp",
+                                          "totalBaruRp",
+                                          "selisihRp",
+                                          "dpSyaratLamaRp",
+                                          "dpSyaratBaruRp"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "penawaranId",
+                                  "nomorPenawaran",
+                                  "versiId",
+                                  "nomorVersi",
+                                  "statusVersi",
+                                  "uang"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "persetujuan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomor": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "MENUNGGU",
+                                      "DISETUJUI",
+                                      "DITOLAK"
+                                    ]
+                                  },
+                                  "alasanDitolak": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nomor",
+                                  "status",
+                                  "alasanDitolak"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "diterapkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dibatalkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "versiData": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "tindakan": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "NILAI_DAMPAK",
+                                "BUAT_REVISI",
+                                "AJUKAN_OWNER",
+                                "TERAPKAN",
+                                "BATALKAN"
+                              ]
+                            }
+                          },
+                          "tindakanTertahan": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "tindakan": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NILAI_DAMPAK",
+                                    "BUAT_REVISI",
+                                    "AJUKAN_OWNER",
+                                    "TERAPKAN",
+                                    "BATALKAN"
+                                  ]
+                                },
+                                "alasan": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "tindakan",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nomor",
+                          "status",
+                          "permintaan",
+                          "dicatat",
+                          "penilaian",
+                          "revisi",
+                          "persetujuan",
+                          "diterapkan",
+                          "dibatalkan",
+                          "versiData",
+                          "tindakan",
+                          "tindakanTertahan"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "bolehDicatat": {
+                      "type": "boolean"
+                    },
+                    "alasanTidakBoleh": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "demo",
+                    "pesanan",
+                    "aktif",
+                    "riwayat",
+                    "bolehDicatat",
+                    "alasanTidakBoleh"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "demo": true,
+                      "pesanan": {
+                        "id": "psn-demo-0001",
+                        "nomor": "PSN-DEMO-0001",
+                        "judul": "[DEMO] Gerobak kayu 120 cm",
+                        "status": "PRODUKSI",
+                        "versiData": 5,
+                        "jalur": [
+                          "PROYEK"
+                        ],
+                        "pelanggan": {
+                          "id": "plg-contoh-03",
+                          "nama": "Dewi Lestari"
+                        }
+                      },
+                      "aktif": {
+                        "id": "prb-demo-0001",
+                        "nomor": "PRB-DEMO-0001",
+                        "status": "DISETUJUI_PELANGGAN",
+                        "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+                        "dicatat": {
+                          "oleh": {
+                            "id": "pgn-contoh-admin",
+                            "nama": "Admin contoh"
+                          },
+                          "pada": "2026-12-15T09:00:00+07:00"
+                        },
+                        "penilaian": {
+                          "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+                          "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+                          "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang.",
+                          "oleh": {
+                            "id": "pgn-contoh-kp",
+                            "nama": "Kepala produksi contoh"
+                          },
+                          "pada": "2026-12-15T10:00:00+07:00"
+                        },
+                        "revisi": {
+                          "penawaranId": "pnw-demo-0001",
+                          "nomorPenawaran": "PNW-DEMO-0001",
+                          "versiId": "vpn-demo-0002",
+                          "nomorVersi": 2,
+                          "statusVersi": "DISETUJUI",
+                          "uang": {
+                            "totalLamaRp": 6500000,
+                            "totalBaruRp": 7100000,
+                            "selisihRp": 600000,
+                            "dpSyaratLamaRp": 3250000,
+                            "dpSyaratBaruRp": 3550000
+                          }
+                        },
+                        "persetujuan": null,
+                        "diterapkan": null,
+                        "dibatalkan": null,
+                        "versiData": 4,
+                        "tindakan": [
+                          "AJUKAN_OWNER",
+                          "BATALKAN"
+                        ],
+                        "tindakanTertahan": [
+                          {
+                            "tindakan": "TERAPKAN",
+                            "alasan": "Tunggu persetujuan Owner."
+                          }
+                        ]
+                      },
+                      "riwayat": [],
+                      "bolehDicatat": false,
+                      "alasanTidakBoleh": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai."
+                    }
+                  },
+                  "tanpa-uang": {
+                    "value": {
+                      "demo": true,
+                      "pesanan": {
+                        "id": "psn-demo-0001",
+                        "nomor": "PSN-DEMO-0001",
+                        "judul": "[DEMO] Gerobak kayu 120 cm",
+                        "status": "PRODUKSI",
+                        "versiData": 5,
+                        "jalur": [
+                          "PROYEK"
+                        ],
+                        "pelanggan": {
+                          "id": "plg-contoh-03",
+                          "nama": "Dewi Lestari"
+                        }
+                      },
+                      "aktif": {
+                        "id": "prb-demo-0001",
+                        "nomor": "PRB-DEMO-0001",
+                        "status": "DISETUJUI_PELANGGAN",
+                        "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+                        "dicatat": {
+                          "oleh": {
+                            "id": "pgn-contoh-admin",
+                            "nama": "Admin contoh"
+                          },
+                          "pada": "2026-12-15T09:00:00+07:00"
+                        },
+                        "penilaian": {
+                          "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+                          "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+                          "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang.",
+                          "oleh": {
+                            "id": "pgn-contoh-kp",
+                            "nama": "Kepala produksi contoh"
+                          },
+                          "pada": "2026-12-15T10:00:00+07:00"
+                        },
+                        "revisi": {
+                          "penawaranId": "pnw-demo-0001",
+                          "nomorPenawaran": "PNW-DEMO-0001",
+                          "versiId": "vpn-demo-0002",
+                          "nomorVersi": 2,
+                          "statusVersi": "DISETUJUI",
+                          "uang": null
+                        },
+                        "persetujuan": null,
+                        "diterapkan": null,
+                        "dibatalkan": null,
+                        "versiData": 4,
+                        "tindakan": [],
+                        "tindakanTertahan": []
+                      },
+                      "riwayat": [],
+                      "bolehDicatat": false,
+                      "alasanTidakBoleh": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "catatPerubahanOrder",
+        "summary": "Catat permintaan perubahan order",
+        "tags": [
+          "perubahan-order"
+        ],
+        "responses": {
+          "201": {
+            "description": "Permintaan tercatat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "demo": {
+                      "type": "boolean"
+                    },
+                    "pesanan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "judul": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "PENAWARAN_TERKIRIM",
+                            "MENUNGGU_DP",
+                            "PROSES_DESAIN",
+                            "MENUNGGU_PERSETUJUAN_DESAIN",
+                            "PRODUKSI",
+                            "QC",
+                            "PERBAIKAN",
+                            "MENUNGGU_PELUNASAN",
+                            "SIAP_DISERAHKAN",
+                            "SELESAI",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "versiData": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "jalur": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          }
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "judul",
+                        "status",
+                        "versiData",
+                        "jalur",
+                        "pelanggan"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "aktif": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "DICATAT",
+                                "DINILAI",
+                                "MENYIAPKAN_REVISI",
+                                "MENUNGGU_PELANGGAN",
+                                "DITOLAK_PELANGGAN",
+                                "KEDALUWARSA",
+                                "DISETUJUI_PELANGGAN",
+                                "MENUNGGU_OWNER",
+                                "DITOLAK_OWNER",
+                                "SIAP_DITERAPKAN",
+                                "DITERAPKAN",
+                                "DIBATALKAN"
+                              ]
+                            },
+                            "permintaan": {
+                              "type": "string",
+                              "minLength": 5,
+                              "maxLength": 1000
+                            },
+                            "dicatat": {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "penilaian": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bahan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "jadwal": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "pekerjaanBerjalan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "bahan",
+                                    "jadwal",
+                                    "pekerjaanBerjalan",
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "penawaranId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorPenawaran": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "versiId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorVersi": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "statusVersi": {
+                                      "type": "string",
+                                      "enum": [
+                                        "DRAF",
+                                        "TERKIRIM",
+                                        "DISETUJUI",
+                                        "DITOLAK",
+                                        "KEDALUWARSA"
+                                      ]
+                                    },
+                                    "uang": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "totalLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "totalBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "selisihRp": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "totalLamaRp",
+                                            "totalBaruRp",
+                                            "selisihRp",
+                                            "dpSyaratLamaRp",
+                                            "dpSyaratBaruRp"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "penawaranId",
+                                    "nomorPenawaran",
+                                    "versiId",
+                                    "nomorVersi",
+                                    "statusVersi",
+                                    "uang"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "persetujuan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomor": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MENUNGGU",
+                                        "DISETUJUI",
+                                        "DITOLAK"
+                                      ]
+                                    },
+                                    "alasanDitolak": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nomor",
+                                    "status",
+                                    "alasanDitolak"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "diterapkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibatalkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    "alasan": {
+                                      "type": "string",
+                                      "minLength": 5,
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada",
+                                    "alasan"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "versiData": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "tindakan": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "NILAI_DAMPAK",
+                                  "BUAT_REVISI",
+                                  "AJUKAN_OWNER",
+                                  "TERAPKAN",
+                                  "BATALKAN"
+                                ]
+                              }
+                            },
+                            "tindakanTertahan": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "tindakan": {
+                                    "type": "string",
+                                    "enum": [
+                                      "NILAI_DAMPAK",
+                                      "BUAT_REVISI",
+                                      "AJUKAN_OWNER",
+                                      "TERAPKAN",
+                                      "BATALKAN"
+                                    ]
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "tindakan",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "status",
+                            "permintaan",
+                            "dicatat",
+                            "penilaian",
+                            "revisi",
+                            "persetujuan",
+                            "diterapkan",
+                            "dibatalkan",
+                            "versiData",
+                            "tindakan",
+                            "tindakanTertahan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "riwayat": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomor": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "DICATAT",
+                              "DINILAI",
+                              "MENYIAPKAN_REVISI",
+                              "MENUNGGU_PELANGGAN",
+                              "DITOLAK_PELANGGAN",
+                              "KEDALUWARSA",
+                              "DISETUJUI_PELANGGAN",
+                              "MENUNGGU_OWNER",
+                              "DITOLAK_OWNER",
+                              "SIAP_DITERAPKAN",
+                              "DITERAPKAN",
+                              "DIBATALKAN"
+                            ]
+                          },
+                          "permintaan": {
+                            "type": "string",
+                            "minLength": 5,
+                            "maxLength": 1000
+                          },
+                          "dicatat": {
+                            "type": "object",
+                            "properties": {
+                              "oleh": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nama"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "oleh",
+                              "pada"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "penilaian": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bahan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "jadwal": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "pekerjaanBerjalan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "bahan",
+                                  "jadwal",
+                                  "pekerjaanBerjalan",
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revisi": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "penawaranId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorPenawaran": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "versiId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorVersi": {
+                                    "type": "integer",
+                                    "minimum": 2,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "statusVersi": {
+                                    "type": "string",
+                                    "enum": [
+                                      "DRAF",
+                                      "TERKIRIM",
+                                      "DISETUJUI",
+                                      "DITOLAK",
+                                      "KEDALUWARSA"
+                                    ]
+                                  },
+                                  "uang": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "totalLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "totalBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "selisihRp": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "totalLamaRp",
+                                          "totalBaruRp",
+                                          "selisihRp",
+                                          "dpSyaratLamaRp",
+                                          "dpSyaratBaruRp"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "penawaranId",
+                                  "nomorPenawaran",
+                                  "versiId",
+                                  "nomorVersi",
+                                  "statusVersi",
+                                  "uang"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "persetujuan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomor": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "MENUNGGU",
+                                      "DISETUJUI",
+                                      "DITOLAK"
+                                    ]
+                                  },
+                                  "alasanDitolak": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nomor",
+                                  "status",
+                                  "alasanDitolak"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "diterapkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dibatalkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "versiData": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "tindakan": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "NILAI_DAMPAK",
+                                "BUAT_REVISI",
+                                "AJUKAN_OWNER",
+                                "TERAPKAN",
+                                "BATALKAN"
+                              ]
+                            }
+                          },
+                          "tindakanTertahan": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "tindakan": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NILAI_DAMPAK",
+                                    "BUAT_REVISI",
+                                    "AJUKAN_OWNER",
+                                    "TERAPKAN",
+                                    "BATALKAN"
+                                  ]
+                                },
+                                "alasan": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "tindakan",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nomor",
+                          "status",
+                          "permintaan",
+                          "dicatat",
+                          "penilaian",
+                          "revisi",
+                          "persetujuan",
+                          "diterapkan",
+                          "dibatalkan",
+                          "versiData",
+                          "tindakan",
+                          "tindakanTertahan"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "bolehDicatat": {
+                      "type": "boolean"
+                    },
+                    "alasanTidakBoleh": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "demo",
+                    "pesanan",
+                    "aktif",
+                    "riwayat",
+                    "bolehDicatat",
+                    "alasanTidakBoleh"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "demo": true,
+                      "pesanan": {
+                        "id": "psn-demo-0001",
+                        "nomor": "PSN-DEMO-0001",
+                        "judul": "[DEMO] Gerobak kayu 120 cm",
+                        "status": "PRODUKSI",
+                        "versiData": 5,
+                        "jalur": [
+                          "PROYEK"
+                        ],
+                        "pelanggan": {
+                          "id": "plg-contoh-03",
+                          "nama": "Dewi Lestari"
+                        }
+                      },
+                      "aktif": {
+                        "id": "prb-demo-0001",
+                        "nomor": "PRB-DEMO-0001",
+                        "status": "DICATAT",
+                        "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+                        "dicatat": {
+                          "oleh": {
+                            "id": "pgn-contoh-admin",
+                            "nama": "Admin contoh"
+                          },
+                          "pada": "2026-12-15T09:00:00+07:00"
+                        },
+                        "penilaian": null,
+                        "revisi": null,
+                        "persetujuan": null,
+                        "diterapkan": null,
+                        "dibatalkan": null,
+                        "versiData": 1,
+                        "tindakan": [
+                          "NILAI_DAMPAK",
+                          "BATALKAN"
+                        ],
+                        "tindakanTertahan": []
+                      },
+                      "riwayat": [],
+                      "bolehDicatat": false,
+                      "alasanTidakBoleh": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: PESANAN_SUDAH_DIUBAH, TRANSISI_TIDAK_SAH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "PESANAN_SUDAH_DIUBAH",
+                        "TRANSISI_TIDAK_SAH"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "masih-terbuka": {
+                    "value": {
+                      "kode": "TRANSISI_TIDAK_SAH",
+                      "pesan": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai. Selesaikan atau batalkan dulu."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kunciIdempotensi": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "versiData": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "permintaan": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "kunciIdempotensi",
+                  "versiData",
+                  "permintaan"
+                ],
+                "additionalProperties": false
+              },
+              "examples": {
+                "permintaan": {
+                  "value": {
+                    "kunciIdempotensi": "6f1d2c3b-4a5e-4f60-8a7b-9c0d1e2f3a4b",
+                    "versiData": 5,
+                    "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pesanan/{id}/perubahan/tindakan": {
+      "post": {
+        "operationId": "tindakanPerubahanOrder",
+        "summary": "Jalankan tindakan perubahan order",
+        "tags": [
+          "perubahan-order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Permintaan sesudah tindakan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "demo": {
+                      "type": "boolean"
+                    },
+                    "pesanan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nomor": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "judul": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "INQUIRY",
+                            "PENAWARAN_TERKIRIM",
+                            "MENUNGGU_DP",
+                            "PROSES_DESAIN",
+                            "MENUNGGU_PERSETUJUAN_DESAIN",
+                            "PRODUKSI",
+                            "QC",
+                            "PERBAIKAN",
+                            "MENUNGGU_PELUNASAN",
+                            "SIAP_DISERAHKAN",
+                            "SELESAI",
+                            "DIBATALKAN"
+                          ]
+                        },
+                        "versiData": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "jalur": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "CETAK",
+                              "PROYEK"
+                            ]
+                          }
+                        },
+                        "pelanggan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nama": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nama"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nomor",
+                        "judul",
+                        "status",
+                        "versiData",
+                        "jalur",
+                        "pelanggan"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "aktif": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "DICATAT",
+                                "DINILAI",
+                                "MENYIAPKAN_REVISI",
+                                "MENUNGGU_PELANGGAN",
+                                "DITOLAK_PELANGGAN",
+                                "KEDALUWARSA",
+                                "DISETUJUI_PELANGGAN",
+                                "MENUNGGU_OWNER",
+                                "DITOLAK_OWNER",
+                                "SIAP_DITERAPKAN",
+                                "DITERAPKAN",
+                                "DIBATALKAN"
+                              ]
+                            },
+                            "permintaan": {
+                              "type": "string",
+                              "minLength": 5,
+                              "maxLength": 1000
+                            },
+                            "dicatat": {
+                              "type": "object",
+                              "properties": {
+                                "oleh": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nama": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nama"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "pada": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "oleh",
+                                "pada"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "penilaian": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bahan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "jadwal": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "pekerjaanBerjalan": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "bahan",
+                                    "jadwal",
+                                    "pekerjaanBerjalan",
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "revisi": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "penawaranId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorPenawaran": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "versiId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomorVersi": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "statusVersi": {
+                                      "type": "string",
+                                      "enum": [
+                                        "DRAF",
+                                        "TERKIRIM",
+                                        "DISETUJUI",
+                                        "DITOLAK",
+                                        "KEDALUWARSA"
+                                      ]
+                                    },
+                                    "uang": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "totalLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "totalBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "selisihRp": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratLamaRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "dpSyaratBaruRp": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "totalLamaRp",
+                                            "totalBaruRp",
+                                            "selisihRp",
+                                            "dpSyaratLamaRp",
+                                            "dpSyaratBaruRp"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "penawaranId",
+                                    "nomorPenawaran",
+                                    "versiId",
+                                    "nomorVersi",
+                                    "statusVersi",
+                                    "uang"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "persetujuan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "nomor": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MENUNGGU",
+                                        "DISETUJUI",
+                                        "DITOLAK"
+                                      ]
+                                    },
+                                    "alasanDitolak": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "nomor",
+                                    "status",
+                                    "alasanDitolak"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "diterapkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibatalkan": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "oleh": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "nama": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "nama"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "pada": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    "alasan": {
+                                      "type": "string",
+                                      "minLength": 5,
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "oleh",
+                                    "pada",
+                                    "alasan"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "versiData": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "tindakan": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "NILAI_DAMPAK",
+                                  "BUAT_REVISI",
+                                  "AJUKAN_OWNER",
+                                  "TERAPKAN",
+                                  "BATALKAN"
+                                ]
+                              }
+                            },
+                            "tindakanTertahan": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "tindakan": {
+                                    "type": "string",
+                                    "enum": [
+                                      "NILAI_DAMPAK",
+                                      "BUAT_REVISI",
+                                      "AJUKAN_OWNER",
+                                      "TERAPKAN",
+                                      "BATALKAN"
+                                    ]
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "tindakan",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nomor",
+                            "status",
+                            "permintaan",
+                            "dicatat",
+                            "penilaian",
+                            "revisi",
+                            "persetujuan",
+                            "diterapkan",
+                            "dibatalkan",
+                            "versiData",
+                            "tindakan",
+                            "tindakanTertahan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "riwayat": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nomor": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "DICATAT",
+                              "DINILAI",
+                              "MENYIAPKAN_REVISI",
+                              "MENUNGGU_PELANGGAN",
+                              "DITOLAK_PELANGGAN",
+                              "KEDALUWARSA",
+                              "DISETUJUI_PELANGGAN",
+                              "MENUNGGU_OWNER",
+                              "DITOLAK_OWNER",
+                              "SIAP_DITERAPKAN",
+                              "DITERAPKAN",
+                              "DIBATALKAN"
+                            ]
+                          },
+                          "permintaan": {
+                            "type": "string",
+                            "minLength": 5,
+                            "maxLength": 1000
+                          },
+                          "dicatat": {
+                            "type": "object",
+                            "properties": {
+                              "oleh": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nama": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nama"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "pada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "oleh",
+                              "pada"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "penilaian": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bahan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "jadwal": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "pekerjaanBerjalan": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "bahan",
+                                  "jadwal",
+                                  "pekerjaanBerjalan",
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revisi": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "penawaranId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorPenawaran": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "versiId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomorVersi": {
+                                    "type": "integer",
+                                    "minimum": 2,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "statusVersi": {
+                                    "type": "string",
+                                    "enum": [
+                                      "DRAF",
+                                      "TERKIRIM",
+                                      "DISETUJUI",
+                                      "DITOLAK",
+                                      "KEDALUWARSA"
+                                    ]
+                                  },
+                                  "uang": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "totalLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "totalBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "selisihRp": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratLamaRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "dpSyaratBaruRp": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "totalLamaRp",
+                                          "totalBaruRp",
+                                          "selisihRp",
+                                          "dpSyaratLamaRp",
+                                          "dpSyaratBaruRp"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "penawaranId",
+                                  "nomorPenawaran",
+                                  "versiId",
+                                  "nomorVersi",
+                                  "statusVersi",
+                                  "uang"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "persetujuan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "nomor": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "MENUNGGU",
+                                      "DISETUJUI",
+                                      "DITOLAK"
+                                    ]
+                                  },
+                                  "alasanDitolak": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "nomor",
+                                  "status",
+                                  "alasanDitolak"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "diterapkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dibatalkan": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "oleh": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "nama": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "nama"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "pada": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  "alasan": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "oleh",
+                                  "pada",
+                                  "alasan"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "versiData": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "tindakan": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "NILAI_DAMPAK",
+                                "BUAT_REVISI",
+                                "AJUKAN_OWNER",
+                                "TERAPKAN",
+                                "BATALKAN"
+                              ]
+                            }
+                          },
+                          "tindakanTertahan": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "tindakan": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NILAI_DAMPAK",
+                                    "BUAT_REVISI",
+                                    "AJUKAN_OWNER",
+                                    "TERAPKAN",
+                                    "BATALKAN"
+                                  ]
+                                },
+                                "alasan": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "tindakan",
+                                "alasan"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nomor",
+                          "status",
+                          "permintaan",
+                          "dicatat",
+                          "penilaian",
+                          "revisi",
+                          "persetujuan",
+                          "diterapkan",
+                          "dibatalkan",
+                          "versiData",
+                          "tindakan",
+                          "tindakanTertahan"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "bolehDicatat": {
+                      "type": "boolean"
+                    },
+                    "alasanTidakBoleh": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "demo",
+                    "pesanan",
+                    "aktif",
+                    "riwayat",
+                    "bolehDicatat",
+                    "alasanTidakBoleh"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "demo": true,
+                      "pesanan": {
+                        "id": "psn-demo-0001",
+                        "nomor": "PSN-DEMO-0001",
+                        "judul": "[DEMO] Gerobak kayu 120 cm",
+                        "status": "PRODUKSI",
+                        "versiData": 6,
+                        "jalur": [
+                          "PROYEK"
+                        ],
+                        "pelanggan": {
+                          "id": "plg-contoh-03",
+                          "nama": "Dewi Lestari"
+                        }
+                      },
+                      "aktif": null,
+                      "riwayat": [
+                        {
+                          "id": "prb-demo-0001",
+                          "nomor": "PRB-DEMO-0001",
+                          "status": "DITERAPKAN",
+                          "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+                          "dicatat": {
+                            "oleh": {
+                              "id": "pgn-contoh-admin",
+                              "nama": "Admin contoh"
+                            },
+                            "pada": "2026-12-15T09:00:00+07:00"
+                          },
+                          "penilaian": {
+                            "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+                            "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+                            "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang.",
+                            "oleh": {
+                              "id": "pgn-contoh-kp",
+                              "nama": "Kepala produksi contoh"
+                            },
+                            "pada": "2026-12-15T10:00:00+07:00"
+                          },
+                          "revisi": {
+                            "penawaranId": "pnw-demo-0001",
+                            "nomorPenawaran": "PNW-DEMO-0001",
+                            "versiId": "vpn-demo-0002",
+                            "nomorVersi": 2,
+                            "statusVersi": "DISETUJUI",
+                            "uang": {
+                              "totalLamaRp": 6500000,
+                              "totalBaruRp": 7100000,
+                              "selisihRp": 600000,
+                              "dpSyaratLamaRp": 3250000,
+                              "dpSyaratBaruRp": 3550000
+                            }
+                          },
+                          "persetujuan": {
+                            "id": "apv-demo-0009",
+                            "nomor": "APV-DEMO-0009",
+                            "status": "DISETUJUI",
+                            "alasanDitolak": null
+                          },
+                          "diterapkan": {
+                            "oleh": {
+                              "id": "pgn-contoh-admin",
+                              "nama": "Admin contoh"
+                            },
+                            "pada": "2026-12-15T15:00:00+07:00"
+                          },
+                          "dibatalkan": null,
+                          "versiData": 7,
+                          "tindakan": [],
+                          "tindakanTertahan": []
+                        }
+                      ],
+                      "bolehDicatat": true,
+                      "alasanTidakBoleh": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: PERUBAHAN_SUDAH_DIUBAH, TRANSISI_TIDAK_SAH, PERSETUJUAN_SUDAH_DIAJUKAN, PERSETUJUAN_BELUM_DISETUJUI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "PERUBAHAN_SUDAH_DIUBAH",
+                        "TRANSISI_TIDAK_SAH",
+                        "PERSETUJUAN_SUDAH_DIAJUKAN",
+                        "PERSETUJUAN_BELUM_DISETUJUI"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "belum-disetujui": {
+                    "value": {
+                      "kode": "PERSETUJUAN_BELUM_DISETUJUI",
+                      "pesan": "Perubahan PRB-DEMO-0001 masih menunggu keputusan Owner di antrean persetujuan."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kunciIdempotensi": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "perubahanId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versiData": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "tindakan": {
+                        "type": "string",
+                        "const": "NILAI_DAMPAK"
+                      },
+                      "penilaian": {
+                        "type": "object",
+                        "properties": {
+                          "bahan": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          },
+                          "jadwal": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          },
+                          "pekerjaanBerjalan": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "bahan",
+                          "jadwal",
+                          "pekerjaanBerjalan"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "kunciIdempotensi",
+                      "perubahanId",
+                      "versiData",
+                      "tindakan",
+                      "penilaian"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kunciIdempotensi": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "perubahanId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versiData": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "tindakan": {
+                        "type": "string",
+                        "const": "BUAT_REVISI"
+                      }
+                    },
+                    "required": [
+                      "kunciIdempotensi",
+                      "perubahanId",
+                      "versiData",
+                      "tindakan"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kunciIdempotensi": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "perubahanId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versiData": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "tindakan": {
+                        "type": "string",
+                        "const": "AJUKAN_OWNER"
+                      }
+                    },
+                    "required": [
+                      "kunciIdempotensi",
+                      "perubahanId",
+                      "versiData",
+                      "tindakan"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kunciIdempotensi": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "perubahanId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versiData": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "tindakan": {
+                        "type": "string",
+                        "const": "TERAPKAN"
+                      }
+                    },
+                    "required": [
+                      "kunciIdempotensi",
+                      "perubahanId",
+                      "versiData",
+                      "tindakan"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kunciIdempotensi": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "perubahanId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versiData": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "tindakan": {
+                        "type": "string",
+                        "const": "BATALKAN"
+                      },
+                      "alasan": {
+                        "type": "string",
+                        "minLength": 5,
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "kunciIdempotensi",
+                      "perubahanId",
+                      "versiData",
+                      "tindakan",
+                      "alasan"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "examples": {
+                "nilai": {
+                  "value": {
+                    "kunciIdempotensi": "7a2e3d4c-5b6f-4a71-9b8c-0d1e2f3a4b5c",
+                    "perubahanId": "prb-demo-0001",
+                    "versiData": 1,
+                    "tindakan": "NILAI_DAMPAK",
+                    "penilaian": {
+                      "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+                      "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+                      "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang."
+                    }
+                  }
+                },
+                "terapkan": {
+                  "value": {
+                    "kunciIdempotensi": "8b3f4e5d-6c70-4b82-8c9d-1e2f3a4b5c6d",
+                    "perubahanId": "prb-demo-0001",
+                    "versiData": 6,
+                    "tindakan": "TERAPKAN"
                   }
                 }
               }

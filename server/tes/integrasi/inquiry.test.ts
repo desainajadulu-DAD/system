@@ -62,7 +62,7 @@ beforeEach(async () => {
   await sql`ALTER TABLE saldo_pelanggan DISABLE TRIGGER saldo_pelanggan_tolak_hapus`.execute(dbMigrasi);
   await kosongkanDataPersetujuan(dbMigrasi);
   await sql`TRUNCATE alokasi_pembayaran, item_invoice, invoice, keputusan_penawaran, tautan_pelanggan, termin_penawaran, biaya_penawaran, item_penawaran, versi_penawaran, penawaran, survei_lokasi, item_inquiry, inquiry, kunci_idempotensi,
-            pengajuan_void_kasir, riwayat_tahap_pesanan, pembatalan_pesanan, refund, pembayaran, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan,
+            pengajuan_void_kasir, riwayat_tahap_pesanan, perubahan_order, pembatalan_pesanan, refund, pembayaran, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan,
             saldo_pelanggan, izin_pelanggan, alamat_pelanggan, pelanggan`.execute(dbMigrasi);
   await sql`ALTER TABLE pelanggan ENABLE TRIGGER pelanggan_tolak_hapus`.execute(dbMigrasi);
   await sql`ALTER TABLE saldo_pelanggan ENABLE TRIGGER saldo_pelanggan_tolak_hapus`.execute(dbMigrasi);

@@ -1,0 +1,44 @@
+{
+  "demo": true,
+  "pesanan": {
+    "id": "psn-demo-0001",
+    "nomor": "PSN-DEMO-0001",
+    "judul": "[DEMO] Gerobak kayu 120 cm",
+    "status": "PRODUKSI",
+    "versiData": 5,
+    "jalur": [
+      "PROYEK"
+    ],
+    "pelanggan": {
+      "id": "plg-contoh-03",
+      "nama": "Dewi Lestari"
+    }
+  },
+  "aktif": {
+    "id": "prb-demo-0001",
+    "nomor": "PRB-DEMO-0001",
+    "status": "DICATAT",
+    "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+    "dicatat": {
+      "oleh": {
+        "id": "pgn-contoh-admin",
+        "nama": "Admin contoh"
+      },
+      "pada": "2026-12-15T09:00:00+07:00"
+    },
+    "penilaian": null,
+    "revisi": null,
+    "persetujuan": null,
+    "diterapkan": null,
+    "dibatalkan": null,
+    "versiData": 1,
+    "tindakan": [
+      "NILAI_DAMPAK",
+      "BATALKAN"
+    ],
+    "tindakanTertahan": []
+  },
+  "riwayat": [],
+  "bolehDicatat": false,
+  "alasanTidakBoleh": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai."
+}

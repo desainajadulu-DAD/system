@@ -1,0 +1,71 @@
+{
+  "demo": true,
+  "pesanan": {
+    "id": "psn-demo-0001",
+    "nomor": "PSN-DEMO-0001",
+    "judul": "[DEMO] Gerobak kayu 120 cm",
+    "status": "PRODUKSI",
+    "versiData": 5,
+    "jalur": [
+      "PROYEK"
+    ],
+    "pelanggan": {
+      "id": "plg-contoh-03",
+      "nama": "Dewi Lestari"
+    }
+  },
+  "aktif": {
+    "id": "prb-demo-0001",
+    "nomor": "PRB-DEMO-0001",
+    "status": "DISETUJUI_PELANGGAN",
+    "permintaan": "[DEMO] Pelanggan minta tambah satu laci di bawah gerobak.",
+    "dicatat": {
+      "oleh": {
+        "id": "pgn-contoh-admin",
+        "nama": "Admin contoh"
+      },
+      "pada": "2026-12-15T09:00:00+07:00"
+    },
+    "penilaian": {
+      "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+      "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+      "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang.",
+      "oleh": {
+        "id": "pgn-contoh-kp",
+        "nama": "Kepala produksi contoh"
+      },
+      "pada": "2026-12-15T10:00:00+07:00"
+    },
+    "revisi": {
+      "penawaranId": "pnw-demo-0001",
+      "nomorPenawaran": "PNW-DEMO-0001",
+      "versiId": "vpn-demo-0002",
+      "nomorVersi": 2,
+      "statusVersi": "DISETUJUI",
+      "uang": {
+        "totalLamaRp": 6500000,
+        "totalBaruRp": 7100000,
+        "selisihRp": 600000,
+        "dpSyaratLamaRp": 3250000,
+        "dpSyaratBaruRp": 3550000
+      }
+    },
+    "persetujuan": null,
+    "diterapkan": null,
+    "dibatalkan": null,
+    "versiData": 4,
+    "tindakan": [
+      "AJUKAN_OWNER",
+      "BATALKAN"
+    ],
+    "tindakanTertahan": [
+      {
+        "tindakan": "TERAPKAN",
+        "alasan": "Tunggu persetujuan Owner."
+      }
+    ]
+  },
+  "riwayat": [],
+  "bolehDicatat": false,
+  "alasanTidakBoleh": "Masih ada permintaan perubahan PRB-DEMO-0001 yang belum selesai."
+}

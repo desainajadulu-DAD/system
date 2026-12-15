@@ -2067,6 +2067,65 @@
         }
       ]
     },
+    "perubahan-order": {
+      "bacaPerubahanOrder": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "perubahan-order/baca-berhasil.json"
+        },
+        {
+          "nama": "tanpa-uang",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "perubahan-order/baca-tanpa-uang.json"
+        }
+      ],
+      "catatPerubahanOrder": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "perubahan-order/catat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "perubahan-order/catat-berhasil.json"
+        },
+        {
+          "nama": "masih-terbuka",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "perubahan-order/catat-masih-terbuka.json"
+        }
+      ],
+      "tindakanPerubahanOrder": [
+        {
+          "nama": "nilai",
+          "jenis": "permintaan",
+          "berkas": "perubahan-order/tindakan-nilai.json"
+        },
+        {
+          "nama": "terapkan",
+          "jenis": "permintaan",
+          "berkas": "perubahan-order/tindakan-terapkan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "perubahan-order/tindakan-berhasil.json"
+        },
+        {
+          "nama": "belum-disetujui",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "perubahan-order/tindakan-belum-disetujui.json"
+        }
+      ]
+    },
     "pembayaran": {
       "keuanganPesanan": [
         {

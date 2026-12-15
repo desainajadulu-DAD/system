@@ -1,0 +1,11 @@
+{
+  "kunciIdempotensi": "7a2e3d4c-5b6f-4a71-9b8c-0d1e2f3a4b5c",
+  "perubahanId": "prb-demo-0001",
+  "versiData": 1,
+  "tindakan": "NILAI_DAMPAK",
+  "penilaian": {
+    "bahan": "[DEMO] Papan tambahan untuk laci; rangka lama tetap dipakai.",
+    "jadwal": "[DEMO] Tenggat mundur sekitar dua hari kerja.",
+    "pekerjaanBerjalan": "[DEMO] Rangka sudah dirakit; tidak ada yang dibuang."
+  }
+}
