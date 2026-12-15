@@ -21,7 +21,8 @@ import { bacaRekeningTujuan, pesanBelumDiatur, type RekeningTujuan } from "./rek
  * - Ringkasan dana dihitung server dengan `hitungSaldoPesanan` (BYR-11). Pembayaran kasir yang di-void sebelum
  *   diverifikasi tidak ditampilkan; pembayaran terverifikasi yang dibalik tetap tampil dengan tanda `dibalik`.
  * - Tindakan verifikasi dan tolak hanya boleh untuk peran ber-hak `BYR SETUJUI` yang bukan pencatatnya; pembayaran
- *   yang dicatat Manager hanya diverifikasi Owner (BYR-05). Endpoint-nya dibuat di TASK-037, pembalik di TASK-038.
+ *   yang dicatat Manager hanya diverifikasi Owner (BYR-05). Endpoint-nya di `verifikasi.ts` (TASK-037); pembalik di
+ *   TASK-038. Tunai kasir diverifikasi lewat tutup kasir, bukan satu per satu.
  * - Bukti foto dan refund belum tersimpan di server (TASK-050, TASK-038) sehingga daftarnya kosong.
  */
 
@@ -32,6 +33,7 @@ export const pesananTidakDitemukan = (): Error => buatGalat("TIDAK_DITEMUKAN", "
 export const pembayaranTidakDitemukan = (): Error => buatGalat("TIDAK_DITEMUKAN", "Pembayaran tidak ditemukan.");
 
 const PELANGGAN_UMUM = "Pelanggan umum";
+export const PESAN_TUNAI_LEWAT_TUTUP_KASIR = "Tunai diverifikasi bersama tutup kasir, bukan satu per satu.";
 /** Penerima dana untuk pembayaran non-tunai yang diterima di kasir (tidak membawa salinan rekening). */
 const REKENING_KASIR = { id: "KASIR", label: "Diterima di kasir" } as const;
 
@@ -127,6 +129,9 @@ interface BarisPembayaran {
   pemverifikasi_nama: string | null;
   diverifikasi_pada: Date | null;
   versi: number;
+  sumber_verifikasi: "MUTASI_REKENING" | "TUTUP_KASIR" | null;
+  alasan_tolak: string | null;
+  nomor_kuitansi: string | null;
   pembalik_id: string | null;
   pembalik_oleh: string | null;
   pembalik_nama: string | null;
@@ -144,6 +149,7 @@ async function bacaBarisPembayaran(db: DbAtauTrx, where: { pesananId?: string; i
       b.nama_pengirim, b.catatan, b.dicatat_oleh, c.nama AS pencatat_nama,
       (SELECT r.kode FROM peran_pengguna pp JOIN peran r ON r.id = pp.peran_id WHERE pp.pengguna_id = b.dicatat_oleh LIMIT 1) AS pencatat_peran,
       b.dicatat_pada, b.diverifikasi_oleh, v.nama AS pemverifikasi_nama, b.diverifikasi_pada, b.versi,
+      b.sumber_verifikasi, b.alasan_tolak, b.nomor_kuitansi,
       k.id AS pembalik_id, k.dicatat_oleh AS pembalik_oleh, kp.nama AS pembalik_nama, k.dicatat_pada AS pembalik_pada
     FROM pembayaran b
     JOIN pengguna c ON c.id = b.dicatat_oleh
@@ -181,6 +187,7 @@ function jenisPerPembayaran(baris: readonly BarisPembayaran[], p: PesananBayar):
 /** Alasan pelaku belum boleh memverifikasi pembayaran yang menunggu; `null` bila boleh (BYR-05, R07). */
 function alasanTidakBolehVerifikasi(b: BarisPembayaran, pelaku: PelakuBayar, hak: HakBayar): string | null {
   if (!hak.setujui) return "Verifikasi pembayaran hanya untuk Owner atau Manager.";
+  if (b.metode === "TUNAI") return PESAN_TUNAI_LEWAT_TUTUP_KASIR;
   if (b.dicatat_oleh === pelaku.id) return "Anda yang mencatat pembayaran ini. Verifikasi harus dilakukan orang lain.";
   if (b.pencatat_peran === "MANAGER" && pelaku.peran !== "OWNER") return "Pembayaran yang dicatat Manager hanya bisa diverifikasi Owner.";
   return null;
@@ -247,9 +254,10 @@ function detail(
       ? {
           oleh: { id: pemverifikasi.id, nama: b.pemverifikasi_nama ?? "-" },
           pada: waktuWib(pemverifikasi.pada),
-          // Sumber dan alasan tolak disimpan mulai TASK-037; pembayaran kasir diverifikasi dari tutup kasir.
-          sumber: b.status === "TERVERIFIKASI" ? (b.sesi_kasir_id === null ? "MUTASI_REKENING" : "TUTUP_KASIR") : null,
-          alasanTolak: b.status === "DITOLAK" ? "Alasan penolakan tidak tercatat." : null,
+          // Sumber dan alasan disimpan sejak TASK-037 (migrasi 0034 mengisi data lama); cadangan hanya untuk baris
+          // yang diubah langsung di basis data tanpa lewat server.
+          sumber: b.status === "TERVERIFIKASI" ? (b.sumber_verifikasi ?? (b.sesi_kasir_id === null ? "MUTASI_REKENING" : "TUTUP_KASIR")) : null,
+          alasanTolak: b.status === "DITOLAK" ? (b.alasan_tolak ?? "Alasan penolakan tidak tercatat.") : null,
         }
       : null,
     // Alasan pembalik disimpan mulai TASK-038; sampai itu pembalik hanya datang dari koreksi kasir.

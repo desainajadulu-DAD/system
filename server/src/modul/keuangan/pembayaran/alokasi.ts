@@ -1,6 +1,7 @@
 import { sql, type Transaction } from "kysely";
 import type { Basisdata } from "@/db/skema";
 import { catatAudit } from "@/modul/audit/layanan";
+import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { hitungSaldoPesanan, rencanakanAlokasi, statusBayarInvoice } from "./aturan";
 
 /**
@@ -183,12 +184,13 @@ export async function perbaruiSaldoPelanggan(trx: Trx, pelangganId: string, seka
 }
 
 /**
- * Samakan status invoice dan saldo pelanggan setelah pembayaran terverifikasi di luar verifikasi satu per satu,
- * misalnya tunai pelunasan yang ikut terverifikasi saat tutup kasir diverifikasi (TASK-118, N60). Hanya pesanan dari
- * penawaran yang punya invoice dan saldo.
+ * Samakan status invoice, kuitansi, dan saldo pelanggan setelah pembayaran terverifikasi, baik satu per satu (TASK-037)
+ * maupun tunai pelunasan yang ikut terverifikasi saat tutup kasir diverifikasi (TASK-118, N60). Hanya pesanan dari
+ * penawaran yang punya invoice, kuitansi, dan saldo; penjualan kasir memakai struk.
  */
 export async function samakanSesudahVerifikasi(trx: Trx, pembayaranId: readonly string[], pelakuId: string | null, sekarang: Date): Promise<void> {
   if (pembayaranId.length === 0) return;
+  await terbitkanKuitansi(trx, pembayaranId, sekarang);
   const invoice = await trx
     .selectFrom("alokasi_pembayaran")
     .select("invoice_id")
@@ -211,5 +213,28 @@ export async function samakanSesudahVerifikasi(trx: Trx, pembayaranId: readonly 
     .execute();
   for (const { pelanggan_id } of pelanggan) {
     if (pelanggan_id !== null) await perbaruiSaldoPelanggan(trx, pelanggan_id, sekarang);
+  }
+}
+
+/**
+ * Kuitansi (BYR-01, N61): satu nomor `KWT` berurutan untuk tiap pembayaran pesanan proyek yang terverifikasi dan belum
+ * bernomor, diambil di transaksi yang sama. Nomor tidak pernah dipakai ulang; PDF dibuat saat diunduh.
+ */
+async function terbitkanKuitansi(trx: Trx, pembayaranId: readonly string[], sekarang: Date): Promise<void> {
+  const tanpaNomor = await trx
+    .selectFrom("pembayaran as b")
+    .innerJoin("pesanan as p", "p.id", "b.pesanan_id")
+    .select("b.id")
+    .where("b.id", "in", [...pembayaranId])
+    .where("p.sumber", "=", "PENAWARAN")
+    .where("b.jenis", "=", "PEMBAYARAN")
+    .where("b.status", "=", "TERVERIFIKASI")
+    .where("b.nomor_kuitansi", "is", null)
+    .orderBy("b.dicatat_pada")
+    .orderBy("b.id")
+    .execute();
+  for (const { id } of tanpaNomor) {
+    const nomor = await ambilNomorDokumen(trx, "KWT", sekarang);
+    await trx.updateTable("pembayaran").set({ nomor_kuitansi: nomor }).where("id", "=", id).execute();
   }
 }

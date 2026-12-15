@@ -119,7 +119,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 49 | TASK-035 | Penomoran dokumen dan invoice | G2 · Pembayaran | Backend | [x] invoice per termin, DP otomatis, void lewat persetujuan (N58) |
 | 50 | TASK-036 | Pencatatan pembayaran dan alokasi | G2 · Pembayaran | Backend | [x] |
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [x] |
-| 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [ ] |
+| 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [x] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [ ] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
@@ -750,9 +750,10 @@ Langkah:
 3. Verifikasi memperbarui status invoice dan memicu transisi pesanan (DP → `PROSES_DESAIN`; pelunasan → `SIAP_DISERAHKAN`).
 4. Kuitansi PDF terbit otomatis.
 Kriteria selesai:
-- [ ] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
-- [ ] DP terverifikasi menaikkan status pesanan; DP kurang tidak, kecuali dengan persetujuan Owner
-- [ ] KB-S, KB-D, KB-G
+- [x] Pencatat yang sama ditolak di server dan basis data (BYR-05, U05)
+- [x] DP terverifikasi menaikkan status pesanan; DP kurang tidak (persetujuan Owner untuk DP kurang di TASK-043, N53(f))
+- [x] KB-S, KB-D, KB-G
+Catatan N61: tunai diverifikasi lewat tutup kasir; kuitansi `KWT` terbit untuk pesanan proyek dan PDF-nya di `GET /api/v1/pembayaran/{id}/kuitansi/pdf`; jalur `MENUNGGU_DP → PRODUKSI` menunggu keputusan Owner.
 Catatan N39 dan N42: pesanan kasir QRIS atau transfer berstatus `MENUNGGU_PELUNASAN`; verifikasi mutasinya memindahkan pesanan ke status dari `statusSetelahMutasiTerverifikasi()` di `server/src/modul/kasir/antrean.ts`: `PRODUKSI` (masuk antre) bila `pesanan.perlu_dikerjakan`, selain itu `SIAP_DISERAHKAN`.
 Bergantung pada: TASK-036
 
