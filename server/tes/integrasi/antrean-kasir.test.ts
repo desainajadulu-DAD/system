@@ -6,6 +6,7 @@ import { GET as getAntrean } from "@/app/api/v1/kasir/antrean/route";
 import { GET as getProduk } from "@/app/api/v1/kasir/produk/route";
 import { POST as postBuka } from "@/app/api/v1/kasir/sesi/route";
 import { POST as postTransaksi } from "@/app/api/v1/kasir/transaksi/route";
+import { POST as postVerifikasiBayar } from "@/app/api/v1/pembayaran/[id]/verifikasi/route";
 import { POST as postBuatPelanggan } from "@/app/api/v1/pelanggan/route";
 import { denganTransaksi } from "@/db/transaksi";
 import {
@@ -181,6 +182,24 @@ describe("masuk antrean dan nomor ambil (N42a)", () => {
     expect(tolak.pesan).toContain("belum terverifikasi");
     const serah = await galat(await tahap("ADMIN", transfer.nomor, { versi: 1, aksi: "SERAHKAN" }));
     expect(serah.kode).toBe("VALIDASI_GAGAL");
+  });
+
+  it("mutasi QRIS dan transfer terverifikasi: yang perlu dikerjakan masuk antre, yang tidak siap diambil (TASK-037, N42)", async () => {
+    const qris = await jual([STEMPEL], "QRIS");
+    const transfer = await jual([KERTAS], "TRANSFER");
+    for (const t of [qris, transfer]) {
+      const b = await db.selectFrom("pembayaran").select(["id", "versi"]).where("pesanan_id", "=", t.id).executeTakeFirstOrThrow();
+      const isi = { kunciIdempotensi: randomUUID(), versiData: b.versi, hasil: "TERVERIFIKASI", sumber: "MUTASI_REKENING", alasan: null };
+      const res = await postVerifikasiBayar(minta("MANAGER", `/pembayaran/${b.id}/verifikasi`, "POST", isi), { params: Promise.resolve({ id: b.id }) });
+      expect(res.status).toBe(200);
+    }
+    const { rows } = await sql<{ status: string }>`SELECT status FROM pesanan ORDER BY nomor`.execute(db);
+    expect(rows.map((r) => r.status)).toEqual(["PRODUKSI", "SIAP_DISERAHKAN"]);
+    const daftar = await antrean();
+    expect(daftar.map((p) => [p.nomorAmbil, p.tahap, p.aksi])).toEqual([
+      ["2", "SIAP_DIAMBIL", ["SERAHKAN"]],
+      ["1", "ANTRE", ["MULAI"]],
+    ]);
   });
 });
 

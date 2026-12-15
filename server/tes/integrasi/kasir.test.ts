@@ -344,11 +344,11 @@ describe("tutup dan verifikasi kasir (KSR-06, U14)", () => {
     expect(s.status).toBe("TERVERIFIKASI");
     expect(s.verifikasi).toMatchObject({ oleh: { id: idAkun.get("MANAGER") }, catatan: "Selisih sesuai struk." });
     expect((await bacaAuditSetelah(db, penanda)).map((a) => a.tindakan)).toEqual(["KASIR_DIVERIFIKASI"]);
-    const { rows } = await sql<{ metode: string; status: string; diverifikasi_oleh: string | null }>`
-      SELECT metode, status, diverifikasi_oleh FROM pembayaran ORDER BY metode`.execute(db);
+    const { rows } = await sql<{ metode: string; status: string; diverifikasi_oleh: string | null; sumber_verifikasi: string | null }>`
+      SELECT metode, status, diverifikasi_oleh, sumber_verifikasi FROM pembayaran ORDER BY metode`.execute(db);
     expect(rows).toEqual([
-      { metode: "QRIS", status: "MENUNGGU_VERIFIKASI", diverifikasi_oleh: null },
-      { metode: "TUNAI", status: "TERVERIFIKASI", diverifikasi_oleh: idAkun.get("MANAGER") },
+      { metode: "QRIS", status: "MENUNGGU_VERIFIKASI", diverifikasi_oleh: null, sumber_verifikasi: null },
+      { metode: "TUNAI", status: "TERVERIFIKASI", diverifikasi_oleh: idAkun.get("MANAGER"), sumber_verifikasi: "TUTUP_KASIR" },
     ]);
     // Kirim ulang oleh pemverifikasi yang sama dijawab sesi yang sama; orang lain ditolak.
     expect((await verifikasi(sesi.id, "MANAGER", "Selisih sesuai struk.")).status).toBe(200);
