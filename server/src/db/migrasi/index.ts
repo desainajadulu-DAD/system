@@ -33,6 +33,7 @@ import * as m0031 from "./0031_pesanan_dua_jalur";
 import * as m0032 from "./0032_tabel_invoice";
 import * as m0033 from "./0033_pembayaran_alokasi_dana";
 import * as m0034 from "./0034_verifikasi_pembayaran";
+import * as m0035 from "./0035_pembalik_refund";
 
 /**
  * Daftar migrasi berurutan. Nama kunci = nama berkas tanpa `.ts`.
@@ -74,4 +75,5 @@ export const daftarMigrasi: Record<string, Migration> = {
   "0032_tabel_invoice": m0032,
   "0033_pembayaran_alokasi_dana": m0033,
   "0034_verifikasi_pembayaran": m0034,
+  "0035_pembalik_refund": m0035,
 };

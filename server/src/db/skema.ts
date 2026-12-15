@@ -511,6 +511,29 @@ export interface TabelPembayaran {
   sumber_verifikasi: ColumnType<"MUTASI_REKENING" | "TUTUP_KASIR" | null, "MUTASI_REKENING" | "TUTUP_KASIR" | null | undefined>;
   alasan_tolak: ColumnType<string | null, string | null | undefined>;
   nomor_kuitansi: ColumnType<string | null, string | null | undefined>;
+  /** Alasan baris `DIBALIK` dari endpoint pembalik (migrasi 0035); kosong untuk pembalik void kasir. */
+  alasan_pembalik: ColumnType<string | null, string | null | undefined, never>;
+}
+
+/** Pengajuan refund, transfer, dan nota kreditnya (migrasi 0035; BYR-10). Status dibaca dari persetujuan. */
+export interface TabelRefund {
+  id: ColumnType<string, string | undefined, never>;
+  pesanan_id: ColumnType<string, string, never>;
+  persetujuan_id: ColumnType<string, string, never>;
+  nominal_usulan_rp: ColumnType<string, number, never>;
+  alasan: ColumnType<string, string, never>;
+  diajukan_oleh: ColumnType<string, string, never>;
+  diajukan_pada: ColumnType<Date, Date | undefined, never>;
+  ditransfer_oleh: ColumnType<string | null, never, string>;
+  ditransfer_pada: ColumnType<Date | null, never, Date>;
+  tanggal_transfer: ColumnType<Date | null, never, string>;
+  catatan_transfer: ColumnType<string | null, never, string | null>;
+  jumlah_bukti_direncanakan: ColumnType<number, never, number>;
+  nomor_nota_kredit: ColumnType<string | null, never, string>;
+  invoice_rujukan_id: ColumnType<string | null, never, string | null>;
+  dibuat_pada: ColumnType<Date, Date | undefined, never>;
+  diubah_pada: ColumnType<Date, Date | undefined, Date>;
+  versi: ColumnType<number, number | undefined, number>;
 }
 
 export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";
@@ -911,6 +934,7 @@ export interface Basisdata {
   riwayat_status_pesanan: TabelRiwayatStatusPesanan;
   pengajuan_void_kasir: TabelPengajuanVoidKasir;
   pembayaran: TabelPembayaran;
+  refund: TabelRefund;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;
   produk_toko: TabelProdukToko;
