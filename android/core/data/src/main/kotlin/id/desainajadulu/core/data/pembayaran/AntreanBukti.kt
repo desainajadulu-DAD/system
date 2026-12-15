@@ -47,8 +47,8 @@ interface PenyimpananAntreanBukti {
 enum class HasilPutaran { SELESAI, ULANGI }
 
 /**
- * Antrean unggah foto bukti (TASK-041) dan foto progres SPK (TASK-056). Pembayaran dicatat lebih dulu dengan kunci idempotensi; fotonya menyusul
- * lewat antrean ini agar sinyal buruk tidak menggagalkan pencatatan.
+ * Antrean unggah foto bukti (TASK-041) dan foto progres SPK (TASK-056). Pembayaran dicatat lebih dulu dengan kunci
+ * idempotensi; fotonya menyusul lewat antrean ini agar sinyal buruk tidak menggagalkan pencatatan.
  *
  * Aturan kirim ulang:
  * - Galat jaringan (status 0), batas permintaan (429), dan galat server (5xx) dicoba lagi pada putaran berikutnya.
