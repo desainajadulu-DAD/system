@@ -249,7 +249,7 @@ interface PembayaranRepository {
 
 /** Pengirim satu foto bukti ke server; dipanggil antrean unggah sampai berhasil (lihat [AntreanBukti]). */
 fun interface PengirimBukti {
-    suspend fun kirim(jenis: JenisBukti, targetId: String, isi: ByteArray, tipe: String): HasilData<Unit>
+    suspend fun kirim(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit>
 }
 
 /** Endpoint pembayaran untuk Retrofit. */
@@ -295,6 +295,9 @@ interface LayananPembayaranApi {
     suspend fun unggahBuktiRefund(@Path("id") id: String, @Body isi: okhttp3.RequestBody): Response<ResponsRefund>
 }
 
+/** Jawaban bila foto progres SPK salah dikirim ke pengirim pembayaran; pabrik meneruskannya ke pengirim SPK. */
+internal val BUKAN_PEMBAYARAN = HasilData.Galat(400, "VALIDASI_GAGAL", "Foto progres SPK bukan bukti pembayaran.")
+
 class ApiPembayaranRepository(private val api: LayananPembayaranApi) :
     PembayaranRepository,
     PengirimBukti {
@@ -321,11 +324,12 @@ class ApiPembayaranRepository(private val api: LayananPembayaranApi) :
     override suspend fun catatTransferRefund(id: String, permintaan: PermintaanCatatTransferRefund) =
         panggilApi { api.catatTransferRefund(id, permintaan) }
 
-    override suspend fun kirim(jenis: JenisBukti, targetId: String, isi: ByteArray, tipe: String): HasilData<Unit> {
-        val badan = isi.toRequestBody(tipe.toMediaType())
-        val hasil = when (jenis) {
-            JenisBukti.PEMBAYARAN -> panggilApi { api.unggahBukti(targetId, badan) }
-            JenisBukti.REFUND -> panggilApi { api.unggahBuktiRefund(targetId, badan) }
+    override suspend fun kirim(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> {
+        val badan = isi.toRequestBody(bukti.tipe.toMediaType())
+        val hasil = when (bukti.jenis) {
+            JenisBukti.PEMBAYARAN -> panggilApi { api.unggahBukti(bukti.targetId, badan) }
+            JenisBukti.REFUND -> panggilApi { api.unggahBuktiRefund(bukti.targetId, badan) }
+            JenisBukti.PROGRES_SPK -> return BUKAN_PEMBAYARAN
         }
         return when (hasil) {
             is HasilData.Berhasil -> HasilData.Berhasil(Unit)

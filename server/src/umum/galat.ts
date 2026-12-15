@@ -254,6 +254,16 @@ const KATALOG_GALAT = {
     pesan: "Centang semua butir cek file siap cetak dulu.",
   },
 
+  // SPK, tahap kerja, kendala, foto progres, dan klarifikasi (SPK-02 sampai SPK-06, TASK-056).
+  SPK_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "SPK ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  SPK_TERTAHAN: {
+    status: 409,
+    pesan: "SPK tertahan sampai klarifikasi dijawab.",
+  },
+
   // QC dengan templat, foto bukti, dan hasil (QC-01 sampai QC-04, TASK-057).
   QC_SUDAH_DIUBAH: {
     status: 409,

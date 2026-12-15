@@ -99,6 +99,26 @@ class NavigasiAplikasiTest {
     }
 
     @Test
+    fun `Kepala Produksi membuka antrean SPK lalu rincian tanpa data uang`() {
+        // TASK-056, F-052: SPK proyek per tahap; tidak ada nominal atau Rp di layar SPK.
+        pasang("KEPALA_PRODUKSI")
+        aturanCompose.onNode(itemMenu("Produksi")).performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("Antrean SPK").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("[DEMO] Booth kopi portabel")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onNodeWithText("[DEMO] Booth kopi portabel").performClick()
+        aturanCompose.waitUntil(WAKTU_TUNGGU_MS) {
+            aturanCompose.onAllNodes(hasText("SPK-DEMO-0007")).fetchSemanticsNodes().isNotEmpty()
+        }
+        aturanCompose.onAllNodes(hasText("Rp", substring = true)).assertCountEquals(0)
+        aturanCompose.onNodeWithContentDescription("Kembali").performClick()
+        aturanCompose.waitForIdle()
+        aturanCompose.onNodeWithText("[DEMO] Booth kopi portabel").assertIsDisplayed()
+    }
+
+    @Test
     fun `Kepala Produksi juga membuka antrean kasir`() {
         // Owner menambahkan Kepala Produksi ke peran antrean (N42, 14 Desember 2026).
         pasang("KEPALA_PRODUKSI")

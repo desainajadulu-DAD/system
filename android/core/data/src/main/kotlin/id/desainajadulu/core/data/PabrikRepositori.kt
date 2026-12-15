@@ -41,7 +41,9 @@ import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
 import id.desainajadulu.core.data.pelanggan.LayananPelangganApi
 import id.desainajadulu.core.data.pelanggan.PelangganRepository
 import id.desainajadulu.core.data.pembayaran.ApiPembayaranRepository
+import id.desainajadulu.core.data.pembayaran.BuktiTertunda
 import id.desainajadulu.core.data.pembayaran.FakePembayaranRepository
+import id.desainajadulu.core.data.pembayaran.JenisBukti
 import id.desainajadulu.core.data.pembayaran.LayananPembayaranApi
 import id.desainajadulu.core.data.pembayaran.PembayaranRepository
 import id.desainajadulu.core.data.pembayaran.PengirimBukti
@@ -53,6 +55,10 @@ import id.desainajadulu.core.data.pesanan.ApiPesananRepository
 import id.desainajadulu.core.data.pesanan.FakePesananRepository
 import id.desainajadulu.core.data.pesanan.LayananPesananApi
 import id.desainajadulu.core.data.pesanan.PesananRepository
+import id.desainajadulu.core.data.spk.ApiSpkRepository
+import id.desainajadulu.core.data.spk.FakeSpkRepository
+import id.desainajadulu.core.data.spk.LayananSpkApi
+import id.desainajadulu.core.data.spk.SpkRepository
 import id.desainajadulu.core.jaringan.KlienApi
 import id.desainajadulu.core.jaringan.PemegangSesi
 import id.desainajadulu.core.jaringan.PencegatSesi
@@ -161,19 +167,51 @@ class PabrikRepositori(
     }
 
     /**
-     * Pengirim foto bukti untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua salinan repositori palsu
-     * agar bukti terlihat dari peran mana pun.
+     * Pengirim foto bukti dan foto progres SPK untuk antrean unggah. Di mode data contoh, foto diteruskan ke semua
+     * salinan repositori palsu agar terlihat dari peran mana pun.
      */
-    val pengirimBukti: PengirimBukti get() = when (konfigurasi.sumber) {
-        SumberData.CONTOH -> PengirimBukti { jenis, targetId, isi, tipe ->
-            val semua = synchronized(pembayaranContoh) {
-                pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }
-                pembayaranContoh.values.toList()
+    val pengirimBukti: PengirimBukti get() = PengirimBukti { bukti, isi ->
+        if (bukti.jenis == JenisBukti.PROGRES_SPK) kirimFotoSpk(bukti, isi) else kirimBuktiBayar(bukti, isi)
+    }
+
+    private suspend fun kirimBuktiBayar(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> =
+        when (konfigurasi.sumber) {
+            SumberData.CONTOH -> {
+                val semua = synchronized(pembayaranContoh) {
+                    pembayaranContoh.getOrPut(null) { FakePembayaranRepository(pembacaContoh) }
+                    pembayaranContoh.values.toList()
+                }
+                val hasil = semua.map { it.kirim(bukti, isi) }
+                hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
             }
-            val hasil = semua.map { it.kirim(jenis, targetId, isi, tipe) }
-            hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
+            SumberData.API -> pembayaranApi.kirim(bukti, isi)
         }
-        SumberData.API -> pembayaranApi
+
+    private suspend fun kirimFotoSpk(bukti: BuktiTertunda, isi: ByteArray): HasilData<Unit> {
+        val semua = when (konfigurasi.sumber) {
+            SumberData.CONTOH -> synchronized(spkContoh) {
+                spkContoh.getOrPut(null) { FakeSpkRepository(pembacaContoh) }
+                spkContoh.values.toList()
+            }
+            SumberData.API -> listOf(spkApi)
+        }
+        val hasil = semua.map { it.unggahFoto(bukti.targetId, bukti.tahapId, isi, bukti.tipe) }
+        return when (val pertama = hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()) {
+            is HasilData.Berhasil -> HasilData.Berhasil(Unit)
+            is HasilData.Galat -> pertama
+        }
+    }
+
+    // Satu salinan repositori palsu SPK per peran: antrean dan hak per peran berbeda (Desainer, Kepala produksi, dst).
+    private val spkContoh = mutableMapOf<String?, SpkRepository>()
+    private val spkApi: SpkRepository by lazy { ApiSpkRepository(retrofit.create(LayananSpkApi::class.java)) }
+
+    /** SPK dan antrean produksi (TASK-056; dipenuhi server di TASK-052). [peran] hanya dipakai repositori palsu. */
+    fun spk(peran: String?): SpkRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(spkContoh) {
+            spkContoh.getOrPut(peran) { FakeSpkRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> spkApi
     }
 
     // Satu salinan repositori palsu desain per peran, karena hak dan pelaku contohnya berbeda (Owner, Desainer, Admin).
