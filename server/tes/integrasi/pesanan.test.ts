@@ -11,6 +11,8 @@ import { skemaGalatUntuk } from "@/kontrak/jenis";
 import { skemaResponsDaftarPesanan, skemaResponsPesanan, type DetailPesanan, type KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
+import { detailSpk } from "@/modul/produksi/baca";
+import { perbaruiTahapSpk } from "@/modul/produksi/simpan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
 import { buatPenawaranUji, catatPembayaranUji, type BarisUji } from "../bantuan-pesanan";
 
@@ -130,6 +132,21 @@ async function berhasil(peran: string, p: DetailPesanan, kode: KodeTindakanPesan
   return skemaResponsPesanan.parse(await res.json()).pesanan;
 }
 
+/** Produksi selesai lewat SPK (TASK-052): semua tahap dimulai lalu diselesaikan berurutan. */
+async function selesaiProduksi(peran: string, p: DetailPesanan, pekerjaanId: string | null = null): Promise<DetailPesanan> {
+  let q = db.selectFrom("spk").select("id").where("pesanan_id", "=", p.id);
+  if (pekerjaanId !== null) q = q.where("pekerjaan_id", "=", pekerjaanId);
+  const { id: spkId } = await q.executeTakeFirstOrThrow();
+  const pelaku = { id: id(peran), peran };
+  let s = (await detailSpk(db, pelaku, spkId)).spk;
+  while (s.tahapAktif !== null) {
+    const aktif = s.tahap[s.tahapSelesai];
+    const aksi = aktif.status === "BELUM" ? "MULAI" : "SELESAI";
+    s = (await perbaruiTahapSpk(db, pelaku, spkId, { kunciIdempotensi: randomUUID(), versiData: s.versiData, tahapId: aktif.id, aksi })).spk;
+  }
+  return detail(peran, p.id);
+}
+
 /** DP terverifikasi: dicatat Admin, diverifikasi Manager (pencatat bukan pemverifikasi). */
 async function bayar(p: DetailPesanan, nominalRp: number, status: "MENUNGGU_VERIFIKASI" | "TERVERIFIKASI" = "TERVERIFIKASI"): Promise<string> {
   return catatPembayaranUji(db, p.id, nominalRp, status, id("ADMIN"), id("MANAGER"));
@@ -223,7 +240,7 @@ describe("transisi sah (PSN-02, PRD 5.2)", () => {
     p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
     p = await berhasil("ADMIN", p, "MULAI_PRODUKSI");
     expect(p.status).toBe("PRODUKSI");
-    p = await berhasil("DESAINER", p, "SELESAI_PRODUKSI");
+    p = await selesaiProduksi("DESAINER", p);
     expect(p.status).toBe("QC");
     p = await berhasil("ADMIN", p, "PERLU_PERBAIKAN", { alasan: "Mata ayam kurang satu" });
     expect(p.status).toBe("PERBAIKAN");
@@ -253,7 +270,7 @@ describe("transisi sah (PSN-02, PRD 5.2)", () => {
     await bayar(p, 300_000);
     p = await berhasil("KEPALA_PRODUKSI", p, "MULAI_PRODUKSI");
     expect(p.status).toBe("PRODUKSI");
-    p = await berhasil("KEPALA_PRODUKSI", p, "SELESAI_PRODUKSI");
+    p = await selesaiProduksi("ADMIN", p);
     p = await berhasil("KEPALA_PRODUKSI", p, "LULUS_QC");
     expect(p.status).toBe("SIAP_DISERAHKAN");
     expect(p.tindakan.map((t) => [t.kode, t.boleh])).toEqual([]);
@@ -289,13 +306,13 @@ describe("pesanan gabungan (PSN-03)", () => {
     expect(p.status).toBe("MENUNGGU_DP");
     p = await berhasil("KEPALA_PRODUKSI", p, "MULAI_PRODUKSI", { pekerjaanId: proyek });
     expect(p.status).toBe("PRODUKSI");
-    p = await berhasil("DESAINER", p, "SELESAI_PRODUKSI", { pekerjaanId: cetak });
+    p = await selesaiProduksi("DESAINER", p, cetak);
     expect(p.status).toBe("PRODUKSI");
     expect(p.pekerjaan.map((k) => k.status)).toEqual(["QC", "PRODUKSI"]);
     // Respons memakai sudut pandang pelaku (Desainer tanpa hak QC); tindakan QC dilihat dari Admin.
     expect(p.tindakan.some((t) => t.kode === "LULUS_QC")).toBe(false);
     expect((await detail("ADMIN", p.id)).tindakan.find((t) => t.kode === "LULUS_QC")).toMatchObject({ pekerjaanId: cetak, label: "Lulus QC · Cetak" });
-    p = await berhasil("KEPALA_PRODUKSI", p, "SELESAI_PRODUKSI", { pekerjaanId: proyek });
+    p = await selesaiProduksi("KEPALA_PRODUKSI", p, proyek);
     expect(p.status).toBe("QC");
     const jalurRiwayat = p.riwayat.map((r) => [r.status, r.jalur]);
     expect(jalurRiwayat).toContainEqual(["PRODUKSI", "CETAK"]);
@@ -309,7 +326,7 @@ describe("hak akses per peran", () => {
     let p = await buat([CETAK]);
     await bayar(p, 300_000);
     p = await berhasil("ADMIN", p, "MULAI_PRODUKSI");
-    p = await berhasil("ADMIN", p, "SELESAI_PRODUKSI");
+    p = await selesaiProduksi("ADMIN", p);
     await galat(await tindakan("DESAINER", p, "LULUS_QC"), 403, "AKSES_DITOLAK");
     await galat(await tindakan("MANAGER", p, "LULUS_QC"), 403, "AKSES_DITOLAK");
 
@@ -367,7 +384,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   }
 
   it("menyaring status, jalur, terlambat, tenggat, penanggung jawab, dan kata cari", async () => {
-    await sql`TRUNCATE berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const lewat = await buat([CETAK], { tenggat: "2020-01-01" });
     const gabungan = await buat([CETAK, PROYEK], { tenggat: "2099-01-01" });
     const proyek = await buat([PROYEK], { peran: "OWNER" });
@@ -397,7 +414,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   });
 
   it("halaman berikutnya lewat kursor tanpa baris ganda atau terlewat", async () => {
-    await sql`TRUNCATE berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const dibuat = new Set<string>();
     for (let i = 0; i < 32; i += 1) dibuat.add((await buat([CETAK])).id);
     const satu = await daftar("ADMIN");
