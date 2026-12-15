@@ -120,4 +120,4 @@ export async function catatPembayaranUji(
 
 /** Tabel pesanan dua jalur untuk dikosongkan di tes (pemicu append-only tidak menolak TRUNCATE). */
 export const TABEL_PESANAN_UJI =
-  "riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan";
+  "berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan";

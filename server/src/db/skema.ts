@@ -824,13 +824,41 @@ export interface TabelTerminPenawaran {
 
 /** Tautan pelanggan berkode acak; disimpan hash dan salinan terenkripsi (migrasi 0030; TTS-01, TTS-06). */
 export interface TabelTautanPelanggan extends KolomStandar {
-  jenis: SekaliTulis<"PENAWARAN">;
-  penawaran_id: SekaliTulis<string | null>;
+  jenis: SekaliTulis<JenisTautanPelangganDb>;
+  penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  /** Pesanan tujuan tautan unggah berkas (migrasi 0038, TASK-050). */
+  pesanan_id: SekaliTulis<string | null, string | null | undefined>;
   kode_hash: SekaliTulis<Buffer>;
   kode_terenkripsi: SekaliTulis<Buffer | null>;
   dicabut_pada: Waktu | null;
   dicabut_oleh: string | null;
   alasan_cabut: string | null;
+}
+
+export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS";
+
+export type JenisBerkasDb = "FILE_PELANGGAN";
+export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
+
+/** Berkas tersimpan (migrasi 0038, TASK-050); append-only, isi berkas di penyimpanan berkas. */
+export interface TabelBerkas {
+  id: Generated<string>;
+  jenis: JenisBerkasDb;
+  pesanan_id: string | null;
+  nama_asli: string;
+  tipe: TipeBerkasDb;
+  /** BIGINT dibaca driver `pg` sebagai teks. */
+  ukuran_byte: ColumnType<string, number, never>;
+  hash_sha256: Buffer;
+  kunci_simpan: string;
+  tautan_id: string | null;
+  alamat_ip: string | null;
+  perangkat: string | null;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
 }
 
 /** Keputusan pelanggan atas satu versi penawaran; append-only (migrasi 0030; TTS-04). */
@@ -973,6 +1001,7 @@ export interface Basisdata {
   biaya_penawaran: TabelBiayaPenawaran;
   termin_penawaran: TabelTerminPenawaran;
   tautan_pelanggan: TabelTautanPelanggan;
+  berkas: TabelBerkas;
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;
