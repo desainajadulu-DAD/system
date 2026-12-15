@@ -5,8 +5,8 @@ export const jasa = [
     nama: "Workshop",
     judul: "Gerobak custom, booth dan papan nama",
     seo: "Gerobak Custom & Booth Tebing Tinggi",
-    foto: "gerobak",
-    alt: "Ilustrasi gerobak kopi berkanopi dengan rak dan meja kerja",
+    foto: "gerobak-kopi",
+    alt: "Gerobak kopi dengan panel kayu dan rangka hitam",
     deskripsi:
       "Rancang gerobak jualan, booth atau papan nama di Tebing Tinggi. Diskusikan ukuran lokasi, alat yang dipakai dan identitas usaha Anda dengan tim DAD.",
     pembuka:

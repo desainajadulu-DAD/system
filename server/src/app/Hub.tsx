@@ -42,43 +42,17 @@ function Dadi(): ReactNode {
       <g stroke="#4b20a2" strokeWidth="2.4" fill="url(#dadi-putih)">
         <path d="M46 25L52 9" strokeWidth="4" />
         <circle cx="52" cy="8" r="5" fill="#ffcb23" />
-        <rect
-          x="8"
-          y="33"
-          width="79"
-          height="21"
-          rx="9"
-          fill="url(#dadi-ungu)"
-        />
+        <rect x="8" y="33" width="79" height="21" rx="9" fill="url(#dadi-ungu)" />
         <ellipse cx="46" cy="76" rx="21" ry="20" />
         <ellipse cx="20" cy="77" rx="6" ry="11" transform="rotate(24 20 77)" />
         <g className={c.main}>
-          <rect
-            x="68"
-            y="57"
-            width="14"
-            height="23"
-            rx="7"
-            transform="rotate(38 75 68)"
-          />
+          <rect x="68" y="57" width="14" height="23" rx="7" transform="rotate(38 75 68)" />
         </g>
         <rect x="13" y="17" width="68" height="47" rx="21" />
         <rect x="20" y="25" width="54" height="33" rx="15" fill="#171334" />
       </g>
-      <path
-        className={c.eyes}
-        d="M34 37v7m26-7v7"
-        stroke="#36f6ff"
-        strokeLinecap="round"
-        strokeWidth="6"
-      />
-      <path
-        d="M42 47q5 5 10 0"
-        fill="none"
-        stroke="white"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
+      <path className={c.eyes} d="M34 37v7m26-7v7" stroke="#36f6ff" strokeLinecap="round" strokeWidth="6" />
+      <path d="M42 47q5 5 10 0" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" />
       <image href="/landing/dad.webp" x="34" y="65" width="24" height="24" />
     </svg>
   );
@@ -100,6 +74,8 @@ function bacaMini(): boolean {
 }
 export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
   const path = usePathname();
+  const konteks = pilihan.find(([, slug]) => path === "/layanan/" + slug);
+  const urutan = konteks ? [konteks, ...pilihan.filter((item) => item !== konteks)] : pilihan;
   const dialog = useRef<HTMLDialogElement>(null);
   const tersimpan = useSyncExternalStore(pantau, bacaMini, () => false);
   const [pilihanMini, setPilihanMini] = useState<boolean>();
@@ -145,20 +121,11 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
       )}
       <div className={c.float} data-mini={mini} data-jeda={jeda}>
         {!mini && (
-          <button
-            aria-label="Kecilkan DADI"
-            className={c.min}
-            onClick={kecilkan}
-          >
+          <button aria-label="Kecilkan DADI" className={c.min} onClick={kecilkan}>
             <Minus size={15} />
           </button>
         )}
-        <button
-          className={c.cta}
-          aria-haspopup="dialog"
-          aria-label="Hubungi Kami"
-          onClick={buka}
-        >
+        <button className={c.cta} aria-haspopup="dialog" aria-label="Hubungi Kami" onClick={buka}>
           {!mini && <Dadi />}
           <MessageCircle size={21} />
           <span>Hubungi Kami</span>
@@ -184,12 +151,17 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
           </button>
           <h2 id="hub-title">Hubungi Kami</h2>
           <p>
-            Pilih layanan untuk membuka WhatsApp. Pesan bisa Anda edit sebelum
-            dikirim.
+            {toko
+              ? "Perlu bantuan memilih produk?"
+              : konteks
+                ? "Sedang melihat " + konteks[0] + "?"
+                : "Pilih layanan yang Anda butuhkan."}{" "}
+            Pesan WhatsApp bisa Anda edit sebelum dikirim.
           </p>
-          {pilihan.map(([nama, slug, Icon]) => (
+          {urutan.map(([nama, slug, Icon]) => (
             <a
               key={slug}
+              data-layanan={slug}
               href={whatsapp("saya ingin berkonsultasi tentang " + nama + ".")}
             >
               <Icon />
@@ -197,9 +169,13 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
               <ArrowUpRight />
             </a>
           ))}
-          <a href={whatsapp("saya ingin bertanya tentang pesanan.")}>
+          <a
+            href={whatsapp(
+              toko ? "saya ingin bertanya tentang katalog toko." : "saya ingin bertanya tentang pesanan.",
+            )}
+          >
             <MessageCircle />
-            Pertanyaan umum
+            {toko ? "Tanya katalog" : "Pertanyaan umum"}
             <ArrowUpRight />
           </a>
           <a href={peta}>

@@ -10,7 +10,12 @@ import { KerangkaMemuat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { useSnackbar } from "@/komponen/Snackbar";
 import { TombolTeks, TombolUtama } from "@/komponen/Tombol";
 import { hitungKeranjang, PESAN_MASALAH, syaratCheckout, type BarisTerhitung } from "@/modul/toko/keranjang";
-import { hapusBarisKeranjang, tambahKeKeranjang, ubahBarisKeranjang, useKeranjang } from "../_data/penyimpanan-lokal";
+import {
+  hapusBarisKeranjang,
+  tambahKeKeranjang,
+  ubahBarisKeranjang,
+  useKeranjang,
+} from "../_data/penyimpanan-lokal";
 import { useLuring } from "../_komponen/Luring";
 import { Ilustrasi, LencanaDemo } from "../_komponen/Umum";
 import { Penghitung } from "../produk/[kode]/PemilihProduk";
@@ -89,9 +94,25 @@ function BarisPenawaran({ b }: { b: BarisTerhitung }): ReactNode {
         <p className={gaya.opsiKecil}>
           {b.produk === null ? "Produk sudah tidak tersedia." : "Harga ditetapkan lewat penawaran."}
         </p>
+        {tokoPublik && b.produk && (
+          <Penghitung
+            nilai={b.baris.jumlah}
+            label={"Jumlah " + nama}
+            onUbah={(jumlah) => {
+              ubahBarisKeranjang(b.baris.id, { jumlah });
+            }}
+          />
+        )}
         <div className={gaya.aksiBaris}>
           {b.produk !== null ? (
-            <Link href={penawaran(b.produk)} className={gaya.chip}>
+            <Link
+              href={
+                tokoPublik
+                  ? whatsapp("mohon penawaran untuk " + String(b.baris.jumlah) + " × " + nama + ".")
+                  : penawaran(b.produk)
+              }
+              className={gaya.chip}
+            >
               Minta Penawaran
             </Link>
           ) : null}
@@ -131,9 +152,10 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
       : null;
   const daftar = [...r.siapBeli, ...r.penawaran]
     .map((b) =>
-      [String(b.baris.jumlah) + " × " + (b.produk?.nama ?? ""), ...b.labelOpsi.map((o) => o.nama + " " + o.pilihan)].join(
-        " · ",
-      ),
+      [
+        String(b.baris.jumlah) + " × " + (b.produk?.nama ?? ""),
+        ...b.labelOpsi.map((o) => o.nama + " " + o.pilihan),
+      ].join(" · "),
     )
     .join("\n");
   const bisaLanjut = alasan.length === 0 && !luring;
@@ -168,23 +190,47 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
       </div>
       <aside className={gaya.kotak} aria-labelledby="judul-ringkasan">
         <h2 id="judul-ringkasan">Ringkasan</h2>
-        <dl className={gaya.ringkasan}>
-          <div>
-            <dt>Subtotal siap beli</dt>
-            <dd>{teksRupiah(r.subtotalRp)}</dd>
-          </div>
-          <div className={gaya.total}>
-            <dt>Perkiraan total</dt>
-            <dd>{teksRupiah(r.subtotalRp)}</dd>
-          </div>
-        </dl>
+        {tokoPublik ? (
+          <dl className={gaya.ringkasan} aria-live="polite">
+            {r.siapBeli.length > 0 && (
+              <div className={gaya.total}>
+                <dt>Estimasi siap beli</dt>
+                <dd>
+                  {r.siapBeli.some((b) => b.masalah.length) ? "Periksa pilihan" : teksRupiah(r.subtotalRp)}
+                </dd>
+              </div>
+            )}
+            {r.penawaran.length > 0 && (
+              <div>
+                <dt>{r.penawaran.length} produk custom</dt>
+                <dd>Menunggu penawaran</dd>
+              </div>
+            )}
+          </dl>
+        ) : (
+          <dl className={gaya.ringkasan}>
+            <div>
+              <dt>Subtotal siap beli</dt>
+              <dd>{teksRupiah(r.subtotalRp)}</dd>
+            </div>
+            <div className={gaya.total}>
+              <dt>Perkiraan total</dt>
+              <dd>{teksRupiah(r.subtotalRp)}</dd>
+            </div>
+          </dl>
+        )}
         {tokoPublik ? (
           <>
-            <p className={gaya.keterangan}>Harga akhir dan ongkir dikonfirmasi melalui WhatsApp. Pesanan belum dibuat.</p>
+            <p className={gaya.keterangan}>
+              Harga akhir dan ongkir dikonfirmasi melalui WhatsApp. Pesanan belum dibuat.
+            </p>
             {masalah ? (
               <p role="status">{masalah}</p>
             ) : (
-              <a className={gaya.tautanUtama} href={whatsapp("mohon konfirmasi harga dan ketersediaan:\n" + daftar)}>
+              <a
+                className={gaya.tautanUtama}
+                href={whatsapp("mohon konfirmasi harga dan ketersediaan:\n" + daftar)}
+              >
                 Lanjut via WhatsApp
               </a>
             )}

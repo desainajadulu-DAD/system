@@ -2,17 +2,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Menu,
-  ShoppingBag,
-  X,
-  MapPin,
-  Images,
-  House,
-  LogIn,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, X, MapPin, Images, House, LogIn } from "lucide-react";
 import { pilihan, Hub } from "./Hub";
 import { peta, nomor } from "@/modul/toko/publik";
 import s from "./landing.module.css";
@@ -22,13 +12,7 @@ import { sosial } from "./sosial";
 function Merek(): ReactNode {
   return (
     <Link href="/" className={s.merek}>
-      <Image
-        src="/landing/dad.webp"
-        width={50}
-        height={50}
-        unoptimized
-        alt=""
-      />
+      <Image src="/landing/dad.webp" width={50} height={50} unoptimized alt="" />
       Desain Aja Dulu
     </Link>
   );
@@ -37,14 +21,10 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
   const drawer = useRef<HTMLDialogElement>(null);
   const drop = useRef<HTMLDetailsElement>(null);
   const layanan = pilihan.map(([nama, slug, Icon]) => (
-    <Link
-      key={slug}
-      href={"/layanan/" + slug}
-      aria-current={aktif === slug ? "page" : undefined}
-    >
+    <a key={slug} href={"/layanan/" + slug} aria-current={aktif === slug ? "page" : undefined}>
       <Icon size={19} />
       {nama}
-    </Link>
+    </a>
   ));
   return (
     <>
@@ -56,8 +36,7 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
               ref={drop}
               className={c.drop}
               onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget))
-                  e.currentTarget.open = false;
+                if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
               }}
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
@@ -75,6 +54,7 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
                 }}
               >
                 {layanan}
+                <Link href="/#kebutuhan">Panduan layanan</Link>
                 <Link href="/#layanan">
                   Semua layanan <ArrowUpRight size={17} />
                 </Link>
@@ -108,10 +88,7 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
         aria-label="Menu utama"
         className={c.drawer}
         onClick={(e) => {
-          if (
-            e.target === e.currentTarget ||
-            (e.target instanceof Element && e.target.closest("a"))
-          )
+          if (e.target === e.currentTarget || (e.target instanceof Element && e.target.closest("a")))
             drawer.current?.close();
         }}
       >
@@ -136,6 +113,7 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
             </summary>
             {layanan}
           </details>
+          <Link href="/#kebutuhan"><ArrowUpRight/>Panduan layanan</Link>
           <Link href="/#portofolio">
             <Images />
             Portofolio
@@ -173,9 +151,9 @@ export function Kaki(): ReactNode {
           <div>
             <strong>Layanan</strong>
             {pilihan.map(([nama, slug]) => (
-              <Link key={slug} href={"/layanan/" + slug}>
+              <a key={slug} href={"/layanan/" + slug}>
                 {nama}
-              </Link>
+              </a>
             ))}
           </div>
           <div>

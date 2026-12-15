@@ -1,0 +1,26 @@
+# Tinjauan pemasaran DAD
+
+Cabang ini untuk pengujian sebelum publikasi. Tampilan baru memakai komponen dan arsip Stitch yang sudah ada. Belum ada render baru dari New Stitch Agent. Rancangan layar tambahan menunggu verifikasi versi.
+
+## Pilihan 1 · Identitas dan dokumentasi
+
+Ganti berkas reproduksi di `public/landing/dad.webp` dengan ekspor logo resmi yang telah disetujui. Gambar gerobak dan paper bag berasal dari aset situs lama. Gambar konsep tidak membuktikan hasil produksi.
+
+Isi daftar `proyek` di `server/src/app/bukti.ts` untuk pasangan foto dari proyek yang sama. Simpan media yang sudah disetujui di `server/public/landing`. Gunakan jalur berawalan `/landing/`. Verifikasi identitas pemberi ulasan dan izin kutipan sebelum menandai ulasan terverifikasi. Hanya dokumentasi dengan izin tayang yang boleh masuk repositori. Video opsional menggunakan takarir WebVTT berbahasa Indonesia. Hindari alamat pribadi, data transaksi, wajah dan nomor kontak yang tidak diizinkan.
+
+## Pilihan 2 · Pemasaran dan SEO
+
+- Cocokkan tautan Google Maps, jam buka, nomor telepon dan akun media sosial dengan informasi pemilik. Pastikan domain utama memakai www sebelum mengirim sitemap.
+- Isi GOOGLE_SITE_VERIFICATION untuk verifikasi kepemilikan bila memakai tag HTML. Uji URL utama dan ketiga halaman layanan lewat Google Search Console.
+- Isi NEXT_PUBLIC_GA4_ID saat build untuk mengaktifkan pilihan persetujuan di halaman promosi. Daftarkan dimensi peristiwa layanan, posisi dan modul di GA4. Tinjau pengukuran otomatis tautan keluar agar isi pesan konsultasi tidak ikut dikumpulkan.
+- Rekap sesi serta jumlah peristiwa pilih_kebutuhan, pilih_demo, buka_toko, klik_peta dan klik_whatsapp. Dashboard Excel terpisah menerima angka mingguan secara manual. Klik WhatsApp belum membuktikan chat atau penjualan. Cocokkan dengan jumlah chat dari situs yang menjadi pesanan tanpa menyimpan identitas pelanggan.
+
+## Pilihan 4 · Aplikasi
+
+Uji POS, Office dan Toko Online di halaman aplikasi. Pastikan pesan WhatsApp menyebut modul terpilih. Gunakan tangkapan layar dengan data demo saja.
+
+## Pilihan 3 · Katalog dan estimasi
+
+Gunakan NEXT_PUBLIC_SUMBER_DATA=api dengan DATABASE_URL lingkungan uji yang sah dan profil toko PRODUKSI. Katalog publik membaca sumber master yang sudah ada. Cek satu produk aktif beserta harga yang disetujui, satu layanan custom, satu produk tersembunyi dan satu produk dengan harga bertingkat. Produk tersembunyi tidak boleh muncul. Harga bertingkat tetap melalui penawaran.
+
+Bandingkan harga produk di POS, detail toko dan keranjang untuk opsi dan jumlah yang sama. Batalkan satu opsi tambahan. Pastikan perubahan terlihat di estimasi. Keranjang campuran memisahkan harga siap beli dari permintaan penawaran. Periksa pesan sebelum dikirim. Jalur ini tidak mencatat transaksi atau mengubah persediaan.

@@ -608,3 +608,27 @@
     gap: 12px;
   }
 }
+
+.root :global(#kebutuhan) h2 { font-size:clamp(27px,2.7vw,42px);margin:22px 0 12px }
+.root :global(#kebutuhan) .actions{flex-wrap:wrap;gap:12px 20px;color:#5910ad;margin-bottom:16px}
+.root :global(#kebutuhan) .actions a{min-height:40px}
+.root .demoLayanan {padding:clamp(14px,2vw,28px);background:#1e1034;color:white;border-radius:20px;min-width:0}
+.demoLayanan .demo a,.dark p a {color:#80f6ff;font-size:15px}
+.demoLayanan .demo button{padding:12px clamp(6px,1vw,14px)}
+.demoLayanan .demo img {max-width:100%;width:100%}
+.demoLayanan .demo > div{flex-wrap:wrap}
+.bukti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.bukti figure{margin:0}
+.bukti img,.root video {width:100%;border-radius:16px;height:auto}
+.root video{max-width:640px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .hero > img {transition:transform .6s ease-out}
+ .hero > img:hover {transform:scale(1.015)}
+ .gallery a,.grid a {transition:transform .22s ease-out}
+ .gallery a:hover,.grid a:hover {transform:translateY(-3px)}
+ .grid a:focus-visible img,.gallery a:focus-visible img {transform:scale(1.04)}
+}
+.root .demoLayanan .demo p {color:#f2eaff}
+.detail figure .gerobak {aspect-ratio:1.12;object-fit:cover;object-position:top}
+.root .detail .grid article a {display:inline-flex;font:700 16px/1.4 DMS,sans-serif;letter-spacing:normal;color:var(--purple);gap:6px;min-height:44px}
+.root .detail .grid article a:hover {text-decoration:underline}

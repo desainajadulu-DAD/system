@@ -17,7 +17,13 @@ function kirim(...args: unknown[]) {
 export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
   const [izin, ubah] = useState(false);
   useEffect(() => {
-    if (!id || !izin) return;
+    if (!id || !/^G-[A-Z0-9]+$/.test(id) || !izin) return;
+    kirim("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
     kirim("js", new Date());
     kirim("config", id, {
       send_page_view: false,
@@ -28,7 +34,20 @@ export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
       page_location: location.origin + location.pathname,
     });
     function ukur(e: MouseEvent) {
-      const a = e.target instanceof Element ? e.target.closest("a") : null;
+      if (!(e.target instanceof Element)) return;
+      const demo = e.target.closest<HTMLButtonElement>("button[data-demo]");
+      if (demo) {
+        kirim("event", "pilih_demo", { layanan: "aplikasi-custom", modul: demo.dataset.demo });
+        return;
+      }
+      const tujuan = e.target.closest("#kebutuhan summary");
+      if (tujuan && !tujuan.closest("details")?.open) {
+        kirim("event", "pilih_kebutuhan", {
+          layanan: tujuan.closest("details")?.querySelector<HTMLElement>("[data-layanan]")?.dataset.layanan,
+        });
+        return;
+      }
+      const a = e.target.closest("a");
       if (!a) return;
       const event =
         a.hostname === "wa.me"
@@ -43,17 +62,16 @@ export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
       if (event)
         kirim("event", event, {
           layanan:
-            a.closest("section")?.id === "aplikasi-custom"
-              ? "aplikasi-custom"
-              : layanan,
-          posisi:
-            a.closest("section")?.id ||
-            a.closest("header,footer")?.tagName ||
-            "konten",
+            a.dataset.layanan ??
+            (a.closest("section")?.id === "aplikasi-custom" ? "aplikasi-custom" : layanan),
+          posisi: a.closest("section")?.id || a.closest("header,footer,dialog")?.tagName || "konten",
         });
     }
     document.addEventListener("click", ukur);
-    return () => { document.removeEventListener("click", ukur); };
+    return () => {
+      document.removeEventListener("click", ukur);
+      kirim("consent", "update", { analytics_storage: "denied" });
+    };
   }, [izin, layanan]);
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return null;
   return (
@@ -73,9 +91,7 @@ export function Pengukuran({ layanan }: { layanan: string }): ReactNode {
         />{" "}
         Izinkan Google Analytics untuk kunjungan halaman ini
       </label>
-      {izin && (
-        <Script src={"https://www.googletagmanager.com/gtag/js?id=" + id} />
-      )}
+      {izin && <Script src={"https://www.googletagmanager.com/gtag/js?id=" + id} />}
     </div>
   );
 }

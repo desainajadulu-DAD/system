@@ -1,3 +1,5 @@
+import { whatsapp } from "@/modul/toko/publik";
+import { Pratinjau } from "../../Pratinjau";
 import { Kepala, Kaki } from "../../NavigasiPublik";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -39,26 +41,20 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
   const j = await detail(props);
   const tautan =
     "https://wa.me/6281234915936?text=" +
-    encodeURIComponent(
-      "Halo DAD, saya ingin konsultasi " +
-        j.nama +
-        ". Kebutuhan usaha saya ...",
-    );
+    encodeURIComponent("Halo DAD, saya ingin konsultasi " + j.nama + ". Kebutuhan usaha saya ...");
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: j.judul,
     description: j.deskripsi,
     url: j.url,
+    image: situs + "landing/" + j.foto + ".webp",
     areaServed: "Tebing Tinggi",
-    provider: { "@type": "LocalBusiness", name: "Desain Aja Dulu", url: situs },
+    provider: { "@id": situs + "#bisnis", "@type": "LocalBusiness", name: "Desain Aja Dulu", url: situs },
   };
   return (
     <div className={s.root}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Kepala aktif={j.slug} />
       <main className={s.detail}>
         <section className={s.split}>
@@ -71,21 +67,26 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
               Konsultasi WhatsApp
             </a>
           </div>
-          <figure>
-            <Image
-              width={1200}
-              height={800}
-              alt={j.alt}
-              src={"/landing/" + j.foto + ".webp"}
-              unoptimized
-              preload
-            />
-            <figcaption>
-              {j.foto === "pos"
-                ? "Aplikasi internal DAD · Data demo"
-                : "Ilustrasi konsep desain"}
-            </figcaption>
-          </figure>
+          {j.slug === "aplikasi-custom" ? (
+            <div className={s.demoLayanan}>
+              <Pratinjau konsultasi />
+            </div>
+          ) : (
+            <figure>
+              <Image
+                className={j.slug==="workshop" ? s.gerobak : undefined}
+                width={1200}
+                height={800}
+                alt={j.alt}
+                src={"/landing/" + j.foto + ".webp"}
+                unoptimized
+                preload
+              />
+              <figcaption>
+                {j.slug==="workshop" ? "Referensi gerobak kopi dari situs DAD" : "Ilustrasi konsep desain"}
+              </figcaption>
+            </figure>
+          )}
         </section>
         <section className={s.about}>
           <div className={s.wrap}>
@@ -95,6 +96,9 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
                 <article key={nama}>
                   <h3>{nama}</h3>
                   <p>{isi}</p>
+                  <a href={whatsapp("saya ingin membahas " + nama + " untuk usaha saya.")}>
+                    Tanya tentang {nama} <ArrowUpRight size={16} />
+                  </a>
                 </article>
               ))}
             </div>
@@ -109,9 +113,13 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
               <ArrowUpRight />
             </a>
             <Link
-              href={j.foto === "pos" ? "/#aplikasi-custom" : "/toko/katalog"}
+              href={
+                j.foto === "pos"
+                  ? "/#aplikasi-custom"
+                  : "/toko/katalog?jalur=" + (j.slug === "workshop" ? "PROYEK" : "CETAK")
+              }
             >
-              {j.foto === "pos" ? "Lihat demo aplikasi" : "Buka katalog"}
+              {j.foto === "pos" ? "Lihat teknologi DAD" : "Buka katalog"}
               <ArrowUpRight />
             </Link>
           </div>

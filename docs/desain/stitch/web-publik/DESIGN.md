@@ -32,3 +32,9 @@ Hindari statistik tanpa sumber, testimoni buatan, foto produk pengganti tanpa la
 1. Aktifkan sumber api, hubungkan basis data di lingkungan uji, dan pastikan profil toko berstatus PRODUKSI. Periksa produk publik, izin foto, varian, harga dan tujuan WhatsApp. Jika belum siap, pertahankan jalur konsultasi.
 2. Pasang logo transparan asli. Cek nomor bisnis, jam buka, tautan lokasi dan media sosial dengan pemilik.
 3. Bila tersedia, isi GOOGLE_SITE_VERIFICATION dan NEXT_PUBLIC_GA4_ID sebelum build. Periksa sitemap, domain kanonis www.desainajadulu.com dan persetujuan analitik. Tinjau ulang dari tablet sebelum menyetujui publikasi.
+
+## Tahap pemasaran
+
+Gunakan kembali kisi layanan, panel pertanyaan, pratinjau aplikasi, dan panel kontak yang sudah ada. Empat tujuan pengunjung mengarah ke layanan, contoh produk, dan percakapan yang sesuai. Tampilkan demo aplikasi dengan tab POS, Office dan Toko Online di halaman aplikasi. Pertahankan warna pilihan serta indikator fokus. Batasi animasi gambar ke perangkat dengan penunjuk presisi, tanpa gerakan saat pengguna mengurangi animasi.
+
+Gunakan gambar gerobak dan paper bag dari situs DAD sebagai referensi visual. Jangan menyebutnya dokumentasi produksi. Tampilkan pasangan sebelum dan sesudah hanya dengan izin. Tunda render layar baru sampai akses New Stitch Agent dapat diverifikasi.

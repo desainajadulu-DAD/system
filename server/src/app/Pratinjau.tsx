@@ -1,6 +1,6 @@
 "use client";
 
-
+import { whatsapp } from "@/modul/toko/publik";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import s from "./landing.module.css";
@@ -24,7 +24,7 @@ const demo = [
     isi: "Bantu pembeli memilih produk dan mengajukan penawaran.",
   },
 ];
-export function Pratinjau(): ReactNode {
+export function Pratinjau({ konsultasi = false }: { konsultasi?: boolean }): ReactNode {
   const [aktif, pilih] = useState(demo[0]);
   return (
     <div className={s.demo}>
@@ -32,6 +32,7 @@ export function Pratinjau(): ReactNode {
         {demo.map((item) => (
           <button
             type="button"
+            data-demo={item.src}
             key={item.src}
             aria-pressed={item === aktif}
             onClick={() => {
@@ -42,14 +43,21 @@ export function Pratinjau(): ReactNode {
           </button>
         ))}
       </div>
-      <Image
-        width={1280}
-        height={800}
-        src={"/landing/" + aktif.src + ".webp"}
-        alt={aktif.alt}
-        unoptimized
-      />
+      <Image width={1280} height={800} src={"/landing/" + aktif.src + ".webp"} alt={aktif.alt} unoptimized />
       <p aria-live="polite">Demo · {aktif.isi}</p>
+      {konsultasi && (
+        <p>
+          <a
+            href={whatsapp(
+              "saya ingin membahas aplikasi " +
+                aktif.nama +
+                " untuk usaha saya. Perangkat yang digunakan: … Pekerjaan yang ingin saya permudah: …",
+            )}
+          >
+            Bahas kebutuhan {aktif.nama} di WhatsApp
+          </a>
+        </p>
+      )}
     </div>
   );
 }
