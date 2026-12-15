@@ -1,0 +1,11 @@
+{
+  "tab": "DIKERJAKAN",
+  "pekerjaan": [],
+  "kursorBerikutnya": null,
+  "jumlahPerTab": {
+    "DIKERJAKAN": 0,
+    "MENUNGGU_PELANGGAN": 0,
+    "REVISI_MASUK": 0,
+    "CEK_SIAP_CETAK": 0
+  }
+}

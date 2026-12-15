@@ -239,6 +239,20 @@ const KATALOG_GALAT = {
     status: 413,
     pesan: "Ukuran berkas melebihi batas unggahan.",
   },
+
+  // Desain berversi, jatah revisi, dan cek siap cetak (DSN-02 sampai DSN-05, TASK-055).
+  DESAIN_SUDAH_DIUBAH: {
+    status: 409,
+    pesan: "Pekerjaan desain ini baru saja diubah. Muat ulang lalu coba lagi.",
+  },
+  REVISI_MELEBIHI_JATAH: {
+    status: 409,
+    pesan: "Revisi ini melebihi jatah. Tunggu biaya tambahan disetujui pelanggan sebelum dikerjakan.",
+  },
+  CEK_SIAP_CETAK_BELUM_LENGKAP: {
+    status: 409,
+    pesan: "Centang semua butir cek file siap cetak dulu.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

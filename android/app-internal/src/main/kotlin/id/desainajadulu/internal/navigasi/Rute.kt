@@ -36,6 +36,11 @@ object Rute {
 
     const val GRAF_PRODUKSI = "graf_produksi"
     const val PRODUKSI = "produksi"
+    const val ANTREAN_PRODUKSI_KASIR = "produksi/antrean-kasir"
+    const val ANTREAN_DESAIN = "produksi/desain"
+    const val ARG_ID_DESAIN = "idDesain"
+    const val DETAIL_DESAIN = "produksi/desain/{$ARG_ID_DESAIN}"
+    const val SIAP_CETAK_DESAIN = "produksi/desain/{$ARG_ID_DESAIN}/siap-cetak"
 
     const val GRAF_LAINNYA = "graf_lainnya"
     const val LAINNYA = "lainnya"
@@ -81,6 +86,13 @@ object Rute {
     fun penawaranDariInquiry(idInquiry: String): String = "lainnya/inquiry/${Uri.encode(idInquiry)}/penawaran-baru"
 
     fun detailPenawaran(id: String): String = "lainnya/penawaran/${Uri.encode(id)}"
+}
+
+/** Pembangun rute layar desain (TASK-055); polanya ada di [Rute]. */
+object RuteDesain {
+    fun rincian(id: String): String = "produksi/desain/${Uri.encode(id)}"
+
+    fun siapCetak(id: String): String = "produksi/desain/${Uri.encode(id)}/siap-cetak"
 }
 
 /** Pembangun rute layar pembayaran (TASK-041); polanya ada di [Rute]. */

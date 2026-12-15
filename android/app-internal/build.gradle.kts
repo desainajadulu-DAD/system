@@ -83,6 +83,7 @@ dependencies {
     implementation(project(":fitur:penawaran"))
     implementation(project(":fitur:pesanan"))
     implementation(project(":fitur:pembayaran"))
+    implementation(project(":fitur:desain"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

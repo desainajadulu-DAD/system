@@ -8,6 +8,10 @@ import id.desainajadulu.core.data.asisten.ApiAsistenRepository
 import id.desainajadulu.core.data.asisten.AsistenRepository
 import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.contoh.PembacaContoh
+import id.desainajadulu.core.data.desain.ApiDesainRepository
+import id.desainajadulu.core.data.desain.DesainRepository
+import id.desainajadulu.core.data.desain.FakeDesainRepository
+import id.desainajadulu.core.data.desain.LayananDesainApi
 import id.desainajadulu.core.data.kasir.ApiKasirRepository
 import id.desainajadulu.core.data.kasir.ApiLaporanKasirRepository
 import id.desainajadulu.core.data.kasir.ApiPelunasanKasirRepository
@@ -63,6 +67,8 @@ import retrofit2.Retrofit
  *
  * [pemegangSesi] memberi token sesi ke setiap permintaan API dan menerima laporan sesi dicabut.
  */
+// Satu fungsi per modul repositori; memecah pabrik hanya memindahkan pilihan sumber data ke banyak tempat.
+@Suppress("TooManyFunctions")
 class PabrikRepositori(
     private val konfigurasi: KonfigurasiData,
     private val pembacaContoh: PembacaContoh = PembacaContoh(),
@@ -168,6 +174,17 @@ class PabrikRepositori(
             hasil.firstOrNull { it is HasilData.Berhasil } ?: hasil.first()
         }
         SumberData.API -> pembayaranApi
+    }
+
+    // Satu salinan repositori palsu desain per peran, karena hak dan pelaku contohnya berbeda (Owner, Desainer, Admin).
+    private val desainContoh = mutableMapOf<String?, DesainRepository>()
+
+    /** Antrean dan versi desain (TASK-055; dipenuhi server di TASK-049). [peran] hanya dipakai repositori palsu. */
+    fun desain(peran: String?): DesainRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> synchronized(desainContoh) {
+            desainContoh.getOrPut(peran) { FakeDesainRepository(pembacaContoh, peran) }
+        }
+        SumberData.API -> ApiDesainRepository(retrofit.create(LayananDesainApi::class.java))
     }
 
     /**
