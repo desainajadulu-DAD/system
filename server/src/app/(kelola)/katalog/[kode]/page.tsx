@@ -1,3 +1,9 @@
+import { AlatProduk } from "../AlatProduk";
+import { ambilDb } from "@/db/koneksi";
+import { biayaProduk, bahanAktif } from "@/modul/master/operasional";
+import { bacaProdukToko } from "@/modul/toko/layanan-pengaturan-toko";
+import { tampilUntukPelanggan } from "@/modul/toko/katalog-publik";
+import { konfigurasiDariEnv as konfigurasiMaster } from "@/contoh/penyedia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -181,6 +187,11 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
   const hariIni = tanggalWib(new Date());
   const owner = pelaku.peran === "OWNER";
   const bolehUbah = bolehKelolaKatalog(pelaku.peran) && (p.status !== "AKTIF" || owner);
+  const kelola = bolehKelolaKatalog(pelaku.peran) && konfigurasiMaster().sumber === "api";
+  const bagikan = kelola || (pelaku.peran === "ADMIN" && konfigurasiMaster().sumber === "api");
+  const dataToko = bagikan ? (await bacaProdukToko(ambilDb(), new Date(), p.kode))[0] : undefined;
+  const toko = dataToko && (kelola || tampilUntukPelanggan(dataToko)) ? dataToko : undefined;
+  const biaya = kelola && owner ? await biayaProduk(ambilDb(), p.kode) : null;
   const terpenuhi = d.checklist.filter((b) => b.terpenuhi).length;
 
   return (
@@ -196,6 +207,19 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
           ) : null
         }
       />
+      {bagikan && (
+        <AlatProduk
+          kelola={kelola}
+          key={p.kode}
+          p={p}
+          biaya={biaya}
+          bahan={biaya ? await bahanAktif(ambilDb()) : []}
+          harga={d.hargaBerlaku?.tingkat ?? []}
+          deskripsi={toko?.deskripsi ?? ""}
+          foto={toko?.foto.map(({ url }) => url) ?? []}
+          publik={!!toko && tampilUntukPelanggan(toko)}
+        />
+      )}
       <div className={gayaKatalog.tataDetail}>
         <div className={gayaKatalog.tumpuk}>
           <Kartu>

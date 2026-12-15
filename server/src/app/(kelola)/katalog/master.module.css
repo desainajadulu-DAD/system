@@ -1,0 +1,239 @@
+.box,
+.public {
+  color: #282635;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.box {
+  background: white;
+  border: 1px solid #e1dce9;
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #38174e07;
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+  container-type: inline-size;
+}
+.box h3 {
+  font-size: 18px;
+  margin: 6px 0 16px;
+}
+.box p {
+  color: #625c70;
+  margin: 10px 0;
+}
+.row,
+.line,
+.cost {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.row strong {
+  margin-right: auto;
+  align-self: center;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.row span,
+.row a {
+  align-self: center;
+}
+.line {
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #edeaf3;
+  padding: 8px 0;
+}
+.box label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 0;
+  flex: 1 1 155px;
+}
+.box :is(input, select, textarea),
+.row input,
+.row button,
+.box button,
+.wa {
+  font: inherit;
+  color: #31273f;
+  padding: 10px 14px;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #d9d5e3;
+  background: white;
+  border-radius: 10px;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.box :is(input, select, textarea) {
+  width: 100%;
+  font-weight: 400;
+  font-size: 15px;
+}
+.box textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 185px;
+}
+.row button,
+.box button,
+.wa {
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+.box button:hover,
+.row button:hover,
+.box button[aria-pressed="true"] {
+  border-color: #784faf;
+  color: #64369e;
+  background: #f4edff;
+}
+.box button.primary,
+.box button.primary:hover {
+  background: #7041aa;
+  color: white;
+  border-color: #7041aa;
+}
+.box button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.box a,
+.box summary {
+  font-weight: 600;
+  color: #664096;
+  cursor: pointer;
+}
+.box summary {
+  padding: 14px 0;
+}
+.box :focus-visible,
+.row :focus-visible {
+  outline: 3px solid #aa85db;
+  outline-offset: 2px;
+}
+.box .wa,
+.public .wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #006d69;
+  border-color: #006d69;
+  color: white;
+  text-decoration: none;
+}
+.wa:hover,
+.primary:hover {
+  filter: brightness(0.93);
+}
+.thumb {
+  float: left;
+  object-fit: cover;
+  margin-right: 12px;
+  border-radius: 10px;
+}
+.split,
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+}
+.split > div {
+  min-width: 0;
+}
+.split label {
+  margin-bottom: 12px;
+}
+.split button:has(img) {
+  padding: 4px;
+  display: flex;
+}
+.split button img {
+  object-fit: cover;
+  border-radius: 6px;
+}
+.hero {
+  width: 100%;
+  height: clamp(220px, 32vw, 390px);
+  object-fit: contain;
+  background: #f6f5f8;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.cost {
+  margin: 14px 0;
+  padding: 14px;
+  background: #f7f6fa;
+  border-radius: 12px;
+}
+.cost label {
+  flex-basis: 95px;
+}
+.cost label:nth-child(2) {
+  flex-grow: 2;
+}
+.public {
+  width: min(92%, 1040px);
+  margin: auto;
+  padding: 100px 0 60px;
+}
+.public h1 {
+  font:
+    700 clamp(32px, 5vw, 58px)/1.1 Sora,
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.public p {
+  margin: 20px 0;
+  max-width: 72ch;
+}
+.photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #f5f4f8;
+}
+@container (max-width:690px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 230px;
+  }
+  .row strong {
+    width: 100%;
+  }
+  .box label {
+    flex-basis: 130px;
+  }
+}
+@media (max-width: 620px) {
+  .photos {
+    grid-template-columns: 1fr;
+  }
+  .box input,
+  .box select,
+  .box textarea {
+    font-size: 16px;
+  }
+  .row button {
+    padding-inline: 10px;
+  }
+}
