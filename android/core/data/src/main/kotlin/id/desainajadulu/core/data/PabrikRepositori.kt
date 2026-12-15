@@ -240,7 +240,9 @@ class PabrikRepositori(
 
     /** QC dengan foto bukti (TASK-057; dipenuhi server di TASK-053). [peran] hanya dipakai repositori palsu. */
     fun qc(peran: String?): QcRepository = when (konfigurasi.sumber) {
-        SumberData.CONTOH -> synchronized(qcContoh) { qcContoh.getOrPut(peran) { FakeQcRepository(pembacaContoh, peran) } }
+        SumberData.CONTOH -> synchronized(qcContoh) {
+            qcContoh.getOrPut(peran) { FakeQcRepository(pembacaContoh, peran) }
+        }
         SumberData.API -> qcApi
     }
 

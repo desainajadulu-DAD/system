@@ -23,10 +23,6 @@ import id.desainajadulu.fitur.pascaproduksi.qc.LayarDetailQc
 import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarAntreanSerahTerima
 import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarDetailSerahTerima
 import id.desainajadulu.fitur.produksi.layar.AntreanFotoProgres
-import id.desainajadulu.fitur.pascaproduksi.qc.LayarAntreanQc
-import id.desainajadulu.fitur.pascaproduksi.qc.LayarDetailQc
-import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarAntreanSerahTerima
-import id.desainajadulu.fitur.pascaproduksi.serahterima.LayarDetailSerahTerima
 import id.desainajadulu.fitur.produksi.layar.AntreanFotoProgresBukti
 import id.desainajadulu.fitur.produksi.layar.LayarAntreanSpk
 import id.desainajadulu.fitur.produksi.layar.LayarDetailSpk
@@ -137,40 +133,7 @@ fun NavGraphBuilder.grafProduksi(
             }
         }
     }
-    composable(Rute.ANTREAN_DESAIN) { entri ->
-        DijagaPeran(bolehDesain, R.string.akses_desain, R.string.menu_produksi) {
-            LayarAntreanDesain(
-                onBukaDesain = { if (entri.masihAktif()) pengendali.navigate(RuteDesain.rincian(it)) },
-                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
-                repositori = repositoriDesain(peran),
-                hanyaSayaAwal = peran == PeranInternal.DESAINER
-            )
-        }
-    }
-    composable(Rute.DETAIL_DESAIN) { entri ->
-        DijagaPeran(bolehDesain, R.string.akses_desain, R.string.menu_produksi) {
-            LayarDetailDesain(
-                idDesain = entri.arg(Rute.ARG_ID_DESAIN),
-                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
-                onBukaSiapCetak = { if (entri.masihAktif()) pengendali.navigate(RuteDesain.siapCetak(it)) },
-                onPesan = onPesan,
-                repositori = repositoriDesain(peran),
-                hanyaLihat = peran !in PERAN_KELOLA_DESAIN
-            )
-        }
-    }
-    composable(Rute.SIAP_CETAK_DESAIN) { entri ->
-        DijagaPeran(peran in PERAN_KELOLA_DESAIN, R.string.akses_desain, R.string.menu_produksi) {
-            val kembali = { if (entri.masihAktif()) pengendali.popBackStack() }
-            LayarSiapCetak(
-                idDesain = entri.arg(Rute.ARG_ID_DESAIN),
-                onKembali = { kembali() },
-                onSelesai = { kembali() },
-                onPesan = onPesan,
-                repositori = repositoriDesain(peran)
-            )
-        }
-    }
+    ruteDesain(pengendali, peran, bolehDesain, onPesan)
     ruteSpk(pengendali, peran, bolehSpk, onPesan)
     rutePascaproduksi(pengendali, peran, bolehPasca, onPesan)
 }
@@ -219,6 +182,48 @@ private fun NavGraphBuilder.rutePascaproduksi(
                 onPesan = onPesan,
                 repositori = repositoriSerahTerima(peran),
                 hanyaLihat = hanyaLihat
+            )
+        }
+    }
+}
+
+private fun NavGraphBuilder.ruteDesain(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    bolehDesain: Boolean,
+    onPesan: (String, Boolean) -> Unit
+) {
+    composable(Rute.ANTREAN_DESAIN) { entri ->
+        DijagaPeran(bolehDesain, R.string.akses_desain, R.string.menu_produksi) {
+            LayarAntreanDesain(
+                onBukaDesain = { if (entri.masihAktif()) pengendali.navigate(RuteDesain.rincian(it)) },
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                repositori = repositoriDesain(peran),
+                hanyaSayaAwal = peran == PeranInternal.DESAINER
+            )
+        }
+    }
+    composable(Rute.DETAIL_DESAIN) { entri ->
+        DijagaPeran(bolehDesain, R.string.akses_desain, R.string.menu_produksi) {
+            LayarDetailDesain(
+                idDesain = entri.arg(Rute.ARG_ID_DESAIN),
+                onKembali = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onBukaSiapCetak = { if (entri.masihAktif()) pengendali.navigate(RuteDesain.siapCetak(it)) },
+                onPesan = onPesan,
+                repositori = repositoriDesain(peran),
+                hanyaLihat = peran !in PERAN_KELOLA_DESAIN
+            )
+        }
+    }
+    composable(Rute.SIAP_CETAK_DESAIN) { entri ->
+        DijagaPeran(peran in PERAN_KELOLA_DESAIN, R.string.akses_desain, R.string.menu_produksi) {
+            val kembali = { if (entri.masihAktif()) pengendali.popBackStack() }
+            LayarSiapCetak(
+                idDesain = entri.arg(Rute.ARG_ID_DESAIN),
+                onKembali = { kembali() },
+                onSelesai = { kembali() },
+                onPesan = onPesan,
+                repositori = repositoriDesain(peran)
             )
         }
     }

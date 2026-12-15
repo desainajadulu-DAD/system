@@ -128,7 +128,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [ ] |
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [ ] |
-| 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [ ] sedang dikerjakan |
+| 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
@@ -1009,14 +1009,14 @@ Bergantung pada: TASK-051
 Fitur: F-053, F-054
 Tujuan: Ayura dan Heru menjalankan QC dan serah terima dari HP.
 Skill: Kerja Bertahap, Material 3, Android Skills
-Berkas/area: `android/fitur/qc/`, `android/fitur/serah-terima/`
+Berkas/area: `android/fitur/pascaproduksi/` (QC dan serah terima dalam satu modul, N66 k), `android/core/kamera/`
 Langkah:
 1. Checklist QC dengan foto wajib; hasil dan alasan.
 2. Serah terima dengan tombol terkunci saat saldo belum nol (alasan ditampilkan), tanda tangan di layar, foto sebelum dan sesudah.
 Kriteria selesai:
-- [ ] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
-- [ ] KB-A, KB-L, KB-G
-- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner)
+- [x] Tombol serah terima nonaktif dengan alasan saat saldo belum nol
+- [x] KB-A, KB-L, KB-G
+- [ ] KB-F (tahap frontend: data contoh sesuai kontrak, disetujui Owner) — data contoh sesuai kontrak sudah; menunggu persetujuan desain Owner (N66)
 Bergantung pada: TASK-052
 
 ### TASK-058: Tautan status lengkap
