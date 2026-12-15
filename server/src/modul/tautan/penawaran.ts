@@ -92,9 +92,30 @@ async function bacaVersi(db: DbAtauTrx, penawaranId: string, kunci: boolean) {
     .orderBy("nomor_versi", "desc");
   if (kunci) q = q.forUpdate();
   const semua: VersiRingkas[] = await q.execute();
-  const terkirim = semua.find((v) => v.status !== "DRAF");
-  if (terkirim === undefined) throw buatGalat("TIDAK_DITEMUKAN", PESAN_TIDAK_DITEMUKAN);
-  return { terkirim, adaLebihBaru: semua[0].nomor_versi > terkirim.nomor_versi };
+  const terbaru = semua.find((v) => v.status !== "DRAF");
+  if (terbaru === undefined) throw buatGalat("TIDAK_DITEMUKAN", PESAN_TIDAK_DITEMUKAN);
+  const berlaku = await versiBerlakuPesanan(db, penawaranId, terbaru.id);
+  const terkirim = berlaku === null ? terbaru : (semua.find((v) => v.id === berlaku) ?? terbaru);
+  return { terkirim, adaLebihBaru: semua[0].nomor_versi > terkirim.nomor_versi, punyaPesanan: berlaku !== null };
+}
+
+/**
+ * Penawaran yang sudah menjadi pesanan (TASK-043b): pelanggan melihat revisi permintaan perubahan yang masih terbuka,
+ * atau versi yang dipakai pesanan. Revisi dari permintaan yang sudah dibatalkan tidak tampil dan tidak bisa diputuskan.
+ * Mengembalikan id versi yang ditampilkan, atau `null` bila penawaran belum menjadi pesanan.
+ */
+async function versiBerlakuPesanan(db: DbAtauTrx, penawaranId: string, terbaruId: string): Promise<string | null> {
+  const p = await db.selectFrom("pesanan").select(["id", "versi_penawaran_id"]).where("penawaran_id", "=", penawaranId).executeTakeFirst();
+  if (p === undefined || p.versi_penawaran_id === null) return null;
+  const revisi = await db
+    .selectFrom("perubahan_order")
+    .select("id")
+    .where("pesanan_id", "=", p.id)
+    .where("versi_revisi_id", "=", terbaruId)
+    .where("diterapkan_pada", "is", null)
+    .where("dibatalkan_pada", "is", null)
+    .executeTakeFirst();
+  return revisi === undefined ? p.versi_penawaran_id : terbaruId;
 }
 
 function statusPelanggan(v: VersiRingkas, adaLebihBaru: boolean, statusStaf: Penawaran["status"]): StatusPenawaranPelanggan {
@@ -171,7 +192,7 @@ export async function putuskanPenawaranPelanggan(
   const permintaan = validasi(skemaPermintaanKeputusanPelanggan, isiMentah);
   return denganTransaksi(db, async (trx) => {
     const { tautanId, penawaranId } = await cariTautan(trx, kode, klien);
-    const { terkirim: v, adaLebihBaru } = await bacaVersi(trx, penawaranId, true);
+    const { terkirim: v, adaLebihBaru, punyaPesanan } = await bacaVersi(trx, penawaranId, true);
     if (adaLebihBaru || permintaan.versi !== v.nomor_versi) throw buatGalat("PENAWARAN_BERUBAH");
     if (v.status === "DISETUJUI" || v.status === "DITOLAK") throw buatGalat("PENAWARAN_SUDAH_DIPUTUSKAN");
     const berlaku = await trx
@@ -200,7 +221,8 @@ export async function putuskanPenawaranPelanggan(
       .where("id", "=", v.id)
       .execute();
     // TASK-035: invoice DP dari termin pertama, langsung terbit bila rekening resmi sudah diatur (BYR-01, BYR-03).
-    const invoiceDp = permintaan.keputusan === "SETUJU" ? await buatInvoiceDpOtomatis(trx, penawaranId, sekarang) : null;
+    // Revisi perubahan order (TASK-043b): invoice selisih dibuat saat perubahan diterapkan, bukan saat pelanggan setuju.
+    const invoiceDp = permintaan.keputusan === "SETUJU" && !punyaPesanan ? await buatInvoiceDpOtomatis(trx, penawaranId, sekarang) : null;
     const hasil = await susun(trx, { ...v, status: statusBaru }, false, sekarang);
     const ringkas = {
       nomor: hasil.penawaran.nomor,

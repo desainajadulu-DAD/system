@@ -16,6 +16,7 @@ import {
 } from "@/kontrak/pelanggan/kontrak";
 import { catatAudit } from "@/modul/audit/layanan";
 import { denganIdempotensi } from "@/modul/idempotensi/layanan";
+import { SYARAT_ITEM_BERLAKU } from "@/modul/pesanan/baca";
 import { buatGalat, validasi } from "@/umum/galat";
 import { bacaTitikMaps } from "@/umum/titik-maps";
 import { waktuWib } from "@/umum/waktu";
@@ -125,6 +126,7 @@ async function bacaRiwayatPesanan(db: Db, pelangganId: string) {
         .selectFrom("item_pesanan as i")
         .select(sql<string>`string_agg(i.nama_produk || ' ×' || i.jumlah, ', ' ORDER BY i.urutan)`.as("r"))
         .whereRef("i.pesanan_id", "=", "ps.id")
+        .where(SYARAT_ITEM_BERLAKU)
         .as("ringkasan"),
     )
     .where("ps.pelanggan_id", "=", pelangganId)

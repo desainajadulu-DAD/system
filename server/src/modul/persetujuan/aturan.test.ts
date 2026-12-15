@@ -28,8 +28,8 @@ describe("lewatiBatas: nilai di atas batas masuk antrean (APV-01, A5 'di atas Rp
 });
 
 describe("JENIS_BERBATAS: hanya kegiatan 'di atas batas' atau 'di luar limit' yang memakai batas nominal", () => {
-  it("diskon, perubahan order, dan PO memakai batas; kegiatan lain selalu masuk antrean", () => {
-    expect([...JENIS_BERBATAS].sort()).toEqual(["DISKON", "PERUBAHAN_ORDER", "PO"]);
+  it("diskon dan PO memakai batas; perubahan order dan kegiatan lain selalu masuk antrean (N66)", () => {
+    expect([...JENIS_BERBATAS].sort()).toEqual(["DISKON", "PO"]);
   });
 });
 

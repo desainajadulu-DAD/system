@@ -9,11 +9,11 @@ import type { JenisPersetujuan, LangkahPersetujuan } from "@/kontrak/persetujuan
  */
 
 /**
- * Kegiatan yang hanya masuk antrean bila nilainya di atas batas: "diskon di atas batas" dan "perubahan order yang
- * menaikkan harga di atas batas" (workflow-tim 6), serta "PO di luar limit" (blueprint 9). Kegiatan lain selalu
- * masuk antrean berapa pun nilainya.
+ * Kegiatan yang hanya masuk antrean bila nilainya di atas batas: "diskon di atas batas" (workflow-tim 6) dan "PO di
+ * luar limit" (blueprint 9). Kegiatan lain selalu masuk antrean berapa pun nilainya, termasuk perubahan order:
+ * Owner memutuskan semua perubahan order (keputusan N66, 15 Desember 2026).
  */
-export const JENIS_BERBATAS: ReadonlySet<JenisPersetujuan> = new Set<JenisPersetujuan>(["DISKON", "PERUBAHAN_ORDER", "PO"]);
+export const JENIS_BERBATAS: ReadonlySet<JenisPersetujuan> = new Set<JenisPersetujuan>(["DISKON", "PO"]);
 
 /** A5: "di atas Rp30.000", jadi nilai yang sama dengan batas tidak masuk antrean. */
 export function lewatiBatas(nominalRp: number, batasRp: number): boolean {

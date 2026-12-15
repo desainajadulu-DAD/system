@@ -205,6 +205,16 @@ function rincianItem(i: { spesifikasi: string | null; lebar_cm: number | null; t
   return bagian.length === 0 ? null : bagian.join(", ");
 }
 
+/**
+ * Baris `item_pesanan as i` yang berlaku: baris pesanan kasir, atau baris dari versi penawaran yang sedang dipakai
+ * pesanan. Baris versi lama tetap tersimpan (tidak bisa diubah atau dihapus) setelah perubahan order (TASK-043b).
+ */
+export const SYARAT_ITEM_BERLAKU = sql<boolean>`(
+  i.item_penawaran_id IS NULL
+  OR (SELECT ip.versi_penawaran_id FROM item_penawaran ip WHERE ip.id = i.item_penawaran_id)
+     = (SELECT ps.versi_penawaran_id FROM pesanan ps WHERE ps.id = i.pesanan_id)
+)`;
+
 /** Rincian pesanan untuk pelaku; galat `TIDAK_DITEMUKAN` bila tidak ada atau bukan pesanan dari penawaran. */
 export async function bacaDetailPesanan(db: Db, pelaku: PelakuPesanan, id: string, sekarang = new Date()): Promise<{ pesanan: DetailPesanan }> {
   if (!POLA_UUID.test(id)) throw pesananTidakDitemukan();
@@ -214,10 +224,11 @@ export async function bacaDetailPesanan(db: Db, pelaku: PelakuPesanan, id: strin
   const [pekerjaan, item, riwayat, bayar, direfund] = await Promise.all([
     bacaPekerjaan(db, [p.id]),
     db
-      .selectFrom("item_pesanan")
-      .select(["id", "pekerjaan_id", "nama_produk", "spesifikasi", "lebar_cm", "tinggi_cm", "jumlah", "satuan", "subtotal_rp"])
-      .where("pesanan_id", "=", p.id)
-      .orderBy("urutan")
+      .selectFrom("item_pesanan as i")
+      .select(["i.id", "i.pekerjaan_id", "i.nama_produk", "i.spesifikasi", "i.lebar_cm", "i.tinggi_cm", "i.jumlah", "i.satuan", "i.subtotal_rp"])
+      .where("i.pesanan_id", "=", p.id)
+      .where(SYARAT_ITEM_BERLAKU)
+      .orderBy("i.urutan")
       .execute(),
     db
       .selectFrom("riwayat_status_pesanan as r")
