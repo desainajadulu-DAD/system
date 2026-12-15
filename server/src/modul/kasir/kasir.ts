@@ -18,6 +18,7 @@ import {
 import type { Produk, UsulanHarga } from "@/kontrak/master/kontrak";
 import { catatAudit } from "@/modul/audit/layanan";
 import { denganIdempotensi } from "@/modul/idempotensi/layanan";
+import { samakanSesudahVerifikasi } from "@/modul/keuangan/pembayaran/alokasi";
 import { bacaRiwayatHarga } from "@/modul/master/baca-harga";
 import { hitungHarga } from "@/modul/master/kalkulator";
 import { hargaBerlaku } from "@/modul/master/katalog";
@@ -150,7 +151,7 @@ async function ringkasanSesi(db: Db, sesiId: string) {
     void_menunggu: string;
   }>`
     SELECT
-      (SELECT count(*) FROM pesanan WHERE sesi_kasir_id = ${sesiId}) AS jumlah_transaksi,
+      (SELECT count(*) FROM pembayaran WHERE sesi_kasir_id = ${sesiId} AND jenis = 'PEMBAYARAN') AS jumlah_transaksi,
       COALESCE(sum(CASE WHEN b.metode = 'TUNAI' THEN (CASE WHEN b.jenis = 'DIBALIK' THEN -b.nominal_rp ELSE b.nominal_rp END) END), 0)
         AS tunai_rp,
       COALESCE(sum(CASE WHEN b.metode <> 'TUNAI' AND b.jenis = 'PEMBAYARAN' AND b.status = 'MENUNGGU_VERIFIKASI'
@@ -232,7 +233,17 @@ export async function sesiAktif(db: Kysely<Basisdata>, pelaku: PelakuKasir): Pro
 }
 
 /** Kunci baris sesi untuk tindakan; `null` bila id bukan sesi. */
-async function kunciSesi(trx: Transaction<Basisdata>, id: string) {
+/** Kunci baris sesi kasir untuk transaksi; `null` bila id tidak sah atau tidak ada. Dipakai juga pelunasan (TASK-118). */
+export interface SesiTerkunci {
+  id: string;
+  kasir_id: string;
+  status: "DIBUKA" | "DITUTUP" | "TERVERIFIKASI";
+  saldo_awal_rp: string;
+  ditutup_oleh: string | null;
+  diverifikasi_oleh: string | null;
+}
+
+export async function kunciSesi(trx: Transaction<Basisdata>, id: string): Promise<SesiTerkunci | null> {
   if (!POLA_UUID.test(id)) return null;
   return (
     (await trx
@@ -608,13 +619,21 @@ export async function verifikasiTutupKasir(
       .where("sesi_kasir_id", "=", sesi.id)
       .where("metode", "=", "TUNAI")
       .where("status", "=", "MENUNGGU_VERIFIKASI")
-      .executeTakeFirst();
+      .returning("id")
+      .execute();
+    // Tunai pelunasan pesanan proyek (TASK-118) ikut menutup invoice dan memperbarui saldo pelanggan.
+    await samakanSesudahVerifikasi(
+      trx,
+      tunai.map((t) => t.id),
+      pelaku.id,
+      sekarang,
+    );
     await catatAudit(trx, {
       pelakuId: pelaku.id,
       tindakan: "KASIR_DIVERIFIKASI",
       jenisObjek: "SESI_KASIR",
       objekId: sesi.id,
-      dataSesudah: { pembayaranTunaiTerverifikasi: Number(tunai.numUpdatedRows) },
+      dataSesudah: { pembayaranTunaiTerverifikasi: tunai.length },
       alasan: isi.catatan,
       perangkat: opsi.perangkat ?? null,
     });
