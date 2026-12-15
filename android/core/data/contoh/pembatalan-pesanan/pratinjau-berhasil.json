@@ -1,0 +1,32 @@
+{
+  "demo": true,
+  "pesanan": {
+    "id": "psn-demo-0001",
+    "nomor": "PSN-DEMO-0001",
+    "judul": "[DEMO] Gerobak kayu 120 cm",
+    "status": "PRODUKSI",
+    "versiData": 5,
+    "pelanggan": {
+      "id": "plg-contoh-03",
+      "nama": "Dewi Lestari"
+    }
+  },
+  "ringkasan": {
+    "pekerjaan": [
+      {
+        "jalur": "PROYEK",
+        "status": "PRODUKSI"
+      }
+    ],
+    "totalRp": 6500000,
+    "dpSyaratRp": 3250000,
+    "terverifikasiRp": 3250000,
+    "menungguVerifikasiRp": 0,
+    "dpTidakDikembalikanRp": 3250000,
+    "kelebihanDpRp": 0
+  },
+  "butuhPersetujuan": true,
+  "langkah": "AJUKAN",
+  "alasanTidakBoleh": null,
+  "terakhir": null
+}

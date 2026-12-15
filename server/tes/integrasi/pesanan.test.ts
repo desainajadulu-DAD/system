@@ -271,7 +271,7 @@ describe("transisi sah (PSN-02, PRD 5.2)", () => {
     await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
     await galat(await tindakan("ADMIN", p, "MULAI_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
     expect(await galat(await tindakan("ADMIN", p, "AJUKAN_PEMBATALAN", { alasan: "Pelanggan batal" }), 409, "TRANSISI_TIDAK_SAH")).toMatch(
-      /Pembatalan dengan persetujuan Owner belum tersedia/,
+      /formulir pembatalan/,
     );
     expect((await detail("ADMIN", p.id)).status).toBe("PRODUKSI");
   });
@@ -367,7 +367,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   }
 
   it("menyaring status, jalur, terlambat, tenggat, penanggung jawab, dan kata cari", async () => {
-    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const lewat = await buat([CETAK], { tenggat: "2020-01-01" });
     const gabungan = await buat([CETAK, PROYEK], { tenggat: "2099-01-01" });
     const proyek = await buat([PROYEK], { peran: "OWNER" });
@@ -397,7 +397,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   });
 
   it("halaman berikutnya lewat kursor tanpa baris ganda atau terlewat", async () => {
-    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE riwayat_status_pesanan, alokasi_pembayaran, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const dibuat = new Set<string>();
     for (let i = 0; i < 32; i += 1) dibuat.add((await buat([CETAK])).id);
     const satu = await daftar("ADMIN");
