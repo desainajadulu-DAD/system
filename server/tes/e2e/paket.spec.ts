@@ -48,3 +48,13 @@ test("galeri menyaring kategori dan menyediakan profil", async ({ page, request 
   const pdf = await request.get("/profil-dad.pdf");
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
+
+test("tombol kontak kembali saat beralih dari paket ke portofolio", async ({ page }) => {
+  await page.goto("/#paket");
+  const kontak = page.getByRole("button", { name: "Hubungi Kami" });
+  await expect(page.locator("#paket aside")).toBeInViewport();
+  await expect(kontak).toBeHidden();
+  await page.locator("header").getByRole("link", { name: "Portofolio" }).click();
+  await expect(page.locator("#portofolio")).toBeInViewport();
+  await expect(kontak).toBeVisible();
+});

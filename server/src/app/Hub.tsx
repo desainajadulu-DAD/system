@@ -83,11 +83,14 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
   // Saat menyusun paket, gunakan tombol konsultasi yang membawa isi pilihan.
   const [sedangMenyusun, aturPaket] = useState(false);
   useEffect(() => {
-    const paket = document.getElementById("paket");
+    const paket = document.querySelector("#paket aside");
     if (!paket || typeof IntersectionObserver === "undefined") return;
-    const pantauPaket = new IntersectionObserver(([bagian]) => {
-      aturPaket(bagian.isIntersecting);
-    });
+    const pantauPaket = new IntersectionObserver(
+      ([bagian]) => {
+        aturPaket(bagian.isIntersecting);
+      },
+      { rootMargin: "-94px 0px 0px" },
+    );
     pantauPaket.observe(paket);
     return () => {
       pantauPaket.disconnect();
