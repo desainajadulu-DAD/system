@@ -1,62 +1,165 @@
-/* Layar perubahan order (TASK-043b-2): lima tahapan, kotak info produksi, dan riwayat ringkas. */
+/*
+ * Layar perubahan order (TASK-043b-2), mengikuti rancangan Stitch `docs/desain/stitch/TASK-043b/1-web-perubahan-order.webp`:
+ * langkah bernomor di kartu tersendiri, kepala kartu berkotak ikon, dampak per baris berikon,
+ * tabel komponen biaya, tabel riwayat, dan kotak info oranye berikon.
+ */
+
+.kartuTahapan {
+  align-self: stretch;
+  margin: 0 0 var(--dad-jarak-4);
+  padding: var(--dad-jarak-4);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: 12px;
+  background: var(--dad-warna-surface-container-lowest);
+}
 
 .tahapan {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: var(--dad-jarak-2);
-  margin: 0 0 var(--dad-jarak-4);
+  gap: var(--dad-jarak-3);
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: tahap;
 }
 
+.tahapan > li {
+  display: grid;
+  justify-items: center;
+  gap: var(--dad-jarak-1);
+  text-align: center;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.titikTahap {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 8px;
+  background: var(--dad-warna-surface-container-high);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tahapan > li[data-keadaan="selesai"] .titikTahap {
+  background: var(--dad-warna-secondary-container);
+  color: var(--dad-warna-on-secondary-container);
+}
+
+.tahapan > li[data-keadaan="sekarang"] .titikTahap {
+  background: var(--dad-warna-primary);
+  color: var(--dad-warna-on-primary);
+}
+
+.tahapan > li[data-keadaan="gagal"] .titikTahap {
+  background: var(--dad-warna-error);
+  color: var(--dad-warna-on-error);
+}
+
+.judulTahap {
+  font-weight: var(--dad-huruf-label-tebal);
+  color: var(--dad-warna-on-surface);
+}
+
+.tahapan > li[data-keadaan="nanti"] .judulTahap {
+  font-weight: normal;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.tahapan > li[data-keadaan="sekarang"] .judulTahap,
+.tahapan > li[data-keadaan="sekarang"] .ketTahap {
+  color: var(--dad-warna-primary);
+}
+
+.tahapan > li[data-keadaan="gagal"] .judulTahap {
+  color: var(--dad-warna-error);
+}
+
+.ketTahap {
+  font-size: 0.8125rem;
+}
+
+/* Layar sempit: langkah bertumpuk ke bawah dengan titik di kiri, seperti rancangan Android. */
 @media (width < 720px) {
   .tahapan {
     grid-template-columns: 1fr;
   }
+
+  .tahapan > li {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    column-gap: var(--dad-jarak-3);
+    text-align: start;
+  }
+
+  .titikTahap {
+    grid-row: span 2;
+  }
 }
 
-.tahapan > li {
-  padding: var(--dad-jarak-3);
-  border-block-start: 4px solid var(--dad-warna-outline-variant);
-  color: var(--dad-warna-on-surface-variant);
-  counter-increment: tahap;
+.kepalaKartu {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--dad-jarak-2) var(--dad-jarak-3);
+  margin: 0 0 var(--dad-jarak-3);
 }
 
-.tahapan > li::before {
-  content: counter(tahap) ". ";
+/* Layar sempit: lencana turun ke bawah judul agar judul tidak terhimpit. */
+@media (width < 720px) {
+  .kepalaKartu {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .kepalaKartu > :nth-child(3) {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
-.tahapan > li[data-keadaan="selesai"] {
-  border-color: var(--dad-warna-secondary);
-  color: var(--dad-warna-on-surface);
-  font-weight: var(--dad-huruf-label-tebal);
+.kotakIkon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 8px;
+  background: var(--dad-warna-primary-container);
+  color: var(--dad-warna-on-primary-container);
 }
 
-.tahapan > li[data-keadaan="sekarang"] {
-  border-color: var(--dad-warna-primary);
-  color: var(--dad-warna-on-surface);
-  font-weight: var(--dad-huruf-label-tebal);
+.judulKepala {
+  min-inline-size: 0;
 }
 
-.tahapan > li[data-keadaan="gagal"] {
-  border-color: var(--dad-warna-error);
-  color: var(--dad-warna-error);
-  font-weight: var(--dad-huruf-label-tebal);
+.judulKepala > h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.judulKepala > p {
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 .info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dad-jarak-2);
   margin: 0 0 var(--dad-jarak-4);
   padding: var(--dad-jarak-3) var(--dad-jarak-4);
-  border-inline-start: 4px solid var(--dad-warna-tertiary);
+  border: 1px solid var(--dad-warna-tertiary);
   border-radius: 8px;
-  background: var(--dad-warna-surface-container-low);
+  background: var(--dad-warna-tertiary-container);
+  color: var(--dad-warna-on-tertiary-container);
+}
+
+.info > svg {
+  flex: none;
 }
 
 .permintaan {
   margin: 0 0 var(--dad-jarak-3);
   padding: var(--dad-jarak-3);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--dad-warna-surface-container-low);
   white-space: pre-wrap;
 }
@@ -67,13 +170,68 @@
   margin: 0;
 }
 
-.dampak dt {
+.barisDampak {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--dad-jarak-3);
+  padding: var(--dad-jarak-3);
+  border-radius: 8px;
+  background: var(--dad-warna-surface-container-low);
+}
+
+.ikonDampak {
+  grid-row: span 2;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.barisDampak dt {
   font-weight: var(--dad-huruf-label-tebal);
 }
 
-.dampak dd {
-  margin: 0 0 var(--dad-jarak-2);
+.barisDampak dd {
+  margin: 0;
   white-space: pre-wrap;
+}
+
+.tabelUang,
+.tabelRiwayat {
+  inline-size: 100%;
+  margin: 0 0 var(--dad-jarak-3);
+  border-collapse: collapse;
+}
+
+.tabelUang th,
+.tabelUang td,
+.tabelRiwayat th,
+.tabelRiwayat td {
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border-block-end: 1px solid var(--dad-warna-outline-variant);
+  text-align: start;
+}
+
+.tabelUang thead th,
+.tabelRiwayat thead th {
+  font-size: 0.8125rem;
+  color: var(--dad-warna-on-surface-variant);
+}
+
+.tabelUang tbody th {
+  font-weight: normal;
+}
+
+.tabelUang td,
+.tabelUang thead th:last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.barisDp {
+  background: var(--dad-warna-surface-container-low);
+}
+
+.angkaUtama {
+  color: var(--dad-warna-primary);
+  font-weight: var(--dad-huruf-label-tebal);
 }
 
 .selisihNaik {
@@ -81,34 +239,20 @@
   font-weight: var(--dad-huruf-label-tebal);
 }
 
-.riwayat {
-  display: grid;
-  gap: var(--dad-jarak-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.riwayat > li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: var(--dad-jarak-3);
-  align-items: center;
-  padding: var(--dad-jarak-2) var(--dad-jarak-3);
-  border-radius: 12px;
-  background: var(--dad-warna-surface-container-low);
-}
-
-@media (width < 720px) {
-  .riwayat > li {
-    grid-template-columns: 1fr auto;
-  }
+.gulirTabel {
+  overflow-x: auto;
 }
 
 .ringkasRiwayat {
+  max-inline-size: 28ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.tanggal {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .tindakan {
@@ -116,6 +260,13 @@
   gap: var(--dad-jarak-3);
 }
 
-.tindakan > button {
+/* Tombol selebar kartu seperti rancangan; tombol beralasan nonaktif dibungkus elemen sendiri. */
+.tindakan button {
   inline-size: 100%;
+}
+
+/* "Batalkan permintaan" bergaris merah seperti rancangan, bukan tombol merah penuh. */
+.tindakan .tombolBatal {
+  border-color: var(--dad-warna-error);
+  color: var(--dad-warna-error);
 }

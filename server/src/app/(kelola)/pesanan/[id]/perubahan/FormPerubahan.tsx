@@ -5,6 +5,7 @@ import { useId, useState, useTransition, type ReactNode, type SyntheticEvent } f
 import { DialogBerbahaya, DialogKonfirmasi } from "@/komponen/Dialog";
 import { useSnackbar } from "@/komponen/Snackbar";
 import { TombolKedua, TombolUtama } from "@/komponen/Tombol";
+import type { NamaIkon } from "@/komponen/ikon";
 import type { PenilaianDampak, PerubahanOrder, ResponsPerubahanOrder, TindakanPerubahan } from "@/kontrak/perubahan-order/kontrak";
 import { aksiCatatPerubahan, aksiTindakanPerubahan } from "../../aksi-pesanan";
 import { LABEL_STATUS_PERUBAHAN, LABEL_TINDAKAN_PERUBAHAN } from "../../_data/label-perubahan";
@@ -181,6 +182,14 @@ function NilaiDampak({ r, o }: { r: ResponsPerubahanOrder; o: PerubahanOrder }):
 
 type TindakanTombol = Exclude<TindakanPerubahan, "NILAI_DAMPAK">;
 
+/** Ikon tombol mengikuti rancangan Stitch TASK-043b: kirim untuk ajukan, silang untuk batalkan. */
+const IKON_TINDAKAN: Record<TindakanTombol, NamaIkon> = {
+  BUAT_REVISI: "penawaran",
+  AJUKAN_OWNER: "kirim",
+  TERAPKAN: "centang",
+  BATALKAN: "tutup",
+};
+
 function teksKonfirmasi(t: Exclude<TindakanTombol, "BATALKAN">, o: PerubahanOrder): { judul: string; isi: string } {
   switch (t) {
     case "BUAT_REVISI":
@@ -243,14 +252,14 @@ function Tindakan({ r, o }: { r: ResponsPerubahanOrder; o: PerubahanOrder }): Re
       {tombol.map((t) => {
         const Tombol = t === utama ? TombolUtama : TombolKedua;
         return (
-          <Tombol key={t} type="button" onClick={pilih(t)}>
+          <Tombol key={t} type="button" onClick={pilih(t)} ikon={IKON_TINDAKAN[t]} className={t === "BATALKAN" ? gr.tombolBatal : undefined}>
             {LABEL_TINDAKAN_PERUBAHAN[t]}
           </Tombol>
         );
       })}
       {/* Tombol nonaktif menampilkan alasannya sendiri di bawah tombol. */}
       {o.tindakanTertahan.map((x) => (
-        <TombolKedua key={x.tindakan} type="button" nonaktif alasanNonaktif={x.alasan}>
+        <TombolKedua key={x.tindakan} type="button" nonaktif alasanNonaktif={x.alasan} ikon="gembok">
           {LABEL_TINDAKAN_PERUBAHAN[x.tindakan]}
         </TombolKedua>
       ))}

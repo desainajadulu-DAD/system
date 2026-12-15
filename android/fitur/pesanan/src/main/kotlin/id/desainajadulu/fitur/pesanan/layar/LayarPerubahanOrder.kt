@@ -12,7 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +23,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,7 +38,6 @@ import id.desainajadulu.core.data.pesanan.TindakanPerubahan
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.BilahAtas
 import id.desainajadulu.core.desain.komponen.DialogBuangPerubahan
-import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.KerangkaMemuat
 import id.desainajadulu.core.desain.komponen.KolomTeks
 import id.desainajadulu.core.desain.komponen.LayarGalat
@@ -51,6 +50,13 @@ import id.desainajadulu.fitur.pesanan.R
 const val TAG_PERUBAHAN_ORDER = "perubahan_order"
 private const val KODE_TIDAK_DITEMUKAN = "TIDAK_DITEMUKAN"
 private val LEBAR_ISI_MAKS = 720.dp
+
+/** Ikon tombol utama sesuai rancangan Stitch: kirim untuk ajukan, centang untuk terapkan. */
+private val IKON_TINDAKAN = mapOf(
+    TindakanPerubahan.BUAT_REVISI to R.drawable.ubah_ikon_revisi,
+    TindakanPerubahan.AJUKAN_OWNER to R.drawable.ubah_ikon_kirim,
+    TindakanPerubahan.TERAPKAN to R.drawable.ubah_ikon_centang
+)
 
 /** Tindakan yang ditampilkan sebagai tombol di bilah bawah (penilaian dampak punya formulir sendiri). */
 private val TINDAKAN_TOMBOL = listOf(
@@ -88,7 +94,15 @@ fun LayarPerubahanOrder(
     EfekPerubahan(keadaan, onBerubah, onPesan, model::pesanDitampilkan)
 
     Column(Modifier.fillMaxSize()) {
-        BilahAtas(judul = stringResource(R.string.ubah_judul), onKembali = {
+        val nomor = keadaan.data?.pesanan?.nomor
+        val judul = if (nomor ==
+            null
+        ) {
+            stringResource(R.string.ubah_judul)
+        } else {
+            stringResource(R.string.ubah_judul_nomor, nomor)
+        }
+        BilahAtas(judul = judul, onKembali = {
             if (adaIsian) dialogBuang = true else onKeluar()
         })
         val data = keadaan.data
@@ -154,13 +168,14 @@ private fun EfekPerubahan(
 private fun IsiPerubahan(data: ResponsPerubahanOrder, keadaan: KeadaanPerubahan, model: PerubahanOrderViewModel) {
     val o = data.aktif
     KerangkaPerubahan(data.demo, tombol = { BilahTindakan(data, keadaan, model) }) {
-        KartuKepalaPerubahan(data)
+        // Urutan mengikuti rancangan Stitch Android: tahapan, info produksi, permintaan, dampak, revisi.
+        o?.let { KartuTahapan(it) }
         KotakInfoProduksi()
         if (o == null) {
             if (data.bolehDicatat) {
                 FormulirCatat(keadaan, model)
             } else {
-                KartuDad(Modifier.fillMaxWidth()) { Text(data.alasanTidakBoleh.orEmpty()) }
+                KartuUbah { Text(data.alasanTidakBoleh.orEmpty()) }
             }
         } else {
             KartuPermintaan(o)
@@ -202,22 +217,10 @@ private fun KerangkaPerubahan(
 }
 
 @Composable
-private fun KartuKepalaPerubahan(data: ResponsPerubahanOrder) {
-    KartuDad(Modifier.fillMaxWidth()) {
-        Text(
-            stringResource(R.string.batal_pesanan_pelanggan, data.pesanan.nomor, data.pesanan.pelanggan.nama),
-            style = MaterialTheme.typography.labelLarge
-        )
-        Text(data.pesanan.judul, style = MaterialTheme.typography.titleMedium)
-        ChipStatusKode(data.pesanan.status)
-    }
-}
-
-@Composable
 private fun FormulirCatat(keadaan: KeadaanPerubahan, model: PerubahanOrderViewModel) {
     val teks = rememberTextFieldState(keadaan.permintaan)
     LaunchedEffect(Unit) { snapshotFlow { teks.text.toString() }.collect(model::ubahPermintaan) }
-    KartuDad(Modifier.fillMaxWidth()) {
+    KartuUbah {
         JudulBagian(stringResource(R.string.ubah_catat_judul))
         KolomTeks(
             status = teks,
@@ -258,7 +261,7 @@ private fun FormulirDampak(keadaan: KeadaanPerubahan, model: PerubahanOrderViewM
             else -> galatKosong
         }
     }
-    KartuDad(Modifier.fillMaxWidth()) {
+    KartuUbah {
         JudulBagian(stringResource(R.string.ubah_dampak))
         listOf(
             Triple(bahan, R.string.ubah_bahan to R.string.ubah_bahan_petunjuk, KolomDampak.BAHAN),
@@ -281,7 +284,7 @@ private fun FormulirDampak(keadaan: KeadaanPerubahan, model: PerubahanOrderViewM
 @Composable
 private fun KartuTertahan(o: PerubahanOrder) {
     if (o.tindakanTertahan.isEmpty() && o.status != "MENUNGGU_OWNER") return
-    KartuDad(Modifier.fillMaxWidth()) {
+    KartuUbah {
         o.tindakanTertahan.forEach { t ->
             TombolKedua(
                 teks = labelTindakanPerubahan(t.tindakan),
@@ -305,13 +308,16 @@ private fun ColumnScope.BilahTindakan(
     model: PerubahanOrderViewModel
 ) {
     val o = data.aktif
-    val utama: Pair<String, () -> Unit>? = when {
-        o == null -> if (data.bolehDicatat) stringResource(R.string.ubah_aksi_catat) to model::catat else null
-        TindakanPerubahan.NILAI_DAMPAK in o.tindakan -> stringResource(R.string.ubah_aksi_nilai) to
-            model::simpanPenilaian
+    val utama: Triple<String, Int, () -> Unit>? = when {
+        o == null -> if (data.bolehDicatat) {
+            Triple(stringResource(R.string.ubah_aksi_catat), R.drawable.ubah_ikon_centang, model::catat)
+        } else {
+            null
+        }
+        TindakanPerubahan.NILAI_DAMPAK in o.tindakan ->
+            Triple(stringResource(R.string.ubah_aksi_nilai), R.drawable.ubah_ikon_centang, model::simpanPenilaian)
         else -> TINDAKAN_TOMBOL.firstOrNull { it in o.tindakan }?.let { t ->
-            labelTindakanPerubahan(t) to
-                { model.minta(t) }
+            Triple(labelTindakanPerubahan(t), IKON_TINDAKAN.getValue(t)) { model.minta(t) }
         }
     }
     val batal = o != null && TindakanPerubahan.BATALKAN in o.tindakan
@@ -321,8 +327,14 @@ private fun ColumnScope.BilahTindakan(
         Modifier.fillMaxWidth().padding(horizontal = TokenDad.Jarak.j4, vertical = TokenDad.Jarak.j2),
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)
     ) {
-        utama?.let { (label, aksi) ->
-            TombolUtama(teks = label, onKlik = aksi, memuat = keadaan.mengirim, modifier = Modifier.fillMaxWidth())
+        utama?.let { (label, ikon, aksi) ->
+            TombolUtama(
+                teks = label,
+                onKlik = aksi,
+                memuat = keadaan.mengirim,
+                modifier = Modifier.fillMaxWidth(),
+                ikon = painterResource(ikon)
+            )
         }
         if (batal) {
             TombolTeks(

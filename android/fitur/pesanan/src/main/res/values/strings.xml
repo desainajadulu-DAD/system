@@ -180,6 +180,17 @@
     <string name="ubah_tahap_sekarang">%1$s, langkah sekarang</string>
     <string name="ubah_tahap_gagal">%1$s, perlu tindakan</string>
     <string name="ubah_tahap_nanti">%1$s, belum</string>
+    <string name="ubah_tahap_ket_dicatat">Permintaan pelanggan dicatat.</string>
+    <string name="ubah_tahap_ket_dampak">Bahan, jadwal, dan pekerjaan yang sudah berjalan dinilai.</string>
+    <string name="ubah_tahap_ket_revisi">Revisi penawaran dikirim dan disetujui pelanggan.</string>
+    <string name="ubah_tahap_ket_owner">Owner menyetujui atau menolak perubahan.</string>
+    <string name="ubah_tahap_ket_terapkan">Spesifikasi produksi diperbarui.</string>
+    <string name="ubah_judul_nomor">Perubahan %1$s</string>
+    <string name="ubah_label_permintaan">Permintaan</string>
+    <string name="ubah_dicatat_oleh_label">Dicatat oleh: %1$s</string>
+    <string name="ubah_dampak_judul">Analisis dampak produksi</string>
+    <string name="ubah_revisi_judul">Revisi penawaran %1$s</string>
+    <string name="ubah_versi_nomor">Versi %1$d</string>
     <string name="ubah_dampak">Dampak</string>
     <string name="ubah_dampak_belum">Belum dinilai. Desainer (Jalur Cetak), tim produksi (Jalur Proyek), atau Admin menilai dampaknya dulu.</string>
     <string name="ubah_bahan">Bahan</string>

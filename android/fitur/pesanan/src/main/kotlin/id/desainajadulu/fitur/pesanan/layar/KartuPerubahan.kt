@@ -1,29 +1,39 @@
 package id.desainajadulu.fitur.pesanan.layar
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import id.desainajadulu.core.data.pesanan.PerubahanOrder
-import id.desainajadulu.core.data.pesanan.RevisiPerubahan
 import id.desainajadulu.core.data.pesanan.StatusPerubahan
 import id.desainajadulu.core.desain.TokenDad
-import id.desainajadulu.core.desain.komponen.FormatRupiah
-import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.fitur.pesanan.R
 import id.desainajadulu.fitur.pesanan.model.waktuRiwayat
 
-/** Kartu di layar Perubahan order (TASK-043b-2; Stitch `docs/desain/stitch/TASK-043b`). */
+/**
+ * Kartu di layar Perubahan order (TASK-043b-2), mengikuti rancangan Stitch
+ * `docs/desain/stitch/TASK-043b/2-android-perubahan-order.webp`.
+ */
+
+private val UKURAN_IKON = 20.dp
 
 @Composable
 internal fun namaStatusPerubahan(kode: String): String = stringResource(
@@ -65,33 +75,71 @@ internal fun ChipPerubahan(status: String) {
     )
 }
 
+/** Kotak info oranye berikon (rancangan Stitch): produksi tetap memakai spesifikasi lama. */
 @Composable
 internal fun KotakInfoProduksi() {
-    Text(
-        stringResource(R.string.ubah_info_produksi),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onTertiaryContainer,
-        modifier = Modifier
+    Row(
+        Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.tertiaryContainer, RoundedCornerShape(TokenDad.Sudut.sedang))
-            .padding(TokenDad.Jarak.j3)
-    )
+            .border(1.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(TokenDad.Sudut.sedang))
+            .padding(TokenDad.Jarak.j3),
+        horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+    ) {
+        Icon(
+            painterResource(R.drawable.ubah_ikon_info),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+            modifier = Modifier.size(UKURAN_IKON)
+        )
+        Text(
+            stringResource(R.string.ubah_info_produksi),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onTertiaryContainer
+        )
+    }
+}
+
+/** Kepala kartu: judul di kiri, ikon atau lencana di kanan. */
+@Composable
+internal fun KepalaKartu(judul: String, ikon: Int? = null, kanan: (@Composable () -> Unit)? = null) {
+    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+        Text(
+            judul,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f).semantics {
+                heading()
+            }
+        )
+        ikon?.let {
+            Icon(painterResource(it), null, Modifier.size(UKURAN_IKON), MaterialTheme.colorScheme.primary)
+        }
+        kanan?.invoke()
+    }
 }
 
 @Composable
 internal fun KartuPermintaan(o: PerubahanOrder) {
-    KartuDad(Modifier.fillMaxWidth()) {
+    KartuUbah {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(R.string.ubah_permintaan_nomor, o.nomor),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f).semantics { heading() }
+                stringResource(R.string.ubah_label_permintaan),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(TokenDad.Sudut.kecil))
+                    .padding(horizontal = TokenDad.Jarak.j2, vertical = TokenDad.Jarak.j1)
             )
-            ChipPerubahan(o.status)
+            Spacer(Modifier.weight(1f))
+            Icon(
+                painterResource(R.drawable.ubah_ikon_dokumen),
+                null,
+                Modifier.size(UKURAN_IKON),
+                MaterialTheme.colorScheme.primary
+            )
         }
-        TahapanPerubahan(o)
+        Text(o.nomor, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         Text(o.permintaan, style = MaterialTheme.typography.bodyLarge)
-        TeksSamar(stringResource(R.string.ubah_dicatat_oleh, o.dicatat.oleh.nama, waktuRiwayat(o.dicatat.pada)))
         o.persetujuan?.alasanDitolak?.let {
             Text(
                 stringResource(R.string.ubah_alasan_owner_tolak, it),
@@ -105,84 +153,57 @@ internal fun KartuPermintaan(o: PerubahanOrder) {
         o.dibatalkan?.let {
             TeksSamar(stringResource(R.string.ubah_dibatalkan_oleh, it.oleh.nama, waktuRiwayat(it.pada), it.alasan))
         }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.ubah_dicatat_oleh_label, o.dicatat.oleh.nama),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                waktuRiwayat(o.dicatat.pada),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 
-/** Hasil penilaian dampak; bila belum ada dan pelaku boleh menilai, layar menampilkan formulir sebagai gantinya. */
+/** Hasil penilaian dampak per kotak bergaris; bila belum ada dan pelaku boleh menilai, layar menampilkan formulir. */
 @Composable
 internal fun KartuDampak(o: PerubahanOrder) {
-    KartuDad(Modifier.fillMaxWidth()) {
-        JudulBagian(stringResource(R.string.ubah_dampak))
+    KartuUbah {
+        KepalaKartu(stringResource(R.string.ubah_dampak_judul), ikon = R.drawable.ubah_ikon_grafik)
         val p = o.penilaian
         if (p == null) {
             TeksSamar(stringResource(R.string.ubah_dampak_belum))
         } else {
-            BarisTeks(stringResource(R.string.ubah_bahan), p.bahan)
-            BarisTeks(stringResource(R.string.ubah_jadwal), p.jadwal)
-            BarisTeks(stringResource(R.string.ubah_pekerjaan), p.pekerjaanBerjalan)
+            KotakDampak(stringResource(R.string.ubah_bahan), p.bahan)
+            KotakDampak(stringResource(R.string.ubah_jadwal), p.jadwal)
+            KotakDampak(stringResource(R.string.ubah_pekerjaan), p.pekerjaanBerjalan)
             TeksSamar(stringResource(R.string.ubah_dinilai_oleh, p.oleh.nama, waktuRiwayat(p.pada)))
         }
     }
 }
 
 @Composable
-private fun BarisTeks(label: String, isi: String) {
-    Text(label, style = MaterialTheme.typography.labelLarge)
-    Text(isi, style = MaterialTheme.typography.bodyMedium)
-}
-
-@Composable
-private fun namaStatusVersi(kode: String): String = stringResource(
-    when (kode) {
-        "DRAF" -> R.string.ubah_versi_draf
-        "TERKIRIM" -> R.string.ubah_versi_terkirim
-        "DISETUJUI" -> R.string.ubah_versi_disetujui
-        "DITOLAK" -> R.string.ubah_versi_ditolak
-        else -> R.string.ubah_versi_kedaluwarsa
-    }
-)
-
-/** Teks rupiah bertanda untuk selisih: "+Rp600.000", "−Rp150.000", atau "Rp0". */
-fun teksSelisih(selisihRp: Long): String = when {
-    selisihRp > 0 -> "+${FormatRupiah.teks(selisihRp)}"
-    selisihRp < 0 -> "−${FormatRupiah.teks(-selisihRp)}"
-    else -> FormatRupiah.teks(0)
-}
-
-@Composable
-internal fun KartuRevisi(v: RevisiPerubahan) {
-    KartuDad(Modifier.fillMaxWidth()) {
-        JudulBagian(stringResource(R.string.ubah_revisi, v.nomorPenawaran, v.nomorVersi))
-        BarisNilai(stringResource(R.string.ubah_status_versi), namaStatusVersi(v.statusVersi), penting = true)
-        val u = v.uang
-        if (u == null) {
-            TeksSamar(stringResource(R.string.ubah_uang_tersembunyi))
-        } else {
-            BarisNilai(stringResource(R.string.ubah_total_lama), FormatRupiah.teks(u.totalLamaRp))
-            BarisNilai(stringResource(R.string.ubah_total_baru), FormatRupiah.teks(u.totalBaruRp))
-            BarisNilai(stringResource(R.string.ubah_selisih), teksSelisih(u.selisihRp), penting = true)
-            BarisNilai(stringResource(R.string.ubah_dp_lama), FormatRupiah.teks(u.dpSyaratLamaRp))
-            BarisNilai(stringResource(R.string.ubah_dp_baru), FormatRupiah.teks(u.dpSyaratBaruRp))
-            TeksSamar(
-                stringResource(
-                    when {
-                        u.selisihRp > 0 -> R.string.ubah_uang_naik
-                        u.selisihRp < 0 -> R.string.ubah_uang_turun
-                        else -> R.string.ubah_uang_sama
-                    }
-                )
-            )
-        }
-        if (v.statusVersi == "DRAF" || v.statusVersi == "TERKIRIM") {
-            TeksSamar(stringResource(R.string.ubah_revisi_di_penawaran, v.nomorPenawaran))
-        }
+private fun KotakDampak(label: String, isi: String) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(TokenDad.Sudut.kecil))
+            .padding(TokenDad.Jarak.j3),
+        verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(isi, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
 internal fun KartuRiwayatPerubahan(riwayat: List<PerubahanOrder>) {
     if (riwayat.isEmpty()) return
-    KartuDad(Modifier.fillMaxWidth()) {
+    KartuUbah {
         JudulBagian(stringResource(R.string.ubah_riwayat))
         riwayat.forEach { o ->
             Row(verticalAlignment = Alignment.CenterVertically) {
