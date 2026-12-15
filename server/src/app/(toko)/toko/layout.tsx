@@ -1,14 +1,19 @@
+import Image from "next/image";
+
+import { tokoPublik, whatsapp } from "@/modul/toko/publik";
+import { Hub } from "@/app/Hub";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
 import { PenyediaSnackbar } from "@/komponen/Snackbar";
-import { bacaProfilToko } from "./_data/repositori-toko";
+import { profilEtalase } from "./_data/repositori-toko";
 import { PitaLuring } from "./_komponen/Luring";
 import { NavAtas, NavBawah, TautanAkun } from "./_komponen/Navigasi";
 import gaya from "./toko.module.css";
 
 export const metadata: Metadata = {
+  robots: tokoPublik ? undefined : { index: false, follow: false },
   title: { default: "Toko Desain Aja Dulu", template: "%s · Toko Desain Aja Dulu" },
   description: "Pesan cetak, desain, signage, booth, dan gerobak custom dari Desain Aja Dulu, Tebing Tinggi.",
 };
@@ -30,7 +35,22 @@ export default function TataLetakToko({ children }: { children: ReactNode }): Re
 }
 
 async function KerangkaToko({ children }: { children: ReactNode }): Promise<ReactNode> {
-  const profil = await bacaProfilToko();
+  const profil = await profilEtalase();
+  if (!profil)
+    return (
+      <main className={gaya.gangguan}>
+        <Link href="/">
+          <Image src="/landing/dad.webp" alt="Desain Aja Dulu" width={72} height={72} unoptimized />
+        </Link>
+        <h1>Katalog belum bisa dimuat</h1>
+        <meta name="robots" content="noindex" />
+        <p>Untuk cek harga atau membahas pesanan, hubungi tim Desain Aja Dulu.</p>
+        <a className={gaya.tautanUtama} href={whatsapp("saya ingin melihat katalog produk.")}>
+          Tanya katalog via WhatsApp
+        </a>
+        <Link href="/">Kembali ke beranda</Link>
+      </main>
+    );
   return (
     <PenyediaSnackbar>
       <div className={gaya.kerangka}>
@@ -46,9 +66,7 @@ async function KerangkaToko({ children }: { children: ReactNode }): Promise<Reac
         <header className={gaya.header}>
           <div className={gaya.headerIsi}>
             <Link href="/toko" className={gaya.merek}>
-              <span className={gaya.logo} aria-hidden="true">
-                DAD
-              </span>
+              <Image src="/landing/dad.webp" width={44} height={44} unoptimized alt="" />
               <span className={gaya.namaMerek}>
                 <strong>{profil.nama}</strong>
                 <small>{profil.keterangan}</small>
@@ -70,11 +88,17 @@ async function KerangkaToko({ children }: { children: ReactNode }): Promise<Reac
             {profil.nama} · {profil.keterangan}
           </p>
           <p>
-            <Link href="/toko/bantuan">Bantuan dan kebijakan</Link>
+            <Link href="/">Desain Aja Dulu</Link> ·{" "}
+            {tokoPublik ? (
+              <a href={whatsapp("saya perlu bantuan dengan pesanan saya.")}>Bantuan WhatsApp</a>
+            ) : (
+              <Link href="/toko/bantuan">Bantuan dan kebijakan</Link>
+            )}
           </p>
         </footer>
         <Suspense fallback={null}>
           <NavBawah />
+          <Hub toko />
         </Suspense>
       </div>
     </PenyediaSnackbar>

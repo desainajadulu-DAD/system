@@ -1,3 +1,4 @@
+import { Ikon } from "@/komponen/ikon";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { ProdukToko } from "@/kontrak/toko/kontrak";
@@ -11,12 +12,19 @@ export function KartuProduk({ produk }: { produk: ProdukToko }): ReactNode {
       <TombolFavorit kode={produk.kode} nama={produk.nama} />
       <Link href={`/toko/produk/${encodeURIComponent(produk.kode)}`} className={gaya.tautanKartu}>
         <Ilustrasi produk={produk} />
-        <h3 className={gaya.namaProduk}>
-          {produk.nama} {produk.demo ? <LencanaDemo /> : null}
-        </h3>
-        <p className={gaya.ringkasanProduk}>{produk.ringkasan}</p>
+        <div className={gaya.isiKartuProduk}>
+          <div className={gaya.barisNamaProduk}>
+            <h3 className={gaya.namaProduk}>
+              {produk.demo ? produk.nama.replace(/^\[DEMO\]\s*/, "") : produk.nama} {produk.demo ? <LencanaDemo /> : null}
+            </h3>
+            <Ikon nama="kanan" ukuran={16} />
+          </div>
+          <div className={gaya.metaKartuProduk}>
+            <HargaProduk produk={produk} />
+            {produk.bisaDibeli && <span className={gaya.statusSiapBeli}>Siap beli</span>}
+          </div>
+        </div>
       </Link>
-      <HargaProduk produk={produk} />
     </li>
   );
 }

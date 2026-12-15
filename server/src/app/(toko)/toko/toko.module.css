@@ -1,3 +1,15 @@
+@font-face {
+  font-family: Sora;
+  src: url("/landing/sora.woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: DMS;
+  src: url("/landing/dm-sans.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 /*
  * Gaya toko online DAD (TASK-130). Mobile-first, latar putih (keputusan I11), hanya token var(--dad-...).
  * Pola navigasi mengikuti acuan e-commerce Owner: pencarian, chip kategori, kartu katalog, detail
@@ -224,12 +236,6 @@
   font-size: var(--dad-huruf-keterangan-ukuran);
   font-weight: 500;
   text-align: center;
-}
-
-.pitaLuring {
-  composes: pitaDemo;
-  background: var(--dad-warna-inverse-surface);
-  color: var(--dad-warna-inverse-on-surface);
 }
 
 .belumDiatur {
@@ -613,23 +619,6 @@
   pointer-events: none;
 }
 
-.formSaring {
-  display: grid;
-  gap: var(--dad-jarak-3);
-  margin-top: var(--dad-jarak-3);
-  padding: var(--dad-jarak-4);
-  border-radius: var(--dad-sudut-besar);
-  background: var(--dad-warna-surface-container-low);
-}
-
-.formSaring summary {
-  min-height: var(--dad-jarak-area-sentuh-minimal);
-  display: flex;
-  align-items: center;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .barisSaring {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -767,17 +756,6 @@
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
-}
-
-.ringkasanProduk {
-  margin: 0;
-  color: var(--dad-warna-on-surface-variant);
-  font-size: 13px;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .harga {
@@ -1408,12 +1386,6 @@ fieldset.pilihanRadio {
   font-size: var(--dad-huruf-keterangan-ukuran);
 }
 
-.progresTier progress {
-  width: 100%;
-  height: 8px;
-  accent-color: var(--dad-warna-primary);
-}
-
 .daftarVoucher,
 .daftarTier,
 .daftarRiwayat {
@@ -1580,4 +1552,160 @@ fieldset.pilihanRadio {
   max-width: 100%;
   height: auto;
   border-radius: var(--dad-sudut-sedang);
+}
+
+.pilihJalur {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dad-jarak-1);
+  padding: var(--dad-jarak-1);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+}
+
+.pilihJalur a {
+  min-height: 44px;
+  border-radius: var(--dad-sudut-kecil);
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--dad-jarak-2);
+}
+
+.alatKatalog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: var(--dad-jarak-2);
+  margin-block: var(--dad-jarak-3);
+}
+
+.alatKatalog .cari {
+  margin: 0;
+  border-radius: var(--dad-sudut-sedang);
+  padding-inline-start: var(--dad-jarak-3);
+}
+
+.alatKatalog .cari > svg {
+  display: none;
+}
+
+.alatKatalog .cari button {
+  flex: none;
+}
+
+.filterKatalog summary {
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+  padding-inline: var(--dad-jarak-2);
+  height: 100%;
+  background: var(--dad-warna-surface);
+}
+
+.filterKatalog summary {
+  display: list-item;
+  width: fit-content;
+  align-content: center;
+  min-height: 44px;
+  color: var(--dad-warna-tautan);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterKatalog form {
+  position: absolute;
+  z-index: 4;
+  inset-inline: 0;
+  top: calc(100% + var(--dad-jarak-1));
+  box-shadow: var(--dad-bayangan-3);
+  padding: var(--dad-jarak-3);
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-sedang);
+  background: var(--dad-warna-surface-container-low);
+}
+
+.kartuProduk .tautanKartu {
+  flex: 1;
+  gap: 0;
+  border: 1px solid var(--dad-warna-outline-variant);
+  border-radius: var(--dad-sudut-besar);
+  background: var(--dad-warna-surface);
+}
+
+.kartuProduk .ilustrasi {
+  width: 100%;
+  border-radius: var(--dad-sudut-besar) var(--dad-sudut-besar) 0 0;
+}
+
+.ilustrasi img,
+.ilustrasiBesar img {
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.isiKartuProduk {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-3);
+}
+
+.barisNamaProduk {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--dad-jarak-1);
+}
+
+.barisNamaProduk svg {
+  flex: none;
+  color: var(--dad-warna-primary);
+}
+
+.metaKartuProduk {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--dad-jarak-1);
+  margin-block-start: auto;
+}
+
+.statusSiapBeli {
+  color: var(--dad-warna-on-surface-variant);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.info p {
+  margin: var(--dad-jarak-1) 0 0;
+}
+
+.ilustrasi .fotoKatalog,
+.ilustrasiBesar .fotoKatalog {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.kerangka,.gangguan{font-family:DMS,sans-serif;--dad-huruf-keluarga:DMS,sans-serif;--dad-warna-primary:#6615ca;--dad-warna-on-surface:#191228}
+.kerangka :is(h1,h2),.namaMerek strong,.gangguan h1{font-family:Sora,sans-serif;font-weight:750;letter-spacing:-.04em}
+.gangguan{margin:auto;display:flex;min-height:95dvh;max-width:490px;padding:26px;text-align:center;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+.gangguan :is(h1,p){margin:0}
+.gangguan a:last-child{color:#6615ca;font-weight:700}
+.kerangka .pahlawan{border-radius:24px;background:linear-gradient(115deg,#261043,#5813ab);padding:clamp(24px,4vw,52px)}
+.kerangka .pahlawan:after{display:none}
+@media(min-width:805px){.kerangka .pahlawan{background:linear-gradient(90deg,#25123e 35%,#3d166bbb 53%,transparent 80%),url(/landing/studio-1.webp) right center/58% auto no-repeat #381456}.kerangka .pahlawan h1{font-size:clamp(32px,3vw,42px)}.kerangka .kaki{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){.kerangka *,.kerangka *::after{transition:none!important;animation:none!important}}
+.tataDetail > * {min-width:0;overflow-wrap:anywhere}
+@media(max-width:370px){
+ .bilahBeli{flex-wrap:wrap;gap:8px}
+ .bilahBeli > div:first-child{flex-direction:row;align-items:center;gap:10px}
+ .bilahBeli .barisAksi{width:100%;justify-content:space-between}
+}
+.tataCheckout > * {min-width:0;overflow-wrap:anywhere}
+@media(max-width:370px){
+ .tataCheckout .kotak{padding:10px}
+ .barisKeranjang{grid-template-columns:56px minmax(0,1fr);padding:8px;gap:8px}
+ .barisKeranjang .ilustrasi{width:56px}
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import contohKatalog from "@/kontrak/toko/contoh/katalog-berhasil.json";
 import { skemaProdukToko } from "@/kontrak/toko/kontrak";
-import { bacaSaringanKatalog, SARINGAN_AWAL, saringKatalog, tulisSaringanKatalog } from "./katalog";
+import { produkTerkait, bacaSaringanKatalog, SARINGAN_AWAL, saringKatalog, tulisSaringanKatalog } from "./katalog";
 
 const katalog = contohKatalog.produk.map((p) => skemaProdukToko.parse(p));
 const kode = (daftar: { kode: string }[]) => daftar.map((p) => p.kode);
@@ -43,4 +43,16 @@ describe("saringan katalog", () => {
     expect(tulisSaringanKatalog(SARINGAN_AWAL)).toBe("");
     expect(tulisSaringanKatalog({ ...SARINGAN_AWAL, kategori: "W02", q: "kopi" })).toBe("?q=kopi&kategori=W02");
   });
+});
+
+it("menyarankan maksimal empat produk sekategori tanpa mencampur sumber atau produk aktif", () => {
+  const aktif = katalog[0];
+  const lain = Array.from({ length: 5 }, (_, n) => ({ ...aktif, kode: "tes-" + String(n) }));
+  expect(kode(produkTerkait(aktif, [
+    aktif,
+    { ...aktif, kode: "beda", kategoriKode: "kategori-lain" },
+    { ...aktif, kode: "sumber", demo: !aktif.demo },
+    ...lain,
+  ]))).toEqual(["tes-0", "tes-1", "tes-2", "tes-3"]);
+  expect(produkTerkait(aktif, [aktif])).toEqual([]);
 });
