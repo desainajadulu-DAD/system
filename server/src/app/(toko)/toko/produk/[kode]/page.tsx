@@ -53,7 +53,13 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
         Katalog
       </Link>
       <div className={gaya.tataDetail}>
-        <Ilustrasi produk={produk} besar />
+        <div>
+          <Ilustrasi produk={produk} besar />
+          {produk.foto.length>1&&<details>
+            <summary>Semua foto ({produk.foto.length})</summary>
+            {produk.foto.slice(1).map((foto,i)=><Ilustrasi key={i} produk={{...produk,foto:[foto]}} besar />)}
+          </details>}
+        </div>
         <div>
           <div className={gaya.kepalaDetail}>
             <div>

@@ -1,3 +1,4 @@
+import { kelolaMaster, biayaProduk, referensi, bahanAktif } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
 import { sql } from "kysely";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -6,12 +7,23 @@ import { GET as getDetail, PUT as putProduk } from "@/app/api/v1/master/produk/[
 import { POST as postKonfirmasi } from "@/app/api/v1/master/produk/[kode]/konfirmasi/route";
 import { POST as postStatus } from "@/app/api/v1/master/produk/[kode]/status/route";
 import { denganTransaksi } from "@/db/transaksi";
-import { endpointDaftarProduk, skemaDetailProduk, type PermintaanUbahProduk, type Produk } from "@/kontrak/master/kontrak";
+import {
+  endpointDaftarProduk,
+  skemaDetailProduk,
+  type PermintaanUbahProduk,
+  type Produk,
+} from "@/kontrak/master/kontrak";
 import { skemaGalatUntuk } from "@/kontrak/jenis";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
 import { buatProdukAwal } from "@/modul/master/data-awal";
-import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, urutanAuditTerakhir } from "../bantuan";
+import {
+  bacaAuditSetelah,
+  buatDbAplikasiTes,
+  buatDbMigrasiTes,
+  kosongkanDataAkses,
+  urutanAuditTerakhir,
+} from "../bantuan";
 
 /**
  * TASK-020: master produk dan data awal P01–W06 (F-018; MST-02, MST-03, MST-06; keputusan N30).
@@ -34,7 +46,11 @@ const token = new Map<string, string>();
 
 beforeAll(async () => {
   await kosongkanDataAkses(dbMigrasi);
-  const owner = await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: "081200000001", kataSandi: "sandi-owner-uji-1" });
+  const owner = await buatAkunOwnerAwal(db, {
+    nama: "Pemilik",
+    nomorHp: "081200000001",
+    kataSandi: "sandi-owner-uji-1",
+  });
   token.set("OWNER", (await denganTransaksi(db, (trx) => buatSesi(trx, owner.id, "HP Uji"))).token);
   let nomor = 40;
   for (const peran of ["MANAGER", "ADMIN", "PERIKLANAN", "DESAINER"]) {
@@ -151,13 +167,19 @@ describe("ubah produk (N30)", () => {
     expect(await bacaAuditSetelah(db, penanda)).toHaveLength(1);
 
     // Kunci yang sama dengan isi berbeda ditolak.
-    const beda = await putProduk(minta("MANAGER", "/produk/P01", "PUT", { ...isi, nama: "Paperbag lain" }), konteks("P01"));
+    const beda = await putProduk(
+      minta("MANAGER", "/produk/P01", "PUT", { ...isi, nama: "Paperbag lain" }),
+      konteks("P01"),
+    );
     expect(await galat(beda)).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
   });
 
   it("varian tidak bisa dihapus, hanya dinonaktifkan", async () => {
     const awal = (await detail("P04")).produk;
-    const res = await putProduk(minta("MANAGER", "/produk/P04", "PUT", permintaanDari(awal, { varian: [awal.varian[0]] })), konteks("P04"));
+    const res = await putProduk(
+      minta("MANAGER", "/produk/P04", "PUT", permintaanDari(awal, { varian: [awal.varian[0]] })),
+      konteks("P04"),
+    );
     const isi = await galat(res);
     expect(isi).toMatchObject({ status: 400, kode: "VALIDASI_GAGAL" });
     expect(isi.pesan).toMatch(/tidak bisa dihapus/);
@@ -182,18 +204,28 @@ describe("ubah produk (N30)", () => {
 describe("checklist dan status (MST-03)", () => {
   it("konfirmasi butir hanya Owner; mengganti satuan mencabut konfirmasi konversi", async () => {
     const manager = await postKonfirmasi(
-      minta("MANAGER", "/produk/P11/konfirmasi", "POST", { kunciIdempotensi: randomUUID(), butir: "KONVERSI", terpenuhi: true }),
+      minta("MANAGER", "/produk/P11/konfirmasi", "POST", {
+        kunciIdempotensi: randomUUID(),
+        butir: "KONVERSI",
+        terpenuhi: true,
+      }),
       konteks("P11"),
     );
     expect(await galat(manager)).toMatchObject({ status: 403, kode: "AKSES_DITOLAK" });
 
     const res = await postKonfirmasi(
-      minta("OWNER", "/produk/P11/konfirmasi", "POST", { kunciIdempotensi: randomUUID(), butir: "KONVERSI", terpenuhi: true }),
+      minta("OWNER", "/produk/P11/konfirmasi", "POST", {
+        kunciIdempotensi: randomUUID(),
+        butir: "KONVERSI",
+        terpenuhi: true,
+      }),
       konteks("P11"),
     );
     expect(res.status).toBe(200);
     const sesudah = skemaDetailProduk.parse(await res.json()).produk;
-    expect(sesudah.konfirmasi.map((k) => [k.butir, k.oleh.nama, k.oleh.peran])).toEqual([["KONVERSI", "Pemilik", "OWNER"]]);
+    expect(sesudah.konfirmasi.map((k) => [k.butir, k.oleh.nama, k.oleh.peran])).toEqual([
+      ["KONVERSI", "Pemilik", "OWNER"],
+    ]);
 
     const ganti = await putProduk(
       minta("MANAGER", "/produk/P11", "PUT", permintaanDari(sesudah, { satuanJual: "SET" })),
@@ -204,7 +236,11 @@ describe("checklist dan status (MST-03)", () => {
 
   it("produk tanpa satuan jual atau MOQ tidak bisa diaktifkan", async () => {
     const tanpaSatuan = await postStatus(
-      minta("OWNER", "/produk/W05/status", "POST", { kunciIdempotensi: randomUUID(), status: "AKTIF", alasan: "Uji aktivasi" }),
+      minta("OWNER", "/produk/W05/status", "POST", {
+        kunciIdempotensi: randomUUID(),
+        status: "AKTIF",
+        alasan: "Uji aktivasi",
+      }),
       konteks("W05"),
     );
     const g1 = await galat(tanpaSatuan);
@@ -212,7 +248,11 @@ describe("checklist dan status (MST-03)", () => {
     expect(g1.pesan).toMatch(/Satuan jual/);
 
     const tanpaMoq = await postStatus(
-      minta("OWNER", "/produk/P03/status", "POST", { kunciIdempotensi: randomUUID(), status: "AKTIF", alasan: "Uji aktivasi" }),
+      minta("OWNER", "/produk/P03/status", "POST", {
+        kunciIdempotensi: randomUUID(),
+        status: "AKTIF",
+        alasan: "Uji aktivasi",
+      }),
       konteks("P03"),
     );
     const g2 = await galat(tanpaMoq);
@@ -223,14 +263,22 @@ describe("checklist dan status (MST-03)", () => {
 
   it("status hanya diubah Owner; alasannya tercatat di jejak audit", async () => {
     const manager = await postStatus(
-      minta("MANAGER", "/produk/P06/status", "POST", { kunciIdempotensi: randomUUID(), status: "PERLU_VERIFIKASI", alasan: "Siap dicek" }),
+      minta("MANAGER", "/produk/P06/status", "POST", {
+        kunciIdempotensi: randomUUID(),
+        status: "PERLU_VERIFIKASI",
+        alasan: "Siap dicek",
+      }),
       konteks("P06"),
     );
     expect(await galat(manager)).toMatchObject({ status: 403, kode: "AKSES_DITOLAK" });
 
     const penanda = await urutanAuditTerakhir(db);
     const res = await postStatus(
-      minta("OWNER", "/produk/P06/status", "POST", { kunciIdempotensi: randomUUID(), status: "PERLU_VERIFIKASI", alasan: "Siap dicek" }),
+      minta("OWNER", "/produk/P06/status", "POST", {
+        kunciIdempotensi: randomUUID(),
+        status: "PERLU_VERIFIKASI",
+        alasan: "Siap dicek",
+      }),
       konteks("P06"),
     );
     expect(res.status).toBe(200);
@@ -245,7 +293,9 @@ describe("batasan basis data", () => {
     await expect(sql`UPDATE produk SET status = 'AKTIF' WHERE kode = 'W04'`.execute(db)).rejects.toMatchObject({
       constraint: "produk_aktif_bersatuan_jual",
     });
-    await expect(sql`UPDATE produk SET kode = 'P98' WHERE kode = 'P12'`.execute(db)).rejects.toMatchObject({ code: "23001" });
+    await expect(sql`UPDATE produk SET kode = 'P98' WHERE kode = 'P12'`.execute(db)).rejects.toMatchObject({
+      code: "23001",
+    });
   });
 
   it("produk yang dirujuk varian tidak bisa dihapus", async () => {
@@ -256,4 +306,60 @@ describe("batasan basis data", () => {
     );
     expect(["23001", "23503"]).toContain(galatHapus);
   });
+});
+
+it("memisahkan divisi, menjaga biaya Owner dan menduplikasi ke draf sekali saja", async () => {
+  const user = await db
+    .selectFrom("pengguna")
+    .select(["nama", "id"])
+    .where("nama", "=", "Pemilik")
+    .executeTakeFirstOrThrow();
+  const owner = { ...user, peran: "OWNER" as const };
+  const simpan = (data: unknown, kunciIdempotensi = randomUUID()) =>
+    kelolaMaster(db, owner, { data, kunciIdempotensi });
+  const bahan = { aksi: "BAHAN", kode: "TES-KERTAS", nama: "Uji kertas", satuan: "LBR" };
+  await simpan(bahan);
+  expect(await bahanAktif(db)).toContainEqual({ kode: bahan.kode, nama: bahan.nama, satuan: bahan.satuan });
+  await expect(simpan(bahan)).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
+  const ref = {
+    aksi: "REFERENSI",
+    nama: "Kemasan khusus",
+    jenis: "KATEGORI",
+    jalur: "CETAK",
+    induk: null,
+    aktif: true,
+  };
+  await simpan(ref);
+  expect(await referensi(db)).toContainEqual({
+    nama: ref.nama,
+    jenis: ref.jenis,
+    jalur: ref.jalur,
+    induk: "",
+    aktif: true,
+  });
+  const biaya = {
+    varian: "P01-V1",
+    hasilBaik: 2,
+    marginBp: 2500,
+    baris: [{ jenis: "Bahan", nama: "Kertas", satuan: "lembar", jumlahMili: 1500, tarifRp: 1000 }],
+  };
+  const data = { aksi: "BOM", kode: "P01", biaya };
+  await expect(
+    kelolaMaster(db, { ...user, peran: "MANAGER" }, { data, kunciIdempotensi: randomUUID() }),
+  ).rejects.toMatchObject({ kode: "AKSES_DITOLAK" });
+  await simpan(data);
+  await simpan({ aksi: "SETUJUI", kode: "P01", versi: 1 });
+  const p = { nama: "Salinan", kategori: ref.nama, subkategori: null, sumber: "P01", jalur: "CETAK" };
+  const k = randomUUID();
+  const operasi = { aksi: "PRODUK", produk: [p] };
+  await expect(simpan({ ...operasi, produk: [p, { ...p, jalur: "PROYEK" }] })).rejects.toMatchObject({
+    kode: "VALIDASI_GAGAL",
+  });
+  expect(await simpan(operasi, k)).toEqual({ kodeBaru: ["P13"] });
+  expect(await simpan(operasi, k)).toEqual({ kodeBaru: ["P13"] });
+  expect((await detail("P13")).produk.status).toBe("DRAF");
+  expect(await biayaProduk(db, "P13")).toMatchObject([
+    { hppRp: 750, saranRp: 1000, disetujui: false, isi: { varian: "P13-V1" } },
+  ]);
+  await expect(simpan({ ...ref, aktif: false })).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
 });

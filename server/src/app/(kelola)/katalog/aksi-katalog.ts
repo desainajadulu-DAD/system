@@ -1,5 +1,10 @@
 "use server";
 
+import { ambilDb } from "@/db/koneksi";
+import { konfigurasiDariEnv } from "@/contoh/penyedia";
+import { kelolaMaster } from "@/modul/master/operasional";
+import { GalatAplikasi } from "@/umum/galat";
+import { ZodError } from "zod";
 import { refresh, revalidatePath } from "next/cache";
 import type { HasilApi } from "@/contoh/jenis";
 import type {
@@ -53,4 +58,23 @@ export async function aksiAjukanHarga(kode: string, isi: PermintaanUsulanHarga):
 
 export async function aksiPutuskanHarga(id: string, isi: PermintaanKeputusanHarga): Promise<HasilApi<UsulanHarga>> {
   return atasNamaPelaku((pelaku) => repositoriKatalog().putuskanHarga(pelaku, id, isi));
+}
+
+export async function simpanMaster(input: unknown): Promise<{ kode?: string[]; pesan: string }> {
+  const pelaku = await bacaPelaku();
+  if (!pelaku || konfigurasiDariEnv().sumber !== "api") return { pesan: "Masuk ke Office untuk menyimpan data." };
+  try {
+    const hasil = await kelolaMaster(ambilDb(), pelaku, input);
+    revalidatePath("/katalog", "layout");
+    return { kode: hasil.kodeBaru, pesan: "Tersimpan." };
+  } catch (e) {
+    return {
+      pesan:
+        e instanceof GalatAplikasi
+          ? e.pesan
+          : e instanceof ZodError
+            ? "Periksa kembali nilai dan panjang isian."
+            : "Gagal menyimpan. Coba kembali.",
+    };
+  }
 }
