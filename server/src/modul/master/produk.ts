@@ -1,3 +1,5 @@
+import {sql} from "kysely";
+import {cekKategori} from "./operasional";
 import type { Kysely, Transaction } from "kysely";
 import type { z } from "zod";
 import { denganTransaksi } from "@/db/transaksi";
@@ -200,6 +202,7 @@ async function simpanProduk(
   sekarang: Date,
 ): Promise<void> {
   const lama = baris.produk;
+  if(lama.kategori!==baru.kategori||lama.subkategori!==baru.subkategori)await cekKategori(trx,baru);
   const satuanJualId = await idSatuan(trx, baru.satuanJual);
   const satuanProduksiId = await idSatuan(trx, baru.satuanProduksi);
   const satuanPembelianId = await idSatuan(trx, baru.satuanPembelian);
@@ -286,6 +289,7 @@ async function jalankanTindakan<Isi extends { kunciIdempotensi: string }>(
 
   return denganTransaksi(db, (trx) =>
     denganIdempotensi(trx, { kunci: isi.kunciIdempotensi, penggunaId: pelaku.id, endpoint: `${tindakan.endpoint} ${kode}`, isi }, async () => {
+      await sql`SELECT pg_advisory_xact_lock(hashtext('dad-master-katalog'))`.execute(trx);
       const baris = (await bacaProduk(trx, kode, true)).at(0);
       if (baris === undefined) throw buatGalat("TIDAK_DITEMUKAN", "Produk tidak ditemukan.");
       const riwayat = await riwayatHargaProduk(trx, baris.id);

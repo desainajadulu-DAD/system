@@ -52,14 +52,14 @@ export const daftar: Record<string, Layanan[]> = {
       nama: "Paper bag custom",
       panduan:
         "Ukur panjang, lebar dan tinggi produk. Pertimbangkan berat isi saat memilih pegangan, kertas kraft atau karton.",
-      acuan: "Mulai 50 buah",
+      acuan: "Mulai 100 buah",
     },
     {
       id: "tote-bag",
       nama: "Tote bag sablon",
       panduan:
         "Pilih blacu, kanvas atau drill. Sesuaikan panjang tali dan area cetak dengan cara tas dibawa.",
-      acuan: "Mulai 24 buah",
+      acuan: "Mulai 100 buah",
     },
     {
       id: "paper-cup",
@@ -72,7 +72,7 @@ export const daftar: Record<string, Layanan[]> = {
       id: "kaos",
       nama: "Sablon kaos & hoodie",
       panduan: "Siapkan jumlah per ukuran, warna kain, serta letak cetak depan dan belakang.",
-      acuan: "Mulai 6 buah untuk DTF atau 12 untuk sablon",
+      acuan: "Mulai 2 buah untuk DTF atau 12 untuk sablon",
     },
     {
       id: "id-card",
@@ -92,7 +92,7 @@ export const daftar: Record<string, Layanan[]> = {
       nama: "Nota, invoice & kuitansi",
       panduan:
         "Tentukan ukuran, nomor urut, kolom transaksi dan jumlah rangkap. Kertas NCR tersedia dalam pilihan dua atau tiga lapis.",
-      acuan: "Mulai 10 buku, 50 lembar per buku",
+      acuan: "Mulai 40 blok, 50 lembar per blok",
     },
     {
       id: "kemasan",
@@ -120,7 +120,7 @@ export const daftar: Record<string, Layanan[]> = {
       nama: "Undangan pernikahan & acara",
       panduan:
         "Pilih kertas, model lipatan, amplop dan detail seperti cetak timbul. Pastikan nama, lokasi dan tanggal sudah benar.",
-      acuan: "Mulai 50 buah",
+      acuan: "Mulai 100 buah",
     },
     {
       id: "banner",
