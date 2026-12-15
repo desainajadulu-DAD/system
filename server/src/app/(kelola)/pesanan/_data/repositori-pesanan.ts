@@ -17,10 +17,12 @@ import {
   type ResponsDaftarPesanan,
   type RingkasPesanan,
 } from "@/kontrak/pesanan/kontrak";
+import type { ResponsPembatalan } from "@/kontrak/pembatalan-pesanan/kontrak";
 import type { KodeModul } from "@/modul/akses/izin";
 import { ATURAN_TINDAKAN, alasanTertahan, bolehPeran, statusGabungan, susunTindakan } from "@/modul/pesanan/mesin-status";
 import type { PeranInternal } from "../../_umum/menu-peran";
 import type { Pelaku } from "../../_umum/peran-contoh";
+import { buatPembatalanContoh } from "./pembatalan-contoh";
 import { buatRepositoriPesananServer } from "./repositori-pesanan-server";
 
 /**
@@ -34,6 +36,10 @@ export interface RepositoriPesanan {
   detail(pelaku: Pelaku, id: string): Promise<HasilApi<DetailPesanan>>;
   tindakan(pelaku: Pelaku, id: string, isi: PermintaanTindakanPesanan): Promise<HasilApi<DetailPesanan>>;
   ubahCatatan(pelaku: Pelaku, id: string, isi: PermintaanUbahCatatan): Promise<HasilApi<DetailPesanan>>;
+  /** Pembatalan pesanan (TASK-043a; PSN-07): pratinjau, ajukan ke Owner, jalankan setelah disetujui. */
+  pratinjauPembatalan(pelaku: Pelaku, id: string): Promise<HasilApi<ResponsPembatalan>>;
+  ajukanPembatalan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPembatalan>>;
+  jalankanPembatalan(pelaku: Pelaku, id: string, isi: unknown): Promise<HasilApi<ResponsPembatalan>>;
 }
 
 /** Matriks hak migrasi 0005 yang menyangkut pesanan, untuk sumber data contoh. Server membaca tabel `hak_akses`. */
@@ -182,6 +188,9 @@ function buatRepositoriContoh(): Sinkron<RepositoriPesanan> {
     const pekerjaan = isi.pekerjaanId === null ? null : lama.pekerjaan.find((k) => k.id === isi.pekerjaanId);
     if (pekerjaan === undefined) return gagal("VALIDASI_GAGAL", "Pekerjaan tidak ditemukan di pesanan ini.");
     const aturan = ATURAN_TINDAKAN[isi.kode];
+    if (isi.kode === "AJUKAN_PEMBATALAN") {
+      return gagal("TRANSISI_TIDAK_SAH", "Pembatalan diajukan lewat formulir pembatalan agar alasan dan biaya tercatat.");
+    }
     const tersedia = untukPeran(lama, pelaku.peran).tindakan.find((t) => t.kode === isi.kode && t.pekerjaanId === isi.pekerjaanId);
     if (tersedia === undefined) return gagal("TRANSISI_TIDAK_SAH");
     const konteks = { dpTerverifikasi: lama.pembayaran?.dpTerverifikasi ?? false, sisaRp: lama.pembayaran?.sisaRp ?? 0 };
@@ -206,7 +215,13 @@ function buatRepositoriContoh(): Sinkron<RepositoriPesanan> {
     );
   };
 
+  const pembatalan = buatPembatalanContoh({ cari, simpan, bolehKelola: (pelaku) => KELOLA[pelaku.peran].includes("PSN") });
+
   return {
+    pratinjauPembatalan: (pelaku, id) => pembatalan.pratinjau(pelaku, id),
+    ajukanPembatalan: (pelaku, id, isi) => pembatalan.ajukan(pelaku, id, isi),
+    jalankanPembatalan: (pelaku, id, isi) => pembatalan.jalankan(pelaku, id, isi),
+
     daftar(pelaku, kueri) {
       if (!LIHAT_PESANAN.has(pelaku.peran)) return gagal("AKSES_DITOLAK");
       const hariIni = tanggalWib(new Date());
