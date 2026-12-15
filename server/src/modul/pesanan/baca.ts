@@ -82,20 +82,36 @@ export interface RingkasDana {
   dpTerverifikasi: boolean;
 }
 
-export function hitungDana(bayar: readonly BarisBayar[], totalRp: number, dpSyaratRp: number): RingkasDana {
+/**
+ * Ringkasan dana pesanan. Sisa dan syarat DP memakai dana bersih: terverifikasi dikurangi refund yang sudah ditransfer
+ * (TASK-038), sama dengan ringkasan keuangan pembayaran.
+ */
+export function hitungDana(bayar: readonly BarisBayar[], totalRp: number, dpSyaratRp: number, direfundRp = 0): RingkasDana {
   const jumlah = (status: BarisBayar["status"]) => bayar.filter((b) => b.status === status).reduce((t, b) => t + Number(b.nominal_rp), 0);
   const terverifikasiRp = jumlah("TERVERIFIKASI");
+  const bersih = terverifikasiRp - direfundRp;
   return {
     terverifikasiRp,
     menungguVerifikasiRp: jumlah("MENUNGGU_VERIFIKASI"),
-    sisaRp: Math.max(0, totalRp - terverifikasiRp),
-    dpTerverifikasi: terverifikasiRp >= dpSyaratRp,
+    sisaRp: Math.max(0, totalRp - bersih),
+    dpTerverifikasi: bersih >= dpSyaratRp,
   };
+}
+
+/** Refund yang sudah ditransfer per pesanan (TASK-038). */
+async function bacaDirefund(db: Db, pesananId: readonly string[]): Promise<Map<string, number>> {
+  if (pesananId.length === 0) return new Map();
+  const { rows } = await sql<{ pesanan_id: string; direfund_rp: string }>`
+    SELECT pesanan_id, sum(nominal_usulan_rp) AS direfund_rp FROM refund
+    WHERE pesanan_id = ANY(${[...pesananId]}::uuid[]) AND ditransfer_oleh IS NOT NULL
+    GROUP BY pesanan_id`.execute(db);
+  return new Map(rows.map((r) => [r.pesanan_id, Number(r.direfund_rp)]));
 }
 
 /** Dana satu pesanan, dipakai juga oleh tindakan (syarat DP dan tujuan lulus QC). */
 export async function danaPesanan(db: Db, pesananId: string, totalRp: number, dpSyaratRp: number): Promise<RingkasDana> {
-  return hitungDana(await bacaPembayaran(db, [pesananId]), totalRp, dpSyaratRp);
+  const [bayar, direfund] = await Promise.all([bacaPembayaran(db, [pesananId]), bacaDirefund(db, [pesananId])]);
+  return hitungDana(bayar, totalRp, dpSyaratRp, direfund.get(pesananId) ?? 0);
 }
 
 /** Jenis tampilan pembayaran menurut urutan dana yang tercatat: menutup DP, melunasi, atau termin di antaranya. */
@@ -195,7 +211,7 @@ export async function bacaDetailPesanan(db: Db, pelaku: PelakuPesanan, id: strin
   const p = await bacaKepala(db, id);
   if (p === undefined || p.pelanggan_id === null) throw pesananTidakDitemukan();
   const hak = await bacaHak(db, pelaku.peran);
-  const [pekerjaan, item, riwayat, bayar] = await Promise.all([
+  const [pekerjaan, item, riwayat, bayar, direfund] = await Promise.all([
     bacaPekerjaan(db, [p.id]),
     db
       .selectFrom("item_pesanan")
@@ -214,10 +230,11 @@ export async function bacaDetailPesanan(db: Db, pelaku: PelakuPesanan, id: strin
       .orderBy("r.id")
       .execute(),
     hak.lihatUang ? bacaPembayaran(db, [p.id]) : Promise.resolve([]),
+    hak.lihatUang ? bacaDirefund(db, [p.id]) : Promise.resolve(new Map<string, number>()),
   ]);
   const totalRp = Number(p.total_rp);
   const dpSyaratRp = Number(p.dp_syarat_rp ?? 0);
-  const dana = hitungDana(bayar, totalRp, dpSyaratRp);
+  const dana = hitungDana(bayar, totalRp, dpSyaratRp, direfund.get(p.id) ?? 0);
   const jalur = p.jalur;
   const status = p.status as StatusPesanan;
   const ringkasKerja = pekerjaan.map((k) => ({ id: k.id, jalur: k.jalur, status: k.status as StatusPesanan }));
@@ -367,17 +384,23 @@ export async function daftarPesanan(
   const halaman = baris.slice(0, UKURAN_HALAMAN);
   const ids = halaman.map((p) => p.id);
   const hak = await bacaHak(db, pelaku.peran);
-  const [pekerjaan, bayar, pilihan] = await Promise.all([
+  const [pekerjaan, bayar, pilihan, direfund] = await Promise.all([
     bacaPekerjaan(db, ids),
     hak.lihatUang ? bacaPembayaran(db, ids) : Promise.resolve([]),
     pilihanPenanggungJawab(db),
+    hak.lihatUang ? bacaDirefund(db, ids) : Promise.resolve(new Map<string, number>()),
   ]);
   const terakhir = halaman.at(-1);
   return {
     pesanan: halaman.map((p): RingkasPesanan => {
       const status = p.status as StatusPesanan;
       const totalRp = Number(p.total_rp);
-      const dana = hitungDana(bayar.filter((b) => b.pesanan_id === p.id), totalRp, Number(p.dp_syarat_rp ?? 0));
+      const dana = hitungDana(
+        bayar.filter((b) => b.pesanan_id === p.id),
+        totalRp,
+        Number(p.dp_syarat_rp ?? 0),
+        direfund.get(p.id) ?? 0,
+      );
       return {
         id: p.id,
         nomor: p.nomor,
