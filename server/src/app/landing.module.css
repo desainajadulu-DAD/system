@@ -266,8 +266,7 @@
   color: white;
 }
 .dark {
-  background:
-    radial-gradient(ellipse at 90% 100%, #4b1685, transparent 65%), #110c1a;
+  background: radial-gradient(ellipse at 90% 100%, #4b1685, transparent 65%), #110c1a;
 }
 .dark .tag {
   color: #60f5ff;
@@ -609,26 +608,260 @@
   }
 }
 
-.root :global(#kebutuhan) h2 { font-size:clamp(27px,2.7vw,42px);margin:22px 0 12px }
-.root :global(#kebutuhan) .actions{flex-wrap:wrap;gap:12px 20px;color:#5910ad;margin-bottom:16px}
-.root :global(#kebutuhan) .actions a{min-height:40px}
-.root .demoLayanan {padding:clamp(14px,2vw,28px);background:#1e1034;color:white;border-radius:20px;min-width:0}
-.demoLayanan .demo a,.dark p a {color:#80f6ff;font-size:15px}
-.demoLayanan .demo button{padding:12px clamp(6px,1vw,14px)}
-.demoLayanan .demo img {max-width:100%;width:100%}
-.demoLayanan .demo > div{flex-wrap:wrap}
-.bukti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
-.bukti figure{margin:0}
-.bukti img,.root video {width:100%;border-radius:16px;height:auto}
-.root video{max-width:640px}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
- .hero > img {transition:transform .6s ease-out}
- .hero > img:hover {transform:scale(1.015)}
- .gallery a,.grid a {transition:transform .22s ease-out}
- .gallery a:hover,.grid a:hover {transform:translateY(-3px)}
- .grid a:focus-visible img,.gallery a:focus-visible img {transform:scale(1.04)}
+.root :global(#kebutuhan) h2 {
+  font-size: clamp(27px, 2.7vw, 42px);
+  margin: 22px 0 12px;
 }
-.root .demoLayanan .demo p {color:#f2eaff}
-.detail figure .gerobak {aspect-ratio:1.12;object-fit:cover;object-position:top}
-.root .detail .grid article a {display:inline-flex;font:700 16px/1.4 DMS,sans-serif;letter-spacing:normal;color:var(--purple);gap:6px;min-height:44px}
-.root .detail .grid article a:hover {text-decoration:underline}
+.root :global(#kebutuhan) .actions {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  color: #5910ad;
+  margin-bottom: 16px;
+}
+.root :global(#kebutuhan) .actions a {
+  min-height: 40px;
+}
+.root .demoLayanan {
+  padding: clamp(14px, 2vw, 28px);
+  background: #1e1034;
+  color: white;
+  border-radius: 20px;
+  min-width: 0;
+}
+.demoLayanan .demo a,
+.dark p a {
+  color: #80f6ff;
+  font-size: 15px;
+}
+.demoLayanan .demo button {
+  padding: 12px clamp(6px, 1vw, 14px);
+}
+.demoLayanan .demo img {
+  max-width: 100%;
+  width: 100%;
+}
+.demoLayanan .demo > div {
+  flex-wrap: wrap;
+}
+.bukti {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+.bukti figure {
+  margin: 0;
+}
+.bukti img,
+.root video {
+  width: 100%;
+  border-radius: 16px;
+  height: auto;
+}
+.root video {
+  max-width: 640px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hero > img {
+    transition: transform 0.6s ease-out;
+  }
+  .hero > img:hover {
+    transform: scale(1.015);
+  }
+  .gallery a,
+  .grid a {
+    transition: transform 0.22s ease-out;
+  }
+  .gallery a:hover,
+  .grid a:hover {
+    transform: translateY(-3px);
+  }
+  .grid a:focus-visible img,
+  .gallery a:focus-visible img {
+    transform: scale(1.04);
+  }
+}
+.root .demoLayanan .demo p {
+  color: #f2eaff;
+}
+.detail figure .gerobak {
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  object-position: top;
+}
+.root .detail .grid article a {
+  display: inline-flex;
+  font:
+    700 16px/1.4 DMS,
+    sans-serif;
+  letter-spacing: normal;
+  color: var(--purple);
+  gap: 6px;
+  min-height: 44px;
+}
+.root .detail .grid article a:hover {
+  text-decoration: underline;
+}
+.root .detail article:is(:target,:focus) {
+  background: white;
+  outline: 3px solid #8034d6;
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+.root .detail article .acuan {
+  font:
+    700 15px DMS,
+    sans-serif;
+  color: #551ca8;
+}
+.paket {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(24px, 5vw, 76px);
+  align-items: start;
+  margin-top: 32px;
+}
+.opsi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.opsi button,
+.paket button {
+  font:
+    700 15px DMS,
+    sans-serif;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.opsi button {
+  padding: 10px 16px;
+  border: 1px solid #dcd3ed;
+  border-radius: 999px;
+  min-height: 44px;
+  transition: background 0.15s;
+}
+.opsi button:hover,
+.centang label:hover {
+  background: #f3edff;
+}
+.opsi button[aria-pressed="true"] {
+  background: #6116bd;
+  color: white;
+  border-color: #6116bd;
+}
+.root .paket summary {
+  font-size: 18px;
+  padding-block: 20px;
+}
+.root .paket summary:after {
+  display: none;
+}
+.paket summary small {
+  margin-left: auto;
+  font-size: 14px;
+  color: #644e81;
+}
+.paket details[open] svg {
+  transform: rotate(180deg);
+}
+.centang {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: 14px;
+}
+.centang label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  min-height: 46px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.centang input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: #6911c7;
+}
+.paket aside {
+  background: #f6f1ff;
+  border-radius: 20px;
+  padding: clamp(20px, 2.5vw, 36px);
+}
+.root .paket aside p {
+  font-size: 16px;
+}
+.paket ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.paket li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #e1d7f2;
+}
+.paket li button {
+  width: 44px;
+  height: 44px;
+  color: #5b189d;
+}
+.paket .reset {
+  color: #56149f;
+  padding: 12px 0;
+}
+.paket button.cta:disabled {
+  background: #dfd8ed;
+  color: #534668;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: none;
+  filter: none;
+}
+.root .paket .cta {
+  width: 100%;
+  padding: 14px 10px;
+  text-align: center;
+}
+.gallery a[data-layanan="aplikasi-custom"] img {
+  object-fit: contain;
+  padding: 8px;
+  background: #eee8f9;
+}
+.gallery a[id="gerobak-kopi"] img {
+  object-position: top;
+}
+.gallery a[id="gerobak-kopi"] > div {
+  aspect-ratio: 1.12;
+}
+.root :global(#panduan) article p {
+  font-size: 16px;
+}
+@media (max-width: 920px) {
+  .paket {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .centang {
+    grid-template-columns: 1fr;
+  }
+  .opsi button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .root .paket summary {
+    font-size: 16px;
+  }
+  .paket summary small {
+    font-size: 12px;
+  }
+}

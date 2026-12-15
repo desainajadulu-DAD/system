@@ -1,3 +1,5 @@
+import { Paket } from "./Paket";
+import { Galeri } from "./Galeri";
 import { Bukti } from "./BuktiProyek";
 import { Kepala, Kaki } from "./NavigasiPublik";
 import type { Metadata } from "next";
@@ -66,12 +68,6 @@ const layanan = [
   ["Printshop", "studio-1", "/layanan/printshop"],
   ["Aplikasi Custom", "pos", "/layanan/aplikasi-custom"],
 ];
-const karya = [
-  ["Container Booth", "container-black-bar", "workshop"],
-  ["Papan Nama Toko", "signage-aroma", "signage"],
-  ["Kemasan Produk", "printshop-packaging-anjeer", "printshop"],
-  ["Paper Bag", "paperbag", "paperbag"],
-];
 const kebutuhan = [
   [
     "Saya ingin membuka usaha",
@@ -109,6 +105,22 @@ const langkah = [
   [Truck, "Pengiriman", "Atur pengiriman atau ambil di workshop."],
 ] as const;
 const tanya = [
+  [
+    "Bisa pesan satuan?",
+    "Tanyakan opsi satuan untuk stempel atau ID card instan. Untuk cetak kemasan dan sablon, jumlah minimum tergantung bahan dan teknik cetak.",
+  ],
+  [
+    "Apakah bisa dikirim ke luar Tebing Tinggi?",
+    "Produk cetak dapat dikirim melalui ekspedisi. Untuk gerobak dan booth, kirim lokasi serta foto akses masuk agar tim bisa memeriksa pilihan pengangkutan dan pemasangan.",
+  ],
+  [
+    "Bagaimana cara pembayaran?",
+    "Minta penawaran tertulis yang merinci spesifikasi, biaya, jadwal dan ketentuan uang muka. Konfirmasikan rekening resmi dengan tim DAD sebelum transfer.",
+  ],
+  [
+    "Bagaimana jika hasilnya bermasalah?",
+    "Simpan bukti pesanan dan foto bagian yang bermasalah. Hubungi tim untuk memeriksa cakupan garansi atau cetak ulang sesuai penawaran yang disepakati.",
+  ],
   [
     "Bisa pesan desain custom?",
     "Bisa. Kirim referensi, ukuran dan jumlah yang dibutuhkan lewat WhatsApp. Tim kami akan membahas pilihan bahan dan desain bersama Anda.",
@@ -215,7 +227,9 @@ export default function Akar(): ReactNode {
                   </p>
                   <div className={s.actions}>
                     <a href={"/layanan/" + slug}>Lihat layanan</a>
-                    <a href={"#" + contoh}>Lihat contoh</a>
+                    <a href={contoh === "aplikasi-custom" ? "#aplikasi-custom" : "#portofolio"}>
+                      Lihat contoh
+                    </a>
                     <a data-layanan={slug} href={wa(produk)}>
                       WhatsApp <ArrowUpRight size={16} />
                     </a>
@@ -225,6 +239,7 @@ export default function Akar(): ReactNode {
             </div>
           </div>
         </section>
+        <Paket />
         <section className={s.wrap} id="portofolio">
           <div className={s.tag}>Portofolio</div>
           <div className={s.row}>
@@ -233,28 +248,10 @@ export default function Akar(): ReactNode {
               Lihat katalog <ArrowUpRight />
             </Link>
           </div>
-          <p>Referensi produk dari situs Desain Aja Dulu. Pilih untuk konsultasi via WhatsApp.</p>
-          <div className={s.gallery}>
-            {karya.map(([nama, foto, id]) => (
-              <a
-                key={id}
-                id={id}
-                data-layanan={id === "workshop" || id === "signage" ? "workshop" : "printshop"}
-                href={wa(nama)}
-              >
-                <div>
-                  <Image
-                    src={"/landing/" + foto + ".webp"}
-                    fill
-                    sizes="(max-width: 600px) 90vw, (max-width: 920px) 43vw, 306px"
-                    alt=""
-                  />
-                </div>
-                {nama}
-                <ArrowUpRight />
-              </a>
-            ))}
-          </div>
+          <p>
+            Referensi produk DAD dan demo aplikasi. Pilih contoh untuk membahas kebutuhan Anda di WhatsApp.
+          </p>
+          <Galeri />
         </section>
         <Bukti />
         <section id="aplikasi-custom" className={s.dark}>
@@ -306,6 +303,57 @@ export default function Akar(): ReactNode {
             ))}
           </div>
         </section>
+        <section id="panduan" className={s.wrap}>
+          <div className={s.tag}>Panduan praktis</div>
+          <h2>Sebelum mulai produksi</h2>
+          <div className={s.grid}>
+            <article>
+              <h3>Gerobak atau booth?</h3>
+              <p>
+                Gerobak cocok untuk berpindah tempat. Booth memberi ruang untuk membagi area kasir, persiapan
+                dan pengambilan pesanan.
+              </p>
+              <details>
+                <summary>Cara mengukur lokasi</summary>
+                <p>
+                  Ukur lebar akses tersempit, termasuk pintu dan belokan. Tandai letak stopkontak dan sumber
+                  air. Buat garis ukuran meja di lantai dengan selotip, lalu coba alur kerja dua orang saat
+                  jam ramai.
+                </p>
+              </details>
+            </article>
+            <article>
+              <h3>Memilih bahan kemasan</h3>
+              <p>
+                Catat berat isi, suhu dan lama perjalanan. Kotak untuk roti kering dan wadah minuman dingin
+                menghadapi kondisi yang berbeda.
+              </p>
+              <details>
+                <summary>Uji sebelum cetak banyak</summary>
+                <p>
+                  Coba sampel dengan produk sebenarnya. Periksa kekuatan pegangan, ketahanan terhadap embun
+                  dan keterbacaan logo setelah dilipat. Minta konfirmasi kesesuaian bahan untuk kontak
+                  langsung dengan makanan.
+                </p>
+              </details>
+            </article>
+            <article>
+              <h3>Menyiapkan aplikasi kasir</h3>
+              <p>
+                Ambil satu transaksi yang paling sering terjadi. Catat pilihan produk, perubahan jumlah,
+                pembayaran dan informasi yang harus muncul di struk.
+              </p>
+              <details>
+                <summary>Contoh alur untuk demo</summary>
+                <p>
+                  Untuk kedai kopi, coba satu pesanan dengan dua ukuran gelas dan tambahan topping. Tentukan
+                  kapan perubahan pesanan harus diterima barista dan siapa yang boleh mengoreksi transaksi.
+                  Gunakan data contoh saat demo.
+                </p>
+              </details>
+            </article>
+          </div>
+        </section>
         <section id="lokasi" className={s.about}>
           <div className={s.split}>
             <div>
@@ -329,8 +377,12 @@ export default function Akar(): ReactNode {
                 <MessageCircle /> Tanya via WhatsApp
               </a>
               <br />
+              <a href={wa("status pesanan saya. Nomor pesanan: …")}>
+                Cek pesanan via WhatsApp <ArrowUpRight size={18} />
+              </a>
+              <br />
               <a href={peta}>
-                Buka Google Maps <ArrowUpRight />
+                Lihat lokasi dan ulasan di Google Maps <ArrowUpRight />
               </a>
             </div>
           </div>

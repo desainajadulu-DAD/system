@@ -38,3 +38,7 @@ Hindari statistik tanpa sumber, testimoni buatan, foto produk pengganti tanpa la
 Gunakan kembali kisi layanan, panel pertanyaan, pratinjau aplikasi, dan panel kontak yang sudah ada. Empat tujuan pengunjung mengarah ke layanan, contoh produk, dan percakapan yang sesuai. Tampilkan demo aplikasi dengan tab POS, Office dan Toko Online di halaman aplikasi. Pertahankan warna pilihan serta indikator fokus. Batasi animasi gambar ke perangkat dengan penunjuk presisi, tanpa gerakan saat pengguna mengurangi animasi.
 
 Gunakan gambar gerobak dan paper bag dari situs DAD sebagai referensi visual. Jangan menyebutnya dokumentasi produksi. Tampilkan pasangan sebelum dan sesudah hanya dengan izin. Tunda render layar baru sampai akses New Stitch Agent dapat diverifikasi.
+
+## Pemulihan katalog lama
+
+Gunakan kembali menu Layanan, kisi artikel, pilihan demo dan kontrol formulir DAD. Empat kolom menu desktop memuat Workshop, dua kelompok Printshop dan Digital Technology. Di layar kecil kelompok dibuka satu per satu. Pakai pilihan yang mudah disentuh, batas fokus ungu dan judul layanan yang sama di menu, detail dan ringkasan paket. Foto konsep dipisahkan dari dokumentasi produksi yang berizin. Tidak ada render layar baru karena versi New Stitch Agent belum dapat dipastikan.

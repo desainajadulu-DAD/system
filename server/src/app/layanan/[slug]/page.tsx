@@ -1,3 +1,4 @@
+import { daftar } from "../pilihan";
 import { whatsapp } from "@/modul/toko/publik";
 import { Pratinjau } from "../../Pratinjau";
 import { Kepala, Kaki } from "../../NavigasiPublik";
@@ -48,6 +49,14 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
     name: j.judul,
     description: j.deskripsi,
     url: j.url,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: j.nama,
+      itemListElement: daftar[j.slug].map((item) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: item.nama, url: j.url + "#" + item.id },
+      })),
+    },
     image: situs + "landing/" + j.foto + ".webp",
     areaServed: "Tebing Tinggi",
     provider: { "@id": situs + "#bisnis", "@type": "LocalBusiness", name: "Desain Aja Dulu", url: situs },
@@ -74,7 +83,7 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
           ) : (
             <figure>
               <Image
-                className={j.slug==="workshop" ? s.gerobak : undefined}
+                className={j.slug === "workshop" ? s.gerobak : undefined}
                 width={1200}
                 height={800}
                 alt={j.alt}
@@ -83,7 +92,7 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
                 preload
               />
               <figcaption>
-                {j.slug==="workshop" ? "Referensi gerobak kopi dari situs DAD" : "Ilustrasi konsep desain"}
+                {j.slug === "workshop" ? "Referensi gerobak kopi dari situs DAD" : "Ilustrasi konsep desain"}
               </figcaption>
             </figure>
           )}
@@ -91,11 +100,18 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
         <section className={s.about}>
           <div className={s.wrap}>
             <h2>Mulai dari kebutuhan Anda</h2>
+            {j.slug !== "aplikasi-custom" && (
+              <p>
+                Jumlah minimum dan waktu pengerjaan mengacu pada katalog sebelumnya. Konfirmasikan bahan,
+                jumlah dan jadwal terbaru dengan tim DAD sebelum memesan.
+              </p>
+            )}
             <div className={s.grid}>
-              {j.contoh.map(([nama, isi]) => (
-                <article key={nama}>
+              {daftar[j.slug].map(({ id, nama, panduan, acuan }) => (
+                <article key={id} id={id} tabIndex={-1}>
                   <h3>{nama}</h3>
-                  <p>{isi}</p>
+                  <p>{panduan}</p>
+                  {acuan && <p className={s.acuan}>{acuan}</p>}
                   <a href={whatsapp("saya ingin membahas " + nama + " untuk usaha saya.")}>
                     Tanya tentang {nama} <ArrowUpRight size={16} />
                   </a>
@@ -108,6 +124,9 @@ export default async function Layanan(props: Props): Promise<ReactNode> {
           <h2>{j.tanya}</h2>
           <p>{j.jawab}</p>
           <div className={s.actions}>
+            <Link href="/#paket">
+              Susun paket usaha <ArrowUpRight />
+            </Link>
             <a className={s.cta} href={tautan}>
               Diskusikan {j.nama}
               <ArrowUpRight />

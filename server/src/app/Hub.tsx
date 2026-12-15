@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore, useRef, useState, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   CodeXml,
@@ -80,6 +80,19 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
   const tersimpan = useSyncExternalStore(pantau, bacaMini, () => false);
   const [pilihanMini, setPilihanMini] = useState<boolean>();
   const mini = pilihanMini ?? tersimpan;
+  // Saat menyusun paket, gunakan tombol konsultasi yang membawa isi pilihan.
+  const [sedangMenyusun, aturPaket] = useState(false);
+  useEffect(() => {
+    const paket = document.getElementById("paket");
+    if (!paket || typeof IntersectionObserver === "undefined") return;
+    const pantauPaket = new IntersectionObserver(([bagian]) => {
+      aturPaket(bagian.isIntersecting);
+    });
+    pantauPaket.observe(paket);
+    return () => {
+      pantauPaket.disconnect();
+    };
+  }, [path]);
   const jeda = useSyncExternalStore(
     pantau,
     () => document.hidden,
@@ -119,7 +132,7 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
           </button>
         </div>
       )}
-      <div className={c.float} data-mini={mini} data-jeda={jeda}>
+      <div className={c.float} hidden={path === "/" && sedangMenyusun} data-mini={mini} data-jeda={jeda}>
         {!mini && (
           <button aria-label="Kecilkan DADI" className={c.min} onClick={kecilkan}>
             <Minus size={15} />

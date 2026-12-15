@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects: () =>
+    Promise.resolve([
+      { source: "/jasa-percetakan-tebing-tinggi.html", destination: "/layanan/printshop", statusCode: 301 },
+      {
+        source: "/gerobak-custom-tebing-tinggi.html",
+        destination: "/layanan/workshop#gerobak",
+        statusCode: 301,
+      },
+      {
+        source: "/neon-box-signage-tebing-tinggi.html",
+        destination: "/layanan/workshop#neon-box",
+        statusCode: 301,
+      },
+    ]),
   cacheComponents: true,
   partialPrefetching: true,
   // Huruf dan logo kop PDF dibaca dari berkas saat permintaan (TASK-032), jadi wajib ikut terbawa ke hasil build.

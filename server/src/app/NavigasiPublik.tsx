@@ -1,5 +1,6 @@
 "use client";
-import { useRef, type ReactNode } from "react";
+import { daftar } from "./layanan/pilihan";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, X, MapPin, Images, House, LogIn } from "lucide-react";
@@ -18,14 +19,38 @@ function Merek(): ReactNode {
   );
 }
 export function Kepala({ aktif }: { aktif?: string }): ReactNode {
+  // Konten layanan dapat tiba setelah browser mencoba menggulir ke fragmen URL.
+  useEffect(() => {
+    if (!aktif) return;
+    function arahkan(): void {
+      const id = window.location.hash.slice(1);
+      const artikel = document.getElementById(id);
+      if (artikel?.tagName !== "ARTICLE") return;
+      artikel.focus({ preventScroll: true });
+      artikel.scrollIntoView({ block: "start" });
+    }
+    const frame = requestAnimationFrame(arahkan);
+    window.addEventListener("hashchange", arahkan);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", arahkan);
+    };
+  }, [aktif]);
   const drawer = useRef<HTMLDialogElement>(null);
   const drop = useRef<HTMLDetailsElement>(null);
-  const layanan = pilihan.map(([nama, slug, Icon]) => (
-    <a key={slug} href={"/layanan/" + slug} aria-current={aktif === slug ? "page" : undefined}>
-      <Icon size={19} />
-      {nama}
-    </a>
-  ));
+  const layanan = pilihan.map(([nama, slug, Icon]) => {
+    const label = slug === "aplikasi-custom" ? "Digital Technology" : nama;
+    const isi = (
+      <>
+        {daftar[slug].map((item) => (
+          <a key={item.id} href={"/layanan/" + slug + "#" + item.id}>
+            {item.nama}
+          </a>
+        ))}
+      </>
+    );
+    return { slug, label, Icon, isi };
+  });
   return (
     <>
       <header className={c.header}>
@@ -49,19 +74,35 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
                 Layanan <ChevronDown size={16} />
               </summary>
               <div
-                onClick={() => {
-                  if (drop.current) drop.current.open = false;
+                className={c.mega}
+                onClick={(e) => {
+                  if (e.target instanceof Element && e.target.closest("a") && drop.current)
+                    drop.current.open = false;
                 }}
               >
-                {layanan}
-                <Link href="/#kebutuhan">Panduan layanan</Link>
-                <Link href="/#layanan">
-                  Semua layanan <ArrowUpRight size={17} />
-                </Link>
+                {layanan.map(({ slug, label, Icon, isi }) => (
+                  <section key={slug} data-grup={slug}>
+                    <a
+                      className={c.kelompok}
+                      href={"/layanan/" + slug}
+                      aria-current={aktif === slug ? "page" : undefined}
+                    >
+                      <Icon size={20} />
+                      {label}
+                    </a>
+                    <article>{isi}</article>
+                  </section>
+                ))}
+                <aside>
+                  <Link href="/#kebutuhan">Panduan layanan</Link>
+                  <Link href="/#paket">
+                    Paket Bangun Usaha <ArrowUpRight size={17} />
+                  </Link>
+                </aside>
               </div>
             </details>
             <Link href="/#portofolio">Portofolio</Link>
-            <Link href="/#aplikasi-custom">Aplikasi Custom</Link>
+            <Link href="/#paket">Paket Usaha</Link>
             <Link href="/#lokasi">Lokasi</Link>
           </nav>
           <Link href="/toko" className={s.shop} aria-label="Toko Online">
@@ -107,13 +148,25 @@ export function Kepala({ aktif }: { aktif?: string }): ReactNode {
             <House />
             Beranda
           </Link>
-          <details open>
-            <summary>
-              Layanan <ChevronDown size={18} />
-            </summary>
-            {layanan}
-          </details>
-          <Link href="/#kebutuhan"><ArrowUpRight/>Panduan layanan</Link>
+          {layanan.map(({ slug, label, Icon, isi }) => (
+            <details key={slug} name="layanan-ponsel">
+              <summary>
+                <Icon size={19} />
+                {label}
+                <ChevronDown size={18} />
+              </summary>
+              <a href={"/layanan/" + slug}>Semua layanan {label}</a>
+              {isi}
+            </details>
+          ))}
+          <Link href="/#paket">
+            <ShoppingBag />
+            Paket Bangun Usaha
+          </Link>
+          <Link href="/#kebutuhan">
+            <ArrowUpRight />
+            Panduan layanan
+          </Link>
           <Link href="/#portofolio">
             <Images />
             Portofolio
@@ -161,6 +214,9 @@ export function Kaki(): ReactNode {
             <Link href="/toko">Toko Online</Link>
             <Link href="/masuk">Masuk Office</Link>
             <Link href="/#faq">Pertanyaan umum</Link>
+            <a href="/profil-dad.pdf" download>
+              Unduh profil DAD (PDF)
+            </a>
           </div>
           <div>
             <strong>Kontak</strong>

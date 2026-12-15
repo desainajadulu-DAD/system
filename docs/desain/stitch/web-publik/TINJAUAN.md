@@ -24,3 +24,19 @@ Uji POS, Office dan Toko Online di halaman aplikasi. Pastikan pesan WhatsApp men
 Gunakan NEXT_PUBLIC_SUMBER_DATA=api dengan DATABASE_URL lingkungan uji yang sah dan profil toko PRODUKSI. Katalog publik membaca sumber master yang sudah ada. Cek satu produk aktif beserta harga yang disetujui, satu layanan custom, satu produk tersembunyi dan satu produk dengan harga bertingkat. Produk tersembunyi tidak boleh muncul. Harga bertingkat tetap melalui penawaran.
 
 Bandingkan harga produk di POS, detail toko dan keranjang untuk opsi dan jumlah yang sama. Batalkan satu opsi tambahan. Pastikan perubahan terlihat di estimasi. Keranjang campuran memisahkan harga siap beli dari permintaan penawaran. Periksa pesan sebelum dikirim. Jalur ini tidak mencatat transaksi atau mengubah persediaan.
+
+## Pemulihan situs lama dan Paket Bangun Usaha
+
+Ketiga tautan lama dialihkan dengan status 301. Sebelum mengganti situs, periksa ulang alamat berikut melalui domain publik, termasuk parameter kampanye dan posisi gulir setelah pemuatan.
+
+| Jalur lama | Tujuan |
+| --- | --- |
+| /jasa-percetakan-tebing-tinggi.html | /layanan/printshop |
+| /gerobak-custom-tebing-tinggi.html | /layanan/workshop#gerobak |
+| /neon-box-signage-tebing-tinggi.html | /layanan/workshop#neon-box |
+
+Daftar di `server/src/app/layanan/pilihan.ts` merangkum 6 layanan Workshop dan 12 layanan Printshop dari situs sebelumnya. Periksa setiap acuan waktu dan minimum dengan pemilik. Angka tersebut tidak dipakai dalam perhitungan harga. Tambahan tiga layanan digital bersumber dari demo aplikasi yang sudah tersedia.
+
+Paket contoh hanya mengisi daftar konsultasi. Pilihan tidak tersimpan setelah memuat ulang halaman. Uji pilihan dari tiga divisi, penghapusan, pengosongan, dan teks WhatsApp sebelum dikirim. Di halaman paket, DADI disembunyikan sementara agar tombol kontak umum tidak menutup ringkasan. Untuk status pesanan, gunakan tautan WhatsApp sampai sumber status produksi tersedia.
+
+Referensi produk dan demo aplikasi dipisahkan dari bukti proyek pelanggan. Belum ada foto sebelum dan sesudah, takarir video, ataupun testimoni dengan persetujuan terkonfirmasi. Google Maps mengarah ke tautan bisnis lama. Belum ada sinkronisasi ulasan Google. Profil dua halaman berada di `server/public/profil-dad.pdf`; perbarui juga dokumen tersebut saat logo, jam layanan atau domain berubah.
