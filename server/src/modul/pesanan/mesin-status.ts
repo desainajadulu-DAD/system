@@ -11,6 +11,7 @@ import { alasanTidakBolehBatal } from "./pembatalan-aturan";
  * - Hak tindakan mengikuti matriks `hak_akses` (migrasi 0005): pelaku butuh `KELOLA` pada salah satu modul tindakan.
  * - Masuk `PROSES_DESAIN` atau `PRODUKSI` butuh DP terverifikasi (PSN-04, R06).
  * - Tutup pesanan **ditahan** sampai checklist tutup (PSN-08, TASK-062) tersedia (keputusan N53).
+ * - Selesai produksi **ditahan** di pesanan: pekerjaan pindah ke QC saat tahap terakhir SPK selesai (TASK-052, N69).
  * - Pembatalan tidak lewat endpoint tindakan umum: tombolnya membuka formulir pembatalan dengan ringkasan biaya dan
  *   persetujuan Owner (PSN-07, TASK-043a, `pembatalan.ts`). Pesanan gabungan yang salah satu pekerjaannya sudah lewat
  *   produksi tidak bisa dibatalkan.
@@ -77,7 +78,8 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: false,
     label: () => "Produksi selesai, masuk QC",
     tujuan: () => "QC",
-    ditahan: null,
+    // Produksi selesai lewat tahap terakhir SPK (TASK-052, N69), bukan tombol pesanan.
+    ditahan: "Produksi selesai otomatis saat tahap terakhir SPK selesai di menu Produksi.",
   },
   PERLU_PERBAIKAN: {
     modul: ["QC"],
