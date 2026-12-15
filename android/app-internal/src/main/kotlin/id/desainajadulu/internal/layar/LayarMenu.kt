@@ -229,7 +229,7 @@ private fun JudulBagian(teks: String) {
 }
 
 @Composable
-private fun BarisMenu(@DrawableRes ikon: Int, teks: String, onKlik: () -> Unit) {
+internal fun BarisMenu(@DrawableRes ikon: Int, teks: String, onKlik: () -> Unit) {
     Surface(
         onClick = onKlik,
         modifier = Modifier.fillMaxWidth().heightIn(min = TINGGI_BARIS),

@@ -37,6 +37,12 @@
     <string name="lainnya_data">Data</string>
     <string name="lainnya_pelanggan">Pelanggan</string>
     <string name="lainnya_katalog">Katalog &amp; harga</string>
+    <string name="akses_desain">Antrean desain hanya untuk Owner, Manager, Admin, dan Desainer.</string>
+    <string name="produksi_desain">Antrean desain</string>
+    <string name="produksi_desain_keterangan">Draf, revisi pelanggan, dan cek siap cetak</string>
+    <string name="produksi_antrean_kasir">Antrean pesanan kasir</string>
+    <string name="produksi_antrean_kasir_keterangan">Pesanan dari kasir yang dikerjakan dan siap diambil</string>
+    <string name="produksi_kosong">Belum ada layar produksi untuk peran Anda.</string>
     <string name="akses_antrean">Antrean pesanan hanya untuk Owner, Manager, Admin, Desainer, Kepala Produksi, dan Produksi.</string>
     <string name="akses_pesanan">Pesanan hanya untuk Owner, Manager, Admin, Desainer, dan Kepala Produksi.</string>
     <string name="akses_pelunasan">Pelunasan di kasir hanya untuk Owner dan Admin.</string>
