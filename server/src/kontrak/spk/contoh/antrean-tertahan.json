@@ -1,0 +1,50 @@
+{
+  "tab": "TERTAHAN",
+  "tabTersedia": [
+    "PROYEK",
+    "TERTAHAN"
+  ],
+  "spk": [
+    {
+      "id": "spk-demo-0014",
+      "demo": true,
+      "nomor": "SPK-DEMO-0014",
+      "pesanan": {
+        "id": "psn-demo-0014",
+        "nomor": "PSN-DEMO-0014",
+        "judul": "[DEMO] Papan nama toko kayu",
+        "pelanggan": {
+          "id": "plg-demo-14",
+          "nama": "Toko Roti Mawar (DEMO)"
+        }
+      },
+      "jalur": "PROYEK",
+      "status": "TERTAHAN",
+      "tahapSelesai": 1,
+      "tahapTotal": 4,
+      "tahapAktif": {
+        "urutan": 2,
+        "nama": "Pemasangan panel"
+      },
+      "penanggungJawab": [
+        {
+          "id": "pgn-demo-heru",
+          "nama": "Heru"
+        },
+        {
+          "id": "pgn-demo-andi",
+          "nama": "Andi (DEMO)"
+        }
+      ],
+      "tenggat": "2026-12-24",
+      "terlambat": false,
+      "jumlahFoto": 0,
+      "diubahPada": "2026-12-15T02:20:00.000Z"
+    }
+  ],
+  "kursorBerikutnya": null,
+  "jumlahPerTab": {
+    "PROYEK": 2,
+    "TERTAHAN": 1
+  }
+}

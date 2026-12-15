@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Umum -->
+    <string name="prd_demo">DEMO</string>
+    <string name="prd_demo_keterangan">Data contoh, belum tersambung ke server.</string>
+    <string name="prd_galat_muat">Antrean SPK gagal dimuat.</string>
+    <string name="prd_galat_rincian">Rincian SPK gagal dimuat.</string>
+    <string name="prd_galat_umum">Tindakan gagal. Periksa sambungan lalu coba lagi.</string>
+    <string name="prd_tidak_ditemukan">SPK tidak ditemukan</string>
+
+    <!-- Antrean -->
+    <string name="prd_antrean_judul">Antrean SPK</string>
+    <string name="prd_tab_cetak">Cetak</string>
+    <string name="prd_tab_proyek">Proyek</string>
+    <string name="prd_tab_tertahan">Tertahan</string>
+    <string name="prd_tab_jumlah">%1$s (%2$d)</string>
+    <string name="prd_saring_saya">Hanya tugas saya</string>
+    <string name="prd_urutan_cetak">Urut tenggat terdekat</string>
+    <string name="prd_urutan_proyek">Dikelompokkan per tahap, urut tenggat</string>
+    <string name="prd_urutan_tertahan">Menunggu jawaban Admin atau Kepala produksi</string>
+    <string name="prd_kosong_cetak">Tidak ada SPK cetak</string>
+    <string name="prd_kosong_proyek">Tidak ada SPK proyek</string>
+    <string name="prd_kosong_tertahan">Tidak ada SPK yang tertahan</string>
+    <string name="prd_kosong_keterangan">SPK baru muncul di sini setelah diterbitkan Admin.</string>
+    <string name="prd_kelompok_jumlah">%1$s, %2$d SPK</string>
+    <string name="prd_semua_tahap_selesai">Semua tahap selesai</string>
+
+    <!-- Status -->
+    <string name="prd_status_siap">Siap dikerjakan</string>
+    <string name="prd_status_dikerjakan">Dikerjakan</string>
+    <string name="prd_status_tertahan">Tertahan: menunggu klarifikasi</string>
+    <string name="prd_status_selesai">Produksi selesai</string>
+    <string name="prd_tahap_belum">Belum</string>
+    <string name="prd_tahap_dikerjakan">Dikerjakan</string>
+    <string name="prd_tahap_selesai">Selesai</string>
+    <string name="prd_jalur_cetak">Jalur Cetak</string>
+    <string name="prd_jalur_proyek">Jalur Proyek</string>
+
+    <!-- Kartu -->
+    <string name="prd_tahap_ke">Tahap %1$d dari %2$d</string>
+    <string name="prd_tahap_pembacaan">%1$d dari %2$d tahap selesai</string>
+    <string name="prd_tenggat">Tenggat %1$s</string>
+    <string name="prd_tanpa_tenggat">Tanpa tenggat</string>
+    <string name="prd_terlambat">Terlambat</string>
+    <string name="prd_pj">PJ: %1$s</string>
+    <string name="prd_foto_menunggu">%1$d foto menunggu sinyal</string>
+    <string name="prd_foto_gagal">%1$d foto ditolak server; ambil ulang</string>
+
+    <!-- Rincian -->
+    <string name="prd_rincian_judul">Rincian SPK</string>
+    <string name="prd_terbit">Terbit %1$s oleh %2$s</string>
+    <string name="prd_lokasi">Lokasi proyek</string>
+    <string name="prd_buka_maps">Buka di Google Maps</string>
+    <string name="prd_maps_gagal">Tidak ada aplikasi untuk membuka peta.</string>
+    <string name="prd_maps_alamat">Titik belum ditandai; peta dicari dari alamat.</string>
+    <string name="prd_spesifikasi">Spesifikasi (salinan saat SPK terbit)</string>
+    <string name="prd_catatan">Catatan</string>
+    <string name="prd_file_final">File final</string>
+    <string name="prd_file_kosong">Belum ada file final terlampir.</string>
+    <string name="prd_tipe_pdf">PDF</string>
+    <string name="prd_tipe_gambar">Gambar</string>
+    <string name="prd_tahap_kerja">Tahap kerja</string>
+    <string name="prd_tahap_oleh">%1$s · %2$s</string>
+    <string name="prd_foto_progres">Foto progres</string>
+    <string name="prd_foto_kosong">Belum ada foto progres.</string>
+    <string name="prd_foto_jumlah">%1$d foto terkirim</string>
+    <string name="prd_foto_oleh">%1$s, %2$s</string>
+    <string name="prd_foto_tahap">Tahap: %1$s</string>
+    <string name="prd_foto_menunggu_keterangan">Foto disimpan di HP dan terkirim otomatis saat ada sinyal, walau aplikasi ditutup.</string>
+    <string name="prd_ambil_foto">Ambil foto</string>
+    <string name="prd_kendala">Kendala</string>
+    <string name="prd_kendala_kosong">Belum ada kendala.</string>
+    <string name="prd_catat_kendala">Catat kendala</string>
+    <string name="prd_klarifikasi">Riwayat klarifikasi</string>
+    <string name="prd_tertahan_judul">Tertahan: menunggu klarifikasi</string>
+    <string name="prd_dilaporkan">Dilaporkan %1$s, %2$s</string>
+    <string name="prd_menunggu_jawaban">Menunggu jawaban Ayura (Admin) atau Heru (Kepala produksi).</string>
+    <string name="prd_dijawab">Dijawab %1$s, %2$s: %3$s</string>
+    <string name="prd_jawab_label">Jawaban atau arahan lanjutan</string>
+    <string name="prd_hanya_lihat">Anda hanya melihat SPK ini. Pembaruan dilakukan pelaksana produksi.</string>
+    <string name="prd_selesai_keterangan">Semua tahap selesai. Pekerjaan lanjut ke QC.</string>
+
+    <!-- Dialog -->
+    <string name="prd_hentikan_judul">Hentikan dan minta klarifikasi</string>
+    <string name="prd_hentikan_keterangan">SPK tertahan sampai Admin atau Kepala produksi menjawab. Tahap tidak bisa diperbarui selama tertahan.</string>
+    <string name="prd_alasan_label">Alasan penghentian</string>
+    <string name="prd_kirim_klarifikasi">Kirim permintaan klarifikasi</string>
+    <string name="prd_kendala_label">Catatan kendala</string>
+    <string name="prd_simpan_kendala">Simpan kendala</string>
+    <string name="prd_batal">Batal</string>
+    <string name="prd_teks_pendek">Minimal %1$d huruf.</string>
+
+    <!-- Pesan -->
+    <string name="prd_tahap_dimulai">Tahap dimulai.</string>
+    <string name="prd_tahap_diselesaikan">Tahap ditandai selesai.</string>
+    <string name="prd_spk_selesai">Semua tahap selesai. SPK lanjut ke QC.</string>
+    <string name="prd_kendala_tersimpan">Kendala tercatat.</string>
+    <string name="prd_klarifikasi_terkirim">SPK dihentikan. Permintaan klarifikasi terkirim.</string>
+    <string name="prd_klarifikasi_dijawab">Klarifikasi dijawab. SPK dilanjutkan.</string>
+    <string name="prd_foto_dititipkan">Foto masuk antrean unggah dan terkirim otomatis.</string>
+    <string name="prd_foto_tanpa_antrean">Antrean unggah foto belum tersedia di aplikasi ini.</string>
+
+    <!-- Kamera -->
+    <string name="prd_kamera_judul">Foto progres</string>
+    <string name="prd_kamera_jepret">Ambil foto</string>
+    <string name="prd_kamera_galeri">Pilih dari galeri</string>
+    <string name="prd_kamera_tutup">Tutup kamera</string>
+    <string name="prd_kamera_izin">Izinkan kamera untuk memotret progres, atau pilih foto dari galeri.</string>
+    <string name="prd_kamera_izinkan">Izinkan kamera</string>
+    <string name="prd_kamera_gagal">Foto gagal diambil. Coba lagi.</string>
+    <string name="prd_kamera_memproses">Menyiapkan foto…</string>
+</resources>

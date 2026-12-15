@@ -38,6 +38,9 @@
     <string name="lainnya_pelanggan">Pelanggan</string>
     <string name="lainnya_katalog">Katalog &amp; harga</string>
     <string name="akses_desain">Antrean desain hanya untuk Owner, Manager, Admin, dan Desainer.</string>
+    <string name="akses_spk">SPK hanya untuk Owner, Manager, Admin, Desainer, Kepala produksi, dan Produksi.</string>
+    <string name="produksi_spk">Antrean SPK</string>
+    <string name="produksi_spk_keterangan">Tahap kerja, foto progres, kendala, dan klarifikasi</string>
     <string name="produksi_desain">Antrean desain</string>
     <string name="produksi_desain_keterangan">Draf, revisi pelanggan, dan cek siap cetak</string>
     <string name="produksi_antrean_kasir">Antrean pesanan kasir</string>

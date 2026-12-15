@@ -1,0 +1,130 @@
+{
+  "spk": {
+    "id": "spk-demo-0003",
+    "demo": true,
+    "nomor": "SPK-DEMO-0003",
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Spanduk promo pembukaan",
+      "pelanggan": {
+        "id": "plg-demo-03",
+        "nama": "Apotek Sejahtera (DEMO)"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "DIKERJAKAN",
+    "tahapSelesai": 0,
+    "tahapTotal": 3,
+    "tahapAktif": {
+      "urutan": 1,
+      "nama": "Pracetak"
+    },
+    "penanggungJawab": [
+      {
+        "id": "pgn-demo-bima",
+        "nama": "Bima"
+      }
+    ],
+    "tenggat": "2026-12-17",
+    "terlambat": false,
+    "jumlahFoto": 0,
+    "diubahPada": "2026-12-15T02:00:00.000Z",
+    "versiData": 2,
+    "terbitPada": "2026-12-14T09:00:00.000Z",
+    "diterbitkanOleh": {
+      "id": "pgn-demo-ayura",
+      "nama": "Ayura"
+    },
+    "spesifikasi": [
+      {
+        "label": "Bahan",
+        "nilai": "Flexi (DEMO)"
+      },
+      {
+        "label": "Ukuran",
+        "nilai": "300 × 100 cm"
+      },
+      {
+        "label": "Jumlah",
+        "nilai": "2 lembar"
+      },
+      {
+        "label": "Finishing",
+        "nilai": "Mata ayam di keempat sudut"
+      }
+    ],
+    "catatan": null,
+    "fileFinal": [
+      {
+        "id": "bks-spk-demo-0003-1",
+        "nama": "spanduk-apotek-final-DEMO.pdf",
+        "tipe": "application/pdf",
+        "ukuranByte": 2411520,
+        "url": "/api/v1/berkas/bks-spk-demo-0003-1"
+      }
+    ],
+    "lokasi": null,
+    "tahap": [
+      {
+        "id": "thp-demo-0003-1",
+        "urutan": 1,
+        "nama": "Pracetak",
+        "status": "DIKERJAKAN",
+        "mulaiPada": "2026-12-11T01:00:00.000Z",
+        "selesaiPada": null,
+        "oleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        }
+      },
+      {
+        "id": "thp-demo-0003-2",
+        "urutan": 2,
+        "nama": "Cetak",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      },
+      {
+        "id": "thp-demo-0003-3",
+        "urutan": 3,
+        "nama": "Finishing",
+        "status": "BELUM",
+        "mulaiPada": null,
+        "selesaiPada": null,
+        "oleh": null
+      }
+    ],
+    "kendala": [],
+    "foto": [],
+    "klarifikasi": [],
+    "tindakan": [
+      {
+        "kode": "SELESAIKAN_TAHAP",
+        "label": "Tandai pracetak selesai",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "UNGGAH_FOTO",
+        "label": "Ambil foto progres",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "CATAT_KENDALA",
+        "label": "Catat kendala",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "MINTA_KLARIFIKASI",
+        "label": "Hentikan dan minta klarifikasi",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      }
+    ]
+  }
+}
