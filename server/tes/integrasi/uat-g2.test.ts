@@ -21,6 +21,8 @@ import { endpointBuatInquiry, endpointBuatPenawaran } from "@/kontrak/penawaran/
 import { skemaResponsPesanan, type DetailPesanan, type KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
+import { detailSpk } from "@/modul/produksi/baca";
+import { perbaruiTahapSpk } from "@/modul/produksi/simpan";
 import { bacaKonteksPenawaran } from "@/modul/penjualan/penawaran/daftar";
 import { ubahPengaturan } from "@/modul/pengaturan/ubah";
 import { tanggalWib } from "@/umum/waktu";
@@ -155,6 +157,19 @@ function tindakan(peran: string, p: DetailPesanan, kode: KodeTindakanPesanan): P
 
 async function berhasil(peran: string, p: DetailPesanan, kode: KodeTindakanPesanan): Promise<DetailPesanan> {
   return (await isiDari(await tindakan(peran, p, kode), skemaResponsPesanan)).pesanan;
+}
+
+/** Produksi selesai lewat tahap SPK (TASK-052, N70): pesanan uji Jalur Cetak dikerjakan Desainer. */
+async function selesaiProduksi(peran: string, p: DetailPesanan): Promise<DetailPesanan> {
+  const { id: spkId } = await db.selectFrom("spk").select("id").where("pesanan_id", "=", p.id).executeTakeFirstOrThrow();
+  const pelaku = { id: id(peran), peran };
+  let s = (await detailSpk(db, pelaku, spkId)).spk;
+  while (s.tahapAktif !== null) {
+    const aktif = s.tahap[s.tahapSelesai];
+    const aksi = aktif.status === "BELUM" ? "MULAI" : "SELESAI";
+    s = (await perbaruiTahapSpk(db, pelaku, spkId, { kunciIdempotensi: randomUUID(), versiData: s.versiData, tahapId: aktif.id, aksi })).spk;
+  }
+  return bacaPesanan(peran, p.id);
 }
 
 function verifikasi(peran: string, b: DetailPembayaran): Promise<Response> {
@@ -320,9 +335,8 @@ describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)"
   });
 
   it("lulus QC dengan sisa tagihan menunggu pelunasan; tidak ada tindakan untuk menyerahkan barang (U07)", async () => {
-    let p = await bacaPesanan("KEPALA_PRODUKSI", jejak.pesananId);
-    p = await berhasil("KEPALA_PRODUKSI", p, "SELESAI_PRODUKSI");
-    p = await berhasil("KEPALA_PRODUKSI", p, "LULUS_QC");
+    let p = await selesaiProduksi("DESAINER", await bacaPesanan("DESAINER", jejak.pesananId));
+    p = await berhasil("KEPALA_PRODUKSI", await bacaPesanan("KEPALA_PRODUKSI", p.id), "LULUS_QC");
     expect(p.status).toBe("MENUNGGU_PELUNASAN");
     for (const peran of ["OWNER", "MANAGER", "ADMIN", "KEPALA_PRODUKSI"]) {
       const lihat = await bacaPesanan(peran, p.id);
