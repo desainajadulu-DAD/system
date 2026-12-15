@@ -48,11 +48,36 @@ Dibuat 15 Desember 2026 dengan **Stitch** (keputusan N46) lewat server MCP `stit
   - antrean persetujuan contoh tidak memutuskan apa pun;
   - menerapkan perubahan tidak mengubah item dan harga pesanan contoh.
 
+## Pemeriksaan ulang terhadap rancangan (N68)
+
+Owner menegaskan pada 15 Desember 2026 bahwa desain UI wajib memakai Stitch. Setelah dibandingkan berdampingan, versi pertama layar web dan Android ternyata menyimpang jauh dari rancangan:
+- tahapan berupa garis polos, bukan langkah bernomor berikon;
+- kartu tanpa ikon;
+- dampak tidak dalam kotak;
+- uang dan riwayat tidak dalam tabel;
+- tombol tanpa ikon.
+
+Semuanya diperbaiki di PR #89. Perbandingan berdampingan (kiri rancangan Stitch, kanan hasil):
+
+- Web: `TASK-043b/banding-web.webp`
+- Android: `TASK-043b/banding-android.webp`. Urutannya rancangan bagian atas, hasil bagian atas, rancangan bagian bawah, hasil bagian bawah.
+
+Penyimpangan yang tersisa dan alasannya:
+
+| Rancangan Stitch | Hasil | Alasan |
+|---|---|---|
+| Bilah atas "Detail Order PSN-2026-0012" dengan menu titik tiga | "Perubahan PSN-DEMO-0001" tanpa menu | Layar ini khusus perubahan order; tidak ada aksi tambahan untuk menu |
+| Keterangan tahap berisi kalimat kejadian ("Penawaran revisi v2 telah disampaikan ke klien") | Keterangan umum tiap tahap; web menampilkan waktu dari data | Kontrak tidak menyimpan waktu kirim revisi dan keputusan Owner; kalimat tidak boleh mengarang kejadian |
+| Lencana dampak "Stok Aman", "Pergeseran Waktu", "Sedang Berjalan" | Tanpa lencana; ikon per baris | Kontrak hanya menyimpan teks penilaian (sudah dicatat di atas) |
+| Kartu "Informasi singkat" dan "Sinkronisasi Otomatis Aktif" | Tidak ada | Data tidak ada di kontrak; klaim sinkronisasi tidak benar |
+| Kalimat "Menunggu verifikasi akhir keuangan sebelum diajukan ke pemilik" | Alasan tombol tertahan dari server ("Ajukan ke Owner dulu…") | Teks rancangan tidak sesuai aturan N67 |
+| Lebar halaman web 390 px | Halaman melebar sampai 555 px | Bilah atas peran contoh (mode DEMO) yang sudah ada sejak TASK-043a; bukan bagian layar ini |
+
 ## Penerapan Android
 
 - Layar `LayarPerubahanOrder` (rute `pesanan/{id}/perubahan`), dibuka dari lembar "Aksi pesanan" di detail pesanan.
 - Dibuka semua peran yang boleh melihat pesanan (Owner, Manager, Admin, Desainer, Kepala produksi). Tombolnya dari server: desainer dan kepala produksi menilai dampak; Owner, Manager, dan Admin mencatat dan meneruskan.
-- Tahapan lima langkah ditampilkan tegak (rancangan Stitch memakai baris mendatar yang terlalu sempit di HP); tiap langkah dibacakan pembaca layar sebagai "selesai", "sekarang", "gagal", atau "nanti".
+- Mengikuti rancangan Stitch Android: kartu "Tahapan perubahan" di atas dengan ikon bulat (centang selesai, cincin langkah sekarang, jam belum) dan keterangan per langkah; kotak info oranye berikon; kartu permintaan berlabel "Permintaan" dengan ikon dokumen dan baris "Dicatat oleh"; dampak dalam tiga kotak bergaris; revisi dengan lencana toska dan garis pemisah sebelum syarat DP; tombol utama berikon. Tiap langkah dibacakan pembaca layar sebagai "selesai", "sekarang", "perlu tindakan", atau "belum".
 - Tombol utama satu di bilah bawah, "Batalkan permintaan" berupa tombol teks di bawahnya. Tombol yang tertahan tampil nonaktif dengan alasannya di kartu.
 - Formulir catat dan nilai dampak yang sudah diisi menanyakan dulu sebelum ditinggal (dialog buang perubahan).
 - Data contoh dari kontrak `core/data/contoh/perubahan-order/`, berlabel DEMO.
@@ -71,3 +96,4 @@ Dibuat 15 Desember 2026 dengan **Stitch** (keputusan N46) lewat server MCP `stit
   2. `ubah-tertahan.webp`: revisi dengan selisih, tombol Terapkan tertahan menunggu Owner
   3. `ubah-dialog-batal.webp`: dialog batalkan dengan tombol Kembali
   4. `ubah-catat-gelap.webp`: catat permintaan baru, galat isian, tema gelap
+- Perbandingan: `banding-web.webp`, `banding-android.webp` (lihat bagian "Pemeriksaan ulang terhadap rancangan").
