@@ -536,6 +536,25 @@ export interface TabelRefund {
   versi: ColumnType<number, number | undefined, number>;
 }
 
+/** Pembatalan pesanan (migrasi 0036, TASK-043a): isi pengajuan terkunci, dijalankan sekali. */
+export interface TabelPembatalanPesanan {
+  id: ColumnType<string, string | undefined, never>;
+  pesanan_id: ColumnType<string, string, never>;
+  dasar: ColumnType<"PERSETUJUAN" | "OWNER" | "PENAWARAN_BERAKHIR", "PERSETUJUAN" | "OWNER" | "PENAWARAN_BERAKHIR", never>;
+  persetujuan_id: ColumnType<string | null, string | null, never>;
+  alasan: ColumnType<string, string, never>;
+  biaya_keluar_rp: ColumnType<string | null, number | null, never>;
+  catatan_biaya: ColumnType<string | null, string | null, never>;
+  ringkasan: ColumnType<unknown, string, never>;
+  diajukan_oleh: ColumnType<string, string, never>;
+  diajukan_pada: ColumnType<Date, Date | undefined, never>;
+  dijalankan_oleh: ColumnType<string | null, string | null | undefined, string>;
+  dijalankan_pada: ColumnType<Date | null, Date | null | undefined, Date>;
+  dibuat_pada: ColumnType<Date, Date | undefined, never>;
+  diubah_pada: ColumnType<Date, Date | undefined, Date>;
+  versi: ColumnType<number, number | undefined, number>;
+}
+
 export type BagianPengaturanTokoDb = "IDENTITAS_KONTAK" | "PENGAMBILAN" | "UNGGAHAN" | "PEMBAYARAN" | "CHECKOUT";
 
 /** Pengaturan toko online, satu baris per bagian; nilai JSONB diperiksa skema kontrak (migrasi 0020). */
@@ -935,6 +954,7 @@ export interface Basisdata {
   pengajuan_void_kasir: TabelPengajuanVoidKasir;
   pembayaran: TabelPembayaran;
   refund: TabelRefund;
+  pembatalan_pesanan: TabelPembatalanPesanan;
   pengaturan_toko: TabelPengaturanToko;
   riwayat_pengaturan_toko: TabelRiwayatPengaturanToko;
   produk_toko: TabelProdukToko;

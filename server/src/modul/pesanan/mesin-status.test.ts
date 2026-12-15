@@ -86,12 +86,25 @@ describe("tindakan tersedia", () => {
     expect(t.find((x) => x.kode === "MINTA_REVISI_DESAIN")?.boleh).toBe(false);
   });
 
-  it("tutup pesanan dan pembatalan tampil tetapi ditahan (N53)", () => {
+  it("tutup pesanan tampil tetapi ditahan (N53)", () => {
     const siap = susunTindakan(konteks({ status: "SIAP_DISERAHKAN", pekerjaan: [{ id: "k1", jalur: "CETAK", status: "SIAP_DISERAHKAN" }] }));
     expect(siap).toHaveLength(1);
     expect(siap[0]).toMatchObject({ kode: "TUTUP_PESANAN", boleh: false });
+  });
+
+  it("pembatalan bisa dibuka sampai produksi, kecuali pekerjaan gabungan yang sudah lewat produksi (PSN-07)", () => {
     const batal = susunTindakan(konteks()).find((x) => x.kode === "AJUKAN_PEMBATALAN");
-    expect(batal).toMatchObject({ boleh: false, butuhAlasan: true });
+    expect(batal).toMatchObject({ boleh: true, butuhAlasan: true, pekerjaanId: null });
+    const gabungan = susunTindakan(
+      konteks({
+        status: "PRODUKSI",
+        pekerjaan: [
+          { id: "k1", jalur: "CETAK", status: "QC" },
+          { id: "k2", jalur: "PROYEK", status: "PRODUKSI" },
+        ],
+      }),
+    ).find((x) => x.kode === "AJUKAN_PEMBATALAN");
+    expect(gabungan).toMatchObject({ boleh: false, alasanTidakBoleh: "Pekerjaan Cetak sudah di tahap QC. Pembatalan hanya bisa sampai tahap produksi." });
   });
 
   it("hanya tindakan yang hak modulnya dimiliki pelaku", () => {

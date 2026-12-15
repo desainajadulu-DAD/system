@@ -1,0 +1,73 @@
+{
+  "demo": true,
+  "pesanan": {
+    "id": "psn-demo-0001",
+    "nomor": "PSN-DEMO-0001",
+    "judul": "[DEMO] Gerobak kayu 120 cm",
+    "status": "DIBATALKAN",
+    "versiData": 6,
+    "pelanggan": {
+      "id": "plg-contoh-03",
+      "nama": "Dewi Lestari"
+    }
+  },
+  "ringkasan": {
+    "pekerjaan": [
+      {
+        "jalur": "PROYEK",
+        "status": "DIBATALKAN"
+      }
+    ],
+    "totalRp": 6500000,
+    "dpSyaratRp": 3250000,
+    "terverifikasiRp": 3250000,
+    "menungguVerifikasiRp": 0,
+    "dpTidakDikembalikanRp": 3250000,
+    "kelebihanDpRp": 0
+  },
+  "butuhPersetujuan": true,
+  "langkah": "SUDAH_DIBATALKAN",
+  "alasanTidakBoleh": null,
+  "terakhir": {
+    "id": "btl-demo-0001",
+    "status": "SELESAI",
+    "dasar": "PERSETUJUAN",
+    "alasan": "[DEMO] Pelanggan menunda pembukaan usaha dan membatalkan pesanan.",
+    "biayaKeluarRp": 850000,
+    "catatanBiaya": "[DEMO] Kayu dan engsel sudah dibeli dan dipotong.",
+    "ringkasan": {
+      "pekerjaan": [
+        {
+          "jalur": "PROYEK",
+          "status": "PRODUKSI"
+        }
+      ],
+      "totalRp": 6500000,
+      "dpSyaratRp": 3250000,
+      "terverifikasiRp": 3250000,
+      "menungguVerifikasiRp": 0,
+      "dpTidakDikembalikanRp": 3250000,
+      "kelebihanDpRp": 0
+    },
+    "persetujuan": {
+      "id": "apv-demo-0012",
+      "nomor": "APV-DEMO-0012",
+      "status": "DISETUJUI",
+      "alasanDitolak": null
+    },
+    "diajukan": {
+      "oleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "pada": "2026-12-14T03:20:00.000Z"
+    },
+    "dijalankan": {
+      "oleh": {
+        "id": "pgn-demo-ayura",
+        "nama": "Ayura"
+      },
+      "pada": "2026-12-14T07:45:00.000Z"
+    }
+  }
+}

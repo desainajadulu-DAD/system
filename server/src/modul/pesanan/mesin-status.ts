@@ -1,6 +1,7 @@
 import type { StatusPesanan } from "@/komponen/status-pesanan";
 import { TINDAKAN_SAH, type KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
 import type { KodeModul } from "@/modul/akses/izin";
+import { alasanTidakBolehBatal } from "./pembatalan-aturan";
 
 /**
  * Mesin status pesanan dua jalur (TASK-034; PSN-02, PSN-03, PSN-04; PRD 5.2). Logika murni tanpa basis data.
@@ -9,8 +10,10 @@ import type { KodeModul } from "@/modul/akses/izin";
  *   Pasangan asal-tujuan selalu panah diagram PRD 5.2, yang juga dijaga trigger `jaga_pekerjaan` (migrasi 0031).
  * - Hak tindakan mengikuti matriks `hak_akses` (migrasi 0005): pelaku butuh `KELOLA` pada salah satu modul tindakan.
  * - Masuk `PROSES_DESAIN` atau `PRODUKSI` butuh DP terverifikasi (PSN-04, R06).
- * - Tutup pesanan dan pembatalan **ditahan** sampai checklist tutup (PSN-08, TASK-062) dan alur pembatalan dengan
- *   persetujuan Owner dan ringkasan biaya (PSN-07, TASK-043) tersedia (keputusan N53).
+ * - Tutup pesanan **ditahan** sampai checklist tutup (PSN-08, TASK-062) tersedia (keputusan N53).
+ * - Pembatalan tidak lewat endpoint tindakan umum: tombolnya membuka formulir pembatalan dengan ringkasan biaya dan
+ *   persetujuan Owner (PSN-07, TASK-043a, `pembatalan.ts`). Pesanan gabungan yang salah satu pekerjaannya sudah lewat
+ *   produksi tidak bisa dibatalkan.
  */
 
 export type JalurPekerjaan = "CETAK" | "PROYEK";
@@ -114,7 +117,7 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: true,
     label: () => "Ajukan pembatalan ke Owner",
     tujuan: () => "DIBATALKAN",
-    ditahan: "Pembatalan dengan persetujuan Owner belum tersedia di aplikasi. Hubungi Owner langsung.",
+    ditahan: null,
   },
 };
 
@@ -200,7 +203,8 @@ export function susunTindakan(k: KonteksTindakan): TindakanTersedia[] {
   const tambah = (kode: KodeTindakanPesanan, asal: StatusPesanan, pekerjaan: PekerjaanRingkas | null): void => {
     if (!TINDAKAN_SAH[kode].includes(asal) || !bolehPeran(kode, k.modulKelola)) return;
     const aturan = ATURAN_TINDAKAN[kode];
-    const alasan = alasanTertahan(kode, k);
+    // Pembatalan atas pesanan keseluruhan: setiap pekerjaan aktif harus belum lewat produksi (PSN-07).
+    const alasan = kode === "AJUKAN_PEMBATALAN" ? alasanTidakBolehBatal(asal, k.pekerjaan, 0) : alasanTertahan(kode, k);
     hasil.push({
       kode,
       label: pekerjaan === null ? aturan.label(asal) : `${aturan.label(asal)} · ${NAMA_JALUR[pekerjaan.jalur]}`,

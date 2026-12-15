@@ -173,8 +173,8 @@
         "label": "Ajukan pembatalan ke Owner",
         "pekerjaanId": null,
         "butuhAlasan": true,
-        "boleh": true,
-        "alasanTidakBoleh": null
+        "boleh": false,
+        "alasanTidakBoleh": "Pekerjaan Cetak sudah di tahap QC. Pembatalan hanya bisa sampai tahap produksi."
       }
     ],
     "catatan": "Pasang neon box sebelum 17 Des; pelanggan ada di lokasi pukul 09.00.",
