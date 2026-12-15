@@ -1,0 +1,121 @@
+{
+  "desain": {
+    "id": "dsn-demo-0003-cetak",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0003",
+      "nomor": "PSN-DEMO-0003",
+      "judul": "[DEMO] Paket buka usaha: neon box, huruf timbul, spanduk",
+      "pelanggan": {
+        "id": "plg-contoh-01",
+        "nama": "Sari Wulandari"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "FINAL",
+    "versiTerakhir": 1,
+    "revisi": {
+      "dipakai": 0,
+      "jatah": 3,
+      "diAtasJatah": false,
+      "menungguBiayaTambahan": false
+    },
+    "tenggat": "2026-12-18",
+    "terlambat": false,
+    "desainer": {
+      "id": "pgn-demo-bima",
+      "nama": "Bima"
+    },
+    "diubahPada": "2026-12-08T08:00:00.000Z",
+    "versiData": 4,
+    "brief": {
+      "item": [
+        {
+          "id": "itm-demo-0003-3",
+          "nama": "Spanduk",
+          "spesifikasi": "Flexi 280 g, 300 x 100 cm",
+          "jumlah": "1 lembar"
+        }
+      ],
+      "catatan": null
+    },
+    "fileAsli": [],
+    "versi": [
+      {
+        "nomor": 1,
+        "status": "DISETUJUI",
+        "catatanDesainer": null,
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0003-cetak-v1-1",
+            "nama": "dsn-demo-0003-cetak-versi-1-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0003-cetak/versi/1/berkas/bks-dsn-demo-0003-cetak-v1-1",
+            "diunggahPada": "2026-12-08T03:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-08T03:00:00.000Z",
+        "dikirimPada": "2026-12-08T03:05:00.000Z",
+        "keputusan": {
+          "pada": "2026-12-08T07:00:00.000Z",
+          "catatan": "Sudah pas."
+        }
+      }
+    ],
+    "cekSiapCetak": {
+      "butir": [
+        {
+          "kode": "UKURAN",
+          "label": "Ukuran sesuai pesanan",
+          "keterangan": "300 x 100 cm",
+          "dicentang": true
+        },
+        {
+          "kode": "RESOLUSI",
+          "label": "Resolusi cukup untuk ukuran cetak",
+          "keterangan": "Gambar tidak pecah saat dicetak ukuran penuh.",
+          "dicentang": true
+        },
+        {
+          "kode": "MODE_WARNA",
+          "label": "Mode warna sesuai mesin cetak",
+          "keterangan": "Warna dikonversi ke profil mesin cetak.",
+          "dicentang": true
+        },
+        {
+          "kode": "BATAS_POTONG",
+          "label": "Batas potong (bleed) ada",
+          "keterangan": "Ada ruang lebih di setiap sisi untuk pemotongan.",
+          "dicentang": true
+        }
+      ],
+      "selesai": {
+        "oleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "pada": "2026-12-08T08:00:00.000Z"
+      }
+    },
+    "fileFinal": {
+      "versi": 1,
+      "berkas": [
+        {
+          "id": "bks-dsn-demo-0003-cetak-v1-1",
+          "nama": "dsn-demo-0003-cetak-versi-1-1.jpg",
+          "tipe": "image/jpeg",
+          "ukuranByte": 842311,
+          "url": "/api/v1/desain/dsn-demo-0003-cetak/versi/1/berkas/bks-dsn-demo-0003-cetak-v1-1",
+          "diunggahPada": "2026-12-08T03:00:00.000Z"
+        }
+      ]
+    },
+    "tindakan": []
+  }
+}

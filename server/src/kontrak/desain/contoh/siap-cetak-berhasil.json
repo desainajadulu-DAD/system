@@ -1,0 +1,163 @@
+{
+  "desain": {
+    "id": "dsn-demo-0010-cetak",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0010",
+      "nomor": "PSN-DEMO-0010",
+      "judul": "[DEMO] Spanduk promo grand opening",
+      "pelanggan": {
+        "id": "plg-contoh-07",
+        "nama": "Toko Roti Mawar"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "FINAL",
+    "versiTerakhir": 2,
+    "revisi": {
+      "dipakai": 1,
+      "jatah": 3,
+      "diAtasJatah": false,
+      "menungguBiayaTambahan": false
+    },
+    "tenggat": "2026-12-17",
+    "terlambat": false,
+    "desainer": {
+      "id": "pgn-demo-bima",
+      "nama": "Bima"
+    },
+    "diubahPada": "2026-12-14T03:00:00.000Z",
+    "versiData": 7,
+    "brief": {
+      "item": [
+        {
+          "id": "itm-demo-0010-1",
+          "nama": "Spanduk",
+          "spesifikasi": "Flexi 280 g, 300 x 100 cm",
+          "jumlah": "2 lembar"
+        }
+      ],
+      "catatan": null
+    },
+    "fileAsli": [],
+    "versi": [
+      {
+        "nomor": 2,
+        "status": "DISETUJUI",
+        "catatanDesainer": null,
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0010-cetak-v2-1",
+            "nama": "dsn-demo-0010-cetak-versi-2-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0010-cetak/versi/2/berkas/bks-dsn-demo-0010-cetak-v2-1",
+            "diunggahPada": "2026-12-12T08:00:00.000Z"
+          },
+          {
+            "id": "bks-dsn-demo-0010-cetak-v2-2",
+            "nama": "dsn-demo-0010-cetak-versi-2-2.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0010-cetak/versi/2/berkas/bks-dsn-demo-0010-cetak-v2-2",
+            "diunggahPada": "2026-12-12T08:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 2,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-12T08:00:00.000Z",
+        "dikirimPada": "2026-12-12T08:05:00.000Z",
+        "keputusan": {
+          "pada": "2026-12-13T03:20:00.000Z",
+          "catatan": null
+        }
+      },
+      {
+        "nomor": 1,
+        "status": "REVISI_DIMINTA",
+        "catatanDesainer": null,
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0010-cetak-v1-1",
+            "nama": "dsn-demo-0010-cetak-versi-1-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0010-cetak/versi/1/berkas/bks-dsn-demo-0010-cetak-v1-1",
+            "diunggahPada": "2026-12-11T05:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-11T05:00:00.000Z",
+        "dikirimPada": "2026-12-11T05:05:00.000Z",
+        "keputusan": {
+          "pada": "2026-12-11T09:00:00.000Z",
+          "catatan": "Tanggal pembukaan salah."
+        }
+      }
+    ],
+    "cekSiapCetak": {
+      "butir": [
+        {
+          "kode": "UKURAN",
+          "label": "Ukuran sesuai pesanan",
+          "keterangan": "300 x 100 cm, 2 lembar",
+          "dicentang": true
+        },
+        {
+          "kode": "RESOLUSI",
+          "label": "Resolusi cukup untuk ukuran cetak",
+          "keterangan": "Gambar tidak pecah saat dicetak ukuran penuh.",
+          "dicentang": true
+        },
+        {
+          "kode": "MODE_WARNA",
+          "label": "Mode warna sesuai mesin cetak",
+          "keterangan": "Warna dikonversi ke profil mesin cetak.",
+          "dicentang": true
+        },
+        {
+          "kode": "BATAS_POTONG",
+          "label": "Batas potong (bleed) ada",
+          "keterangan": "Ada ruang lebih di setiap sisi untuk pemotongan.",
+          "dicentang": true
+        }
+      ],
+      "selesai": {
+        "oleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "pada": "2026-12-14T03:00:00.000Z"
+      }
+    },
+    "fileFinal": {
+      "versi": 2,
+      "berkas": [
+        {
+          "id": "bks-dsn-demo-0010-cetak-v2-1",
+          "nama": "dsn-demo-0010-cetak-versi-2-1.jpg",
+          "tipe": "image/jpeg",
+          "ukuranByte": 842311,
+          "url": "/api/v1/desain/dsn-demo-0010-cetak/versi/2/berkas/bks-dsn-demo-0010-cetak-v2-1",
+          "diunggahPada": "2026-12-12T08:00:00.000Z"
+        },
+        {
+          "id": "bks-dsn-demo-0010-cetak-v2-2",
+          "nama": "dsn-demo-0010-cetak-versi-2-2.jpg",
+          "tipe": "image/jpeg",
+          "ukuranByte": 842311,
+          "url": "/api/v1/desain/dsn-demo-0010-cetak/versi/2/berkas/bks-dsn-demo-0010-cetak-v2-2",
+          "diunggahPada": "2026-12-12T08:00:00.000Z"
+        }
+      ]
+    },
+    "tindakan": []
+  }
+}

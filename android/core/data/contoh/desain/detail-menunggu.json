@@ -1,0 +1,98 @@
+{
+  "desain": {
+    "id": "dsn-demo-0002-cetak",
+    "demo": true,
+    "pesanan": {
+      "id": "psn-demo-0002",
+      "nomor": "PSN-DEMO-0002",
+      "judul": "[DEMO] Kartu nama 2 kotak",
+      "pelanggan": {
+        "id": "plg-contoh-05",
+        "nama": "Putri Rahayu"
+      }
+    },
+    "jalur": "CETAK",
+    "status": "MENUNGGU_PERSETUJUAN",
+    "versiTerakhir": 2,
+    "revisi": {
+      "dipakai": 1,
+      "jatah": 3,
+      "diAtasJatah": false,
+      "menungguBiayaTambahan": false
+    },
+    "tenggat": "2026-12-13",
+    "terlambat": true,
+    "desainer": {
+      "id": "pgn-demo-bima",
+      "nama": "Bima"
+    },
+    "diubahPada": "2026-12-12T06:05:00.000Z",
+    "versiData": 5,
+    "brief": {
+      "item": [
+        {
+          "id": "itm-demo-0002-1",
+          "nama": "Kartu nama",
+          "spesifikasi": "Art carton 260 gsm, dua sisi",
+          "jumlah": "2 kotak"
+        }
+      ],
+      "catatan": null
+    },
+    "fileAsli": [],
+    "versi": [
+      {
+        "nomor": 2,
+        "status": "MENUNGGU_PERSETUJUAN",
+        "catatanDesainer": "Nomor WhatsApp dipindah ke depan.",
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0002-cetak-v2-1",
+            "nama": "dsn-demo-0002-cetak-versi-2-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0002-cetak/versi/2/berkas/bks-dsn-demo-0002-cetak-v2-1",
+            "diunggahPada": "2026-12-12T06:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-12T06:00:00.000Z",
+        "dikirimPada": "2026-12-12T06:05:00.000Z",
+        "keputusan": null
+      },
+      {
+        "nomor": 1,
+        "status": "REVISI_DIMINTA",
+        "catatanDesainer": null,
+        "berkas": [
+          {
+            "id": "bks-dsn-demo-0002-cetak-v1-1",
+            "nama": "dsn-demo-0002-cetak-versi-1-1.jpg",
+            "tipe": "image/jpeg",
+            "ukuranByte": 842311,
+            "url": "/api/v1/desain/dsn-demo-0002-cetak/versi/1/berkas/bks-dsn-demo-0002-cetak-v1-1",
+            "diunggahPada": "2026-12-10T03:00:00.000Z"
+          }
+        ],
+        "jumlahBerkasDirencanakan": 1,
+        "dibuatOleh": {
+          "id": "pgn-demo-bima",
+          "nama": "Bima"
+        },
+        "dibuatPada": "2026-12-10T03:00:00.000Z",
+        "dikirimPada": "2026-12-10T03:05:00.000Z",
+        "keputusan": {
+          "pada": "2026-12-11T02:00:00.000Z",
+          "catatan": "Nomor WhatsApp taruh di depan."
+        }
+      }
+    ],
+    "cekSiapCetak": null,
+    "fileFinal": null,
+    "tindakan": []
+  }
+}
