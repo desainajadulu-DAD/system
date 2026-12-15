@@ -49,19 +49,21 @@ class FakeQcRepository(
     private val jawabanKunci = mutableMapOf<String, HasilData<ResponsQc>>()
     private val sidikFoto = mutableMapOf<String, MutableSet<String>>()
 
-    override suspend fun antrean(kursor: String?): HasilData<ResponsAntreanQc> {
-        terkunci(ANTREAN, ResponsAntreanQc.serializer())?.let { return it }
-        if (!bolehLihat) return pembaca.jawab(MODUL, ANTREAN, "akses-ditolak", ResponsAntreanQc.serializer())
-        val isi = synchronized(kunci) { qc.values.toList() }
-            .filter { it.jalur in jalurTerlihat && it.status in STATUS_ANTREAN }
-            .sortedWith(
-                compareBy<DetailQc> { STATUS_ANTREAN.indexOf(it.status) }
-                    .thenByDescending { it.terlambat }
-                    .thenBy { it.tenggat ?: TANPA_TENGGAT }
-            )
-            .map { ringkas(it) }
-        return HasilData.Berhasil(ResponsAntreanQc(isi, null))
-    }
+    override suspend fun antrean(kursor: String?): HasilData<ResponsAntreanQc> =
+        terkunci(ANTREAN, ResponsAntreanQc.serializer())
+            ?: if (!bolehLihat) {
+                pembaca.jawab(MODUL, ANTREAN, "akses-ditolak", ResponsAntreanQc.serializer())
+            } else {
+                val isi = synchronized(kunci) { qc.values.toList() }
+                    .filter { it.jalur in jalurTerlihat && it.status in STATUS_ANTREAN }
+                    .sortedWith(
+                        compareBy<DetailQc> { STATUS_ANTREAN.indexOf(it.status) }
+                            .thenByDescending { it.terlambat }
+                            .thenBy { it.tenggat ?: TANPA_TENGGAT }
+                    )
+                    .map { ringkas(it) }
+                HasilData.Berhasil(ResponsAntreanQc(isi, null))
+            }
 
     override suspend fun detail(id: String): HasilData<ResponsQc> {
         val ada = synchronized(kunci) { qc[id] }
@@ -121,30 +123,27 @@ class FakeQcRepository(
         }
     }
 
-    /** Hak, penguncian optimis, foto wajib, dan aturan hasil; `null` bila lolos. */
-    private fun periksa(q: DetailQc, p: PermintaanHasilQc): HasilData<ResponsQc>? {
+    /** Hak, penguncian optimis, status, dan foto wajib; `null` bila lolos. */
+    private fun periksa(q: DetailQc, p: PermintaanHasilQc): HasilData<ResponsQc>? = when {
+        !bolehKelola -> galatAkses()
+        p.versiData != q.versiData -> pembaca.jawab(MODUL, HASIL, "sudah-diubah", ResponsQc.serializer())
+        q.status != StatusQc.MENUNGGU -> galatTransisi("QC ini tidak sedang menunggu pemeriksaan.")
+        q.fotoWajib && q.fotoPutaranIni.isEmpty() -> pembaca.jawab(MODUL, HASIL, "foto-wajib", ResponsQc.serializer())
+        else -> periksaButir(q, p)
+    }
+
+    /** Butir checklist, hasil, alasan, dan penanggung jawab perbaikan; `null` bila lolos. */
+    private fun periksaButir(q: DetailQc, p: PermintaanHasilQc): HasilData<ResponsQc>? {
         val tidakSesuai = p.butir.filterNot { it.sesuai }
+        val butirLengkap = p.butir.map { it.butirId }.toSet() == q.butir.map { it.id }.toSet()
+        val lulus = p.hasil == HasilQc.LULUS
+        val alasanSah = p.alasan?.trim()?.length in PANJANG_MIN_ALASAN_QC..PANJANG_MAKS_ALASAN_QC
         return when {
-            !bolehKelola -> galatAkses()
-            p.versiData != q.versiData -> pembaca.jawab(MODUL, HASIL, "sudah-diubah", ResponsQc.serializer())
-            q.status != StatusQc.MENUNGGU -> galatTransisi("QC ini tidak sedang menunggu pemeriksaan.")
-            q.fotoWajib && q.fotoPutaranIni.isEmpty() -> pembaca.jawab(
-                MODUL,
-                HASIL,
-                "foto-wajib",
-                ResponsQc.serializer()
-            )
-            p.butir.map {
-                it.butirId
-            }.toSet() != q.butir.map { it.id }.toSet() -> validasi("Periksa semua butir checklist.")
+            !butirLengkap -> validasi("Periksa semua butir checklist.")
             tidakSesuai.any { it.catatan.isNullOrBlank() } -> validasi("Catatan wajib untuk butir yang tidak sesuai.")
-            p.hasil == HasilQc.LULUS && tidakSesuai.isNotEmpty() -> validasi("QC lulus hanya bila semua butir sesuai.")
-            p.hasil != HasilQc.LULUS && tidakSesuai.isEmpty() -> validasi(
-                "Tandai minimal satu butir yang tidak sesuai."
-            )
-            p.hasil != HasilQc.LULUS &&
-                p.alasan?.trim()?.length !in PANJANG_MIN_ALASAN_QC..PANJANG_MAKS_ALASAN_QC ->
-                validasi("Alasan $PANJANG_MIN_ALASAN_QC sampai $PANJANG_MAKS_ALASAN_QC huruf.")
+            lulus && tidakSesuai.isNotEmpty() -> validasi("QC lulus hanya bila semua butir sesuai.")
+            !lulus && tidakSesuai.isEmpty() -> validasi("Tandai minimal satu butir yang tidak sesuai.")
+            !lulus && !alasanSah -> validasi("Alasan $PANJANG_MIN_ALASAN_QC sampai $PANJANG_MAKS_ALASAN_QC huruf.")
             p.hasil == HasilQc.PERBAIKAN && q.pilihanPenanggungJawab.none { it.id == p.penanggungJawabId } ->
                 validasi("Pilih penanggung jawab perbaikan.")
             else -> null
@@ -181,26 +180,28 @@ class FakeQcRepository(
 
     private fun sesuaikan(q: DetailQc): DetailQc = q.copy(tindakan = hitungTindakan(q, peran))
 
-    private fun ringkas(q: DetailQc) = RingkasQc(
-        q.id, q.demo, q.pesanan, q.spk, q.jalur, q.status, q.putaran, q.fotoWajib, q.pemeriksa, q.tenggat, q.terlambat,
-        q.diubahPada
-    )
-
     private fun <T> terkunci(endpoint: String, serializer: KSerializer<T>): HasilData<T>? =
         skenario[endpoint]?.let { pembaca.jawab(MODUL, endpoint, it, serializer) }
 
-    private fun <T> galatTidakDitemukan(): HasilData<T> =
-        HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "QC tidak ditemukan.")
-
-    private fun <T> galatAkses(): HasilData<T> =
-        HasilData.Galat(STATUS_DILARANG, "AKSES_DITOLAK", "Peran Anda tidak boleh menjalankan QC.")
-
-    private fun <T> galatTransisi(pesan: String): HasilData<T> =
-        HasilData.Galat(STATUS_KONFLIK, "TRANSISI_TIDAK_SAH", pesan)
-
-    private fun <T> validasi(pesan: String): HasilData<T> = HasilData.Galat(STATUS_VALIDASI, "VALIDASI_GAGAL", pesan)
-
     companion object {
+        /** Pembentuk galat dan ringkasan tanpa keadaan instans, dipakai semua tindakan. */
+        private fun <T> galatTidakDitemukan(): HasilData<T> =
+            HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "QC tidak ditemukan.")
+
+        private fun <T> galatAkses(): HasilData<T> =
+            HasilData.Galat(STATUS_DILARANG, "AKSES_DITOLAK", "Peran Anda tidak boleh menjalankan QC.")
+
+        private fun <T> galatTransisi(pesan: String): HasilData<T> =
+            HasilData.Galat(STATUS_KONFLIK, "TRANSISI_TIDAK_SAH", pesan)
+
+        private fun <T> validasi(pesan: String): HasilData<T> =
+            HasilData.Galat(STATUS_VALIDASI, "VALIDASI_GAGAL", pesan)
+
+        private fun ringkas(q: DetailQc) = RingkasQc(
+            q.id, q.demo, q.pesanan, q.spk, q.jalur, q.status, q.putaran, q.fotoWajib, q.pemeriksa, q.tenggat,
+            q.terlambat, q.diubahPada
+        )
+
         private const val MODUL = "qc"
         private const val ANTREAN = "antreanQc"
         private const val DETAIL = "detailQc"

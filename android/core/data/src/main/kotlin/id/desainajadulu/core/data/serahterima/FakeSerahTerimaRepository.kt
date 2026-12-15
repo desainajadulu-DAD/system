@@ -50,15 +50,17 @@ class FakeSerahTerimaRepository(
     private val jawabanKunci = mutableMapOf<String, HasilData<ResponsSerahTerima>>()
     private val sidikFoto = mutableMapOf<String, MutableSet<String>>()
 
-    override suspend fun antrean(kursor: String?): HasilData<ResponsAntreanSerahTerima> {
-        terkunci(ANTREAN, ResponsAntreanSerahTerima.serializer())?.let { return it }
-        if (!bolehLihat) return pembaca.jawab(MODUL, ANTREAN, "akses-ditolak", ResponsAntreanSerahTerima.serializer())
-        val isi = synchronized(kunci) { data.values.toList() }
-            .filter { it.jalur in jalurTerlihat && it.status != StatusSerahTerima.SELESAI }
-            .sortedBy { it.jadwalInstalasi?.take(PANJANG_TANGGAL) ?: it.tenggat ?: TANPA_TENGGAT }
-            .map { ringkas(it) }
-        return HasilData.Berhasil(ResponsAntreanSerahTerima(isi, null))
-    }
+    override suspend fun antrean(kursor: String?): HasilData<ResponsAntreanSerahTerima> =
+        terkunci(ANTREAN, ResponsAntreanSerahTerima.serializer())
+            ?: if (!bolehLihat) {
+                pembaca.jawab(MODUL, ANTREAN, "akses-ditolak", ResponsAntreanSerahTerima.serializer())
+            } else {
+                val isi = synchronized(kunci) { data.values.toList() }
+                    .filter { it.jalur in jalurTerlihat && it.status != StatusSerahTerima.SELESAI }
+                    .sortedBy { it.jadwalInstalasi?.take(PANJANG_TANGGAL) ?: it.tenggat ?: TANPA_TENGGAT }
+                    .map { ringkas(it) }
+                HasilData.Berhasil(ResponsAntreanSerahTerima(isi, null))
+            }
 
     override suspend fun detail(id: String): HasilData<ResponsSerahTerima> {
         val ada = synchronized(kunci) { data[id] }
@@ -127,24 +129,30 @@ class FakeSerahTerimaRepository(
         else -> null
     }
 
-    /** Isian formulir sesuai kontrak; `null` bila lolos. */
+    /** Isian penerimaan: resi, kurir, kondisi, penerima, dan tanda tangan; `null` bila lolos. */
     private fun periksaIsi(s: DetailSerahTerima, p: PermintaanSerahkan): HasilData<ResponsSerahTerima>? {
         val ekspedisi = p.cara == CaraSerahTerima.EKSPEDISI
-        val sisa = s.item.associate { it.id to it.sisa }
-        val fotoBaru = s.fotoBaru.associateBy { it.id }
+        val resiPendek = ekspedisi && p.nomorResi.orEmpty().trim().length < PANJANG_MIN_RESI
+        val catatanPendek = p.catatanKondisi != null && p.catatanKondisi.trim().length < PANJANG_MIN_CATATAN_KONDISI
         return when {
-            ekspedisi != (p.nomorResi != null) || (ekspedisi && p.nomorResi.orEmpty().trim().length < PANJANG_MIN_RESI) ->
-                validasi("Nomor resi wajib untuk ekspedisi.")
+            ekspedisi != (p.nomorResi != null) || resiPendek -> validasi("Nomor resi wajib untuk ekspedisi.")
             !ekspedisi && p.kurir != null -> validasi("Kurir hanya untuk ekspedisi.")
-            (p.kondisi == KondisiBarang.ADA_CATATAN) != (p.catatanKondisi != null) ||
-                (p.catatanKondisi != null && p.catatanKondisi.trim().length < PANJANG_MIN_CATATAN_KONDISI) ->
+            (p.kondisi == KondisiBarang.ADA_CATATAN) != (p.catatanKondisi != null) || catatanPendek ->
                 validasi("Tulis catatan kondisi minimal $PANJANG_MIN_CATATAN_KONDISI huruf.")
             p.namaPenerima.trim().length < PANJANG_MIN_NAMA_PENERIMA -> validasi("Tulis nama penerima.")
             p.tandaTanganPng.isBlank() || p.tandaTanganPng.length > PANJANG_MAKS_TANDA_TANGAN ->
                 validasi("Minta pelanggan menandatangani di layar.")
-            p.jumlah.isEmpty() ||
-                p.jumlah.map { it.itemId }.toSet().size != p.jumlah.size ||
-                p.jumlah.any { it.jumlah < 1 || it.jumlah > (sisa[it.itemId] ?: 0) } ->
+            else -> periksaBarang(s, p)
+        }
+    }
+
+    /** Jumlah per item dan foto penyerahan; `null` bila lolos. */
+    private fun periksaBarang(s: DetailSerahTerima, p: PermintaanSerahkan): HasilData<ResponsSerahTerima>? {
+        val sisa = s.item.associate { it.id to it.sisa }
+        val fotoBaru = s.fotoBaru.associateBy { it.id }
+        val jumlahGanda = p.jumlah.map { it.itemId }.toSet().size != p.jumlah.size
+        return when {
+            p.jumlah.isEmpty() || jumlahGanda || p.jumlah.any { it.jumlah < 1 || it.jumlah > (sisa[it.itemId] ?: 0) } ->
                 validasi("Jumlah diserahkan harus 1 sampai sisa item.")
             p.fotoId.any { it !in fotoBaru } -> validasi("Foto tidak dikenal atau sudah dipakai.")
             p.cara == CaraSerahTerima.INSTALASI &&
@@ -190,26 +198,28 @@ class FakeSerahTerimaRepository(
 
     private fun sesuaikan(s: DetailSerahTerima): DetailSerahTerima = s.copy(tindakan = hitungTindakan(s, peran))
 
-    private fun ringkas(s: DetailSerahTerima) = RingkasSerahTerima(
-        s.id, s.demo, s.pesanan, s.jalur, s.status, s.terkunci, s.jadwalInstalasi, s.penanggungJawab, s.tenggat,
-        s.diubahPada
-    )
-
     private fun <T> terkunci(endpoint: String, serializer: KSerializer<T>): HasilData<T>? =
         skenario[endpoint]?.let { pembaca.jawab(MODUL, endpoint, it, serializer) }
 
-    private fun <T> galatTidakDitemukan(): HasilData<T> =
-        HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "Serah terima tidak ditemukan.")
-
-    private fun <T> galatAkses(): HasilData<T> =
-        HasilData.Galat(STATUS_DILARANG, "AKSES_DITOLAK", "Peran Anda tidak boleh menyerahkan pesanan.")
-
-    private fun <T> galatTransisi(pesan: String): HasilData<T> =
-        HasilData.Galat(STATUS_KONFLIK, "TRANSISI_TIDAK_SAH", pesan)
-
-    private fun <T> validasi(pesan: String): HasilData<T> = HasilData.Galat(STATUS_VALIDASI, "VALIDASI_GAGAL", pesan)
-
     companion object {
+        /** Pembentuk galat dan ringkasan tanpa keadaan instans, dipakai semua tindakan. */
+        private fun <T> galatTidakDitemukan(): HasilData<T> =
+            HasilData.Galat(STATUS_TIDAK_DITEMUKAN, "TIDAK_DITEMUKAN", "Serah terima tidak ditemukan.")
+
+        private fun <T> galatAkses(): HasilData<T> =
+            HasilData.Galat(STATUS_DILARANG, "AKSES_DITOLAK", "Peran Anda tidak boleh menyerahkan pesanan.")
+
+        private fun <T> galatTransisi(pesan: String): HasilData<T> =
+            HasilData.Galat(STATUS_KONFLIK, "TRANSISI_TIDAK_SAH", pesan)
+
+        private fun <T> validasi(pesan: String): HasilData<T> =
+            HasilData.Galat(STATUS_VALIDASI, "VALIDASI_GAGAL", pesan)
+
+        private fun ringkas(s: DetailSerahTerima) = RingkasSerahTerima(
+            s.id, s.demo, s.pesanan, s.jalur, s.status, s.terkunci, s.jadwalInstalasi, s.penanggungJawab, s.tenggat,
+            s.diubahPada
+        )
+
         private const val MODUL = "serah-terima"
         private const val ANTREAN = "antreanSerahTerima"
         private const val DETAIL = "detailSerahTerima"
