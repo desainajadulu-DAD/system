@@ -51,9 +51,13 @@ import id.desainajadulu.core.data.penawaran.ApiPenawaranRepository
 import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.LayananPenawaranApi
 import id.desainajadulu.core.data.penawaran.PenawaranRepository
+import id.desainajadulu.core.data.pesanan.ApiPembatalanPesananRepository
 import id.desainajadulu.core.data.pesanan.ApiPesananRepository
+import id.desainajadulu.core.data.pesanan.FakePembatalanPesananRepository
 import id.desainajadulu.core.data.pesanan.FakePesananRepository
+import id.desainajadulu.core.data.pesanan.LayananPembatalanPesananApi
 import id.desainajadulu.core.data.pesanan.LayananPesananApi
+import id.desainajadulu.core.data.pesanan.PembatalanPesananRepository
 import id.desainajadulu.core.data.pesanan.PesananRepository
 import id.desainajadulu.core.data.spk.ApiSpkRepository
 import id.desainajadulu.core.data.spk.FakeSpkRepository
@@ -150,6 +154,15 @@ class PabrikRepositori(
             pesananContoh.getOrPut(peran) { FakePesananRepository(pembacaContoh, peran) }
         }
         SumberData.API -> ApiPesananRepository(retrofit.create(LayananPesananApi::class.java))
+    }
+
+    // Repositori palsu pembatalan mengingat pengajuan terakhir, jadi satu salinan dipakai semua layar.
+    private val pembatalanContoh: PembatalanPesananRepository by lazy { FakePembatalanPesananRepository(pembacaContoh) }
+
+    /** Pembatalan pesanan dengan persetujuan Owner (TASK-043a; PSN-07, U13). */
+    fun pembatalanPesanan(): PembatalanPesananRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> pembatalanContoh
+        SumberData.API -> ApiPembatalanPesananRepository(retrofit.create(LayananPembatalanPesananApi::class.java))
     }
 
     // Satu salinan repositori palsu pembayaran per peran, karena pelaku contohnya berbeda (Owner, Manager, Admin).
