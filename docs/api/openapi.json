@@ -82983,29 +82983,6 @@
                           "diubahPada": "2026-12-15T08:00:00.000Z"
                         },
                         {
-                          "id": "srt-demo-0003",
-                          "demo": true,
-                          "pesanan": {
-                            "id": "psn-demo-0003",
-                            "nomor": "PSN-DEMO-0003",
-                            "judul": "[DEMO] Spanduk promo pembukaan",
-                            "pelanggan": {
-                              "id": "plg-demo-03",
-                              "nama": "Apotek Sejahtera (DEMO)"
-                            }
-                          },
-                          "jalur": "CETAK",
-                          "status": "MENUNGGU",
-                          "terkunci": false,
-                          "jadwalInstalasi": null,
-                          "penanggungJawab": {
-                            "id": "pgn-demo-ayura",
-                            "nama": "Ayura"
-                          },
-                          "tenggat": "2026-12-17",
-                          "diubahPada": "2026-12-15T08:00:00.000Z"
-                        },
-                        {
                           "id": "srt-demo-0006",
                           "demo": true,
                           "pesanan": {
@@ -83026,6 +83003,29 @@
                             "nama": "Ayura"
                           },
                           "tenggat": "2026-12-16",
+                          "diubahPada": "2026-12-15T08:00:00.000Z"
+                        },
+                        {
+                          "id": "srt-demo-0003",
+                          "demo": true,
+                          "pesanan": {
+                            "id": "psn-demo-0003",
+                            "nomor": "PSN-DEMO-0003",
+                            "judul": "[DEMO] Spanduk promo pembukaan",
+                            "pelanggan": {
+                              "id": "plg-demo-03",
+                              "nama": "Apotek Sejahtera (DEMO)"
+                            }
+                          },
+                          "jalur": "CETAK",
+                          "status": "MENUNGGU",
+                          "terkunci": false,
+                          "jadwalInstalasi": null,
+                          "penanggungJawab": {
+                            "id": "pgn-demo-ayura",
+                            "nama": "Ayura"
+                          },
+                          "tenggat": "2026-12-17",
                           "diubahPada": "2026-12-15T08:00:00.000Z"
                         },
                         {
