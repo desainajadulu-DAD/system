@@ -1,0 +1,121 @@
+/* Layar perubahan order (TASK-043b-2): lima tahapan, kotak info produksi, dan riwayat ringkas. */
+
+.tahapan {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--dad-jarak-2);
+  margin: 0 0 var(--dad-jarak-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: tahap;
+}
+
+@media (width < 720px) {
+  .tahapan {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tahapan > li {
+  padding: var(--dad-jarak-3);
+  border-block-start: 4px solid var(--dad-warna-outline-variant);
+  color: var(--dad-warna-on-surface-variant);
+  counter-increment: tahap;
+}
+
+.tahapan > li::before {
+  content: counter(tahap) ". ";
+}
+
+.tahapan > li[data-keadaan="selesai"] {
+  border-color: var(--dad-warna-secondary);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tahapan > li[data-keadaan="sekarang"] {
+  border-color: var(--dad-warna-primary);
+  color: var(--dad-warna-on-surface);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.tahapan > li[data-keadaan="gagal"] {
+  border-color: var(--dad-warna-error);
+  color: var(--dad-warna-error);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.info {
+  margin: 0 0 var(--dad-jarak-4);
+  padding: var(--dad-jarak-3) var(--dad-jarak-4);
+  border-inline-start: 4px solid var(--dad-warna-tertiary);
+  border-radius: 8px;
+  background: var(--dad-warna-surface-container-low);
+}
+
+.permintaan {
+  margin: 0 0 var(--dad-jarak-3);
+  padding: var(--dad-jarak-3);
+  border-radius: 12px;
+  background: var(--dad-warna-surface-container-low);
+  white-space: pre-wrap;
+}
+
+.dampak {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+}
+
+.dampak dt {
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.dampak dd {
+  margin: 0 0 var(--dad-jarak-2);
+  white-space: pre-wrap;
+}
+
+.selisihNaik {
+  color: var(--dad-warna-on-tertiary-container);
+  font-weight: var(--dad-huruf-label-tebal);
+}
+
+.riwayat {
+  display: grid;
+  gap: var(--dad-jarak-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riwayat > li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--dad-jarak-3);
+  align-items: center;
+  padding: var(--dad-jarak-2) var(--dad-jarak-3);
+  border-radius: 12px;
+  background: var(--dad-warna-surface-container-low);
+}
+
+@media (width < 720px) {
+  .riwayat > li {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.ringkasRiwayat {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tindakan {
+  display: grid;
+  gap: var(--dad-jarak-3);
+}
+
+.tindakan > button {
+  inline-size: 100%;
+}

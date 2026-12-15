@@ -223,6 +223,12 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
               </h2>
               {/* Kunci dari versi data: setelah tindakan berhasil, panel dibuat ulang dengan daftar baru dari server. */}
               <PanelTindakan key={p.versiData} pesanan={p} />
+              {/* Perubahan order (PSN-06, TASK-043b): halaman sendiri; boleh tidaknya dijelaskan di sana. */}
+              <p>
+                <Link href={`/pesanan/${encodeURIComponent(p.id)}/perubahan`} className={gaya.nomor}>
+                  Perubahan order
+                </Link>
+              </p>
             </Kartu>
           </section>
           {p.pembayaran === null ? null : <KartuPembayaran b={p.pembayaran} id={p.id} />}
