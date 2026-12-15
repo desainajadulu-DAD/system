@@ -121,7 +121,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 51 | TASK-118 | Terima pelunasan pesanan proyek di kasir | G2 · Pembayaran | Campuran | [x] |
 | 52 | TASK-037 | Verifikasi pembayaran dua orang | G2 · Pembayaran | Backend | [x] |
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [x] |
-| 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [ ] sedang dikerjakan |
+| 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [x] menunggu tinjauan Owner |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [ ] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [ ] |
@@ -874,11 +874,11 @@ Langkah:
 1. `permintaan_perubahan` dengan penilaian dampak, penawaran revisi, persetujuan pelanggan, dan persetujuan Owner bila kenaikan di atas batas.
 2. Pembatalan dengan alasan, ringkasan biaya yang sudah keluar, persetujuan Owner (kecuali penawaran ditolak atau kedaluwarsa), DP tidak dikembalikan.
 3. Tombol di Android dan web.
-Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan). TASK-043b dipecah lagi (N67): **TASK-043b-1** server (tabel `perubahan_order`, kontrak, endpoint, invoice selisih DP; selesai, menunggu tinjauan Owner) dan **TASK-043b-2** layar web dan Android (Stitch dulu). Owner memutuskan setiap perubahan order perlu persetujuan Owner.
+Dipecah (N65): **TASK-043a** pembatalan (langkah 2 dan 3 untuk pembatalan; selesai, menunggu tinjauan Owner) dan **TASK-043b** permintaan perubahan order (langkah 1 dan 3 untuk perubahan). TASK-043b dipecah lagi (N67): **TASK-043b-1** server (tabel `perubahan_order`, kontrak, endpoint, invoice selisih DP; selesai, menunggu tinjauan Owner) dan **TASK-043b-2** layar web dan Android (Stitch dulu; selesai, menunggu tinjauan Owner). Owner memutuskan setiap perubahan order perlu persetujuan Owner.
 Kriteria selesai:
 - [x] U13 lulus (TASK-043a: tes integrasi server, Playwright web, tes Compose Android)
 - [x] Perubahan tanpa persetujuan pelanggan tidak mengubah spesifikasi produksi (TASK-043b-1: `server/tes/integrasi/perubahan-order.test.ts`)
-- [ ] KB-S, KB-A, KB-L, KB-G (TASK-043a lulus; TASK-043b-1 server lulus; layar TASK-043b-2 menyusul)
+- [x] KB-S, KB-A, KB-L, KB-G (TASK-043a lulus; TASK-043b-1 server lulus; TASK-043b-2 layar web dan Android lulus: Playwright `server/tes/e2e/perubahan.spec.ts`, tes Compose `TampilanPerubahanTest`, tes ViewModel `PerubahanOrderViewModelTest`)
 Bergantung pada: TASK-041, TASK-042a, TASK-042b
 
 ### TASK-049: Testing gelombang G2

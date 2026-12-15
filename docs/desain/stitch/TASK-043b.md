@@ -48,6 +48,15 @@ Dibuat 15 Desember 2026 dengan **Stitch** (keputusan N46) lewat server MCP `stit
   - antrean persetujuan contoh tidak memutuskan apa pun;
   - menerapkan perubahan tidak mengubah item dan harga pesanan contoh.
 
+## Penerapan Android
+
+- Layar `LayarPerubahanOrder` (rute `pesanan/{id}/perubahan`), dibuka dari lembar "Aksi pesanan" di detail pesanan.
+- Dibuka semua peran yang boleh melihat pesanan (Owner, Manager, Admin, Desainer, Kepala produksi). Tombolnya dari server: desainer dan kepala produksi menilai dampak; Owner, Manager, dan Admin mencatat dan meneruskan.
+- Tahapan lima langkah ditampilkan tegak (rancangan Stitch memakai baris mendatar yang terlalu sempit di HP); tiap langkah dibacakan pembaca layar sebagai "selesai", "sekarang", "gagal", atau "nanti".
+- Tombol utama satu di bilah bawah, "Batalkan permintaan" berupa tombol teks di bawahnya. Tombol yang tertahan tampil nonaktif dengan alasannya di kartu.
+- Formulir catat dan nilai dampak yang sudah diisi menanyakan dulu sebelum ditinggal (dialog buang perubahan).
+- Data contoh dari kontrak `core/data/contoh/perubahan-order/`, berlabel DEMO.
+
 ## Tangkapan layar hasil penerapan
 
 - Web (Playwright, data contoh DEMO), di `TASK-043b/web/`:
@@ -57,3 +66,8 @@ Dibuat 15 Desember 2026 dengan **Stitch** (keputusan N46) lewat server MCP `stit
   4. formulir nilai dampak
   5. pesanan di tahap QC tidak bisa diubah
   6. Owner di layar sempit
+- Android (tes Compose Robolectric, data contoh DEMO), di `TASK-043b/android/`:
+  1. `ubah-disetujui-pelanggan.webp`: Admin pada permintaan yang disetujui pelanggan
+  2. `ubah-tertahan.webp`: revisi dengan selisih, tombol Terapkan tertahan menunggu Owner
+  3. `ubah-dialog-batal.webp`: dialog batalkan dengan tombol Kembali
+  4. `ubah-catat-gelap.webp`: catat permintaan baru, galat isian, tema gelap
