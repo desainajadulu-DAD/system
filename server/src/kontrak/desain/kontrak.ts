@@ -26,6 +26,9 @@ import contohUnggahBerhasil from "./contoh/unggah-berhasil.json";
 import contohUnggahTerlaluBesar from "./contoh/unggah-terlalu-besar.json";
 import contohVersiBerhasil from "./contoh/versi-berhasil.json";
 import contohVersiPermintaan from "./contoh/versi-permintaan.json";
+import contohTautanAktif from "./contoh/tautan-aktif.json";
+import contohTautanBaru from "./contoh/tautan-baru.json";
+import contohTautanBelumAda from "./contoh/tautan-belum-ada.json";
 
 /**
  * Kontrak pekerjaan desain untuk staf (F-051; DSN-02 sampai DSN-05; TASK-055 frontend Android, dipenuhi server di
@@ -302,6 +305,20 @@ export const skemaPermintaanSiapCetak = z
   .strict()
   .refine((p) => new Set(p.butirDicentang).size === p.butirDicentang.length, { error: "Butir cek tidak boleh berulang." });
 
+/** Tautan desain pesanan untuk dikirim ke pelanggan lewat WhatsApp (TASK-051). */
+export const skemaResponsTautanDesain = z
+  .object({
+    tautanDesain: z
+      .object({
+        /** `null` bila salinan kode tidak bisa dibuka (kunci tautan tidak diatur); buat tautan baru untuk menyalin lagi. */
+        url: z.url().nullable(),
+        dibuatPada: skemaWaktu,
+      })
+      .strict()
+      .nullable(),
+  })
+  .strict();
+
 export type RingkasDesain = z.infer<typeof skemaRingkasDesain>;
 export type DetailDesain = z.infer<typeof skemaDetailDesain>;
 export type ResponsAntreanDesain = z.infer<typeof skemaResponsAntreanDesain>;
@@ -420,6 +437,31 @@ export const endpointSiapCetakDesain = {
   ],
 } as const satisfies KontrakEndpoint<typeof skemaResponsDesain>;
 
+/** GET /api/v1/desain/{id}/tautan — tautan desain aktif pesanan ini (DSN LIHAT). */
+export const endpointTautanDesain = {
+  id: "tautanDesain",
+  metode: "GET",
+  jalur: "/api/v1/desain/{id}/tautan",
+  ringkasan: "Tautan desain aktif untuk pelanggan",
+  respons: { status: 200, deskripsi: "Tautan aktif, atau `null` bila belum dibuat", skema: skemaResponsTautanDesain },
+  galat: ["AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  contoh: [
+    { nama: "aktif", jenis: "berhasil", berkas: "tautan-aktif.json", data: contohTautanAktif },
+    { nama: "belum-ada", jenis: "berhasil", berkas: "tautan-belum-ada.json", data: contohTautanBelumAda },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsTautanDesain>;
+
+/** POST /api/v1/desain/{id}/tautan — buat tautan desain baru dan cabut tautan lama pesanan ini (DSN KELOLA). */
+export const endpointBuatTautanDesain = {
+  id: "buatTautanDesain",
+  metode: "POST",
+  jalur: "/api/v1/desain/{id}/tautan",
+  ringkasan: "Buat tautan desain baru untuk pelanggan",
+  respons: { status: 201, deskripsi: "Tautan baru; tautan lama tidak berlaku lagi", skema: skemaResponsTautanDesain },
+  galat: ["AKSES_DITOLAK", "TIDAK_DITEMUKAN", "TRANSISI_TIDAK_SAH"],
+  contoh: [{ nama: "berhasil", jenis: "berhasil", berkas: "tautan-baru.json", data: contohTautanBaru }],
+} as const satisfies KontrakEndpoint<typeof skemaResponsTautanDesain>;
+
 export const kontrakDesain: KontrakModul = {
   modul: "desain",
   endpoint: [
@@ -429,5 +471,7 @@ export const kontrakDesain: KontrakModul = {
     endpointUnggahBerkasDesain,
     endpointTindakanDesain,
     endpointSiapCetakDesain,
+    endpointTautanDesain,
+    endpointBuatTautanDesain,
   ],
 };
