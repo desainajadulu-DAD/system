@@ -52,12 +52,16 @@ import id.desainajadulu.core.data.penawaran.FakePenawaranRepository
 import id.desainajadulu.core.data.penawaran.LayananPenawaranApi
 import id.desainajadulu.core.data.penawaran.PenawaranRepository
 import id.desainajadulu.core.data.pesanan.ApiPembatalanPesananRepository
+import id.desainajadulu.core.data.pesanan.ApiPerubahanOrderRepository
 import id.desainajadulu.core.data.pesanan.ApiPesananRepository
 import id.desainajadulu.core.data.pesanan.FakePembatalanPesananRepository
+import id.desainajadulu.core.data.pesanan.FakePerubahanOrderRepository
 import id.desainajadulu.core.data.pesanan.FakePesananRepository
 import id.desainajadulu.core.data.pesanan.LayananPembatalanPesananApi
+import id.desainajadulu.core.data.pesanan.LayananPerubahanOrderApi
 import id.desainajadulu.core.data.pesanan.LayananPesananApi
 import id.desainajadulu.core.data.pesanan.PembatalanPesananRepository
+import id.desainajadulu.core.data.pesanan.PerubahanOrderRepository
 import id.desainajadulu.core.data.pesanan.PesananRepository
 import id.desainajadulu.core.data.qc.ApiQcRepository
 import id.desainajadulu.core.data.qc.FakeQcRepository
@@ -171,6 +175,15 @@ class PabrikRepositori(
     fun pembatalanPesanan(): PembatalanPesananRepository = when (konfigurasi.sumber) {
         SumberData.CONTOH -> pembatalanContoh
         SumberData.API -> ApiPembatalanPesananRepository(retrofit.create(LayananPembatalanPesananApi::class.java))
+    }
+
+    // Repositori palsu perubahan order mengingat jawaban terakhir, jadi satu salinan dipakai semua layar.
+    private val perubahanContoh: PerubahanOrderRepository by lazy { FakePerubahanOrderRepository(pembacaContoh) }
+
+    /** Permintaan perubahan order dengan persetujuan Owner (TASK-043b; PSN-06, N67). */
+    fun perubahanOrder(): PerubahanOrderRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> perubahanContoh
+        SumberData.API -> ApiPerubahanOrderRepository(retrofit.create(LayananPerubahanOrderApi::class.java))
     }
 
     // Satu salinan repositori palsu pembayaran per peran, karena pelaku contohnya berbeda (Owner, Manager, Admin).

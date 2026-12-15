@@ -4,7 +4,7 @@ Berkas ini dibaca oleh agen AI selain Claude Code (Codex, Gemini, Copilot, dan l
 
 ## Wajib
 
-1. **Desain UI memakai Stitch dan Stitch Agent** (keputusan Owner N46 di `docs/keputusan-terbuka.md`). Setiap layar baru atau rancang ulang, Android maupun web, dirancang dulu di Stitch, lalu hasilnya (tautan proyek, tangkapan layar, catatan keputusan) disimpan di `docs/desain/stitch/` sebelum diterapkan ke kode. Bila Stitch tidak tersedia, desain **ditunda** dan dicatat di pull request; jangan diganti alat lain diam-diam.
+1. **Desain UI memakai Stitch dan Stitch Agent** (keputusan Owner N46 di `docs/keputusan-terbuka.md`). Setiap layar baru atau rancang ulang, Android maupun web, dirancang dulu di Stitch, lalu hasilnya (tautan proyek, tangkapan layar, catatan keputusan) disimpan di `docs/desain/stitch/` sebelum diterapkan ke kode. Layar yang dibangun **wajib sama dengan rancangan Stitch**; setiap penyimpangan dicatat beserta alasannya, dan pull request layar wajib melampirkan gambar perbandingan berdampingan Stitch dan hasil (N68). Bila Stitch tidak tersedia, desain **ditunda** dan dicatat di pull request; jangan diganti alat lain diam-diam.
 2. **Kunci API Stitch tidak pernah ditulis ke repositori**, commit, log, atau pull request. Pakai rahasia GitHub Actions `STITCH_API_KEY` atau konfigurasi MCP lokal.
 3. Bahasa Indonesia untuk dokumen, komentar, commit, pull request, dan seluruh antarmuka.
 4. Tidak ada pekerjaan langsung di `main`: cabang baru dan pull request.

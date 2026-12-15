@@ -4,6 +4,7 @@ import { ambilDb } from "@/db/koneksi";
 import { punyaHak } from "@/modul/akses/izin";
 import { bacaDetailPesanan, daftarPesanan } from "@/modul/pesanan/baca";
 import { ajukanPembatalan, bacaPratinjauPembatalan, jalankanPembatalan } from "@/modul/pesanan/pembatalan";
+import { bacaPerubahanOrder, catatPerubahanOrder, tindakanPerubahanOrder } from "@/modul/pesanan/perubahan";
 import { jalankanTindakanPesanan, ubahCatatanPesanan } from "@/modul/pesanan/simpan";
 import { GalatAplikasi } from "@/umum/galat";
 import type { Pelaku } from "../../_umum/peran-contoh";
@@ -58,6 +59,22 @@ export function buatRepositoriPesananServer(): RepositoriPesanan {
     async jalankanPembatalan(pelaku, id, isi) {
       if (!(await boleh(pelaku, "KELOLA"))) return gagal("AKSES_DITOLAK", "Peran Anda tidak boleh membatalkan pesanan.");
       return jalankan(() => jalankanPembatalan(ambilDb(), pelaku, id, isi));
+    },
+
+    // Perubahan order: hak tiap langkah (kelola, menilai dampak, lihat uang) diperiksa layanan.
+    async bacaPerubahan(pelaku, id) {
+      if (!(await boleh(pelaku, "LIHAT"))) return gagal("AKSES_DITOLAK");
+      return jalankan(() => bacaPerubahanOrder(ambilDb(), pelaku, id));
+    },
+
+    async catatPerubahan(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "KELOLA"))) return gagal("AKSES_DITOLAK", "Hanya Owner, Manager, atau Admin yang mencatat permintaan perubahan.");
+      return jalankan(() => catatPerubahanOrder(ambilDb(), pelaku, id, isi));
+    },
+
+    async tindakanPerubahan(pelaku, id, isi) {
+      if (!(await boleh(pelaku, "LIHAT"))) return gagal("AKSES_DITOLAK");
+      return jalankan(() => tindakanPerubahanOrder(ambilDb(), pelaku, id, isi));
     },
 
     async ubahCatatan(pelaku, id, isi) {

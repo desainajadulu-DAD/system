@@ -47,7 +47,10 @@ private val TEBAL_INDIKATOR = 2.dp
 
 internal enum class JenisTombol { UTAMA, KEDUA, TEKS, BERBAHAYA }
 
-/** Tombol utama: latar ungu `primary`, tulisan putih. Untuk satu aksi terpenting di layar. */
+/**
+ * Tombol utama: latar ungu `primary`, tulisan putih. Untuk satu aksi terpenting di layar.
+ * [ikon] opsional tampil di kiri tulisan.
+ */
 @Composable
 fun TombolUtama(
     teks: String,
@@ -57,8 +60,20 @@ fun TombolUtama(
     memuat: Boolean = false,
     berhasil: Boolean = false,
     alasanNonaktif: String? = null,
-    sumberInteraksi: MutableInteractionSource? = null
-) = TombolDasar(JenisTombol.UTAMA, teks, onKlik, modifier, aktif, memuat, berhasil, alasanNonaktif, sumberInteraksi)
+    sumberInteraksi: MutableInteractionSource? = null,
+    ikon: Painter? = null
+) = TombolDasar(
+    JenisTombol.UTAMA,
+    teks,
+    onKlik,
+    modifier,
+    aktif,
+    memuat,
+    berhasil,
+    alasanNonaktif,
+    sumberInteraksi,
+    ikon
+)
 
 /** Tombol kedua: garis tepi `outline` dengan tulisan arang `onSurface`. */
 @Composable
@@ -70,8 +85,20 @@ fun TombolKedua(
     memuat: Boolean = false,
     berhasil: Boolean = false,
     alasanNonaktif: String? = null,
-    sumberInteraksi: MutableInteractionSource? = null
-) = TombolDasar(JenisTombol.KEDUA, teks, onKlik, modifier, aktif, memuat, berhasil, alasanNonaktif, sumberInteraksi)
+    sumberInteraksi: MutableInteractionSource? = null,
+    ikon: Painter? = null
+) = TombolDasar(
+    JenisTombol.KEDUA,
+    teks,
+    onKlik,
+    modifier,
+    aktif,
+    memuat,
+    berhasil,
+    alasanNonaktif,
+    sumberInteraksi,
+    ikon
+)
 
 /**
  * Tombol berbahaya: latar `error`, tulisan `onError`. Untuk aksi yang sulit dibatalkan di luar dialog, misalnya

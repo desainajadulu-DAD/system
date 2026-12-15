@@ -20,6 +20,7 @@ import id.desainajadulu.fitur.pesanan.R as RPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarDaftarPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarDetailPesanan
 import id.desainajadulu.fitur.pesanan.layar.LayarPembatalanPesanan
+import id.desainajadulu.fitur.pesanan.layar.LayarPerubahanOrder
 import id.desainajadulu.fitur.pesanan.layar.LayarUbahCatatan
 import id.desainajadulu.internal.AplikasiDadTim
 import id.desainajadulu.internal.R
@@ -116,6 +117,7 @@ fun NavGraphBuilder.grafPesanan(
                     } else {
                         null
                     },
+                    onPerubahanOrder = { if (entri.masihAktif()) pengendali.navigate(Rute.perubahanOrder(id)) },
                     muatUlang = muatUlang,
                     onMuatUlangDiproses = { penyimpan[KUNCI_MUAT_ULANG] = false },
                     repositori = repositoriPesanan(peran)
@@ -124,6 +126,7 @@ fun NavGraphBuilder.grafPesanan(
         }
         layarUbahCatatan(pengendali)
         layarPembatalan(pengendali, peran, tampilkanPesan)
+        layarPerubahanOrder(pengendali, peran, tampilkanPesan)
         layarPembayaranPesanan(pengendali, peran, tampilkanPesan)
     }
 }
@@ -143,6 +146,32 @@ private fun NavGraphBuilder.layarPembatalan(
         val repositori = remember(pabrik) { pabrik?.pembatalanPesanan() }
         DijagaPeran(peran in PERAN_BATALKAN_PESANAN, R.string.akses_batal_pesanan, judul = R.string.menu_pesanan) {
             LayarPembatalanPesanan(
+                idPesanan = entri.arguments?.getString(Rute.ARG_ID_PESANAN).orEmpty(),
+                onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
+                onBerubah = { induk?.set(KUNCI_MUAT_ULANG, true) },
+                onPesan = { teks, berhasil -> tampilkanPesan(VisualSnackbarDad(teks, berhasil = berhasil)) },
+                onAdaPerubahan = { entri.savedStateHandle[KUNCI_ADA_PERUBAHAN] = it },
+                repositori = repositori
+            )
+        }
+    }
+}
+
+/**
+ * Perubahan order (TASK-043b-2, N67). Dibuka semua peran yang boleh melihat pesanan: desainer dan kepala produksi
+ * menilai dampak, Owner/Manager/Admin mencatat dan meneruskan. Tombolnya ditentukan server per peran.
+ */
+private fun NavGraphBuilder.layarPerubahanOrder(
+    pengendali: NavHostController,
+    peran: PeranInternal?,
+    tampilkanPesan: (VisualSnackbarDad) -> Unit
+) {
+    composable(Rute.PERUBAHAN_ORDER) { entri ->
+        val induk = remember(entri) { pengendali.previousBackStackEntry?.savedStateHandle }
+        val pabrik = (LocalContext.current.applicationContext as? AplikasiDadTim)?.pabrikRepositori
+        val repositori = remember(pabrik) { pabrik?.perubahanOrder() }
+        DijagaPeran(peran in PERAN_LIHAT_PESANAN, R.string.akses_pesanan, judul = R.string.menu_pesanan) {
+            LayarPerubahanOrder(
                 idPesanan = entri.arguments?.getString(Rute.ARG_ID_PESANAN).orEmpty(),
                 onKeluar = { if (entri.masihAktif()) pengendali.popBackStack() },
                 onBerubah = { induk?.set(KUNCI_MUAT_ULANG, true) },
