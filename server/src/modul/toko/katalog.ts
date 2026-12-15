@@ -92,3 +92,10 @@ export function tulisSaringanKatalog(s: SaringanKatalog): string {
   const teks = q.toString();
   return teks === "" ? "" : `?${teks}`;
 }
+
+/** Hanya gunakan produk yang sudah lolos penyaringan katalog pelanggan. */
+export function produkTerkait(aktif: ProdukToko, daftar: readonly ProdukToko[]): ProdukToko[] {
+  return daftar.filter((p) =>
+    p.kode !== aktif.kode && p.demo === aktif.demo && p.kategoriKode === aktif.kategoriKode,
+  ).slice(0, 4);
+}

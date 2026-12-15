@@ -1,3 +1,4 @@
+import { situs } from "@/app/layanan/data";
 import { penawaran } from "@/modul/toko/publik";
 import Link from "next/link";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
@@ -11,7 +12,10 @@ import { bacaKatalogToko } from "../_data/repositori-toko";
 import { GridProduk } from "../_komponen/KartuProduk";
 import gaya from "../toko.module.css";
 
-export const metadata = { title: "Katalog" };
+export const metadata = {
+  title: "Katalog",
+  alternates: { canonical: situs + "toko/katalog" },
+};
 
 type PropsHalaman = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

@@ -1,3 +1,4 @@
+import { situs } from "@/app/layanan/data";
 import { penawaran, tokoPublik } from "@/modul/toko/publik";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -8,7 +9,10 @@ import { GridProduk } from "./_komponen/KartuProduk";
 import { BelumDiatur, ikonKategori } from "./_komponen/Umum";
 import gaya from "./toko.module.css";
 
-export const metadata = { title: "Beranda" };
+export const metadata = {
+  title: "Toko",
+  alternates: { canonical: situs + "toko" },
+};
 
 function tautanWhatsApp(nomor: string): string {
   return `https://wa.me/${nomor.replace(/^0/, "62")}`;

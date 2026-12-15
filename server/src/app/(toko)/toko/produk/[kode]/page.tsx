@@ -8,13 +8,15 @@ import { Ikon } from "@/komponen/ikon";
 import { bacaKatalogToko, cariProdukToko } from "../../_data/repositori-toko";
 import { TombolFavorit } from "../../_komponen/TombolFavorit";
 import { HargaProduk, Ilustrasi, LencanaDemo, namaKategori } from "../../_komponen/Umum";
+import { GridProduk } from "../../_komponen/KartuProduk";
+import { produkTerkait } from "@/modul/toko/katalog";
 import { PemilihProduk } from "./PemilihProduk";
 import gaya from "../../toko.module.css";
 
 type PropsHalaman = { params: Promise<{ kode: string }> };
 
 export async function generateMetadata({ params }: PropsHalaman): Promise<Metadata> {
-  const produk = await cariProdukToko(decodeURIComponent((await params).kode));
+  const produk = await cariProdukToko((await params).kode);
   if (produk && !produk.demo)
     return {
       title: produk.nama,
@@ -26,9 +28,10 @@ export async function generateMetadata({ params }: PropsHalaman): Promise<Metada
 
 /** Detail produk atau layanan (TASK-130). Estimasi dan kebutuhan berkas hanya tampil bila diatur admin. */
 async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
-  const kode = decodeURIComponent((await params).kode);
-  const [produk, { kategori }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
+  const kode = (await params).kode;
+  const [produk, { kategori, produk: daftar }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
   if (produk === undefined) notFound();
+  const terkait = produkTerkait(produk, daftar);
   return (
     <>
       {!produk.demo && (
@@ -83,6 +86,12 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
           <PemilihProduk produk={produk} />
         </div>
       </div>
+      {terkait.length > 0 && (
+        <section>
+          <h2 className={gaya.judulBagian}>Pilihan lain dalam kategori ini</h2>
+          <GridProduk produk={terkait} label="Produk terkait" />
+        </section>
+      )}
     </>
   );
 }
