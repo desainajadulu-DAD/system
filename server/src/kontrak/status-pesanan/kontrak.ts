@@ -12,6 +12,10 @@ import contohLacakTidakDitemukan from "./contoh/lacak-tidak-ditemukan.json";
 import contohProyekMenungguDp from "./contoh/status-proyek-menunggu-dp.json";
 import contohSelesai from "./contoh/status-selesai.json";
 import contohTidakDitemukan from "./contoh/status-tidak-ditemukan.json";
+import contohTautanAksesDitolak from "./contoh/tautan-status-akses-ditolak.json";
+import contohTautanBaru from "./contoh/tautan-status-baru-berhasil.json";
+import contohTautanBerhasil from "./contoh/tautan-status-berhasil.json";
+import contohTautanKosong from "./contoh/tautan-status-kosong.json";
 
 /**
  * Kontrak tautan status pelanggan untuk **semua** pesanan DAD: Jalur Cetak, Jalur Proyek, pesanan
@@ -25,6 +29,8 @@ import contohTidakDitemukan from "./contoh/status-tidak-ditemukan.json";
  * - Tidak menampilkan alamat lengkap, nomor WhatsApp pelanggan, atau data sensitif lain (TTS-03).
  * - Pembayaran hanya menampilkan dana yang **sudah terverifikasi** staf; bukti yang belum dicocokkan
  *   tidak pernah tampil sebagai lunas.
+ * - Tautan dibuat, dicabut, dan dibuat ulang oleh staf berhak kelola pesanan (TTS-01). Tautan aktif dibaca ulang
+ *   dari salinan terenkripsi; tanpa kunci server, `url` kosong dan staf membuat tautan baru (keputusan N73).
  */
 
 const skemaKodeTautan = z.string().regex(/^[A-Za-z0-9_-]{22,64}$/, "Kode tautan tidak valid.");
@@ -74,13 +80,15 @@ export const skemaStatusPublik = z
       })
       .strict()
       .refine((b) => b.sisaRp === b.totalRp - b.terverifikasiRp, { error: "Sisa harus total dikurangi dana terverifikasi." }),
+    /** `null` bila cara serah terima belum diatur tim (data serah terima diisi di TASK-054). */
     serahTerima: z
       .object({
         cara: z.enum(["AMBIL_DI_TEMPAT", "KIRIM", "PASANG"]),
         jadwal: skemaWaktu.nullable(),
         resi: z.string().min(1).nullable(),
       })
-      .strict(),
+      .strict()
+      .nullable(),
     kontak: z.object({ whatsapp: skemaNomorWhatsApp.nullable(), tautanPeta: z.url().nullable() }).strict(),
   })
   .strict()
@@ -132,11 +140,52 @@ export const endpointLacakPesanan = {
   ],
 } as const satisfies KontrakEndpoint;
 
+const skemaTautanStatus = z
+  .object({
+    /** `null` bila salinan kode tidak bisa dibuka (kunci tautan tidak diatur); buat tautan baru untuk menyalin lagi. */
+    url: z.url().nullable(),
+    dibuatPada: skemaWaktu,
+  })
+  .strict();
+
+/** Hanya untuk peran berhak kelola pesanan: tautan status menampilkan angka uang pesanan. */
+const skemaResponsTautanStatus = z.object({ tautanStatus: skemaTautanStatus.nullable() }).strict();
+
+const skemaResponsTautanStatusBaru = z.object({ tautanStatus: skemaTautanStatus.extend({ url: z.url() }) }).strict();
+
+export const endpointTautanStatus = {
+  id: "tautanStatusPesanan",
+  metode: "GET",
+  jalur: "/api/v1/pesanan/{id}/tautan-status",
+  ringkasan: "Tautan status aktif sebuah pesanan untuk dikirim ulang ke pelanggan",
+  respons: { status: 200, deskripsi: "Tautan status aktif, atau kosong bila belum dibuat", skema: skemaResponsTautanStatus },
+  galat: ["AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  contoh: [
+    { nama: "berhasil", jenis: "berhasil", berkas: "tautan-status-berhasil.json", data: contohTautanBerhasil },
+    { nama: "kosong", jenis: "berhasil", berkas: "tautan-status-kosong.json", data: contohTautanKosong },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsTautanStatus>;
+
+export const endpointTautanStatusBaru = {
+  id: "tautanStatusBaru",
+  metode: "POST",
+  jalur: "/api/v1/pesanan/{id}/tautan-status",
+  ringkasan: "Buat tautan status baru untuk pelanggan; tautan status lama pesanan ini dicabut",
+  respons: { status: 201, deskripsi: "Tautan status baru untuk dikirim lewat WhatsApp", skema: skemaResponsTautanStatusBaru },
+  galat: ["AKSES_DITOLAK", "TIDAK_DITEMUKAN"],
+  contoh: [
+    { nama: "berhasil", jenis: "berhasil", berkas: "tautan-status-baru-berhasil.json", data: contohTautanBaru },
+    { nama: "akses-ditolak", jenis: "galat", berkas: "tautan-status-akses-ditolak.json", data: contohTautanAksesDitolak },
+  ],
+} as const satisfies KontrakEndpoint<typeof skemaResponsTautanStatusBaru>;
+
 export const kontrakStatusPesanan: KontrakModul = {
   modul: "status-pesanan",
-  endpoint: [endpointStatusPesanan, endpointLacakPesanan],
+  endpoint: [endpointStatusPesanan, endpointLacakPesanan, endpointTautanStatus, endpointTautanStatusBaru],
 };
 
 export type StatusPublik = z.infer<typeof skemaStatusPublik>;
 export type JalurPesanan = z.infer<typeof skemaJalurPesanan>;
 export type PermintaanLacak = z.infer<typeof skemaPermintaanLacak>;
+export type TautanStatus = z.infer<typeof skemaTautanStatus>;
+export type ResponsTautanStatus = z.infer<typeof skemaResponsTautanStatus>;

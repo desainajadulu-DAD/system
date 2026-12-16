@@ -57,8 +57,8 @@ export function dekripsiKode(kunci: Buffer, data: Buffer): string | null {
   }
 }
 
-/** Alamat situs publik untuk tautan pelanggan: `/p/` penawaran, `/u/` unggah berkas (TASK-050). */
-export function alamatTautan(kode: string, awalan: "p" | "u" | "d" = "p"): string {
+/** Alamat situs publik untuk tautan pelanggan: `/p/` penawaran, `/u/` unggah berkas (TASK-050), `/d/` desain, `/s/` status (TASK-058). */
+export function alamatTautan(kode: string, awalan: "p" | "u" | "d" | "s" = "p"): string {
   const dasar = (process.env.ALAMAT_SITUS_PUBLIK ?? "https://desainajadulu.com").replace(/\/+$/, "");
   return `${dasar}/${awalan}/${kode}`;
 }

@@ -864,7 +864,7 @@ export interface TabelTautanPelanggan extends KolomStandar {
   alasan_cabut: string | null;
 }
 
-export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS" | "DESAIN";
+export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS" | "DESAIN" | "STATUS";
 
 export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN" | "FOTO_QC";
 export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
