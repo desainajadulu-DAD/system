@@ -2,6 +2,7 @@ import type { Transaction } from "kysely";
 import type { Basisdata } from "@/db/skema";
 import type { StatusPesanan } from "@/komponen/status-pesanan";
 import type { KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
+import { pastikanPemeriksaanQc } from "@/modul/qc/terbit";
 import { pastikanPekerjaanDesain } from "@/modul/desain/terbit";
 import { statusGabungan, type JalurPekerjaan } from "./mesin-status";
 
@@ -42,6 +43,8 @@ export async function pindahkanPekerjaan(trx: Trx, m: PindahPekerjaan): Promise<
     .values({ pesanan_id: p.id, pekerjaan_id: target.id, dari_status: target.status, ke_status: tujuan, tindakan: m.kode, catatan: m.catatan, oleh: pelakuId, pada: sekarang })
     .execute();
   if (tujuan === "PROSES_DESAIN" && pelakuId !== null) await pastikanPekerjaanDesain(trx, { pekerjaanId: target.id, pelakuId, sekarang });
+  // Masuk QC dari produksi atau perbaikan: pemeriksaan QC dibuat atau putarannya naik (TASK-053, N72).
+  if (tujuan === "QC" && pelakuId !== null) await pastikanPemeriksaanQc(trx, { pekerjaanId: target.id, pelakuId, sekarang });
   const statusBaru = statusGabungan(m.semua.map((k) => (k.id === target.id ? tujuan : (k.status as StatusPesanan))));
   await trx
     .updateTable("pesanan")
