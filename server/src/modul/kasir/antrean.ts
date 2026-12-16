@@ -194,7 +194,10 @@ async function rakit(db: Db, daftar: BarisPesanan[], bolehLihatWhatsApp: boolean
 
 function urutkan(daftar: PesananAntrean[]): PesananAntrean[] {
   return [...daftar].sort(
-    (a, b) => URUTAN_TAHAP.indexOf(a.tahap) - URUTAN_TAHAP.indexOf(b.tahap) || a.dibuatPada.localeCompare(b.dibuatPada),
+    (a, b) => URUTAN_TAHAP.indexOf(a.tahap) - URUTAN_TAHAP.indexOf(b.tahap) ||
+      a.dibuatPada.localeCompare(b.dibuatPada) ||
+      // Waktu dibuat beresolusi detik; nomor pesanan berurutan memecah seri.
+      a.nomor.localeCompare(b.nomor),
   );
 }
 
