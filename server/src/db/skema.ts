@@ -866,7 +866,7 @@ export interface TabelTautanPelanggan extends KolomStandar {
 
 export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS" | "DESAIN" | "STATUS";
 
-export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN" | "FOTO_QC";
+export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN" | "FOTO_QC" | "FOTO_SERAH_TERIMA" | "TANDA_TANGAN";
 export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
 
 /** Berkas tersimpan (migrasi 0038, TASK-050); append-only, isi berkas di penyimpanan berkas. */
@@ -1200,6 +1200,86 @@ export interface TabelFotoQc {
   pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+export type StatusSerahTerimaDb = "MENUNGGU" | "SEBAGIAN" | "SELESAI";
+export type CaraSerahTerimaDb = "AMBIL_DI_TOKO" | "EKSPEDISI" | "INSTALASI";
+export type JenisFotoSerahTerimaDb = "BARANG" | "SEBELUM" | "SESUDAH";
+
+/** Satu serah terima per pekerjaan yang lulus QC (migrasi 0044; SRT-01 sampai SRT-05). */
+export interface TabelSerahTerima {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  pekerjaan_id: SekaliTulis<string>;
+  spk_id: SekaliTulis<string>;
+  jalur: SekaliTulis<JalurPekerjaanDb>;
+  status: ColumnType<StatusSerahTerimaDb, StatusSerahTerimaDb | undefined, StatusSerahTerimaDb>;
+  penanggung_jawab_id: string;
+  jadwal_instalasi: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: SekaliTulis<string>;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
+}
+
+/** Satu kali penyerahan barang; append-only. */
+export interface TabelPenyerahan {
+  id: Generated<string>;
+  serah_terima_id: SekaliTulis<string>;
+  cara: SekaliTulis<CaraSerahTerimaDb>;
+  nomor_resi: SekaliTulis<string | null>;
+  kurir: SekaliTulis<string | null>;
+  kondisi: SekaliTulis<"BAIK" | "ADA_CATATAN">;
+  catatan_kondisi: SekaliTulis<string | null>;
+  nama_penerima: SekaliTulis<string>;
+  tanda_tangan_berkas_id: SekaliTulis<string>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Jumlah per item pesanan pada satu penyerahan; append-only. */
+export interface TabelItemSerahTerima {
+  id: Generated<string>;
+  penyerahan_id: SekaliTulis<string>;
+  item_pesanan_id: SekaliTulis<string>;
+  jumlah: SekaliTulis<number>;
+}
+
+/** Foto barang, sebelum, atau sesudah instalasi; `penyerahan_id` diisi sekali saat dipakai. */
+export interface TabelFotoSerahTerima {
+  id: Generated<string>;
+  serah_terima_id: SekaliTulis<string>;
+  berkas_id: SekaliTulis<string>;
+  jenis: SekaliTulis<JenisFotoSerahTerimaDb>;
+  penyerahan_id: ColumnType<string | null, string | null | undefined, string>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Salinan lokasi dan jadwal saat instalasi dicatat; append-only. `NUMERIC` dibaca sebagai teks. */
+export interface TabelLogInstalasi {
+  id: Generated<string>;
+  penyerahan_id: SekaliTulis<string>;
+  alamat: SekaliTulis<string | null>;
+  lintang: SekaliTulis<string | null, number | null>;
+  bujur: SekaliTulis<string | null, number | null>;
+  jadwal: SekaliTulis<Date | null, Date | string | null>;
+  jumlah_foto_sebelum: SekaliTulis<number>;
+  jumlah_foto_sesudah: SekaliTulis<number>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Garansi mulai hari serah terima; `berakhir` kosong selama lama garansi belum diatur. Append-only. */
+export interface TabelGaransi {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  penyerahan_id: SekaliTulis<string>;
+  ketentuan: SekaliTulis<string>;
+  mulai: SekaliTulis<Date, string>;
+  berakhir: SekaliTulis<Date | null, string | null | undefined>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
   versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
@@ -1276,6 +1356,12 @@ export interface Basisdata {
   butir_qc: TabelButirQc;
   hasil_qc: TabelHasilQc;
   foto_qc: TabelFotoQc;
+  serah_terima: TabelSerahTerima;
+  penyerahan: TabelPenyerahan;
+  item_serah_terima: TabelItemSerahTerima;
+  foto_serah_terima: TabelFotoSerahTerima;
+  log_instalasi: TabelLogInstalasi;
+  garansi: TabelGaransi;
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;

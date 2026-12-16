@@ -25,6 +25,8 @@ export interface PenawaranUji {
   status?: "TERKIRIM" | "DISETUJUI" | "DITOLAK";
   /** Jatah revisi gratis versi penawaran; kosong bila tidak diisi. */
   jatahRevisi?: number | null;
+  /** Teks garansi versi penawaran (teks uji, bukan ketentuan DAD); kosong bila tidak diisi. */
+  garansi?: string | null;
 }
 
 let urut = 0;
@@ -68,8 +70,8 @@ async function tulisPenawaranUji(
   const totalRp = subtotalRp - diskonRp;
   const diskon = diskonRp > 0 ? { jenis: "NOMINAL", rp: diskonRp, alasan: "Diskon uji" } : { jenis: null, rp: null, alasan: null };
   const { rows: vr } = await sql<{ id: string }>`
-    INSERT INTO versi_penawaran (penawaran_id, nomor_versi, subtotal_rp, diskon_jenis, diskon_rp, diskon_alasan, total_rp, berlaku_sampai, jatah_revisi, dibuat_oleh)
-    VALUES (${penawaranId}, 1, ${subtotalRp}, ${diskon.jenis}, ${diskon.rp}, ${diskon.alasan}, ${totalRp}, '2099-12-31', ${isi.jatahRevisi ?? null}, ${pembuatId})
+    INSERT INTO versi_penawaran (penawaran_id, nomor_versi, subtotal_rp, diskon_jenis, diskon_rp, diskon_alasan, total_rp, berlaku_sampai, jatah_revisi, garansi, dibuat_oleh)
+    VALUES (${penawaranId}, 1, ${subtotalRp}, ${diskon.jenis}, ${diskon.rp}, ${diskon.alasan}, ${totalRp}, '2099-12-31', ${isi.jatahRevisi ?? null}, ${isi.garansi ?? null}, ${pembuatId})
     RETURNING id`.execute(db);
   const versiId = vr[0].id;
   let urutan = 0;
@@ -122,4 +124,4 @@ export async function catatPembayaranUji(
 
 /** Tabel pesanan dua jalur untuk dikosongkan di tes (pemicu append-only tidak menolak TRUNCATE). */
 export const TABEL_PESANAN_UJI =
-  "foto_qc, hasil_qc, butir_qc, pemeriksaan_qc, keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan";
+  "garansi, log_instalasi, foto_serah_terima, item_serah_terima, penyerahan, serah_terima, foto_qc, hasil_qc, butir_qc, pemeriksaan_qc, keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan";
