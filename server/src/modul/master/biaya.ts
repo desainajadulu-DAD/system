@@ -10,7 +10,7 @@ export const skemaBiaya = z.strictObject({
     .array(
       z.strictObject({
         jenis: z.enum(jenisBiaya),
-        nama: z.string().trim().min(1).max(120),
+        nama: z.string().trim().min(1).max(183),
         satuan: z.string().trim().min(1).max(30),
         jumlahMili: z.int().positive(),
         tarifRp: z.int().nonnegative(),
