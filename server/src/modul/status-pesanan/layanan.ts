@@ -17,6 +17,7 @@ import { bacaKop } from "@/modul/dokumen/penawaran-pdf";
 import { danaPesanan, POLA_UUID, SYARAT_ITEM_BERLAKU } from "@/modul/pesanan/baca";
 import { alamatTautan, bacaKunciTautan, buatKodeTautan, dekripsiKode, enkripsiKode, hashKode, kodeValid } from "@/modul/tautan/kode";
 import type { KlienPelanggan } from "@/modul/tautan/penawaran";
+import { CARA_PUBLIK } from "@/modul/serah-terima/aturan";
 import { buatGalat, validasi } from "@/umum/galat";
 import { waktuWib } from "@/umum/waktu";
 import { akhiranCocok, PembatasLaju } from "./status-publik";
@@ -30,7 +31,7 @@ import { akhiranCocok, PembatasLaju } from "./status-publik";
  *   terakhir WhatsApp punya pembatas sendiri yang lebih ketat dan jawaban gagal yang selalu sama.
  * - Isi tanpa data sensitif (TTS-03): tanpa nama, alamat, atau nomor pelanggan. Uang hanya dari dana yang sudah
  *   diverifikasi staf; bukti yang belum dicocokkan hanya tampil sebagai "sedang dicocokkan".
- * - Data serah terima belum ada sebelum TASK-054, jadi `serahTerima` kosong ("dikabari tim saat siap").
+ * - `serahTerima` dari penyerahan terakhir (cara dan resi) atau jadwal instalasi; kosong bila belum ada (TASK-054, N74).
  */
 
 type Db = Kysely<Basisdata>;
@@ -104,6 +105,30 @@ export function nomorWhatsAppKanal(teks: string | null): string | null {
   return hasil.success ? hasil.data : null;
 }
 
+export interface BarisSerahPublik {
+  jadwal_instalasi: Date | null;
+  cara: "AMBIL_DI_TOKO" | "EKSPEDISI" | "INSTALASI" | null;
+  nomor_resi: string | null;
+  pada: Date | null;
+}
+
+/**
+ * Ringkasan serah terima untuk pelanggan: penyerahan terakhir (cara dan resi, jadwal bila instalasi), atau jadwal
+ * instalasi yang sudah ditetapkan bila belum ada penyerahan. Tanpa nama penerima, alamat, atau tanda tangan (TTS-03).
+ */
+export function ringkasSerahTerima(baris: readonly BarisSerahPublik[]): StatusPublik["serahTerima"] {
+  const terakhir = baris
+    .filter((b): b is BarisSerahPublik & { cara: NonNullable<BarisSerahPublik["cara"]>; pada: Date } => b.cara !== null && b.pada !== null)
+    .sort((a, b) => b.pada.getTime() - a.pada.getTime())
+    .at(0);
+  if (terakhir !== undefined) {
+    const jadwal = terakhir.cara === "INSTALASI" && terakhir.jadwal_instalasi !== null ? waktuWib(terakhir.jadwal_instalasi) : null;
+    return { cara: CARA_PUBLIK[terakhir.cara], jadwal, resi: terakhir.nomor_resi };
+  }
+  const terjadwal = baris.find((b) => b.jadwal_instalasi !== null);
+  return terjadwal?.jadwal_instalasi ? { cara: "PASANG", jadwal: waktuWib(terjadwal.jadwal_instalasi), resi: null } : null;
+}
+
 function tautanPetaKanal(teks: string | null): string | null {
   if (teks === null) return null;
   const hasil = z.url({ protocol: /^https?$/ }).safeParse(teks.trim());
@@ -126,7 +151,7 @@ export async function susunStatusPublik(db: Db, pesananId: string, kode: string,
   const p = await bacaKepala(db, pesananId);
   if (p === undefined) throw buatGalat("TIDAK_DITEMUKAN", PESAN_TIDAK_DITEMUKAN);
   const totalRp = Number(p.total_rp);
-  const [pekerjaan, item, riwayat, desain, foto, dana, kop] = await Promise.all([
+  const [pekerjaan, item, riwayat, desain, foto, dana, kop, serah] = await Promise.all([
     db.selectFrom("pekerjaan").select(["id", "jalur", "status"]).where("pesanan_id", "=", p.id).execute(),
     db
       .selectFrom("item_pesanan as i")
@@ -167,6 +192,12 @@ export async function susunStatusPublik(db: Db, pesananId: string, kode: string,
       .execute(),
     danaPesanan(db, p.id, totalRp, Number(p.dp_syarat_rp ?? 0)),
     bacaKop(db, sekarang),
+    db
+      .selectFrom("serah_terima as st")
+      .leftJoin("penyerahan as y", "y.serah_terima_id", "st.id")
+      .select(["st.jadwal_instalasi", "y.cara", "y.nomor_resi", "y.pada"])
+      .where("st.pesanan_id", "=", p.id)
+      .execute(),
   ]);
   const status = p.status as StatusPesanan;
   const kerja = new Map(pekerjaan.map((k) => [k.id, k]));
@@ -209,7 +240,7 @@ export async function susunStatusPublik(db: Db, pesananId: string, kode: string,
       sisaRp: dana.sisaRp,
       menungguVerifikasi: dana.menungguVerifikasiRp > 0,
     },
-    serahTerima: null,
+    serahTerima: ringkasSerahTerima(serah),
     kontak: { whatsapp: nomorWhatsAppKanal(kop.whatsapp), tautanPeta: tautanPetaKanal(kop.tautanMaps) },
   };
 }

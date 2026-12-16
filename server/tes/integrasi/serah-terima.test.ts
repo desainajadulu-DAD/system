@@ -20,6 +20,7 @@ import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
 import { aturPenyimpananBerkas, PenyimpananDiskLokal } from "@/modul/berkas/penyimpanan";
 import { verifikasiPembayaran } from "@/modul/keuangan/pembayaran/verifikasi";
+import { susunStatusPublik } from "@/modul/status-pesanan/layanan";
 import { detailSpk } from "@/modul/produksi/baca";
 import { perbaruiTahapSpk } from "@/modul/produksi/simpan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
@@ -331,6 +332,17 @@ describe("penyerahan bertahap, ekspedisi, foto, tanda tangan (SRT-02, SRT-04)", 
     await galat(await serah("ADMIN", s, { cara: "INSTALASI", fotoId: [randomUUID()] }), 400, "VALIDASI_GAGAL");
     await galat(await foto("ADMIN", serahId, "SESUDAH"), 400, "VALIDASI_GAGAL");
     await galat(await foto("ADMIN", serahId, "LAIN"), 400, "VALIDASI_GAGAL");
+  });
+});
+
+describe("tautan status pelanggan (TTS, TASK-058)", () => {
+  it("serah terima kosong sebelum diserahkan, lalu cara kirim dan resi tanpa nama penerima", async () => {
+    const { serahId, pesananId } = await sampaiSerah(CETAK);
+    expect((await susunStatusPublik(db, pesananId, "kode-uji")).serahTerima).toBeNull();
+    await serahOk("ADMIN", await detail("ADMIN", serahId), { cara: "EKSPEDISI" });
+    const status = await susunStatusPublik(db, pesananId, "kode-uji");
+    expect(status.serahTerima).toEqual({ cara: "KIRIM", jadwal: null, resi: "JNE1234567" });
+    expect(JSON.stringify(status)).not.toContain("Budi Penerima");
   });
 });
 

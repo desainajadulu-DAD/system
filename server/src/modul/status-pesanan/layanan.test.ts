@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { nomorWhatsAppKanal, rapikanRiwayat, ringkasDesain } from "./layanan";
+import { waktuWib } from "@/umum/waktu";
+import { nomorWhatsAppKanal, rapikanRiwayat, ringkasDesain, ringkasSerahTerima } from "./layanan";
 
 const t = (jam: number): Date => new Date(Date.UTC(2026, 11, 15, jam));
 
@@ -52,5 +53,24 @@ describe("nomorWhatsAppKanal", () => {
     expect(nomorWhatsAppKanal(null)).toBeNull();
     expect(nomorWhatsAppKanal("Belum ada")).toBeNull();
     expect(nomorWhatsAppKanal("021 1234")).toBeNull();
+  });
+});
+
+describe("ringkasSerahTerima (TASK-054)", () => {
+  it("kosong bila belum ada penyerahan maupun jadwal instalasi", () => {
+    expect(ringkasSerahTerima([])).toBeNull();
+    expect(ringkasSerahTerima([{ jadwal_instalasi: null, cara: null, nomor_resi: null, pada: null }])).toBeNull();
+  });
+
+  it("jadwal instalasi tampil sebelum ada penyerahan", () => {
+    expect(ringkasSerahTerima([{ jadwal_instalasi: t(3), cara: null, nomor_resi: null, pada: null }])).toEqual({ cara: "PASANG", jadwal: waktuWib(t(3)), resi: null });
+  });
+
+  it("penyerahan terakhir menang: ekspedisi membawa resi", () => {
+    const hasil = ringkasSerahTerima([
+      { jadwal_instalasi: null, cara: "AMBIL_DI_TOKO", nomor_resi: null, pada: t(1) },
+      { jadwal_instalasi: null, cara: "EKSPEDISI", nomor_resi: "JNE123", pada: t(2) },
+    ]);
+    expect(hasil).toEqual({ cara: "KIRIM", jadwal: null, resi: "JNE123" });
   });
 });
