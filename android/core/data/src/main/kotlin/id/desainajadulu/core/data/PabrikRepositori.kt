@@ -1,5 +1,9 @@
 package id.desainajadulu.core.data
 
+import id.desainajadulu.core.data.absensi.AbsensiRepository
+import id.desainajadulu.core.data.absensi.ApiAbsensiRepository
+import id.desainajadulu.core.data.absensi.FakeAbsensiRepository
+import id.desainajadulu.core.data.absensi.LayananAbsensiApi
 import id.desainajadulu.core.data.akses.AksesRepository
 import id.desainajadulu.core.data.akses.ApiAksesRepository
 import id.desainajadulu.core.data.akses.FakeAksesRepository
@@ -246,6 +250,17 @@ class PabrikRepositori(
             spkContoh.getOrPut(peran) { FakeSpkRepository(pembacaContoh, peran) }
         }
         SumberData.API -> spkApi
+    }
+
+    private val absensiContoh: AbsensiRepository by lazy { FakeAbsensiRepository(pembacaContoh) }
+    private val absensiApi: AbsensiRepository by lazy {
+        ApiAbsensiRepository(retrofit.create(LayananAbsensiApi::class.java))
+    }
+
+    /** Absensi milik sendiri dari HP (TASK-074; dipenuhi server di TASK-073). */
+    fun absensi(): AbsensiRepository = when (konfigurasi.sumber) {
+        SumberData.CONTOH -> absensiContoh
+        SumberData.API -> absensiApi
     }
 
     private val qcContoh = mutableMapOf<String?, QcRepository>()
