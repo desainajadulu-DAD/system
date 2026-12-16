@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# isi berkas unggahan pelanggan (TASK-050); tidak pernah di-commit
+/data/

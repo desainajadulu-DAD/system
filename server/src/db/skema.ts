@@ -853,13 +853,41 @@ export interface TabelTerminPenawaran {
 
 /** Tautan pelanggan berkode acak; disimpan hash dan salinan terenkripsi (migrasi 0030; TTS-01, TTS-06). */
 export interface TabelTautanPelanggan extends KolomStandar {
-  jenis: SekaliTulis<"PENAWARAN">;
-  penawaran_id: SekaliTulis<string | null>;
+  jenis: SekaliTulis<JenisTautanPelangganDb>;
+  penawaran_id: SekaliTulis<string | null, string | null | undefined>;
+  /** Pesanan tujuan tautan unggah berkas (migrasi 0038, TASK-050). */
+  pesanan_id: SekaliTulis<string | null, string | null | undefined>;
   kode_hash: SekaliTulis<Buffer>;
   kode_terenkripsi: SekaliTulis<Buffer | null>;
   dicabut_pada: Waktu | null;
   dicabut_oleh: string | null;
   alasan_cabut: string | null;
+}
+
+export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS";
+
+export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK";
+export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
+
+/** Berkas tersimpan (migrasi 0038, TASK-050); append-only, isi berkas di penyimpanan berkas. */
+export interface TabelBerkas {
+  id: Generated<string>;
+  jenis: JenisBerkasDb;
+  pesanan_id: string | null;
+  nama_asli: string;
+  tipe: TipeBerkasDb;
+  /** BIGINT dibaca driver `pg` sebagai teks. */
+  ukuran_byte: ColumnType<string, number, never>;
+  hash_sha256: Buffer;
+  kunci_simpan: string;
+  tautan_id: string | null;
+  alamat_ip: string | null;
+  perangkat: string | null;
+  dibuat_pada: WaktuBawaan;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: string | null;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
 }
 
 /** Keputusan pelanggan atas satu versi penawaran; append-only (migrasi 0030; TTS-04). */
@@ -945,6 +973,85 @@ export interface TabelAlokasiPembayaran {
   dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
 }
 
+// ---------------------------------------------------------------------------------------------
+// SPK dan antrean produksi (migrasi 0040; TASK-052)
+// ---------------------------------------------------------------------------------------------
+
+export type StatusSpkDb = "SIAP_DIKERJAKAN" | "DIKERJAKAN" | "TERTAHAN" | "SELESAI";
+export type StatusTahapSpkDb = "BELUM" | "DIKERJAKAN" | "SELESAI";
+export type JenisLogProduksiDb = "TAHAP_MULAI" | "TAHAP_SELESAI" | "KENDALA" | "KLARIFIKASI" | "JAWABAN";
+export interface ButirSpesifikasiSpk {
+  label: string;
+  nilai: string;
+}
+export interface LokasiSpk {
+  alamat: string;
+  lintang: number | null;
+  bujur: number | null;
+}
+
+/** SPK satu per pekerjaan; salinan saat terbit terkunci trigger `spk_jaga`. */
+export interface TabelSpk {
+  id: Generated<string>;
+  nomor: SekaliTulis<string>;
+  pesanan_id: SekaliTulis<string>;
+  pekerjaan_id: SekaliTulis<string>;
+  jalur: SekaliTulis<JalurPekerjaanDb>;
+  status: ColumnType<StatusSpkDb, StatusSpkDb | undefined, StatusSpkDb>;
+  status_sebelum_tertahan: ColumnType<"SIAP_DIKERJAKAN" | "DIKERJAKAN" | null, never, "SIAP_DIKERJAKAN" | "DIKERJAKAN" | null>;
+  spesifikasi: SekaliTulis<ButirSpesifikasiSpk[], string>;
+  catatan: SekaliTulis<string | null, string | null | undefined>;
+  /** Dibaca sebagai teks `YYYY-MM-DD`. */
+  tenggat: SekaliTulis<string | null, string | null | undefined>;
+  lokasi: SekaliTulis<LokasiSpk | null, string | null | undefined>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: SekaliTulis<string>;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
+}
+
+export interface TabelPenanggungJawabSpk {
+  spk_id: SekaliTulis<string>;
+  pengguna_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string>;
+}
+
+export interface TabelTahapSpk {
+  id: Generated<string>;
+  spk_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  nama: SekaliTulis<string>;
+  status: ColumnType<StatusTahapSpkDb, StatusTahapSpkDb | undefined, StatusTahapSpkDb>;
+  mulai_pada: WaktuNull;
+  selesai_pada: WaktuNull;
+  oleh: string | null;
+}
+
+/** Catatan produksi append-only (migrasi 0040). */
+export interface TabelLogProduksi {
+  id: Generated<string>;
+  spk_id: SekaliTulis<string>;
+  jenis: SekaliTulis<JenisLogProduksiDb>;
+  tahap_id: SekaliTulis<string | null, string | null | undefined>;
+  catatan: SekaliTulis<string | null, string | null | undefined>;
+  merujuk_id: SekaliTulis<string | null, string | null | undefined>;
+  oleh: SekaliTulis<string>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
+/** Foto progres append-only; isinya di `berkas` jenis `FOTO_PROGRES_SPK`. */
+export interface TabelFotoProgres {
+  id: Generated<string>;
+  spk_id: SekaliTulis<string>;
+  berkas_id: SekaliTulis<string>;
+  tahap_id: SekaliTulis<string | null, string | null | undefined>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string>;
+}
+
 export interface Basisdata {
   referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
   versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
@@ -1005,6 +1112,12 @@ export interface Basisdata {
   biaya_penawaran: TabelBiayaPenawaran;
   termin_penawaran: TabelTerminPenawaran;
   tautan_pelanggan: TabelTautanPelanggan;
+  berkas: TabelBerkas;
+  spk: TabelSpk;
+  penanggung_jawab_spk: TabelPenanggungJawabSpk;
+  tahap_spk: TabelTahapSpk;
+  log_produksi: TabelLogProduksi;
+  foto_progres: TabelFotoProgres;
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;

@@ -14,7 +14,9 @@ import { denganIdempotensi } from "@/modul/idempotensi/layanan";
 import { ambilNomorDokumen } from "@/modul/kasir/nomor-dokumen";
 import { buatGalat, validasi } from "@/umum/galat";
 import { bacaDetailPesanan, bacaHak, danaPesanan, namaJalur, POLA_UUID, pesananTidakDitemukan, type PelakuPesanan } from "./baca";
-import { ATURAN_TINDAKAN, bolehPeran, butuhDp, statusGabungan, type JalurPekerjaan } from "./mesin-status";
+import { terbitkanSpk } from "@/modul/produksi/terbit";
+import { ATURAN_TINDAKAN, bolehPeran, butuhDp, type JalurPekerjaan } from "./mesin-status";
+import { pindahkanPekerjaan, type BarisPekerjaan } from "./pindah-pekerjaan";
 
 /**
  * Tulis pesanan dua jalur (TASK-034; PSN-01 sampai PSN-04).
@@ -214,7 +216,6 @@ async function kunciPesanan(trx: Trx, id: string, versiData: number) {
   return p;
 }
 
-type BarisPekerjaan = { id: string; jalur: JalurPekerjaan; status: string };
 
 /** Pekerjaan yang dipindahkan: pilihan pelaku, atau satu-satunya pekerjaan pesanan satu jalur. */
 function pilihPekerjaan(semua: readonly BarisPekerjaan[], pekerjaanId: string | null): BarisPekerjaan {
@@ -255,28 +256,19 @@ export async function jalankanTindakanPesanan(
       const tujuan = aturan.tujuan(dana);
       if (butuhDp(tujuan) && !dana.dpTerverifikasi) throw buatGalat("DP_BELUM_TERVERIFIKASI");
 
-      await trx
-        .updateTable("pekerjaan")
-        .set((eb) => ({ status: tujuan, diubah_pada: sekarang, diubah_oleh: pelaku.id, versi: eb("versi", "+", 1) }))
-        .where("id", "=", target.id)
-        .execute();
       const catatan = aturan.butuhAlasan ? isi.alasan : null;
-      await trx
-        .insertInto("riwayat_status_pesanan")
-        .values({ pesanan_id: p.id, pekerjaan_id: target.id, dari_status: asal, ke_status: tujuan, tindakan: isi.kode, catatan, oleh: pelaku.id, pada: sekarang })
-        .execute();
-      const statusBaru = statusGabungan(semua.map((k) => (k.id === target.id ? tujuan : (k.status as StatusPesanan))));
-      await trx
-        .updateTable("pesanan")
-        .set((eb) => ({ status: statusBaru, diubah_pada: sekarang, diubah_oleh: pelaku.id, versi: eb("versi", "+", 1) }))
-        .where("id", "=", p.id)
-        .execute();
-      if (semua.length > 1 && statusBaru !== p.status) {
-        await trx
-          .insertInto("riwayat_status_pesanan")
-          .values({ pesanan_id: p.id, dari_status: p.status, ke_status: statusBaru, tindakan: isi.kode, oleh: pelaku.id, pada: sekarang })
-          .execute();
-      }
+      const statusBaru = await pindahkanPekerjaan(trx, {
+        pesanan: p,
+        semua,
+        target,
+        tujuan,
+        kode: isi.kode,
+        catatan,
+        pelakuId: pelaku.id,
+        sekarang,
+      });
+      // SPK terbit di transaksi yang sama dengan masuk produksi, yang sudah menuntut DP terverifikasi (SPK-01, U06).
+      if (isi.kode === "MULAI_PRODUKSI") await terbitkanSpk(trx, { pesananId: p.id, pekerjaanId: target.id, pelakuId: pelaku.id, sekarang, perangkat: opsi.perangkat ?? null });
       await catatAudit(trx, {
         pelakuId: pelaku.id,
         tindakan: "PESANAN_TINDAKAN",

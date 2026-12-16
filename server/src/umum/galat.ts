@@ -244,6 +244,10 @@ const KATALOG_GALAT = {
     status: 413,
     pesan: "Ukuran berkas melebihi batas unggahan.",
   },
+  UNGGAHAN_DITUTUP: {
+    status: 409,
+    pesan: "Tautan ini sudah tidak menerima berkas. Hubungi DAD lewat WhatsApp bila masih ada file yang perlu dikirim.",
+  },
 
   // Desain berversi, jatah revisi, dan cek siap cetak (DSN-02 sampai DSN-05, TASK-055).
   DESAIN_SUDAH_DIUBAH: {

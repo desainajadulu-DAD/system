@@ -64,6 +64,9 @@
       "name": "tautan-penawaran"
     },
     {
+      "name": "berkas"
+    },
+    {
       "name": "pesanan"
     },
     {
@@ -61152,6 +61155,1292 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/tautan/{kode}/unggah": {
+      "get": {
+        "operationId": "bacaUnggahPelanggan",
+        "summary": "Halaman unggah file asli pelanggan lewat tautan berkode acak (publik, dibatasi lajunya)",
+        "tags": [
+          "berkas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesanan, batas unggah, dan berkas yang sudah diterima",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "unggah": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "judul": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nomor",
+                            "judul"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "namaPelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "batas": {
+                          "type": "object",
+                          "properties": {
+                            "ukuranMaksimalByte": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "jumlahMaksimal": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "tipeDiizinkan": {
+                              "minItems": 1,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp",
+                                  "application/pdf"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "ukuranMaksimalByte",
+                            "jumlahMaksimal",
+                            "tipeDiizinkan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "berkas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "tipe": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp",
+                                  "application/pdf"
+                                ]
+                              },
+                              "ukuranByte": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "starts_with",
+                                "pattern": "^\\/api\\/v1\\/.*"
+                              },
+                              "diunggahPada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "sumber": {
+                                "type": "string",
+                                "enum": [
+                                  "PELANGGAN",
+                                  "STAF"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nama",
+                              "tipe",
+                              "ukuranByte",
+                              "url",
+                              "diunggahPada",
+                              "sumber"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "bolehUnggah": {
+                          "type": "boolean"
+                        },
+                        "alasanTidakBoleh": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "namaPelanggan",
+                        "batas",
+                        "berkas",
+                        "bolehUnggah",
+                        "alasanTidakBoleh"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "unggah"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "unggah": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0031 (DEMO)",
+                          "judul": "Spanduk dan stiker kemasan Kedai Kopi Sari (DEMO)"
+                        },
+                        "namaPelanggan": "Sari Wulandari (DEMO)",
+                        "batas": {
+                          "ukuranMaksimalByte": 20000000,
+                          "jumlahMaksimal": 5,
+                          "tipeDiizinkan": [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp",
+                            "application/pdf"
+                          ]
+                        },
+                        "berkas": [
+                          {
+                            "id": "brk-demo-0003",
+                            "nama": "stiker-kemasan-bulat.png",
+                            "tipe": "image/png",
+                            "ukuranByte": 2600000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0003.DEMO",
+                            "diunggahPada": "2026-12-15T07:20:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0002",
+                            "nama": "foto-produk-kopi.jpg",
+                            "tipe": "image/jpeg",
+                            "ukuranByte": 3100000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0002.DEMO",
+                            "diunggahPada": "2026-12-15T07:18:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0001",
+                            "nama": "spanduk-promo-lebaran.pdf",
+                            "tipe": "application/pdf",
+                            "ukuranByte": 8400000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0001.DEMO",
+                            "diunggahPada": "2026-12-15T07:15:00.000Z",
+                            "sumber": "PELANGGAN"
+                          }
+                        ],
+                        "bolehUnggah": true,
+                        "alasanTidakBoleh": null
+                      }
+                    }
+                  },
+                  "ditutup": {
+                    "value": {
+                      "unggah": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0031 (DEMO)",
+                          "judul": "Spanduk dan stiker kemasan Kedai Kopi Sari (DEMO)"
+                        },
+                        "namaPelanggan": "Sari Wulandari (DEMO)",
+                        "batas": {
+                          "ukuranMaksimalByte": 20000000,
+                          "jumlahMaksimal": 5,
+                          "tipeDiizinkan": [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp",
+                            "application/pdf"
+                          ]
+                        },
+                        "berkas": [
+                          {
+                            "id": "brk-demo-0003",
+                            "nama": "stiker-kemasan-bulat.png",
+                            "tipe": "image/png",
+                            "ukuranByte": 2600000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0003.DEMO",
+                            "diunggahPada": "2026-12-15T07:20:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0002",
+                            "nama": "foto-produk-kopi.jpg",
+                            "tipe": "image/jpeg",
+                            "ukuranByte": 3100000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0002.DEMO",
+                            "diunggahPada": "2026-12-15T07:18:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0001",
+                            "nama": "spanduk-promo-lebaran.pdf",
+                            "tipe": "application/pdf",
+                            "ukuranByte": 8400000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0001.DEMO",
+                            "diunggahPada": "2026-12-15T07:15:00.000Z",
+                            "sumber": "PELANGGAN"
+                          }
+                        ],
+                        "bolehUnggah": false,
+                        "alasanTidakBoleh": "Pesanan ini sudah selesai, jadi tautan tidak menerima file lagi."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-ditemukan": {
+                    "value": {
+                      "kode": "TIDAK_DITEMUKAN",
+                      "pesan": "Tautan unggah tidak ditemukan atau sudah diganti. Minta tautan baru lewat WhatsApp DAD."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "unggahBerkasPelanggan",
+        "summary": "Pelanggan mengunggah satu file asli lewat tautan",
+        "tags": [
+          "berkas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Halaman unggah dengan berkas baru",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "unggah": {
+                      "type": "object",
+                      "properties": {
+                        "pesanan": {
+                          "type": "object",
+                          "properties": {
+                            "nomor": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "judul": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "nomor",
+                            "judul"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "namaPelanggan": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "batas": {
+                          "type": "object",
+                          "properties": {
+                            "ukuranMaksimalByte": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "jumlahMaksimal": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "tipeDiizinkan": {
+                              "minItems": 1,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp",
+                                  "application/pdf"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "ukuranMaksimalByte",
+                            "jumlahMaksimal",
+                            "tipeDiizinkan"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "berkas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nama": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "tipe": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp",
+                                  "application/pdf"
+                                ]
+                              },
+                              "ukuranByte": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "starts_with",
+                                "pattern": "^\\/api\\/v1\\/.*"
+                              },
+                              "diunggahPada": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "sumber": {
+                                "type": "string",
+                                "enum": [
+                                  "PELANGGAN",
+                                  "STAF"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nama",
+                              "tipe",
+                              "ukuranByte",
+                              "url",
+                              "diunggahPada",
+                              "sumber"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "bolehUnggah": {
+                          "type": "boolean"
+                        },
+                        "alasanTidakBoleh": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "pesanan",
+                        "namaPelanggan",
+                        "batas",
+                        "berkas",
+                        "bolehUnggah",
+                        "alasanTidakBoleh"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "unggah"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "unggah": {
+                        "pesanan": {
+                          "nomor": "PSN-2026-0031 (DEMO)",
+                          "judul": "Spanduk dan stiker kemasan Kedai Kopi Sari (DEMO)"
+                        },
+                        "namaPelanggan": "Sari Wulandari (DEMO)",
+                        "batas": {
+                          "ukuranMaksimalByte": 20000000,
+                          "jumlahMaksimal": 5,
+                          "tipeDiizinkan": [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp",
+                            "application/pdf"
+                          ]
+                        },
+                        "berkas": [
+                          {
+                            "id": "brk-demo-0004",
+                            "nama": "logo-kedai.pdf",
+                            "tipe": "application/pdf",
+                            "ukuranByte": 4200000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0004.DEMO",
+                            "diunggahPada": "2026-12-15T07:25:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0003",
+                            "nama": "stiker-kemasan-bulat.png",
+                            "tipe": "image/png",
+                            "ukuranByte": 2600000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0003.DEMO",
+                            "diunggahPada": "2026-12-15T07:20:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0002",
+                            "nama": "foto-produk-kopi.jpg",
+                            "tipe": "image/jpeg",
+                            "ukuranByte": 3100000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0002.DEMO",
+                            "diunggahPada": "2026-12-15T07:18:00.000Z",
+                            "sumber": "PELANGGAN"
+                          },
+                          {
+                            "id": "brk-demo-0001",
+                            "nama": "spanduk-promo-lebaran.pdf",
+                            "tipe": "application/pdf",
+                            "ukuranByte": 8400000,
+                            "url": "/api/v1/berkas/unduh?t=brk-demo-0001.DEMO",
+                            "diunggahPada": "2026-12-15T07:15:00.000Z",
+                            "sumber": "PELANGGAN"
+                          }
+                        ],
+                        "bolehUnggah": true,
+                        "alasanTidakBoleh": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Galat: VALIDASI_GAGAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "VALIDASI_GAGAL"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: UNGGAHAN_DITUTUP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "UNGGAHAN_DITUTUP"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "penuh": {
+                    "value": {
+                      "kode": "UNGGAHAN_DITUTUP",
+                      "pesan": "Sudah 5 file diterima, batas untuk satu pesanan. Hubungi DAD lewat WhatsApp bila masih ada file yang perlu dikirim."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Galat: BERKAS_TERLALU_BESAR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "BERKAS_TERLALU_BESAR"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "terlalu-besar": {
+                    "value": {
+                      "kode": "BERKAS_TERLALU_BESAR",
+                      "pesan": "spanduk-besar.pdf: berkas terlalu besar (maksimal 20 MB)."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Galat: BERKAS_TIDAK_DIDUKUNG",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "BERKAS_TIDAK_DIDUKUNG"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "tidak-didukung": {
+                    "value": {
+                      "kode": "BERKAS_TIDAK_DIDUKUNG",
+                      "pesan": "video.mp4: jenis berkas tidak diterima. Gunakan JPG, PNG, WEBP, atau PDF."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Galat: TERLALU_BANYAK_PERMINTAAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TERLALU_BANYAK_PERMINTAAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Satu berkas biner per permintaan. Nama berkas di kepala `X-Nama-Berkas` (dikodekan URI).",
+          "content": {
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "application/pdf": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pesanan/{id}/berkas": {
+      "get": {
+        "operationId": "berkasPesanan",
+        "summary": "Daftar file asli pelanggan dan tautan unggah aktif sebuah pesanan",
+        "tags": [
+          "berkas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Berkas pesanan, terbaru dulu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "berkas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "nama": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "tipe": {
+                            "type": "string",
+                            "enum": [
+                              "image/jpeg",
+                              "image/png",
+                              "image/webp",
+                              "application/pdf"
+                            ]
+                          },
+                          "ukuranByte": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "starts_with",
+                            "pattern": "^\\/api\\/v1\\/.*"
+                          },
+                          "diunggahPada": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "sumber": {
+                            "type": "string",
+                            "enum": [
+                              "PELANGGAN",
+                              "STAF"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nama",
+                          "tipe",
+                          "ukuranByte",
+                          "url",
+                          "diunggahPada",
+                          "sumber"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "tautanUnggah": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dibuatPada": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          },
+                          "required": [
+                            "url",
+                            "dibuatPada"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "batas": {
+                      "type": "object",
+                      "properties": {
+                        "ukuranMaksimalByte": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "jumlahMaksimal": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "tipeDiizinkan": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "image/jpeg",
+                              "image/png",
+                              "image/webp",
+                              "application/pdf"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "ukuranMaksimalByte",
+                        "jumlahMaksimal",
+                        "tipeDiizinkan"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "bolehBuatTautan": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "berkas",
+                    "tautanUnggah",
+                    "batas",
+                    "bolehBuatTautan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "berkas": [
+                        {
+                          "id": "brk-demo-0003",
+                          "nama": "stiker-kemasan-bulat.png",
+                          "tipe": "image/png",
+                          "ukuranByte": 2600000,
+                          "url": "/api/v1/berkas/brk-demo-0003",
+                          "diunggahPada": "2026-12-15T07:20:00.000Z",
+                          "sumber": "PELANGGAN"
+                        },
+                        {
+                          "id": "brk-demo-0002",
+                          "nama": "foto-produk-kopi.jpg",
+                          "tipe": "image/jpeg",
+                          "ukuranByte": 3100000,
+                          "url": "/api/v1/berkas/brk-demo-0002",
+                          "diunggahPada": "2026-12-15T07:18:00.000Z",
+                          "sumber": "PELANGGAN"
+                        },
+                        {
+                          "id": "brk-demo-0001",
+                          "nama": "spanduk-promo-lebaran.pdf",
+                          "tipe": "application/pdf",
+                          "ukuranByte": 8400000,
+                          "url": "/api/v1/berkas/brk-demo-0001",
+                          "diunggahPada": "2026-12-15T07:15:00.000Z",
+                          "sumber": "PELANGGAN"
+                        }
+                      ],
+                      "tautanUnggah": {
+                        "url": "https://desainajadulu.com/u/DEMOdemoDEMOdemo0000aa",
+                        "dibuatPada": "2026-12-15T07:00:00.000Z"
+                      },
+                      "batas": {
+                        "ukuranMaksimalByte": 20000000,
+                        "jumlahMaksimal": 5,
+                        "tipeDiizinkan": [
+                          "image/jpeg",
+                          "image/png",
+                          "image/webp",
+                          "application/pdf"
+                        ]
+                      },
+                      "bolehBuatTautan": true
+                    }
+                  },
+                  "kosong": {
+                    "value": {
+                      "berkas": [],
+                      "tautanUnggah": null,
+                      "batas": {
+                        "ukuranMaksimalByte": 20000000,
+                        "jumlahMaksimal": 5,
+                        "tipeDiizinkan": [
+                          "image/jpeg",
+                          "image/png",
+                          "image/webp",
+                          "application/pdf"
+                        ]
+                      },
+                      "bolehBuatTautan": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pesanan/{id}/tautan-unggah": {
+      "post": {
+        "operationId": "tautanUnggahBaru",
+        "summary": "Buat tautan unggah file untuk pelanggan; tautan lama pesanan ini dicabut",
+        "tags": [
+          "berkas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Tautan unggah baru untuk dikirim lewat WhatsApp",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tautanUnggah": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "dibuatPada": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "dibuatPada"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tautanUnggah"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "berhasil": {
+                    "value": {
+                      "tautanUnggah": {
+                        "url": "https://desainajadulu.com/u/DEMOdemoDEMOdemo0000aa",
+                        "dibuatPada": "2026-12-15T07:00:00.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Galat: AKSES_DITOLAK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "AKSES_DITOLAK"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Galat: TIDAK_DITEMUKAN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "TIDAK_DITEMUKAN"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Galat: UNGGAHAN_DITUTUP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kode": {
+                      "type": "string",
+                      "enum": [
+                        "UNGGAHAN_DITUTUP"
+                      ]
+                    },
+                    "pesan": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kode",
+                    "pesan"
+                  ],
+                  "additionalProperties": false
+                },
+                "examples": {
+                  "ditutup": {
+                    "value": {
+                      "kode": "UNGGAHAN_DITUTUP",
+                      "pesan": "Pesanan ini sudah selesai atau batal, jadi tautan unggah tidak bisa dibuat."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
       }
     },
     "/api/v1/pesanan": {
