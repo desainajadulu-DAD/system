@@ -48,10 +48,14 @@ describe("repositori pesanan contoh (TASK-042a)", () => {
 
   it("tindakan memindahkan status, idempoten per kunci, dan menolak versi lama", async () => {
     const r = repositoriPesanan();
-    const awal = await r.detail(OWNER, "psn-demo-0003");
-    if (!awal.ok) throw new Error("detail gagal");
-    const t = awal.data.tindakan.find((x) => x.boleh && !x.butuhAlasan);
-    if (t === undefined) throw new Error("tidak ada tindakan contoh");
+    // Pesanan contoh pertama yang punya tindakan aktif tanpa alasan (tombol QC ditahan sejak TASK-053, N72).
+    let awal: Awaited<ReturnType<typeof r.detail>> | undefined;
+    let t: Extract<Awaited<ReturnType<typeof r.detail>>, { ok: true }>["data"]["tindakan"][number] | undefined;
+    for (let i = 1; i <= 30 && t === undefined; i++) {
+      awal = await r.detail(OWNER, `psn-demo-${String(i).padStart(4, "0")}`);
+      t = awal.ok ? awal.data.tindakan.find((x) => x.boleh && !x.butuhAlasan) : undefined;
+    }
+    if (awal === undefined || !awal.ok || t === undefined) throw new Error("tidak ada tindakan contoh");
     const isi = { kunciIdempotensi: crypto.randomUUID(), versiData: awal.data.versiData, kode: t.kode, pekerjaanId: t.pekerjaanId, alasan: null };
     const pertama = await r.tindakan(OWNER, awal.data.id, isi);
     const kedua = await r.tindakan(OWNER, awal.data.id, isi);
