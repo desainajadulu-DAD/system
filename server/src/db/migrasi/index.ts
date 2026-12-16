@@ -44,6 +44,7 @@ import * as m0042 from "./0042_qc";
 import * as m0043 from "./0043_tautan_status";
 import * as m0044 from "./0044_serah_terima";
 import * as m0045 from "./0045_inventori_harga";
+import * as m0046 from "./0046_alur_operasi";
 
 /**
  * Daftar migrasi berurutan. Nama kunci = nama berkas tanpa `.ts`.
@@ -96,4 +97,5 @@ export const daftarMigrasi: Record<string, Migration> = {
   "0043_tautan_status": m0043,
   "0044_serah_terima": m0044,
   "0045_inventori_harga": m0045,
+  "0046_alur_operasi": m0046,
 };

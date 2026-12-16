@@ -1,3 +1,4 @@
+import { bacaAlur } from "@/modul/master/alur";
 import { inventori, hargaSegmen } from "@/modul/master/inventori";
 import { tarifUntuk, simulasi } from "@/modul/master/simulasi";
 import { kelolaMaster, biayaProduk, referensi, bahanAktif } from "@/modul/master/operasional";
@@ -378,6 +379,17 @@ it("mengunci stok bersamaan, membalik harga beli dan memilih tingkat segmen tanp
   await simpan({ aksi: "BAHAN", kode, nama: "Bahan uji", satuan: "LBR" });
   await simpan({ aksi: "PEMASOK", nama: "Pemasok uji", nomor: "081234567890" });
   const pemasok = (await inventori(db)).pemasok[0].id;
+  const alur = (isi: unknown) => simpan({ aksi: "ALUR", isi });
+  await alur({ jenis: "BATAS", kode, minimum: 5000, target: 12000 });
+  await alur({ jenis: "PO", pemasok, kode, jumlah: 7000, harga: 400 });
+  const data = await bacaAlur(db, true);
+  expect(data.stok.find(b=>b.kode===kode)).toMatchObject({ rendah: true, beli: 5000 });
+  const terima = { jenis: "TERIMA", id: data.po[0].id, jumlah: 4000 };
+  const coba = await Promise.allSettled([alur(terima), alur(terima)]);
+  expect(coba.filter(x=>x.status==="fulfilled")).toHaveLength(1);
+  expect((await bacaAlur(db,false)).po[0].sisa).toBe(3000);
+  await simpan({ aksi:"BALIK", id:(await inventori(db)).riwayat[0].id, referensi:"Salah terima" });
+  expect((await bacaAlur(db,false)).po[0].sisa).toBe(7000);
   const masuk = { aksi: "MUTASI", kode, pemasok, jumlah: 12500, harga: 400, referensi: "INV-01" };
   const key = randomUUID();
   await simpan(masuk, "MANAGER", key);

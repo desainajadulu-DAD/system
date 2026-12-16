@@ -37,7 +37,7 @@ type Perintah = z.infer<typeof pemasokBaru | typeof mutasi | typeof pembalik | t
 function tolak(pesan: string): never {
   throw buatGalat("VALIDASI_GAGAL", pesan);
 }
-export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, user: string): Promise<void> {
+export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, user: string): Promise<string> {
   let id: string;
   if (d.aksi === "PEMASOK") {
     const nomor = d.nomor ? normalisasiNomorWhatsApp(d.nomor) : null;
@@ -137,6 +137,7 @@ export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, use
     objekId: id,
     dataSesudah: d,
   });
+  return id;
 }
 
 export type Saldo = { kode: string; nama: string; satuan: string; stok: number; harga: number | null };

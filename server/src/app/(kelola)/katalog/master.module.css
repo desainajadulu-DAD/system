@@ -345,3 +345,37 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.switcher, .receive {
+ display:flex; gap:8px; align-items:center;
+}
+.switcher {flex-wrap:wrap; font-size:14px;}
+.switcher button {
+ font:inherit; font-weight:600; background:white; color:#514961;
+ border:1px solid #e1dce9; border-radius:10px; padding:11px 15px; cursor:pointer;
+}
+.switcher button:hover {background:#f5f0ff}
+.switcher button[aria-pressed=true] {background:#6736a5;color:white;border-color:#6736a5}
+.box strong svg {color:#6736a5;vertical-align:middle;width:20px;margin-right:6px}
+.receive input {max-width:105px!important}
+.warn {color:#963c08;background:#fff1dd;border-radius:6px;padding:5px 9px;font-weight:600}
+.stack>label {display:grid; gap:5px;font-size:14px}
+.stack>label input[type=search] {padding:12px;border-radius:10px;border:1px solid #d9d5e3;min-width:0;width:100%;box-sizing:border-box}
+.scroll .alurTable :is(th,td) {padding:12px 9px}
+.scroll .alurTable button {padding:8px 10px; min-height:42px}
+@media(max-width:680px){
+ .tabs {flex-wrap:nowrap; overflow-x:auto; gap:12px; scrollbar-width:thin}
+ .tabs a {flex-shrink:0}
+ .tabs a[aria-current] {order:-1}
+ .switcher {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+ .switcher button {padding:9px 4px;font-size:13px;min-height:44px}
+ .switcher span {grid-column:1/-1}
+}
+@container (max-width: 440px) {
+ .scroll:has(.alurTable) {max-height:none}
+ .alurTable, .alurTable tbody, .alurTable tr {display:block}
+ .alurTable thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .alurTable tr {border-top:2px solid #e7e0f2;padding:10px 0}
+ .scroll .alurTable td {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;white-space:normal;border:0;padding:6px 0}
+ .alurTable td:before {content:attr(data-label);font-size:12px;font-weight:500;color:#625c70}
+ .receive {flex-wrap:wrap}
+}

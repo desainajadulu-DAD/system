@@ -78,7 +78,8 @@ data class BarisPermintaanKasir(
     val kodeProduk: String,
     val jumlah: Int,
     /** Catatan baris (TASK-115), misalnya teks stempel; wajib untuk produk `wajibCatatan`. */
-    val catatan: String? = null
+    val catatan: String? = null,
+    val hargaKonfirmasiRp: Long? = null
 )
 
 @Serializable

@@ -64,7 +64,8 @@ internal fun KartuPelangganKasir(pelanggan: PelangganKasir?, aktif: Boolean, onP
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    pelanggan?.nama ?: stringResource(R.string.kasir_pelanggan_umum),
+                    pelanggan?.let { listOfNotNull(it.nama, it.segmenPos).joinToString(" · ") }
+                        ?: stringResource(R.string.kasir_pelanggan_umum),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )

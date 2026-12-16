@@ -1,3 +1,4 @@
+import { hargaSegmen } from "@/modul/master/inventori";
 import { sql, type Kysely, type Transaction } from "kysely";
 import type { Basisdata, TabelIzinPelanggan, SumberPesananDb } from "@/db/skema";
 import { denganTransaksi } from "@/db/transaksi";
@@ -163,7 +164,7 @@ function kueriPelangganAktif(db: Db) {
 /** GET /api/v1/pelanggan: cari nama, nama usaha, atau nomor (minimal 4 angka); urut nama. */
 export async function daftarPelanggan(db: Kysely<Basisdata>, kueriMentah: unknown): Promise<{ pelanggan: RingkasanPelanggan[] }> {
   const kueri = validasi(skemaKueriDaftarPelanggan, kueriMentah);
-  let q = kueriPelangganAktif(db);
+  let q = kueriPelangganAktif(db).select("p.segmen_pos");
   if (kueri.jenis !== undefined) q = q.where("p.jenis", "=", kueri.jenis);
   const kata = kueri.cari?.trim() ?? "";
   if (kata !== "") {
@@ -179,7 +180,9 @@ export async function daftarPelanggan(db: Kysely<Basisdata>, kueriMentah: unknow
     );
   }
   const baris = await q.orderBy(sql`lower(p.nama)`).orderBy("p.id").execute();
-  return { pelanggan: baris.map(ringkasan) };
+  const tarif = baris.some(p => p.segmen_pos !== "Retail") ? await hargaSegmen(db) : [];
+  return { pelanggan: baris.map(p => p.segmen_pos === "Retail" ? ringkasan(p) : { ...ringkasan(p), segmenPos: p.segmen_pos,
+    tarifPos: tarif.filter(t => t.segmen === p.segmen_pos).map(({ varian, minimum, harga }) => ({ varian, minimum, harga })) }) };
 }
 
 /** GET /api/v1/pelanggan/cek-whatsapp: pemilik nomor itu, atau `null` (PLG-02). */
