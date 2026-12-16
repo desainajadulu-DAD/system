@@ -297,6 +297,20 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Saldo pesanan belum lunas. Serah terima terkunci sampai lunas atau tempo disetujui Owner.",
   },
+
+  // Absensi (F-073, TASK-074 kontrak, TASK-073 server)
+  ABSEN_DI_LUAR_AREA: {
+    status: 422,
+    pesan: "Anda di luar area kerja. Absen ditolak.",
+  },
+  ABSEN_SUDAH_TERCATAT: {
+    status: 409,
+    pesan: "Absen ini sudah tercatat hari ini.",
+  },
+  PRIVASI_ABSENSI_BELUM_DISETUJUI: {
+    status: 409,
+    pesan: "Setujui pemberitahuan data absensi dulu.",
+  },
 } as const satisfies Record<string, { status: number; pesan: string }>;
 
 export type KodeGalat = keyof typeof KATALOG_GALAT;

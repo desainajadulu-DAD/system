@@ -1,0 +1,181 @@
+{
+  "bulan": "2026-12",
+  "ringkasan": {
+    "hadir": 12,
+    "terlambat": 2,
+    "izin": 1,
+    "sakit": 0,
+    "cuti": 0,
+    "alpa": 0
+  },
+  "hari": [
+    {
+      "tanggal": "2026-12-15",
+      "status": "BELUM_PULANG",
+      "masuk": "07:58",
+      "pulang": null,
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-14",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:52",
+      "pulang": "16:05",
+      "lokasi": {
+        "jenis": "WORKSHOP",
+        "nama": "Workshop DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-13",
+      "status": "LIBUR",
+      "masuk": null,
+      "pulang": null,
+      "lokasi": null,
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-12",
+      "status": "TERLAMBAT",
+      "masuk": "08:12",
+      "pulang": "16:10",
+      "lokasi": {
+        "jenis": "PROYEK",
+        "nama": "Proyek",
+        "spkNomor": "SPK-DEMO-0007"
+      },
+      "terlambatMenit": 12
+    },
+    {
+      "tanggal": "2026-12-11",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:55",
+      "pulang": "16:02",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-10",
+      "status": "IZIN",
+      "masuk": null,
+      "pulang": null,
+      "lokasi": null,
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-09",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:50",
+      "pulang": "16:00",
+      "lokasi": {
+        "jenis": "PROYEK",
+        "nama": "Proyek",
+        "spkNomor": "SPK-DEMO-0003"
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-08",
+      "status": "TERLAMBAT",
+      "masuk": "08:05",
+      "pulang": "16:00",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": 5
+    },
+    {
+      "tanggal": "2026-12-07",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-06",
+      "status": "LIBUR",
+      "masuk": null,
+      "pulang": null,
+      "lokasi": null,
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-05",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-04",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-03",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-02",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    },
+    {
+      "tanggal": "2026-12-01",
+      "status": "TEPAT_WAKTU",
+      "masuk": "07:57",
+      "pulang": "16:01",
+      "lokasi": {
+        "jenis": "TOKO",
+        "nama": "Toko DAD",
+        "spkNomor": null
+      },
+      "terlambatMenit": null
+    }
+  ]
+}
