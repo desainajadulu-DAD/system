@@ -1,6 +1,7 @@
+import { hargaSegmen, saldoBahan } from "@/modul/master/inventori";
 import { AlatProduk } from "../AlatProduk";
 import { ambilDb } from "@/db/koneksi";
-import { biayaProduk, bahanAktif } from "@/modul/master/operasional";
+import { biayaProduk } from "@/modul/master/operasional";
 import { bacaProdukToko } from "@/modul/toko/layanan-pengaturan-toko";
 import { tampilUntukPelanggan } from "@/modul/toko/katalog-publik";
 import { konfigurasiDariEnv as konfigurasiMaster } from "@/contoh/penyedia";
@@ -213,7 +214,8 @@ async function IsiDetail({ params }: PropsHalaman): Promise<ReactNode> {
           key={p.kode}
           p={p}
           biaya={biaya}
-          bahan={biaya ? await bahanAktif(ambilDb()) : []}
+          bahan={biaya ? await saldoBahan(ambilDb()) : []}
+          khusus={await hargaSegmen(ambilDb(), p.kode)}
           harga={d.hargaBerlaku?.tingkat ?? []}
           deskripsi={toko?.deskripsi ?? ""}
           foto={toko?.foto.map(({ url }) => url) ?? []}
