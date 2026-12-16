@@ -4,10 +4,8 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +31,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -81,6 +82,8 @@ const val TAG_SWAFOTO = "swafoto_absen"
 const val TAG_PERINGATAN = "peringatan_absen"
 
 private val UKURAN_SWAFOTO = 168.dp
+private const val PANJANG_GARIS = 12f
+private const val JARAK_GARIS = 10f
 
 /**
  * Absensi hari ini (TASK-074; Stitch layar 2): tanggal dan jam kerja, kartu lokasi (diambil sekali saat tombol
@@ -294,13 +297,30 @@ private fun KartuSwafoto(swafoto: Swafoto?, onAmbil: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
         ) {
+            val garis = warna.outline
             Box(
                 Modifier.size(UKURAN_SWAFOTO).clip(CircleShape).background(warna.surfaceContainer)
-                    .border(BorderStroke(2.dp, warna.outlineVariant), CircleShape),
+                    .drawWithContent {
+                        drawContent()
+                        val tebal = 2.dp.toPx()
+                        drawCircle(
+                            color = garis,
+                            radius = size.minDimension / 2 - tebal / 2,
+                            style = Stroke(
+                                width = tebal,
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(PANJANG_GARIS, JARAK_GARIS))
+                            )
+                        )
+                    },
                 contentAlignment = Alignment.Center
             ) {
                 if (gambar != null) {
-                    Image(gambar, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    Image(
+                        gambar,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 } else {
                     Icon(painterResource(R.drawable.abs_ikon_kamera), contentDescription = null, tint = warna.primary)
                 }

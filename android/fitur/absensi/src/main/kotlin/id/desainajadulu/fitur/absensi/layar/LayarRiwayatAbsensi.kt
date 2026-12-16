@@ -72,7 +72,8 @@ fun LayarRiwayatAbsensi(
             when {
                 keadaan.memuat -> KerangkaMemuat()
                 r == null -> LayarGalat(
-                    keterangan = keadaan.pesanGalat?.takeIf { it.isNotBlank() } ?: stringResource(R.string.abs_galat_muat),
+                    keterangan =
+                    keadaan.pesanGalat?.takeIf { it.isNotBlank() } ?: stringResource(R.string.abs_galat_muat),
                     onCobaLagi = model::muat
                 )
                 else -> {
@@ -120,7 +121,12 @@ private fun PetakRingkasan(r: RingkasanAbsensi) {
     Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
         Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
             Petak(stringResource(R.string.abs_ringkasan_hadir), r.hadir, WarnaStatusDad.dikerjakan, Modifier.weight(1f))
-            Petak(stringResource(R.string.abs_ringkasan_terlambat), r.terlambat, WarnaStatusDad.menunggu, Modifier.weight(1f))
+            Petak(
+                stringResource(R.string.abs_ringkasan_terlambat),
+                r.terlambat,
+                WarnaStatusDad.menunggu,
+                Modifier.weight(1f)
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
             Petak(stringResource(R.string.abs_ringkasan_izin), r.izin, WarnaIzin, Modifier.weight(1f))
@@ -171,7 +177,10 @@ private fun labelStatus(h: HariRiwayatAbsen): String = when (h.status) {
 @Composable
 private fun KartuHari(h: HariRiwayatAbsen) {
     KartuDad(Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
+        ) {
             Text(tanggalPendek(h.tanggal), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             ChipWarna(labelStatus(h), warnaStatusHari(h.status))
         }
@@ -179,10 +188,16 @@ private fun KartuHari(h: HariRiwayatAbsen) {
             val kosong = stringResource(R.string.abs_kosong_nilai)
             BarisIkon(
                 R.drawable.abs_ikon_jam,
-                stringResource(R.string.abs_riwayat_jam, h.masuk?.let(::jamWib) ?: kosong, h.pulang?.let(::jamWib) ?: kosong),
+                stringResource(
+                    R.string.abs_riwayat_jam,
+                    h.masuk?.let(::jamWib) ?: kosong,
+                    h.pulang?.let(::jamWib) ?: kosong
+                ),
                 Modifier.padding(top = TokenDad.Jarak.j2)
             )
         }
-        h.lokasi?.let { BarisIkon(R.drawable.abs_ikon_lokasi, namaLokasi(it), Modifier.padding(top = TokenDad.Jarak.j1)) }
+        h.lokasi?.let {
+            BarisIkon(R.drawable.abs_ikon_lokasi, namaLokasi(it), Modifier.padding(top = TokenDad.Jarak.j1))
+        }
     }
 }

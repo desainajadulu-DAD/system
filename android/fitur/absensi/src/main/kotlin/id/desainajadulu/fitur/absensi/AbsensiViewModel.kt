@@ -12,6 +12,7 @@ import id.desainajadulu.core.data.absensi.JenisLokasiAbsen
 import id.desainajadulu.core.data.absensi.KodeTindakanAbsen
 import id.desainajadulu.core.data.absensi.LokasiPerangkat
 import id.desainajadulu.core.data.absensi.PANJANG_MAKS_SWAFOTO
+import id.desainajadulu.core.data.absensi.PANJANG_MIN_SWAFOTO
 import id.desainajadulu.core.data.absensi.PermintaanAbsen
 import id.desainajadulu.core.data.absensi.PermintaanPrivasiAbsensi
 import id.desainajadulu.core.data.absensi.ResponsAbsensi
@@ -63,6 +64,7 @@ data class KeadaanAbsensi(
  * swafoto kamera depan → tombol absen mengambil lokasi sekali lalu mengirim. Radius area kerja dan titik lokasi
  * diperiksa server; HP hanya menolak lokasi yang terlalu tidak akurat atau palsu. Tombol mengikuti `tindakan`.
  */
+@Suppress("TooManyFunctions") // satu fungsi per aksi layar (privasi, swafoto, SPK, izin, absen)
 class AbsensiViewModel(
     private val repositori: AbsensiRepository,
     private val pengambilLokasi: PengambilLokasi,
@@ -113,6 +115,7 @@ class AbsensiViewModel(
     fun alasanTidakBisaAbsen(): TeksAbsensi? = alasanTidakBisaAbsen(_keadaan.value)
 
     /** Mengambil lokasi sekali lalu mengirim absen. Izin lokasi sudah diberikan sebelum fungsi ini dipanggil. */
+    @Suppress("ReturnCount") // berhenti di setiap penolakan lokasi, urut seperti pesan ke pengguna
     fun absen() {
         val k = _keadaan.value
         val a = k.absensi ?: return
@@ -124,10 +127,14 @@ class AbsensiViewModel(
             val lokasi = when (val hasil = pengambilLokasi.ambil()) {
                 is HasilLokasi.Berhasil -> hasil.lokasi
                 HasilLokasi.TidakAktif -> return@launch tolak(TeksAbsensi.Sumber(R.string.abs_lokasi_mati))
-                HasilLokasi.Palsu, HasilLokasi.Gagal -> return@launch tolak(TeksAbsensi.Sumber(R.string.abs_lokasi_gagal))
+                HasilLokasi.Palsu, HasilLokasi.Gagal -> return@launch tolak(
+                    TeksAbsensi.Sumber(R.string.abs_lokasi_gagal)
+                )
             }
             if (lokasi.akurasiMeter > AKURASI_MAKS_METER) {
-                return@launch tolak(TeksAbsensi.Sumber(R.string.abs_lokasi_kurang_akurat, lokasi.akurasiMeter.roundToInt()))
+                return@launch tolak(
+                    TeksAbsensi.Sumber(R.string.abs_lokasi_kurang_akurat, lokasi.akurasiMeter.roundToInt())
+                )
             }
             kirimAbsen(jenis, lokasi, foto)
         }
@@ -160,11 +167,7 @@ class AbsensiViewModel(
 
     private fun tolak(teks: TeksAbsensi) = _keadaan.update { it.copy(proses = null, galatAbsen = teks) }
 
-    private fun kirim(
-        proses: ProsesAbsensi,
-        berhasil: TeksAbsensi,
-        aksi: suspend () -> HasilData<ResponsAbsensi>
-    ) {
+    private fun kirim(proses: ProsesAbsensi, berhasil: TeksAbsensi, aksi: suspend () -> HasilData<ResponsAbsensi>) {
         viewModelScope.launch {
             _keadaan.update { it.copy(proses = proses) }
             when (val hasil = aksi()) {
@@ -175,7 +178,8 @@ class AbsensiViewModel(
                 }
                 is HasilData.Galat -> {
                     if (hasil.status != 0) kunciTerakhir = null
-                    val teks = hasil.pesan?.let { TeksAbsensi.Server(it) } ?: TeksAbsensi.Sumber(R.string.abs_galat_umum)
+                    val teks =
+                        hasil.pesan?.let { TeksAbsensi.Server(it) } ?: TeksAbsensi.Sumber(R.string.abs_galat_umum)
                     _keadaan.update { it.copy(proses = null, pesan = PesanAbsensi(teks, false)) }
                     if (hasil.status == STATUS_KONFLIK) muat()
                 }
@@ -206,9 +210,12 @@ internal fun alasanTidakBisaAbsen(k: KeadaanAbsensi): TeksAbsensi? {
     val tindakan = a.tindakan(kode)
     return when {
         jenis == null || tindakan == null || !tindakan.boleh ->
-            tindakan?.alasanTidakBoleh?.let { TeksAbsensi.Server(it) } ?: TeksAbsensi.Sumber(R.string.abs_status_selesai)
+            tindakan?.alasanTidakBoleh?.let { TeksAbsensi.Server(it) }
+                ?: TeksAbsensi.Sumber(R.string.abs_status_selesai)
         k.swafoto == null -> TeksAbsensi.Sumber(R.string.abs_alasan_swafoto)
-        panjangBase64(k.swafoto.jpeg.size) > PANJANG_MAKS_SWAFOTO -> TeksAbsensi.Sumber(R.string.abs_swafoto_ulang)
+        panjangBase64(
+            k.swafoto.jpeg.size
+        ) !in PANJANG_MIN_SWAFOTO..PANJANG_MAKS_SWAFOTO -> TeksAbsensi.Sumber(R.string.abs_swafoto_ulang)
         else -> null
     }
 }

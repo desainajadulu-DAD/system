@@ -51,6 +51,7 @@ fun punyaIzinLokasi(konteks: Context): Boolean = listOf(
 class PengambilLokasiAndroid(private val konteks: Context) : PengambilLokasi {
     // Izin diperiksa di sini dan diminta layar; SecurityException tetap ditangkap bila izin dicabut di tengah jalan.
     @SuppressLint("MissingPermission")
+    @Suppress("ReturnCount") // satu pemeriksaan per baris: layanan, izin, penyedia
     override suspend fun ambil(): HasilLokasi {
         val pengelola = konteks.getSystemService(LocationManager::class.java) ?: return HasilLokasi.Gagal
         if (!punyaIzinLokasi(konteks)) return HasilLokasi.Gagal

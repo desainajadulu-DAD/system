@@ -37,6 +37,7 @@ private val IKON_BUTIR = listOf(R.drawable.abs_ikon_kamera, R.drawable.abs_ikon_
  * Pemberitahuan data absensi (Stitch layar 1; UU PDP): muncul sekali sebelum absen pertama dan setiap kali versinya
  * berganti. Isi butir, siapa yang melihat, dan masa simpan datang dari server agar sama dengan kebijakan yang berlaku.
  */
+@Suppress("LongMethod") // urutan kartu sama dengan rancangan Stitch layar 1
 @Composable
 internal fun BagianPrivasi(
     privasi: PemberitahuanPrivasi,
@@ -121,7 +122,11 @@ private fun KartuInfo(ikon: Int, judul: String, isi: String, teal: Boolean) {
             KotakIkon(ikon, warna.first, warna.second)
             Column(verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j1)) {
                 Text(judul, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                Text(isi, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    isi,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

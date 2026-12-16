@@ -20,11 +20,11 @@ internal fun tanggalPanjang(iso: String): String = bacaTanggal(iso)?.format(FORM
 /** "2026-12-15" → "Selasa, 15 Des 2026". */
 internal fun tanggalPendek(iso: String): String = bacaTanggal(iso)?.format(FORMAT_TANGGAL_PENDEK) ?: iso
 
-/** Waktu ISO dengan zona → jam WIB "07.58". */
+/** Waktu ISO dengan zona → jam WIB "07.58"; jam tanpa zona ("07:58") dianggap sudah WIB. */
 internal fun jamWib(iso: String): String = try {
     OffsetDateTime.parse(iso).atZoneSameInstant(ZonaWib).format(FORMAT_JAM)
 } catch (_: DateTimeParseException) {
-    iso
+    jamKerja(iso)
 }
 
 /** Jam kerja "08:00" → "08.00". */

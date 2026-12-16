@@ -131,7 +131,6 @@ class FakeAbsensiRepository(
         private const val RIWAYAT = "riwayatAbsensi"
         private const val STATUS_VALIDASI = 400
         private const val STATUS_KONFLIK = 409
-        private const val PANJANG_MIN_SWAFOTO = 100
         private val BULAN = Regex("^[0-9]{4}-(0[1-9]|1[0-2])$")
         private val FORMAT_WAKTU: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
 

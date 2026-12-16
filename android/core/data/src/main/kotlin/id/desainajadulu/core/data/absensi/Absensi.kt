@@ -43,6 +43,9 @@ object KodeTindakanAbsen {
 /** Batas teknis swafoto JPEG dalam base64, sama dengan kontrak. */
 const val PANJANG_MAKS_SWAFOTO = 1_500_000
 
+/** Panjang minimal swafoto base64; lebih pendek berarti foto rusak atau kosong. */
+const val PANJANG_MIN_SWAFOTO = 100
+
 /** Akurasi GPS terburuk yang diterima kontrak; di atasnya HP meminta pengambilan ulang. Bukan radius kerja. */
 const val AKURASI_MAKS_METER = 200.0
 

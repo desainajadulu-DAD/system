@@ -81,7 +81,10 @@ internal fun KerangkaAbsensi(
         }
         if (bawah != null) {
             Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.fillMaxWidth().padding(TokenDad.Jarak.j4),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Column(
                         Modifier.widthIn(max = LEBAR_ISI_MAKS).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2),
@@ -178,7 +181,13 @@ internal fun TampilkanPesan(pesan: PesanAbsensi?, onPesan: (String, Boolean) -> 
             val t = pesan.teks
             val isi = when (t) {
                 is TeksAbsensi.Server -> t.teks
-                is TeksAbsensi.Sumber -> if (t.angka == null) konteks.getString(t.id) else konteks.getString(t.id, t.angka)
+                is TeksAbsensi.Sumber -> if (t.angka ==
+                    null
+                ) {
+                    konteks.getString(t.id)
+                } else {
+                    konteks.getString(t.id, t.angka)
+                }
             }
             onPesan(isi, pesan.berhasil)
             onTerbaca()
