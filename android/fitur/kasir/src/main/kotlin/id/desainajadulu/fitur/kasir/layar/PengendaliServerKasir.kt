@@ -105,7 +105,9 @@ class PengendaliServerKasir internal constructor(
         val server = server ?: return
         keadaan.update { it.copy(memuatProduk = true) }
         when (val hasil = server.daftarProduk()) {
-            is HasilServer.Berhasil -> keadaan.update { it.copy(produk = hasil.data, memuatProduk = false) }
+            is HasilServer.Berhasil -> keadaan.update {
+                it.copy(produk = hasil.data, memuatProduk = false).hitungSegmen()
+            }
             is HasilServer.Gagal -> {
                 keadaan.update { it.copy(memuatProduk = false) }
                 tampilkanGalat(hasil)

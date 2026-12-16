@@ -50,7 +50,9 @@ data class RingkasanPelanggan(
     val sumber: String,
     val jumlahPesanan: Int,
     val saldoRp: Long,
-    val terakhirTransaksi: String?
+    val terakhirTransaksi: String?,
+    val segmenPos: String? = null,
+    val tarifPos: List<TarifPos> = emptyList()
 )
 
 /** Koordinat lokasi (derajat), bukan uang: boleh pecahan. */
@@ -196,3 +198,6 @@ class ApiPelangganRepository(private val api: LayananPelangganApi) : PelangganRe
     override suspend fun ubah(id: String, permintaan: PermintaanUbahPelanggan): HasilData<ResponsDetailPelanggan> =
         panggilApi { api.ubah(id, permintaan) }
 }
+
+@Serializable
+data class TarifPos(val varian: String, val minimum: Int, val harga: Long)

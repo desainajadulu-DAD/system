@@ -281,6 +281,7 @@ export interface TabelItemDaftarHarga {
 
 /** Pelanggan (migrasi 0018; PLG-01, PLG-05). Tidak dihapus; permintaan hapus data dianonimkan. */
 export interface TabelPelanggan extends KolomStandar {
+  segmen_pos: Generated<"Retail" | "Reseller" | "Grosir">;
   nama: string;
   nama_usaha: string | null;
   /** Bentuk `628…`; `null` hanya setelah dianonimkan. */

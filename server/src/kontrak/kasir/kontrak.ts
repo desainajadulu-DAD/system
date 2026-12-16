@@ -158,6 +158,7 @@ export const skemaPermintaanTransaksiKasir = z
         z
           .object({
             kodeProduk: z.string().min(1),
+            hargaKonfirmasiRp: z.int().nonnegative().optional(),
             jumlah: z.int().min(1).max(100_000),
             /** Wajib untuk produk `wajibCatatan`; `null` atau tidak dikirim = tanpa catatan. */
             catatan: skemaCatatanBaris.nullable().optional(),

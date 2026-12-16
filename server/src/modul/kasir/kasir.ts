@@ -1,3 +1,5 @@
+import { hargaSegmen } from "@/modul/master/inventori";
+import { tarifUntuk } from "@/modul/master/simulasi";
 import { sql, type Kysely, type Transaction } from "kysely";
 import type { Basisdata } from "@/db/skema";
 import { denganTransaksi } from "@/db/transaksi";
@@ -377,7 +379,7 @@ async function bacaPelangganTransaksi(trx: Transaction<Basisdata>, pelangganId: 
   if (!POLA_UUID.test(pelangganId)) throw tidakAda();
   const p = await trx
     .selectFrom("pelanggan")
-    .select(["id", "nama", "whatsapp"])
+    .select(["id", "nama", "whatsapp", "segmen_pos"])
     .where("id", "=", pelangganId)
     .where("dianonimkan_pada", "is", null)
     .forShare()
@@ -411,6 +413,8 @@ export async function buatTransaksiKasir(
       if (sesi.kasir_id !== pelaku.id) throw buatGalat("AKSES_DITOLAK", "Sesi kasir ini dibuka orang lain. Buka kasir dengan akun Anda sendiri.");
       if (sesi.status !== "DIBUKA") throw buatGalat("SESI_KASIR_SUDAH_DITUTUP");
       const pelanggan = await bacaPelangganTransaksi(trx, isi.pelangganId ?? null);
+      const segmenPos = pelanggan?.segmen_pos ?? "Retail";
+      const tarif = segmenPos === "Retail" ? [] : await hargaSegmen(trx);
 
       const barang = await bacaBarangKasir(trx, sekarang);
       const baris = isi.baris.map((b) => {
@@ -422,7 +426,14 @@ export async function buatTransaksiKasir(
         if (item.wajibCatatan && catatan === null) {
           throw buatGalat("VALIDASI_GAGAL", `Catatan wajib diisi untuk ${item.nama} (${item.varian}) sebelum dibayar.`);
         }
-        return { item, jumlah: b.jumlah, hargaSatuanRp: hasil.hargaSatuanRp, subtotalRp: hasil.totalRp, catatan };
+        const khusus = tarifUntuk(tarif, item.kode, segmenPos, b.jumlah);
+        const hargaSatuanRp = khusus ?? hasil.hargaSatuanRp;
+        const subtotalRp = khusus === null ? hasil.totalRp : hargaSatuanRp * b.jumlah;
+        if (!Number.isSafeInteger(subtotalRp)) throw buatGalat("VALIDASI_GAGAL", "Subtotal terlalu besar.");
+        if ((khusus !== null || b.hargaKonfirmasiRp !== undefined) && hargaSatuanRp !== b.hargaKonfirmasiRp) {
+          throw buatGalat("VALIDASI_GAGAL", "Harga berubah. Muat ulang produk dan pilih ulang pelanggan di aplikasi terbaru.");
+        }
+        return { item, jumlah: b.jumlah, hargaSatuanRp, subtotalRp, catatan };
       });
       const totalRp = baris.reduce((jumlah, b) => jumlah + b.subtotalRp, 0);
       if (totalRp <= 0) throw buatGalat("VALIDASI_GAGAL", "Total transaksi Rp 0 tidak bisa dicatat sebagai pembayaran.");
@@ -504,6 +515,7 @@ export async function buatTransaksiKasir(
           totalRp,
           perluDikerjakan,
           // Isi catatan tidak disalin ke audit karena bisa berisi data pribadi (nama di ID card); cukup penandanya.
+          segmenPos,
           baris: baris.map((b) => ({ kodeProduk: b.item.kode, jumlah: b.jumlah, hargaSatuanRp: b.hargaSatuanRp, adaCatatan: b.catatan !== null })),
         },
         perangkat: opsi.perangkat ?? null,

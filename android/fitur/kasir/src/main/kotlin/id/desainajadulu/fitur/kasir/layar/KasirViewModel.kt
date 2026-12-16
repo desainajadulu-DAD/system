@@ -100,7 +100,7 @@ data class KeadaanKasir(
     internal fun keDraf(): DrafKasir? = if (!kasirBuka || keranjang.kosong || langkah == LangkahKasir.SELESAI) {
         null
     } else {
-        DrafKasir(langkah, keranjang, metode, diterimaRp)
+        copy(pelanggan = null).hitungSegmen().let { DrafKasir(langkah, it.keranjang, metode, it.diterimaRp) }
     }
 }
 
@@ -179,13 +179,15 @@ class KasirViewModel(
         viewModelScope.launch { gudang.bukaSesi(sesi) }
     }
 
-    fun tambah(produk: ProdukKasir) = keadaanInternal.update { it.copy(keranjang = it.keranjang.tambah(produk)) }
+    fun tambah(produk: ProdukKasir) = keadaanInternal.update {
+        it.copy(keranjang = it.keranjang.tambah(produk)).hitungSegmen()
+    }
 
     fun ubahJumlah(kode: String, jumlah: Int) = keadaanInternal.update {
         val keranjang = it.keranjang.ubahJumlah(kode, jumlah)
         // Keranjang kosong di HP kembali ke daftar produk agar kasir tidak terjebak di layar kosong.
         val langkah = if (keranjang.kosong && it.langkah == LangkahKasir.KERANJANG) LangkahKasir.BELANJA else it.langkah
-        it.copy(keranjang = keranjang, langkah = langkah)
+        it.copy(keranjang = keranjang, langkah = langkah).hitungSegmen()
     }
 
     /** Catatan baris keranjang (TASK-115); teks kosong menghapus catatan. */
@@ -265,4 +267,17 @@ class KasirViewModel(
     private companion object {
         const val PANJANG_NOMOR = 4
     }
+}
+
+/** Ambil kembali harga katalog bila pelanggan dilepas atau jumlah turun di bawah ambang tarif. */
+internal fun KeadaanKasir.hitungSegmen(): KeadaanKasir {
+    val baru = keranjang.baris.map { baris ->
+        val kode = baris.produk.kode
+        val dasar = produk.firstOrNull { it.kode == kode } ?: return@map baris
+        val tarif = pelanggan?.tarifPos
+            ?.filter { it.varian == kode && it.minimum <= baris.jumlah }
+            ?.maxByOrNull { it.minimum }
+        baris.copy(produk = baris.produk.copy(hargaRp = tarif?.harga ?: dasar.hargaRp))
+    }
+    return if (baru == keranjang.baris) this else copy(keranjang = Keranjang(baru), diterimaRp = null)
 }

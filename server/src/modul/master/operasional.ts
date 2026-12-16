@@ -1,3 +1,4 @@
+import { alur, catatAlur } from "./alur";
 import { pemasokBaru, mutasi, pembalik, tarifBaru, catatOperasi } from "./inventori";
 import { sql, type Kysely, type Transaction } from "kysely";
 import { z } from "zod";
@@ -23,6 +24,7 @@ const produkBaru = z.strictObject({
 export const skemaOperasi = z.strictObject({
   kunciIdempotensi: z.uuid(),
   data: z.discriminatedUnion("aksi", [
+    alur,
     pemasokBaru,
     mutasi,
     pembalik,
@@ -209,7 +211,9 @@ export async function kelolaMaster(
         if (data.aksi === "PRODUK" || data.aksi === "REFERENSI") {
           await sql`SELECT pg_advisory_xact_lock(hashtext('dad-master-katalog'))`.execute(trx);
         }
-        if (data.aksi === "MUTASI" || data.aksi === "BALIK" || data.aksi === "TARIF" || data.aksi === "PEMASOK") {
+        if (data.aksi === "ALUR") {
+          await catatAlur(trx, data.isi, pelaku);
+        } else if (data.aksi === "MUTASI" || data.aksi === "BALIK" || data.aksi === "TARIF" || data.aksi === "PEMASOK") {
           await catatOperasi(trx, data, pelaku.id);
         } else if (data.aksi === "PRODUK") {
           for (const p of data.produk) {

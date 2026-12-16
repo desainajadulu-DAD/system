@@ -1,3 +1,5 @@
+import { Alur } from "./Alur";
+import { bacaAlur } from "@/modul/master/alur";
 import { Gudang, Laba, Navigasi } from "./Operasi";
 import { inventori, daftarSimulasi } from "@/modul/master/inventori";
 import Image from "next/image";
@@ -156,6 +158,13 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
   const owner = pelaku.peran === "OWNER";
   const panel = parameter.panel;
   const akses = refs || (pelaku.peran === "ADMIN" && konfigurasiDariEnv().sumber === "api");
+  if (refs && panel === "alur")
+    return (
+      <>
+        <Navigasi aktif="alur" owner={owner} />
+        <Alur data={await bacaAlur(ambilDb(), owner)} />
+      </>
+    );
   if (refs && panel === "inventori")
     return (
       <>
