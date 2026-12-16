@@ -130,7 +130,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 59 | TASK-056 | Layar SPK dan antrean Android | G3 · Produksi | Frontend | [x] menunggu persetujuan desain Owner (N64) |
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [x] server selesai; sambungan Android ke API menyusul (N70) |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
-| 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] sedang dikerjakan |
+| 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [x] |
 | 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
 | 65 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
@@ -977,8 +977,9 @@ Langkah:
 2. `pemeriksaan_qc`; pemeriksa sesuai jalur (QC-02); foto wajib untuk Jalur Proyek dan custom.
 3. Hasil `PERBAIKAN` membuat SPK perbaikan; `TOLAK` membuat permintaan keputusan Manager atau Owner; `LULUS` menerbitkan invoice pelunasan atau langsung `SIAP_DISERAHKAN` bila saldo nol.
 Kriteria selesai:
-- [ ] U12 lulus; QC Jalur Proyek tanpa foto ditolak
-- [ ] KB-S, KB-D, KB-G
+- [x] U12 lulus; QC Jalur Proyek tanpa foto ditolak (`server/tes/integrasi/qc.test.ts`)
+- [x] KB-S, KB-D, KB-G
+- Catatan (N72): `PERBAIKAN` memakai SPK yang sama tanpa dokumen SPK perbaikan terpisah; tindak lanjut `TOLAK` dan angka toleransi menunggu Owner; layar Android QC (TASK-057) belum tersambung ke API.
 Bergantung pada: TASK-057
 
 ### TASK-054: Serah terima dan instalasi (server)
