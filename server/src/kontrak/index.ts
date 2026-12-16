@@ -1,3 +1,4 @@
+import { kontrakAbsensi } from "@/kontrak/absensi/kontrak";
 import { kontrakAkses } from "@/kontrak/akses/kontrak";
 import { kontrakAudit } from "@/kontrak/audit/kontrak";
 import { kontrakBerkas } from "@/kontrak/berkas/kontrak";
@@ -65,6 +66,7 @@ export const DAFTAR_KONTRAK: readonly KontrakModul[] = [
   kontrakSpk,
   kontrakQc,
   kontrakSerahTerima,
+  kontrakAbsensi,
   kontrakDanaBelumTeridentifikasi,
   kontrakInvoice,
 ];

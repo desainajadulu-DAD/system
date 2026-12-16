@@ -1,0 +1,60 @@
+{
+  "absensi": {
+    "tanggal": "2026-12-15",
+    "karyawan": {
+      "id": "usr-demo-produksi",
+      "nama": "Karyawan Contoh"
+    },
+    "jamKerja": {
+      "masuk": "08:00",
+      "pulang": "16:00"
+    },
+    "privasi": {
+      "versi": "2026-12",
+      "disetujui": true,
+      "disetujuiPada": "2026-12-15T07:57:03+07:00",
+      "butir": [
+        "Swafoto saat absen masuk dan pulang",
+        "Lokasi hanya saat menekan tombol absen (tidak dilacak terus)",
+        "Jam masuk dan pulang"
+      ],
+      "siapaMelihat": "Hanya Manager dan Owner yang bisa melihat swafoto dan lokasi Anda.",
+      "disimpanUntuk": "Rekap kehadiran dan perhitungan gaji."
+    },
+    "masuk": null,
+    "pulang": null,
+    "lokasiKerja": [
+      {
+        "id": "lok-toko",
+        "nama": "Toko DAD",
+        "jenis": "TOKO"
+      },
+      {
+        "id": "lok-workshop",
+        "nama": "Workshop DAD",
+        "jenis": "WORKSHOP"
+      }
+    ],
+    "spkProyek": [
+      {
+        "id": "spk-demo-0007",
+        "nomor": "SPK-DEMO-0007",
+        "judul": "Instalasi neon box (contoh)"
+      }
+    ],
+    "tindakan": [
+      {
+        "kode": "ABSEN_MASUK",
+        "label": "Absen masuk",
+        "boleh": true,
+        "alasanTidakBoleh": null
+      },
+      {
+        "kode": "ABSEN_PULANG",
+        "label": "Absen pulang",
+        "boleh": false,
+        "alasanTidakBoleh": "Absen masuk dulu."
+      }
+    ]
+  }
+}

@@ -3045,6 +3045,108 @@
         }
       ]
     },
+    "absensi": {
+      "hariIniAbsensi": [
+        {
+          "nama": "belum-setuju",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/hari-ini-belum-setuju.json"
+        },
+        {
+          "nama": "belum-absen",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/hari-ini-belum-absen.json"
+        },
+        {
+          "nama": "sudah-masuk",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/hari-ini-sudah-masuk.json"
+        },
+        {
+          "nama": "libur",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/hari-ini-libur.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "absensi/akses-ditolak.json"
+        }
+      ],
+      "privasiAbsensi": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "absensi/privasi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/privasi-berhasil.json"
+        }
+      ],
+      "absen": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "absensi/absen-permintaan.json"
+        },
+        {
+          "nama": "permintaan-proyek",
+          "jenis": "permintaan",
+          "berkas": "absensi/absen-permintaan-proyek.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "absensi/absen-berhasil.json"
+        },
+        {
+          "nama": "di-luar-area",
+          "jenis": "galat",
+          "status": 422,
+          "berkas": "absensi/absen-di-luar-area.json"
+        },
+        {
+          "nama": "sudah-tercatat",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "absensi/absen-sudah-tercatat.json"
+        },
+        {
+          "nama": "privasi-belum",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "absensi/absen-privasi-belum.json"
+        }
+      ],
+      "riwayatAbsensi": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "absensi/riwayat-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/riwayat-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "absensi/riwayat-kosong.json"
+        }
+      ]
+    },
     "dana-belum-teridentifikasi": {
       "daftarDanaBelumTeridentifikasi": [
         {

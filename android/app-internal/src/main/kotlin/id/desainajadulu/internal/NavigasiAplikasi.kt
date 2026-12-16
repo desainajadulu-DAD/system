@@ -23,6 +23,7 @@ import id.desainajadulu.internal.navigasi.Rute
 import id.desainajadulu.internal.navigasi.grafKasir
 import id.desainajadulu.internal.navigasi.grafPesanan
 import id.desainajadulu.internal.navigasi.grafProduksi
+import id.desainajadulu.internal.navigasi.layarAbsensi
 import id.desainajadulu.internal.navigasi.layarKatalog
 import id.desainajadulu.internal.navigasi.layarLaporanKasir
 import id.desainajadulu.internal.navigasi.layarPelanggan
@@ -66,7 +67,8 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                         onBukaKatalog = { pengendali.navigate(Rute.DAFTAR_KATALOG) },
                         onBukaLaporanKasir = { pengendali.navigate(Rute.LAPORAN_KASIR) },
                         onBukaInquiryBaru = { pengendali.navigate(Rute.INQUIRY_BARU) },
-                        onBukaVerifikasiPembayaran = { pengendali.navigate(Rute.ANTREAN_VERIFIKASI) }
+                        onBukaVerifikasiPembayaran = { pengendali.navigate(Rute.ANTREAN_VERIFIKASI) },
+                        onBukaAbsensi = { pengendali.navigate(Rute.ABSENSI) }
                     )
                 }
                 // Hanya Owner; peran lain tidak punya pintu masuk dan rute ini menolak mereka.
@@ -89,6 +91,7 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
                 layarKatalog(pengendali, peran)
                 layarLaporanKasir(pengendali, peran) { tampilkanPesan(VisualSnackbarDad(it)) }
                 layarVerifikasiPembayaran(pengendali, peran, tampilkanPesan)
+                layarAbsensi(pengendali, peran, tampilkanPesan)
             }
         }
     }
