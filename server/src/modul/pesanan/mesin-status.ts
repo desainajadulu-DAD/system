@@ -91,7 +91,8 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: false,
     label: () => "Perlu perbaikan",
     tujuan: () => "PERBAIKAN",
-    ditahan: null,
+    // Hasil QC disimpan dari menu QC dengan checklist, foto, dan penanggung jawab (TASK-053, N72).
+    ditahan: "Hasil QC disimpan dari menu QC lengkap dengan checklist dan foto bukti.",
   },
   SELESAI_PERBAIKAN: {
     modul: ["SPK"],
@@ -107,7 +108,8 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: false,
     label: () => "Lulus QC",
     tujuan: ({ sisaRp }) => (sisaRp > 0 ? "MENUNGGU_PELUNASAN" : "SIAP_DISERAHKAN"),
-    ditahan: null,
+    // Lulus QC hanya lewat checklist QC agar butir, foto, dan invoice pelunasan tercatat (TASK-053, N72).
+    ditahan: "Hasil QC disimpan dari menu QC lengkap dengan checklist dan foto bukti.",
   },
   TUTUP_PESANAN: {
     modul: ["PSN"],

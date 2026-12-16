@@ -460,3 +460,47 @@ export async function buatInvoiceDpOtomatis(trx: Trx, penawaranId: string, sekar
   if (pesananId !== null) await alokasikanPesanan(trx, pesananId, null, sekarang);
   return { id: draf.id, nomor };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Invoice pelunasan otomatis saat QC lulus (QC-05, TASK-053, N72)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Dipanggil di transaksi hasil QC `LULUS` bila seluruh pesanan sudah menunggu pelunasan. Termin terakhir penawaran
+ * yang berlaku dibuatkan invoice dan langsung diterbitkan bila rekening resmi sudah diatur (sama dengan invoice DP
+ * otomatis). Tidak membuat apa-apa bila pesanan tanpa penawaran (kasir), penawaran hanya satu termin, termin terakhir
+ * sudah punya invoice, atau nominalnya nol. Nominal mengikuti termin penawaran; tidak ada angka yang dihitung baru.
+ */
+export async function buatInvoicePelunasanOtomatis(trx: Trx, pesananId: string, sekarang: Date): Promise<{ id: string; nomor: string | null } | null> {
+  const p = await trx.selectFrom("pesanan").select("penawaran_id").where("id", "=", pesananId).executeTakeFirst();
+  const penawaranId = p?.penawaran_id ?? null;
+  if (penawaranId === null) return null;
+  const versiBerlakuId = await versiBerlakuPenawaran(trx, penawaranId);
+  const termin = await trx
+    .selectFrom("termin_penawaran as t")
+    .innerJoin("versi_penawaran as v", "v.id", "t.versi_penawaran_id")
+    .select(["t.id", "t.urutan", "t.nominal_rp", "v.id as versi_id"])
+    .where("v.penawaran_id", "=", penawaranId)
+    .where("v.status", "=", "DISETUJUI")
+    .$if(versiBerlakuId !== null, (q) => q.where("v.id", "=", versiBerlakuId as string))
+    .orderBy("t.urutan")
+    .execute();
+  const terakhir = termin.at(-1);
+  if (terakhir === undefined || terakhir.urutan === 1) return null;
+  const ada = await trx.selectFrom("invoice").select("id").where("termin_penawaran_id", "=", terakhir.id).where("status", "<>", "VOID").executeTakeFirst();
+  if (ada !== undefined) return null;
+  const { nominalRp } = await nominalTermin(trx, penawaranId, terakhir.versi_id, termin, terakhir.urutan);
+  if (nominalRp < 1) return null;
+  const draf = await tulisDraf(trx, { penawaranId, versiBerlakuId, terminUrutan: terakhir.urutan, jatuhTempo: null, catatan: null, pelakuId: null, sekarang });
+  const rekening = await ambilPengaturan(trx, "rekening_resmi", sekarang);
+  if (rekening === null) return { id: draf.id, nomor: null };
+  const nomor = await terbitkanTerkunci(
+    trx,
+    { id: draf.id, versi: 1, jenis: draf.jenis, nominal_rp: String(draf.nominalRp) },
+    null,
+    undefined,
+    { sekarang, perangkat: null },
+  );
+  await alokasikanPesanan(trx, pesananId, null, sekarang);
+  return { id: draf.id, nomor };
+}

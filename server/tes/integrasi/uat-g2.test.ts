@@ -34,6 +34,7 @@ import {
   kosongkanRiwayatPengaturan,
   urutanAuditTerakhir,
 } from "../bantuan";
+import { putuskanQcUji } from "../bantuan-qc";
 import { setujuiDesainUji } from "../bantuan-desain";
 import { TABEL_PESANAN_UJI } from "../bantuan-pesanan";
 
@@ -186,7 +187,7 @@ function verifikasi(peran: string, b: DetailPembayaran): Promise<Response> {
 }
 
 describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)", () => {
-  const jejak = { versiId: "", penawaranId: "", pesananId: "", pembayaranId: "", persetujuanId: "", penanda: 0 };
+  const jejak = { versiId: "", penawaranId: "", pesananId: "", pembayaranId: "", persetujuanId: "", qcId: "", penanda: 0 };
 
   it("inquiry dan penawaran berdiskon dari Admin tertahan sampai Owner menyetujui (U08, PNW-03, APV-01)", async () => {
     jejak.penanda = await urutanAuditTerakhir(dbMigrasi);
@@ -336,8 +337,18 @@ describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)"
 
   it("lulus QC dengan sisa tagihan menunggu pelunasan; tidak ada tindakan untuk menyerahkan barang (U07)", async () => {
     let p = await selesaiProduksi("DESAINER", await bacaPesanan("DESAINER", jejak.pesananId));
-    p = await berhasil("KEPALA_PRODUKSI", await bacaPesanan("KEPALA_PRODUKSI", p.id), "LULUS_QC");
+    // Jalur Cetak diperiksa Admin lewat modul QC (TASK-053, N72).
+    [jejak.qcId] = await putuskanQcUji(db, p.id, { id: id("ADMIN"), peran: "ADMIN" }, "LULUS");
+    p = await bacaPesanan("ADMIN", p.id);
     expect(p.status).toBe("MENUNGGU_PELUNASAN");
+    // Invoice pelunasan (termin terakhir) terbit otomatis saat seluruh pesanan menunggu pelunasan.
+    const { invoice } = await isiDari(
+      await getDaftarInvoice(minta("ADMIN", `/penawaran/${jejak.penawaranId}/invoice`), konteks(jejak.penawaranId)),
+      skemaResponsDaftarInvoice,
+    );
+    expect(invoice.filter((i) => i.status !== "VOID").map((i) => [i.jenis, i.nominalRp])).toEqual(
+      expect.arrayContaining([["DP", DP_RP], [expect.stringMatching(/^(PELUNASAN|TERMIN)$/), TOTAL_RP - DP_RP]]),
+    );
     for (const peran of ["OWNER", "MANAGER", "ADMIN", "KEPALA_PRODUKSI"]) {
       const lihat = await bacaPesanan(peran, p.id);
       // Peran produksi tidak melihat uang (hak akses seminimal mungkin); peran keuangan melihat sisa tagihan.
@@ -359,7 +370,8 @@ describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)"
         ["PEMBAYARAN_DIVERIFIKASI", id("MANAGER")],
       ]),
     );
-    expect(dari(jejak.pesananId).map((a) => a.pelakuId)).toEqual(expect.arrayContaining([id("ADMIN"), id("DESAINER"), id("KEPALA_PRODUKSI")]));
+    expect(dari(jejak.pesananId).map((a) => a.pelakuId)).toEqual(expect.arrayContaining([id("ADMIN"), id("DESAINER")]));
+    expect(dari(jejak.qcId).map((a) => [a.tindakan, a.pelakuId])).toEqual(expect.arrayContaining([["QC_HASIL_DISIMPAN", id("ADMIN")]]));
     expect(JSON.stringify(audit)).not.toMatch(/kata_?sandi|token/i);
   });
 });
