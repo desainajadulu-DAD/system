@@ -112,6 +112,7 @@ export async function bacaPenawaran(db: Db, id: string, sekarang: Date = new Dat
   return {
     penawaran: {
       id: v.id,
+      penawaranId: v.penawaran_id,
       nomor: v.nomor,
       versi: v.nomor_versi,
       versiData: v.versi,

@@ -337,7 +337,10 @@ const skemaTermin = z
 
 export const skemaPenawaran = z
   .object({
+    /** Id versi penawaran: dipakai untuk membuka, mengubah, mengirim, dan membuat versi baru. */
     id: z.string().min(1),
+    /** Id penawaran (bukan id versi), sama untuk semua versi: dipakai `POST /penawaran/{id}/pesanan` dan `/penawaran/{id}/invoice`. */
+    penawaranId: z.string().min(1),
     nomor: z.string().min(1),
     versi: z.int().min(1),
     /** Penanda penguncian optimis; naik setiap kali disimpan. */

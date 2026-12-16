@@ -21,7 +21,6 @@ import { endpointBuatInquiry, endpointBuatPenawaran } from "@/kontrak/penawaran/
 import { skemaResponsPesanan, type DetailPesanan, type KodeTindakanPesanan } from "@/kontrak/pesanan/kontrak";
 import { buatAkunOwnerAwal } from "@/modul/akses/akun-owner";
 import { buatSesi } from "@/modul/akses/sesi";
-import { bacaKonteksPenawaran } from "@/modul/penjualan/penawaran/daftar";
 import { ubahPengaturan } from "@/modul/pengaturan/ubah";
 import { tanggalWib } from "@/umum/waktu";
 import {
@@ -251,8 +250,8 @@ describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)"
     );
     expect(keputusan.status, await keputusan.clone().text()).toBe(200);
 
-    // Id penawaran (bukan id versi) dibaca seperti halaman web: API belum mengembalikannya (temuan T-G2-01).
-    jejak.penawaranId = (await bacaKonteksPenawaran(db, jejak.versiId)).penawaranId;
+    // Pesanan dan invoice memakai id penawaran (bukan id versi) dari respons API (T-G2-01).
+    jejak.penawaranId = terkirim.penawaran.penawaranId;
     const { invoice } = await isiDari(
       await getDaftarInvoice(minta("ADMIN", `/penawaran/${jejak.penawaranId}/invoice`), konteks(jejak.penawaranId)),
       skemaResponsDaftarInvoice,
