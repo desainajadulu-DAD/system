@@ -9,6 +9,7 @@ import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
 import type { StatusPublik } from "@/kontrak/status-pesanan/kontrak";
 import { pesanBuktiPesanan, pesanTanyaPesanan } from "@/modul/komunikasi/whatsapp";
 import { LABEL_STATUS_PELANGGAN, langkahPelanggan } from "@/modul/status-pesanan/status-publik";
+import { klienDariHeader } from "@/modul/tautan/penawaran";
 import { bacaStatusPesanan } from "../../_data/repositori-status";
 import { BelumDiatur, LencanaDemo } from "../../_komponen/Umum";
 import gaya from "../../toko.module.css";
@@ -79,7 +80,7 @@ function Pembayaran({ s, tautan }: { s: StatusPublik; tautan: string }): ReactNo
 
 async function IsiStatus({ params }: PropsHalaman): Promise<ReactNode> {
   const [{ kode }, h] = await Promise.all([params, headers()]);
-  const s = await bacaStatusPesanan(decodeURIComponent(kode));
+  const s = await bacaStatusPesanan(decodeURIComponent(kode), klienDariHeader(h));
   if (s === undefined) notFound();
   const asal = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host") ?? "localhost"}`;
   const tautan = `${asal}/s/${encodeURIComponent(s.kode)}`;

@@ -132,7 +132,8 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [ ] |
 | 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
-| 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend menyusul |
+| 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend inti selesai di TASK-058b; sisa: halaman status dan lacak lepas dari layout toko online agar bisa dibuka sebelum toko buka (N73 h, perlu Stitch), tombol keputusan desain, unduh invoice dan kuitansi, ajukan komplain, ulasan Google, testimoni, izin portofolio, ikon media sosial |
+| 64a | TASK-058b | Tautan status dari basis data (server) | G3 · Tautan status dan komunikasi | Backend | [x] (N73) |
 | 65 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 66 | TASK-060 | Notifikasi internal dan push | G3 · Tautan status dan komunikasi | Campuran | [ ] |
 | 67 | TASK-061 | Komplain dan garansi | G3 · Komplain, tutup pesanan, web | Campuran | [ ] |
@@ -1047,9 +1048,24 @@ Langkah:
 2. Tidak menampilkan alamat lengkap (TTS-03); lokasi toko, ikon kanal, dan saat selesai tombol ulasan Google, testimoni, izin portofolio (TTS-05).
 3. Status per item untuk pesanan gabungan.
 Kriteria selesai:
-- [ ] Tes Playwright tampilan HP untuk setiap status pesanan
+- [x] Tes Playwright tampilan HP untuk setiap status pesanan (TASK-058b)
 - [ ] KB-S, KB-L, KB-G
 Bergantung pada: TASK-057
+
+### TASK-058b: Tautan status dari basis data (server)
+Fitur: F-055
+Tujuan: Halaman status pelanggan membaca data pesanan asli, bukan data contoh.
+Skill: Kerja Bertahap, DAD Postgres, Database Migrations, Vercel React Best Practices
+Berkas/area: `server/src/modul/status-pesanan/`, `server/src/app/api/v1/status/`, `server/src/app/api/v1/pesanan/[id]/tautan-status/`, `server/src/app/(toko)/toko/_data/repositori-status.ts`
+Langkah:
+1. Jenis tautan `STATUS` per pesanan (migrasi 0043); staf berhak kelola pesanan melihat dan membuat ulang tautan (TTS-01).
+2. `GET /api/v1/status/{kode}` dan `POST /api/v1/status/lacak` dari basis data dengan pembatas laju per IP (TTS-06).
+3. Halaman `/toko/status/{kode}` dan lacak memakai layanan yang sama saat sumber data `api`.
+Kriteria selesai:
+- [x] Tes integrasi: isi status tanpa data pribadi, dana hanya terverifikasi, status per item, desain, foto progres, lacak, pembatas laju, hak akses, audit
+- [x] Tes Playwright tampilan HP untuk setiap status pesanan
+- [x] KB-S, KB-G
+Bergantung pada: TASK-058 (frontend), TASK-051, TASK-052
 
 ### TASK-059: WhatsApp satu ketuk
 Fitur: F-056

@@ -22,7 +22,7 @@ import { waktuWib } from "@/umum/waktu";
 import { akhiranCocok, PembatasLaju } from "./status-publik";
 
 /**
- * Tautan status pesanan dari basis data (TASK-058 backend; TTS-01 sampai TTS-06; keputusan N72).
+ * Tautan status pesanan dari basis data (TASK-058 backend; TTS-01 sampai TTS-06; keputusan N73).
  *
  * - Satu tautan status aktif per pesanan Jalur Cetak, Jalur Proyek, atau gabungan (pesanan dari penawaran).
  *   Kode disimpan sebagai hash; salinan terenkripsi dipakai agar tautan yang sama bisa dikirim ulang.

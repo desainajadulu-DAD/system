@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sql } from "kysely";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { bacaStatusPesanan, lacakPesanan } from "@/app/(toko)/toko/_data/repositori-status";
 import { POST as postBuat } from "@/app/api/v1/penawaran/[id]/pesanan/route";
 import { GET as getTautan, POST as postTautan } from "@/app/api/v1/pesanan/[id]/tautan-status/route";
 import { POST as postTindakan } from "@/app/api/v1/pesanan/[id]/tindakan/route";
@@ -29,7 +30,7 @@ import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAks
 import { buatPenawaranUji, catatPembayaranUji, type BarisUji } from "../bantuan-pesanan";
 
 /**
- * TASK-058 backend: tautan status pesanan dari basis data (F-055; TTS-01 sampai TTS-06; keputusan N72).
+ * TASK-058 backend: tautan status pesanan dari basis data (F-055; TTS-01 sampai TTS-06; keputusan N73).
  * Setiap respons diperiksa dengan skema kontrak `status-pesanan` (KB-K). Angka uang di sini angka uji, bukan angka DAD.
  */
 
@@ -384,5 +385,30 @@ describe("lacak dengan nomor pesanan dan 4 angka WhatsApp (TTS-06)", () => {
     for (let i = 0; i < 5; i += 1) await galat(await lacak({ nomor: "PSN-1999-0000", akhiranWhatsapp: "0000" }, ip), 404, "TIDAK_DITEMUKAN");
     await galat(await lacak({ nomor: p.nomor, akhiranWhatsapp: empat }, ip), 429, "TERLALU_BANYAK_PERMINTAAN");
     await isiDari(await lacak({ nomor: p.nomor, akhiranWhatsapp: empat }), endpointLacakPesanan.respons.skema);
+  });
+});
+
+describe("halaman status memakai basis data saat sumber data api", () => {
+  it("membaca status dan melacak lewat layanan yang sama; kode salah menjadi halaman tidak ditemukan", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUMBER_DATA", "api");
+    try {
+      const p = await buat([CETAK]);
+      const kode = await kodeBaru(p);
+      const klien = { ip: "10.7.0.1", perangkat: "HP Pelanggan Uji" };
+      expect((await bacaStatusPesanan(kode, klien))?.nomor).toBe(p.nomor);
+      expect(await bacaStatusPesanan("A".repeat(22), klien)).toBeUndefined();
+      const { whatsapp } = await db
+        .selectFrom("pesanan as x")
+        .leftJoin("pelanggan as y", "y.id", "x.pelanggan_id")
+        .select(sql<string>`coalesce(x.whatsapp_pelanggan, y.whatsapp)`.as("whatsapp"))
+        .where("x.id", "=", p.id)
+        .executeTakeFirstOrThrow();
+      const hasil = await lacakPesanan({ nomor: p.nomor, akhiranWhatsapp: whatsapp.replace(/\D/g, "").slice(-4) }, { ip: "10.7.0.2", perangkat: null });
+      expect(hasil).toEqual({ ok: true, status: 200, data: { kode } });
+      const salah = await lacakPesanan({ nomor: "PSN-1999-0001", akhiranWhatsapp: "0000" }, { ip: "10.7.0.3", perangkat: null });
+      expect(salah).toMatchObject({ ok: false, galat: { kode: "TIDAK_DITEMUKAN" } });
+    } finally {
+      vi.stubEnv("NEXT_PUBLIC_SUMBER_DATA", "contoh");
+    }
   });
 });

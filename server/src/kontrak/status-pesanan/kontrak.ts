@@ -30,7 +30,7 @@ import contohTautanKosong from "./contoh/tautan-status-kosong.json";
  * - Pembayaran hanya menampilkan dana yang **sudah terverifikasi** staf; bukti yang belum dicocokkan
  *   tidak pernah tampil sebagai lunas.
  * - Tautan dibuat, dicabut, dan dibuat ulang oleh staf berhak kelola pesanan (TTS-01). Tautan aktif dibaca ulang
- *   dari salinan terenkripsi; tanpa kunci server, `url` kosong dan staf membuat tautan baru (keputusan N72).
+ *   dari salinan terenkripsi; tanpa kunci server, `url` kosong dan staf membuat tautan baru (keputusan N73).
  */
 
 const skemaKodeTautan = z.string().regex(/^[A-Za-z0-9_-]{22,64}$/, "Kode tautan tidak valid.");

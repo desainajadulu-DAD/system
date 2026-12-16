@@ -55,3 +55,38 @@ test("menunggu DP dengan bukti sedang dicocokkan tidak pernah tampil lunas; kode
   await page.goto("/toko/status/kodeYangTidakAdaSamaSekali123");
   await expect(page.getByRole("heading", { name: "Halaman tidak ditemukan" })).toBeVisible();
 });
+
+// Setiap status pesanan di tampilan HP (TASK-058 kriteria selesai): label pelanggan, tahap aktif, uang, tanpa geser ke samping.
+const SETIAP_STATUS = [
+  { status: "MENUNGGU_DP", label: "Menunggu pembayaran DP", tahap: "Pembayaran DP", lunas: false },
+  { status: "PROSES_DESAIN", label: "Desain sedang dibuat", tahap: "Desain", lunas: false },
+  { status: "MENUNGGU_PERSETUJUAN_DESAIN", label: "Menunggu persetujuan desain Anda", tahap: "Desain", lunas: false },
+  { status: "PRODUKSI", label: "Sedang diproduksi", tahap: "Produksi", lunas: false },
+  { status: "QC", label: "Pemeriksaan kualitas", tahap: "Produksi", lunas: false },
+  { status: "PERBAIKAN", label: "Sedang diperbaiki", tahap: "Produksi", lunas: false },
+  { status: "MENUNGGU_PELUNASAN", label: "Menunggu pelunasan", tahap: "Produksi", lunas: false },
+  { status: "SIAP_DISERAHKAN", label: "Siap diserahkan", tahap: "Siap diserahkan", lunas: true },
+  { status: "SELESAI", label: "Selesai", tahap: null, lunas: true },
+  { status: "DIBATALKAN", label: "Dibatalkan", tahap: "Dibatalkan", lunas: false },
+] as const;
+
+for (const k of SETIAP_STATUS) {
+  test(`tampilan HP status ${k.status}`, async ({ page }) => {
+    const kode = `demo-status-${k.status.toLowerCase().replaceAll("_", "-")}`.padEnd(22, "0");
+    await page.goto(`/s/${kode}`);
+    await page.waitForURL(`**/toko/status/${kode}`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("DEMO-ST-");
+    await expect(page.getByRole("status").first()).toHaveText(k.label);
+    if (k.tahap === null) {
+      // Pesanan selesai: semua tahap tercentang, tidak ada tahap aktif.
+      await expect(page.locator("[aria-current=step]")).toHaveCount(0);
+    } else {
+      await expect(page.locator("[aria-current=step]")).toContainText(k.tahap);
+    }
+    await expect(page.getByText("Lunas", { exact: true })).toHaveCount(k.lunas ? 1 : 0);
+    await expect(page.getByRole("heading", { name: "Serah terima" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Tanya lewat WhatsApp" })).toBeVisible();
+    const lebar = await page.evaluate(() => ({ isi: document.documentElement.scrollWidth, layar: window.innerWidth }));
+    expect(lebar.isi).toBeLessThanOrEqual(lebar.layar);
+  });
+}

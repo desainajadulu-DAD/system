@@ -1,7 +1,7 @@
 import { sql, type Kysely } from "kysely";
 
 /**
- * Tautan status pesanan (TASK-058 backend; TTS-01, TTS-06; keputusan N72).
+ * Tautan status pesanan (TASK-058 backend; TTS-01, TTS-06; keputusan N73).
  *
  * - `tautan_pelanggan` mendapat jenis `STATUS` yang menunjuk pesanan; satu tautan status aktif per pesanan.
  * - Kode dan penyimpanannya sama dengan tautan penawaran, unggah, dan desain: hash SHA-256 untuk pencarian, salinan
