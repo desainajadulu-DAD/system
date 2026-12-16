@@ -115,7 +115,8 @@ fun LayarLainnya(
     onBukaKatalog: () -> Unit = {},
     onBukaLaporanKasir: () -> Unit = {},
     onBukaInquiryBaru: () -> Unit = {},
-    onBukaVerifikasiPembayaran: () -> Unit = {}
+    onBukaVerifikasiPembayaran: () -> Unit = {},
+    onBukaAbsensi: () -> Unit = {}
 ) {
     var tanyaKeluar by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -126,6 +127,12 @@ fun LayarLainnya(
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            // Absensi milik sendiri untuk semua peran internal (TASK-074, N73); server menolak akun yang tidak
+            // terdaftar sebagai karyawan.
+            if (peran != null) {
+                JudulBagian(stringResource(R.string.lainnya_kehadiran))
+                BarisMenu(R.drawable.ikon_absensi, stringResource(R.string.lainnya_absensi), onBukaAbsensi)
+            }
             // Katalog untuk peran yang boleh membaca master produk di server; pelanggan untuk Owner, Manager
             // (hanya melihat, keputusan N33), dan Admin.
             if (peran in PERAN_LIHAT_KATALOG || peran in PERAN_LIHAT_PELANGGAN) {

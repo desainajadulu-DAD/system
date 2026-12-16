@@ -4,6 +4,7 @@
     <string name="kmr_galeri">Pilih dari galeri</string>
     <string name="kmr_tutup">Tutup kamera</string>
     <string name="kmr_izin">Izinkan kamera untuk memotret, atau pilih foto dari galeri.</string>
+    <string name="kmr_izin_swafoto">Absensi memerlukan swafoto dari kamera depan. Izinkan kamera untuk melanjutkan.</string>
     <string name="kmr_izinkan">Izinkan kamera</string>
     <string name="kmr_gagal">Foto gagal diambil. Coba lagi.</string>
     <string name="kmr_memproses">Menyiapkan foto…</string>
