@@ -148,13 +148,8 @@ const skemaTautanStatus = z
   })
   .strict();
 
-const skemaResponsTautanStatus = z
-  .object({
-    tautanStatus: skemaTautanStatus.nullable(),
-    /** Peran boleh membuat atau mengganti tautan status (hak kelola pesanan). */
-    bolehBuatTautan: z.boolean(),
-  })
-  .strict();
+/** Hanya untuk peran berhak kelola pesanan: tautan status menampilkan angka uang pesanan. */
+const skemaResponsTautanStatus = z.object({ tautanStatus: skemaTautanStatus.nullable() }).strict();
 
 const skemaResponsTautanStatusBaru = z.object({ tautanStatus: skemaTautanStatus.extend({ url: z.url() }) }).strict();
 

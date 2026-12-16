@@ -40612,14 +40612,10 @@
                           "type": "null"
                         }
                       ]
-                    },
-                    "bolehBuatTautan": {
-                      "type": "boolean"
                     }
                   },
                   "required": [
-                    "tautanStatus",
-                    "bolehBuatTautan"
+                    "tautanStatus"
                   ],
                   "additionalProperties": false
                 },
@@ -40629,14 +40625,12 @@
                       "tautanStatus": {
                         "url": "https://desainajadulu.com/s/DEMOdemoDEMOdemo0000st",
                         "dibuatPada": "2026-12-15T07:00:00.000Z"
-                      },
-                      "bolehBuatTautan": true
+                      }
                     }
                   },
                   "kosong": {
                     "value": {
-                      "tautanStatus": null,
-                      "bolehBuatTautan": true
+                      "tautanStatus": null
                     }
                   }
                 }

@@ -187,7 +187,7 @@ async function IsiStatus({ params }: PropsHalaman): Promise<ReactNode> {
               <dt>Cara</dt>
               <dd>{st !== null ? LABEL_CARA[st.cara] : "Dikabari tim saat siap"}</dd>
               <dt>Jadwal</dt>
-              <dd>{st?.jadwal != null ? waktuSingkat(st.jadwal) : "Dikabari tim saat siap"}</dd>
+              <dd>{st !== null && st.jadwal !== null ? waktuSingkat(st.jadwal) : "Dikabari tim saat siap"}</dd>
               {st?.cara === "KIRIM" ? (
                 <>
                   <dt>Nomor resi</dt>
