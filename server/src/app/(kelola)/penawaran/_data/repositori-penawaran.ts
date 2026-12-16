@@ -147,6 +147,9 @@ function cocok(p: RingkasPenawaran, k: KueriDaftarPenawaran): boolean {
   return kata === "" || [p.nomor, p.inquiry.nomor, p.pelanggan.nama, p.pelanggan.namaUsaha ?? ""].some((t) => t.toLocaleLowerCase("id").includes(kata));
 }
 
+/** Id penawaran contoh (bukan id versi): sama untuk semua versi satu nomor, seperti di server. */
+const idPenawaranDemo = (nomor: string): string => `pnw-${nomor}`;
+
 /** Rincian untuk penawaran contoh tanpa berkas rincian sendiri: satu baris per jalur, termin DP 50% dan pelunasan. */
 function rakitDetail(r: RingkasPenawaran, hariIni: string): Penawaran {
   const porsi = r.jalur.length === 2 ? [Math.round(r.totalRp * 0.7), r.totalRp - Math.round(r.totalRp * 0.7)] : [r.totalRp];
@@ -154,6 +157,7 @@ function rakitDetail(r: RingkasPenawaran, hariIni: string): Penawaran {
   const alasan = alasanTidakBisaDikirim(r.status, [], r.berlakuSampai, hariIni);
   return {
     id: r.id,
+    penawaranId: idPenawaranDemo(r.nomor),
     nomor: r.nomor,
     versi: r.versi,
     versiData: 1,
@@ -230,7 +234,7 @@ function buatRepositoriContoh(): RepositoriContoh {
   };
 
   const konteks = (p: Penawaran): KonteksPenawaran => ({
-    penawaranId: `pnw-${p.nomor}`,
+    penawaranId: idPenawaranDemo(p.nomor),
     versi: (versiPer.get(p.nomor) ?? [p.id])
       .map((id) => cari(id))
       .filter((v): v is Penawaran => v !== undefined)
@@ -364,6 +368,7 @@ function buatRepositoriContoh(): RepositoriContoh {
         const baru = skemaPenawaran.parse({
           ...isi,
           id: idVersi,
+          penawaranId: idPenawaranDemo(nomor),
           nomor,
           versi: 1,
           versiData: 1,

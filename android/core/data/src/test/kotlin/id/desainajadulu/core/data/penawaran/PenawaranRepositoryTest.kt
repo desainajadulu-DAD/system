@@ -58,6 +58,7 @@ class PenawaranRepositoryTest {
         assertEquals(contoh.penawaran.subtotalRp, hitung.subtotalRp)
         assertEquals(contoh.penawaran.totalRp, hitung.totalRp)
         assertEquals(contoh.penawaran.termin.map { it.nominalRp }, hitung.terminRp)
+        assertEquals("pnw-PNW-2026-0012", contoh.penawaran.penawaranId)
     }
 
     @Test
@@ -113,6 +114,9 @@ class PenawaranRepositoryTest {
         assertEquals(2, v2.versi)
         assertEquals(StatusPenawaran.DRAF, v2.status)
         assertEquals(terkirim.totalRp, v2.totalRp)
+        // Id versi berganti, id penawaran tetap: dipakai saat membuat pesanan dan invoice (T-G2-01).
+        assertTrue(v2.id != pnw.id)
+        assertEquals(pnw.penawaranId, v2.penawaranId)
     }
 
     @Test

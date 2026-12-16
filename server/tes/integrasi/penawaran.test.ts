@@ -196,6 +196,9 @@ describe("buat penawaran", () => {
     const mulai = await urutanAuditTerakhir(dbMigrasi);
     const { inquiry, penawaran } = await penawaranBaru();
     expect(penawaran.nomor).toMatch(/^PNW-\d{4}-\d{4,}$/);
+    // `id` adalah id versi; `penawaranId` id penawaran untuk membuat pesanan dan invoice (T-G2-01).
+    const asal = await dbMigrasi.selectFrom("versi_penawaran").select("penawaran_id").where("id", "=", penawaran.id).executeTakeFirstOrThrow();
+    expect(penawaran.penawaranId).toBe(asal.penawaran_id);
     expect(penawaran.versi).toBe(1);
     expect(penawaran.status).toBe("DRAF");
     expect(new Set(penawaran.baris.map((b) => b.jalur))).toEqual(new Set(["CETAK", "PROYEK"]));

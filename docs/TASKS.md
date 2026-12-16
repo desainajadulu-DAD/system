@@ -123,7 +123,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 53 | TASK-038 | Pembalik, nota kredit, refund | G2 · Pembayaran | Backend | [x] |
 | 54 | TASK-043 | Perubahan order dan pembatalan | G2 · Perubahan dan pembatalan | Campuran | [x] menunggu tinjauan Owner |
 | 55 | TASK-049 | Testing gelombang G2 | G2 · Uji dan deploy G2 | Testing | [x] tes otomatis lulus, siap deploy; uji manual HP dan tablet menunggu Owner (`docs/uji/uat-g2.md`) |
-| 55a | TASK-049a | Id penawaran di respons API (temuan T-G2-01) | G2 · Uji dan deploy G2 | Backend | [ ] |
+| 55a | TASK-049a | Id penawaran di respons API (temuan T-G2-01) | G2 · Uji dan deploy G2 | Backend | [x] |
 | 56 | TASK-055 | Layar desain Android | G3 · Desain | Frontend | [x] menunggu persetujuan desain Owner (N63) |
 | 57 | TASK-050 | Penyimpanan berkas dan unggah file pelanggan | G3 · Desain | Backend | [x] menunggu angka batas unggah dari Owner (N69) |
 | 58 | TASK-051 | Desain berversi dan jatah revisi | G3 · Desain | Backend | [x] |
@@ -910,8 +910,8 @@ Langkah:
 2. Samakan model Android.
 3. `server/tes/integrasi/uat-g2.test.ts` memakai `penawaranId` dari API, bukan `bacaKonteksPenawaran`.
 Kriteria selesai:
-- [ ] Respons penawaran memuat `penawaranId` dan tes kontrak lulus
-- [ ] Tes UAT G2 memakai id dari API
+- [x] Respons penawaran memuat `penawaranId` dan tes kontrak lulus
+- [x] Tes UAT G2 memakai id dari API
 Bergantung pada: TASK-049
 
 ---

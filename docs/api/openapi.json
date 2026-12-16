@@ -52874,6 +52874,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -53429,6 +53433,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -53464,6 +53469,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 1,
@@ -54663,6 +54669,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -55218,6 +55228,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -55253,6 +55264,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 1,
@@ -55390,6 +55402,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 1,
@@ -55623,6 +55636,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -56178,6 +56195,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -56213,6 +56231,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 2,
@@ -56991,6 +57010,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -57546,6 +57569,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -57581,6 +57605,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 3,
@@ -57894,6 +57919,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -58449,6 +58478,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -58484,6 +58514,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12-v2",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 2,
                         "versiData": 1,
@@ -58759,6 +58790,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "penawaranId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "nomor": {
                           "type": "string",
                           "minLength": 1
@@ -59314,6 +59349,7 @@
                       },
                       "required": [
                         "id",
+                        "penawaranId",
                         "nomor",
                         "versi",
                         "versiData",
@@ -59349,6 +59385,7 @@
                     "value": {
                       "penawaran": {
                         "id": "pnw-contoh-12",
+                        "penawaranId": "pnw-PNW-2026-0012",
                         "nomor": "PNW-2026-0012",
                         "versi": 1,
                         "versiData": 3,
