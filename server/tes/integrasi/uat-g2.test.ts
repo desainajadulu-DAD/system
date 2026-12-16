@@ -35,6 +35,7 @@ import {
   kosongkanRiwayatPengaturan,
   urutanAuditTerakhir,
 } from "../bantuan";
+import { setujuiDesainUji } from "../bantuan-desain";
 import { TABEL_PESANAN_UJI } from "../bantuan-pesanan";
 
 /**
@@ -329,8 +330,8 @@ describe("satu pesanan uji dari inquiry sampai DP terverifikasi (G2, U05–U08)"
     let p = await bacaPesanan("ADMIN", jejak.pesananId);
     expect(p.pembayaran).toMatchObject({ terverifikasiRp: DP_RP, dpTerverifikasi: true });
     expect(p.status).toBe("PROSES_DESAIN");
-    p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
-    p = await berhasil("ADMIN", p, "MULAI_PRODUKSI");
+    await setujuiDesainUji(db, p.id, { id: id("DESAINER"), peran: "DESAINER" });
+    p = await berhasil("ADMIN", await bacaPesanan("ADMIN", p.id), "MULAI_PRODUKSI");
     expect(p.status).toBe("PRODUKSI");
   });
 

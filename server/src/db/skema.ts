@@ -864,9 +864,9 @@ export interface TabelTautanPelanggan extends KolomStandar {
   alasan_cabut: string | null;
 }
 
-export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS";
+export type JenisTautanPelangganDb = "PENAWARAN" | "UNGGAH_BERKAS" | "DESAIN";
 
-export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK";
+export type JenisBerkasDb = "FILE_PELANGGAN" | "FOTO_PROGRES_SPK" | "DRAF_DESAIN";
 export type TipeBerkasDb = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
 
 /** Berkas tersimpan (migrasi 0038, TASK-050); append-only, isi berkas di penyimpanan berkas. */
@@ -1052,6 +1052,69 @@ export interface TabelFotoProgres {
   dibuat_oleh: SekaliTulis<string>;
 }
 
+export type StatusDesainDb = "DIKERJAKAN" | "MENUNGGU_PERSETUJUAN" | "REVISI_DIMINTA" | "DISETUJUI" | "FINAL";
+export type StatusVersiDesainDb = "DRAF" | "MENUNGGU_PERSETUJUAN" | "REVISI_DIMINTA" | "DISETUJUI";
+
+/** Butir cek siap cetak yang dicentang (DSN-05), disalin saat desain final. */
+export interface ButirCekSiapCetak {
+  kode: string;
+  label: string;
+  keterangan: string | null;
+}
+
+/** Pekerjaan desain per pekerjaan pesanan (migrasi 0041). */
+export interface TabelPekerjaanDesain {
+  id: Generated<string>;
+  pesanan_id: SekaliTulis<string>;
+  pekerjaan_id: SekaliTulis<string>;
+  jalur: SekaliTulis<JalurPekerjaanDb>;
+  status: ColumnType<StatusDesainDb, StatusDesainDb | undefined, StatusDesainDb>;
+  desainer_id: string | null;
+  cek_siap_cetak: ColumnType<ButirCekSiapCetak[] | null, never, string | null>;
+  cek_oleh: ColumnType<string | null, never, string | null>;
+  cek_pada: ColumnType<Date | null, never, Date | null>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  diubah_pada: WaktuBawaan;
+  dibuat_oleh: SekaliTulis<string>;
+  diubah_oleh: string | null;
+  versi: Generated<number>;
+}
+
+/** Versi draf desain bernomor (migrasi 0041). */
+export interface TabelVersiDesain {
+  id: Generated<string>;
+  desain_id: SekaliTulis<string>;
+  nomor: SekaliTulis<number>;
+  status: ColumnType<StatusVersiDesainDb, StatusVersiDesainDb | undefined, StatusVersiDesainDb>;
+  catatan_desainer: string | null;
+  jumlah_berkas_direncanakan: number;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string>;
+  dikirim_pada: ColumnType<Date | null, never, Date | null>;
+  diputuskan_pada: ColumnType<Date | null, never, Date | null>;
+}
+
+/** Berkas draf per versi desain (migrasi 0041), append-only. */
+export interface TabelBerkasVersiDesain {
+  versi_id: SekaliTulis<string>;
+  berkas_id: SekaliTulis<string>;
+  urutan: SekaliTulis<number>;
+  dibuat_pada: SekaliTulis<Date, Date | string | undefined>;
+  dibuat_oleh: SekaliTulis<string>;
+}
+
+/** Keputusan pelanggan atas versi desain di tautan (migrasi 0041; DSN-04), append-only. */
+export interface TabelKeputusanDesain {
+  id: Generated<string>;
+  versi_id: SekaliTulis<string>;
+  keputusan: SekaliTulis<"SETUJU" | "REVISI">;
+  catatan: SekaliTulis<string | null, string | null | undefined>;
+  tautan_id: SekaliTulis<string>;
+  alamat_ip: SekaliTulis<string>;
+  perangkat: SekaliTulis<string | null, string | null | undefined>;
+  pada: SekaliTulis<Date, Date | string | undefined>;
+}
+
 export interface Basisdata {
   referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
   versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
@@ -1118,6 +1181,10 @@ export interface Basisdata {
   tahap_spk: TabelTahapSpk;
   log_produksi: TabelLogProduksi;
   foto_progres: TabelFotoProgres;
+  pekerjaan_desain: TabelPekerjaanDesain;
+  versi_desain: TabelVersiDesain;
+  berkas_versi_desain: TabelBerkasVersiDesain;
+  keputusan_desain: TabelKeputusanDesain;
   keputusan_penawaran: TabelKeputusanPenawaran;
   invoice: TabelInvoice;
   item_invoice: TabelItemInvoice;

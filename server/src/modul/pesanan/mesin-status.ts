@@ -11,6 +11,8 @@ import { alasanTidakBolehBatal } from "./pembatalan-aturan";
  * - Hak tindakan mengikuti matriks `hak_akses` (migrasi 0005): pelaku butuh `KELOLA` pada salah satu modul tindakan.
  * - Masuk `PROSES_DESAIN` atau `PRODUKSI` butuh DP terverifikasi (PSN-04, R06).
  * - Tutup pesanan **ditahan** sampai checklist tutup (PSN-08, TASK-062) tersedia (keputusan N53).
+ * - Kirim draf dan minta revisi **ditahan** di pesanan: lewat menu Desain dan tautan desain pelanggan (TASK-051, N71).
+ *   Masuk produksi dari tahap desain menunggu desain final.
  * - Selesai produksi **ditahan** di pesanan: pekerjaan pindah ke QC saat tahap terakhir SPK selesai (TASK-052, N70).
  * - Pembatalan tidak lewat endpoint tindakan umum: tombolnya membuka formulir pembatalan dengan ringkasan biaya dan
  *   persetujuan Owner (PSN-07, TASK-043a, `pembatalan.ts`). Pesanan gabungan yang salah satu pekerjaannya sudah lewat
@@ -62,7 +64,8 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: false,
     label: () => "Draf desain dikirim ke pelanggan",
     tujuan: () => "MENUNGGU_PERSETUJUAN_DESAIN",
-    ditahan: null,
+    // Draf dikirim dari menu Desain agar versi dan berkasnya tercatat (TASK-051, N71).
+    ditahan: "Draf dikirim dari menu Desain setelah berkasnya diunggah.",
   },
   MINTA_REVISI_DESAIN: {
     modul: ["DSN", "PSN"],
@@ -70,7 +73,8 @@ export const ATURAN_TINDAKAN: Record<KodeTindakanPesanan, AturanTindakan> = {
     tingkatPesanan: false,
     label: () => "Pelanggan minta revisi",
     tujuan: () => "PROSES_DESAIN",
-    ditahan: null,
+    // Revisi diminta pelanggan sendiri di tautan desain (DSN-02, N63 d, N71).
+    ditahan: "Pelanggan meminta revisi sendiri lewat tautan desain.",
   },
   SELESAI_PRODUKSI: {
     modul: ["SPK"],
@@ -159,6 +163,16 @@ export interface PekerjaanRingkas {
   id: string;
   jalur: JalurPekerjaan;
   status: StatusPesanan;
+  /** Status pekerjaan desain (TASK-051); `null` atau tidak ada bila pekerjaan ini belum lewat desain. */
+  statusDesain?: string | null;
+}
+
+export const ALASAN_DESAIN_BELUM_FINAL = "Desain belum final. Pelanggan menyetujui draf di tautan desain, lalu Jalur Cetak lewat cek siap cetak.";
+
+/** Masuk produksi dari tahap desain hanya bila desainnya final (DSN-04, DSN-05; TASK-051). */
+export function alasanDesainBelumFinal(kode: KodeTindakanPesanan, asal: StatusPesanan, statusDesain: string | null | undefined): string | null {
+  if (kode !== "MULAI_PRODUKSI" || asal !== "MENUNGGU_PERSETUJUAN_DESAIN") return null;
+  return statusDesain === "FINAL" ? null : ALASAN_DESAIN_BELUM_FINAL;
 }
 
 export interface KonteksTindakan {
@@ -206,7 +220,10 @@ export function susunTindakan(k: KonteksTindakan): TindakanTersedia[] {
     if (!TINDAKAN_SAH[kode].includes(asal) || !bolehPeran(kode, k.modulKelola)) return;
     const aturan = ATURAN_TINDAKAN[kode];
     // Pembatalan atas pesanan keseluruhan: setiap pekerjaan aktif harus belum lewat produksi (PSN-07).
-    const alasan = kode === "AJUKAN_PEMBATALAN" ? alasanTidakBolehBatal(asal, k.pekerjaan, 0) : alasanTertahan(kode, k);
+    const alasan =
+      kode === "AJUKAN_PEMBATALAN"
+        ? alasanTidakBolehBatal(asal, k.pekerjaan, 0)
+        : (alasanTertahan(kode, k) ?? alasanDesainBelumFinal(kode, asal, (pekerjaan ?? k.pekerjaan[0]).statusDesain));
     hasil.push({
       kode,
       label: pekerjaan === null ? aturan.label(asal) : `${aturan.label(asal)} · ${NAMA_JALUR[pekerjaan.jalur]}`,

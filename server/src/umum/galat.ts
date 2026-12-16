@@ -262,6 +262,11 @@ const KATALOG_GALAT = {
     status: 409,
     pesan: "Centang semua butir cek file siap cetak dulu.",
   },
+  // Keputusan pelanggan di tautan desain (DSN-02, DSN-04, TASK-051).
+  DESAIN_BERUBAH: {
+    status: 409,
+    pesan: "Draf desain sudah berubah atau sudah diputuskan. Muat ulang halaman lalu periksa draf terbaru.",
+  },
 
   // SPK, tahap kerja, kendala, foto progres, dan klarifikasi (SPK-02 sampai SPK-06, TASK-056).
   SPK_SUDAH_DIUBAH: {

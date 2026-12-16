@@ -1,0 +1,30 @@
+{
+  "tautanDesain": {
+    "pesanan": { "nomor": "PSN-2026-0043", "judul": "DEMO Brosur promo" },
+    "namaPelanggan": "DEMO Pelanggan",
+    "desain": [
+      {
+        "id": "dsn-demo-0002",
+        "jalur": "CETAK",
+        "status": "REVISI_DIMINTA",
+        "versi": {
+          "nomor": 4,
+          "catatanDesainer": null,
+          "dikirimPada": "2026-12-15T09:00:00+07:00",
+          "berkas": [
+            { "nama": "brosur-v4.png", "tipe": "image/png", "ukuranByte": 830000, "url": "/api/v1/berkas/unduh?t=dsn-demo-0004.DEMO" }
+          ]
+        },
+        "revisi": { "dipakai": 4, "jatah": 3, "sisa": 0 },
+        "menungguBiayaTambahan": true,
+        "bolehPutuskan": false,
+        "riwayat": [
+          { "versi": 4, "keputusan": "REVISI", "catatan": "Ganti foto produk utama.", "pada": "2026-12-15T11:00:00+07:00" },
+          { "versi": 3, "keputusan": "REVISI", "catatan": "Font judul terlalu kecil.", "pada": "2026-12-14T15:00:00+07:00" },
+          { "versi": 2, "keputusan": "REVISI", "catatan": "Tambahkan nomor WhatsApp.", "pada": "2026-12-13T15:00:00+07:00" },
+          { "versi": 1, "keputusan": "REVISI", "catatan": "Warna latar terlalu gelap.", "pada": "2026-12-12T15:00:00+07:00" }
+        ]
+      }
+    ]
+  }
+}

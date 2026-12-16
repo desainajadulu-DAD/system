@@ -2551,6 +2551,74 @@
           "status": 409,
           "berkas": "desain/siap-cetak-belum-lengkap.json"
         }
+      ],
+      "tautanDesain": [
+        {
+          "nama": "aktif",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "desain/tautan-aktif.json"
+        },
+        {
+          "nama": "belum-ada",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "desain/tautan-belum-ada.json"
+        }
+      ],
+      "buatTautanDesain": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "desain/tautan-baru.json"
+        }
+      ]
+    },
+    "desain-pelanggan": {
+      "lihatDesainPelanggan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "desain-pelanggan/lihat-berhasil.json"
+        },
+        {
+          "nama": "melebihi-jatah",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "desain-pelanggan/lihat-melebihi-jatah.json"
+        },
+        {
+          "nama": "tidak-ditemukan",
+          "jenis": "galat",
+          "status": 404,
+          "berkas": "desain-pelanggan/lihat-tidak-ditemukan.json"
+        }
+      ],
+      "keputusanDesainPelanggan": [
+        {
+          "nama": "permintaan",
+          "jenis": "permintaan",
+          "berkas": "desain-pelanggan/keputusan-permintaan.json"
+        },
+        {
+          "nama": "revisi-permintaan",
+          "jenis": "permintaan",
+          "berkas": "desain-pelanggan/keputusan-revisi-permintaan.json"
+        },
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "desain-pelanggan/keputusan-berhasil.json"
+        },
+        {
+          "nama": "berubah",
+          "jenis": "galat",
+          "status": 409,
+          "berkas": "desain-pelanggan/keputusan-berubah.json"
+        }
       ]
     },
     "spk": {

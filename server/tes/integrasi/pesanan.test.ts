@@ -14,6 +14,7 @@ import { buatSesi } from "@/modul/akses/sesi";
 import { detailSpk } from "@/modul/produksi/baca";
 import { perbaruiTahapSpk } from "@/modul/produksi/simpan";
 import { bacaAuditSetelah, buatDbAplikasiTes, buatDbMigrasiTes, kosongkanDataAkses, kosongkanDataPersetujuan, urutanAuditTerakhir } from "../bantuan";
+import { setujuiDesainUji } from "../bantuan-desain";
 import { buatPenawaranUji, catatPembayaranUji, type BarisUji } from "../bantuan-pesanan";
 
 /**
@@ -232,12 +233,11 @@ describe("transisi sah (PSN-02, PRD 5.2)", () => {
     let p = await buat([CETAK]);
     await bayar(p, 150_000);
     p = await berhasil("ADMIN", p, "MULAI_DESAIN");
-    p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
+    // Draf dikirim dan diputuskan pelanggan lewat modul desain (N71); tombol pesanan ditahan.
+    await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "TRANSISI_TIDAK_SAH");
+    await setujuiDesainUji(db, p.id, { id: id("DESAINER"), peran: "DESAINER" }, { revisiDulu: "Warna logo kurang terang" });
+    p = await detail("ADMIN", p.id);
     expect(p.status).toBe("MENUNGGU_PERSETUJUAN_DESAIN");
-    await galat(await tindakan("ADMIN", p, "MINTA_REVISI_DESAIN"), 400, "VALIDASI_GAGAL");
-    p = await berhasil("ADMIN", p, "MINTA_REVISI_DESAIN", { alasan: "Warna logo kurang terang" });
-    expect(p.status).toBe("PROSES_DESAIN");
-    p = await berhasil("DESAINER", p, "KIRIM_DRAF_DESAIN");
     p = await berhasil("ADMIN", p, "MULAI_PRODUKSI");
     expect(p.status).toBe("PRODUKSI");
     p = await selesaiProduksi("DESAINER", p);
@@ -354,7 +354,7 @@ describe("penguncian optimis, idempotensi, dan audit", () => {
     expect(b).toEqual(a);
     expect(a.versiData).toBe(2);
     await galat(await tindakan("ADMIN", p, "MULAI_DESAIN", { kunci, alasan: "isi berbeda" }), 400, "VALIDASI_GAGAL");
-    await galat(await tindakan("DESAINER", p, "KIRIM_DRAF_DESAIN"), 409, "PESANAN_SUDAH_DIUBAH");
+    await galat(await tindakan("DESAINER", p, "MULAI_PRODUKSI"), 409, "PESANAN_SUDAH_DIUBAH");
     const audit = await bacaAuditSetelah(db, penanda);
     expect(audit.filter((x) => x.tindakan === "PESANAN_TINDAKAN")).toHaveLength(1);
     expect(audit[0]).toMatchObject({ jenisObjek: "PESANAN", objekId: p.id, pelakuId: id("ADMIN") });
@@ -384,7 +384,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   }
 
   it("menyaring status, jalur, terlambat, tenggat, penanggung jawab, dan kata cari", async () => {
-    await sql`TRUNCATE foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const lewat = await buat([CETAK], { tenggat: "2020-01-01" });
     const gabungan = await buat([CETAK, PROYEK], { tenggat: "2099-01-01" });
     const proyek = await buat([PROYEK], { peran: "OWNER" });
@@ -414,7 +414,7 @@ describe("daftar pesanan (PSN-05, PSN-09)", () => {
   });
 
   it("halaman berikutnya lewat kursor tanpa baris ganda atau terlewat", async () => {
-    await sql`TRUNCATE foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
+    await sql`TRUNCATE keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, riwayat_status_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, pekerjaan, pesanan CASCADE`.execute(dbMigrasi);
     const dibuat = new Set<string>();
     for (let i = 0; i < 32; i += 1) dibuat.add((await buat([CETAK])).id);
     const satu = await daftar("ADMIN");
