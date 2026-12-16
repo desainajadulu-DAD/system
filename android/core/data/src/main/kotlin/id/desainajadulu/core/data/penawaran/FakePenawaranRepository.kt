@@ -239,6 +239,8 @@ class FakePenawaranRepository(
         val alasan = alasanTidakBisaDikirim(persetujuan, isi)
         return Penawaran(
             id = id,
+            // Sama dengan data contoh server: satu id penawaran untuk semua versi satu nomor.
+            penawaranId = "pnw-$nomor",
             nomor = nomor,
             versi = versi,
             versiData = versiData,

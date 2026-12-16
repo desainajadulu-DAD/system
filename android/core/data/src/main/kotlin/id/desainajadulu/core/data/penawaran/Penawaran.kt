@@ -244,7 +244,10 @@ data class RujukanInquiry(val id: String, val nomor: String)
 
 @Serializable
 data class Penawaran(
+    /** Id versi: dipakai untuk membuka, mengubah, mengirim, dan membuat versi baru. */
     val id: String,
+    /** Id penawaran (bukan id versi), sama untuk semua versi: dipakai saat membuat pesanan dan invoice. */
+    val penawaranId: String,
     val nomor: String,
     val versi: Int,
     val versiData: Int,
