@@ -1402,6 +1402,34 @@
           "status": 429,
           "berkas": "status-pesanan/lacak-terlalu-banyak.json"
         }
+      ],
+      "tautanStatusPesanan": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/tautan-status-berhasil.json"
+        },
+        {
+          "nama": "kosong",
+          "jenis": "berhasil",
+          "status": 200,
+          "berkas": "status-pesanan/tautan-status-kosong.json"
+        }
+      ],
+      "tautanStatusBaru": [
+        {
+          "nama": "berhasil",
+          "jenis": "berhasil",
+          "status": 201,
+          "berkas": "status-pesanan/tautan-status-baru-berhasil.json"
+        },
+        {
+          "nama": "akses-ditolak",
+          "jenis": "galat",
+          "status": 403,
+          "berkas": "status-pesanan/tautan-status-akses-ditolak.json"
+        }
       ]
     },
     "master": {
