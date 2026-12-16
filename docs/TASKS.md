@@ -131,7 +131,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 60 | TASK-052 | SPK dan antrean produksi (server) | G3 · Produksi | Backend | [x] server selesai; sambungan Android ke API menyusul (N70) |
 | 61 | TASK-057 | Layar QC dan serah terima Android | G3 · QC dan serah terima | Frontend | [x] menunggu persetujuan desain Owner (N66) |
 | 62 | TASK-053 | QC (server) | G3 · QC dan serah terima | Backend | [x] |
-| 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [ ] |
+| 63 | TASK-054 | Serah terima dan instalasi (server) | G3 · QC dan serah terima | Backend | [x] |
 | 64 | TASK-058 | Tautan status lengkap | G3 · Tautan status dan komunikasi | Campuran | [ ] frontend DEMO disetujui Owner 11 Desember 2026; backend inti selesai di TASK-058b; sisa: halaman status dan lacak lepas dari layout toko online agar bisa dibuka sebelum toko buka (N73 h, perlu Stitch), tombol keputusan desain, unduh invoice dan kuitansi, ajukan komplain, ulasan Google, testimoni, izin portofolio, ikon media sosial |
 | 64a | TASK-058b | Tautan status dari basis data (server) | G3 · Tautan status dan komunikasi | Backend | [x] (N73) |
 | 65 | TASK-059 | WhatsApp satu ketuk | G3 · Tautan status dan komunikasi | Campuran | [ ] |
@@ -993,10 +993,11 @@ Langkah:
 2. Pemeriksaan saldo nol (R08); cara ambil, ekspedisi dengan resi, atau instalasi; tanda tangan sebagai gambar.
 3. Serah terima bertahap untuk pesanan gabungan; garansi mulai saat serah terima.
 Kriteria selesai:
-- [ ] U07 lulus (saldo belum nol ditolak)
-- [ ] KB-S, KB-D, KB-G
-- [ ] KB-K (tahap backend: layar TASK-057 tersambung ke API, tes kontrak lulus)
+- [x] U07 lulus (saldo belum nol ditolak)
+- [x] KB-S, KB-D, KB-G
+- [x] KB-K (tahap backend: layar TASK-057 tersambung ke API, tes kontrak lulus)
 Bergantung pada: TASK-053
+Catatan: keputusan N74. Lama garansi per produk, tempo yang disetujui Owner (G5), layar jadwal instalasi, dan penutupan pesanan (PSN-08) belum termasuk.
 
 ### TASK-055: Layar desain Android
 Fitur: F-051
