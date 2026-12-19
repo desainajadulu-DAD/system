@@ -1,3 +1,4 @@
+import { dataKendali } from "@/modul/master/kendali";
 import { bacaAlur } from "@/modul/master/alur";
 import { inventori, hargaSegmen } from "@/modul/master/inventori";
 import { tarifUntuk, simulasi } from "@/modul/master/simulasi";
@@ -426,3 +427,35 @@ it("mengunci stok bersamaan, membalik harga beli dan memilih tingkat segmen tanp
   ).toEqual({ omzet: 125000, biaya: 80000, laba: 45000, margin: 36 });
   expect(simulasi([{ jumlah: 1, harga: 1200, hpp: null }], 0)).toBeNull();
 });
+
+it("menjaga saldo opname dan kewajiban pemasok saat koreksi bersamaan", async () => {
+ const user=await db.selectFrom("pengguna").select(["id","nama"]).where("nama","=","Pemilik").executeTakeFirstOrThrow()
+ const simpan=(data:unknown,peran:"OWNER"|"MANAGER"="OWNER")=>kelolaMaster(db,{...user,peran},{data,kunciIdempotensi:randomUUID()})
+ const catat=(isi:unknown)=>simpan({aksi:"KENDALI",isi})
+ const kode="OP-UJI"
+ await simpan({aksi:"BAHAN",kode,nama:"Opname uji",satuan:"LBR"})
+ await simpan({aksi:"PEMASOK",nama:"Pemasok uji opname",nomor:null})
+ const pemasok=(await inventori(db)).pemasok[0].id
+ const cek={jenis:"OPNAME",kode,awal:0,fisik:3000,referensi:"Hitung rak A"}
+ await expect(simpan({aksi:"KENDALI",isi:cek},"MANAGER")).rejects.toMatchObject({kode:"AKSES_DITOLAK"})
+ await catat(cek)
+ await expect(catat(cek)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ await simpan({aksi:"ALUR",isi:{jenis:"PO",kode,pemasok,jumlah:5000,harga:2000}})
+ const po=(await bacaAlur(db,true)).po[0].id
+ await simpan({aksi:"ALUR",isi:{jenis:"TERIMA",id:po,jumlah:1500}})
+ await catat({jenis:"TEMPO",po,tempo:"2020-01-01",referensi:"Nota"})
+ const bayar={jenis:"BAYAR",po,nominal:2500,referensi:"Transfer"}
+ const hasil=await Promise.allSettled([catat(bayar),catat(bayar)])
+ expect(hasil.filter(r=>r.status==="fulfilled")).toHaveLength(1)
+ const data=await dataKendali(db)
+ expect(data.utang[0]).toMatchObject({sisa:500,terlambat:true})
+ expect(data.stok.find(x=>x.kode===kode)?.stok).toBe(4500)
+ const balik={aksi:"BALIK",id:(await inventori(db)).riwayat[0].id,referensi:"Koreksi nota"}
+ await expect(simpan(balik)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ const koreksi={jenis:"KOREKSI",po,id:data.riwayat[0].id,referensi:"Transfer batal"}
+ await catat(koreksi)
+ await expect(catat(koreksi)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ await simpan(balik)
+ expect((await dataKendali(db)).utang).toHaveLength(0)
+ expect((await inventori(db)).saldo.find(x=>x.kode===kode)?.stok).toBe(3000)
+})

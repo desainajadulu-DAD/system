@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Workflow, Boxes, Truck, ChartNoAxesCombined, FileText, Layers } from "lucide-react";
+import { LayoutDashboard, Workflow, Boxes, Truck, ChartNoAxesCombined, FileText, Layers } from "lucide-react";
 import type { Inventori, ItemSimulasi } from "@/modul/master/inventori";
 import { simulasi, tarifUntuk, segmen, type Segmen } from "@/modul/master/simulasi";
 import { useSimpan } from "./Master";
@@ -24,11 +24,12 @@ export function Navigasi({
           ["produk", "Produk", Layers],
           ["inventori", "Inventori", Boxes],
           ["alur", "Operasi", Workflow],
+          ["kendali", "Kendali", LayoutDashboard],
           ["laba", "Harga & laba", ChartNoAxesCombined],
           ["pdf", "Katalog PDF", FileText],
         ] as const
       ).map(([kode, label, Icon]) =>
-        ((kode === "inventori" || kode === "alur") && !kelola) || (kode === "laba" && !owner) ? null : (
+        ((kode === "inventori" || kode === "alur") && !kelola) || ((kode === "laba" || kode === "kendali") && !owner) ? null : (
           <Link key={kode} aria-current={aktif === kode ? "page" : undefined} href={"/katalog?panel=" + kode}>
             <Icon size={17} />
             {label}

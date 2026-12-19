@@ -1,4 +1,4 @@
-import { sql, type Transaction, type Kysely } from "kysely";
+import { sql, type RawBuilder, type Transaction, type Kysely } from "kysely";
 import { z } from "zod";
 import type { Basisdata } from "@/db/skema";
 import { buatGalat } from "@/umum/galat";
@@ -36,6 +36,10 @@ export const tarifBaru = z.strictObject({
 type Perintah = z.infer<typeof pemasokBaru | typeof mutasi | typeof pembalik | typeof tarifBaru>;
 function tolak(pesan: string): never {
   throw buatGalat("VALIDASI_GAGAL", pesan);
+}
+export function nilaiStok(id: RawBuilder<unknown>): RawBuilder<unknown> {
+  return sql`(coalesce((SELECT sum(jumlah_mili) FROM mutasi_bahan WHERE bahan_id=${id}),0)
+     + coalesce((SELECT sum(fisik_mili-awal_mili) FROM opname_bahan WHERE bahan_id=${id}),0))`;
 }
 export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, user: string): Promise<string> {
   let id: string;
@@ -82,6 +86,12 @@ export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, use
             .executeTakeFirst()
         : undefined;
     if (d.aksi === "BALIK" && !asli) tolak("Mutasi asal tidak ditemukan.");
+    if (asli) {
+      // Urutan kunci sama dengan penerimaan PO agar pembayaran dan pembalikan tidak bersilangan.
+      const po = (await sql<{id:string}>`SELECT p.id FROM pesanan_pembelian p JOIN detail_mutasi d ON d.po_id=p.id WHERE d.mutasi_id=${asli.id} FOR UPDATE OF p`.execute(trx)).rows.at(0);
+      if (po && (await sql`SELECT 1 FROM catatan_pemasok WHERE po_id=${po.id} HAVING sum(nominal_rp)>0`.execute(trx)).rows.length)
+        tolak("Balik pembayaran pemasok terlebih dahulu sebelum membalik penerimaan.");
+    }
     const bahan = await trx
       .selectFrom("bahan")
       .select("id")
@@ -111,7 +121,7 @@ export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, use
     }
     const saldo = await sql<{
       nilai: string;
-    }>`SELECT coalesce(sum(jumlah_mili),0)::text nilai FROM mutasi_bahan WHERE bahan_id=${bahan.id}`.execute(trx);
+    }>`SELECT ${nilaiStok(sql`${bahan.id}::uuid`)}::text nilai`.execute(trx);
     const akhir = Number(saldo.rows[0].nilai) + jumlah;
     if (!Number.isSafeInteger(akhir) || akhir < 0) tolak("Saldo stok tidak cukup atau melebihi batas.");
     id = (
@@ -158,7 +168,7 @@ export type Inventori = { saldo: Saldo[]; riwayat: Gerak[]; pemasok: Pemasok[] }
 export async function saldoBahan(db: Kysely<Basisdata>): Promise<Saldo[]> {
   return (
     await sql<Saldo>`SELECT b.kode,b.nama,s.kode satuan,
- (SELECT coalesce(sum(jumlah_mili),0)::float8 FROM mutasi_bahan WHERE bahan_id=b.id) stok,
+ ${nilaiStok(sql`b.id`)}::float8 stok,
  (SELECT m.harga_rp::float8 FROM mutasi_bahan m WHERE m.bahan_id=b.id AND m.harga_rp IS NOT NULL
  AND NOT EXISTS(SELECT 1 FROM mutasi_bahan r WHERE r.balik_id=m.id) ORDER BY m.dibuat_pada DESC LIMIT 1) harga
  FROM bahan b JOIN satuan s ON s.id=b.satuan_pakai_id WHERE b.status='AKTIF' AND s.status='AKTIF' ORDER BY b.nama`.execute(
