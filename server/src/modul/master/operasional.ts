@@ -1,3 +1,4 @@
+import { kendali, catatKendali } from "./kendali";
 import { alur, catatAlur } from "./alur";
 import { pemasokBaru, mutasi, pembalik, tarifBaru, catatOperasi } from "./inventori";
 import { sql, type Kysely, type Transaction } from "kysely";
@@ -25,6 +26,7 @@ export const skemaOperasi = z.strictObject({
   kunciIdempotensi: z.uuid(),
   data: z.discriminatedUnion("aksi", [
     alur,
+    kendali,
     pemasokBaru,
     mutasi,
     pembalik,
@@ -194,7 +196,7 @@ export async function kelolaMaster(
   if (
     !bolehKelolaKatalog(pelaku.peran) ||
     (pelaku.peran !== "OWNER" &&
-      (data.aksi === "BOM" || data.aksi === "SETUJUI" || data.aksi === "TARIF" || data.aksi === "BALIK"))
+      (data.aksi === "KENDALI" || data.aksi === "BOM" || data.aksi === "SETUJUI" || data.aksi === "TARIF" || data.aksi === "BALIK"))
   )
     throw buatGalat("AKSES_DITOLAK");
   return denganTransaksi(db, (trx) =>
@@ -211,7 +213,9 @@ export async function kelolaMaster(
         if (data.aksi === "PRODUK" || data.aksi === "REFERENSI") {
           await sql`SELECT pg_advisory_xact_lock(hashtext('dad-master-katalog'))`.execute(trx);
         }
-        if (data.aksi === "ALUR") {
+        if (data.aksi === "KENDALI") {
+          await catatKendali(trx, data.isi, pelaku.id);
+        } else if (data.aksi === "ALUR") {
           await catatAlur(trx, data.isi, pelaku);
         } else if (data.aksi === "MUTASI" || data.aksi === "BALIK" || data.aksi === "TARIF" || data.aksi === "PEMASOK") {
           await catatOperasi(trx, data, pelaku.id);

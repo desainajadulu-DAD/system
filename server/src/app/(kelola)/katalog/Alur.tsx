@@ -10,7 +10,7 @@ import s from "./master.module.css";
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
 const qty = (n: number) => (n / 1000).toLocaleString("id-ID");
 const tabs = ["Produksi & stok", "Pembelian", "Laba aktual", "Segmen POS"];
-function Tabel({ judul, kolom, isi }: { judul: string; kolom: string[]; isi: ReactNode[][] }): ReactNode {
+export function Tabel({ judul, kolom, isi }: { judul: string; kolom: string[]; isi: ReactNode[][] }): ReactNode {
   return (
     <section className={s.box}>
       <strong>{judul}</strong>

@@ -379,3 +379,27 @@
  .alurTable td:before {content:attr(data-label);font-size:12px;font-weight:500;color:#625c70}
  .receive {flex-wrap:wrap}
 }
+.summaryOwner {min-width:0;overflow-wrap:anywhere;
+ display:grid; text-align:left; gap:10px; padding:18px; background:white; color:#554961;
+ font:inherit; font-size:14px; border:1px solid #e1dce9; border-radius:16px; cursor:pointer;
+ transition:border-color 150ms;
+}
+.summaryOwner:hover {border-color:#6736a5}
+.summaryOwner strong {font-size:clamp(18px,1.6vw,24px);color:#282635;font-variant-numeric:tabular-nums}
+.summaryOwner:nth-child(2) strong {color:#963c08}
+.summaryOwner:last-child strong {color:#006c68}
+.labelPrint {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:4px;background:white;color:black;text-align:center;border:1px dashed #aea5be;border-radius:8px;padding:12px;font-size:16px}
+.labelPrint div {display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);align-items:center}
+.labelPrint canvas {min-width:0;width:100%;height:auto}
+@media print {
+ :global(body):has(.labelPrint) *:not(:has(.labelPrint),.labelPrint,.labelPrint *) {display:none!important}
+ :global(body):has(.labelPrint) *:has(.labelPrint) {display:block!important;box-shadow:none!important;overflow:visible!important;min-height:0!important;border:none!important;margin:0!important;padding:0!important;background:white!important}
+ .labelPrint {width:85mm;break-inside:avoid;border:0}
+}
+@media screen and (max-width:680px) {
+ .ownerGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .summaryOwner {padding:10px;gap:6px;font-size:12px}
+ .summaryOwner strong {font-size:14px}
+ .labelPrint div {grid-template-columns:minmax(0,1fr)}
+ .labelPrint canvas:last-child {width:min(135px,100%);justify-self:center}
+}

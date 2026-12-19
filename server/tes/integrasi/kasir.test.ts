@@ -1,3 +1,4 @@
+import { dataKendali } from "@/modul/master/kendali";
 import { bacaAlur } from "@/modul/master/alur";
 import { kelolaMaster } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
@@ -434,6 +435,7 @@ describe("pelanggan di kasir (TASK-114)", () => {
     expect(pesanan).toMatchObject({bersih:6000,tenaga:null});
     await simpan({aksi:"ALUR",isi:{jenis:"BIAYA",id:pesanan.id,tenaga:1000,lain:500}});
     expect((await bacaAlur(db,true)).laba[0]).toMatchObject({tenaga:1000,lain:500});
+    expect((await dataKendali(db)).hpp[0].total).toBe(1500);
     expect((await bacaAlur(db,false)).laba).toEqual([]);
   });
   it("menyimpan rujukan dan salinan nama serta nomor; riwayat pelanggan berisi transaksinya", async () => {

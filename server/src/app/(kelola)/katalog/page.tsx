@@ -1,3 +1,5 @@
+import { Kendali } from "./Kendali";
+import { dataKendali } from "@/modul/master/kendali";
 import { Alur } from "./Alur";
 import { bacaAlur } from "@/modul/master/alur";
 import { Gudang, Laba, Navigasi } from "./Operasi";
@@ -158,6 +160,13 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
   const owner = pelaku.peran === "OWNER";
   const panel = parameter.panel;
   const akses = refs || (pelaku.peran === "ADMIN" && konfigurasiDariEnv().sumber === "api");
+  if (refs && owner && panel === "kendali")
+    return (
+      <>
+        <Navigasi aktif="kendali" owner />
+        <Kendali data={await dataKendali(ambilDb())} />
+      </>
+    );
   if (refs && panel === "alur")
     return (
       <>
