@@ -28,20 +28,26 @@ jobs:
           done
           exit $gagal
 
-      - name: 19 skill proyek lengkap
+      - name: 21 skill proyek lengkap
         run: |
           gagal=0
           for skill in kerja-bertahap prd-profesional dad-postgres \
                        vercel-react-best-practices supabase-postgres-best-practices database-migrations \
                        postgresql-table-design postgresql-code-review security-and-hardening \
                        accessibility-engineering ci-cd-and-automation observability-and-instrumentation \
-                       security-audit diagram-design motion-dev-animations token-saver-claude-code unslop-anything keputusan-mandiri openui; do
+                       security-audit diagram-design motion-dev-animations token-saver-claude-code unslop-anything keputusan-mandiri openui \
+                       tulisan-antarmuka uji-e2e-dad; do
             if [ -f ".claude/skills/$skill/SKILL.md" ]; then echo "[OK] $skill"; else echo "::error::Skill $skill tidak ditemukan"; gagal=1; fi
           done
           exit $gagal
 
       - name: Pengaturan plugin dan kunci skill valid
         run: |
-          jq -e '.enabledPlugins | length == 4' .claude/settings.json
+          # 4 plugin DAD wajib aktif; plugin Ruflo boleh ada (keputusan N77).
+          for p in superpowers@superpowers-marketplace ui-ux-pro-max@ui-ux-pro-max-skill \
+                   material-3@material-3-skill android-skills@android-skills; do
+            jq -e --arg p "$p" '.enabledPlugins[$p] == true' .claude/settings.json > /dev/null \
+              || { echo "::error::Plugin $p tidak aktif di .claude/settings.json"; exit 1; }
+          done
           jq -e 'type == "object"' skills-lock.json > /dev/null
           echo "[OK] .claude/settings.json dan skills-lock.json valid"

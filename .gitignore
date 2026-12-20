@@ -7,3 +7,19 @@ hasil-kasir/
 
 # Unslop Anything: rekaman wiring sementara saat perbaikan; laporan kunjungan tetap disimpan
 .unslop-anything/wiring.json
+
+# Ruflo local secrets and runtime data
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+.swarm/
+.claude-flow/metrics/
+.claude/settings.json.bak-*
+.claude-flow/mods/session.json
+.claude-flow/protector-mod/
+# Seluruh data runtime Ruflo; berkas konfigurasi yang sudah di-commit tetap dilacak.
+.claude-flow/*
+!.claude-flow/.gitignore
+.claude/proven-config.json
+.claude/.proven-config-version
