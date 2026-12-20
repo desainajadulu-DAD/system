@@ -16,3 +16,5 @@ hasil-kasir/
 .swarm/
 .claude-flow/metrics/
 .claude/settings.json.bak-*
+.claude-flow/mods/session.json
+.claude-flow/protector-mod/
