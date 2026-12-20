@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Umum -->
+    <string name="abs_judul">Absensi</string>
+    <string name="abs_galat_umum">Terjadi kesalahan. Periksa sambungan internet lalu coba lagi.</string>
+    <string name="abs_galat_muat">Data absensi belum bisa dimuat.</string>
+    <string name="abs_kosong_nilai">--</string>
+
+    <!-- Pemberitahuan privasi -->
+    <string name="abs_privasi_judul">Pemberitahuan data absensi</string>
+    <string name="abs_privasi_pengantar">Pemberitahuan ini muncul sekali sebelum Anda absen pertama kali, sesuai UU PDP 27/2022, agar Anda tahu data kehadiran apa yang dicatat Desain Aja Dulu (DAD).</string>
+    <string name="abs_privasi_dicatat">Data yang dicatat</string>
+    <string name="abs_privasi_siapa">Siapa yang bisa melihat</string>
+    <string name="abs_privasi_simpan">Disimpan untuk</string>
+    <string name="abs_privasi_centang">Saya sudah membaca dan setuju</string>
+    <string name="abs_privasi_setuju">Setuju dan lanjut</string>
+    <string name="abs_privasi_nanti">Nanti saja</string>
+    <string name="abs_privasi_alasan">Centang dulu bahwa Anda sudah membaca pemberitahuan.</string>
+    <string name="abs_privasi_tersimpan">Persetujuan tersimpan. Anda bisa absen sekarang.</string>
+
+    <!-- Absen hari ini -->
+    <string name="abs_jam_kerja">%1$s–%2$s</string>
+    <string name="abs_libur">Hari ini libur</string>
+    <string name="abs_status_belum_masuk">Belum absen masuk</string>
+    <string name="abs_status_belum_pulang">Belum absen pulang</string>
+    <string name="abs_status_selesai">Absen hari ini lengkap</string>
+    <string name="abs_lokasi_keterangan">Lokasi diambil saat menekan tombol</string>
+    <string name="abs_lokasi_area">Area kerja: %1$s</string>
+    <string name="abs_lokasi_proyek">Absen di lokasi proyek</string>
+    <string name="abs_lokasi_pilih_kerja">Di toko atau workshop</string>
+    <string name="abs_swafoto_belum">Swafoto wajib, tidak bisa dari galeri</string>
+    <string name="abs_swafoto_ambil">Ambil swafoto</string>
+    <string name="abs_swafoto_ulang">Ulangi swafoto</string>
+    <string name="abs_swafoto_siap">Swafoto siap dikirim</string>
+    <string name="abs_swafoto_judul">Swafoto absensi</string>
+    <string name="abs_alasan_swafoto">Ambil swafoto dulu.</string>
+    <string name="abs_mengambil_lokasi">Mengambil lokasi…</string>
+    <string name="abs_ringkasan">Ringkasan hari ini</string>
+    <string name="abs_masuk">Masuk</string>
+    <string name="abs_pulang">Pulang</string>
+    <string name="abs_terlambat_menit">Terlambat %1$d menit</string>
+    <string name="abs_lihat_riwayat">Lihat riwayat absensi</string>
+    <string name="abs_berhasil_masuk">Absen masuk tercatat.</string>
+    <string name="abs_berhasil_pulang">Absen pulang tercatat.</string>
+
+    <!-- Lokasi -->
+    <string name="abs_lokasi_izin">Izinkan lokasi agar absen bisa dicatat. Lokasi hanya diambil sekali saat Anda menekan tombol.</string>
+    <string name="abs_lokasi_mati">Lokasi HP sedang mati. Nyalakan lokasi lalu coba lagi.</string>
+    <string name="abs_lokasi_gagal">Lokasi belum didapat. Pindah ke tempat terbuka lalu coba lagi.</string>
+    <string name="abs_lokasi_kurang_akurat">Lokasi kurang akurat (± %1$d m). Pindah ke tempat terbuka lalu coba lagi.</string>
+
+    <!-- Riwayat -->
+    <string name="abs_riwayat_judul">Riwayat absensi saya</string>
+    <string name="abs_bulan_sebelumnya">Bulan sebelumnya</string>
+    <string name="abs_bulan_berikutnya">Bulan berikutnya</string>
+    <string name="abs_ringkasan_hadir">Hadir</string>
+    <string name="abs_ringkasan_terlambat">Terlambat</string>
+    <string name="abs_ringkasan_izin">Izin</string>
+    <string name="abs_ringkasan_sakit">Sakit</string>
+    <string name="abs_ringkasan_cuti">Cuti</string>
+    <string name="abs_ringkasan_alpa">Alpa</string>
+    <string name="abs_riwayat_kosong">Belum ada absensi</string>
+    <string name="abs_riwayat_kosong_ket">Belum ada catatan absensi di bulan ini.</string>
+    <string name="abs_riwayat_jam">Masuk %1$s · Pulang %2$s</string>
+    <string name="abs_riwayat_proyek">Proyek · %1$s</string>
+    <string name="abs_status_tepat">Tepat waktu</string>
+    <string name="abs_status_belum_absen">Belum absen</string>
+    <string name="abs_status_belum_pulang_pendek">Belum pulang</string>
+    <string name="abs_status_libur">Libur</string>
+</resources>

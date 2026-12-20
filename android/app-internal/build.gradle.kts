@@ -86,6 +86,7 @@ dependencies {
     implementation(project(":fitur:desain"))
     implementation(project(":fitur:produksi"))
     implementation(project(":fitur:pascaproduksi"))
+    implementation(project(":fitur:absensi"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

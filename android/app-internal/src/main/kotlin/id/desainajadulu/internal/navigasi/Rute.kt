@@ -70,6 +70,8 @@ object Rute {
     const val DETAIL_PENAWARAN = "lainnya/penawaran/{$ARG_ID}"
     const val ANTREAN_VERIFIKASI = "lainnya/verifikasi-pembayaran"
     const val VERIFIKASI_PEMBAYARAN = "lainnya/verifikasi-pembayaran/{$ARG_ID_PEMBAYARAN}"
+    const val ABSENSI = "lainnya/absensi"
+    const val RIWAYAT_ABSENSI = "lainnya/absensi/riwayat"
 
     fun detailPesanan(id: String): String = "pesanan/${Uri.encode(id)}"
 

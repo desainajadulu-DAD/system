@@ -32,6 +32,8 @@
 
     <!-- Akun di menu Lainnya (TASK-017) -->
     <string name="lainnya_akun">Akun</string>
+    <string name="lainnya_kehadiran">Kehadiran</string>
+    <string name="lainnya_absensi">Absensi saya (DEMO)</string>
     <string name="lainnya_alat_owner">Alat Owner</string>
     <string name="lainnya_asisten">Asisten AI</string>
     <string name="lainnya_data">Data</string>
@@ -42,6 +44,7 @@
     <string name="produksi_spk">Antrean SPK</string>
     <string name="produksi_spk_keterangan">Tahap kerja, foto progres, kendala, dan klarifikasi</string>
     <string name="akses_qc">QC hanya untuk Owner, Manager, Admin, dan Kepala produksi.</string>
+    <string name="akses_absensi">Absensi tersedia untuk akun tim dalam mode DEMO.</string>
     <string name="akses_serah_terima">Serah terima hanya untuk Owner, Manager, Admin, dan Kepala produksi.</string>
     <string name="produksi_qc">Antrean QC</string>
     <string name="produksi_qc_keterangan">Checklist mutu, foto bukti, lulus atau perbaikan</string>

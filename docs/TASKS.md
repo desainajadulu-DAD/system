@@ -140,7 +140,7 @@ Kerjakan dari atas ke bawah. Kolom **Tahap** mengikuti `docs/alur-pengembangan.m
 | 68 | TASK-062 | Checklist tutup pesanan | G3 · Komplain, tutup pesanan, web | Backend | [ ] |
 | 69 | TASK-063 | Layar alur kerja (web) | G3 · Komplain, tutup pesanan, web | Frontend | [ ] |
 | 70 | TASK-069 | Testing gelombang G3 | G3 · Uji dan deploy G3 | Testing | [ ] |
-| 71 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] |
+| 71 | TASK-074 | Layar absensi Android | G4 · Absensi dan SOP | Frontend | [ ] UI DEMO di PR #98, menunggu uji perangkat dan tinjauan Owner |
 | 72 | TASK-073 | Absensi (server) | G4 · Absensi dan SOP | Backend | [ ] |
 | 73 | TASK-075 | Izin, cuti, lembur, koreksi, rekap | G4 · Absensi dan SOP | Campuran | [ ] |
 | 74 | TASK-076 | Checklist SOP harian | G4 · Absensi dan SOP | Campuran | [ ] |
