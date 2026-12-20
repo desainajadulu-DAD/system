@@ -44,8 +44,9 @@ async function tabelAda(nama: string): Promise<boolean> {
   return rows[0]?.ada ?? false;
 }
 
-/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0047) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
+/** Mundurkan migrasi master (0011 sampai 0017) dan sesudahnya (sampai 0048) agar tes migrasi lama bisa memeriksa migrasinya sendiri. */
 async function mundurkanMigrasiMaster(): Promise<void> {
+  expect(await mundurkanSatuMigrasi(db)).toEqual(["0048_lokasi_beban"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0047_kendali_owner"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0046_alur_operasi"]);
   expect(await mundurkanSatuMigrasi(db)).toEqual(["0045_inventori_harga"]);

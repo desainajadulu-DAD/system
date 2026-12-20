@@ -1,3 +1,4 @@
+import { bacaRilis } from "@/modul/master/rilis";
 import { dataKendali } from "@/modul/master/kendali";
 import { bacaAlur } from "@/modul/master/alur";
 import { inventori, hargaSegmen } from "@/modul/master/inventori";
@@ -458,4 +459,29 @@ it("menjaga saldo opname dan kewajiban pemasok saat koreksi bersamaan", async ()
  await simpan(balik)
  expect((await dataKendali(db)).utang).toHaveLength(0)
  expect((await inventori(db)).saldo.find(x=>x.kode===kode)?.stok).toBe(3000)
+})
+
+it("memindahkan lokasi tanpa mengubah stok dan membalik beban sekali", async()=>{
+const user=await db.selectFrom("pengguna").select(["id","nama"]).where("nama","=","Pemilik").executeTakeFirstOrThrow()
+const simpan=(data:unknown,peran:"OWNER"|"MANAGER"="OWNER")=>kelolaMaster(db,{...user,peran},{data,kunciIdempotensi:randomUUID()})
+const kode="UJI-LOK"
+await simpan({aksi:"BAHAN",kode,nama:"Media",satuan:"LBR"})
+const ref={aksi:"REFERENSI",jenis:"GUDANG",nama:"Utama",jalur:"BERSAMA",induk:null,aktif:true}
+await simpan(ref)
+await simpan({...ref,jenis:"RAK",nama:"R1"})
+const {referensi,hari}=await bacaRilis(db)
+const isi={jenis:"LOKASI",kode,awal:null,gudang:referensi.find(r=>r.jenis==="GUDANG")?.id,rak:referensi.find(r=>r.jenis==="RAK")?.id,catatan:"Penempatan"}
+const data={aksi:"RILIS",isi}
+await expect(simpan(data,"MANAGER")).rejects.toMatchObject({kode:"AKSES_DITOLAK"})
+await simpan(data)
+await expect(simpan(data)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+await expect(simpan({...ref,aktif:false})).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+await simpan({aksi:"RILIS",isi:{jenis:"BEBAN",nominal:1000,catatan:"Transportasi",tanggal:hari}})
+const r=await bacaRilis(db)
+expect(r.bahan.find(b=>b.kode===kode)).toMatchObject({stok:0,lokasi:{rak:"R1"}})
+expect(r.arus.map(a=>a.nilai)).toContain(-1000)
+const koreksi={aksi:"RILIS",isi:{jenis:"BALIK_BEBAN",id:r.biaya[0].id,catatan:"Salah input"}}
+await simpan(koreksi)
+await expect(simpan(koreksi)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+expect((await bacaRilis(db)).arus.reduce((n,a)=>n+a.nilai,0)).toBe(0)
 })

@@ -1,3 +1,4 @@
+import { bacaRilis } from "@/modul/master/rilis";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -270,6 +271,8 @@ describe("U07: serah terima terkunci selama saldo belum nol (SRT-01)", () => {
     expect(s).toMatchObject({ terkunci: false, pembayaran: { lunas: true } });
     s = await serahOk("ADMIN", s);
     expect(s.status).toBe("SELESAI");
+    const laporan = await bacaRilis(db);
+    expect(laporan.hasil.find(x=>x.id===pesananId)).toMatchObject({bersih:totalRp,hpp:null});
   });
 });
 

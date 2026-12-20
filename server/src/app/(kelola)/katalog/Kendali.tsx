@@ -1,4 +1,5 @@
 "use client";
+import { Rilis } from "./Rilis";
 import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import JsBarcode from "jsbarcode";
 import QRCode from "qrcode";
@@ -95,7 +96,7 @@ export function Kendali({ data: d }: { data: KendaliData }): ReactNode {
   ] as const;
   return (
     <div className={s.stack}>
-      <div className={[s.cards, s.ownerGrid].join(" ")}>
+      {tab < 4 && <div className={[s.cards, s.ownerGrid].join(" ")}>
         {ringkas.map(([judul, n, i]) => (
           <button key={judul} className={s.summaryOwner} onClick={() => { pilih(i); }}>
             {judul}
@@ -103,14 +104,16 @@ export function Kendali({ data: d }: { data: KendaliData }): ReactNode {
           </button>
         ))}
       </div>
+      }
       <div className={s.switcher}>
-        {["Opname", "Label", "HPP aktual", "Utang"].map((x, i) => (
+        {["Opname", "Label", "HPP aktual", "Utang", "Gudang & rak", "Laporan", "WhatsApp"].map((x, i) => (
           <button key={x} onClick={() => { pilih(i); }} aria-pressed={i === tab}>
             {x}
           </button>
         ))}
         {status}
       </div>
+      {tab >= 4 && <Rilis key={tab} tab={tab} data={d.rilis} />}
       {tab === 0 && (
         <>
           <div className={s.columns}>

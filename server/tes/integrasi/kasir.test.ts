@@ -1,3 +1,4 @@
+import { bacaRilis } from "@/modul/master/rilis";
 import { dataKendali } from "@/modul/master/kendali";
 import { bacaAlur } from "@/modul/master/alur";
 import { kelolaMaster } from "@/modul/master/operasional";
@@ -436,6 +437,10 @@ describe("pelanggan di kasir (TASK-114)", () => {
     await simpan({aksi:"ALUR",isi:{jenis:"BIAYA",id:pesanan.id,tenaga:1000,lain:500}});
     expect((await bacaAlur(db,true)).laba[0]).toMatchObject({tenaga:1000,lain:500});
     expect((await dataKendali(db)).hpp[0].total).toBe(1500);
+    const rilis=await bacaRilis(db);
+    expect(rilis.arus.map(x=>x.nilai)).toContain(6000);
+    expect(rilis.pesan[0].url).toContain("https://wa.me/");
+    expect(decodeURIComponent(rilis.pesan[0].url)).toContain(pesanan.nomor);
     expect((await bacaAlur(db,false)).laba).toEqual([]);
   });
   it("menyimpan rujukan dan salinan nama serta nomor; riwayat pelanggan berisi transaksinya", async () => {

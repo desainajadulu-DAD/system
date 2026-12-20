@@ -1,3 +1,4 @@
+import { bacaRilis } from "./rilis";
 import { sql, type Kysely, type Transaction } from "kysely";
 import { z } from "zod";
 import type { Basisdata } from "@/db/skema";
@@ -100,7 +101,8 @@ export async function catatKendali(
   });
 }
 async function muat(db: Kysely<Basisdata>) {
-  const { stok, laba } = await bacaAlur(db, true);
+  const alur = await bacaAlur(db, true);
+  const { stok, laba } = alur;
   const hari = tanggalWib(new Date());
   const utang = (
     await sql<Utang>`${daftarUtang} WHERE t.jumlah>0 ORDER BY c.tempo NULLS LAST,p.nomor DESC`.execute(db)
@@ -146,7 +148,7 @@ async function muat(db: Kysely<Basisdata>) {
     ...x,
     total: x.tenaga === null || x.lain === null ? null : x.bahan + x.tenaga + x.lain,
   }));
-  return { stok, utang, riwayat, opname, produk, hpp };
+  return { stok, utang, riwayat, opname, produk, hpp, rilis: await bacaRilis(db, alur) };
 }
 export type KendaliData = Awaited<ReturnType<typeof muat>>;
 export function dataKendali(db: Kysely<Basisdata>): Promise<KendaliData> {
