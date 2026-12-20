@@ -1,3 +1,4 @@
+import { rilis, catatRilis, jagaLokasi } from "./rilis";
 import { kendali, catatKendali } from "./kendali";
 import { alur, catatAlur } from "./alur";
 import { pemasokBaru, mutasi, pembalik, tarifBaru, catatOperasi } from "./inventori";
@@ -27,6 +28,7 @@ export const skemaOperasi = z.strictObject({
   data: z.discriminatedUnion("aksi", [
     alur,
     kendali,
+    rilis,
     pemasokBaru,
     mutasi,
     pembalik,
@@ -196,7 +198,7 @@ export async function kelolaMaster(
   if (
     !bolehKelolaKatalog(pelaku.peran) ||
     (pelaku.peran !== "OWNER" &&
-      (data.aksi === "KENDALI" || data.aksi === "BOM" || data.aksi === "SETUJUI" || data.aksi === "TARIF" || data.aksi === "BALIK"))
+      (data.aksi === "RILIS" || data.aksi === "KENDALI" || data.aksi === "BOM" || data.aksi === "SETUJUI" || data.aksi === "TARIF" || data.aksi === "BALIK"))
   )
     throw buatGalat("AKSES_DITOLAK");
   return denganTransaksi(db, (trx) =>
@@ -213,7 +215,9 @@ export async function kelolaMaster(
         if (data.aksi === "PRODUK" || data.aksi === "REFERENSI") {
           await sql`SELECT pg_advisory_xact_lock(hashtext('dad-master-katalog'))`.execute(trx);
         }
-        if (data.aksi === "KENDALI") {
+        if (data.aksi === "RILIS") {
+          await catatRilis(trx, data.isi, pelaku.id);
+        } else if (data.aksi === "KENDALI") {
           await catatKendali(trx, data.isi, pelaku.id);
         } else if (data.aksi === "ALUR") {
           await catatAlur(trx, data.isi, pelaku);
@@ -261,6 +265,7 @@ export async function kelolaMaster(
           });
         } else if (data.aksi === "REFERENSI") {
           if ((data.jenis === "KATEGORI") === (data.jalur === "BERSAMA")) tolak("Periksa divisi referensi.");
+          if (!data.aktif && (data.jenis === "GUDANG" || data.jenis === "RAK")) await jagaLokasi(trx,data.jenis,data.nama);
           if (data.induk && data.aktif) {
             const daftar = await referensi(trx);
             if (
