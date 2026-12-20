@@ -1,7 +1,8 @@
+import { sumberDataDariEnv } from "@/contoh/sumber-data";
 import { LogoDad } from "@/komponen/LogoDad";
 import type { ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
-import { LABEL_PERAN, menuUntukPeran, type KelompokMenu, type Modul } from "./menu-peran";
+import { LABEL_PERAN, menuWeb, type KelompokMenu, type Modul } from "./menu-peran";
 import { bacaPeran } from "./pelaku";
 import { TautanMenu } from "./TautanMenu";
 import gaya from "./kelola.module.css";
@@ -30,7 +31,7 @@ export async function BilahSamping(): Promise<ReactNode> {
     <aside className={gaya.bilah}>
       <KepalaBilah />
       <nav aria-label="Menu utama" className={gaya.menu}>
-        {kelompokkan(menuUntukPeran(peran)).map(([kelompok, isi]) => (
+        {kelompokkan(menuWeb(peran, sumberDataDariEnv())).map(([kelompok, isi]) => (
           <div key={kelompok} className={gaya.kelompokMenu}>
             {kelompok !== "Utama" ? <span className={gaya.judulKelompok}>{kelompok}</span> : null}
             <ul>

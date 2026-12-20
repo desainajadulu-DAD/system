@@ -1,3 +1,5 @@
+import type { SumberData } from "@/contoh/jenis";
+
 /**
  * Modul web manajemen dan isi bilah samping per peran (TASK-008).
  * Sumber: PRD bagian 2 (peran) dan bagian 4 (kode modul), `docs/workflow-tim.md` bagian 2.
@@ -152,4 +154,24 @@ export function menuUntukPeran(peran: PeranInternal): Modul[] {
 
 export function adalahPeranInternal(nilai: string | undefined): nilai is PeranInternal {
   return (PERAN_INTERNAL as readonly string[]).includes(nilai ?? "");
+}
+
+/** Modul dengan rute sendiri, di luar halaman "sedang disiapkan" pada [modul]. */
+export const PUNYA_LAYAR_SENDIRI = new Set<KodeModul>([
+  "beranda", "asisten", "pesanan", "toko-online", "member-crm", "pelanggan", "penawaran",
+  "pembayaran", "katalog", "pengguna", "persetujuan", "laporan", "pengaturan",
+]);
+
+const CONTOH_SAJA = new Set<KodeModul>(["asisten", "member-crm", "pengguna"]);
+
+/** Samakan pintasan Beranda dan bilah samping tanpa mengubah otorisasi server. */
+export function menuWeb(peran: PeranInternal, sumber: SumberData): Modul[] {
+  const menu = menuUntukPeran(peran);
+  if (sumber !== "api") return menu;
+  return menu.filter((m) => PUNYA_LAYAR_SENDIRI.has(m.kode)).map((m) => {
+    if (CONTOH_SAJA.has(m.kode)) return { ...m, label: m.label + " (DEMO)" };
+    // Pengaturan toko sudah tersambung, sedangkan transaksi online masih contoh.
+    if (m.kode === "toko-online") return { ...m, label: "Toko online (pesanan DEMO)" };
+    return m;
+  });
 }

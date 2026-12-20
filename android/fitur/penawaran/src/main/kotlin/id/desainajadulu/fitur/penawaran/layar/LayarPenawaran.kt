@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -232,7 +231,7 @@ private fun KepalaPenawaran(keadaan: KeadaanPenawaran) {
         }
         // Chip status di baris sendiri agar nama pelanggan tidak terpotong di layar sempit (catatan Stitch).
         FlowRow(horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)) {
-            AssistChip(onClick = {}, label = { Text(labelStatus(p?.status ?: "DRAF")) })
+            LabelStatusPenawaran(labelStatus(p?.status ?: "DRAF"))
             p?.persetujuan?.forEach { ChipPersetujuan(it) }
         }
     }

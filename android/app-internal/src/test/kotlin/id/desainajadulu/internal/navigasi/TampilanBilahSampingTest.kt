@@ -178,7 +178,7 @@ class TampilanBilahSampingTest {
         simpan("14-beranda")
         menu("Pesanan").performClick()
         simpan("15-pesanan")
-        aturan.onNodeWithText("CONTOH-001").performClick()
+        aturan.onNodeWithText("PSN-DEMO-0003").performClick()
         simpan("20-detail-pesanan")
         aturan.onNodeWithText("Aksi pesanan").performClick()
         aturan.onNodeWithText("Ubah catatan").performClick()

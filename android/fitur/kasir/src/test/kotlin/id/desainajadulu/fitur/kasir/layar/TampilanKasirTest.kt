@@ -261,6 +261,7 @@ class TampilanKasirTest {
         aturan.onNodeWithContentDescription("Cari produk").performTextInput("Flash")
         simpan("18-ponsel-kecil")
         tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        model.ubahCatatan("CTH-STP-01", "CV CONTOH JAYA")
         aturan.onNodeWithText("Lihat keranjang").performClick()
         aturan.onNodeWithText("Bayar Rp 75.000").assertIsEnabled()
         simpan("19-keranjang-kecil")
@@ -275,6 +276,7 @@ class TampilanKasirTest {
     fun `hapus pencarian mempertahankan kategori dan isi keranjang`() {
         pasang()
         tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        model.ubahCatatan("CTH-STP-01", "CV CONTOH JAYA")
         aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
         aturan.onNodeWithText("Stempel").performClick()
         aturan.onNodeWithContentDescription("Cari produk").performTextInput("Flash")

@@ -22,5 +22,6 @@ export function proxy(permintaan: NextRequest): NextResponse {
 
 export const config = {
   // Lewati API, berkas Next.js, dan berkas statis sejak awal agar penjaga tidak berjalan sia-sia.
-  matcher: ["/((?!api/|_next/|.*\\..*).*)"],
+  // Nomor pesanan atau penawaran bisa mengandung titik. Tetap periksa rute toko tersebut.
+  matcher: ["/toko/:path*", "/((?!api/|_next/|.*\\..*).*)"],
 };

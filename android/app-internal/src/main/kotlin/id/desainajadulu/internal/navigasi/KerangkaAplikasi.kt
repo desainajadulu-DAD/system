@@ -60,6 +60,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import id.desainajadulu.core.desain.R as RDesain
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.AvatarInisial
 import id.desainajadulu.core.desain.komponen.HostSnackbarDad
@@ -238,7 +239,7 @@ private fun KakiNavigasi(nama: String, lebar: Boolean, warna: WarnaSisi, ubah: (
         ) {
             val label = stringResource(if (lebar) R.string.menu_ringkas else R.string.menu_perluas)
             Icon(
-                painterResource(R.drawable.ikon_kembali),
+                painterResource(RDesain.drawable.dad_ikon_kembali),
                 if (lebar) null else label,
                 Modifier.rotate(if (lebar) 0f else ROTASI_PERLUAS)
             )
