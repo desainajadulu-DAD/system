@@ -48,7 +48,13 @@ fun NavigasiAplikasi(sekarang: Instant, pengguna: Pengguna, onKeluarAkun: () -> 
     val aktivitas = LocalActivity.current
     val keluar: () -> Unit = onKeluar ?: { aktivitas?.finish() }
 
-    KerangkaAplikasi(pengendali, menuUntukPeran(peran), statusSnackbar) { modifier ->
+    KerangkaAplikasi(
+        pengendali,
+        menuUntukPeran(peran),
+        statusSnackbar,
+        peran == PeranInternal.OWNER,
+        pengguna.nama
+    ) { modifier ->
         NavHost(navController = pengendali, startDestination = Rute.GRAF_BERANDA, modifier = modifier) {
             navigation(startDestination = Rute.BERANDA, route = Rute.GRAF_BERANDA) {
                 composable(Rute.BERANDA) { LayarBeranda(sekarang, statusSnackbar, onKeluar = keluar) }

@@ -58,7 +58,11 @@ fun BagianSelesai(
             verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j3)
         ) {
             TandaBerhasil()
-            Text(stringResource(R.string.kasir_selesai_judul), style = MaterialTheme.typography.headlineSmall)
+            Text(
+                stringResource(R.string.kasir_selesai_judul),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
             val menunggu = transaksi.metode != MetodeBayar.TUNAI
             val warna = if (menunggu) WarnaStatusDad.menunggu else WarnaStatusDad.selesai
             Surface(color = warna.latar, shape = CircleShape) {

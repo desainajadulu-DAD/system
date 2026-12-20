@@ -19,7 +19,7 @@
 
 .kisi {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: var(--dad-jarak-4);
   padding: var(--dad-jarak-4);
   border: 1px solid var(--dad-warna-outline-variant);
@@ -29,7 +29,7 @@
 
 .kisiLebar {
   composes: kisi;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
 .contoh {
@@ -37,6 +37,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--dad-jarak-2);
+  min-width: 0;
   margin: 0;
 }
 

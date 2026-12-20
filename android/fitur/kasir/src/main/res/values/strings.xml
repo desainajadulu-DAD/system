@@ -24,9 +24,10 @@
 
     <!-- Produk -->
     <string name="kasir_kategori_judul">Kategori</string>
-    <string name="kasir_produk_judul">Produk</string>
+    <string name="kasir_produk_judul">Katalog Produk</string>
     <string name="kasir_jumlah_produk">%1$d produk</string>
     <string name="kasir_per_satuan">per %1$s</string>
+    <string name="kasir_bersihkan_cari">Hapus pencarian</string>
     <string name="kasir_cari_label">Cari produk</string>
     <string name="kasir_kategori">Kategori produk</string>
     <string name="kasir_produk_kosong_judul">Produk tidak ditemukan</string>
@@ -50,7 +51,7 @@
     <string name="kasir_hapus">Hapus %1$s dari keranjang</string>
     <string name="kasir_jumlah_satuan">%1$d %2$s</string>
     <string name="kasir_galat_moq">Minimal %1$d %2$s untuk produk ini</string>
-    <string name="kasir_total">Total</string>
+    <string name="kasir_total">Total Bayar</string>
     <string name="kasir_bayar_tombol">Bayar %1$s</string>
     <string name="kasir_bayar_alasan_kosong">Keranjang masih kosong</string>
     <string name="kasir_bayar_alasan_catatan">Isi catatan %1$s dulu sebelum bayar</string>
@@ -128,6 +129,7 @@
     <string name="kasir_draf_dipulihkan">Keranjang belum selesai dipulihkan (%1$d barang)</string>
     <string name="kasir_indikator_siap_diambil">Siap diambil</string>
     <string name="kasir_indikator_jatuh_tempo">Jatuh tempo hari ini</string>
+    <string name="kasir_tempo_ringkas">Tempo hari ini</string>
     <string name="kasir_tutup_tombol">Tutup kasir</string>
     <string name="kasir_tutup_alasan_keranjang">Selesaikan atau tinggalkan transaksi dulu sebelum tutup kasir</string>
     <string name="kasir_tutup_judul">Tutup kasir</string>
@@ -384,4 +386,6 @@
     <string name="pelunasan_hasil_status">Status pesanan</string>
     <string name="pelunasan_selesai">Selesai</string>
     <string name="kasir_pelunasan">Pelunasan</string>
+    <string name="kasir_transaksi_sesi">Transaksi sesi</string>
+    <string name="kasir_judul_pos">Kasir (Point of Sale)</string>
 </resources>

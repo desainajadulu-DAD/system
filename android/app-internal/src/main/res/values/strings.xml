@@ -81,4 +81,7 @@
     <string name="lainnya_keluar_judul">Keluar dari akun?</string>
     <string name="lainnya_keluar_isi">PIN dan sidik jari di HP ini akan dihapus. Untuk masuk lagi, pakai nomor HP dan kata sandi.</string>
     <string name="lainnya_keluar_konfirmasi">Keluar</string>
+    <string name="menu_ringkas">Ringkas menu</string>
+    <string name="menu_perluas">Perluas menu</string>
+    <string name="menu_bagian_utama">UTAMA</string>
 </resources>

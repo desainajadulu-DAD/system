@@ -1,3 +1,4 @@
+import { PitaLuring } from "@/komponen/Luring";
 import { Suspense, type ReactNode } from "react";
 import { PenyediaSnackbar } from "@/komponen/Snackbar";
 import { BilahSamping, BilahSampingMemuat } from "./_umum/BilahSamping";
@@ -53,7 +54,8 @@ export default function TataLetakKelola({ children }: { children: ReactNode }): 
               <PenggunaHeader />
             </Suspense>
           </header>
-          <main id="isi" className={gaya.isi}>
+          <PitaLuring>Anda sedang luring. Sambungkan ke internet sebelum menyimpan perubahan.</PitaLuring>
+          <main id="isi" tabIndex={-1} className={gaya.isi}>
             {children}
           </main>
         </div>

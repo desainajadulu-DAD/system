@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,7 +46,6 @@ import com.openui.compose.rememberOpenUIState
 import id.desainajadulu.core.data.asisten.AsistenRepository
 import id.desainajadulu.core.data.asisten.FakeAsistenRepository
 import id.desainajadulu.core.data.asisten.PesanAsisten
-import id.desainajadulu.core.desain.LocalWarnaTambahanDad
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.KartuDad
 import id.desainajadulu.core.desain.komponen.KolomTeks
@@ -89,7 +90,7 @@ fun LayarAsisten(
         }
     }
 
-    Surface(modifier.fillMaxSize().testTag(TAG_LAYAR_ASISTEN), color = LocalWarnaTambahanDad.current.latarGradasiAwal) {
+    Surface(modifier.fillMaxSize().testTag(TAG_LAYAR_ASISTEN), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxSize().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
             KepalaAsisten(adaPesan = keadaan.pesan.isNotEmpty(), onObrolanBaru = model::obrolanBaru)
             Box(Modifier.weight(1f).widthIn(max = LEBAR_ISI_MAKS)) {
@@ -107,7 +108,7 @@ fun LayarAsisten(
 @Composable
 private fun KepalaAsisten(adaPesan: Boolean, onObrolanBaru: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().widthIn(max = LEBAR_ISI_MAKS).padding(TokenDad.Jarak.j4),
+        Modifier.widthIn(max = LEBAR_ISI_MAKS).fillMaxWidth().padding(TokenDad.Jarak.j4),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
@@ -135,7 +136,7 @@ private fun Pembuka(onPilih: (String) -> Unit) {
         stringResource(R.string.asisten_pembuka_internet)
     )
     Column(
-        Modifier.fillMaxSize().padding(TokenDad.Jarak.j4),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(TokenDad.Jarak.j4),
         verticalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j4)
     ) {
         Text(stringResource(R.string.asisten_keterangan), style = MaterialTheme.typography.bodyLarge)
@@ -245,7 +246,7 @@ private fun KartuGalat(pesan: String, onCobaLagi: () -> Unit) {
 private fun KolomKirim(mengalir: Boolean, onKirim: (String) -> Unit, onHentikan: () -> Unit) {
     val draf = rememberTextFieldState()
     Row(
-        Modifier.fillMaxWidth().widthIn(max = LEBAR_ISI_MAKS).padding(TokenDad.Jarak.j4),
+        Modifier.widthIn(max = LEBAR_ISI_MAKS).fillMaxWidth().padding(TokenDad.Jarak.j4),
         verticalAlignment = Alignment.Bottom,
         horizontalArrangement = Arrangement.spacedBy(TokenDad.Jarak.j2)
     ) {

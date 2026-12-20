@@ -39,7 +39,7 @@ fun BagianBukaKasir(
     onBukaVoid: (() -> Unit)? = null
 ) {
     var saldo by rememberSaveable { mutableStateOf<Long?>(null) }
-    Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
         KartuDad(modifier = Modifier.widthIn(max = LEBAR_MAKSIMAL_FORMULIR).padding(TokenDad.Jarak.j4)) {
             MerekDad(
                 warnaTeks = MaterialTheme.colorScheme.onSurface,

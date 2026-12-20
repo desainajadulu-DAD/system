@@ -1,0 +1,31 @@
+.logo {
+  display: block;
+  flex: none;
+  border-radius: var(--dad-sudut-sedang);
+  object-fit: contain;
+}
+
+.progres {
+  display: grid;
+  width: 100%;
+  gap: var(--dad-jarak-1);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+}
+
+.progres progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--dad-warna-primary);
+}
+
+.pitaLuring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dad-jarak-2);
+  padding: var(--dad-jarak-2) var(--dad-jarak-4);
+  background: var(--dad-warna-inverse-surface);
+  color: var(--dad-warna-inverse-on-surface);
+  font-size: var(--dad-huruf-keterangan-ukuran);
+  text-align: center;
+}

@@ -36,7 +36,6 @@ import id.desainajadulu.core.data.kasir.FakeKasirRepository
 import id.desainajadulu.core.data.kasir.KasirRepository
 import id.desainajadulu.core.data.pelanggan.FakePelangganRepository
 import id.desainajadulu.core.data.pelanggan.PelangganRepository
-import id.desainajadulu.core.desain.LocalWarnaTambahanDad
 import id.desainajadulu.core.desain.TokenDad
 import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.fitur.kasir.R
@@ -48,16 +47,16 @@ const val TAG_LAYAR_KASIR = "layar_kasir"
 const val TAG_PANEL_KERANJANG = "panel_keranjang"
 
 /** Lebar minimal untuk tata letak dua panel (tablet dan HP mendatar). */
-private val LEBAR_DUA_PANEL = 600.dp
-private val LEBAR_PANEL_KANAN = 380.dp
+private val LEBAR_DUA_PANEL = 708.dp
+private val LEBAR_PANEL_KANAN = 352.dp
 
 /**
  * Layar kasir (TASK-071a; KSR-01 sampai KSR-03, KSR-09) bergaya aplikasi kasir modern dengan merek DAD:
- * latar ungu sangat muda, spanduk ungu, ubin kategori, kartu produk bergambar, dan panel pesanan putih.
+ * latar ungu sangat muda, ringkasan sesi, ubin kategori, kartu produk bergambar, dan panel pesanan putih.
  * Tanpa intro logo atau animasi penahan: kasir harus bisa langsung bekerja.
  *
  * HP: daftar produk → keranjang → bayar → selesai, satu layar per langkah.
- * Tablet: daftar produk di kiri, panel pesanan (saldo laci, keranjang, atau pembayaran) di kanan.
+ * Tablet: daftar produk di kiri, panel pesanan (keranjang atau pembayaran) di kanan.
  */
 @Composable
 fun LayarKasir(
@@ -108,7 +107,7 @@ private fun IsiLayarKasir(isi: IsiKasir, modifier: Modifier) {
     val model = isi.model
     Surface(
         modifier = modifier.fillMaxSize().testTag(TAG_LAYAR_KASIR),
-        color = LocalWarnaTambahanDad.current.latarGradasiAwal
+        color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
         val hasilTutup = keadaan.hasilTutup
         when {
@@ -231,8 +230,10 @@ private fun TataLetakDuaPanel(isi: IsiKasir) {
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerLowest,
             shadowElevation = TokenDad.Bayangan.level3,
-            shape = RoundedCornerShape(topStart = SUDUT_KARTU_KASIR, bottomStart = SUDUT_KARTU_KASIR),
-            modifier = Modifier.width(LEBAR_PANEL_KANAN).fillMaxHeight().testTag(TAG_PANEL_KERANJANG)
+            shape = RoundedCornerShape(SUDUT_KARTU_KASIR),
+            modifier = Modifier.padding(
+                vertical = 12.dp
+            ).padding(end = 12.dp).width(LEBAR_PANEL_KANAN).fillMaxHeight().testTag(TAG_PANEL_KERANJANG)
         ) {
             if (keadaan.langkah == LangkahKasir.BAYAR) {
                 BagianBayar(keadaan, model, Modifier.fillMaxSize())
@@ -241,8 +242,7 @@ private fun TataLetakDuaPanel(isi: IsiKasir) {
                     keadaan.keranjang,
                     model,
                     Modifier.fillMaxSize().padding(top = TokenDad.Jarak.j3),
-                    tampilkanKembali = false,
-                    saldoAwalRp = keadaan.saldoAwalRp
+                    tampilkanKembali = false
                 )
             }
         }

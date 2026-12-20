@@ -1,3 +1,4 @@
+import { LogoDad } from "@/komponen/LogoDad";
 import type { ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
 import { LABEL_PERAN, menuUntukPeran, type KelompokMenu, type Modul } from "./menu-peran";
@@ -16,9 +17,7 @@ function kelompokkan(menu: readonly Modul[]): [KelompokMenu, Modul[]][] {
 function KepalaBilah(): ReactNode {
   return (
     <div className={gaya.merek}>
-      <span className={gaya.logo} aria-hidden="true">
-        DAD
-      </span>
+      <LogoDad ukuran={40} />
       <span className={gaya.labelMenu}>Desain Aja Dulu</span>
     </div>
   );
