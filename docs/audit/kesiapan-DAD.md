@@ -56,3 +56,5 @@ Lokasi relatif terhadap [modul server](../../server/src/modul), [fitur Android](
 4. **Navigasi dan kualitas** — U22 dan NFR-01–14. Uji tombol kembali, aksesibilitas dan ukuran layar. Validasi privasi, retensi, pemulihan, kinerja, biaya, pemantauan dan penandatanganan APK di lingkungan rilis. Catat bukti dan persetujuan Owner per skenario.
 
 Lihat [keputusan terbuka](../keputusan-terbuka.md), [tugas](../TASKS.md), [acuan absensi](../desain/stitch/TASK-074/DESIGN.md) dan [panduan POS](../../android/DESIGN.md). Gambar hasil tes memakai data contoh. [POS tablet](bukti/pos-tablet.png) · [Acuan Stitch di kiri dan hasil uji di kanan](bukti/pos-perbandingan.jpg) · [POS ponsel](bukti/pos-ponsel.jpg) · [Absensi](bukti/absensi.jpg)
+
+[Office dalam mode contoh](bukti/office.jpg) — Playwright pada lebar 1440, 820 dan 390 piksel. Ketiganya memuat Beranda tanpa luapan mendatar. Pita luring muncul saat koneksi terputus dan hilang saat tersambung kembali. Kartu ringkasan tanpa data dihapus. Mode contoh mempertahankan menu untuk peninjauan. Perbedaan menu API diuji di tes peran.

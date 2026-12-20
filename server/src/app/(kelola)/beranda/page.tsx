@@ -37,13 +37,6 @@ export default function HalamanBeranda(): ReactNode {
   return (
     <>
       <KepalaHalaman judul="Beranda" keterangan="Akses cepat ke modul sesuai peran Anda." />
-      <Kartu kaca>
-        <LayarKosong
-          ikon="laporan"
-          judul="Ringkasan hari ini belum tersedia"
-          penjelasan="Angka omzet, pesanan, dan tugas hari ini dibuat bersama modul Laporan (LAP). Kerangka ini hanya menyiapkan tempatnya."
-        />
-      </Kartu>
       <section className={gaya.bagian} aria-labelledby="judul-akses-cepat">
         <h2 id="judul-akses-cepat" className={gaya.judulBagian}>
           Akses cepat
