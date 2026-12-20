@@ -1,3 +1,5 @@
+import { bacaAlur } from "@/modul/master/alur";
+import { kelolaMaster } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -242,6 +244,16 @@ describe("tahap berurutan dan selesai produksi (SPK-04)", () => {
     await galat(await tahap("PRODUKSI", s, "SELESAI"), 409, "TRANSISI_TIDAK_SAH");
     s = await tahapOk("PRODUKSI", s, "MULAI");
     expect(s).toMatchObject({ status: "DIKERJAKAN", tahapAktif: { urutan: 1 } });
+    const simpan = (data: unknown) => kelolaMaster(db, { id:id("OWNER"),nama:"Pemilik",peran:"OWNER" }, { data, kunciIdempotensi: randomUUID() });
+    const kode = "UJI-SPK";
+    await simpan({aksi:"BAHAN", kode,nama:"Bahan produksi",satuan:"LBR"});
+    await simpan({aksi:"PEMASOK",nama:"Mitra",nomor:null});
+    const awal = await bacaAlur(db,true);
+    await simpan({aksi:"MUTASI",kode,pemasok:awal.pemasok[0].id,jumlah:5000,harga:500,referensi:"Nota"});
+    await simpan({aksi:"ALUR",isi:{jenis:"PAKAI",id:s.id,kode,jumlah:1500,harga:500}});
+    const akhir = await bacaAlur(db,true);
+    expect(akhir.stok.find(b=>b.kode===kode)?.stok).toBe(3500);
+    expect(akhir.laba.some(x=>x.bahan===750)).toBe(true);
     expect(s.tahap[0]).toMatchObject({ status: "DIKERJAKAN", oleh: { id: id("PRODUKSI") } });
     await galat(await tahap("PRODUKSI", s, "SELESAI", { versiData: s.versiData - 1 }), 409, "SPK_SUDAH_DIUBAH");
 

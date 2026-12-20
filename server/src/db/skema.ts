@@ -281,6 +281,7 @@ export interface TabelItemDaftarHarga {
 
 /** Pelanggan (migrasi 0018; PLG-01, PLG-05). Tidak dihapus; permintaan hapus data dianonimkan. */
 export interface TabelPelanggan extends KolomStandar {
+  segmen_pos: Generated<"Retail" | "Reseller" | "Grosir">;
   nama: string;
   nama_usaha: string | null;
   /** Bentuk `628…`; `null` hanya setelah dianonimkan. */
@@ -1281,7 +1282,9 @@ export interface TabelGaransi {
 }
 
 export interface Basisdata {
-  referensi_master: { id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
+  mutasi_bahan: {id:Generated<string>; bahan_id:string;pemasok_id:string|null;jumlah_mili:string;harga_rp:string|null;referensi:string;balik_id:string|null;dibuat_oleh:string;dibuat_pada:WaktuBawaan};
+  tarif_segmen: {id:Generated<string>;varian_id:string;segmen:string;minimum:number;harga_rp:string|null;dibuat_oleh:string;dibuat_pada:WaktuBawaan};
+  referensi_master: { nomor_wa: string|null; id: Generated<string>; jenis: string; nama: string; jalur: string; induk: Generated<string>; aktif: Generated<boolean> };
   versi_bom: { id: Generated<string>; produk_id: string; nomor_versi: number; isi: unknown; dibuat_oleh: string; dibuat_pada: WaktuBawaan; disetujui_oleh: string | null; disetujui_pada: Waktu | null };
   pengguna: TabelPengguna;
   peran: TabelPeran;

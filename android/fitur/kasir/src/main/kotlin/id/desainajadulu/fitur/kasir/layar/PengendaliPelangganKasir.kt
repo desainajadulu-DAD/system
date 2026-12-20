@@ -62,7 +62,7 @@ class PengendaliPelangganKasir internal constructor(
     }
 
     /** `null` = "Pelanggan umum". */
-    fun pilih(pelanggan: PelangganKasir?) = keadaanKasir.update { it.copy(pelanggan = pelanggan) }
+    fun pilih(pelanggan: PelangganKasir?) = keadaanKasir.update { it.copy(pelanggan = pelanggan).hitungSegmen() }
 
     /** Tambah pelanggan baru lalu langsung memilihnya; [onBerhasil] menutup lembar. */
     fun tambah(nama: String, whatsapp: String, onBerhasil: () -> Unit) {
@@ -115,7 +115,7 @@ class PengendaliPelangganKasir internal constructor(
         }
     }
 
-    private fun RingkasanPelanggan.keKasir() = PelangganKasir(id, nama, whatsapp.ifBlank { null })
+    private fun RingkasanPelanggan.keKasir() = PelangganKasir(id, nama, whatsapp.ifBlank { null }, segmenPos, tarifPos)
 
     private companion object {
         const val JEDA_CARI_MS = 300L

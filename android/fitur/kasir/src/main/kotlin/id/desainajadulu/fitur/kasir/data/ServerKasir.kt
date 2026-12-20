@@ -69,7 +69,9 @@ class ServerKasir(private val repositori: KasirRepository) {
                 kunciIdempotensi = kunci,
                 sesiId = sesiId,
                 pelangganId = kiriman.pelanggan?.id,
-                baris = kiriman.keranjang.baris.map { BarisPermintaanKasir(it.produk.kode, it.jumlah, it.catatan) },
+                baris = kiriman.keranjang.baris.map {
+                    BarisPermintaanKasir(it.produk.kode, it.jumlah, it.catatan, it.produk.hargaRp)
+                },
                 metode = kiriman.metode.name,
                 diterimaRp = if (kiriman.metode == MetodeBayar.TUNAI) kiriman.diterimaRp else null
             )

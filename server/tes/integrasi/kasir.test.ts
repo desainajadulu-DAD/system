@@ -1,3 +1,7 @@
+import { bacaRilis } from "@/modul/master/rilis";
+import { dataKendali } from "@/modul/master/kendali";
+import { bacaAlur } from "@/modul/master/alur";
+import { kelolaMaster } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
 import { sql } from "kysely";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -92,7 +96,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE garansi, log_instalasi, foto_serah_terima, item_serah_terima, penyerahan, serah_terima, foto_qc, hasil_qc, butir_qc, pemeriksaan_qc, keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
+  await sql`TRUNCATE detail_mutasi, biaya_pesanan, garansi, log_instalasi, foto_serah_terima, item_serah_terima, penyerahan, serah_terima, foto_qc, hasil_qc, butir_qc, pemeriksaan_qc, keputusan_desain, berkas_versi_desain, versi_desain, pekerjaan_desain, foto_progres, log_produksi, penanggung_jawab_spk, tahap_spk, spk, berkas, keputusan_penawaran, tautan_pelanggan, pengajuan_void_kasir, riwayat_tahap_pesanan, alokasi_pembayaran, perubahan_order, pembatalan_pesanan, refund, pembayaran, dana_belum_teridentifikasi, item_pesanan, riwayat_status_pesanan, pekerjaan, pesanan, sesi_kasir, penghitung_dokumen`.execute(dbMigrasi);
 });
 
 afterAll(async () => {
@@ -124,7 +128,7 @@ async function bukaSah(peran = "ADMIN", saldoAwalRp = 200_000): Promise<SesiKasi
   return skemaResponsSesi.parse(await res.json()).sesi;
 }
 
-type Baris = { kodeProduk: string; jumlah: number; catatan?: string | null }[];
+type Baris = { hargaKonfirmasiRp?: number; kodeProduk: string; jumlah: number; catatan?: string | null }[];
 const BELANJA: Baris = [
   { kodeProduk: "P06-V1", jumlah: 1 },
   { kodeProduk: "P10-V1", jumlah: 2 },
@@ -416,6 +420,29 @@ describe("pelanggan di kasir (TASK-114)", () => {
     expect(n.pelanggan).toBeNull();
   });
 
+  it("memeriksa harga segmen dan laba bersih di server", async () => {
+    const p = await buatPelangganUji("Budi Grosir");
+    const sesi = await bukaSah();
+    const simpan = (data: unknown) => kelolaMaster(db, { id:idAkun.get("OWNER") ?? "",nama:"Pemilik",peran:"OWNER" }, { data, kunciIdempotensi: randomUUID() });
+    await simpan({aksi:"ALUR",isi:{jenis:"SEGMEN",id:p.id,segmen:"Grosir"}});
+    await simpan({aksi:"TARIF",varian:"P06-V1",segmen:"Grosir",minimum:2,harga:3000});
+    const beli=(hargaKonfirmasiRp:number)=>transaksi(sesi.id,{pelangganId:p.id,baris:[{kodeProduk:"P06-V1",jumlah:2,hargaKonfirmasiRp}]});
+    expect((await galat(await beli(100))).kode).toBe("VALIDASI_GAGAL");
+    expect((await beli(3000)).status).toBe(201);
+    expect((await bacaAlur(db,true)).laba[0].bersih).toBe(0);
+    await tutup(sesi.id,[{pecahanRp:100000,jumlah:2},{pecahanRp:5000,jumlah:1},{pecahanRp:1000,jumlah:1}]);
+    expect((await verifikasi(sesi.id)).status).toBe(200);
+    const [pesanan]=(await bacaAlur(db,true)).laba;
+    expect(pesanan).toMatchObject({bersih:6000,tenaga:null});
+    await simpan({aksi:"ALUR",isi:{jenis:"BIAYA",id:pesanan.id,tenaga:1000,lain:500}});
+    expect((await bacaAlur(db,true)).laba[0]).toMatchObject({tenaga:1000,lain:500});
+    expect((await dataKendali(db)).hpp[0].total).toBe(1500);
+    const rilis=await bacaRilis(db);
+    expect(rilis.arus.map(x=>x.nilai)).toContain(6000);
+    expect(rilis.pesan[0].url).toContain("https://wa.me/");
+    expect(decodeURIComponent(rilis.pesan[0].url)).toContain(pesanan.nomor);
+    expect((await bacaAlur(db,false)).laba).toEqual([]);
+  });
   it("menyimpan rujukan dan salinan nama serta nomor; riwayat pelanggan berisi transaksinya", async () => {
     const p = await buatPelangganUji("Budi Uji");
     const sesi = await bukaSah();

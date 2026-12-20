@@ -1,4 +1,9 @@
 "use client";
+import { useSearchParams } from "next/navigation";
+import { KatalogPdf } from "./KatalogPdf";
+import type { Saldo } from "@/modul/master/inventori";
+import type { Tarif } from "@/modul/master/simulasi";
+
 import { useState } from "react";
 import Link from "next/link";
 import { galeri } from "@/app/layanan/galeri";
@@ -6,14 +11,14 @@ import { situs } from "@/app/layanan/data";
 import { buatTautanWhatsApp } from "@/komponen/tautan-whatsapp";
 import type { Produk, UsulanHarga } from "@/kontrak/master/kontrak";
 import { teksEstimasi } from "@/modul/master/katalog";
-import type { biayaProduk, Bahan } from "@/modul/master/operasional";
+import type { biayaProduk } from "@/modul/master/operasional";
 import { jenisBiaya, skemaBiaya, hitungBiaya, type Biaya } from "@/modul/master/biaya";
 import { useSimpan } from "./Master";
 import s from "./master.module.css";
 
 type Riwayat = Awaited<ReturnType<typeof biayaProduk>>;
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
-function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riwayat }) {
+function Kalkulator({ p, versi, bahan }: { bahan: Saldo[]; p: Produk; versi: Riwayat }) {
   const aktif = p.varian.filter((v) => v.aktif);
   const kosong: Biaya["baris"][number] = { jenis: "Bahan", nama: "", satuan: "", jumlahMili: 1000, tarifRp: 0 };
   const [b, set] = useState<Biaya>(
@@ -21,9 +26,16 @@ function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riw
   );
   const { simpan, sibuk, status } = useSimpan();
   const cek = skemaBiaya.safeParse(b);
+  const cariBahan = (nama: string) => {
+    const tepat = bahan.find((a) => a.kode + " · " + a.nama === nama);
+    if (tepat) return tepat;
+    const lama = bahan.filter((a) => a.nama === nama);
+    return lama.length === 1 ? lama[0] : undefined;
+  };
+  const tanpaHarga = b.baris.some((x) => x.jenis === "Bahan" && x.tarifRp === 0 && cariBahan(x.nama)?.harga === null);
   const hasil = (() => {
     try {
-      return cek.success ? hitungBiaya(cek.data) : null;
+      return cek.success && !tanpaHarga ? hitungBiaya(cek.data) : null;
     } catch {
       return null;
     }
@@ -34,9 +46,29 @@ function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riw
   return (
     <section>
       <h3>Biaya produksi per varian</h3>
+      <p>
+        Pilih kode bahan untuk memakai harga pembelian terakhir. Periksa tarif manual bila belum ada pembelian. Memuat
+        ulang harga hanya mengubah formulir ini.
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          set({
+            ...b,
+            baris: b.baris.map((x) => {
+              const r = cariBahan(x.nama);
+              return x.jenis === "Bahan" && r && r.harga !== null && r.satuan === x.satuan
+                ? { ...x, tarifRp: r.harga }
+                : x;
+            }),
+          });
+        }}
+      >
+        Muat harga beli terbaru
+      </button>
       <datalist id="bahan-aktif">
         {bahan.map((x) => (
-          <option key={x.kode} value={x.nama}>
+          <option key={x.kode} value={x.kode + " · " + x.nama}>
             {x.kode} · {x.satuan}
           </option>
         ))}
@@ -120,8 +152,12 @@ function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riw
                 list={x.jenis === "Bahan" ? "bahan-aktif" : undefined}
                 value={x.nama}
                 onChange={(e) => {
-                  const r = x.jenis === "Bahan" ? bahan.find((a) => a.nama === e.target.value) : undefined;
-                  ubah(i, { nama: e.target.value, satuan: r?.satuan ?? x.satuan });
+                  const r = x.jenis === "Bahan" ? cariBahan(e.target.value) : undefined;
+                  ubah(i, {
+                    nama: e.target.value,
+                    satuan: r?.satuan ?? x.satuan,
+                    tarifRp: r ? (r.harga ?? 0) : cariBahan(x.nama) ? 0 : x.tarifRp,
+                  });
                 }}
               />
             </label>
@@ -187,7 +223,9 @@ function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riw
                 " · HPP " +
                 rp(hasil.hppRp) +
                 (hasil.saranRp === null ? "" : " · Saran harga " + rp(hasil.saranRp))
-              : "Lengkapi komponen biaya"}
+              : tanpaHarga
+                ? "Harga beli belum ada. Isi tarif bahan."
+                : "Lengkapi komponen biaya"}
           </strong>
           <button className={s.primary} disabled={sibuk || !hasil}>
             Simpan versi
@@ -226,6 +264,7 @@ function Kalkulator({ p, versi, bahan }: { bahan: Bahan[]; p: Produk; versi: Riw
 }
 
 export function AlatProduk({
+  khusus,
   bahan,
   kelola,
   p,
@@ -236,7 +275,8 @@ export function AlatProduk({
   publik,
 }: {
   kelola: boolean;
-  bahan: Bahan[];
+  khusus: Tarif[];
+  bahan: Saldo[];
   p: Produk;
   biaya: Riwayat | null;
   harga: UsulanHarga["tingkat"];
@@ -245,7 +285,8 @@ export function AlatProduk({
   publik: boolean;
 }): React.ReactNode {
   const { simpan, sibuk, status } = useSimpan();
-  const [panel, buka] = useState("WhatsApp");
+  const q = useSearchParams();
+  const [panel, buka] = useState(q.get("panel") === "pdf" ? "Katalog PDF" : "WhatsApp");
   const konsep = galeri(p.kode);
   const gambar = [...foto, ...(konsep?.foto ?? [])];
   const [i, pilih] = useState(0);
@@ -309,7 +350,7 @@ export function AlatProduk({
   return (
     <section className={s.box}>
       <div className={s.row}>
-        {["WhatsApp", ...(kelola ? ["Duplikat"] : []), ...(biaya ? ["HPP & BOM"] : [])].map((t) => (
+        {["WhatsApp", "Katalog PDF", ...(kelola ? ["Duplikat"] : []), ...(biaya ? ["HPP & BOM"] : [])].map((t) => (
           <button
             key={t}
             aria-pressed={t === panel}
@@ -322,7 +363,9 @@ export function AlatProduk({
         ))}
         {kelola && <Link href={"/toko-online/produk/" + p.kode}>Kelola foto & deskripsi</Link>}
       </div>
-      {panel === "HPP & BOM" && biaya ? (
+      {panel === "Katalog PDF" ? (
+        <KatalogPdf p={p} khusus={khusus} harga={harga} deskripsi={deskripsi} foto={foto} publik={publik} />
+      ) : panel === "HPP & BOM" && biaya ? (
         <Kalkulator bahan={bahan} p={p} versi={biaya} />
       ) : panel === "Duplikat" ? (
         <form

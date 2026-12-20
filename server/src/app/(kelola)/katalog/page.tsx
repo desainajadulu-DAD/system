@@ -1,3 +1,9 @@
+import { Kendali } from "./Kendali";
+import { dataKendali } from "@/modul/master/kendali";
+import { Alur } from "./Alur";
+import { bacaAlur } from "@/modul/master/alur";
+import { Gudang, Laba, Navigasi } from "./Operasi";
+import { inventori, daftarSimulasi } from "@/modul/master/inventori";
 import Image from "next/image";
 import { galeri } from "@/app/layanan/galeri";
 import { ambilDb } from "@/db/koneksi";
@@ -151,10 +157,61 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
   );
   const refs =
     konfigurasiDariEnv().sumber === "api" && bolehKelolaKatalog(pelaku.peran) ? await referensi(ambilDb()) : null;
+  const owner = pelaku.peran === "OWNER";
+  const panel = parameter.panel;
+  const akses = refs || (pelaku.peran === "ADMIN" && konfigurasiDariEnv().sumber === "api");
+  if (refs && owner && panel === "kendali")
+    return (
+      <>
+        <Navigasi aktif="kendali" owner />
+        <Kendali data={await dataKendali(ambilDb())} />
+      </>
+    );
+  if (refs && panel === "alur")
+    return (
+      <>
+        <Navigasi aktif="alur" owner={owner} />
+        <Alur data={await bacaAlur(ambilDb(), owner)} />
+      </>
+    );
+  if (refs && panel === "inventori")
+    return (
+      <>
+        <Navigasi aktif="inventori" owner={owner} />
+        <Gudang data={await inventori(ambilDb())} owner={owner} />
+      </>
+    );
+  if (refs && owner && panel === "laba")
+    return (
+      <>
+        <Navigasi aktif="laba" owner />
+        <Laba items={await daftarSimulasi(ambilDb())} />
+      </>
+    );
+  if (akses && panel === "pdf")
+    return (
+      <>
+        <Navigasi kelola={!!refs} aktif="pdf" owner={owner} />
+        <section className={m.box}>
+          <strong>Pilih produk untuk katalog PDF</strong>
+          <div className={m.cards}>
+            {produk.map(({ produk: p }) => (
+              <Link key={p.kode} href={"/katalog/" + p.kode + "?panel=pdf"}>
+                {galeri(p.kode) && (
+                  <Image unoptimized width={60} height={60} alt="" src={"/produk/" + p.kode + "-0.webp"} />
+                )}
+                {p.kode} · {p.nama}
+              </Link>
+            ))}
+          </div>
+        </section>
+      </>
+    );
   const aktif = produk.filter((r) => r.produk.status === "AKTIF").length;
 
   return (
     <>
+      {akses && <Navigasi kelola={!!refs} aktif="produk" owner={owner} />}
       {refs && (
         <Master
           key={saring}

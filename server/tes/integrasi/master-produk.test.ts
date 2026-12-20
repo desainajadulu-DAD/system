@@ -1,3 +1,8 @@
+import { bacaRilis } from "@/modul/master/rilis";
+import { dataKendali } from "@/modul/master/kendali";
+import { bacaAlur } from "@/modul/master/alur";
+import { inventori, hargaSegmen } from "@/modul/master/inventori";
+import { tarifUntuk, simulasi } from "@/modul/master/simulasi";
 import { kelolaMaster, biayaProduk, referensi, bahanAktif } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
 import { sql } from "kysely";
@@ -363,3 +368,120 @@ it("memisahkan divisi, menjaga biaya Owner dan menduplikasi ke draf sekali saja"
   ]);
   await expect(simpan({ ...ref, aktif: false })).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
 });
+
+it("mengunci stok bersamaan, membalik harga beli dan memilih tingkat segmen tanpa membocorkan harga", async () => {
+  const user = await db
+    .selectFrom("pengguna")
+    .select(["id", "nama"])
+    .where("nama", "=", "Pemilik")
+    .executeTakeFirstOrThrow();
+  const simpan = (data: unknown, peran: "OWNER" | "MANAGER" = "OWNER", kunciIdempotensi = randomUUID()) =>
+    kelolaMaster(db, { ...user, peran }, { data, kunciIdempotensi });
+  const kode = "UJI-STOK";
+  await simpan({ aksi: "BAHAN", kode, nama: "Bahan uji", satuan: "LBR" });
+  await simpan({ aksi: "PEMASOK", nama: "Pemasok uji", nomor: "081234567890" });
+  const pemasok = (await inventori(db)).pemasok[0].id;
+  const alur = (isi: unknown) => simpan({ aksi: "ALUR", isi });
+  await alur({ jenis: "BATAS", kode, minimum: 5000, target: 12000 });
+  await alur({ jenis: "PO", pemasok, kode, jumlah: 7000, harga: 400 });
+  const data = await bacaAlur(db, true);
+  expect(data.stok.find(b=>b.kode===kode)).toMatchObject({ rendah: true, beli: 5000 });
+  const terima = { jenis: "TERIMA", id: data.po[0].id, jumlah: 4000 };
+  const coba = await Promise.allSettled([alur(terima), alur(terima)]);
+  expect(coba.filter(x=>x.status==="fulfilled")).toHaveLength(1);
+  expect((await bacaAlur(db,false)).po[0].sisa).toBe(3000);
+  await simpan({ aksi:"BALIK", id:(await inventori(db)).riwayat[0].id, referensi:"Salah terima" });
+  expect((await bacaAlur(db,false)).po[0].sisa).toBe(7000);
+  const masuk = { aksi: "MUTASI", kode, pemasok, jumlah: 12500, harga: 400, referensi: "INV-01" };
+  const key = randomUUID();
+  await simpan(masuk, "MANAGER", key);
+  await simpan(masuk, "MANAGER", key);
+  await simpan({ ...masuk, harga: 500, referensi: "INV-02" });
+  const d = await inventori(db);
+  expect(d.saldo.find((b) => b.kode === kode)).toMatchObject({ stok: 25000, harga: 500 });
+  const balik = { aksi: "BALIK", id: d.riwayat[0].id, referensi: "Koreksi nota" };
+  await expect(simpan(balik, "MANAGER")).rejects.toMatchObject({ kode: "AKSES_DITOLAK" });
+  await simpan(balik);
+  await expect(simpan(balik)).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
+  const keluar = { ...masuk, jumlah: -10000, pemasok: null, harga: null, referensi: "SPK-01" };
+  const hasil = await Promise.allSettled([simpan(keluar), simpan(keluar)]);
+  expect(hasil.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+  expect((await inventori(db)).saldo.find((b) => b.kode === kode)).toMatchObject({ stok: 2500, harga: 400 });
+  const t = { aksi: "TARIF", varian: "P01-V1", segmen: "Grosir", minimum: 100, harga: 1200 };
+  await expect(simpan(t, "MANAGER")).rejects.toMatchObject({ kode: "AKSES_DITOLAK" });
+  await simpan(t);
+  await simpan({ ...t, minimum: 200, harga: 900 });
+  const tarif = await hargaSegmen(db, "P01");
+  expect(tarifUntuk(tarif, t.varian, "Grosir", 199)).toBe(1200);
+  expect(tarifUntuk(tarif, t.varian, "Grosir", 200)).toBe(900);
+  expect(tarifUntuk(tarif, t.varian, "Retail", 200)).toBeNull();
+  await simpan({ ...t, minimum: 200, harga: null });
+  expect(tarifUntuk(await hargaSegmen(db), t.varian, "Grosir", 200)).toBe(1200);
+  expect(
+    simulasi(
+      [
+        { jumlah: 100, harga: 1200, hpp: 750 },
+        { jumlah: 2, harga: 2500, hpp: 1000 },
+      ],
+      3000,
+    ),
+  ).toEqual({ omzet: 125000, biaya: 80000, laba: 45000, margin: 36 });
+  expect(simulasi([{ jumlah: 1, harga: 1200, hpp: null }], 0)).toBeNull();
+});
+
+it("menjaga saldo opname dan kewajiban pemasok saat koreksi bersamaan", async () => {
+ const user=await db.selectFrom("pengguna").select(["id","nama"]).where("nama","=","Pemilik").executeTakeFirstOrThrow()
+ const simpan=(data:unknown,peran:"OWNER"|"MANAGER"="OWNER")=>kelolaMaster(db,{...user,peran},{data,kunciIdempotensi:randomUUID()})
+ const catat=(isi:unknown)=>simpan({aksi:"KENDALI",isi})
+ const kode="OP-UJI"
+ await simpan({aksi:"BAHAN",kode,nama:"Opname uji",satuan:"LBR"})
+ await simpan({aksi:"PEMASOK",nama:"Pemasok uji opname",nomor:null})
+ const pemasok=(await inventori(db)).pemasok[0].id
+ const cek={jenis:"OPNAME",kode,awal:0,fisik:3000,referensi:"Hitung rak A"}
+ await expect(simpan({aksi:"KENDALI",isi:cek},"MANAGER")).rejects.toMatchObject({kode:"AKSES_DITOLAK"})
+ await catat(cek)
+ await expect(catat(cek)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ await simpan({aksi:"ALUR",isi:{jenis:"PO",kode,pemasok,jumlah:5000,harga:2000}})
+ const po=(await bacaAlur(db,true)).po[0].id
+ await simpan({aksi:"ALUR",isi:{jenis:"TERIMA",id:po,jumlah:1500}})
+ await catat({jenis:"TEMPO",po,tempo:"2020-01-01",referensi:"Nota"})
+ const bayar={jenis:"BAYAR",po,nominal:2500,referensi:"Transfer"}
+ const hasil=await Promise.allSettled([catat(bayar),catat(bayar)])
+ expect(hasil.filter(r=>r.status==="fulfilled")).toHaveLength(1)
+ const data=await dataKendali(db)
+ expect(data.utang[0]).toMatchObject({sisa:500,terlambat:true})
+ expect(data.stok.find(x=>x.kode===kode)?.stok).toBe(4500)
+ const balik={aksi:"BALIK",id:(await inventori(db)).riwayat[0].id,referensi:"Koreksi nota"}
+ await expect(simpan(balik)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ const koreksi={jenis:"KOREKSI",po,id:data.riwayat[0].id,referensi:"Transfer batal"}
+ await catat(koreksi)
+ await expect(catat(koreksi)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+ await simpan(balik)
+ expect((await dataKendali(db)).utang).toHaveLength(0)
+ expect((await inventori(db)).saldo.find(x=>x.kode===kode)?.stok).toBe(3000)
+})
+
+it("memindahkan lokasi tanpa mengubah stok dan membalik beban sekali", async()=>{
+const user=await db.selectFrom("pengguna").select(["id","nama"]).where("nama","=","Pemilik").executeTakeFirstOrThrow()
+const simpan=(data:unknown,peran:"OWNER"|"MANAGER"="OWNER")=>kelolaMaster(db,{...user,peran},{data,kunciIdempotensi:randomUUID()})
+const kode="UJI-LOK"
+await simpan({aksi:"BAHAN",kode,nama:"Media",satuan:"LBR"})
+const ref={aksi:"REFERENSI",jenis:"GUDANG",nama:"Utama",jalur:"BERSAMA",induk:null,aktif:true}
+await simpan(ref)
+await simpan({...ref,jenis:"RAK",nama:"R1"})
+const {referensi,hari}=await bacaRilis(db)
+const isi={jenis:"LOKASI",kode,awal:null,gudang:referensi.find(r=>r.jenis==="GUDANG")?.id,rak:referensi.find(r=>r.jenis==="RAK")?.id,catatan:"Penempatan"}
+const data={aksi:"RILIS",isi}
+await expect(simpan(data,"MANAGER")).rejects.toMatchObject({kode:"AKSES_DITOLAK"})
+await simpan(data)
+await expect(simpan(data)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+await expect(simpan({...ref,aktif:false})).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+await simpan({aksi:"RILIS",isi:{jenis:"BEBAN",nominal:1000,catatan:"Transportasi",tanggal:hari}})
+const r=await bacaRilis(db)
+expect(r.bahan.find(b=>b.kode===kode)).toMatchObject({stok:0,lokasi:{rak:"R1"}})
+expect(r.arus.map(a=>a.nilai)).toContain(-1000)
+const koreksi={aksi:"RILIS",isi:{jenis:"BALIK_BEBAN",id:r.biaya[0].id,catatan:"Salah input"}}
+await simpan(koreksi)
+await expect(simpan(koreksi)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
+expect((await bacaRilis(db)).arus.reduce((n,a)=>n+a.nilai,0)).toBe(0)
+})

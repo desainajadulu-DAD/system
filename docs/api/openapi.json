@@ -9272,6 +9272,11 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "hargaKonfirmasiRp": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
                         "jumlah": {
                           "type": "integer",
                           "minimum": 1,
@@ -48056,6 +48061,40 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "segmenPos": {
+                            "type": "string",
+                            "enum": [
+                              "Reseller",
+                              "Grosir"
+                            ]
+                          },
+                          "tarifPos": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "varian": {
+                                  "type": "string"
+                                },
+                                "minimum": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "harga": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "varian",
+                                "minimum",
+                                "harga"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
                           "id": {
                             "type": "string",
                             "minLength": 1
@@ -48319,6 +48358,40 @@
                     "pelanggan": {
                       "type": "object",
                       "properties": {
+                        "segmenPos": {
+                          "type": "string",
+                          "enum": [
+                            "Reseller",
+                            "Grosir"
+                          ]
+                        },
+                        "tarifPos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "varian": {
+                                "type": "string"
+                              },
+                              "minimum": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "harga": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "varian",
+                              "minimum",
+                              "harga"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1
@@ -49086,6 +49159,40 @@
                     "pelanggan": {
                       "type": "object",
                       "properties": {
+                        "segmenPos": {
+                          "type": "string",
+                          "enum": [
+                            "Reseller",
+                            "Grosir"
+                          ]
+                        },
+                        "tarifPos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "varian": {
+                                "type": "string"
+                              },
+                              "minimum": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "harga": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "varian",
+                              "minimum",
+                              "harga"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1
@@ -49593,6 +49700,40 @@
                     "pelanggan": {
                       "type": "object",
                       "properties": {
+                        "segmenPos": {
+                          "type": "string",
+                          "enum": [
+                            "Reseller",
+                            "Grosir"
+                          ]
+                        },
+                        "tarifPos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "varian": {
+                                "type": "string"
+                              },
+                              "minimum": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "harga": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "varian",
+                              "minimum",
+                              "harga"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1

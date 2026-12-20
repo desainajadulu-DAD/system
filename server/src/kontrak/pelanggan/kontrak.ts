@@ -112,6 +112,8 @@ export const skemaRiwayatPelanggan = z
 /** Satu baris di daftar pelanggan. */
 export const skemaRingkasanPelanggan = z
   .object({
+    segmenPos: z.enum(["Reseller", "Grosir"]).optional(),
+    tarifPos: z.array(z.object({ varian: z.string(), minimum: z.int(), harga: z.int() })).optional(),
     id: z.string().min(1),
     nama: z.string().min(1).max(100),
     namaUsaha: z.string().min(1).max(100).nullable(),

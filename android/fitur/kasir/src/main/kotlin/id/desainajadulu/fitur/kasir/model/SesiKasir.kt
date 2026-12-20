@@ -56,7 +56,13 @@ data class TransaksiLokal(
 }
 
 /** Pelanggan yang dipilih di kasir (TASK-114); [whatsapp] `628…`, `null` bila tidak ada. */
-data class PelangganKasir(val id: String, val nama: String, val whatsapp: String?)
+data class PelangganKasir(
+    val id: String,
+    val nama: String,
+    val whatsapp: String?,
+    val segmenPos: String? = null,
+    val tarifPos: List<id.desainajadulu.core.data.pelanggan.TarifPos> = emptyList()
+)
 
 /** Isi transaksi yang dikirim ke server; sama isinya = kirim ulang dengan kunci idempotensi yang sama. */
 data class KirimanTransaksi(

@@ -1,3 +1,5 @@
+import { bacaAlur } from "@/modul/master/alur";
+import { kelolaMaster } from "@/modul/master/operasional";
 import { randomUUID } from "node:crypto";
 import { sql } from "kysely";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -559,4 +561,21 @@ describe("batasan basis data (R09, R02, dad-postgres bagian 4)", () => {
       /tidak boleh diubah/,
     );
   });
+});
+
+it("menahan penerimaan PO Manager di atas batas sampai Owner menyetujui", async () => {
+  const simpan = (data: unknown) => kelolaMaster(db, { id: akun.MANAGER.id, nama: akun.MANAGER.nama, peran: "MANAGER" }, { data, kunciIdempotensi: randomUUID() });
+  const kode = "PO-UJI";
+  await simpan({ aksi: "BAHAN", kode, nama: "Bahan PO", satuan: "LBR" });
+  await simpan({ aksi: "PEMASOK", nama: "Mitra PO", nomor: null });
+  const pemasok = (await bacaAlur(db, false)).pemasok[0].id;
+  await simpan({ aksi: "ALUR", isi: { jenis: "PO", kode, pemasok, jumlah: 2000, harga: 80000 } });
+  const [po] = (await bacaAlur(db, false)).po;
+  expect(po.status).toBe("MENUNGGU");
+  const terima = { aksi: "ALUR", isi: { jenis: "TERIMA", id: po.id, jumlah: 2000 } };
+  await expect(simpan(terima)).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
+  const { rows } = await sql<{ id: string }>`SELECT persetujuan_id id FROM pesanan_pembelian WHERE id=${po.id}`.execute(db);
+  await putuskan(akun.OWNER, rows[0].id, "SETUJU");
+  await simpan(terima);
+  expect((await bacaAlur(db, false)).po[0].sisa).toBe(0);
 });
