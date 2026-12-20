@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import id.desainajadulu.core.data.SumberData
 import id.desainajadulu.core.data.akses.Pengguna
 import id.desainajadulu.core.desain.LayarSambutan
 import id.desainajadulu.core.desain.TokenDad
@@ -42,6 +43,7 @@ import id.desainajadulu.core.desain.komponen.DialogKonfirmasi
 import id.desainajadulu.core.desain.komponen.VisualSnackbarDad
 import id.desainajadulu.core.umum.formatTanggal
 import id.desainajadulu.internal.R
+import id.desainajadulu.internal.data.ModulData
 import id.desainajadulu.internal.navigasi.PERAN_KELOLA_PENAWARAN
 import id.desainajadulu.internal.navigasi.PERAN_LAPORAN_KASIR
 import id.desainajadulu.internal.navigasi.PERAN_LIHAT_KATALOG
@@ -127,9 +129,8 @@ fun LayarLainnya(
                 peran = peran?.let { stringResource(it.label) } ?: pengguna.peran
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            // Absensi milik sendiri untuk semua peran internal (TASK-074, N73); server menolak akun yang tidak
-            // terdaftar sebagai karyawan.
-            if (peran != null) {
+            // TASK-073 belum menyediakan penyimpanan absensi di server.
+            if (peran != null && ModulData.konfigurasiBuild().sumber == SumberData.CONTOH) {
                 JudulBagian(stringResource(R.string.lainnya_kehadiran))
                 BarisMenu(R.drawable.ikon_absensi, stringResource(R.string.lainnya_absensi), onBukaAbsensi)
             }
