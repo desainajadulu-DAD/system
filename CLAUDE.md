@@ -48,6 +48,7 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 | Tinjauan, CI, dan rilis | Agent Skills terpilih: keamanan, aksesibilitas, CI/CD, observabilitas; Security Audit sebelum go-live |
 
 - Pakai hanya skill untuk tahap yang sedang dikerjakan. **Urutan pakai per tahap ada di satu tempat:** bagian "Peta skill per tahap" di `.claude/skills/kerja-bertahap/SKILL.md` (N76). Setiap sesi dimulai dengan `bash scripts/cek-sesi.sh`.
+- **Ruflo** (`ruvnet/ruflo` v3.88.0, keputusan Owner N77): swarm (banyak agen paralel) hanya untuk pekerjaan yang benar-benar bisa dipecah, misalnya tinjauan atau tes di banyak modul sekaligus, paling banyak 4 agen (`.mcp.json`). Satu task per sesi, aturan bahasa, alur Frontend → Backend → Testing → Deploy, dan aturan bisnis bagian 6 tetap berlaku untuk setiap agen. Jangan menjalankan `npx ruflo init --force`, karena perintah itu menimpa pengaturan proyek.
 - Sesi cloud memasang 4 plugin dan MCP Stitch otomatis lewat skrip penyiapan lingkungan "system". Kunci Stitch disimpan sebagai rahasia jaringan `stitch.googleapis.com` dengan header `X-Goog-Api-Key`.
 - Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
 - Skill pemeriksa App Store/Play Store ditunda sampai mendekati rilis.
