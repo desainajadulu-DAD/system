@@ -63,6 +63,7 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 7. **Keluaran perintah dibuat ringkas.** Pakai `git status -s`, `git diff --stat`, `git log --oneline -n 20`; jalankan tes tersempit yang membuktikan perubahan, potong keluaran panjang dengan `tail`/`grep`; tes lengkap sekali di akhir.
 8. **Gabungkan langkah.** Panggilan alat yang tidak saling bergantung dikirim bersamaan; semua perubahan satu berkas dibuat dalam satu kali edit.
 9. **Hemat tidak boleh mengorbankan benar.** Masalah sulit, keamanan, uang, dan risiko kehilangan data dibaca dan dinalar seperlunya; verifikasi tidak pernah dilewati, cukup dibuat tepat sasaran. Bila permintaan ambigu, ajukan satu pertanyaan daripada menebak.
+10. **Pola laporan ke Owner** (keputusan Owner 20 Desember 2026): ringkas, cepat, padat, jelas, dalam urutan **Hasil** (satu kalimat apa yang selesai) → **Bukti** (tes atau pemeriksaan yang lulus, atau yang gagal apa adanya) → **Perlu keputusan Anda** (hanya bila ada, satu pertanyaan jelas). Laporan biasa sekitar 5–8 baris; tidak mengulang isi berkas, cukup menyebut lokasinya; istilah teknis tetap diberi penjelasan singkat. Ringkas tidak berarti menyembunyikan kegagalan atau risiko.
 
 ## 5. Pemeriksaan kualitas
 
