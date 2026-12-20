@@ -21,3 +21,5 @@ hasil-kasir/
 # Seluruh data runtime Ruflo; berkas konfigurasi yang sudah di-commit tetap dilacak.
 .claude-flow/*
 !.claude-flow/.gitignore
+.claude/proven-config.json
+.claude/.proven-config-version
