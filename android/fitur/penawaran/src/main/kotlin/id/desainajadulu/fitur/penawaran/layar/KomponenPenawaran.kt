@@ -8,13 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
@@ -155,7 +155,7 @@ internal fun ChipPersetujuan(a: PersetujuanPenawaran) {
         STATUS_DITOLAK -> stringResource(R.string.penawaran_persetujuan_ditolak, a.alasanDitolak.orEmpty())
         else -> stringResource(R.string.penawaran_persetujuan_disetujui)
     }
-    AssistChip(onClick = {}, label = { Text("${a.nomor} · $teks") })
+    LabelStatusPenawaran("${a.nomor} · $teks")
 }
 
 @Composable
@@ -163,4 +163,16 @@ private fun labelPeran(peran: String?): String = when (peran) {
     "OWNER" -> stringResource(R.string.penawaran_peran_owner)
     "MANAGER" -> stringResource(R.string.penawaran_peran_manager)
     else -> peran.orEmpty()
+}
+
+/** Keterangan status tanpa aksi, agar pembaca layar tidak menawarkan ketukan kosong. */
+@Composable
+internal fun LabelStatusPenawaran(teks: String) {
+    Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
+        Text(
+            teks,
+            modifier = Modifier.padding(horizontal = TokenDad.Jarak.j3, vertical = TokenDad.Jarak.j2),
+            style = MaterialTheme.typography.labelLarge
+        )
+    }
 }

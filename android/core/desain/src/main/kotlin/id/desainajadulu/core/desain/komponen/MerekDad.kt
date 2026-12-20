@@ -78,13 +78,13 @@ fun MerekDad(warnaTeks: Color, modifier: Modifier = Modifier, ukuranLogo: Dp = 4
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = warnaTeks,
-                maxLines = 1
+                maxLines = 2
             )
             Text(
                 stringResource(R.string.dad_tagline_merek),
                 style = MaterialTheme.typography.labelSmall,
                 color = warnaTeks,
-                maxLines = 1
+                maxLines = 2
             )
         }
     }

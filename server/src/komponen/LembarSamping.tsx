@@ -23,15 +23,18 @@ function alamatSekarang(): string {
 }
 
 /** Tautan pembuka lembar; mencatat bahwa lembar dibuka dari dalam aplikasi. */
-export function TautanLembar({ href, onClick, ...props }: ComponentProps<typeof Link> & { href: string }): ReactNode {
+export function TautanLembar({ href, ...props }: Omit<ComponentProps<typeof Link>, "onNavigate" | "replace"> & { href: string }): ReactNode {
   return (
     <Link
       {...props}
       href={href}
       scroll={false}
-      onClick={(e) => {
-        sessionStorage.setItem(KUNCI_SESI, href);
-        onClick?.(e);
+      onNavigate={() => {
+        try {
+          sessionStorage.setItem(KUNCI_SESI, href);
+        } catch {
+          // Jika penyimpanan diblokir, lembar tetap dibuka dan dapat ditutup lewat URL.
+        }
       }}
     />
   );
@@ -41,12 +44,17 @@ export function TautanLembar({ href, onClick, ...props }: ComponentProps<typeof 
 export function useTutupLembar(hrefTutup: string): () => void {
   const router = useRouter();
   return useCallback(() => {
-    if (sessionStorage.getItem(KUNCI_SESI) === alamatSekarang()) {
-      sessionStorage.removeItem(KUNCI_SESI);
-      router.back();
-    } else {
-      router.replace(hrefTutup, { scroll: false });
+    let dibukaDariTautan = false;
+    try {
+      if (sessionStorage.getItem(KUNCI_SESI) === alamatSekarang()) {
+        sessionStorage.removeItem(KUNCI_SESI);
+        dibukaDariTautan = true;
+      }
+    } catch {
+      // Penutupan lewat URL juga berlaku saat penyimpanan tidak tersedia.
     }
+    if (dibukaDariTautan) router.back();
+    else router.replace(hrefTutup, { scroll: false });
   }, [router, hrefTutup]);
 }
 

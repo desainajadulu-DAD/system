@@ -2,6 +2,7 @@ package id.desainajadulu.core.desain.komponen
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,9 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -29,21 +28,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import id.desainajadulu.core.desain.R
+import id.desainajadulu.core.desain.GradasiTim
 import id.desainajadulu.core.desain.TokenDad
 
 // Keadaan relevan untuk tombol: Normal, Ditekan, Fokus, Nonaktif (dengan alasan), Memuat, Berhasil.
 // Galat dan Kosong tidak relevan: galat ditampilkan oleh kolom, snackbar, atau layar galat di sekitarnya.
 
 private val UKURAN_IKON_TOMBOL = 18.dp
-private val TEBAL_INDIKATOR = 2.dp
 
 internal enum class JenisTombol { UTAMA, KEDUA, TEKS, BERBAHAYA }
 
@@ -156,13 +149,23 @@ internal fun TombolDasar(
     val klik = { if (!memuat) onKlik() }
     val isi: @Composable RowScope.() -> Unit = { IsiTombol(teks, memuat, berhasil, ikon) }
     val warna = MaterialTheme.colorScheme
+    val gradasi = aktif && warna.primary == id.desainajadulu.core.desain.SkemaTim.primary
 
     // Lebar kolom = lebar isi tombol (IntrinsicSize.Max), kecuali pemanggil memberi lebar sendiri
     // (misalnya fillMaxWidth); tombol di dalamnya selalu mengisi lebar kolom itu.
     Column(modifier = modifier.width(IntrinsicSize.Max)) {
         when (jenis) {
             JenisTombol.UTAMA ->
-                Button(klik, modTombol, enabled = aktif, shape = bentuk, interactionSource = sumber, content = isi)
+                Button(
+                    onClick = klik,
+                    modifier = if (gradasi) modTombol.background(GradasiTim, bentuk) else modTombol,
+                    colors = warnaUtama(gradasi),
+                    enabled = aktif,
+                    shape = bentuk,
+                    interactionSource = sumber,
+                    elevation = if (gradasi) null else elevasiUtama(),
+                    content = isi
+                )
             JenisTombol.BERBAHAYA ->
                 Button(
                     onClick = klik,
@@ -191,15 +194,31 @@ internal fun TombolDasar(
             JenisTombol.TEKS ->
                 TextButton(klik, modTombol, enabled = aktif, shape = bentuk, interactionSource = sumber, content = isi)
         }
-        if (!aktif && alasanNonaktif != null) {
-            Text(
-                text = alasanNonaktif,
-                style = MaterialTheme.typography.bodySmall,
-                color = warna.onSurfaceVariant,
-                modifier = Modifier.padding(top = TokenDad.Jarak.j1)
-            )
-        }
+        if (!aktif && alasanNonaktif != null) AlasanNonaktif(alasanNonaktif)
     }
+}
+
+@Composable
+private fun warnaUtama(gradasi: Boolean) = ButtonDefaults.buttonColors(
+    containerColor = if (gradasi) Color.Transparent else MaterialTheme.colorScheme.primary,
+    contentColor = MaterialTheme.colorScheme.onPrimary
+)
+
+@Composable
+private fun elevasiUtama() = ButtonDefaults.buttonElevation(
+    defaultElevation = TokenDad.Bayangan.level1,
+    hoveredElevation = TokenDad.Bayangan.level2,
+    pressedElevation = 0.dp
+)
+
+@Composable
+private fun AlasanNonaktif(alasan: String) {
+    Text(
+        text = alasan,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = TokenDad.Jarak.j1)
+    )
 }
 
 @Composable
@@ -215,28 +234,6 @@ private fun IsiTombol(teks: String, memuat: Boolean, berhasil: Boolean, ikon: Pa
         }
         Text(teks)
     }
-}
-
-/** Indikator memuat kecil berwarna isi komponen, dengan label "Memuat" untuk pembaca layar. */
-@Composable
-internal fun IndikatorMemuat(ukuran: Dp, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.dad_memuat)
-    CircularProgressIndicator(
-        modifier = modifier.size(ukuran).semantics { contentDescription = label },
-        color = LocalContentColor.current,
-        strokeWidth = TEBAL_INDIKATOR
-    )
-}
-
-/** Tanda centang keadaan Berhasil, dengan label "Berhasil" untuk pembaca layar. */
-@Composable
-internal fun TandaCentang(modifier: Modifier = Modifier, warna: Color = LocalContentColor.current) {
-    Icon(
-        painter = painterResource(R.drawable.dad_ikon_centang),
-        contentDescription = stringResource(R.string.dad_berhasil),
-        modifier = modifier,
-        tint = warna
-    )
 }
 
 @Preview(name = "Tombol - terang", showBackground = true)

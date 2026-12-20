@@ -5,6 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 // Semua nilai berasal dari docs/desain/token-dad.json (penjelasan di docs/desain/sistem-desain.md).
@@ -138,3 +139,22 @@ object WarnaStatusDad {
     /** `SIAP_DISERAHKAN`, `SELESAI`. */
     val selesai = WarnaStatus(Color(0xFFEAF3DE), Color(0xFF27500A), Color(0xFF639922))
 }
+
+/** Palet operasional aplikasi tim. Palet aplikasi member tetap terpisah. */
+internal val SkemaTim = SkemaWarnaTerang.copy(
+    primary = Color(0xFF630ED4),
+    primaryContainer = Color(0xFFEDE5FF),
+    onPrimaryContainer = Color(0xFF260654),
+    background = Color(0xFFF6F5FC),
+    onBackground = Color(0xFF1A1B22),
+    onSurface = Color(0xFF1A1B22),
+    onSurfaceVariant = Color(0xFF605B72),
+    outlineVariant = Color(0xFFE1DEED),
+    surfaceContainerLow = Color(0xFFF5F2FC),
+    surfaceContainer = Color(0xFFF1EDF9),
+    secondaryContainer = Color(0xFFEAE1FF),
+    onSecondaryContainer = Color(0xFF481995)
+)
+
+/** Warna aksi dari ekspor Google Stitch DAD Tim. */
+val GradasiTim = Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF5B21B6)))

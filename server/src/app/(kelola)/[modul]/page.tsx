@@ -4,10 +4,7 @@ import { Kartu } from "@/komponen/Kartu";
 import { KerangkaMemuat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { JagaAkses } from "../_umum/JagaAkses";
 import { KepalaHalaman } from "../_umum/KepalaHalaman";
-import { cariModul, DAFTAR_MODUL } from "../_umum/menu-peran";
-
-/** Modul yang sudah punya layar sendiri tidak dibuat dari kerangka umum ini. */
-const PUNYA_LAYAR_SENDIRI = new Set(["beranda", "asisten", "pesanan", "pembayaran", "pelanggan", "pengguna", "pengaturan", "persetujuan", "laporan"]);
+import { cariModul, DAFTAR_MODUL, PUNYA_LAYAR_SENDIRI } from "../_umum/menu-peran";
 
 export function generateStaticParams(): { modul: string }[] {
   return DAFTAR_MODUL.filter((m) => !PUNYA_LAYAR_SENDIRI.has(m.kode)).map((m) => ({ modul: m.kode }));
@@ -29,7 +26,7 @@ async function IsiModul({ params }: { params: Promise<{ modul: string }> }): Pro
           <LayarKosong
             ikon={modul.kode}
             judul={`Modul ${modul.label} sedang disiapkan`}
-            penjelasan={`Layar ini sudah punya alamat sendiri. Isinya dibuat di task modul ${modul.kodePrd} sesuai urutan di docs/TASKS.md.`}
+            penjelasan="Fitur ini belum tersedia di web Office. Kembali ke Beranda untuk melihat fitur yang dapat digunakan."
           />
         </Kartu>
       </JagaAkses>

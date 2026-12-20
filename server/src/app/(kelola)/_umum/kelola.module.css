@@ -31,6 +31,7 @@
   gap: var(--dad-jarak-3);
   width: 248px;
   height: calc(100vh - 2 * var(--dad-jarak-3));
+  height: calc(100dvh - 2 * var(--dad-jarak-3));
   margin: var(--dad-jarak-3) 0 var(--dad-jarak-3) var(--dad-jarak-3);
   padding: var(--dad-jarak-4) var(--dad-jarak-3);
   box-sizing: border-box;
@@ -54,21 +55,6 @@
   gap: var(--dad-jarak-3);
   padding: 0 var(--dad-jarak-2);
   font-weight: 600;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--dad-sudut-sedang);
-  background: var(--dad-warna-primary);
-  color: var(--dad-warna-on-primary);
-  font-size: var(--dad-huruf-label-kecil-ukuran);
-  font-weight: 600;
-  letter-spacing: 0.04em;
 }
 
 .menu {
@@ -312,7 +298,7 @@
 
 .kisi {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: var(--dad-jarak-4);
 }
 
@@ -372,4 +358,26 @@
 
 .peranPengguna {
   color: var(--dad-warna-on-surface-variant);
+}
+
+@media (max-width: 767px) {
+  .header {
+    flex-wrap: wrap;
+    gap: var(--dad-jarak-2);
+    padding-inline: var(--dad-jarak-3);
+  }
+
+  .penggunaHeader,
+  .pemilihPeran {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .pemilihPeran select {
+    max-width: 100%;
+  }
+
+  .isi {
+    padding-inline: var(--dad-jarak-3);
+  }
 }

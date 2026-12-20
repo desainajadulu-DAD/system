@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -106,6 +107,7 @@ internal fun tentukanKeadaan(
 internal fun Modifier.efekInteraksi(sumberInteraksi: InteractionSource, keadaan: KeadaanKomponen, sudut: Dp): Modifier {
     val ditekan by sumberInteraksi.collectIsPressedAsState()
     val fokus by sumberInteraksi.collectIsFocusedAsState()
+    val disorot by sumberInteraksi.collectIsHoveredAsState()
     val skala by animateFloatAsState(
         targetValue = if (ditekan && keadaan != KeadaanKomponen.NONAKTIF) SKALA_DITEKAN else 1f,
         animationSpec = tween(TokenDad.Animasi.MIKRO_MS, easing = TokenDad.Animasi.standard),
@@ -119,6 +121,12 @@ internal fun Modifier.efekInteraksi(sumberInteraksi: InteractionSource, keadaan:
             scaleY = skala
         }.drawWithContent {
             drawContent()
+            if (disorot && keadaan == KeadaanKomponen.NORMAL) {
+                drawRoundRect(
+                    warnaFokus.copy(alpha = 0.08f),
+                    cornerRadius = CornerRadius(sudut.toPx())
+                )
+            }
             if (fokus) {
                 val tebal = TEBAL_GARIS_FOKUS.toPx()
                 val geser = JARAK_GARIS_FOKUS.toPx() + tebal / 2

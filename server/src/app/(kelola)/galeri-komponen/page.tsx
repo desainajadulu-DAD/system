@@ -1,3 +1,4 @@
+import { BilahProgres } from "@/komponen/BilahProgres";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ChipStatus, Kartu, Lencana } from "@/komponen/Kartu";
@@ -91,6 +92,20 @@ export default function HalamanGaleri(): ReactNode {
         judul="Galeri komponen"
         keterangan="Komponen dasar web dengan 8 keadaan wajib (komponen-dan-navigasi.md bagian 1). Hanya untuk tinjauan tampilan."
       />
+
+      <Bagian id="progres" judul="Bilah progres" keterangan="Menunjukkan kemajuan terhadap target.">
+        <div className={gaya.kisi}>
+          <Contoh judul="Belum dimulai">
+            <BilahProgres label="0 dari 10 item selesai" nilai={0} maksimum={10} />
+          </Contoh>
+          <Contoh judul="Berjalan">
+            <BilahProgres label="6 dari 10 item selesai" nilai={6} maksimum={10} />
+          </Contoh>
+          <Contoh judul="Selesai">
+            <BilahProgres label="10 dari 10 item selesai" nilai={10} maksimum={10} />
+          </Contoh>
+        </div>
+      </Bagian>
 
       <Bagian id="tombol-utama" judul="Tombol utama" keterangan="Ungu, tulisan putih. Satu per layar.">
         <KeadaanTombol Tombol={TombolUtama} berhasil />

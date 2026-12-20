@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import id.desainajadulu.core.data.akses.Pengguna
+import id.desainajadulu.core.desain.TemaDad
 import id.desainajadulu.fitur.kasir.layar.TAG_GRID_PRODUK
 import id.desainajadulu.internal.NavigasiAplikasi
 import java.io.File
@@ -48,7 +49,10 @@ class TampilanBilahSampingTest {
     private fun pasang() {
         val pengguna = Pengguna(id = "contoh-kasir", nama = "Kasir Contoh", peran = "OWNER")
         aturan.setContent {
-            NavigasiAplikasi(sekarang = Instant.parse("2026-12-10T03:00:00Z"), pengguna = pengguna, onKeluarAkun = {})
+            TemaDad(internalTim = true) {
+                NavigasiAplikasi(sekarang = Instant.parse("2026-12-10T03:00:00Z"), pengguna = pengguna, onKeluarAkun = {
+                })
+            }
         }
     }
 
@@ -78,6 +82,63 @@ class TampilanBilahSampingTest {
 
     @Test
     fun `kasir lengkap di tablet dengan bilah samping bermerek`() {
+        transaksi("10-tablet-kasir-lengkap")
+    }
+
+    @Test
+    @Config(qualifiers = "w1440dp-h900dp")
+    fun `layar lebar dan bilah dapat diringkas tanpa kehilangan keranjang`() {
+        transaksi("12-lebar")
+        aturan.onNodeWithText("Ringkas menu").performClick()
+        aturan.onNodeWithText("Bayar Rp 130.000").assertIsDisplayed()
+        simpan("24-menu-ringkas")
+        aturan.onNodeWithContentDescription("Perluas menu").performClick()
+        aturan.onNodeWithText("Ringkas menu").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w1024dp-h768dp")
+    fun `dua panel pada tablet kecil`() {
+        transaksi("13-tablet-kecil")
+        aturan.onNodeWithContentDescription("Perluas menu").performClick()
+        aturan.onNodeWithText("Bayar Rp 130.000").assertIsDisplayed()
+        aturan.onNodeWithText("Ringkas menu").performClick()
+        aturan.onNodeWithText("Bayar Rp 130.000").assertIsDisplayed()
+    }
+
+    @Test
+    fun `transisi menu dan kategori mempertahankan isi keranjang`() {
+        transaksi("25-menu-awal")
+        val jam = aturan.mainClock
+        val rekam = System.getenv("DAD_REKAM_POS") == "1"
+        var urutan = 0
+        fun gerak(aksi: () -> Unit) {
+            jam.autoAdvance = false
+            try {
+                aksi()
+                repeat(16) {
+                    jam.advanceTimeBy(32)
+                    if (rekam) simpan("frame-${urutan++}")
+                }
+            } finally {
+                jam.autoAdvance = true
+            }
+            aturan.waitForIdle()
+        }
+        gerak { aturan.onNodeWithText("Ringkas menu").performClick() }
+        aturan.onNodeWithContentDescription("Perluas menu").assertIsDisplayed()
+        gerak { aturan.onNodeWithText("Stempel").performClick() }
+        aturan.onNodeWithText("Stempel").assertIsSelected()
+        gerak { aturan.onNodeWithContentDescription("Tambah Stempel Flash").performClick() }
+        aturan.onNodeWithText("Bayar Rp 205.000").assertIsDisplayed()
+        simpan("26-kategori")
+        gerak { aturan.onNodeWithContentDescription("Kurangi Stempel Flash").performClick() }
+        gerak { aturan.onNodeWithText("Semua").performClick() }
+        gerak { aturan.onNodeWithContentDescription("Perluas menu").performClick() }
+        aturan.onNodeWithText("Bayar Rp 130.000").assertIsDisplayed()
+    }
+
+    private fun transaksi(nama: String) {
         pasang()
         menu("Kasir").performClick()
         // Kasir membaca sesi dan draf dari basis data HP lebih dulu (asinkron).
@@ -93,7 +154,7 @@ class TampilanBilahSampingTest {
         tambah("Tambah Stiker Vinyl A3, potong kiss-cut ke keranjang")
         aturan.onNodeWithText("Bayar Rp 130.000").assertIsDisplayed()
         aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
-        simpan("10-tablet-kasir-lengkap")
+        simpan(nama)
     }
 
     @Test
@@ -102,7 +163,48 @@ class TampilanBilahSampingTest {
         pasang()
         menu("Kasir").performClick()
         aturan.onNodeWithContentDescription("Logo Desain Aja Dulu").assertIsDisplayed()
+        aturan.waitUntil(BATAS_TUNGGU_MS) {
+            aturan.onAllNodesWithContentDescription("Saldo awal (hasil hitung)").fetchSemanticsNodes().isNotEmpty()
+        }
+        aturan.onNodeWithContentDescription("Saldo awal (hasil hitung)").performTextInput("200000")
+        aturan.onNodeWithText("Buka kasir").performClick()
+        aturan.onNodeWithText("Halo, Kasir Contoh").assertIsDisplayed()
         simpan("11-tablet-sempit-bilah-ringkas")
+    }
+
+    @Test
+    fun `navigasi lintas halaman dan submenu owner`() {
+        pasang()
+        simpan("14-beranda")
+        menu("Pesanan").performClick()
+        simpan("15-pesanan")
+        aturan.onNodeWithText("PSN-DEMO-0003").performClick()
+        simpan("20-detail-pesanan")
+        aturan.onNodeWithText("Aksi pesanan").performClick()
+        aturan.onNodeWithText("Ubah catatan").performClick()
+        simpan("21-ubah-catatan")
+        menu("Produksi").performClick()
+        simpan("22-produksi")
+        menu("Lainnya").performClick()
+        simpan("16-lainnya")
+        menu("Asisten AI").performClick()
+        simpan("17-asisten")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp")
+    fun `ponsel menampilkan kasir dengan navigasi bawah`() {
+        pasang()
+        aturan.onNode(hasText("Kasir") and hasAnyAncestor(hasTestTag(TAG_MENU_BAWAH))).performClick()
+        aturan.waitUntil(BATAS_TUNGGU_MS) {
+            aturan.onAllNodesWithContentDescription("Saldo awal (hasil hitung)").fetchSemanticsNodes().isNotEmpty()
+        }
+        aturan.onNodeWithContentDescription("Saldo awal (hasil hitung)").performTextInput("200000")
+        aturan.onNodeWithText("Buka kasir").performClick()
+        tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
+        aturan.onNodeWithText("Lihat keranjang").assertIsDisplayed()
+        simpan("23-ponsel-lengkap")
     }
 
     private companion object {

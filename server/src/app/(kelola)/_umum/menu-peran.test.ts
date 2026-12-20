@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAFTAR_MODUL, menuUntukPeran, PERAN_INTERNAL, punyaAkses, type KodeModul } from "./menu-peran";
+import { DAFTAR_MODUL, menuUntukPeran, menuWeb, PERAN_INTERNAL, punyaAkses, type KodeModul } from "./menu-peran";
 
 // Isi bilah samping per peran mengikuti PRD bagian 2 dan workflow-tim.md bagian 2 (prinsip akses seminimal mungkin).
 describe("menu bilah samping per peran", () => {
@@ -95,5 +95,20 @@ describe("menu bilah samping per peran", () => {
     for (const peran of PERAN_INTERNAL) {
       expect(punyaAkses(peran, "persetujuan"), peran).toBe(boleh.has(peran));
     }
+  });
+});
+
+describe("menu operasional web", () => {
+  it("memisahkan layar kosong, layar contoh, dan katalog resmi", () => {
+    const menu = menuWeb("OWNER", "api");
+    expect(menu.some((m) => m.kode === "absensi" || m.kode === "kasir")).toBe(false);
+    expect(menu.find((m) => m.kode === "pengguna")?.label).toContain("DEMO");
+    expect(menu.find((m) => m.kode === "toko-online")?.label).toContain("pesanan DEMO");
+    expect(menu.find((m) => m.kode === "katalog")?.label).toBe("Katalog dan harga");
+  });
+
+  it.each(PERAN_INTERNAL)("mempertahankan batas peran %s dan menu contoh", (peran) => {
+    expect(menuWeb(peran, "contoh")).toEqual(menuUntukPeran(peran));
+    for (const m of menuWeb(peran, "api")) expect(punyaAkses(peran, m.kode)).toBe(true);
   });
 });

@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyAncestor
@@ -48,7 +49,7 @@ class TampilanKasirTest {
 
     private fun pasang(bukaKasir: Boolean = true, gelap: Boolean = false) {
         if (bukaKasir) model.bukaKasir(200_000)
-        aturan.setContent { TemaDad(gelap = gelap) { LayarKasir(onPesan = {}, model = model) } }
+        aturan.setContent { TemaDad(gelap = gelap, internalTim = true) { LayarKasir(onPesan = {}, model = model) } }
         aturan.waitForIdle()
     }
 
@@ -251,6 +252,39 @@ class TampilanKasirTest {
         aturan.onNodeWithContentDescription("Tambah Rp 100.000").performClick()
         aturan.onNodeWithText("Pas").assertIsDisplayed()
         simpan("11-tablet-tutup-kasir")
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp")
+    fun `ponsel kecil tetap bisa mencari dan membuka keranjang`() {
+        pasang()
+        aturan.onNodeWithContentDescription("Cari produk").performTextInput("Flash")
+        simpan("18-ponsel-kecil")
+        tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        model.ubahCatatan("CTH-STP-01", "CV CONTOH JAYA")
+        aturan.onNodeWithText("Lihat keranjang").performClick()
+        aturan.onNodeWithText("Bayar Rp 75.000").assertIsEnabled()
+        simpan("19-keranjang-kecil")
+        aturan.onNodeWithText("Bayar Rp 75.000").performClick()
+        aturan.onNodeWithText("QRIS").performClick().assertIsSelected()
+        simpan("20-qris-kecil")
+        aturan.onNodeWithText("Transfer").performClick().assertIsSelected()
+        aturan.onNodeWithText("Tunai").performClick().assertIsSelected()
+    }
+
+    @Test
+    fun `hapus pencarian mempertahankan kategori dan isi keranjang`() {
+        pasang()
+        tambah("Tambah Stempel Flash Persegi 3×5 cm ke keranjang")
+        model.ubahCatatan("CTH-STP-01", "CV CONTOH JAYA")
+        aturan.onNodeWithTag(TAG_GRID_PRODUK).performScrollToIndex(0)
+        aturan.onNodeWithText("Stempel").performClick()
+        aturan.onNodeWithContentDescription("Cari produk").performTextInput("Flash")
+        aturan.onNodeWithText("2 produk").assertIsDisplayed()
+        aturan.onNodeWithContentDescription("Hapus pencarian").performClick()
+        aturan.onNodeWithText("3 produk").assertIsDisplayed()
+        aturan.onNodeWithText("Lihat keranjang").performClick()
+        aturan.onNodeWithText("Bayar Rp 75.000").assertIsEnabled()
     }
 
     private companion object {
