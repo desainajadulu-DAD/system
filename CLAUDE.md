@@ -47,7 +47,8 @@ Rincian, sumber, dan cara pasang: `docs/skill-pengembangan.md`.
 | Testing web | **Uji E2E DAD** (`.claude/skills/uji-e2e-dad/`): pola tes Playwright di `server/tes/e2e/` (pencari elemen, data contoh, peran, tampilan HP, navigasi kembali) |
 | Tinjauan, CI, dan rilis | Agent Skills terpilih: keamanan, aksesibilitas, CI/CD, observabilitas; Security Audit sebelum go-live |
 
-- Pakai hanya skill untuk tahap yang sedang dikerjakan.
+- Pakai hanya skill untuk tahap yang sedang dikerjakan. **Urutan pakai per tahap ada di satu tempat:** bagian "Peta skill per tahap" di `.claude/skills/kerja-bertahap/SKILL.md` (N76). Setiap sesi dimulai dengan `bash scripts/cek-sesi.sh`.
+- Sesi cloud memasang 4 plugin dan MCP Stitch otomatis lewat skrip penyiapan lingkungan "system". Kunci Stitch disimpan sebagai rahasia jaringan `stitch.googleapis.com` dengan header `X-Goog-Api-Key`.
 - Skill baru hanya ditambahkan bila lisensinya MIT dan sudah diperiksa.
 - Skill pemeriksa App Store/Play Store ditunda sampai mendekati rilis.
 - Alat perburuan bug ofensif (red-team) tidak dipakai di proyek ini.
@@ -116,6 +117,7 @@ Ringkasan dari `docs/bisnis/04-blueprint-database.md` dan `03-sop-operasional.md
 | `docs/FITUR.md` | Daftar fitur dengan prioritas, gelombang, dan ketergantungan |
 | `docs/TASKS.md` | Urutan kerja Claude Code, satu task per sesi, mulai TASK-001 |
 | `scripts/pasang-skill.ps1`, `scripts/pasang-skill.sh` | Memeriksa alat, memasang 4 plugin, dan memastikan 21 skill lengkap (Windows; Linux/macOS) |
+| `scripts/cek-sesi.sh` | Pemeriksaan awal sesi, baca-saja: plugin, MCP Stitch, skill, Node, Android SDK, cabang |
 | `.claude/skills/` | 21 skill yang sudah diuji dan disertakan (6 buatan proyek, 14 dari repo MIT, 1 pengecualian tanpa lisensi: OpenUI, keputusan N22); lisensi di tiap folder |
 | `.claude/settings.json`, `skills-lock.json` | Daftar plugin proyek dan kunci versi skill |
 | `server/` | Next.js: API `/api/v1`, web manajemen, tautan status pelanggan (dibuat di TASK-002) |

@@ -3,6 +3,8 @@
 Daftar skill yang dipasang di Claude Code (PC) untuk membangun MVP Desain Aja Dulu.
 Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 7 Desember 2026 (tambahan skill basis data, kualitas, keamanan, dan animasi web).
 
+> **Urutan pakai per tahap** tidak ditulis di sini, tetapi di bagian "Peta skill per tahap" skill Kerja Bertahap (N76). Dokumen ini hanya mencatat sumber, lisensi, dan hasil pemeriksaan.
+
 ## Prinsip memilih skill
 
 - **Satu skill untuk satu bidang.** Skill yang tumpang tindih membuat Claude ragu dan memboroskan token.
