@@ -43,9 +43,12 @@ export interface KonteksEndpoint<P> {
 
 type KonteksWajib<P> = Omit<KonteksEndpoint<P>, "sesi"> & { sesi: SesiAktif };
 
-export type PenanganEndpoint<P> = ((permintaan: Request, konteks?: { params: Promise<P> }) => Promise<Response>) & {
-  readonly izin: Izin;
-};
+// Tes rute statis dapat memanggil langsung. Pemeriksa tipe Next.js membaca tanda tangan
+// terakhir, yang selalu menerima konteks dari router, termasuk untuk rute tanpa parameter.
+export type PenanganEndpoint<P> =
+  ((permintaan: Request) => Promise<Response>) &
+  ((permintaan: Request, konteks: { params: Promise<P> }) => Promise<Response>) &
+  { readonly izin: Izin };
 
 /** Apakah peran punya tindakan pada modul (peran nonaktif tidak punya hak apa pun). */
 export async function punyaHak(
