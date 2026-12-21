@@ -1,6 +1,7 @@
 /* Tabel web DAD (komponen-dan-navigasi.md 2.2): urut, saring, halaman. */
 
 .wadah {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--dad-warna-outline-variant);
   border-radius: var(--dad-sudut-sedang);

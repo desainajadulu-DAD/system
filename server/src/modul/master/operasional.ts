@@ -317,9 +317,10 @@ export async function kelolaMaster(
           } else {
             const hasil = await sql`UPDATE versi_bom b SET disetujui_oleh=${pelaku.id},disetujui_pada=now()
           WHERE produk_id=${p.id} AND nomor_versi=${data.versi} AND disetujui_pada IS NULL
+          AND EXISTS (SELECT FROM varian_produk a WHERE a.produk_id=b.produk_id AND a.kode=b.isi->>'varian' AND a.aktif)
           AND NOT EXISTS (SELECT FROM versi_bom v WHERE v.produk_id=b.produk_id AND v.nomor_versi>b.nomor_versi
             AND v.isi->>'varian'=b.isi->>'varian') RETURNING id`.execute(trx);
-            if (!hasil.rows.length) tolak("Pilih versi draf terbaru.");
+            if (!hasil.rows.length) tolak("Pilih draf terbaru untuk varian aktif.");
           }
           await catatAudit(trx, {
             pelakuId: pelaku.id,

@@ -1,3 +1,6 @@
+import { GET as getRekap } from "@/app/api/v1/master/rekap/route";
+import { rekapMaster } from "@/modul/master/rekap";
+import { ajukanHargaProduk } from "@/modul/master/harga";
 import { bacaRilis } from "@/modul/master/rilis";
 import { dataKendali } from "@/modul/master/kendali";
 import { bacaAlur } from "@/modul/master/alur";
@@ -485,3 +488,54 @@ await simpan(koreksi)
 await expect(simpan(koreksi)).rejects.toMatchObject({kode:"VALIDASI_GAGAL"})
 expect((await bacaRilis(db)).arus.reduce((n,a)=>n+a.nilai,0)).toBe(0)
 })
+
+describe("rekap internal harga, HPP dan stok", () => {
+  it("menolak akses biaya tanpa sesi atau sebagai Manager dan tidak menyimpan CSV di cache", async () => {
+    const ctx = { params: Promise.resolve({}) };
+    expect((await getRekap(new Request("http://localhost/api/v1/master/rekap"), ctx)).status).toBe(401);
+    expect((await getRekap(minta("MANAGER", "/rekap"), ctx)).status).toBe(403);
+    const r = await getRekap(minta("OWNER", "/rekap"), ctx);
+    expect(r.status).toBe(200);
+    expect(r.headers.get("cache-control")).toContain("no-store");
+    expect(r.headers.get("content-disposition")).toContain("dad-harga-hpp-");
+    const teks = await r.text();
+    expect(teks).toContain("Workshop,W06");
+    expect(teks).toContain("Printshop,P01");
+    expect(teks).toContain("Belum ada HPP disetujui");
+  });
+
+  it("memakai harga efektif per tingkat dan mempertahankan HPP resmi saat ada draf baru", async () => {
+    const user = await db.selectFrom("pengguna").select(["id", "nama"]).where("nama", "=", "Pemilik").executeTakeFirstOrThrow();
+    const owner = { ...user, peran: "OWNER" as const };
+    const simpan = (data: unknown) => kelolaMaster(db, owner, { data, kunciIdempotensi: randomUUID() });
+    const waktu = new Date("2026-12-21T17:01:00Z");
+    const biaya = {
+      varian: "W06-V1", hasilBaik: 1, marginBp: null,
+      baris: [{ jenis: "Bahan", nama: "RK-1 · Bahan uji", satuan: "PCS", jumlahMili: 1000, tarifRp: 900 }],
+    };
+    const harga = (tanggal: string, hargaRp: number) => ajukanHargaProduk(db, owner, "W06", {
+      kunciIdempotensi: randomUUID(), berlakuMulai: tanggal, alasan: "Harga khusus pengujian",
+      tingkat: [
+        { idVarian: "W06-V1", jumlahMin: 1, jumlahMaks: 9, hargaRp },
+        { idVarian: "W06-V1", jumlahMin: 10, jumlahMaks: null, hargaRp: 800 },
+      ],
+    }, { sekarang: waktu });
+    await simpan({ aksi: "BAHAN", kode: "RK-1", nama: "Bahan uji", satuan: "PCS" });
+    await simpan({ aksi: "BOM", kode: "W06", biaya });
+    await simpan({ aksi: "SETUJUI", kode: "W06", versi: 1 });
+    await simpan({ aksi: "BOM", kode: "W06", biaya: { ...biaya, hasilBaik: 2 } });
+    await harga("2026-12-22", 1100);
+    await harga("2026-12-23", 1200);
+    const baca = async () => (await rekapMaster(db, waktu)).produk.find((p) => p.p.kode === "W06")?.varian[0];
+    const v = await baca();
+    expect(v?.tingkat.map((t) => t.hargaRp)).toEqual([1100, 800]);
+    expect(v).toMatchObject({ hpp: 900, versi: 1 });
+    expect(v?.catatan).toEqual(expect.arrayContaining(["Ada draf HPP baru", "Ada harga di bawah HPP", "RK-1 belum tercatat"]));
+    await simpan({ aksi: "KENDALI", isi: { jenis: "OPNAME", kode: "RK-1", awal: 0, fisik: 0, referensi: "Hitung uji" } });
+    expect((await baca())?.catatan).toContain("RK-1 kurang 1 PCS");
+    const stok = await getRekap(minta("OWNER", "/rekap?jenis=bahan"), { params: Promise.resolve({}) });
+    expect(await stok.text()).toContain("RK-1,Bahan uji,PCS,0,,Habis");
+    await sql`UPDATE varian_produk SET aktif=false WHERE kode='W06-V1'`.execute(db);
+    await expect(simpan({ aksi: "SETUJUI", kode: "W06", versi: 2 })).rejects.toMatchObject({ kode: "VALIDASI_GAGAL" });
+  });
+});

@@ -207,7 +207,7 @@ export function Gudang({ data, owner }: { data: Inventori; owner: boolean }): Re
                     <td>{b.kode}</td>
                     <td>{b.nama}</td>
                     <td>{b.satuan}</td>
-                    <td>{jumlah(b.stok)}</td>
+                    <td>{b.tercatat ? jumlah(b.stok) : "Belum tercatat"}</td>
                     <td>{rp(b.harga)}</td>
                   </tr>
                 ))}
