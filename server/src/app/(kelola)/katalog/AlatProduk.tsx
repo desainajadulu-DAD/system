@@ -22,7 +22,7 @@ function Kalkulator({ p, versi, bahan }: { bahan: Saldo[]; p: Produk; versi: Riw
   const aktif = p.varian.filter((v) => v.aktif);
   const kosong: Biaya["baris"][number] = { jenis: "Bahan", nama: "", satuan: "", jumlahMili: 1000, tarifRp: 0 };
   const [b, set] = useState<Biaya>(
-    versi[0]?.isi ?? { varian: aktif[0]?.id ?? "", hasilBaik: 1, marginBp: null, baris: [kosong] },
+    versi.find((v) => aktif.some((a) => a.id === v.isi.varian))?.isi ?? { varian: aktif[0]?.id ?? "", hasilBaik: 1, marginBp: null, baris: [kosong] },
   );
   const { simpan, sibuk, status } = useSimpan();
   const cek = skemaBiaya.safeParse(b);
@@ -237,13 +237,16 @@ function Kalkulator({ p, versi, bahan }: { bahan: Saldo[]; p: Produk; versi: Riw
       {versi.map((v, i) => (
         <div className={s.line} key={v.versi}>
           <button
+            disabled={!aktif.some((a) => a.id === v.isi.varian)}
             onClick={() => {
               set(v.isi);
             }}
           >
             Muat v{v.versi} · {v.isi.varian} · {rp(v.hppRp)}
           </button>
-          {v.disetujui ? (
+          {!aktif.some((a) => a.id === v.isi.varian) ? (
+            "Varian nonaktif"
+          ) : v.disetujui ? (
             "Disetujui"
           ) : versi.findIndex((x) => x.isi.varian === v.isi.varian) === i ? (
             <button

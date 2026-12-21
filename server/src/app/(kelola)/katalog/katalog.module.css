@@ -184,3 +184,21 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.rekap {
+  margin-block: var(--dad-jarak-3);
+}
+.rekap a {
+  min-height: var(--dad-jarak-area-sentuh-minimal);
+  display: inline-flex;
+  align-items: center;
+}
+details.baris2 summary {
+  cursor: pointer;
+  padding-block: var(--dad-jarak-2);
+  color: var(--dad-warna-primary);
+}
+details.baris2[open] {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}

@@ -150,7 +150,7 @@ export async function catatOperasi(trx: Transaction<Basisdata>, d: Perintah, use
   return id;
 }
 
-export type Saldo = { kode: string; nama: string; satuan: string; stok: number; harga: number | null };
+export type Saldo = { tercatat: boolean; kode: string; nama: string; satuan: string; stok: number; harga: number | null };
 export type Gerak = {
   id: string;
   kode: string;
@@ -168,6 +168,10 @@ export type Inventori = { saldo: Saldo[]; riwayat: Gerak[]; pemasok: Pemasok[] }
 export async function saldoBahan(db: Kysely<Basisdata>): Promise<Saldo[]> {
   return (
     await sql<Saldo>`SELECT b.kode,b.nama,s.kode satuan,
+ (EXISTS (SELECT FROM opname_bahan WHERE bahan_id=b.id) OR EXISTS (
+   SELECT FROM mutasi_bahan m WHERE m.bahan_id=b.id AND m.balik_id IS NULL
+   AND NOT EXISTS (SELECT FROM mutasi_bahan r WHERE r.balik_id=m.id)
+ )) AS tercatat,
  ${nilaiStok(sql`b.id`)}::float8 stok,
  (SELECT m.harga_rp::float8 FROM mutasi_bahan m WHERE m.bahan_id=b.id AND m.harga_rp IS NOT NULL
  AND NOT EXISTS(SELECT 1 FROM mutasi_bahan r WHERE r.balik_id=m.id) ORDER BY m.dibuat_pada DESC LIMIT 1) harga

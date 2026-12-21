@@ -1,3 +1,5 @@
+import { rekapMaster, type RekapMaster } from "@/modul/master/rekap";
+import { RingkasanMaster, RincianVarian } from "./Rekap";
 import { Kendali } from "./Kendali";
 import { dataKendali } from "@/modul/master/kendali";
 import { Alur } from "./Alur";
@@ -85,7 +87,8 @@ function UsulanMenunggu({ usulan, owner }: { usulan: UsulanHarga[]; owner: boole
   );
 }
 
-function TabelProduk({ baris }: { baris: RingkasanProduk[] }): ReactNode {
+function TabelProduk({ baris, rekap }: { baris: RingkasanProduk[]; rekap: RekapMaster | null }): ReactNode {
+  const detail = new Map(rekap?.produk.map((x) => [x.p.kode, <RincianVarian key={x.p.kode} item={x} />]));
   return (
     <Tabel
       keterangan="Produk katalog DAD"
@@ -125,6 +128,7 @@ function TabelProduk({ baris }: { baris: RingkasanProduk[] }): ReactNode {
           </td>
           <td>
             <ChipWarna warna={WARNA_KEADAAN_HARGA[harga]} label={LABEL_KEADAAN_HARGA[harga]} />
+            {detail.get(p.kode)}
           </td>
           <td
             className={gayaKatalog.kemajuan}
@@ -207,6 +211,7 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
         </section>
       </>
     );
+  const rekap = refs && owner ? await rekapMaster(ambilDb(), new Date()) : null;
   const aktif = produk.filter((r) => r.produk.status === "AKTIF").length;
 
   return (
@@ -236,6 +241,7 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
         {produk.length} produk, {aktif} aktif. Isian yang belum diberikan Owner tampil &ldquo;Belum diatur&rdquo;.
         Produk tanpa harga disetujui dijual lewat penawaran, tidak lewat kasir atau checkout.
       </p>
+      {rekap && <RingkasanMaster data={rekap} />}
       <UsulanMenunggu usulan={usulanMenunggu} owner={pelaku.peran === "OWNER"} />
       <div className={gaya.bilahAlat}>
         <nav aria-label="Saring jalur produk">
@@ -263,7 +269,7 @@ async function IsiKatalog({ searchParams }: PropsHalaman): Promise<ReactNode> {
           <button>Cari</button>
         </form>
       </div>
-      <TabelProduk baris={baris} />
+      <TabelProduk baris={baris} rekap={rekap} />
     </>
   );
 }
