@@ -1,4 +1,6 @@
 import { headers } from "next/headers";
+import { situs } from "@/app/layanan/data";
+import { tokoPublik, whatsapp } from "@/modul/toko/publik";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -70,7 +72,13 @@ function Pembayaran({ s, tautan }: { s: StatusPublik; tautan: string }): ReactNo
         <TombolWa
           nomor={s.kontak.whatsapp}
           label="Kirim bukti lewat WhatsApp"
-          pesan={pesanBuktiPesanan({ nomor: s.nomor, judul: s.judul, sisaRp: b.sisaRp, demo: s.demo, tautanStatus: tautan })}
+          pesan={pesanBuktiPesanan({
+            nomor: s.nomor,
+            judul: s.judul,
+            sisaRp: b.sisaRp,
+            demo: s.demo,
+            tautanStatus: tautan,
+          })}
         />
       ) : null}
       <p className={gaya.keterangan}>Hanya dana yang sudah dicocokkan staf yang dihitung sebagai diterima.</p>
@@ -81,8 +89,10 @@ function Pembayaran({ s, tautan }: { s: StatusPublik; tautan: string }): ReactNo
 async function IsiStatus({ params }: PropsHalaman): Promise<ReactNode> {
   const [{ kode }, h] = await Promise.all([params, headers()]);
   const s = await bacaStatusPesanan(decodeURIComponent(kode), klienDariHeader(h));
-  if (s === undefined) notFound();
-  const asal = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host") ?? "localhost"}`;
+  if (s === undefined || (tokoPublik && s.demo)) notFound();
+  const asal = tokoPublik
+    ? new URL(situs).origin
+    : `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host") ?? "localhost"}`;
   const tautan = `${asal}/s/${encodeURIComponent(s.kode)}`;
   const langkah = langkahPelanggan(s);
   const st = s.serahTerima;
@@ -101,7 +111,11 @@ async function IsiStatus({ params }: PropsHalaman): Promise<ReactNode> {
       </h1>
       <p className={gaya.subjudul}>{s.judul}</p>
       <p className={gaya.subjudul}>
-        <span className={gaya.chipBayar} data-status={s.status === "SELESAI" ? "LUNAS" : s.status === "DIBATALKAN" ? "DITOLAK" : "MENUNGGU_VERIFIKASI"} role="status">
+        <span
+          className={gaya.chipBayar}
+          data-status={s.status === "SELESAI" ? "LUNAS" : s.status === "DIBATALKAN" ? "DITOLAK" : "MENUNGGU_VERIFIKASI"}
+          role="status"
+        >
           {LABEL_STATUS_PELANGGAN[s.status]}
         </span>
       </p>
@@ -147,6 +161,19 @@ async function IsiStatus({ params }: PropsHalaman): Promise<ReactNode> {
                 </li>
               ))}
             </ul>
+            {tokoPublik && s.item.length > 0 && (
+              <a
+                className={gaya.tautanUtama}
+                href={whatsapp(
+                  "saya ingin memesan ulang " +
+                    s.nomor +
+                    ". Mohon cek harga dan ketersediaan terbaru.\n" +
+                    s.item.map((i) => i.nama + " · " + i.jumlah).join("\n"),
+                )}
+              >
+                Minta harga pesan ulang
+              </a>
+            )}
           </section>
 
           {s.desain !== null ? (

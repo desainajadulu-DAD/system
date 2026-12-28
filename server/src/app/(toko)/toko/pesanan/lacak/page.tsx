@@ -1,3 +1,4 @@
+import { tokoPublik } from "@/modul/toko/publik";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
@@ -10,9 +11,9 @@ export const metadata = { title: "Lacak pesanan" };
 export default function HalamanLacak(): ReactNode {
   return (
     <>
-      <Link href="/toko/pesanan" className={gaya.kembali}>
+      <Link href={tokoPublik ? "/toko" : "/toko/pesanan"} className={gaya.kembali}>
         <Ikon nama="kiri" ukuran={20} />
-        Pesanan saya
+        {tokoPublik ? "Kembali ke toko" : "Pesanan saya"}
       </Link>
       <h1 className={gaya.judulHalaman}>Lacak pesanan</h1>
       <p className={gaya.subjudul}>

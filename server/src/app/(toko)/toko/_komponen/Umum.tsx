@@ -1,3 +1,4 @@
+import { mediaProduk } from "./media";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { KategoriToko, ProdukToko } from "@/kontrak/toko/kontrak";
@@ -36,12 +37,13 @@ const ILUSTRASI_DEMO: Partial<Record<string, { url: string; alt: string }>> = {
 
 /** Foto produk diprioritaskan. Ilustrasi demo selalu diberi label. */
 export function Ilustrasi({ produk, besar = false }: { produk: ProdukToko; besar?: boolean }): ReactNode {
-  const foto = produk.foto.at(0);
+  const foto = mediaProduk(produk).at(0);
   if (foto !== undefined) {
     return (
       <div className={besar ? gaya.ilustrasiBesar : gaya.ilustrasi} data-jalur={produk.jalur}>
         {/* eslint-disable-next-line @next/next/no-img-element -- foto katalog bisa berasal dari penyimpanan eksternal */}
         <img src={foto.url} alt={foto.alt} className={gaya.fotoKatalog} loading={besar ? "eager" : "lazy"} />
+        {foto.alt.startsWith("Konsep ") && <span className={gaya.catatanFoto}>Konsep</span>}
       </div>
     );
   }

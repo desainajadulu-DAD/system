@@ -1,11 +1,20 @@
-import type { ReactNode } from "react";
+import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
+import { Suspense, type ReactNode } from "react";
 import { bacaKatalogToko } from "../_data/repositori-toko";
 import { DaftarFavorit } from "./DaftarFavorit";
 import gaya from "../toko.module.css";
 
 export const metadata = { title: "Favorit" };
 
-export default async function HalamanFavorit(): Promise<ReactNode> {
+export default function HalamanFavorit(): ReactNode {
+  return (
+    <Suspense fallback={<KerangkaMemuat baris={5} label="Memuat toko" />}>
+      <IsiHalaman />
+    </Suspense>
+  );
+}
+
+async function IsiHalaman(): Promise<ReactNode> {
   const { produk } = await bacaKatalogToko();
   return (
     <>

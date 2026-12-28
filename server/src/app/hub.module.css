@@ -471,3 +471,38 @@
 .drawer details a {
   font-size: 15px;
 }
+
+/* Baris produk harus tetap bisa disentuh, termasuk saat pendamping diperbesar. */
+@media (max-width: 1599px) {
+  .hub[data-toko="true"] .float {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+  }
+  .hub[data-toko="true"] .cta {
+    position: relative;
+    padding: 0;
+    width: 46px;
+    height: 46px;
+  }
+  .hub[data-toko="true"] .float[data-mini="false"] .cta {
+    background: transparent;
+    box-shadow: none;
+  }
+  .hub[data-toko="true"] .cta span,
+  .hub[data-toko="true"] .float[data-mini="false"] .cta > svg:last-of-type {
+    display: none;
+  }
+  .hub[data-toko="true"] .robot {
+    width: 48px;
+    right: 0;
+    bottom: 0;
+  }
+  .hub[data-toko="true"] .min {
+    position: static;
+    height: 36px;
+    width: 30px;
+    box-shadow: none;
+  }
+}

@@ -166,6 +166,24 @@ export const skemaProdukToko = z
     hargaRp: skemaRupiah.nullable(),
     satuan: z.string().min(1).nullable(),
     opsi: z.array(skemaOpsiProduk),
+    /** Varian aktif untuk konsultasi. Tanpa HPP, catatan sumber atau identitas staf. */
+    varian: z
+      .array(
+        z.strictObject({
+          id: z.string().min(1),
+          nama: z.string().min(1),
+          moq: z.int().positive().nullable(),
+          kelipatan: z.int().positive().nullable(),
+          tingkat: z.array(
+            z.strictObject({
+              jumlahMin: z.int().positive(),
+              jumlahMaks: z.int().positive().nullable(),
+              hargaRp: skemaRupiah,
+            }),
+          ),
+        }),
+      )
+      .optional(),
     estimasiPengerjaan: skemaTeksOpsional,
     kebutuhanBerkas: skemaTeksOpsional,
     aturanBayar: skemaAturanBayar.nullable(),
@@ -663,7 +681,12 @@ export const endpointDetailProdukToko = {
   galat: ["TIDAK_DITEMUKAN"],
   contoh: [
     { nama: "berhasil", jenis: "berhasil", berkas: "detail-berhasil.json", data: contohDetailBerhasil },
-    { nama: "tidak-ditemukan", jenis: "galat", berkas: "detail-tidak-ditemukan.json", data: contohDetailTidakDitemukan },
+    {
+      nama: "tidak-ditemukan",
+      jenis: "galat",
+      berkas: "detail-tidak-ditemukan.json",
+      data: contohDetailTidakDitemukan,
+    },
   ],
 } as const satisfies KontrakEndpoint;
 
@@ -791,7 +814,12 @@ export const endpointKeputusanPenawaran = {
       berkas: "keputusan-setuju-permintaan.json",
       data: contohKeputusanSetujuPermintaan,
     },
-    { nama: "setuju-berhasil", jenis: "berhasil", berkas: "keputusan-setuju-berhasil.json", data: contohKeputusanSetuju },
+    {
+      nama: "setuju-berhasil",
+      jenis: "berhasil",
+      berkas: "keputusan-setuju-berhasil.json",
+      data: contohKeputusanSetuju,
+    },
     {
       nama: "tolak-permintaan",
       jenis: "permintaan",

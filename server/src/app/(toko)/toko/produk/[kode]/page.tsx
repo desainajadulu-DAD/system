@@ -5,12 +5,12 @@ import { notFound } from "next/navigation";
 import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
 import { Suspense, type ReactNode } from "react";
 import { Ikon } from "@/komponen/ikon";
-import { bacaKatalogToko, cariProdukToko } from "../../_data/repositori-toko";
+import { bacaKatalogToko, cariProdukToko, bacaProfilToko } from "../../_data/repositori-toko";
 import { TombolFavorit } from "../../_komponen/TombolFavorit";
-import { HargaProduk, Ilustrasi, LencanaDemo, namaKategori } from "../../_komponen/Umum";
+import { HargaProduk, LencanaDemo, namaKategori } from "../../_komponen/Umum";
 import { GridProduk } from "../../_komponen/KartuProduk";
 import { produkTerkait } from "@/modul/toko/katalog";
-import { PemilihProduk } from "./PemilihProduk";
+import { Detail } from "./Detail";
 import gaya from "../../toko.module.css";
 
 type PropsHalaman = { params: Promise<{ kode: string }> };
@@ -31,7 +31,14 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
   const kode = (await params).kode;
   const [produk, { kategori, produk: daftar }] = await Promise.all([cariProdukToko(kode), bacaKatalogToko()]);
   if (produk === undefined) notFound();
-  const terkait = produkTerkait(produk, daftar);
+  const sejenis = produkTerkait(produk, daftar);
+  const terkait = [
+    ...sejenis,
+    ...daftar.filter(
+      (p) => p.kode !== produk.kode && p.jalur === produk.jalur && !sejenis.some((i) => i.kode === p.kode),
+    ),
+  ].slice(0, 4);
+  const profil = await bacaProfilToko();
   return (
     <>
       {!produk.demo && (
@@ -52,49 +59,39 @@ async function IsiDetailProduk({ params }: PropsHalaman): Promise<ReactNode> {
         <Ikon nama="kiri" ukuran={20} />
         Katalog
       </Link>
-      <div className={gaya.tataDetail}>
-        <div>
-          <Ilustrasi produk={produk} besar />
-          {produk.foto.length>1&&<details>
-            <summary>Semua foto ({produk.foto.length})</summary>
-            {produk.foto.slice(1).map((foto,i)=><Ilustrasi key={i} produk={{...produk,foto:[foto]}} besar />)}
-          </details>}
-        </div>
-        <div>
-          <div className={gaya.kepalaDetail}>
-            <div>
-              <p className={gaya.keterangan}>
-                {namaKategori(kategori, produk.kategoriKode)} {produk.demo ? <LencanaDemo /> : null}
-              </p>
-              <h1 className={gaya.judulHalaman}>{produk.nama}</h1>
-            </div>
-            <TombolFavorit kode={produk.kode} nama={produk.nama} />
+      <Detail key={produk.kode} produk={produk} batas={profil.batasUnggah}>
+        <div className={gaya.kepalaDetail}>
+          <div>
+            <p className={gaya.keterangan}>
+              {namaKategori(kategori, produk.kategoriKode)} {produk.demo ? <LencanaDemo /> : null}
+            </p>
+            <h1 className={gaya.judulHalaman}>{produk.nama}</h1>
           </div>
-          <HargaProduk produk={produk} />
-          <h2 className={gaya.judulBagian}>Deskripsi</h2>
-          <p>{produk.deskripsi}</p>
-          {produk.estimasiPengerjaan !== null || produk.kebutuhanBerkas !== null ? (
-            <dl className={gaya.daftarFakta}>
-              {produk.estimasiPengerjaan !== null ? (
-                <>
-                  <dt>Estimasi pengerjaan</dt>
-                  <dd>{produk.estimasiPengerjaan}</dd>
-                </>
-              ) : null}
-              {produk.kebutuhanBerkas !== null ? (
-                <>
-                  <dt>Yang perlu disiapkan</dt>
-                  <dd>{produk.kebutuhanBerkas}</dd>
-                </>
-              ) : null}
-            </dl>
-          ) : null}
-          <PemilihProduk produk={produk} />
+          <TombolFavorit kode={produk.kode} nama={produk.nama} />
         </div>
-      </div>
+        <HargaProduk produk={produk} />
+
+        <p>{produk.deskripsi}</p>
+        {produk.estimasiPengerjaan !== null || produk.kebutuhanBerkas !== null ? (
+          <dl className={gaya.daftarFakta}>
+            {produk.estimasiPengerjaan !== null ? (
+              <>
+                <dt>Estimasi pengerjaan</dt>
+                <dd>{produk.estimasiPengerjaan}</dd>
+              </>
+            ) : null}
+            {produk.kebutuhanBerkas !== null ? (
+              <>
+                <dt>Yang perlu disiapkan</dt>
+                <dd>{produk.kebutuhanBerkas}</dd>
+              </>
+            ) : null}
+          </dl>
+        ) : null}
+      </Detail>
       {terkait.length > 0 && (
         <section>
-          <h2 className={gaya.judulBagian}>Pilihan lain dalam kategori ini</h2>
+          <h2 className={gaya.judulBagian}>Produk lainnya</h2>
           <GridProduk produk={terkait} label="Produk terkait" />
         </section>
       )}
