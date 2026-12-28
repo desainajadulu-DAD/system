@@ -7,9 +7,9 @@ Turunan dari `docs/PRD.md` dan `docs/FITUR.md` versi 1.0 (6 Desember 2026).
 1. Kerjakan **satu task per sesi**, berurutan, mulai TASK-001. Jangan mulai task yang ketergantungannya belum di-merge.
 2. Di awal sesi, ketik:
    ```text
-   Kerjakan TASK-XXX dari docs/TASKS.md dengan skill kerja-bertahap.
-   Baca hanya bagian PRD yang dirujuk task itu.
+   Kerjakan TASK-XXX dengan skill kerja-bertahap.
    ```
+   Perintah ini sudah mencakup pemeriksaan awal (`scripts/cek-sesi.sh`), peta skill per tahap, membaca hanya bagian PRD yang dirujuk, dan pola laporan (N76).
 3. Setelah pull request di-merge, centang task di tabel urutan di bawah, lalu jalankan `/clear`.
 4. Task bertanda **[menunggu keputusan X]** tidak dikerjakan sebelum butir X diputuskan di `docs/keputusan-terbuka.md`. Lewati ke task berikutnya yang tidak tertahan.
 5. **Alur per fitur: Frontend → Backend → Testing → Deploy** (keputusan Owner 7 Desember 2026). Baca `docs/alur-pengembangan.md`. Kolom **Tahap** di tabel urutan menunjukkan tahap setiap task. Task berlabel Campuran dikerjakan dengan urutan yang sama di dalam task.

@@ -18,7 +18,29 @@ Tidak ada cara yang menjamin aplikasi bebas bug sama sekali. Skill ini menekan b
 5. **Jangan menonaktifkan tes, pemeriksa, atau aturan** agar sesuatu lulus.
 6. **Jangan bekerja di cabang `main`.**
 
+## Peta skill per tahap (satu-satunya sumber, keputusan N76)
+
+Muat **hanya** baris tahap yang sedang dikerjakan, ditambah baris "Selalu".
+
+| Tahap | Skill |
+|---|---|
+| Selalu | Kerja Bertahap (skill ini), Keputusan Mandiri, Superpowers (`writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `requesting-code-review`), pola laporan aturan 10 `CLAUDE.md` |
+| Frontend | **Stitch** wajib untuk layar baru atau rancang ulang (N46), Tulisan Antarmuka, Unslop Anything; Android: Material 3, Android Skills (`compose`, `android-ux`); web: Vercel React Best Practices, Motion.dev untuk animasi |
+| Backend | **DAD Postgres lebih dulu dan menang bila bertentangan**, lalu Database Migrations, PostgreSQL Table Design (tabel baru), Supabase Postgres Best Practices, PostgreSQL Code Review (migrasi besar); Android: Android Skills (`android-data-layer`, `kotlin-flows`) |
+| Testing | Uji E2E DAD (web), Android Skills `android-testing` (Compose), Accessibility Engineering |
+| Deploy dan rilis | CI/CD and Automation, Observability, Security and Hardening; Security Audit sebelum go-live |
+| Khusus | PRD Profesional (task atau modul baru), Diagram Design, OpenUI (asisten AI), Token Saver (batas pemakaian hampir habis) |
+
+- **UI UX Pro Max tidak dijalankan ulang.** Sistem desain sudah dibuat di TASK-005; baca hasilnya di `docs/desain/`.
+- Rincian sumber dan lisensi tiap skill: `docs/skill-pengembangan.md`.
+
 ## Alur satu task
+
+### Langkah 0 — Pemeriksaan awal sesi
+
+1. Jalankan `bash scripts/cek-sesi.sh`.
+2. Bila hasilnya "Tertahan", sebut butirnya dalam satu kalimat di laporan, lalu kerjakan bagian task yang tidak membutuhkannya. Contoh: Stitch belum siap, jadi kerjakan kontrak API dan tes dulu, dan desain layar menunggu.
+3. Jangan memasang ulang alat yang sudah ✅.
 
 ### Langkah 1 — Pahami
 
@@ -31,7 +53,7 @@ Tidak ada cara yang menjamin aplikasi bebas bug sama sekali. Skill ini menekan b
 ### Langkah 2 — Siapkan
 
 1. Buat cabang: `task/TASK-XXX-judul-singkat`.
-2. Muat **hanya** skill yang disebut task (lihat `docs/skill-pengembangan.md`).
+2. Muat **hanya** skill untuk tahap task ini dari **Peta skill per tahap** di atas, ditambah skill yang disebut task.
 
 ### Langkah 3 — Tes dulu (TDD)
 

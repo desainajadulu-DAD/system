@@ -3,6 +3,8 @@
 Daftar skill yang dipasang di Claude Code (PC) untuk membangun MVP Desain Aja Dulu.
 Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 7 Desember 2026 (tambahan skill basis data, kualitas, keamanan, dan animasi web).
 
+> **Urutan pakai per tahap** tidak ditulis di sini, tetapi di bagian "Peta skill per tahap" skill Kerja Bertahap (N76). Dokumen ini hanya mencatat sumber, lisensi, dan hasil pemeriksaan.
+
 ## Prinsip memilih skill
 
 - **Satu skill untuk satu bidang.** Skill yang tumpang tindih membuat Claude ragu dan memboroskan token.
@@ -33,6 +35,9 @@ Semua sudah diperiksa: lisensi MIT dan repositori asli. Diperbarui 7 Desember 20
 | 16 | Unslop Anything | `erkamyaman/unslop-anything` (satu skill saja, commit `4282ec5`) | ±3,5 ribu | Meninjau dan memperbaiki tampilan yang terlihat generik/buatan AI di Jetpack Compose dan Next.js: tata letak terasa asli Android, hierarki jelas, keadaan kosong/gagal jujur, aksesibilitas. Perintah `review`, `treat`, `scan` | Desain UI/UX dan setiap tinjauan layar (Frontend) |
 | 16b | OpenUI | `thesysdev/skills` (satu skill: `openui`, commit `e900a62`) | — | Antarmuka generatif: jawaban model tampil sebagai kartu, tabel, dan grafik lewat OpenUI Lang dan OpenUI Gateway | Fitur asisten AI di web manajemen (`server/`) |
 | 16a | **Keputusan Mandiri** | `.claude/skills/keputusan-mandiri/` (di repo ini) | — | Claude memutuskan sendiri pilihan teknis dan desain, mencatatnya, dan hanya bertanya untuk angka bisnis, uang, hak akses, biaya, data pribadi, dan tindakan yang sulit dibatalkan. Dibuat sendiri karena skill "autopilot" di GitHub (mis. `donnfelker/loop-skills`, `buildproven/agent-kit`) memakai hook yang melewati izin atau lisensinya tidak jelas | Semua tahap |
+| 16d | **Tulisan Antarmuka** | `.claude/skills/tulisan-antarmuka/` (di repo ini) | — | Pedoman teks antarmuka Bahasa Indonesia: daftar istilah baku, pola judul/label/tombol/dialog/snackbar/pesan kesalahan, format rupiah-tanggal-jam, pesan WhatsApp pelanggan dan privasinya, label aksesibilitas | Setiap layar, PDF, dan pesan WhatsApp |
+| 16e | **Uji E2E DAD** | `.claude/skills/uji-e2e-dad/` (di repo ini) | — | Pola tes Playwright untuk `server/tes/e2e/`: pencari elemen berbasis peran/label, data contoh DEMO, ganti peran lewat cookie contoh, sesi asli di tahap Backend, tampilan HP, cakupan wajib per layar | Tahap Testing web |
+| 16f | **Ruflo** (dipasang atas keputusan Owner N77, menggantikan penolakan sebelumnya) | `ruvnet/ruflo` v3.88.0 (MIT), lewat `npx ruflo@3.88.0 init` | — | Meta-harness banyak agen: swarm, memori lintas sesi, 23 skill dan perintah tambahan di `.claude/`, hook di `.claude/settings.json`, server MCP `claude-flow` di `.mcp.json`, plugin `ruflo-mods`, `ruflo-swarm`, `ruflo-console`, `ruflo-protector`. Batas: paling banyak 4 agen; tidak boleh menjalankan `init --force`. Risiko yang diterima Owner: pemakaian token lebih tinggi, hook berjalan di setiap perintah, plugin tidak bertanda tangan | Pekerjaan yang bisa dipecah paralel |
 | 16c | **Stitch + Stitch Agent** (wajib untuk desain UI, N46) | Google Stitch, server MCP `https://stitch.googleapis.com/mcp` | — | Merancang layar Android dan web dari prompt, lalu menyempurnakannya dengan Stitch Agent; hasil disimpan di `docs/desain/stitch/` | Setiap desain layar baru atau rancang ulang |
 
 Catatan lisensi:
