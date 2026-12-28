@@ -9,6 +9,7 @@ import type { MetodeBayarToko, ProdukToko, ProfilToko } from "@/kontrak/toko/kon
 export interface BarisKeranjang {
   id: string;
   kodeProduk: string;
+  idVarian?: string;
   jumlah: number;
   /** kode opsi → kode pilihan. */
   opsi: Record<string, string>;
@@ -73,7 +74,10 @@ export function hargaSatuan(
   return { hargaRp: produk.hargaRp + tambahan, masalah: [] };
 }
 
-export function labelOpsi(produk: ProdukToko, opsiTerpilih: Record<string, string>): { nama: string; pilihan: string }[] {
+export function labelOpsi(
+  produk: ProdukToko,
+  opsiTerpilih: Record<string, string>,
+): { nama: string; pilihan: string }[] {
   return produk.opsi.flatMap((opsi) => {
     const pilihan = opsi.pilihan.find((p) => p.kode === opsiTerpilih[opsi.kode]);
     return pilihan ? [{ nama: opsi.nama, pilihan: pilihan.nama }] : [];

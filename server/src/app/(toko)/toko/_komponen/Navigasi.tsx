@@ -19,10 +19,14 @@ const MENU: readonly Menu[] = [
   { href: "/toko/katalog", label: "Katalog", ikon: "katalog" },
   { href: "/toko/favorit", label: "Favorit", ikon: "favorit" },
   { href: "/toko/keranjang", label: "Keranjang", ikon: "keranjang" },
-  { href: "/toko/pesanan", label: "Pesanan", ikon: "pesanan" },
+  tokoPublik
+    ? { href: "/toko/pesanan/lacak", label: "Lacak", ikon: "pesanan" }
+    : { href: "/toko/pesanan", label: "Pesanan", ikon: "pesanan" },
 ];
 
 function aktif(pathname: string, href: string): boolean {
+  if (href === "/toko/katalog" && pathname.startsWith("/toko/produk/")) return true;
+  if (href === "/toko/pesanan/lacak" && pathname.startsWith("/toko/status/")) return true;
   return href === "/toko" ? pathname === "/toko" : pathname.startsWith(href);
 }
 
@@ -42,7 +46,7 @@ export function NavAtas(): ReactNode {
   const pathname = usePathname();
   return (
     <nav aria-label="Menu toko" className={gaya.navAtas}>
-      {MENU.filter((m) => !tokoPublik || m.ikon !== "pesanan").map((m) => (
+      {MENU.map((m) => (
         <Link
           key={m.href}
           href={m.href}
@@ -62,7 +66,7 @@ export function NavBawah(): ReactNode {
   const pathname = usePathname();
   return (
     <nav aria-label="Menu toko" className={gaya.navBawah}>
-      {MENU.filter((m) => !tokoPublik || m.ikon !== "pesanan").map((m) => (
+      {MENU.map((m) => (
         <Link
           key={m.href}
           href={m.href}

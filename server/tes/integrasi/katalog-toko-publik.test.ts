@@ -45,7 +45,10 @@ async function jual(kode: string): Promise<void> {
   });
 }
 
-async function harga(kode: string, tingkat: { jumlahMin: number; jumlahMaks: number | null; hargaRp: number }[]): Promise<void> {
+async function harga(
+  kode: string,
+  tingkat: { jumlahMin: number; jumlahMaks: number | null; hargaRp: number }[],
+): Promise<void> {
   await ajukanHargaProduk(db, owner, kode, {
     kunciIdempotensi: randomUUID(),
     tingkat: tingkat.map((t) => ({ idVarian: `${kode}-V1`, ...t })),
@@ -56,7 +59,11 @@ async function harga(kode: string, tingkat: { jumlahMin: number; jumlahMaks: num
 
 beforeAll(async () => {
   await kosongkanDataAkses(dbMigrasi);
-  const o = await buatAkunOwnerAwal(db, { nama: "Pemilik", nomorHp: "081200000001", kataSandi: "sandi-owner-uji-134b" });
+  const o = await buatAkunOwnerAwal(db, {
+    nama: "Pemilik",
+    nomorHp: "081200000001",
+    kataSandi: "sandi-owner-uji-134b",
+  });
   owner = { id: o.id, nama: "Pemilik", peran: "OWNER" };
   await sql`UPDATE produk SET status = 'AKTIF' WHERE kode IN ('P01', 'P03', 'P06', 'P10', 'W01')`.execute(dbMigrasi);
   await harga("P06", [{ jumlahMin: 1, jumlahMaks: null, hargaRp: 1000 }]);
@@ -91,6 +98,9 @@ describe("katalog toko publik dari basis data", () => {
     expect(p06).toMatchObject({ hargaRp: 1000, satuan: "pcs", jenisJual: "SIAP_BELI", demo: true });
     expect(p06.alasanTidakBisaDibeli).toEqual([]);
     expect(p06.bisaDibeli).toBe(true);
+    expect(p10.varian?.[0].tingkat.map((t) => t.hargaRp)).toHaveLength(2);
+    expect(p03.varian?.[0].tingkat).toEqual([]);
+    expect(Object.keys(p01.varian?.[0] ?? {}).sort()).toEqual(["id", "kelipatan", "moq", "nama", "tingkat"]);
     expect(p10.hargaRp).toBeNull();
     expect(p10.alasanTidakBisaDibeli).toEqual([ALASAN_PUBLIK.hargaBertingkat]);
     expect(p01.hargaRp).toBeNull();

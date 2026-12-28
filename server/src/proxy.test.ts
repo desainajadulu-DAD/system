@@ -19,11 +19,14 @@ describe("layanan toko yang belum menerima transaksi produksi", () => {
     expect(proxy(new NextRequest(url)).headers.get("location")).toBe(asal + tujuan);
   });
 
-  it.each([["api", "/toko"], ["api", "/toko/keranjang"], ["contoh", "/toko/akun"]])(
-    "mempertahankan akses %s ke %s",
-    (sumber, jalur) => {
-      vi.stubEnv("NEXT_PUBLIC_SUMBER_DATA", sumber);
-      expect(proxy(new NextRequest("https://desainajadulu.com" + jalur)).headers.has("location")).toBe(false);
-    },
-  );
+  it.each([
+    ["api", "/toko/pesanan/lacak"],
+    ["api", "/toko/status/abcdefghijklmnopqrstuvwxyz"],
+    ["api", "/toko"],
+    ["api", "/toko/keranjang"],
+    ["contoh", "/toko/akun"],
+  ])("mempertahankan akses %s ke %s", (sumber, jalur) => {
+    vi.stubEnv("NEXT_PUBLIC_SUMBER_DATA", sumber);
+    expect(proxy(new NextRequest("https://desainajadulu.com" + jalur)).headers.has("location")).toBe(false);
+  });
 });

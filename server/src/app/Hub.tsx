@@ -114,7 +114,7 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
   }
   if (toko && path !== "/toko" && path !== "/toko/katalog") return null;
   return (
-    <div className={c.hub}>
+    <div className={c.hub} data-toko={toko}>
       {!toko && (
         <div className={c.dock} role="navigation" aria-label="Menu cepat">
           <Link href="/">
@@ -175,20 +175,14 @@ export function Hub({ toko = false }: { toko?: boolean }): ReactNode {
             Pesan WhatsApp bisa Anda edit sebelum dikirim.
           </p>
           {urutan.map(([nama, slug, Icon]) => (
-            <a
-              key={slug}
-              data-layanan={slug}
-              href={whatsapp("saya ingin berkonsultasi tentang " + nama + ".")}
-            >
+            <a key={slug} data-layanan={slug} href={whatsapp("saya ingin berkonsultasi tentang " + nama + ".")}>
               <Icon />
               {nama}
               <ArrowUpRight />
             </a>
           ))}
           <a
-            href={whatsapp(
-              toko ? "saya ingin bertanya tentang katalog toko." : "saya ingin bertanya tentang pesanan.",
-            )}
+            href={whatsapp(toko ? "saya ingin bertanya tentang katalog toko." : "saya ingin bertanya tentang pesanan.")}
           >
             <MessageCircle />
             {toko ? "Tanya katalog" : "Pertanyaan umum"}

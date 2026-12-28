@@ -1,6 +1,7 @@
 "use client";
 
 import { penawaran, tokoPublik, whatsapp } from "@/modul/toko/publik";
+import { pilihanKeranjang, rangkaiPesan } from "@/modul/toko/etalase";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,12 +11,7 @@ import { KerangkaMemuat, LayarKosong } from "@/komponen/KeadaanLayar";
 import { useSnackbar } from "@/komponen/Snackbar";
 import { TombolTeks, TombolUtama } from "@/komponen/Tombol";
 import { hitungKeranjang, PESAN_MASALAH, syaratCheckout, type BarisTerhitung } from "@/modul/toko/keranjang";
-import {
-  hapusBarisKeranjang,
-  tambahKeKeranjang,
-  ubahBarisKeranjang,
-  useKeranjang,
-} from "../_data/penyimpanan-lokal";
+import { hapusBarisKeranjang, tambahKeKeranjang, ubahBarisKeranjang, useKeranjang } from "../_data/penyimpanan-lokal";
 import { useLuring } from "../_komponen/Luring";
 import { Ilustrasi, LencanaDemo } from "../_komponen/Umum";
 import { Penghitung } from "../produk/[kode]/PemilihProduk";
@@ -32,6 +28,7 @@ function TombolHapus({ baris }: { baris: BarisTerhitung }): ReactNode {
           kodeProduk: baris.baris.kodeProduk,
           jumlah: baris.baris.jumlah,
           opsi: baris.baris.opsi,
+          idVarian: baris.baris.idVarian,
           catatan: baris.baris.catatan,
         };
         tampilkan({
@@ -84,6 +81,7 @@ function BarisSiapBeli({ b }: { b: BarisTerhitung }): ReactNode {
 
 function BarisPenawaran({ b }: { b: BarisTerhitung }): ReactNode {
   const nama = b.produk?.nama ?? b.baris.kodeProduk;
+  const pilihan = pilihanKeranjang(b);
   return (
     <li className={gaya.barisKeranjang}>
       {b.produk !== null ? <Ilustrasi produk={b.produk} /> : <span />}
@@ -95,6 +93,18 @@ function BarisPenawaran({ b }: { b: BarisTerhitung }): ReactNode {
           {b.produk === null ? "Produk sudah tidak tersedia." : "Harga ditetapkan lewat penawaran."}
         </p>
         {tokoPublik && b.produk && (
+          <>
+            {pilihan.rincian && <p>{pilihan.rincian}</p>}
+            {pilihan.masalah ? (
+              <p className={gaya.pesanGalat} role="alert">
+                {pilihan.masalah} <Link href={"/toko/produk/" + encodeURIComponent(b.produk.kode)}>Lihat produk</Link>
+              </p>
+            ) : (
+              pilihan.total !== null && <p>Estimasi {teksRupiah(pilihan.total)}</p>
+            )}
+          </>
+        )}
+        {tokoPublik && b.produk && (
           <Penghitung
             nilai={b.baris.jumlah}
             label={"Jumlah " + nama}
@@ -104,12 +114,10 @@ function BarisPenawaran({ b }: { b: BarisTerhitung }): ReactNode {
           />
         )}
         <div className={gaya.aksiBaris}>
-          {b.produk !== null ? (
+          {b.produk !== null && (!tokoPublik || !pilihan.masalah) ? (
             <Link
               href={
-                tokoPublik
-                  ? whatsapp("mohon penawaran untuk " + String(b.baris.jumlah) + " × " + nama + ".")
-                  : penawaran(b.produk)
+                tokoPublik ? whatsapp(rangkaiPesan(b.produk, b.baris.jumlah, pilihan.rincian, "")) : penawaran(b.produk)
               }
               className={gaya.chip}
             >
@@ -147,15 +155,16 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
   const alasan = syaratCheckout(profil, r);
   const masalah = luring
     ? "Sambungkan internet untuk membuka WhatsApp."
-    : r.hilang.length || r.siapBeli.some((b) => b.masalah.length)
+    : r.hilang.length ||
+        r.penawaran.some((b) => pilihanKeranjang(b).masalah) ||
+        r.siapBeli.some((b) => b.masalah.length)
       ? "Periksa pilihan atau hapus produk yang tidak tersedia."
       : null;
   const daftar = [...r.siapBeli, ...r.penawaran]
     .map((b) =>
-      [
-        String(b.baris.jumlah) + " × " + (b.produk?.nama ?? ""),
-        ...b.labelOpsi.map((o) => o.nama + " " + o.pilihan),
-      ].join(" · "),
+      [String(b.baris.jumlah) + " × " + (b.produk?.nama ?? ""), pilihanKeranjang(b).rincian]
+        .filter(Boolean)
+        .join(" · "),
     )
     .join("\n");
   const bisaLanjut = alasan.length === 0 && !luring;
@@ -195,9 +204,7 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
             {r.siapBeli.length > 0 && (
               <div className={gaya.total}>
                 <dt>Estimasi siap beli</dt>
-                <dd>
-                  {r.siapBeli.some((b) => b.masalah.length) ? "Periksa pilihan" : teksRupiah(r.subtotalRp)}
-                </dd>
+                <dd>{r.siapBeli.some((b) => b.masalah.length) ? "Periksa pilihan" : teksRupiah(r.subtotalRp)}</dd>
               </div>
             )}
             {r.penawaran.length > 0 && (
@@ -227,10 +234,7 @@ export function IsiKeranjang({ katalog, profil }: { katalog: ProdukToko[]; profi
             {masalah ? (
               <p role="status">{masalah}</p>
             ) : (
-              <a
-                className={gaya.tautanUtama}
-                href={whatsapp("mohon konfirmasi harga dan ketersediaan:\n" + daftar)}
-              >
+              <a className={gaya.tautanUtama} href={whatsapp("mohon konfirmasi harga dan ketersediaan:\n" + daftar)}>
                 Lanjut via WhatsApp
               </a>
             )}

@@ -76,6 +76,7 @@ async function KerangkaToko({ children }: { children: ReactNode }): Promise<Reac
               <NavAtas />
             </Suspense>
             <Suspense fallback={null}>
+              <Hub toko />
               <TautanAkun />
             </Suspense>
           </div>
@@ -98,7 +99,6 @@ async function KerangkaToko({ children }: { children: ReactNode }): Promise<Reac
         </footer>
         <Suspense fallback={null}>
           <NavBawah />
-          <Hub toko />
         </Suspense>
       </div>
     </PenyediaSnackbar>

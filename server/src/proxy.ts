@@ -12,6 +12,13 @@ export function proxy(permintaan: NextRequest): NextResponse {
   const { pathname, search } = permintaan.nextUrl;
   if (sumberDataDariEnv() !== "api") return NextResponse.next();
   const layanan = /^\/toko\/(akun|pesanan|penawaran|bantuan|checkout|status)(?:\/|$)/.exec(pathname)?.[1];
+  // Hanya dua halaman ini yang membaca pelacakan publik di server.
+  if (/^\/toko\/(pesanan\/lacak|status\/[A-Za-z0-9_-]{22,64})\/?$/.test(pathname)) {
+    const respons = NextResponse.next();
+    respons.headers.set("Referrer-Policy", "no-referrer");
+    respons.headers.set("Cache-Control", "private, no-store");
+    return respons;
+  }
   if (layanan) {
     return NextResponse.redirect(new URL(layanan === "checkout" ? "/toko/keranjang" : "/#kontak", permintaan.url));
   }

@@ -78,7 +78,9 @@ function periksaKeranjang(nilai: unknown): BarisKeranjang[] | null {
       typeof (b as BarisKeranjang).id === "string" &&
       typeof (b as BarisKeranjang).kodeProduk === "string" &&
       typeof (b as BarisKeranjang).jumlah === "number" &&
-      typeof (b as BarisKeranjang).opsi === "object",
+      (b as { opsi: unknown }).opsi !== null &&
+      typeof (b as BarisKeranjang).opsi === "object" &&
+      ((b as BarisKeranjang).catatan === null || typeof (b as BarisKeranjang).catatan === "string"),
   );
 }
 
@@ -88,7 +90,11 @@ export function bacaKeranjang(): BarisKeranjang[] {
 
 export function useKeranjang(): { baris: BarisKeranjang[]; siap: boolean } {
   const baris = useSyncExternalStore(langganan, bacaKeranjang, () => KERANJANG_KOSONG);
-  const siap = useSyncExternalStore(langganan, () => true, () => false);
+  const siap = useSyncExternalStore(
+    langganan,
+    () => true,
+    () => false,
+  );
   return { baris, siap };
 }
 
@@ -97,10 +103,17 @@ export function tambahKeKeranjang(baru: Omit<BarisKeranjang, "id">): void {
   const daftar = bacaKeranjang();
   const kunciOpsi = JSON.stringify(Object.entries(baru.opsi).sort());
   const sama = daftar.find(
-    (b) => b.kodeProduk === baru.kodeProduk && JSON.stringify(Object.entries(b.opsi).sort()) === kunciOpsi,
+    (b) =>
+      b.kodeProduk === baru.kodeProduk &&
+      b.idVarian === baru.idVarian &&
+      b.catatan === baru.catatan &&
+      JSON.stringify(Object.entries(b.opsi).sort()) === kunciOpsi,
   );
   if (sama) {
-    tulis(KUNCI_KERANJANG, daftar.map((b) => (b === sama ? { ...b, jumlah: b.jumlah + baru.jumlah } : b)));
+    tulis(
+      KUNCI_KERANJANG,
+      daftar.map((b) => (b === sama ? { ...b, jumlah: b.jumlah + baru.jumlah } : b)),
+    );
     return;
   }
   tulis(KUNCI_KERANJANG, [...daftar, { ...baru, id: crypto.randomUUID() }]);
@@ -181,7 +194,11 @@ const PESANAN_CONTOH: Record<string, PesananToko> = Object.fromEntries(
 
 export function usePesananDemo(nomor: string): { pesanan: PesananToko | undefined; siap: boolean } {
   const simpanan = useSyncExternalStore(langganan, bacaSimpanan, () => PESANAN_KOSONG);
-  const siap = useSyncExternalStore(langganan, () => true, () => false);
+  const siap = useSyncExternalStore(
+    langganan,
+    () => true,
+    () => false,
+  );
   return { pesanan: simpanan.pesanan[nomor] ?? PESANAN_CONTOH[nomor], siap };
 }
 
@@ -226,7 +243,11 @@ function bacaPenawaranLokal(): Record<string, PenawaranToko> {
 /** Penawaran contoh yang sudah diputuskan di perangkat ini memakai versi tersimpan. */
 export function usePenawaranDemo(contoh: PenawaranToko): { penawaran: PenawaranToko; siap: boolean } {
   const lokal = useSyncExternalStore(langganan, bacaPenawaranLokal, () => PENAWARAN_KOSONG);
-  const siap = useSyncExternalStore(langganan, () => true, () => false);
+  const siap = useSyncExternalStore(
+    langganan,
+    () => true,
+    () => false,
+  );
   return { penawaran: lokal[contoh.nomor] ?? contoh, siap };
 }
 

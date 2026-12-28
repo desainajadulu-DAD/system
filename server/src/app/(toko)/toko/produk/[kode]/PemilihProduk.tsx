@@ -1,6 +1,6 @@
 "use client";
 
-import { penawaran, tokoPublik, whatsapp } from "@/modul/toko/publik";
+import { penawaran, tokoPublik } from "@/modul/toko/publik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -22,6 +22,7 @@ export function Penghitung({
   onUbah: (n: number) => void;
   label: string;
 }): ReactNode {
+  const [kosong, aturKosong] = useState(false);
   return (
     <div className={gaya.penghitung} role="group" aria-label={label}>
       <button
@@ -39,9 +40,13 @@ export function Penghitung({
         inputMode="numeric"
         min={1}
         max={JUMLAH_MAKSIMAL}
-        value={nilai}
+        value={kosong ? "" : nilai}
+        onBlur={() => {
+          aturKosong(false);
+        }}
         aria-label={label}
         onChange={(e) => {
+          aturKosong(e.target.value === "");
           const n = Number(e.target.value);
           if (Number.isInteger(n) && n >= 1 && n <= JUMLAH_MAKSIMAL) onUbah(n);
         }}
@@ -77,16 +82,10 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
         <div className={gaya.info}>
           <span aria-hidden="true">ℹ</span>
           <div>
-            Produk ini dipesan lewat penawaran. Ceritakan ukuran, jumlah, dan referensi Anda; tim DAD mengirim
-            rincian harga untuk Anda setujui sebelum membayar.
+            Produk ini dipesan lewat penawaran. Ceritakan ukuran, jumlah, dan referensi Anda; tim DAD mengirim rincian
+            harga untuk Anda setujui sebelum membayar.
           </div>
         </div>
-        {tokoPublik && (
-          <fieldset className={gaya.grupOpsi}>
-            <legend>Jumlah yang ingin dipesan</legend>
-            <Penghitung nilai={jumlah} onUbah={setJumlah} label="Jumlah" />
-          </fieldset>
-        )}
         <div className={gaya.bilahBeli}>
           <TombolKedua
             onClick={() => {
@@ -96,22 +95,7 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
           >
             Simpan di keranjang
           </TombolKedua>
-          <Link
-            href={
-              tokoPublik
-                ? whatsapp(
-                    "mohon penawaran untuk " +
-                      String(jumlah) +
-                      " × " +
-                      produk.nama +
-                      " (" +
-                      produk.kode +
-                      "). Ukuran dan bahan: …",
-                  )
-                : penawaran(produk)
-            }
-            className={gaya.tautanUtama}
-          >
+          <Link href={penawaran(produk)} className={gaya.tautanUtama}>
             Minta Penawaran
           </Link>
         </div>
@@ -138,11 +122,7 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
         <fieldset key={o.kode} className={gaya.grupOpsi}>
           <legend>
             {o.nama}{" "}
-            {o.wajib ? (
-              <span className={gaya.wajib}>*</span>
-            ) : (
-              <span className={gaya.keterangan}>(opsional)</span>
-            )}
+            {o.wajib ? <span className={gaya.wajib}>*</span> : <span className={gaya.keterangan}>(opsional)</span>}
           </legend>
           <div className={gaya.barisChip}>
             {o.pilihan.map((p) => (
@@ -193,9 +173,7 @@ export function PemilihProduk({ produk }: { produk: ProdukToko }): ReactNode {
       <div className={gaya.bilahBeli}>
         <div aria-live="polite" aria-atomic="true">
           <span className={gaya.keterangan}>Perkiraan harga</span>
-          <strong className={gaya.harga}>
-            {hargaRp === null ? "Pilih opsi dulu" : teksRupiah(hargaRp * jumlah)}
-          </strong>
+          <strong className={gaya.harga}>{hargaRp === null ? "Pilih opsi dulu" : teksRupiah(hargaRp * jumlah)}</strong>
         </div>
         <div className={gaya.barisAksi}>
           <TombolKedua

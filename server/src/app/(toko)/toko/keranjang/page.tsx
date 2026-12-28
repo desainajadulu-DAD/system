@@ -1,12 +1,21 @@
 import { tokoPublik } from "@/modul/toko/publik";
-import type { ReactNode } from "react";
+import { KerangkaMemuat } from "@/komponen/KeadaanLayar";
+import { Suspense, type ReactNode } from "react";
 import { bacaKatalogToko, profilEtalase } from "../_data/repositori-toko";
 import { IsiKeranjang } from "./IsiKeranjang";
 import gaya from "../toko.module.css";
 
 export const metadata = { title: "Keranjang" };
 
-export default async function HalamanKeranjang(): Promise<ReactNode> {
+export default function HalamanKeranjang(): ReactNode {
+  return (
+    <Suspense fallback={<KerangkaMemuat baris={5} label="Memuat toko" />}>
+      <IsiHalaman />
+    </Suspense>
+  );
+}
+
+async function IsiHalaman(): Promise<ReactNode> {
   const [profil, { produk }] = await Promise.all([profilEtalase(), bacaKatalogToko()]);
   if (!profil) return null;
   return (

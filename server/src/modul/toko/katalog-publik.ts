@@ -90,6 +90,20 @@ export function produkPublik(s: SumberProdukPublik, pengaturan: PengaturanToko):
     hargaRp,
     satuan: s.satuan,
     opsi: staf.opsi,
+    varian: s.katalog.varian
+      .filter((v) => v.aktif)
+      .map(({ id, nama, moq, kelipatan }) => ({
+        id,
+        nama,
+        moq,
+        kelipatan,
+        tingkat:
+          staf.jenisJual === "SIAP_BELI" && s.berlaku?.status === "DISETUJUI"
+            ? s.berlaku.tingkat
+                .filter((t) => t.idVarian === id)
+                .map(({ jumlahMin, jumlahMaks, hargaRp }) => ({ jumlahMin, jumlahMaks, hargaRp }))
+            : [],
+      })),
     estimasiPengerjaan: s.katalog.estimasi === null ? null : teksEstimasi(s.katalog.estimasi),
     kebutuhanBerkas: staf.kebutuhanBerkas,
     aturanBayar: staf.aturanBayar,
@@ -100,7 +114,10 @@ export function produkPublik(s: SumberProdukPublik, pengaturan: PengaturanToko):
 }
 
 /** Kategori yang punya produk tampil, urut kemunculan pertama. */
-export function kategoriPublik(produk: readonly ProdukToko[], namaKategori: ReadonlyMap<string, string>): KategoriToko[] {
+export function kategoriPublik(
+  produk: readonly ProdukToko[],
+  namaKategori: ReadonlyMap<string, string>,
+): KategoriToko[] {
   const hasil = new Map<string, KategoriToko>();
   for (const p of produk) {
     if (!hasil.has(p.kategoriKode)) {
